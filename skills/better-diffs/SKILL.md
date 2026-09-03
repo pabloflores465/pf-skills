@@ -5,7 +5,7 @@ description: "Create unified diffs and matching HTML artifacts only when the use
 
 # Create diffs
 
-Use this skill only for an explicit request to create, show, generate, or view a diff. Always produce the project summary first. For each file, present its Summary, code diff, and Detailed description in that order.
+Use this skill only for an explicit request to create, show, generate, or view a diff. Always produce the project summary first. For each file, present its Summary, code diff, and Detailed description in that order. Add a dependency graph to the HTML artifact so readers can see how changed files relate and jump directly to their diffs.
 
 ## Chat output
 
@@ -27,10 +27,14 @@ The artifact must:
 
 - Include a text search that searches all displayed code.
 - Begin with `<h1>Diff - {short_hash}</h1>` followed immediately by one paragraph containing the commit description, date, and author. Do not add a subtitle.
-- Use this order: header, collapsible Summary, collapsible Index, then one collapsible section per file. Inside each file section, use this order: file header, `Summary`, highlighted diff, then `Detailed description`.
+- Use this order: header, collapsible Summary, collapsible Index, collapsible Dependency graph, then one collapsible section per file. Inside each file section, use this order: file header, `Summary`, highlighted diff, then `Detailed description`.
 - Put 2 to 4 general summary paragraphs in the Summary section. Keep Summary and Index open by default.
 - Make the Index a numbered list with links to every file section. Each entry must show the file path and stats such as `+X −Y` or `new file`.
 - Add `Expand All` and `Collapse All` buttons above the file list.
+- Build the Dependency graph from relationships demonstrated by the patch. Show relevant runtime, composition, styling, test, configuration, and evidence links. Do not invent dependencies from file proximity or naming alone.
+- Make every file node in the graph a link to that file's section in the artifact. If one visual node represents multiple files, give each file its own clickable area and accessible name. Use the same `#file-N` targets as the Index.
+- Provide a compact stacked version of the graph for narrow screens. Its file nodes must remain separate links, preserve the page gutters, wrap long paths, and avoid horizontal page overflow.
+- Give graph links visible hover and keyboard-focus states. SVG links need an accessible name and keyboard focus; do not rely on pointer-only transparent hit areas.
 - Use native `<details open>` and `<summary>`. Show `▸` and `▾` state indicators inside compact outlined controls with a consistent hit area. Give keyboard focus on each summary a visible accent outline.
 - Keep each file's header, Summary, diff, and Detailed description visually grouped. Put the Summary immediately below the file header. Keep each hunk header directly against its red/green code, separate file groups, and use responsive styling with no external dependencies.
 - Give the `removed`, `added`, and `why` items a small vertical gap so they read as separate descriptions. Label the block `Summary` and leave a clear gap before the diff.
@@ -53,10 +57,10 @@ Opening the artifact is part of completion, not an optional attempt.
    - In another host, use its native preview or embedded browser when the available tools describe one.
    Tool availability is authoritative. Do not infer that an integration exists from the product name alone, and do not declare it unavailable without checking the host's browser or preview inventory.
 5. If no host-integrated browser can open the page, use the browser named by the user, then an attached Chrome or Edge browser. Try the generic in-app browser only when it was not already attempted as the host-integrated option. Failure of one browser provider does not prove that browser access is unavailable.
-6. Inspect the rendered page and confirm that the commit heading, search field, open project Summary and Index, and every changed-file section are present. Confirm that every file shows its Summary above the diff and its Detailed description below the diff. Exercise the search once and confirm that it filters displayed code. At a 320 px viewport, confirm that the page has no horizontal overflow, prose wraps inside its section, and Summary plus Detailed description retain at least 16 px of inline space from their section borders. Keep the verified page visible or mark it as the deliverable when the browser API supports that.
+6. Inspect the rendered page and confirm that the commit heading, search field, open project Summary and Index, Dependency graph, and every changed-file section are present. Confirm that every file shows its Summary above the diff and its Detailed description below the diff. Exercise the search once and confirm that it filters displayed code. Activate at least one graph link and confirm that it navigates to the matching file section. At a 320 px viewport, confirm that the stacked graph is visible, its links work, the page has no horizontal overflow, prose wraps inside its section, and Summary plus Detailed description retain at least 16 px of inline space from their section borders. Keep the verified page visible or mark it as the deliverable when the browser API supports that.
 
 Do not claim that the artifact was opened unless the browser returned the rendered page and the checks passed. If every available browser provider returns an explicit unavailable or unsupported error, report that blocker, provide the artifact path, and give the exact local URL and server command. A local file link alone does not satisfy a request to show the HTML in the browser.
 
 ## Workflow
 
-Identify the files and hunks with `git diff`, `git show`, or focused file inspection. Build each file's Summary and Detailed description before formatting the diff. Create the HTML artifact with the Summary above the code and the Detailed description below it. Self-audit both blocks for technical accuracy, direct project-specific language, and unnecessary complexity. Rewrite vague or inflated wording before responding.
+Identify the files and hunks with `git diff`, `git show`, or focused file inspection. Build each file's Summary and Detailed description before formatting the diff. Derive the dependency graph from imports, selectors, configuration references, test targets, and evidence files visible in the patch or inspected source. Create the HTML artifact with the Summary above the code and the Detailed description below it. Self-audit the prose and graph for technical accuracy, direct project-specific language, and unnecessary complexity. Rewrite vague or inflated wording before responding.
