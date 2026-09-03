@@ -1,0 +1,7 @@
+interface:
+  display_name: "Better Diffs"
+  short_description: "Create readable unified diffs and HTML artifacts"
+  default_prompt: "Use $better-diffs to present the requested changes as a summary, unified diff, explanation, and HTML artifact."
+
+policy:
+  allow_implicit_invocation: false
