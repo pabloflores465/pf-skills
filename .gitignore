@@ -1,0 +1,7 @@
+.DS_Store
+# Manifiesto local: decide que skills privadas se enlazan y donde
+targets.local.json
+# Skills privadas (contenido de cursos), no se publican
+skills/arquitectura-html/
+skills/implementacion-completa/
+skills/mvp-videos/

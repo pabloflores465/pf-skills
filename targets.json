@@ -1,0 +1,16 @@
+{
+  "harnesses": {
+    "claude": {
+      "dir": "~/.claude/skills",
+      "skills": []
+    },
+    "codex": {
+      "dir": "~/.codex/skills",
+      "skills": ["better-diffs"]
+    },
+    "opencode": {
+      "dir": "~/.config/opencode/skills",
+      "skills": ["better-diffs", "unslop"]
+    }
+  }
+}
