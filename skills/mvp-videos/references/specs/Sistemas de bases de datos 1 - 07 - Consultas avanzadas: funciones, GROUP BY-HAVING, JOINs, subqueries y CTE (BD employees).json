@@ -1,0 +1,136 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Consultas avanzadas: funciones, GROUP BY y HAVING, JOINs, subqueries y CTE",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "Consultas ==avanzadas==: agrupar, unir y subconsultas",
+      "subtitulo": "Ejercicios de clase con la base employees · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: consultas avanzadas. Veremos funciones de agregación, group by y having, joins con el patrón anti join, subconsultas y C T E, usando los ejercicios de clase con la base de datos employees. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Funciones de agregación y de fecha",
+      "columnas": ["Función", "Qué hace", "Ejemplo"],
+      "filas": [
+        ["COUNT", "Cuenta filas", "COUNT(*)"],
+        ["SUM", "Suma valores", "SUM(salary)"],
+        ["AVG", "Promedio; ignora los NULL", "AVG(salary)"],
+        ["MAX / MIN", "Mayor y menor valor", "MAX(salary)"],
+        ["NOW()", "Fecha y hora actuales", "WHERE hire_date < NOW()"],
+        ["DATE_FORMAT", "Da formato a una fecha", "DATE_FORMAT(hire_date, '%Y')"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Las funciones de agregación resumen varias filas en un solo valor. Count cuenta filas, sum suma, avg calcula el promedio e ignora los nulos, y max y min devuelven el mayor y el menor.",
+        "También hay funciones de fecha: now devuelve la fecha y hora actuales, y date format da formato a una fecha, por ejemplo, para sacar solo el año."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "WHERE contra HAVING",
+      "a": {"tag": "WHERE", "titulo": "Filtra **filas**, antes de agrupar", "texto": "WHERE to_date = '9999-01-01' deja solo los registros vigentes. No puede usar funciones de agregación."},
+      "b": {"tag": "HAVING", "color": "verde", "titulo": "Filtra **grupos**, después de agrupar", "texto": "HAVING COUNT(*) > 20000 conserva solo los grupos grandes. Sí usa agregaciones."},
+      "pie": "Orden lógico: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.",
+      "narracion": [
+        "Where filtra filas, y lo hace antes de agrupar, por eso no puede usar funciones de agregación. Por ejemplo, para quedarte solo con los registros vigentes.",
+        "Having filtra grupos, después de agrupar, y sí puede usar agregaciones, como conservar solo los grupos con más de veinte mil empleados.",
+        "El orden lógico es: from, where, group by, having, select, order by y limit."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "GROUP BY con HAVING (base employees)",
+      "codigo": "SELECT dept_no, COUNT(*) AS empleados\nFROM dept_emp\nWHERE to_date = '9999-01-01'\nGROUP BY dept_no\nHAVING COUNT(*) > 20000\nORDER BY empleados DESC;",
+      "nota": "En esta base, un registro **vigente** tiene `to_date = '9999-01-01'`.",
+      "narracion": [
+        "Este ejemplo cuenta los empleados actuales de cada departamento. Where deja solo los registros vigentes, que en esta base tienen to date igual a nueve mil novecientos noventa y nueve.",
+        "Group by agrupa por departamento, having conserva los que tienen más de veinte mil, y order by los ordena de mayor a menor."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Anti-join: los que NO tienen pareja (Ejercicio 3)",
+      "codigo": "SELECT e.first_name, e.last_name, dm.dept_no\nFROM dept_manager dm\nLEFT JOIN dept_emp de\n  ON dm.emp_no = de.emp_no\n AND dm.dept_no = de.dept_no\nJOIN employees e ON dm.emp_no = e.emp_no\nWHERE de.emp_no IS NULL;",
+      "nota": "**Anti-join:** LEFT JOIN y luego WHERE derecha IS NULL = filas **sin** pareja. INNER solo trae coincidencias; LEFT conserva todo el lado izquierdo.",
+      "narracion": [
+        "Recuerda: inner join trae solo coincidencias, y left join conserva todas las filas de la izquierda, con nulos del otro lado cuando no hay pareja.",
+        "Eso permite el patrón anti join, del ejercicio tres: gerentes que no aparecen como empleados de su propio departamento. Se hace un left join, y luego un where que pide que la columna de la derecha sea nula. Esas son las filas sin pareja."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Subconsulta en FROM contra CTE",
+      "a": {"tag": "Subconsulta en FROM", "titulo": "Tabla derivada", "texto": "La consulta interna va entre paréntesis dentro del FROM y se usa como una tabla. Útil para agrupar primero y unir después (Ejercicio 1)."},
+      "b": {"tag": "CTE · WITH", "color": "verde", "titulo": "Subconsulta con nombre", "texto": "WITH nombre AS (...) se define antes de la consulta principal. Es más legible que anidar subconsultas (Ejercicio 5)."},
+      "narracion": [
+        "Una subconsulta en el from funciona como una tabla derivada: la consulta interna va entre paréntesis y se usa como si fuera una tabla. En el ejercicio uno, primero se agrupan los salarios por empleado y luego se une con el resto.",
+        "Un C T E se define con la palabra with, antes de la consulta principal, y le pone nombre a la subconsulta. Hace el código más legible que anidar subconsultas, como en el ejercicio cinco."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "CTE: promedio de los 10 salarios más bajos y más altos (Ejercicio 5)",
+      "codigo": "WITH bajos AS (\n  SELECT AVG(salary) AS prom FROM (\n    SELECT salary FROM salaries\n    ORDER BY salary ASC LIMIT 10) t\n), altos AS (\n  SELECT AVG(salary) AS prom FROM (\n    SELECT salary FROM salaries\n    ORDER BY salary DESC LIMIT 10) t\n)\nSELECT bajos.prom / altos.prom * 100 AS porcentaje\nFROM bajos, altos;",
+      "narracion": [
+        "Aquí el C T E llamado bajos calcula el promedio de los diez salarios más bajos, y el llamado altos, el de los diez más altos.",
+        "La consulta final los combina y calcula qué porcentaje representa el promedio bajo respecto al alto. Cada paso tiene nombre, y se lee de arriba hacia abajo."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se quieren los departamentos con más de 20,000 empleados actuales. ¿Dónde va la condición del conteo?",
+      "pregunta_voz": "Se quieren los departamentos con más de veinte mil empleados actuales. ¿Dónde va la condición del conteo?",
+      "opciones": ["En WHERE con COUNT(*) > 20000", "En GROUP BY", "En HAVING COUNT(*) > 20000", "En ORDER BY"],
+      "opciones_voz": "a: en where, con count mayor que veinte mil. b: en group by. c: en having, con count mayor que veinte mil. d: en order by.",
+      "correcta": "c",
+      "explicacion": "La condición sobre un agregado filtra grupos: va en HAVING.",
+      "explicacion_voz": "Una condición sobre una función de agregación filtra grupos, así que va en having. Where se evalúa antes de agrupar y no puede usar count."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se necesitan los gerentes que NO aparecen como empleados de su departamento. ¿Qué patrón usa?",
+      "opciones": ["INNER JOIN y WHERE IS NOT NULL", "CROSS JOIN con DISTINCT", "UNION con la tabla dept_emp", "LEFT JOIN y WHERE de.emp_no IS NULL"],
+      "opciones_voz": "a: inner join y where is not null. b: cross join con distinct. c: union con la tabla de empleados por departamento. d: left join y where la columna derecha is null.",
+      "correcta": "d",
+      "explicacion": "Anti-join: LEFT JOIN y luego IS NULL en la tabla derecha.",
+      "explicacion_voz": "El patrón anti join usa un left join y después pide que la columna de la tabla derecha sea nula. Esas son las filas que no tienen pareja."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se quiere comparar el promedio de los 10 salarios más bajos con el de los 10 más altos, sin anidar subconsultas. ¿Qué usa?",
+      "pregunta_voz": "Se quiere comparar el promedio de los diez salarios más bajos con el de los diez más altos, de forma clara y sin anidar subconsultas. ¿Qué usa?",
+      "opciones": ["Un cursor", "Un CTE con WITH", "Una vista materializada", "Un trigger"],
+      "opciones_voz": "a: un cursor. b: un C T E con with. c: una vista materializada. d: un trigger.",
+      "correcta": "b",
+      "explicacion": "El CTE nombra cada paso y evita subconsultas anidadas.",
+      "explicacion_voz": "Un C T E le pone nombre a cada subconsulta y evita anidarlas. Un cursor recorre fila por fila, y una vista materializada o un trigger no resuelven esto."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "En la base employees, gerencia pide el departamento cuyo gerente actual administra la mayor planilla: nombre del gerente, departamento y total de salarios vigentes. ==Describa los joins, los filtros y la agrupación.==",
+      "narracion_enunciado": "Caso aplicado. En la base employees, gerencia pide el departamento cuyo gerente actual administra la mayor planilla: el nombre del gerente, el departamento y el total de salarios vigentes. Describe los joins, los filtros y la agrupación.",
+      "solucion": [
+        "**JOIN** dept_manager → employees (nombre) y departments (nombre del depto)",
+        "**JOIN** dept_emp y salaries: empleados del departamento y sus salarios",
+        "Solo lo vigente: `to_date = '9999-01-01'` en gerente, empleado y salario",
+        "`SUM(s.salary)` con **GROUP BY** gerente y departamento",
+        "`ORDER BY total DESC LIMIT 1`: se queda con la mayor planilla"
+      ],
+      "narracion_solucion": "Propuesta. Primero se unen dept manager con employees, para el nombre del gerente, y con departments, para el nombre del departamento. Luego se une dept emp y salaries, para obtener los empleados de ese departamento y sus salarios. Se filtra solo lo vigente, con to date igual a nueve mil novecientos noventa y nueve, en el gerente, en el empleado y en el salario, porque si no se sumaría todo el historial. Se calcula sum de salary con group by gerente y departamento, y se ordena por el total de mayor a menor, quedándose con el primero con limit uno."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**COUNT, SUM, AVG, MAX, MIN** resumen filas · AVG ignora NULL",
+        "**WHERE** filtra filas antes de agrupar · **HAVING** filtra grupos",
+        "**INNER** = coincidencias · **LEFT** = todo el lado izquierdo",
+        "**Anti-join:** LEFT JOIN + WHERE derecha IS NULL",
+        "**CTE (WITH):** subconsultas con nombre, más legibles que anidarlas"
+      ],
+      "narracion": ["Para llevar al examen: las funciones de agregación resumen filas, y avg ignora los nulos. Where filtra filas antes de agrupar, y having filtra grupos. Inner join trae coincidencias, y left join conserva todo el lado izquierdo. El anti join es un left join con where derecha is null. Y un C T E, con with, da nombre a las subconsultas y las hace más legibles. ¡Éxito en tu privado!"]
+    }
+  ]
+}

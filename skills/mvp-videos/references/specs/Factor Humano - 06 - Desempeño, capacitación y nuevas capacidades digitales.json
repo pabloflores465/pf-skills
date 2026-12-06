@@ -1,0 +1,194 @@
+{
+ "curso": "Factor Humano",
+ "tema": "Desempeño, capacitación y nuevas capacidades digitales",
+ "aviso": "Basado en el programa, la lectura «Nuevas capacidades de las personas para la era digital» y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Factor Humano · Tema 6",
+   "titulo": "Desempeño, capacitación y nuevas capacidades digitales",
+   "subtitulo": "Evaluar, capacitar, reskilling y upskilling en la era digital",
+   "narracion": [
+    "En este video vemos la evaluación del desempeño y la evaluación de trescientos sesenta grados, el proceso de capacitación y desarrollo de carrera, la diferencia entre reskilling y upskilling, y las nuevas capacidades que exige la era digital."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Evaluación del desempeño",
+   "a": {
+    "tag": "Evaluación del desempeño",
+    "color": "verde",
+    "items": [
+     "Mide el **cumplimiento** de objetivos y competencias",
+     "Da **retroalimentación** para mejorar",
+     "Base para **capacitación**, desarrollo y compensación"
+    ]
+   },
+   "b": {
+    "tag": "Evaluación de 360°",
+    "color": "rojo",
+    "items": [
+     "Opinan **jefe, pares, subordinados y clientes**",
+     "Incluye la **autoevaluación**",
+     "Ofrece una visión **completa** y menos sesgada",
+     "Útil para detectar **fortalezas y brechas**"
+    ]
+   },
+   "narracion": [
+    "La evaluación del desempeño mide el cumplimiento de objetivos y competencias, da retroalimentación para mejorar, y es la base para la capacitación, el desarrollo y la compensación.",
+    "La evaluación de trescientos sesenta grados recoge la opinión del jefe, los pares, los subordinados y los clientes, e incluye la autoevaluación. Ofrece una visión completa y menos sesgada, útil para detectar fortalezas y brechas."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "De la evaluación al desarrollo",
+   "nodos": [
+    {
+     "titulo": "Evaluar",
+     "texto": "Desempeño y competencias"
+    },
+    {
+     "titulo": "Diagnóstico",
+     "texto": "Necesidades de capacitación"
+    },
+    {
+     "titulo": "Plan",
+     "texto": "Plan de capacitación"
+    },
+    {
+     "titulo": "Ejecutar",
+     "texto": "Cursos, práctica, mentoría"
+    },
+    {
+     "titulo": "Carrera",
+     "texto": "Plan de desarrollo de carrera"
+    }
+   ],
+   "pie": "Se mide el resultado y se vuelve a diagnosticar: es un proceso continuo",
+   "narracion": [
+    "El proceso va de evaluar el desempeño y las competencias, a diagnosticar las necesidades de capacitación, elaborar el plan de capacitación, ejecutarlo con cursos, práctica y mentoría, y construir el plan de desarrollo de carrera. Se mide el resultado y se vuelve a diagnosticar: es un proceso continuo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Reskilling vs upskilling",
+   "a": {
+    "tag": "Upskilling",
+    "color": "verde",
+    "items": [
+     "**Mejorar** habilidades en el **rol actual**",
+     "Ej.: un programador aprende una nueva versión o framework",
+     "Mantiene al empleado **vigente**"
+    ]
+   },
+   "b": {
+    "tag": "Reskilling",
+    "color": "rojo",
+    "items": [
+     "Aprender habilidades para un **nuevo rol**",
+     "Ej.: un técnico de soporte se forma como analista de datos",
+     "Responde a puestos que **cambian o desaparecen**"
+    ]
+   },
+   "narracion": [
+    "Upskilling es mejorar las habilidades en el rol actual, por ejemplo cuando un programador aprende una nueva versión o framework. Mantiene al empleado vigente.",
+    "Reskilling es aprender habilidades para un nuevo rol, por ejemplo cuando un técnico de soporte se forma como analista de datos. Responde a puestos que cambian o desaparecen. En ambos, la responsabilidad es compartida entre la empresa y el empleado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Nuevas capacidades para la era digital",
+   "a": {
+    "tag": "Contexto (WEF)",
+    "color": "verde",
+    "items": [
+     "**Cuarta revolución industrial**: IoT, big data, IA, robótica",
+     "Hoy **71 %** de los procesos los hacen personas",
+     "Para **2025**, la tecnología haría **52 %** de las tareas",
+     "Prepararse para los **puestos que surjan**"
+    ]
+   },
+   "b": {
+    "tag": "Habilidades clave",
+    "color": "rojo",
+    "items": [
+     "**Resolución de problemas** y pensamiento crítico",
+     "**Creatividad**, innovación y liderar el cambio",
+     "**Soft skills**: inteligencia emocional, persuasión, negociación",
+     "**Tecnológicas**: datos, programación, análisis"
+    ]
+   },
+   "narracion": [
+    "Según el Foro Económico Mundial, estamos en la cuarta revolución industrial, con Internet de las cosas, big data, inteligencia artificial y robótica. Hoy el setenta y uno por ciento de los procesos los hacen personas, y para dos mil veinticinco la tecnología haría el cincuenta y dos por ciento de las tareas. Hay que prepararse para los puestos que surjan.",
+    "Las habilidades clave: resolución de problemas y pensamiento crítico; creatividad, innovación y liderar el cambio; soft skills como inteligencia emocional, persuasión y negociación; y habilidades tecnológicas en datos, programación y análisis."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un técnico de soporte se capacita para convertirse en analista de datos. Es:",
+   "opciones": [
+    "Upskilling",
+    "Reskilling",
+    "Evaluación 360°",
+    "Inducción"
+   ],
+   "correcta": "b",
+   "explicacion": "Aprende habilidades para un nuevo rol.",
+   "explicacion_voz": "Aprende habilidades para un nuevo rol."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La evaluación de 360° incluye la opinión de:",
+   "opciones": [
+    "Solo el jefe",
+    "Solo el cliente",
+    "Solo la persona evaluada",
+    "Jefe, pares, subordinados, clientes y autoevaluación"
+   ],
+   "correcta": "d",
+   "explicacion": "Reúne varias perspectivas alrededor de la persona.",
+   "explicacion_voz": "Reúne varias perspectivas alrededor de la persona."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Según el WEF, para 2025 la tecnología se encargaría de:",
+   "opciones": [
+    "52 % de las tareas",
+    "71 % de las tareas",
+    "10 % de las tareas",
+    "29 % de las tareas"
+   ],
+   "correcta": "a",
+   "explicacion": "Hoy las personas hacen el 71 % de los procesos.",
+   "explicacion_voz": "Hoy las personas hacen el setenta y uno por ciento de los procesos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "En una empresa de TI, la evaluación de 360° muestra que un ingeniero tiene excelente nivel técnico pero débil comunicación con clientes, y su rol de soporte manual será automatizado. (a) ¿Qué brecha detecta la evaluación? (b) ¿Qué plan de capacitación propones? (c) ¿Es upskilling o reskilling y por qué? (d) Según el WEF, si hoy 71 % de procesos los hacen personas y en 2025 la tecnología hará 52 %, ¿qué porcentaje quedará para las personas?",
+   "narracion_enunciado": "En una empresa de T I, la evaluación de trescientos sesenta grados muestra que un ingeniero tiene excelente nivel técnico pero débil comunicación con clientes, y su rol de soporte manual será automatizado. Qué brecha detecta la evaluación. Qué plan de capacitación propones. Si es upskilling o reskilling y por qué. Y según el WEF, si hoy el setenta y uno por ciento de procesos los hacen personas y en dos mil veinticinco la tecnología hará el cincuenta y dos por ciento, qué porcentaje quedará para las personas.",
+   "solucion": [
+    "Brecha: **soft skills** (comunicación con clientes) pese a la fortaleza técnica",
+    "Plan: curso de **comunicación**, práctica con clientes y **mentoría**",
+    "El rol manual será automatizado → **reskilling** hacia un rol de mayor valor (p. ej. automatización o análisis)",
+    "Comunicación en el rol actual sería **upskilling**",
+    "Personas en 2025: 100 − 52 = **48 %** (baja desde 71 %, unos **23 puntos**)"
+   ],
+   "narracion_solucion": [
+    "La brecha son las soft skills, concretamente la comunicación con clientes, pese a la fortaleza técnica. El plan: un curso de comunicación, práctica con clientes y mentoría. Como el rol manual será automatizado, hace falta reskilling hacia un rol de mayor valor, como automatización o análisis; mejorar la comunicación dentro del rol actual sería upskilling. Y en dos mil veinticinco, a las personas les quedaría cien menos cincuenta y dos: cuarenta y ocho por ciento, unos veintitrés puntos menos que el setenta y uno de hoy."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Evaluación de 360°**: jefe, pares, subordinados, clientes y autoevaluación",
+    "Proceso: **diagnóstico → plan de capacitación → carrera**",
+    "**Upskilling** = mejorar en el rol · **reskilling** = nuevo rol",
+    "Era digital: **71 %** hoy → tecnología **52 %** en 2025 (WEF)",
+    "Claves: **resolución de problemas, creatividad, soft skills, tecnología**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la evaluación de trescientos sesenta grados reúne a jefe, pares, subordinados, clientes y autoevaluación. El proceso va de diagnóstico a plan de capacitación y carrera. Upskilling es mejorar en el rol y reskilling es aprender un nuevo rol. En la era digital, de setenta y uno por ciento hoy a cincuenta y dos por ciento de tareas por tecnología en dos mil veinticinco. Y las claves son resolución de problemas, creatividad, soft skills y tecnología."
+   ]
+  }
+ ]
+}

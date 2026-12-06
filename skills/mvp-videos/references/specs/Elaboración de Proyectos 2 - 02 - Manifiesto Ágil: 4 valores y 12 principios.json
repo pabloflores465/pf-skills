@@ -1,0 +1,259 @@
+{
+ "curso": "Elaboración de Proyectos 2",
+ "tema": "Manifiesto Ágil: 4 valores y 12 principios",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 2 · Tema 2",
+   "titulo": "Manifiesto Ágil: 4 valores y 12 principios",
+   "subtitulo": "La mentalidad ágil y cómo reconocer cuando no se sigue",
+   "narracion": [
+    "En este video vemos los cuatro valores del Manifiesto Ágil, sus errores de interpretación, los doce principios con sus indicadores de incumplimiento, y la relación entre mentalidad y prácticas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Los 4 valores del Manifiesto Ágil",
+   "columnas": [
+    "Valoramos más",
+    "Sobre"
+   ],
+   "filas": [
+    [
+     "**Individuos e interacciones**",
+     "Procesos y herramientas"
+    ],
+    [
+     "**Software funcionando**",
+     "Documentación extensiva"
+    ],
+    [
+     "**Colaboración con el cliente**",
+     "Negociación contractual"
+    ],
+    [
+     "**Respuesta ante el cambio**",
+     "Seguir un plan"
+    ]
+   ],
+   "nota": "Aunque valoramos los elementos de la derecha, valoramos más los de la izquierda",
+   "narracion": [
+    "Los cuatro valores. Individuos e interacciones sobre procesos y herramientas. Software funcionando sobre documentación extensiva. Colaboración con el cliente sobre negociación contractual. Y respuesta ante el cambio sobre seguir un plan. Aunque valoramos los elementos de la derecha, valoramos más los de la izquierda."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Errores al interpretar los valores",
+   "columnas": [
+    "Valor",
+    "Sobrecompensación",
+    "Minimización"
+   ],
+   "filas": [
+    [
+     "Individuos",
+     "Crear excepciones constantes a los procesos",
+     "Seguir procesos ciegamente"
+    ],
+    [
+     "Software",
+     "No documentar nada",
+     "Actualizar todo reporte al instante"
+    ],
+    [
+     "Cliente",
+     "Aceptar TODO cambio",
+     "Rechazar TODO cambio; el contrato manda"
+    ],
+    [
+     "Cambio",
+     "No hacer planes ni predicciones",
+     "Exigir certeza y cronograma fijo"
+    ]
+   ],
+   "nota": "Los valores buscan equilibrio: ni ignorar lo de la derecha ni aferrarse a ello",
+   "narracion": [
+    "Los valores se pueden malinterpretar de dos formas. La sobrecompensación es exagerar: crear excepciones constantes a los procesos, no documentar nada, aceptar todo cambio del cliente, o no hacer planes. La minimización es lo contrario: seguir los procesos ciegamente, actualizar todo reporte al instante, rechazar todo cambio y usar el contrato como única verdad, o exigir certeza y un cronograma fijo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Principios 1 a 6",
+   "a": {
+    "tag": "Valor y cambio",
+    "color": "verde",
+    "items": [
+     "**1** Entrega temprana y continua de software con valor",
+     "**2** Aceptar cambios, incluso tardíos",
+     "**3** Software funcional entre **2 semanas y 2 meses**"
+    ]
+   },
+   "b": {
+    "tag": "Personas y comunicación",
+    "color": "rojo",
+    "items": [
+     "**4** Negocio y desarrolladores **juntos a diario**",
+     "**5** Individuos **motivados**; darles entorno y confianza",
+     "**6** La mejor comunicación es **cara a cara**"
+    ]
+   },
+   "narracion": [
+    "Los principios uno a tres. Uno: entrega temprana y continua de software con valor. Dos: aceptar los cambios, incluso en etapas tardías. Tres: entregar software funcional frecuentemente, entre dos semanas y dos meses.",
+    "Los principios cuatro a seis. Cuatro: negocio y desarrolladores trabajan juntos a diario. Cinco: proyectos en torno a individuos motivados, con entorno y confianza. Seis: la conversación cara a cara es el método más eficiente de comunicar."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Principios 7 a 12",
+   "a": {
+    "tag": "Ritmo y calidad",
+    "color": "verde",
+    "items": [
+     "**7** El software funcionando es la medida de **progreso**",
+     "**8** Ritmo **sostenible** de forma indefinida",
+     "**9** Atención a la **excelencia técnica** y buen diseño"
+    ]
+   },
+   "b": {
+    "tag": "Simplicidad y mejora",
+    "color": "rojo",
+    "items": [
+     "**10** **Simplicidad**: maximizar el trabajo no realizado",
+     "**11** Equipos **autoorganizados**",
+     "**12** **Reflexión periódica** para mejorar"
+    ]
+   },
+   "narracion": [
+    "Los principios siete a nueve. Siete: el software funcionando es la medida principal de progreso. Ocho: ritmo de desarrollo sostenible de forma indefinida. Nueve: atención continua a la excelencia técnica y al buen diseño.",
+    "Los principios diez a doce. Diez: la simplicidad, el arte de maximizar el trabajo no realizado. Once: las mejores arquitecturas emergen de equipos autoorganizados. Y doce: a intervalos regulares el equipo reflexiona para ajustar su comportamiento."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Indicadores de que NO se sigue un principio",
+   "columnas": [
+    "Principio",
+    "Indicador"
+   ],
+   "filas": [
+    [
+     "Aceptar cambios",
+     "Se rechazan por la cercanía de la fecha de cierre"
+    ],
+    [
+     "Progreso = software",
+     "Se reporta por horas trabajadas o con un % exigido"
+    ],
+    [
+     "Ritmo sostenible",
+     "Horas extras constantes y renuncias frecuentes"
+    ],
+    [
+     "Autoorganización",
+     "Jerarquías rígidas; un solo punto de contacto"
+    ],
+    [
+     "Reflexión",
+     "Los errores se repiten o se cubren sin documentar"
+    ]
+   ],
+   "nota": "Son señales para detectar qué principio se está incumpliendo",
+   "narracion": [
+    "Algunos indicadores de que no se sigue un principio. Si se rechazan los cambios por la cercanía de la fecha de cierre, no se aceptan cambios. Si el progreso se reporta por horas trabajadas o con un porcentaje exigido, no se mide con software funcionando. Horas extras constantes y renuncias frecuentes indican que falta ritmo sostenible. Jerarquías rígidas o un solo punto de contacto van contra la autoorganización. Y si los errores se repiten o se cubren sin documentar, falta reflexión para la mejora."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Ágil es una mentalidad",
+   "nodos": [
+    {
+     "titulo": "Mentalidad",
+     "texto": "Ágil"
+    },
+    {
+     "titulo": "Valores",
+     "texto": "4 valores"
+    },
+    {
+     "titulo": "Principios",
+     "texto": "12 principios"
+    },
+    {
+     "titulo": "Prácticas",
+     "texto": "Se eligen según la necesidad"
+    }
+   ],
+   "pie": "Prácticas y enfoques: Scrum, Kanban, XP, Lean, Crystal, FDD, DSDM, AUP, ScrumBan",
+   "narracion": [
+    "Ágil es una mentalidad definida por valores, guiada por principios, y que se manifiesta a través de muchas prácticas. Los practicantes seleccionan prácticas según sus necesidades: Scrum, Kanban, X P, Lean, Crystal, F D D, D S D M, A U P y ScrumBan. Ágil es un término genérico para muchos enfoques."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Rechazar cambios porque se acerca la fecha de cierre incumple el principio de:",
+   "opciones": [
+    "Entrega temprana y continua",
+    "Aceptar cambios en requisitos",
+    "Simplicidad",
+    "Ritmo sostenible"
+   ],
+   "correcta": "b",
+   "explicacion": "Ágil acepta cambios, incluso en etapas tardías.",
+   "explicacion_voz": "Ágil acepta cambios, incluso en etapas tardías."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Ágil es:",
+   "opciones": [
+    "Un framework único",
+    "Una metodología con pasos fijos",
+    "Una herramienta de software",
+    "Una mentalidad con valores y principios"
+   ],
+   "correcta": "d",
+   "explicacion": "Se manifiesta en prácticas como Scrum o Kanban.",
+   "explicacion_voz": "Se manifiesta en prácticas como Scrum o Kanban."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Pedir horas extras constantemente al equipo incumple el principio de:",
+   "opciones": [
+    "Ritmo de desarrollo sostenible",
+    "Comunicación cara a cara",
+    "Simplicidad",
+    "Excelencia técnica"
+   ],
+   "correcta": "a",
+   "explicacion": "Se debe mantener un ritmo constante de forma indefinida.",
+   "explicacion_voz": "Se debe mantener un ritmo constante de forma indefinida."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "En un proyecto: (1) el progreso se reporta por horas trabajadas; (2) la gerencia exige un único punto de contacto y hay jerarquías rígidas; (3) los mismos errores se repiten en cada iteración y no se documentan; (4) el equipo dice «en ágil no documentamos». ¿Qué principio incumple cada situación y qué error de interpretación aparece en (4)?",
+   "narracion_enunciado": "En un proyecto: uno, el progreso se reporta por horas trabajadas. Dos, la gerencia exige un único punto de contacto y hay jerarquías rígidas. Tres, los mismos errores se repiten en cada iteración y no se documentan. Cuatro, el equipo dice: en ágil no documentamos. Qué principio incumple cada situación y qué error de interpretación aparece en la cuatro.",
+   "solucion": [
+    "(1) Incumple **software funcionando como medida de progreso**",
+    "(2) Incumple **equipos autoorganizados**",
+    "(3) Incumple **reflexión periódica para mejorar**",
+    "(4) Es **sobrecompensación** del valor software sobre documentación",
+    "Se valora más el software, pero **también** se documenta lo necesario"
+   ],
+   "narracion_solucion": [
+    "Uno incumple el principio de software funcionando como medida de progreso. Dos incumple los equipos autoorganizados. Tres incumple la reflexión periódica para mejorar. Y cuatro es una sobrecompensación del valor de software sobre documentación: se valora más el software, pero también se documenta lo necesario."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 valores**: individuos · software · cliente · cambio (sobre procesos, documentación, contrato, plan)",
+    "Errores: **sobrecompensación** y **minimización**",
+    "**12 principios** + indicadores de incumplimiento",
+    "Progreso = **software funcionando**",
+    "Ágil = **mentalidad** que se manifiesta en prácticas"
+   ],
+   "narracion": [
+    "Para llevar al examen: los cuatro valores priorizan individuos, software, cliente y cambio sobre procesos, documentación, contrato y plan. Los valores se malinterpretan por sobrecompensación o minimización. Los doce principios tienen indicadores que muestran cuándo no se siguen. El progreso se mide con software funcionando. Y ágil es una mentalidad que se manifiesta en prácticas."
+   ]
+  }
+ ]
+}

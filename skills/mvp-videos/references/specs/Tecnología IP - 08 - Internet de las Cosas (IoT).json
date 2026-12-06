@@ -1,0 +1,217 @@
+{
+ "curso": "Tecnología IP",
+ "tema": "Internet de las Cosas (IoT)",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Tecnología IP",
+   "titulo": "Internet de las ==Cosas (IoT)==",
+   "subtitulo": "Arquitectura · tecnologías de acceso · MQTT y CoAP · retos",
+   "narracion": [
+    "Repaso de tecnología I P. Tema ocho: Internet de las Cosas, I o T. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Arquitectura básica de IoT",
+   "nodos": [
+    {
+     "titulo": "Dispositivos",
+     "texto": "Sensores y actuadores"
+    },
+    {
+     "titulo": "Gateway",
+     "texto": "Traduce protocolos y agrega"
+    },
+    {
+     "titulo": "Red",
+     "texto": "Wi-Fi, celular, LPWAN"
+    },
+    {
+     "titulo": "Nube",
+     "texto": "Almacena y analiza"
+    },
+    {
+     "titulo": "Aplicación",
+     "texto": "Paneles y decisiones"
+    }
+   ],
+   "pie": "Sensor: mide (temperatura, humedad) · Actuador: actúa (válvula, relé, motor)",
+   "narracion": [
+    "La arquitectura básica de I o T: los dispositivos, con sensores y actuadores; el gateway, que traduce protocolos y agrega datos; la red, que puede ser Wi Fi, celular o L P W A N; la nube, que almacena y analiza; y la aplicación, con paneles y decisiones. El sensor mide, por ejemplo temperatura o humedad; el actuador actúa, por ejemplo una válvula, un relé o un motor."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tecnologías de comunicación comunes",
+   "columnas": [
+    "Tecnología",
+    "Alcance",
+    "Velocidad",
+    "Consumo"
+   ],
+   "filas": [
+    [
+     "**Wi-Fi**",
+     "~100 m",
+     "Alta (Mbps)",
+     "Alto"
+    ],
+    [
+     "**BLE**",
+     "10–100 m",
+     "1–2 Mbps",
+     "**Muy bajo**"
+    ],
+    [
+     "**Zigbee**",
+     "10–100 m (**malla**)",
+     "250 kbps",
+     "**Bajo**"
+    ],
+    [
+     "**LoRaWAN**",
+     "**2–15 km**",
+     "0,3–50 kbps",
+     "**Muy bajo**"
+    ],
+    [
+     "**NB-IoT**",
+     "Cobertura **celular**",
+     "Decenas de kbps",
+     "**Bajo**"
+    ]
+   ],
+   "nota": "LPWAN (LoRaWAN, NB-IoT): largo alcance, baja velocidad, baterías de años. Usos: Wi-Fi cámaras · BLE wearables · Zigbee domótica · LoRaWAN agricultura · NB-IoT medidores",
+   "narracion": [
+    "Wi Fi: alcance de unos cien metros, velocidad alta, consumo alto; sirve para cámaras y domótica con corriente. B L E, Bluetooth de bajo consumo: de diez a cien metros, uno a dos megabits, consumo muy bajo; para dispositivos vestibles y balizas. Zigbee, basado en ochocientos dos punto quince punto cuatro: topología de malla, doscientos cincuenta kilobits, consumo bajo; para iluminación y sensores en casa. LoRaWAN: alcance de kilómetros, de cero coma tres a cincuenta kilobits, consumo muy bajo; para agricultura y ciudades inteligentes. Y N B I o T: cobertura celular, espectro licenciado, consumo bajo; para medidores y rastreo. L P W A N significa largo alcance, baja velocidad y baterías de años."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Protocolos de aplicación ligeros",
+   "a": {
+    "tag": "MQTT (publish/subscribe)",
+    "color": "verde",
+    "items": [
+     "Usa un **broker** central; los clientes **publican** y se **suscriben** a **temas (topics)**",
+     "Corre sobre **TCP**: puerto **1883** (**8883** con TLS)",
+     "**QoS 0, 1 y 2** (a lo sumo una vez, al menos una, exactamente una)",
+     "Cabecera mínima de **2 bytes**; ideal para redes inestables"
+    ]
+   },
+   "b": {
+    "tag": "CoAP (Constrained Application Protocol)",
+    "items": [
+     "Modelo **cliente/servidor** tipo **REST** (GET, POST, PUT, DELETE)",
+     "Corre sobre **UDP**: puerto **5683**",
+     "Pensado para **dispositivos muy limitados**",
+     "Soporta **observación** de recursos y **multicast**"
+    ]
+   },
+   "narracion": [
+    "MQTT usa un broker central: los clientes publican y se suscriben a temas. Corre sobre TCP, puerto mil ochocientos ochenta y tres, u ocho mil ochocientos ochenta y tres con T L S. Tiene tres niveles de calidad de servicio: cero, a lo sumo una vez; uno, al menos una vez; y dos, exactamente una vez. Su cabecera mínima es de dos bytes; es ideal para redes inestables.",
+    "CoAP usa un modelo cliente servidor tipo REST, con GET, POST, PUT y DELETE. Corre sobre U D P, puerto cinco mil seiscientos ochenta y tres. Está pensado para dispositivos muy limitados, y soporta observación de recursos y multicast."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Retos de IoT",
+   "columnas": [
+    "Reto",
+    "Problema",
+    "Mitigación"
+   ],
+   "filas": [
+    [
+     "**Seguridad**",
+     "Contraseñas por defecto, firmware sin parches, tráfico sin cifrar",
+     "**TLS**, credenciales únicas, **actualizaciones OTA**, **segmentación** (VLAN)"
+    ],
+    [
+     "**Energía**",
+     "Baterías limitadas",
+     "**Modo de reposo**, **ciclo de trabajo bajo**, LPWAN"
+    ],
+    [
+     "**Escalabilidad**",
+     "Miles o millones de dispositivos",
+     "**Brokers** y plataformas en la **nube**, IPv6"
+    ],
+    [
+     "**Interoperabilidad**",
+     "Múltiples fabricantes y protocolos",
+     "**Estándares** abiertos y **gateways**"
+    ]
+   ],
+   "nota": "Proyecto del curso: integración de IoT a un sistema de gestión de recursos",
+   "narracion": [
+    "Retos de I o T. Seguridad: contraseñas por defecto, firmware sin parches y tráfico sin cifrar; se mitiga con T L S, credenciales únicas, actualizaciones O T A y segmentación. Energía: baterías limitadas; se mitiga con modo de reposo, ciclo de trabajo bajo y L P W A N. Escalabilidad: miles o millones de dispositivos; con brokers y plataformas en la nube, e I P v seis. E interoperabilidad: múltiples fabricantes; con estándares abiertos y gateways. El proyecto del curso integra I o T a un sistema de gestión de recursos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En MQTT, los mensajes se intercambian a través de:",
+   "opciones": [
+    "Un broker, mediante publicación y suscripción a temas",
+    "Una conexión directa punto a punto",
+    "Un servidor DNS",
+    "Un router sin estado"
+   ],
+   "correcta": "a",
+   "explicacion": "El broker recibe lo publicado y lo reparte a los suscriptores.",
+   "explicacion_voz": "El broker recibe lo publicado y lo reparte a los suscriptores."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para sensores agrícolas dispersos en 5 km, con batería y pocos datos, conviene:",
+   "opciones": [
+    "Wi-Fi",
+    "Ethernet",
+    "Bluetooth clásico",
+    "LoRaWAN"
+   ],
+   "correcta": "d",
+   "explicacion": "LoRaWAN: largo alcance, bajo consumo y baja velocidad.",
+   "explicacion_voz": "LoRaWAN: largo alcance, bajo consumo y baja velocidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "CoAP se caracteriza por usar:",
+   "opciones": [
+    "TCP y publicación/suscripción",
+    "UDP y un modelo tipo REST",
+    "ICMP",
+    "SMTP"
+   ],
+   "correcta": "b",
+   "explicacion": "CoAP corre sobre UDP, puerto 5683, con GET/POST/PUT/DELETE.",
+   "explicacion_voz": "CoAP corre sobre U D P, puerto cinco mil seiscientos ochenta y tres."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una finca instala sensores de humedad que envían 100 bytes cada 10 minutos; cada sensor tiene una batería de 2 000 mAh y consume en promedio 0,1 mA. (1) ¿Cuántos mensajes al día? (2) ¿Cuántos bytes al día? (3) ¿Cuánto dura la batería? (4) ¿Qué tecnología de red y qué protocolo sugiere? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una finca instala sensores de humedad que envían cien bytes cada diez minutos; cada sensor tiene una batería de dos mil miliamperios hora y consume en promedio cero coma uno miliamperios. Uno: cuántos mensajes al día. Dos: cuántos bytes al día. Tres: cuánto dura la batería. Cuatro: qué tecnología de red y qué protocolo sugiere. Resuelve.",
+   "solucion": [
+    "(1) **24 × 6 = 144 mensajes** al día",
+    "(2) **144 × 100 = 14 400 bytes** (≈ 14 KB) al día",
+    "(3) **2 000 mAh ÷ 0,1 mA = 20 000 h ≈ 833 días ≈ 2,3 años**",
+    "(4) **LoRaWAN** (largo alcance, bajo consumo) y **MQTT** (ligero, pub/sub)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: veinticuatro por seis, ciento cuarenta y cuatro mensajes al día. Dos: ciento cuarenta y cuatro por cien, catorce mil cuatrocientos bytes al día, unos catorce kilobytes. Tres: dos mil entre cero coma uno son veinte mil horas, unos ochocientos treinta y tres días, o dos coma tres años. Y cuatro: LoRaWAN, por su largo alcance y bajo consumo, y MQTT, por ser ligero y de publicación suscripción."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Arquitectura:** dispositivos → gateway → red → nube → aplicación",
+    "**Tecnologías:** Wi-Fi, BLE, Zigbee, **LoRaWAN**, **NB-IoT** (LPWAN: largo alcance, bajo consumo)",
+    "**MQTT** (TCP, pub/sub, broker, QoS 0/1/2) · **CoAP** (UDP, tipo REST)",
+    "**Retos:** seguridad, energía, escalabilidad e interoperabilidad"
+   ],
+   "narracion": [
+    "Para llevar al examen. La arquitectura es dispositivos, gateway, red, nube y aplicación. Las tecnologías son Wi Fi, B L E, Zigbee, LoRaWAN y N B I o T; las L P W A N dan largo alcance y bajo consumo. MQTT usa TCP con publicación y suscripción, broker y calidad de servicio cero, uno y dos; CoAP usa U D P con modelo tipo REST. Y los retos son seguridad, energía, escalabilidad e interoperabilidad."
+   ]
+  }
+ ]
+}

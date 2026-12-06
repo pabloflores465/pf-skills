@@ -1,0 +1,187 @@
+{
+ "curso": "Sistemas informáticos en tiempo real",
+ "tema": "Recursos compartidos: exclusión mutua, semáforos, mutex y monitores",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas informáticos en tiempo real",
+   "titulo": "Recursos compartidos: ==exclusión mutua==",
+   "subtitulo": "Sección crítica · semáforos · mutex · monitores",
+   "narracion": [
+    "Repaso de sistemas informáticos en tiempo real. Tema seis: recursos compartidos, exclusión mutua, semáforos, mutex y monitores. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Sección crítica y condición de carrera",
+   "items": [
+    "**Recurso compartido:** variable, buffer o periférico usado por **varias tareas**",
+    "**Sección crítica:** código que accede a ese recurso",
+    "**Condición de carrera:** el resultado **depende del orden** de ejecución",
+    "**Exclusión mutua:** solo **una tarea a la vez** en la sección crítica"
+   ],
+   "narracion": [
+    "Un recurso compartido es una variable, un buffer o un periférico usado por varias tareas. La sección crítica es el código que accede a él. Hay condición de carrera cuando el resultado depende del orden de ejecución. Y la exclusión mutua garantiza que solo una tarea a la vez esté en la sección crítica."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Ejemplo de condición de carrera: contador++",
+   "pasos": [
+    {
+     "titulo": "1. Tarea A lee contador = 5",
+     "texto": ""
+    },
+    {
+     "titulo": "2. Llega una interrupción y entra B",
+     "texto": ""
+    },
+    {
+     "titulo": "3. B lee 5, suma 1 y escribe 6",
+     "texto": ""
+    },
+    {
+     "titulo": "4. A retoma, suma 1 sobre su 5 y escribe 6",
+     "texto": ""
+    },
+    {
+     "titulo": "Resultado: 6 en vez de 7",
+     "texto": "Se perdió una actualización"
+    }
+   ],
+   "narracion": [
+    "Ejemplo con contador más más. La tarea A lee cinco. Llega una interrupción y entra B. B lee cinco, suma uno y escribe seis. A retoma, suma uno sobre su cinco y escribe seis. El resultado es seis en vez de siete: se perdió una actualización."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Semáforos",
+   "a": {
+    "tag": "Binario",
+    "color": "verde",
+    "items": [
+     "Valor **0 o 1**",
+     "Protege un **único recurso**",
+     "Puede liberarlo **otra tarea** distinta a la que lo tomó"
+    ]
+   },
+   "b": {
+    "tag": "Contador",
+    "items": [
+     "Valor **0 a N**",
+     "Controla **N recursos idénticos**",
+     "Ejemplo: **pool de 3 buffers**"
+    ]
+   },
+   "narracion": [
+    "El semáforo binario toma valor cero o uno y protege un único recurso. Puede liberarlo otra tarea distinta a la que lo tomó.",
+    "El semáforo contador toma valores de cero a N y controla N recursos idénticos, por ejemplo un pool de tres buffers."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Operaciones y mecanismos",
+   "columnas": [
+    "Mecanismo",
+    "Cómo funciona",
+    "Nota"
+   ],
+   "filas": [
+    [
+     "**wait / P**",
+     "Si el valor > 0, lo **decrementa**; si es 0, la tarea se **bloquea**",
+     "Pedir el recurso"
+    ],
+    [
+     "**signal / V**",
+     "**Incrementa** el valor y despierta a una tarea en espera",
+     "Liberar el recurso"
+    ],
+    [
+     "**Mutex**",
+     "Tiene **dueño**: solo quien lo toma lo libera",
+     "Para **exclusión mutua**"
+    ],
+    [
+     "**Monitor**",
+     "Encapsula **datos + procedimientos** con acceso exclusivo",
+     "Más seguro y ordenado"
+    ],
+    [
+     "**Deshabilitar interrupciones**",
+     "Nada interrumpe la sección crítica",
+     "Solo para secciones **muy cortas**"
+    ]
+   ],
+   "nota": "Semáforo = señalización · Mutex = exclusión con dueño",
+   "narracion": [
+    "Wait, o P, decrementa el valor si es mayor que cero; si es cero, la tarea se bloquea. Signal, o V, incrementa el valor y despierta a una tarea en espera. El mutex tiene dueño: solo quien lo toma lo libera, y sirve para exclusión mutua. El monitor encapsula datos y procedimientos con acceso exclusivo. Y deshabilitar interrupciones sirve solo para secciones muy cortas, porque aumenta la latencia. Resumen: semáforo es señalización; mutex es exclusión con dueño."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La condición de carrera ocurre cuando:",
+   "opciones": [
+    "Dos tareas tienen distinta prioridad",
+    "El resultado depende del orden de ejecución sobre un recurso compartido",
+    "El quantum es muy largo",
+    "Una tarea termina antes de su deadline"
+   ],
+   "correcta": "b",
+   "explicacion": "El acceso sin protección hace que el orden altere el resultado.",
+   "explicacion_voz": "El acceso sin protección hace que el orden altere el resultado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué diferencia a un mutex de un semáforo binario?",
+   "opciones": [
+    "El mutex tiene dueño: solo quien lo toma lo libera",
+    "El mutex cuenta hasta N",
+    "El mutex no bloquea tareas",
+    "El mutex solo existe en hardware"
+   ],
+   "correcta": "a",
+   "explicacion": "La propiedad del dueño es la diferencia clave.",
+   "explicacion_voz": "La propiedad del dueño es la diferencia clave."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para controlar 3 buffers idénticos se usa:",
+   "opciones": [
+    "Un mutex",
+    "Un semáforo binario",
+    "Deshabilitar interrupciones",
+    "Un semáforo contador inicializado en 3"
+   ],
+   "correcta": "d",
+   "explicacion": "El contador lleva la cuenta de los recursos libres.",
+   "explicacion_voz": "El semáforo contador lleva la cuenta de los recursos libres."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Dos tareas incrementan una variable global «ventas» y a veces se pierden registros. (1) ¿Qué problema ocurre? (2) ¿Qué mecanismo usaría y cómo? (3) ¿Cuándo bastaría deshabilitar interrupciones? (4) ¿Qué semáforo para un pool de 5 conexiones? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Dos tareas incrementan una variable global llamada ventas y a veces se pierden registros. Uno: qué problema ocurre. Dos: qué mecanismo usarías y cómo. Tres: cuándo bastaría deshabilitar interrupciones. Cuatro: qué semáforo usarías para un pool de cinco conexiones. Resuelve.",
+   "solucion": [
+    "(1) **Condición de carrera** en una **sección crítica** sin proteger",
+    "(2) **Mutex**: tomarlo antes del incremento y **liberarlo** después",
+    "(3) Si la sección es **muy corta** y no hay otro recurso involucrado",
+    "(4) **Semáforo contador** inicializado en **5**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: una condición de carrera en una sección crítica sin proteger. Dos: un mutex; se toma antes del incremento y se libera después. Tres: bastaría deshabilitar interrupciones si la sección es muy corta. Y cuatro: un semáforo contador inicializado en cinco."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Sección crítica** + **exclusión mutua** evitan condiciones de carrera",
+    "**Semáforo:** binario (0/1) o contador (0..N); **wait/P** y **signal/V**",
+    "**Mutex:** tiene **dueño**; el semáforo sirve para **señalizar**",
+    "**Monitor:** datos + procedimientos con acceso exclusivo",
+    "Deshabilitar interrupciones: **solo secciones muy cortas**"
+   ],
+   "narracion": [
+    "Para llevar al examen. La sección crítica y la exclusión mutua evitan condiciones de carrera. El semáforo puede ser binario o contador, con wait y signal. El mutex tiene dueño, y el semáforo sirve para señalizar. El monitor encapsula datos y procedimientos con acceso exclusivo. Y deshabilitar interrupciones solo es válido en secciones muy cortas."
+   ]
+  }
+ ]
+}

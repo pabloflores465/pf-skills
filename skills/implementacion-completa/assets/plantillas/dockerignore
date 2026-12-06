@@ -1,0 +1,21 @@
+# Se copia como .dockerignore en cada contexto de build (raíz, backend/, frontend/…).
+# Evita subir al build lo del host: en Windows, node_modules o .venv del host rompen el build
+# (rutas largas, binarios de otra plataforma) y lo vuelven lento.
+.git
+**/node_modules
+**/dist
+**/.venv
+**/venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/coverage
+.env
+.env.*
+!.env.example
+**/.DS_Store
+**/Thumbs.db
+respaldos
+backups
+business-case
+docs/capturas

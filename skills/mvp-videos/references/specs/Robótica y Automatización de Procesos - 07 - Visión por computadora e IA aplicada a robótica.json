@@ -1,0 +1,229 @@
+{
+ "curso": "Robótica y Automatización de Procesos",
+ "tema": "Visión por computadora e IA aplicada a robótica",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robótica · Tema 7",
+   "titulo": "Visión por computadora e IA aplicada a robótica",
+   "subtitulo": "OpenCV, detección de objetos, redes neuronales y Q-learning",
+   "narracion": [
+    "En este video vemos los fundamentos del procesamiento de imágenes con OpenCV, un pipeline de detección de objetos, y la inteligencia artificial aplicada a robótica: aprendizaje supervisado, redes neuronales y Q learning."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Procesamiento de imágenes",
+   "columnas": [
+    "Etapa",
+    "Técnica",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Filtrado",
+     "Promedio, Gaussiano, mediana",
+     "Reduce el ruido"
+    ],
+    [
+     "Bordes",
+     "Sobel, Canny",
+     "Contornos de los objetos"
+    ],
+    [
+     "Segmentación",
+     "Umbral, color HSV, Otsu",
+     "Separa objeto y fondo"
+    ],
+    [
+     "Características",
+     "Esquinas (Harris), ORB, SIFT",
+     "Puntos para reconocer y seguir"
+    ]
+   ],
+   "nota": "Una imagen es una matriz de píxeles; los filtros son convoluciones con un núcleo",
+   "narracion": [
+    "Una imagen es una matriz de píxeles, y los filtros son convoluciones con un núcleo. El filtrado reduce el ruido, con promedio, gaussiano o mediana. Los bordes se detectan con Sobel o Canny. La segmentación separa el objeto del fondo con umbrales, color en H S V u Otsu. Y las características, como esquinas de Harris, O R B o S I F T, dan puntos para reconocer y seguir objetos."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Pipeline de detección de objetos con OpenCV",
+   "pasos": [
+    {
+     "titulo": "Capturar el cuadro de la cámara",
+     "texto": ""
+    },
+    {
+     "titulo": "Preprocesar: gris + desenfoque",
+     "texto": ""
+    },
+    {
+     "titulo": "Segmentar: umbral o bordes (Canny)",
+     "texto": ""
+    },
+    {
+     "titulo": "Hallar contornos y filtrar por área",
+     "texto": ""
+    },
+    {
+     "titulo": "Dibujar caja y enviar la posición al control",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El pipeline sencillo de detección con OpenCV captura un cuadro de la cámara, lo preprocesa a escala de grises con desenfoque, lo segmenta con umbral o con bordes de Canny, halla contornos y filtra por área, y finalmente dibuja una caja y envía la posición del objeto al sistema de control."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: filtro de promedio 3×3",
+   "columnas": [
+    "Vecindad de píxeles",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "10  20  30 / 40  50  60 / 70  80  90",
+     "(10+20+…+90) / 9",
+     "Nuevo píxel central = 50"
+    ],
+    [
+     "Núcleo de promedio",
+     "Cada peso = 1/9",
+     "Suaviza la imagen"
+    ],
+    [
+     "Núcleo de Sobel (horizontal)",
+     "[−1 0 1; −2 0 2; −1 0 1]",
+     "Resalta bordes verticales"
+    ]
+   ],
+   "nota": "Convolución: se desliza el núcleo sobre toda la imagen",
+   "narracion": [
+    "Con una vecindad tres por tres con valores de diez a noventa, el filtro de promedio calcula la suma entre nueve y da cincuenta como nuevo píxel central. Cada peso del núcleo es un noveno, y suaviza la imagen. El núcleo de Sobel horizontal tiene menos uno, cero y uno, con dobles pesos al centro, y resalta bordes verticales. La convolución desliza el núcleo sobre toda la imagen."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Aprendizaje automático",
+   "a": {
+    "tag": "Supervisado",
+    "color": "verde",
+    "items": [
+     "Datos **con etiquetas**",
+     "Aprende entrada → salida",
+     "Ej.: **clasificar** objetos, regresión",
+     "Redes neuronales (CNN)"
+    ]
+   },
+   "b": {
+    "tag": "No supervisado",
+    "color": "rojo",
+    "items": [
+     "Datos **sin etiquetas**",
+     "Busca **estructura**",
+     "Ej.: **agrupamiento** (k-means), reducción de dimensión",
+     "Útil para explorar datos de sensores"
+    ]
+   },
+   "narracion": [
+    "El aprendizaje supervisado usa datos con etiquetas y aprende la relación entre entrada y salida, por ejemplo para clasificar objetos, con redes neuronales convolucionales.",
+    "El no supervisado usa datos sin etiquetas y busca estructura, como el agrupamiento con k means. Es útil para explorar datos de sensores."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "IA en robótica: Q-learning (refuerzo)",
+   "formulas": [
+    {
+     "nombre": "Actualización de Q",
+     "expr": "Q(s,a) ← Q(s,a) + α·[ r + γ·max Q(s′,a′) − Q(s,a) ]",
+     "nota": "α: tasa de aprendizaje · γ: factor de descuento · r: recompensa"
+    },
+    {
+     "nombre": "Ejemplo numérico",
+     "expr": "Q = 0.5 + 0.1·[1 + 0.9·2 − 0.5] = 0.73",
+     "nota": "α = 0.1, γ = 0.9, r = 1, max Q′ = 2"
+    },
+    {
+     "nombre": "Frameworks",
+     "expr": "TensorFlow · PyTorch · scikit-learn · OpenCV",
+     "nota": "Aplicaciones: navegación autónoma, control inteligente, reconocimiento de patrones"
+    }
+   ],
+   "narracion": [
+    "En Q learning, el valor Q de un estado y acción se actualiza sumando alfa por la recompensa más gamma por el mejor Q siguiente, menos el Q actual. Con alfa de cero punto uno, gamma de cero punto nueve, recompensa uno y mejor Q siguiente dos, Q pasa de cero punto cinco a cero punto setenta y tres. Se implementa con frameworks como TensorFlow y PyTorch, y sirve para navegación autónoma, control inteligente y reconocimiento de patrones."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué técnica detecta bordes en una imagen?",
+   "opciones": [
+    "Promedio",
+    "Sobel",
+    "Umbral binario",
+    "Histograma de color"
+   ],
+   "correcta": "b",
+   "explicacion": "Sobel (y Canny) detectan bordes.",
+   "explicacion_voz": "Sobel (y Canny) detectan bordes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Q-learning es un ejemplo de aprendizaje:",
+   "opciones": [
+    "Supervisado",
+    "No supervisado",
+    "Por clustering",
+    "Por refuerzo"
+   ],
+   "correcta": "d",
+   "explicacion": "Aprende de recompensas por interacción con el entorno.",
+   "explicacion_voz": "Aprende de recompensas por interacción con el entorno."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "OpenCV es:",
+   "opciones": [
+    "Una biblioteca de visión por computadora",
+    "Un tipo de sensor",
+    "Un controlador PLC",
+    "Un protocolo industrial"
+   ],
+   "correcta": "a",
+   "explicacion": "OpenCV es la biblioteca de visión por computadora más usada.",
+   "explicacion_voz": "OpenCV es la biblioteca de visión por computadora más usada."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un robot clasificador debe detectar piezas rojas en una banda y moverse hacia ellas. Describe un pipeline con OpenCV y calcula la actualización de Q-learning con Q = 1.0, α = 0.2, γ = 0.8, r = 2 y max Q′ = 3.",
+   "narracion_enunciado": "Un robot clasificador debe detectar piezas rojas en una banda y moverse hacia ellas. Describe un pipeline con OpenCV y calcula la actualización de Q learning con Q igual a uno, alfa cero punto dos, gamma cero punto ocho, recompensa dos y mejor Q siguiente tres.",
+   "solucion": [
+    "Capturar cuadro → convertir a **HSV** y desenfocar",
+    "**Segmentar rojo** con umbral de color (inRange)",
+    "Hallar **contornos**, filtrar por área, calcular el **centroide**",
+    "Enviar el centroide al **control** para orientar el robot",
+    "**Q = 1.0 + 0.2·[2 + 0.8·3 − 1.0] = 1.0 + 0.2·3.4 = 1.68**"
+   ],
+   "narracion_solucion": [
+    "Se captura el cuadro, se convierte a H S V y se desenfoca. Se segmenta el rojo con un umbral de color, se hallan los contornos, se filtra por área y se calcula el centroide, que se envía al control para orientar el robot. Para Q learning: dos más cero punto ocho por tres es cuatro punto cuatro, menos uno es tres punto cuatro, por cero punto dos es cero punto sesenta y ocho, y Q pasa a uno punto sesenta y ocho."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Imagen = **matriz**; filtros = **convolución**",
+    "**Sobel/Canny** bordes · **umbral/HSV** segmentación",
+    "Pipeline: **capturar → preprocesar → segmentar → contornos**",
+    "**Supervisado** (etiquetas) vs **no supervisado**",
+    "**Q-learning**: refuerzo con **Q ← Q + α[r + γ·maxQ′ − Q]**"
+   ],
+   "narracion": [
+    "Para llevar al examen: una imagen es una matriz y los filtros son convoluciones. Sobel y Canny detectan bordes, y el umbral o el color H S V segmentan. El pipeline es capturar, preprocesar, segmentar y hallar contornos. El aprendizaje supervisado usa etiquetas y el no supervisado no. Y Q learning es aprendizaje por refuerzo con la regla de actualización de Q."
+   ]
+  }
+ ]
+}

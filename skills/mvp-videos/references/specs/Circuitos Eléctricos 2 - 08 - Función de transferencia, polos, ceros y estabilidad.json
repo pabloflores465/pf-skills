@@ -1,0 +1,229 @@
+{
+ "curso": "Circuitos Eléctricos 2",
+ "tema": "Función de transferencia, polos, ceros y estabilidad",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos 2 · Tema 8",
+   "titulo": "Función de transferencia, polos, ceros y estabilidad",
+   "subtitulo": "Cómo la ubicación de los polos define la respuesta",
+   "narracion": [
+    "En este video vemos la función de transferencia, cómo se obtienen sus polos y ceros, y cómo la ubicación de los polos determina la estabilidad del sistema."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Función de transferencia",
+   "formulas": [
+    {
+     "nombre": "Definición",
+     "expr": "H(s) = Y(s) / X(s)",
+     "nota": "Salida entre entrada, con condiciones iniciales en cero"
+    },
+    {
+     "nombre": "Forma general",
+     "expr": "H(s) = N(s) / D(s) = K (s − z₁)(s − z₂)… / (s − p₁)(s − p₂)…",
+     "nota": "z = ceros · p = polos"
+    },
+    {
+     "nombre": "Respuesta al impulso",
+     "expr": "h(t) = L⁻¹{ H(s) }",
+     "nota": "Con entrada δ(t): Y(s) = H(s)"
+    }
+   ],
+   "narracion": [
+    "La función de transferencia es la salida entre la entrada en el dominio s, con condiciones iniciales cero. Se escribe como un numerador entre un denominador. Las raíces del numerador son los ceros y las del denominador son los polos. Y la respuesta al impulso es la transformada inversa de H de s."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Polos y ceros",
+   "a": {
+    "tag": "Ceros",
+    "color": "verde",
+    "items": [
+     "Raíces del **numerador N(s)**",
+     "Hacen **H(s) = 0**",
+     "Moldean la respuesta",
+     "No definen la estabilidad"
+    ]
+   },
+   "b": {
+    "tag": "Polos",
+    "color": "rojo",
+    "items": [
+     "Raíces del **denominador D(s)**",
+     "Hacen **H(s) → ∞**",
+     "Definen **la respuesta libre**",
+     "Determinan la **estabilidad**"
+    ]
+   },
+   "narracion": [
+    "Los ceros son las raíces del numerador: hacen que H de s sea cero. Moldean la respuesta pero no definen la estabilidad.",
+    "Los polos son las raíces del denominador: hacen que H de s tienda a infinito. Definen la respuesta libre y determinan la estabilidad. El orden del sistema es el grado del denominador."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Respuesta libre según el polo",
+   "columnas": [
+    "Polo",
+    "Respuesta en el tiempo",
+    "Comportamiento"
+   ],
+   "filas": [
+    [
+     "Real negativo (−a)",
+     "e^(−at)",
+     "Decae"
+    ],
+    [
+     "Complejo (−σ ± jω)",
+     "e^(−σt) cos(ωt + φ)",
+     "Oscila y decae"
+    ],
+    [
+     "Origen (0)",
+     "Constante",
+     "Marginal"
+    ],
+    [
+     "Imaginario (± jω)",
+     "Senoidal",
+     "Oscila sin decaer"
+    ],
+    [
+     "Semiplano derecho (+a)",
+     "e^(+at)",
+     "Crece: inestable"
+    ]
+   ],
+   "nota": "Un polo en el semiplano derecho basta para inestabilidad",
+   "narracion": [
+    "Un polo real negativo da una exponencial que decae. Un par complejo con parte real negativa da una oscilación que decae. Un polo en el origen da una constante, y un par imaginario puro una oscilación sostenida: ambos son marginales. Un polo en el semiplano derecho da una exponencial creciente: el sistema es inestable. Con uno solo basta."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Criterio de estabilidad",
+   "columnas": [
+    "Tipo de sistema",
+    "Polos"
+   ],
+   "filas": [
+    [
+     "Estable (estrictamente)",
+     "Todos en el semiplano izquierdo (Re < 0)"
+    ],
+    [
+     "Marginalmente estable",
+     "Simples sobre el eje jω; ninguno en el derecho"
+    ],
+    [
+     "Inestable",
+     "Algún polo en el semiplano derecho, o polos repetidos en jω"
+    ]
+   ],
+   "nota": "Estable: la respuesta al impulso tiende a cero con t → ∞",
+   "narracion": [
+    "Un sistema es estable si todos sus polos están en el semiplano izquierdo. Es marginalmente estable si tiene polos simples sobre el eje j omega y ninguno en el derecho. Y es inestable si algún polo está en el semiplano derecho, o si hay polos repetidos sobre el eje imaginario. Estable significa que la respuesta al impulso tiende a cero."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Cómo analizar H(s)",
+   "pasos": [
+    {
+     "titulo": "Factorizar numerador y denominador",
+     "texto": ""
+    },
+    {
+     "titulo": "Raíces del numerador = ceros",
+     "texto": ""
+    },
+    {
+     "titulo": "Raíces del denominador = polos",
+     "texto": ""
+    },
+    {
+     "titulo": "Orden = grado del denominador",
+     "texto": ""
+    },
+    {
+     "titulo": "Ubicar los polos: ¿están en Re < 0?",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Primero se factorizan numerador y denominador. Las raíces del numerador son los ceros y las del denominador son los polos. El orden es el grado del denominador. Y finalmente se ubican los polos: si todos tienen parte real negativa, el sistema es estable."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Los polos de H(s) son las raíces de:",
+   "opciones": [
+    "El numerador",
+    "La derivada",
+    "El denominador",
+    "La entrada"
+   ],
+   "correcta": "c",
+   "explicacion": "Los polos son las raíces del denominador D(s).",
+   "explicacion_voz": "Los polos son las raíces del denominador D(s)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un sistema es estable si todos sus polos están:",
+   "opciones": [
+    "En el semiplano izquierdo",
+    "En el semiplano derecho",
+    "En el origen",
+    "Repetidos sobre jω"
+   ],
+   "correcta": "a",
+   "explicacion": "Estabilidad exige Re(p) < 0 para todos los polos.",
+   "explicacion_voz": "Estabilidad exige Re(p) < 0 para todos los polos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "H(s) = (s + 2) / [(s + 1)(s − 3)] es:",
+   "opciones": [
+    "Estable",
+    "Marginalmente estable",
+    "Críticamente amortiguado",
+    "Inestable"
+   ],
+   "correcta": "d",
+   "explicacion": "Tiene un polo en s = +3, en el semiplano derecho.",
+   "explicacion_voz": "Tiene un polo en s = +3, en el semiplano derecho."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Dada H(s) = 10(s + 3) / [(s + 1)(s² + 2s + 5)], determina el orden, los ceros, los polos, la estabilidad y la ganancia en DC H(0).",
+   "narracion_enunciado": "Dada H de s igual a diez por s más tres, entre s más uno por s cuadrado más dos s más cinco, determina el orden, los ceros, los polos, la estabilidad y la ganancia en corriente directa.",
+   "solucion": [
+    "**Orden 3** (grado del denominador: 1 + 2)",
+    "**Cero**: s = −3",
+    "**Polos**: s = −1 y s² + 2s + 5 = 0 → **s = −1 ± 2j**",
+    "Todos con **Re = −1 < 0** → **sistema estable**",
+    "**H(0) = 10 · 3 / (1 · 5) = 6**"
+   ],
+   "narracion_solucion": [
+    "El orden es tres, el grado del denominador. El cero es s igual a menos tres. Los polos son s igual a menos uno, y las raíces de s cuadrado más dos s más cinco, que son menos uno más o menos dos j. Todos tienen parte real menos uno, negativa, así que el sistema es estable. Y la ganancia en corriente directa es diez por tres, entre uno por cinco: seis."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**H(s) = Y/X** = N(s)/D(s)",
+    "**Ceros**: raíces de N · **Polos**: raíces de D",
+    "**Orden** = grado de D(s)",
+    "**Estable**: todos los polos con Re < 0",
+    "Polo en el **semiplano derecho** = inestable"
+   ],
+   "narracion": [
+    "Para llevar al examen: la función de transferencia es salida entre entrada, numerador entre denominador. Los ceros son las raíces del numerador y los polos las del denominador. El orden es el grado del denominador. Es estable si todos los polos tienen parte real negativa, y con un polo en el semiplano derecho es inestable."
+   ]
+  }
+ ]
+}

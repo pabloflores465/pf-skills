@@ -1,0 +1,202 @@
+{
+ "curso": "Factor Humano",
+ "tema": "Integración de personal: planeación, reclutamiento y selección",
+ "aviso": "Basado en el programa y en las lecturas del curso (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Factor Humano · Tema 3",
+   "titulo": "Integración de personal: planeación, reclutamiento y selección",
+   "subtitulo": "Del perfil del puesto a la entrevista y las 5 C del riesgo de talento",
+   "narracion": [
+    "En este video vemos el proceso de integración de personal: la planeación y el diseño del puesto, la diferencia entre reclutamiento y selección, soft skills y hard skills, la entrevista con el método S T A R, las nuevas formas de trabajo y las cinco C del marco de riesgo de talento."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Proceso de integración de personal",
+   "nodos": [
+    {
+     "titulo": "Planeación",
+     "texto": "Necesidades de personal"
+    },
+    {
+     "titulo": "Perfil",
+     "texto": "Diseño y descripción del puesto"
+    },
+    {
+     "titulo": "Reclutar",
+     "texto": "Atraer candidatos"
+    },
+    {
+     "titulo": "Seleccionar",
+     "texto": "Elegir con pruebas y entrevista"
+    },
+    {
+     "titulo": "Inducción",
+     "texto": "Incorporar y adaptar"
+    }
+   ],
+   "pie": "Después siguen la evaluación y la capacitación",
+   "narracion": [
+    "El proceso de integración de personal empieza con la planeación de las necesidades de personal. Luego se diseña el puesto y se prepara el perfil y la descripción. Después se recluta, atrayendo candidatos; se selecciona, eligiendo con pruebas y entrevista; y se hace la inducción, para incorporar y adaptar a la persona. Después siguen la evaluación y la capacitación."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Reclutamiento vs selección",
+   "a": {
+    "tag": "Reclutamiento",
+    "color": "verde",
+    "items": [
+     "**Atraer** candidatos a la empresa",
+     "Fuentes **internas o externas**",
+     "Incluye el reclutamiento **en línea**",
+     "Resultado: un **grupo** de candidatos"
+    ]
+   },
+   "b": {
+    "tag": "Selección",
+    "color": "rojo",
+    "items": [
+     "**Elegir** a quién contratar",
+     "Pruebas y **entrevista de empleo**",
+     "Compara candidatos con el **perfil**",
+     "Resultado: la **persona** seleccionada"
+    ]
+   },
+   "narracion": [
+    "El reclutamiento consiste en atraer candidatos a la empresa, con fuentes internas o externas, incluido el reclutamiento en línea. Su resultado es un grupo de candidatos.",
+    "La selección consiste en elegir a quién contratar, con pruebas y entrevista de empleo, comparando a los candidatos con el perfil. Su resultado es la persona seleccionada."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Soft skills vs hard skills y entrevista STAR",
+   "a": {
+    "tag": "Habilidades",
+    "color": "verde",
+    "items": [
+     "**Hard skills**: técnicas y medibles (programar, configurar redes)",
+     "**Soft skills**: interpersonales (comunicación, liderazgo, trabajo en equipo)",
+     "Ambas pesan en la selección"
+    ]
+   },
+   "b": {
+    "tag": "Método STAR (entrevista)",
+    "color": "rojo",
+    "items": [
+     "**S**ituación: el contexto",
+     "**T**area: el reto o responsabilidad",
+     "**A**cción: qué hizo la persona",
+     "**R**esultado: qué logró"
+    ]
+   },
+   "narracion": [
+    "Las hard skills son habilidades técnicas y medibles, como programar o configurar redes. Las soft skills son interpersonales, como comunicación, liderazgo y trabajo en equipo. Ambas pesan en la selección.",
+    "El método S T A R estructura las respuestas en la entrevista: situación, el contexto; tarea, el reto o responsabilidad; acción, lo que hizo la persona; y resultado, lo que logró."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Las 5 C del marco de riesgo de talento",
+   "columnas": [
+    "C",
+    "Pregunta clave"
+   ],
+   "filas": [
+    [
+     "**Capacidades** de la fuerza de trabajo",
+     "¿Qué capacidades se necesitan para los nuevos objetivos?"
+    ],
+    [
+     "**Costo**",
+     "¿Cuánto cuesta el cambio sin perder continuidad del negocio?"
+    ],
+    [
+     "**Conectividad**",
+     "¿Cómo se mantiene conectados y motivados a los equipos?"
+    ],
+    [
+     "**Capacidad requerida**",
+     "¿Se cuenta con la capacidad para la nueva realidad?"
+    ],
+    [
+     "**Cumplimiento**",
+     "¿Qué implicaciones legales y regulatorias hay?"
+    ]
+   ],
+   "nota": "Marco adaptado por KPMG para evaluar el riesgo de talento (contexto COVID-19 y nuevas formas de trabajo)",
+   "narracion": [
+    "Las cinco C del marco de riesgo de talento. Capacidades de la fuerza de trabajo: qué capacidades se necesitan para los nuevos objetivos. Costo: cuánto cuesta el cambio sin perder la continuidad del negocio. Conectividad: cómo se mantiene conectados y motivados a los equipos. Capacidad requerida: si se cuenta con la capacidad para la nueva realidad. Y cumplimiento: las implicaciones legales y regulatorias."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Atraer candidatos a la empresa es:",
+   "opciones": [
+    "Selección",
+    "Inducción",
+    "Reclutamiento",
+    "Evaluación"
+   ],
+   "correcta": "c",
+   "explicacion": "Reclutar atrae; seleccionar elige.",
+   "explicacion_voz": "Reclutar atrae; seleccionar elige."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el método STAR, la «R» significa:",
+   "opciones": [
+    "Reclutamiento",
+    "Resultado",
+    "Riesgo",
+    "Requisito"
+   ],
+   "correcta": "b",
+   "explicacion": "Situación, Tarea, Acción y Resultado.",
+   "explicacion_voz": "Situación, Tarea, Acción y Resultado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La comunicación y el liderazgo son ejemplos de:",
+   "opciones": [
+    "Soft skills",
+    "Hard skills",
+    "Costos",
+    "Cumplimiento"
+   ],
+   "correcta": "a",
+   "explicacion": "Son habilidades interpersonales.",
+   "explicacion_voz": "Son habilidades interpersonales."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa de telecomunicaciones necesita un ingeniero de redes para trabajo híbrido. (a) ¿Qué pasos de planeación y diseño del puesto siguen? (b) Da una hard skill y una soft skill para el perfil. (c) Plantea una pregunta de entrevista con método STAR. (d) ¿Qué C del marco de talento revisa si el puesto puede hacerse remoto?",
+   "narracion_enunciado": "Una empresa de telecomunicaciones necesita un ingeniero de redes para trabajo híbrido. Qué pasos de planeación y diseño del puesto siguen. Da una hard skill y una soft skill para el perfil. Plantea una pregunta de entrevista con método S T A R. Y qué C del marco de talento revisa si el puesto puede hacerse remoto.",
+   "solucion": [
+    "Planear la **necesidad**, diseñar el **puesto** y redactar **perfil y descripción**",
+    "Hard skill: **configuración de redes**; soft skill: **comunicación** con clientes",
+    "STAR: «Cuéntame de una **situación** en que una red falló: ¿qué **tarea** tenías, qué **acción** tomaste y qué **resultado** lograste?»",
+    "Remoto: **Conectividad** (mantener conectado al equipo) y **Capacidad** de la fuerza de trabajo",
+    "Luego: **reclutar** (incluso en línea) y **seleccionar** con entrevista virtual"
+   ],
+   "narracion_solucion": [
+    "Se planea la necesidad, se diseña el puesto y se redacta el perfil y la descripción. Una hard skill: configuración de redes; una soft skill: comunicación con clientes. Una pregunta S T A R: cuéntame de una situación en que una red falló, qué tarea tenías, qué acción tomaste y qué resultado lograste. Para el trabajo remoto se revisa la conectividad y la capacidad de la fuerza de trabajo. Luego se recluta, incluso en línea, y se selecciona con entrevista virtual."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Proceso: **planear → perfil → reclutar → seleccionar → inducir**",
+    "**Reclutar** = atraer · **seleccionar** = elegir",
+    "**Hard** (técnicas) vs **soft** (interpersonales)",
+    "**STAR**: Situación, Tarea, Acción, Resultado",
+    "**5 C**: capacidades, costo, conectividad, capacidad requerida, cumplimiento"
+   ],
+   "narracion": [
+    "Para llevar al examen: el proceso va de planear a perfil, reclutar, seleccionar e inducir. Reclutar es atraer y seleccionar es elegir. Las hard skills son técnicas y las soft skills son interpersonales. S T A R es situación, tarea, acción y resultado. Y las cinco C son capacidades, costo, conectividad, capacidad requerida y cumplimiento."
+   ]
+  }
+ ]
+}

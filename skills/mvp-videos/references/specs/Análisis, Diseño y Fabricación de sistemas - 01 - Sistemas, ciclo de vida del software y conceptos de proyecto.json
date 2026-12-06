@@ -1,0 +1,154 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Sistemas, ciclo de vida del software y conceptos de proyecto",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "Sistemas, ==ciclo de vida== del software y proyectos",
+      "subtitulo": "Fases, tradicional contra ágil, interesados y retrospective · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: qué es un sistema, el ciclo de vida del software, la diferencia entre el enfoque tradicional y el ágil, qué es un proyecto, los interesados y la retrospective. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "¿Qué es un sistema?",
+      "items": [
+        "RAE: conjunto de cosas relacionadas entre sí **ordenadamente** que contribuyen a un objeto",
+        "**Sistema informático** = hardware + software + personas",
+        "**Hardware:** componentes electrónicos · **Software:** programas y procedimientos · **Personas:** usuarios finales"
+      ],
+      "pie": "La caricatura de clase: lo que el cliente explicó casi nunca es lo que realmente necesitaba.",
+      "narracion": [
+        "Según la Real Academia, un sistema es un conjunto de cosas que, relacionadas entre sí ordenadamente, contribuyen a determinado objeto.",
+        "Un sistema informático es un conjunto de hardware, software y personas. El hardware son los componentes electrónicos, el software son los programas y los procedimientos para usarlos, y las personas son los usuarios finales.",
+        "Recuerda la caricatura de clase: lo que el cliente explicó casi nunca es lo que realmente necesitaba. Por eso se analiza antes de construir."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Ciclo de desarrollo de software (ISO/IEC 12207): 6 procesos",
+      "columnas": ["Proceso", "Qué se hace", "Output"],
+      "filas": [
+        ["1 · Análisis", "Requerimientos, factibilidad, riesgos y calidad", "Documentación de requerimientos"],
+        ["2 · Diseño", "Estructura interna y arquitectura", "Diagramas y documentación técnica"],
+        ["3 · Implementación", "Se desarrolla y se integra el código", "Código y documentación técnica"],
+        ["4 · Integración", "Se combinan los componentes en el producto final", "Partes del producto integradas"],
+        ["5 · Pruebas", "Validar que no falle y cumpla la calidad", "Producto probado e informes"],
+        ["6 · Entrega", "Entrega final, con aceptación del cliente", "Producto en producción"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "El ciclo de desarrollo de software tiene seis procesos bien delimitados, y la norma I S O I E C doce mil doscientos siete busca estandarizar su calidad.",
+        "El análisis es el paso inicial: se toman los requerimientos, y se hace el análisis de factibilidad, de riesgos y de calidad. Su resultado es la documentación. En el diseño, los arquitectos definen la estructura interna y la arquitectura, y producen diagramas.",
+        "En la implementación se desarrolla el código. En la integración se combinan los componentes en el producto final. En las pruebas se valida que no falle y que cumpla la calidad definida en el análisis. Y en la entrega se sale a producción, con la aceptación del cliente."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Enfoque tradicional contra enfoque ágil",
+      "a": {"tag": "Tradicional · Waterfall", "titulo": "Fases secuenciales", "items": ["Una fase termina para que empiece la siguiente", "Todo se planifica al inicio", "El cliente ve el producto al final", "Cambiar un requerimiento es costoso"]},
+      "b": {"tag": "Ágil", "color": "verde", "titulo": "Iterativo e incremental", "items": ["Entregas cortas y frecuentes", "El cliente participa durante todo el proyecto", "Se adapta a los cambios"]},
+      "pie": "Ambos recorren las mismas actividades; cambia cómo y cuándo se repiten.",
+      "narracion": [
+        "En el enfoque tradicional, o waterfall, las fases son secuenciales: una termina para que empiece la siguiente. Todo se planifica al inicio, el cliente ve el producto al final, y cambiar un requerimiento es costoso.",
+        "En el enfoque ágil el desarrollo es iterativo e incremental: hay entregas cortas y frecuentes, el cliente participa durante todo el proyecto, y el equipo se adapta a los cambios. Ambos recorren las mismas actividades; cambia cómo y cuándo se repiten."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "¿Qué es un proyecto?",
+      "columnas": ["Fuente", "Un proyecto es…"],
+      "filas": [
+        ["PMBOK", "Un esfuerzo temporal para crear un producto, servicio o resultado único"],
+        ["ICB (IPMA)", "Una operación limitada en tiempo y costo para realizar entregables definidos"],
+        ["PRINCE2", "Una organización temporal creada para entregar productos basados en un caso de negocio"]
+      ],
+      "nota": "Lo que tienen en común: es **temporal** y entrega un resultado **único**.",
+      "revelar_filas": true,
+      "narracion": [
+        "Un proyecto, según el P M B O K, es un esfuerzo temporal que se lleva a cabo para crear un producto, servicio o resultado único.",
+        "Según el I C B, de I P M A, es una operación limitada en tiempo y costo para realizar entregables definidos. Y según PRINCE dos, es una organización temporal creada para entregar productos basados en un caso de negocio. Lo común es que es temporal y entrega un resultado único."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Interesados: matriz poder / interés",
+      "columnas": ["Poder / Interés", "Interés bajo", "Interés alto"],
+      "filas": [
+        ["Poder alto", "Mantener satisfecho", "Gestionar de cerca"],
+        ["Poder bajo", "Monitorear", "Mantener informado"]
+      ],
+      "nota": "**Interesado:** quien puede afectar, verse afectado o sentirse afectado por una decisión, actividad o resultado del proyecto.",
+      "narracion": [
+        "Un interesado, o stakeholder, es un individuo, grupo u organización que puede afectar, verse afectado o sentirse afectado por una decisión, actividad o resultado del proyecto.",
+        "Se registran todos y se priorizan con la matriz de poder e interés. Alto poder y alto interés: se gestiona de cerca. Alto poder y bajo interés: se mantiene satisfecho. Bajo poder y alto interés: se mantiene informado. Y bajo poder y bajo interés: solo se monitorea."
+      ]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "Retrospective: aprender del equipo",
+      "items": [
+        "**Qué cosas funcionaron bien**",
+        "**Qué hay que mejorar**",
+        "**Qué se aprendió**",
+        "**Problemas** surgidos o que pueden impedir el avance"
+      ],
+      "pie": "Resultado: acciones de mejora, mejores prácticas, acuerdos del equipo e impedimentos a escalar.",
+      "narracion": [
+        "La retrospective es una reunión para mejorar la productividad y la calidad del producto, la motivación del equipo y la interacción entre sus miembros. El equipo analiza qué cosas funcionaron bien, qué hay que mejorar, qué se aprendió, y qué problemas surgieron o pueden impedir el avance.",
+        "Como resultado se obtienen acciones de mejora, mejores prácticas, acuerdos del equipo, e impedimentos que deben escalarse."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un equipo entrega todo de una sola vez al final y, si el cliente cambia un requerimiento, rehacerlo es muy costoso. ¿Qué enfoque describe?",
+      "opciones": ["Ágil e incremental", "Prototipado evolutivo", "Retrospective", "Tradicional (waterfall)"],
+      "correcta": "d",
+      "explicacion": "Fases secuenciales y entrega al final: enfoque tradicional (waterfall).",
+      "explicacion_voz": "Las fases secuenciales y la entrega única al final describen el enfoque tradicional, o waterfall. El ágil entrega de forma corta y frecuente."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "La gerente general decide el presupuesto pero casi no se involucra; el jefe de bodega está muy involucrado pero no decide. ¿Cómo los clasifica la matriz?",
+      "pregunta_voz": "La gerente general decide el presupuesto pero casi no se involucra; el jefe de bodega está muy involucrado pero no decide. ¿Cómo los clasifica la matriz de poder e interés?",
+      "opciones": ["Gerente: mantener satisfecha · Bodega: mantener informado", "Gerente: gestionar de cerca · Bodega: monitorear", "Ambos: gestionar de cerca", "Ambos: monitorear"],
+      "correcta": "a",
+      "explicacion": "Poder alto e interés bajo = mantener satisfecho. Poder bajo e interés alto = mantener informado.",
+      "explicacion_voz": "Poder alto con interés bajo se mantiene satisfecho, y poder bajo con interés alto se mantiene informado."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Ya se combinaron los módulos en el producto final y ahora se ejecutan casos para validar que no falle y cumpla la calidad definida. ¿En qué proceso está?",
+      "pregunta_voz": "Ya se combinaron los módulos en el producto final y ahora se ejecutan casos para validar que no falle y cumpla la calidad definida en el análisis. ¿En qué proceso del ciclo está el equipo?",
+      "opciones": ["Diseño", "Integración", "Pruebas", "Entrega"],
+      "correcta": "c",
+      "explicacion": "Validar que no falle y cumpla la calidad definida en el análisis es el proceso de pruebas.",
+      "explicacion_voz": "Evaluar el desempeño para validar que no falle y que cumpla los estándares definidos en el análisis es el proceso de pruebas. La integración ya terminó."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una universidad pide un sistema de inscripción. El director solo dijo «lo quiero rápido»; el equipo programó sin reunirse con nadie más y, al entregar, coordinación rechazó el sistema: no contempla los cursos de verano ni el pago en línea. ==Diagnostique qué falló y cómo evitarlo.==",
+      "narracion_enunciado": "Caso aplicado. Una universidad pide un sistema de inscripción. El director solo dijo, lo quiero rápido. El equipo programó sin reunirse con nadie más, y al entregar, coordinación rechazó el sistema, porque no contempla los cursos de verano ni el pago en línea. Diagnostica qué falló y cómo evitarlo.",
+      "solucion": [
+        "Falló el **análisis**: no se recolectaron requerimientos con los interesados",
+        "Identificar a los interesados y priorizarlos con la **matriz poder/interés**",
+        "Documentar cada requerimiento: interesado, descripción, categoría, prioridad y **criterio de aceptación**",
+        "Entregas **ágiles** cortas, para que el cliente valide antes del final",
+        "Cerrar cada iteración con una **retrospective** y acciones de mejora"
+      ],
+      "narracion_solucion": "Propuesta. Falló el análisis: no se recolectaron los requerimientos con los interesados. Hay que identificar a coordinación, estudiantes y tesorería, y priorizarlos con la matriz de poder e interés. Cada requerimiento debe documentarse con su interesado, descripción, categoría, prioridad y criterio de aceptación. Conviene trabajar con entregas ágiles cortas, para que el cliente valide antes del final. Y cerrar cada iteración con una retrospective, con acciones de mejora."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Sistema informático** = hardware + software + personas",
+        "**Ciclo (ISO/IEC 12207):** análisis → diseño → implementación → integración → pruebas → entrega",
+        "**Tradicional** = secuencial · **ágil** = iterativo e incremental",
+        "**Proyecto:** esfuerzo **temporal** con resultado **único** · interesados: matriz poder/interés",
+        "**Retrospective:** qué funcionó, qué mejorar, qué se aprendió, impedimentos"
+      ],
+      "narracion": ["Para llevar al examen: un sistema informático es hardware, software y personas. El ciclo de desarrollo tiene seis procesos: análisis, diseño, implementación, integración, pruebas y entrega. El enfoque tradicional es secuencial, y el ágil es iterativo e incremental. Un proyecto es un esfuerzo temporal con un resultado único, y los interesados se priorizan con la matriz de poder e interés. Y la retrospective revisa qué funcionó, qué mejorar, qué se aprendió y qué impedimentos hay. ¡Éxito en tu privado!"]
+    }
+  ]
+}

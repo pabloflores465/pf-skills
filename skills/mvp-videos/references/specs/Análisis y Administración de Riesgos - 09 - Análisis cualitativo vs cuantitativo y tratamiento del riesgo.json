@@ -1,0 +1,183 @@
+{
+ "curso": "Análisis y Administración de Riesgos",
+ "tema": "Análisis cualitativo vs cuantitativo y tratamiento del riesgo",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Riesgos · Tema 9",
+   "titulo": "Análisis cualitativo vs cuantitativo y tratamiento del riesgo",
+   "subtitulo": "SLE, ARO, ALE y las cuatro respuestas al riesgo",
+   "narracion": [
+    "En este video comparamos el análisis cualitativo con el cuantitativo, calculamos la pérdida anual esperada, y vemos las cuatro formas de tratar un riesgo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Cualitativo vs cuantitativo",
+   "a": {
+    "tag": "Cualitativo",
+    "color": "verde",
+    "items": [
+     "Usa **abstracción** y estimaciones",
+     "Escalas: **alto, medio, bajo**",
+     "Rápido y barato",
+     "Subjetivo"
+    ]
+   },
+   "b": {
+    "tag": "Cuantitativo",
+    "color": "rojo",
+    "items": [
+     "Usa **números y probabilidades**",
+     "Resultado en **dinero**",
+     "Requiere más datos y software",
+     "Permite **costo-beneficio**"
+    ]
+   },
+   "narracion": [
+    "El análisis cualitativo usa abstracción y estimaciones, con escalas de alto, medio y bajo. Es rápido y barato, pero subjetivo.",
+    "El cuantitativo usa números y probabilidades, expresa el resultado en dinero, requiere más datos y software, y permite un análisis costo-beneficio."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Análisis cuantitativo",
+   "formulas": [
+    {
+     "nombre": "Pérdida por incidente (SLE)",
+     "expr": "SLE = Valor del activo × Factor de exposición",
+     "nota": "Factor de exposición: % del activo que se pierde"
+    },
+    {
+     "nombre": "Pérdida anual esperada (ALE)",
+     "expr": "ALE = SLE × ARO",
+     "nota": "ARO = tasa anual de ocurrencia"
+    },
+    {
+     "nombre": "Valor de una protección",
+     "expr": "ALE antes − ALE después − costo anual",
+     "nota": "Si es positivo, vale la pena"
+    }
+   ],
+   "narracion": [
+    "La pérdida por incidente, S L E, es el valor del activo por el factor de exposición, el porcentaje que se pierde. La pérdida anual esperada, A L E, es el S L E por la tasa anual de ocurrencia, A R O. Y el valor de una protección es el A L E antes, menos el A L E después, menos el costo anual de la protección. Si es positivo, vale la pena."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tratamiento del riesgo",
+   "columnas": [
+    "Respuesta",
+    "Idea",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "Reducción",
+     "Aplicar controles para bajar el riesgo",
+     "Cifrado, antivirus"
+    ],
+    [
+     "Asignación",
+     "Transferir la pérdida a un tercero",
+     "Seguro"
+    ],
+    [
+     "Evitación",
+     "Cambiar el paradigma y no exponerse",
+     "Dejar la actividad riesgosa"
+    ],
+    [
+     "Aceptación",
+     "Asumir el riesgo si es poco probable",
+     "Riesgo bajo"
+    ]
+   ],
+   "nota": "El riesgo residual nunca llega a cero",
+   "narracion": [
+    "La reducción aplica controles para bajar el riesgo, como cifrado o antivirus. La asignación transfiere la pérdida a un tercero, como una aseguradora, y nos permite enfocarnos en los riesgos que sí podemos defender. La evitación cambia el paradigma para no exponerse. Y la aceptación asume el riesgo cuando la probabilidad es baja. El riesgo residual nunca llega a cero."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Costos y auditorías",
+   "items": [
+    "El costo se mide en **dinero**, ligado a **KPIs**",
+    "Las **auditorías internas** ayudan a descubrir el ALE antes",
+    "Otros costos: **operaciones normales**, asignación de recursos",
+    "Recursos desperdiciados por **cambios**",
+    "Costo de la **protección**, como el cifrado"
+   ],
+   "narracion": [
+    "El costo se mide en dinero y se liga a indicadores clave, los K P I. Las auditorías internas ayudan a descubrir el A L E antes de aplicar una protección. También cuentan los costos de operaciones normales, la asignación de recursos, los recursos que se desperdician por cambios, y el costo de la protección, como el cifrado."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La fórmula ALE = SLE × ARO calcula:",
+   "opciones": [
+    "La probabilidad",
+    "La pérdida anual esperada",
+    "El costo del seguro",
+    "El factor de exposición"
+   ],
+   "correcta": "b",
+   "explicacion": "El A L E es la pérdida anual esperada.",
+   "explicacion_voz": "El A L E es la pérdida anual esperada."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Contratar un seguro para transferir la pérdida potencial es:",
+   "opciones": [
+    "Reducción",
+    "Aceptación",
+    "Asignación",
+    "Evitación"
+   ],
+   "correcta": "c",
+   "explicacion": "Transferir a un tercero es asignación.",
+   "explicacion_voz": "Transferir a un tercero es asignación."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El análisis que usa estimaciones con escalas alto, medio y bajo es:",
+   "opciones": [
+    "Cuantitativo",
+    "Probabilístico",
+    "Financiero",
+    "Cualitativo"
+   ],
+   "correcta": "d",
+   "explicacion": "Es el análisis cualitativo.",
+   "explicacion_voz": "Es el análisis cualitativo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un servidor vale Q100,000. Si falla se pierde el 40% de su valor, y falla en promedio una vez cada dos años. Una protección cuesta Q8,000 al año y baja la ocurrencia a una vez cada diez años. ¿Conviene la protección?",
+   "narracion_enunciado": "Un servidor vale cien mil quetzales. Si falla se pierde el cuarenta por ciento de su valor, y falla en promedio una vez cada dos años. Una protección cuesta ocho mil quetzales al año y baja la ocurrencia a una vez cada diez años. ¿Conviene la protección?",
+   "solucion": [
+    "**SLE** = 100,000 × 0.40 = **Q40,000**",
+    "**ALE antes** = 40,000 × 0.5 = **Q20,000**",
+    "**ALE después** = 40,000 × 0.1 = **Q4,000**",
+    "Valor = 20,000 − 4,000 − 8,000 = **Q8,000**",
+    "Positivo: **sí conviene** la protección"
+   ],
+   "narracion_solucion": [
+    "El S L E es cien mil por cero punto cuatro, cuarenta mil quetzales. El A L E antes es cuarenta mil por cero punto cinco, veinte mil. El A L E después es cuarenta mil por cero punto uno, cuatro mil. El valor de la protección es veinte mil, menos cuatro mil, menos ocho mil: ocho mil quetzales. Es positivo, así que sí conviene."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Cualitativo**: estimación; **cuantitativo**: dinero",
+    "**SLE** = valor × factor de exposición",
+    "**ALE** = SLE × ARO",
+    "Reducción, asignación, evitación, aceptación",
+    "Protección vale si **ALE antes − después − costo > 0**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el análisis cualitativo estima y el cuantitativo usa dinero. El S L E es el valor por el factor de exposición, y el A L E es el S L E por el A R O. Las respuestas al riesgo son reducción, asignación, evitación y aceptación. Y una protección vale la pena si el A L E antes menos el A L E después menos su costo es positivo."
+   ]
+  }
+ ]
+}

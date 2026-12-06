@@ -1,0 +1,140 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Clasificación y documentación de requerimientos + mapas mentales",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "Clasificar y ==documentar== requerimientos",
+      "subtitulo": "Usuario y sistema · funcionales y no funcionales · documento de requisitos · mapas mentales",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: clasificación y documentación de requerimientos, y mapas mentales. Veremos requerimientos de usuario y de sistema, funcionales y no funcionales, el documento de requisitos y cómo apoyarse en un mapa mental. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Requerimientos de usuario contra requerimientos de sistema",
+      "a": {"tag": "De usuario", "titulo": "Qué espera el usuario", "items": ["Declaraciones en lenguaje natural, tablas y diagramas", "Cualquier usuario los entiende", "Incluyen las restricciones operacionales"]},
+      "b": {"tag": "De sistema", "color": "verde", "titulo": "Especificación detallada", "items": ["Más detalle: funciones, servicios y restricciones", "Son la base para diseñar el sistema", "Pueden incorporarse al contrato", "Se dividen en funcionales y no funcionales"]},
+      "narracion": [
+        "Los requerimientos se clasifican, primero, en requerimientos de usuario y de sistema. Los de usuario son declaraciones, en lenguaje natural, tablas y diagramas, de los servicios que se espera del sistema y de las restricciones bajo las cuales debe funcionar. Los entiende cualquier usuario.",
+        "Los de sistema son especificaciones más detalladas, y son la base para diseñar el sistema. Pueden incorporarse al contrato, y se dividen en funcionales y no funcionales."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Funcionales contra no funcionales",
+      "a": {"tag": "Funcionales", "titulo": "Qué debe hacer el sistema", "items": ["Una interacción del sistema con su ambiente ante un estímulo", "También lo que NO debe hacer", "Independientes de la implementación"]},
+      "b": {"tag": "No funcionales", "color": "verde", "titulo": "Propiedades y restricciones", "items": ["Fiabilidad, tiempo de respuesta, almacenamiento", "Pueden ser **más críticos** que los funcionales", "Entre ellos hay conflictos frecuentes"]},
+      "pie": "Si no se cumplen los no funcionales, el sistema puede ser inútil. Ejemplo de conflicto: un robot espacial necesita pocos chips por el peso, pero chips de bajo consumo que pueden ser más.",
+      "narracion": [
+        "Los requerimientos funcionales describen lo que el sistema debe hacer ante determinado estímulo, e incluso lo que no debe hacer.",
+        "Los no funcionales definen propiedades y restricciones, como la fiabilidad, el tiempo de respuesta y el almacenamiento. Ojo: pueden ser más críticos que los funcionales, porque si no se cumplen, el sistema puede ser inútil.",
+        "Los conflictos entre ellos son comunes. En el ejemplo de clase, un robot espacial necesita pocos chips para reducir el peso, pero chips de bajo consumo, que pueden ser más numerosos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Clasificación de los requerimientos no funcionales",
+      "columnas": ["Tipo", "Se originan en", "Ejemplos"],
+      "filas": [
+        ["Del producto", "Cómo debe comportarse el producto final", "Usabilidad, eficiencia, rendimiento, espacio, fiabilidad, portabilidad"],
+        ["Organizacionales", "Políticas y procedimientos de la organización", "Estándares, metodología, entrega, implementación"],
+        ["Externos", "Factores ajenos al sistema y a su desarrollo", "Interoperabilidad, legales, privacidad, seguridad, éticos"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Los requerimientos no funcionales se clasifican en tres tipos. Los del producto especifican cómo debe comportarse el producto final: usabilidad, eficiencia, rendimiento, espacio, fiabilidad y portabilidad.",
+        "Los organizacionales son consecuencia de las políticas y procedimientos de la organización, como estándares, metodología y entrega. Y los externos surgen de factores ajenos al sistema y a su desarrollo: interoperabilidad, requisitos legales, privacidad y requisitos éticos."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Verificables y de dominio",
+      "a": {"tag": "No funcional verificable", "titulo": "De «fácil de usar» a una medida", "texto": "Objetivo: fácil de usar y con pocos errores. Verificable: tras 2 horas de entrenamiento, los controladores experimentados usan todas las funciones y los errores se reducen a la mitad."},
+      "b": {"tag": "De dominio", "color": "verde", "titulo": "Vienen del dominio de la aplicación", "texto": "Restricciones sobre requisitos existentes o cálculos específicos. Ejemplo: por privacidad, no se guardan los números de tarjetas de crédito. Si no se cumplen, el sistema puede no funcionar."},
+      "narracion": [
+        "Un problema de los no funcionales es que a veces son difíciles de verificar. Un objetivo como que el sistema sea fácil de usar se vuelve verificable con una medida: tras dos horas de entrenamiento, los controladores usan todas las funciones, y los errores se reducen a la mitad.",
+        "Los requerimientos de dominio se derivan del dominio de la aplicación. Por ejemplo, por privacidad, no se deben guardar los números de tarjetas de crédito. Si no se satisfacen, el sistema puede no funcionar."
+      ]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "El documento de requisitos",
+      "items": [
+        "Es la declaración **oficial** de lo que se requiere de los desarrolladores",
+        "Incluye los requisitos de **usuario** y la especificación de los de **sistema**",
+        "Dice **QUÉ** debe hacer el sistema, no **CÓMO**: no es un documento de diseño"
+      ],
+      "pie": "Estándar IEEE: introducción · índice · descripción general · requisitos específicos · apéndices.",
+      "narracion": [
+        "El documento de requisitos es la declaración oficial de lo que se requiere de los desarrolladores. Incluye tanto los requisitos de usuario como la especificación de los de sistema.",
+        "No es un documento de diseño: debe establecer qué debe hacer el sistema, no cómo hacerlo. El estándar I triple E define una estructura genérica: introducción, índice, descripción general, requisitos específicos y apéndices."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Mapa mental: ordenar las ideas del proyecto",
+      "nodos": [
+        {"titulo": "Idea central", "texto": "el concepto principal en el centro"},
+        {"titulo": "Ideas secundarias", "texto": "los temas, unidos por ramas con una palabra clave"},
+        {"titulo": "Subtemas", "texto": "tantas capas como hagan falta"}
+      ],
+      "pie": "Sirve para lluvias de ideas y para mapear un proyecto en sus fases iniciales. Herramientas: XMind, MindMeister, Lucidchart y OmniGraffle.",
+      "narracion": [
+        "Un mapa mental es una forma de tomar notas que captura ideas en un diagrama no lineal. Tiene una idea principal central, respaldada por ideas secundarias, y tantas capas de subtemas como hagan falta.",
+        "Las ramas conectan las ideas, y normalmente llevan una palabra clave que explica la conexión. Sirve para lluvias de ideas y para empezar a mapear un proyecto en sus fases iniciales. Se puede hacer con X Mind, Mind Meister, Lucidchart u Omni Graffle."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "«El sistema debe responder cualquier consulta en menos de 2 segundos con 500 usuarios concurrentes». ¿Qué tipo de requerimiento es?",
+      "pregunta_voz": "El sistema debe responder cualquier consulta en menos de dos segundos con quinientos usuarios concurrentes. ¿Qué tipo de requerimiento es?",
+      "opciones": ["No funcional del producto (rendimiento)", "Funcional", "No funcional organizacional", "De usuario, sin restricciones"],
+      "correcta": "a",
+      "explicacion": "Tiempo de respuesta bajo carga es una propiedad del producto: no funcional de rendimiento.",
+      "explicacion_voz": "El tiempo de respuesta bajo carga es una propiedad del producto terminado, así que es un requerimiento no funcional de rendimiento. Un funcional diría qué hace el sistema."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un requerimiento dice «el sistema debe ser fácil de usar». ¿Cómo se vuelve verificable?",
+      "opciones": ["Agregándole la palabra «muy»", "Dibujándolo en un diagrama", "Pasándolo a requerimiento funcional", "Con una medida: 2 h de entrenamiento y la mitad de errores"],
+      "opciones_voz": "a: agregándole la palabra muy. b: dibujándolo en un diagrama. c: pasándolo a requerimiento funcional. d: con una medida, dos horas de entrenamiento y la mitad de errores.",
+      "correcta": "d",
+      "explicacion": "Un no funcional verificable se expresa con una medida comprobable.",
+      "explicacion_voz": "Un requerimiento no funcional se vuelve verificable cuando se expresa con una medida comprobable, como el tiempo de entrenamiento y la reducción de errores."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un desarrollador propone incluir en el documento de requisitos el diagrama de clases y el motor de base de datos. ¿Es correcto?",
+      "opciones": ["Sí: el documento de requisitos es el de diseño", "No: dice QUÉ debe hacer el sistema, no CÓMO", "Sí, siempre que siga el estándar IEEE", "No: solo debe incluir no funcionales"],
+      "opciones_voz": "a: sí, el documento de requisitos es el de diseño. b: no, el documento dice qué debe hacer el sistema, no cómo. c: sí, siempre que siga el estándar I triple E. d: no, solo debe incluir requisitos no funcionales.",
+      "correcta": "b",
+      "explicacion": "El documento de requisitos no es de diseño: establece QUÉ, no CÓMO.",
+      "explicacion_voz": "El documento de requisitos establece qué debe hacer el sistema, no cómo hacerlo. El diagrama de clases y el motor de base de datos pertenecen al diseño."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una clínica pide un sistema de citas y recibe: (1) «los pacientes agendan citas por internet», (2) «el sistema debe ser rápido», (3) «no se guardan números de tarjeta», (4) «debe seguir la política de seguridad de la clínica». ==Clasifíquelos y vuelva verificable el (2).==",
+      "narracion_enunciado": "Caso aplicado. Una clínica pide un sistema de citas y recibe cuatro requisitos. Uno: los pacientes agendan citas por internet. Dos: el sistema debe ser rápido. Tres: no se guardan números de tarjeta. Cuatro: debe seguir la política de seguridad de la clínica. Clasifícalos y vuelve verificable el dos.",
+      "solucion": [
+        "(1) **Funcional**: lo que el sistema debe hacer",
+        "(2) **No funcional del producto** (rendimiento): así no es verificable",
+        "(3) Requisito de **dominio / externo** (privacidad): restringe qué se guarda",
+        "(4) **No funcional organizacional**: viene de las políticas de la clínica",
+        "Corregir (2): «con 50 usuarios simultáneos, cada búsqueda de citas responde en menos de 2 segundos»"
+      ],
+      "narracion_solucion": "Propuesta. El uno es funcional, porque dice lo que el sistema debe hacer. El dos es no funcional del producto, de rendimiento, y así no es verificable. El tres es un requisito de dominio, o externo, de privacidad, porque restringe qué se guarda. El cuatro es no funcional organizacional, porque viene de las políticas de la clínica. Para volver verificable el dos, se escribe con una medida: con cincuenta usuarios simultáneos, cada búsqueda de citas responde en menos de dos segundos."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Usuario:** lenguaje natural, lo entiende todo usuario · **Sistema:** detallado, base del diseño",
+        "**Funcionales:** qué hace · **No funcionales:** propiedades y restricciones, pueden ser más críticos",
+        "No funcionales: **producto**, **organizacionales** y **externos** · deben ser **verificables**",
+        "**Documento de requisitos:** QUÉ, no CÓMO · estructura IEEE",
+        "**Mapa mental:** idea central → temas → subtemas, con ramas y palabras clave"
+      ],
+      "narracion": ["Para llevar al examen: los requerimientos de usuario se escriben en lenguaje natural, y los de sistema son detallados y base del diseño. Los funcionales dicen qué hace el sistema, y los no funcionales son propiedades y restricciones, que pueden ser más críticos. Se clasifican en del producto, organizacionales y externos, y deben ser verificables. El documento de requisitos dice qué, no cómo, y sigue la estructura I triple E. Y el mapa mental ordena las ideas desde una idea central. ¡Éxito en tu privado!"]
+    }
+  ]
+}

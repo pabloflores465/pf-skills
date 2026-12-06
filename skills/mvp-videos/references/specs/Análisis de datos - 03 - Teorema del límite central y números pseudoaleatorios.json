@@ -1,0 +1,245 @@
+{
+ "curso": "Análisis de datos",
+ "tema": "Teorema del límite central y números pseudoaleatorios",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Análisis de datos · Tema 3",
+   "titulo": "Teorema del límite central y números pseudoaleatorios",
+   "subtitulo": "Por qué el promedio es normal y cómo se simula el azar",
+   "narracion": [
+    "En este video vemos el teorema del límite central y su utilidad en estadística, la ley de los grandes números, y cómo las computadoras simulan el azar con generadores pseudoaleatorios como el Mersenne Twister."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Teorema del límite central (TLC)",
+   "formulas": [
+    {
+     "nombre": "Enunciado",
+     "expr": "X₁, …, Xₙ i.i.d. con media μ y varianza σ²   →   X̄ ≈ N( μ, σ²/n )",
+     "nota": "Para n grande, sin importar la distribución original (con varianza finita)"
+    },
+    {
+     "nombre": "Error estándar de la media",
+     "expr": "EE = σ / √n",
+     "nota": "Cuadruplicar n reduce el error a la mitad"
+    },
+    {
+     "nombre": "Estandarización",
+     "expr": "Z = ( X̄ − μ ) / ( σ / √n )  ~  N(0, 1)",
+     "nota": "Regla práctica: n ≥ 30 (más si la distribución es muy asimétrica)"
+    }
+   ],
+   "narracion": [
+    "El teorema del límite central dice que si tomamos n variables independientes e idénticamente distribuidas, con media mu y varianza sigma cuadrado, el promedio es aproximadamente normal, con media mu y varianza sigma cuadrado entre n, para n grande y sin importar la distribución original, mientras tenga varianza finita. El error estándar de la media es sigma entre raíz de n: cuadruplicar n reduce el error a la mitad. Se estandariza con Z igual a X barra menos mu entre sigma sobre raíz de n. Como regla práctica, n mayor o igual a treinta."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ley de los grandes números y TLC",
+   "columnas": [
+    "",
+    "Ley de los grandes números",
+    "Teorema del límite central"
+   ],
+   "filas": [
+    [
+     "Dice que",
+     "X̄ₙ → μ cuando n → ∞",
+     "La distribución de X̄ₙ → normal"
+    ],
+    [
+     "Habla de",
+     "El valor al que converge el promedio",
+     "La forma y dispersión de la distribución del promedio"
+    ],
+    [
+     "Utilidad",
+     "Estimar la media con muchos datos",
+     "Intervalos de confianza y pruebas de hipótesis"
+    ]
+   ],
+   "nota": "LGN: el promedio se acerca a μ · TLC: cuánto y cómo se dispersa alrededor de μ",
+   "narracion": [
+    "La ley de los grandes números dice que el promedio converge a mu cuando n crece; habla del valor al que converge. El teorema del límite central dice que la distribución del promedio converge a una normal; habla de su forma y su dispersión. La primera sirve para estimar la media con muchos datos, y el segundo para construir intervalos de confianza y pruebas de hipótesis."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: media 50, desviación 20, muestra de 100",
+   "columnas": [
+    "Pregunta",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Error estándar",
+     "20 / √100",
+     "2"
+    ],
+    [
+     "Distribución de X̄",
+     "N(50, 2²)",
+     "media 50, desviación 2"
+    ],
+    [
+     "P(X̄ > 54)",
+     "z = (54 − 50)/2 = 2 → 1 − Φ(2)",
+     "≈ 0.0228"
+    ],
+    [
+     "Intervalo del 95 % para μ (con x̄ = 50)",
+     "50 ± 1.96·2",
+     "(46.08, 53.92)"
+    ],
+    [
+     "Dado de 6 caras: μ = 3.5, σ = 1.71, n = 50",
+     "EE = 1.71/√50",
+     "≈ 0.242"
+    ]
+   ],
+   "nota": "El promedio de 100 datos casi nunca se aleja más de 4 unidades (±2 EE) de la media",
+   "narracion": [
+    "Con una población de media cincuenta, desviación veinte y una muestra de cien, el error estándar es veinte entre raíz de cien: dos. La media muestral es aproximadamente normal con media cincuenta y desviación dos. La probabilidad de que supere cincuenta y cuatro es uno menos fi de dos, cerca de cero punto cero doscientos veintiocho. El intervalo del noventa y cinco por ciento es cincuenta más o menos uno punto noventa y seis por dos: de cuarenta y seis punto cero ocho a cincuenta y tres punto noventa y dos. Y para un dado de seis caras, con media tres punto cinco y desviación uno punto setenta y uno, con n igual a cincuenta, el error estándar es cerca de cero punto doscientos cuarenta y dos."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Números pseudoaleatorios",
+   "items": [
+    "Una computadora es **determinista**: genera secuencias que **parecen** aleatorias",
+    "Un **PRNG** parte de una **semilla** (seed): misma semilla → **misma secuencia**",
+    "**Periodo**: longitud antes de repetirse; debe ser enorme",
+    "Calidad: **uniformidad**, **independencia aparente**, pasa baterías de pruebas estadísticas",
+    "Reproducibilidad: fijar la semilla en experimentos y proyectos"
+   ],
+   "narracion": [
+    "Una computadora es determinista: genera secuencias que parecen aleatorias. Un generador de números pseudoaleatorios parte de una semilla: la misma semilla produce la misma secuencia. El periodo es la longitud antes de repetirse, y debe ser enorme. La calidad se mide por la uniformidad, la independencia aparente y que pase baterías de pruebas estadísticas. Y para la reproducibilidad, se fija la semilla en los experimentos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Generadores: congruencial lineal y Mersenne Twister",
+   "columnas": [
+    "Generador",
+    "Fórmula / idea",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "Congruencial lineal (LCG)",
+     "X_{n+1} = (a·Xₙ + c) mod m  ·  U = Xₙ/m",
+     "Simple y rápido; periodo ≤ m; patrones visibles"
+    ],
+    [
+     "Ejemplo LCG: a = 5, c = 3, m = 16, X₀ = 7",
+     "X₁ = 38 mod 16 = 6 · X₂ = 33 mod 16 = 1 · X₃ = 8 · X₄ = 43 mod 16 = 11",
+     "U₁ = 6/16 = 0.375"
+    ],
+    [
+     "Mersenne Twister (MT19937)",
+     "Estado de 624 palabras de 32 bits, recurrencia lineal y 'templado'",
+     "Periodo 2^19937 − 1; muy buena uniformidad; NO es criptográficamente seguro"
+    ]
+   ],
+   "nota": "Para criptografía se usan generadores seguros (CSPRNG), no Mersenne Twister",
+   "narracion": [
+    "El generador congruencial lineal calcula X siguiente como a por X n más c, módulo m, y la uniforme es X n entre m. Es simple y rápido, pero con periodo de a lo más m y patrones visibles. Por ejemplo, con a igual a cinco, c igual a tres, m igual a dieciséis y X cero igual a siete: X uno es treinta y ocho módulo dieciséis, seis; X dos es treinta y tres módulo dieciséis, uno; X tres es ocho; y X cuatro es cuarenta y tres módulo dieciséis, once. La primera uniforme es seis entre dieciséis, cero punto trescientos setenta y cinco. El Mersenne Twister, M T diecinueve mil novecientos treinta y siete, tiene un estado de seiscientas veinticuatro palabras de treinta y dos bits, periodo dos a la diecinueve mil novecientos treinta y siete menos uno y muy buena uniformidad, pero no es criptográficamente seguro."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "De uniformes a otras distribuciones",
+   "formulas": [
+    {
+     "nombre": "Transformada inversa",
+     "expr": "X = F⁻¹(U),  U ~ U(0,1)",
+     "nota": "Exponencial(λ): X = −ln(1 − U) / λ"
+    },
+    {
+     "nombre": "Ejemplo exponencial",
+     "expr": "λ = 2, U = 0.375  →  X = −ln(0.625) / 2 = 0.470 / 2 ≈ 0.235",
+     "nota": "Generar muchos X y su media ≈ 1/λ = 0.5 (ley de los grandes números)"
+    },
+    {
+     "nombre": "Box–Muller (normal)",
+     "expr": "Z = √(−2 ln U₁) · cos(2π U₂)   ~ N(0, 1)",
+     "nota": "Ej.: U₁ = 0.5, U₂ = 0 → Z = √(−2 ln 0.5) = √1.386 ≈ 1.177"
+    }
+   ],
+   "narracion": [
+    "A partir de uniformes se generan otras distribuciones. Con la transformada inversa, X es la inversa de la función acumulada evaluada en U. Para la exponencial, X es menos ln de uno menos U, entre lambda: con lambda dos y U de cero punto trescientos setenta y cinco, X es menos ln de cero punto seiscientos veinticinco entre dos, cerca de cero punto doscientos treinta y cinco. Si generamos muchos, su media se acerca a uno entre lambda, cero punto cinco, por la ley de los grandes números. Y con Box Muller, Z es la raíz de menos dos ln de U uno, por coseno de dos pi U dos, que es normal estándar."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El error estándar de la media de n datos con desviación σ es:",
+   "opciones": [
+    "σ · √n",
+    "σ / √n",
+    "σ / n",
+    "σ²"
+   ],
+   "correcta": "b",
+   "explicacion": "EE = σ/√n.",
+   "explicacion_voz": "EE = σ/√n."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El periodo del generador Mersenne Twister MT19937 es:",
+   "opciones": [
+    "2³²",
+    "10⁶",
+    "624",
+    "2^19937 − 1"
+   ],
+   "correcta": "d",
+   "explicacion": "Un periodo enorme: 2^19937 − 1.",
+   "explicacion_voz": "Un periodo enorme: 2^19937 − 1."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un generador pseudoaleatorio inicializado con la misma semilla:",
+   "opciones": [
+    "Produce siempre la misma secuencia",
+    "Produce una secuencia distinta cada vez",
+    "Se vuelve criptográficamente seguro",
+    "No tiene periodo"
+   ],
+   "correcta": "a",
+   "explicacion": "Es determinista: misma semilla, misma secuencia.",
+   "explicacion_voz": "Es determinista: misma semilla, misma secuencia."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Los tiempos de carga de una página tienen μ = 3 s y σ = 1.2 s (no normales). Se miden 64 cargas. (a) ¿Cuál es la distribución aproximada del promedio? (b) ¿P(X̄ > 3.3)? (c) Con un LCG a = 5, c = 3, m = 16 y X₀ = 7, da la 1.ª uniforme y su transformación exponencial con λ = 2.",
+   "narracion_enunciado": "Los tiempos de carga de una página tienen media de tres segundos y desviación de uno punto dos, y no son normales. Se miden sesenta y cuatro cargas. Cuál es la distribución aproximada del promedio. Cuál es la probabilidad de que el promedio supere tres punto tres. Y con un generador congruencial con a igual a cinco, c igual a tres, m igual a dieciséis y X cero igual a siete, da la primera uniforme y su transformación exponencial con lambda dos.",
+   "solucion": [
+    "**EE** = 1.2 / √64 = 1.2 / 8 = **0.15** → **X̄ ≈ N(3, 0.15²)** (TLC, n = 64 ≥ 30)",
+    "z = (3.3 − 3) / 0.15 = **2** → **P ≈ 1 − 0.9772 = 0.0228**",
+    "LCG: X₁ = (5·7 + 3) mod 16 = 38 mod 16 = **6** → **U₁ = 6/16 = 0.375**",
+    "Exponencial: X = −ln(1 − 0.375)/2 = −ln(0.625)/2 ≈ **0.235**",
+    "Sin importar la forma de los datos, **el promedio es ≈ normal**"
+   ],
+   "narracion_solucion": [
+    "El error estándar es uno punto dos entre ocho, cero punto quince, así que el promedio es aproximadamente normal con media tres y desviación cero punto quince, por el teorema del límite central, con n igual a sesenta y cuatro. Z es tres punto tres menos tres entre cero punto quince: dos, y la probabilidad es uno menos cero punto novecientos setenta y dos, cerca de cero punto cero doscientos veintiocho. Para el generador, X uno es cinco por siete más tres, treinta y ocho, módulo dieciséis, seis, así que la primera uniforme es seis entre dieciséis, cero punto trescientos setenta y cinco. La transformación exponencial es menos ln de cero punto seiscientos veinticinco entre dos, cerca de cero punto doscientos treinta y cinco. Sin importar la forma de los datos, el promedio es aproximadamente normal."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**TLC**: X̄ ≈ N(μ, σ²/n) · **EE = σ/√n**",
+    "**LGN**: X̄ → μ · TLC: forma de la distribución",
+    "**PRNG**: determinista, **semilla**, **periodo**",
+    "**LCG**: X_{n+1} = (aXₙ + c) mod m · **MT19937**: periodo 2^19937 − 1",
+    "**Transformada inversa**: X = F⁻¹(U); Box–Muller para normales"
+   ],
+   "narracion": [
+    "Para llevar al examen: el teorema del límite central dice que el promedio es aproximadamente normal, con error estándar sigma entre raíz de n. La ley de los grandes números dice que el promedio converge a mu. Un generador pseudoaleatorio es determinista, con semilla y periodo. El congruencial lineal usa a por X n más c módulo m, y el Mersenne Twister tiene periodo dos a la diecinueve mil novecientos treinta y siete menos uno. Y con la transformada inversa y Box Muller se obtienen otras distribuciones a partir de uniformes."
+   ]
+  }
+ ]
+}

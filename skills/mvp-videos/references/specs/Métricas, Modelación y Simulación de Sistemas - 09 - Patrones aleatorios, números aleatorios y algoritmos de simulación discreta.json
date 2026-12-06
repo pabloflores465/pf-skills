@@ -1,0 +1,212 @@
+{
+ "curso": "Métricas, Modelación y Simulación de Sistemas",
+ "tema": "Patrones aleatorios, números aleatorios y algoritmos de simulación discreta",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Métricas, Modelación y Simulación de Sistemas",
+   "titulo": "Patrones ==aleatorios== y simulación discreta",
+   "subtitulo": "Distribuciones · números pseudoaleatorios · transformada inversa · eventos discretos",
+   "narracion": [
+    "Repaso de métricas, modelación y simulación de sistemas. Tema nueve: patrones aleatorios, números aleatorios y algoritmos de simulación de eventos discretos. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Distribuciones de probabilidad más usadas",
+   "columnas": [
+    "Distribución",
+    "Tipo",
+    "Uso típico"
+   ],
+   "filas": [
+    [
+     "**Exponencial**",
+     "Continua",
+     "Tiempo **entre llegadas** o de servicio; parámetro **λ**; media **1/λ**"
+    ],
+    [
+     "**Normal**",
+     "Continua",
+     "Tiempos de proceso, errores de medida; **media μ** y **desviación σ**"
+    ],
+    [
+     "**Binomial**",
+     "Discreta",
+     "**Número de éxitos** en **n** ensayos independientes con probabilidad **p**"
+    ],
+    [
+     "**Poisson**",
+     "Discreta",
+     "**Número de llegadas** en un intervalo; parámetro **λ**"
+    ],
+    [
+     "**Geométrica**",
+     "Discreta",
+     "**Número de ensayos hasta el primer éxito**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "La exponencial es continua y modela el tiempo entre llegadas o de servicio; su media es uno entre lambda. La normal es continua y modela tiempos de proceso o errores, con media y desviación. La binomial es discreta y cuenta éxitos en n ensayos independientes. La Poisson es discreta y cuenta llegadas en un intervalo. Y la geométrica cuenta los ensayos hasta el primer éxito."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Identificar patrones en sistemas aleatorios",
+   "items": [
+    "Se **recogen datos** del sistema real (llegadas, tiempos de servicio)",
+    "Se **grafica un histograma** para ver la forma",
+    "Se **propone una distribución** y se estiman sus parámetros",
+    "Se verifica con **pruebas de bondad de ajuste** (p. ej. chi-cuadrado, Kolmogorov-Smirnov)",
+    "Ese ajuste alimenta los **datos de entrada** del modelo"
+   ],
+   "narracion": [
+    "Para identificar patrones en sistemas aleatorios, se recogen datos del sistema real, se grafica un histograma para ver la forma, se propone una distribución y se estiman sus parámetros, y se verifica con pruebas de bondad de ajuste, como chi cuadrado o Kolmogorov Smirnov. Ese ajuste alimenta los datos de entrada del modelo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Números aleatorios y transformada inversa",
+   "a": {
+    "tag": "Números pseudoaleatorios",
+    "color": "verde",
+    "items": [
+     "Los genera un **algoritmo determinista**: parecen aleatorios pero son **reproducibles** (semilla)",
+     "**Congruencial lineal:** **X(n+1) = (a·X(n) + c) mod m**",
+     "Se normalizan **u = X/m** en el intervalo **(0, 1)**",
+     "Deben ser **uniformes e independientes**"
+    ]
+   },
+   "b": {
+    "tag": "Variables aleatorias: transformada inversa",
+    "items": [
+     "Se genera **u ~ Uniforme(0,1)** y se invierte la **función de distribución**",
+     "**Exponencial:** **x = −ln(1 − u) / λ**",
+     "Así se obtiene, por ejemplo, el **tiempo entre llegadas** simulado"
+    ]
+   },
+   "narracion": [
+    "Los números pseudoaleatorios los genera un algoritmo determinista; parecen aleatorios pero son reproducibles con una semilla. El método congruencial lineal es X de n más uno igual a a por X de n más c, módulo m. Se normalizan dividiendo entre m para obtener u entre cero y uno, y deben ser uniformes e independientes.",
+    "Para generar variables aleatorias se usa la transformada inversa: se genera u uniforme entre cero y uno y se invierte la función de distribución. En la exponencial, x es menos logaritmo natural de uno menos u, entre lambda."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Simulación de eventos discretos",
+   "pasos": [
+    {
+     "titulo": "1. Inicializar",
+     "texto": "reloj en 0, estado inicial y primeros eventos en la lista"
+    },
+    {
+     "titulo": "2. Tomar el próximo evento",
+     "texto": "de la lista de eventos (el de menor tiempo)"
+    },
+    {
+     "titulo": "3. Avanzar el reloj",
+     "texto": "directamente al tiempo de ese evento"
+    },
+    {
+     "titulo": "4. Ejecutar y actualizar",
+     "texto": "cambiar el estado y programar nuevos eventos"
+    },
+    {
+     "titulo": "5. Repetir",
+     "texto": "hasta el fin de la simulación y reportar estadísticas"
+    }
+   ],
+   "narracion": [
+    "En la simulación de eventos discretos: uno, se inicializa el reloj en cero, el estado inicial y los primeros eventos en la lista. Dos, se toma el próximo evento de la lista, el de menor tiempo. Tres, se avanza el reloj directamente al tiempo de ese evento. Cuatro, se ejecuta el evento, se actualiza el estado y se programan nuevos eventos. Y cinco, se repite hasta el fin de la simulación y se reportan estadísticas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Lenguajes de simulación",
+   "a": {
+    "tag": "Orientados a eventos",
+    "color": "verde",
+    "items": [
+     "El modelador **describe cada evento** (llegada, fin de servicio) y cómo cambia el estado",
+     "**Control total**, pero más trabajo"
+    ]
+   },
+   "b": {
+    "tag": "Orientados a procesos",
+    "items": [
+     "Se describe la **experiencia de la entidad** al fluir por el sistema",
+     "Más **natural** y rápido; ejemplo: **Arena**"
+    ]
+   },
+   "pie": "Características generales: **reloj de simulación**, **lista de eventos**, generación de **números aleatorios**, recolección de **estadísticas**.",
+   "narracion": [
+    "Los lenguajes orientados a eventos exigen describir cada evento, como una llegada o un fin de servicio, y cómo cambia el estado: dan control total pero más trabajo. Los orientados a procesos describen la experiencia de la entidad al fluir por el sistema; son más naturales y rápidos, como Arena. Todos tienen reloj de simulación, lista de eventos, generación de números aleatorios y recolección de estadísticas."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La distribución que cuenta los ensayos hasta el primer éxito es la:",
+   "opciones": [
+    "Binomial",
+    "Poisson",
+    "Geométrica",
+    "Normal"
+   ],
+   "correcta": "c",
+   "explicacion": "Geométrica: número de ensayos hasta el primer éxito.",
+   "explicacion_voz": "La geométrica cuenta los ensayos hasta el primer éxito."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La fórmula X(n+1) = (a·X(n) + c) mod m corresponde al generador:",
+   "opciones": [
+    "De Poisson",
+    "Congruencial lineal",
+    "De la transformada inversa",
+    "Normal"
+   ],
+   "correcta": "b",
+   "explicacion": "Congruencial lineal: generador de números pseudoaleatorios.",
+   "explicacion_voz": "Es el generador congruencial lineal de números pseudoaleatorios."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la simulación de eventos discretos, el reloj avanza:",
+   "opciones": [
+    "Un segundo cada vez",
+    "Directamente al tiempo del próximo evento",
+    "Solo al final",
+    "Aleatoriamente"
+   ],
+   "correcta": "b",
+   "explicacion": "El reloj salta al tiempo del próximo evento de la lista.",
+   "explicacion_voz": "El reloj salta directamente al tiempo del próximo evento de la lista."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Simulan las llegadas a una caja con λ = 0,5 por minuto (exponencial). (1) ¿Qué distribución modela el tiempo entre llegadas y cuál es su media? (2) Con u = 0,63, calcule el tiempo entre llegadas (ln(0,37) ≈ −1). (3) ¿Cómo comprueba que los datos reales se ajustan? (4) ¿Cómo avanza el reloj del modelo? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Simulan las llegadas a una caja con lambda igual a cero coma cinco por minuto, exponencial. Uno: qué distribución modela el tiempo entre llegadas y cuál es su media. Dos: con u igual a cero coma sesenta y tres, calcula el tiempo entre llegadas, sabiendo que el logaritmo natural de cero coma treinta y siete es aproximadamente menos uno. Tres: cómo comprueba que los datos reales se ajustan. Cuatro: cómo avanza el reloj del modelo. Resuelve.",
+   "solucion": [
+    "(1) **Exponencial**; media **1/λ = 2 minutos**",
+    "(2) **x = −ln(1 − 0,63)/0,5 = −(−1)/0,5 = 2 minutos**",
+    "(3) **Histograma** y **prueba de bondad de ajuste** (chi-cuadrado o K-S)",
+    "(4) **Salta al próximo evento** de la lista de eventos"
+   ],
+   "narracion_solucion": "Propuesta. Uno: exponencial, con media uno entre lambda, es decir, dos minutos. Dos: x es menos logaritmo natural de uno menos cero coma sesenta y tres, entre cero coma cinco; menos menos uno entre cero coma cinco, igual a dos minutos. Tres: con un histograma y una prueba de bondad de ajuste, como chi cuadrado o Kolmogorov Smirnov. Y cuatro: el reloj salta al próximo evento de la lista."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Exponencial, normal** (continuas); **binomial, Poisson, geométrica** (discretas)",
+    "**Ajuste:** histograma + pruebas de bondad de ajuste",
+    "**Pseudoaleatorios:** congruencial lineal; **transformada inversa**: x = −ln(1−u)/λ",
+    "**Eventos discretos:** reloj, lista de eventos, saltos al próximo evento",
+    "Lenguajes por **eventos** o por **procesos** (Arena)"
+   ],
+   "narracion": [
+    "Para llevar al examen. Exponencial y normal son continuas; binomial, Poisson y geométrica son discretas. El ajuste se hace con histograma y pruebas de bondad de ajuste. Pseudoaleatorios con el método congruencial lineal y variables con la transformada inversa. En eventos discretos, el reloj salta al próximo evento de la lista. Y los lenguajes pueden ser por eventos o por procesos, como Arena."
+   ]
+  }
+ ]
+}

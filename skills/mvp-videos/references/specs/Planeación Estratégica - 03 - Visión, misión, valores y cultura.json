@@ -1,0 +1,263 @@
+{
+ "curso": "Planeación Estratégica",
+ "tema": "Visión, misión, valores y cultura",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Planeación Estratégica · Tema 3",
+   "titulo": "Visión, misión, valores y cultura",
+   "subtitulo": "La base de toda estrategia: identidad, propósito y comportamiento",
+   "narracion": [
+    "En este video vemos la visión, la misión, los valores y la cultura organizacional: qué responde cada uno, cómo se redactan bien, y cómo la cultura, según Schein, opera en tres niveles."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Visión, misión y valores",
+   "columnas": [
+    "Concepto",
+    "Responde",
+    "Características"
+   ],
+   "filas": [
+    [
+     "Visión",
+     "¿A dónde queremos llegar?",
+     "Futuro deseado; inspiradora; 5–10 años o más"
+    ],
+    [
+     "Misión",
+     "¿Para qué existimos?",
+     "Presente: qué hacemos, para quién y cómo"
+    ],
+    [
+     "Valores",
+     "¿Cómo nos comportamos?",
+     "Principios que guían decisiones y conducta"
+    ],
+    [
+     "Objetivos",
+     "¿Qué lograremos y cuándo?",
+     "Medibles, con plazo; concretan la visión"
+    ]
+   ],
+   "nota": "Orden lógico: misión (hoy) → visión (mañana) → valores (cómo) → objetivos (metas)",
+   "narracion": [
+    "La visión responde a dónde queremos llegar: un futuro deseado, inspirador, a cinco o diez años o más. La misión responde para qué existimos: en el presente, qué hacemos, para quién y cómo. Los valores responden cómo nos comportamos: los principios que guían decisiones y conducta. Y los objetivos responden qué lograremos y cuándo: son medibles, con plazo, y concretan la visión. El orden lógico es misión, visión, valores y objetivos."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Cómo redactar una buena visión",
+   "items": [
+    "**Breve** y fácil de recordar",
+    "**Inspiradora** y ambiciosa, pero **alcanzable**",
+    "Con **horizonte** temporal claro (ej. 2030)",
+    "Indica **alcance** (mercado, ámbito) y **ambición** (líder, referente)",
+    "**Compartida** por la organización, no solo por la gerencia"
+   ],
+   "narracion": [
+    "Una buena visión es breve y fácil de recordar. Es inspiradora y ambiciosa, pero alcanzable. Tiene un horizonte temporal claro, por ejemplo dos mil treinta. Indica el alcance, mercado o ámbito, y la ambición, líder o referente. Y es compartida por la organización, no solo por la gerencia."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Elementos de una buena misión",
+   "columnas": [
+    "Elemento",
+    "Pregunta",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "Qué hacemos",
+     "Producto o servicio",
+     "Soluciones logísticas"
+    ],
+    [
+     "Para quién",
+     "Clientes",
+     "Pequeñas y medianas empresas"
+    ],
+    [
+     "Dónde",
+     "Mercado o ámbito",
+     "Centroamérica"
+    ],
+    [
+     "Cómo",
+     "Tecnología o diferencial",
+     "Con tecnología confiable"
+    ],
+    [
+     "Para qué",
+     "Propósito o impacto",
+     "Impulsar su crecimiento"
+    ]
+   ],
+   "nota": "Misión: 'Ofrecer soluciones logísticas confiables a pymes de Centroamérica, mediante tecnología, para impulsar su crecimiento'",
+   "narracion": [
+    "Una buena misión incluye qué hacemos, el producto o servicio; para quién, los clientes; dónde, el mercado o ámbito; cómo, la tecnología o el diferencial; y para qué, el propósito o impacto. Por ejemplo: ofrecer soluciones logísticas confiables a pymes de Centroamérica, mediante tecnología, para impulsar su crecimiento."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cultura organizacional (modelo de Schein)",
+   "nodos": [
+    {
+     "titulo": "Artefactos",
+     "texto": "Lo visible"
+    },
+    {
+     "titulo": "Valores declarados",
+     "texto": "Lo que se dice"
+    },
+    {
+     "titulo": "Supuestos básicos",
+     "texto": "Lo inconsciente"
+    }
+   ],
+   "pie": "Como un iceberg: lo visible (arriba) se sostiene en creencias profundas que casi no se cuestionan",
+   "narracion": [
+    "Schein describe la cultura en tres niveles, como un iceberg. Los artefactos son lo visible: oficinas, vestimenta, rituales, símbolos. Los valores declarados son lo que se dice: la misión, los valores, las estrategias. Y los supuestos básicos son lo inconsciente: creencias profundas, dadas por sentadas, que casi no se cuestionan. Lo visible se sostiene en esas creencias profundas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de cultura (Cameron y Quinn)",
+   "columnas": [
+    "Tipo",
+    "Enfoque",
+    "Valores típicos"
+   ],
+   "filas": [
+    [
+     "Clan",
+     "Colaborar · interno y flexible",
+     "Personas, lealtad, trabajo en equipo"
+    ],
+    [
+     "Adhocracia",
+     "Crear · externo y flexible",
+     "Innovación, riesgo, agilidad"
+    ],
+    [
+     "Mercado",
+     "Competir · externo y estable",
+     "Resultados, metas, competitividad"
+    ],
+    [
+     "Jerarquía",
+     "Controlar · interno y estable",
+     "Procesos, reglas, eficiencia"
+    ]
+   ],
+   "nota": "La cultura debe estar alineada con la estrategia: 'la cultura se come a la estrategia en el desayuno'",
+   "narracion": [
+    "Cameron y Quinn describen cuatro tipos de cultura. El clan colabora, es interno y flexible, y valora a las personas y el trabajo en equipo. La adhocracia crea, es externa y flexible, y valora la innovación y el riesgo. El mercado compite, es externo y estable, y valora los resultados y las metas. Y la jerarquía controla, es interna y estable, y valora procesos, reglas y eficiencia. La cultura debe estar alineada con la estrategia: se dice que la cultura se come a la estrategia en el desayuno."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: evaluar una misión con una lista de verificación",
+   "columnas": [
+    "Criterio (0 = no · 1 = parcial · 2 = sí)",
+    "Puntaje"
+   ],
+   "filas": [
+    [
+     "Dice qué hace (soluciones logísticas)",
+     "2"
+    ],
+    [
+     "Dice para quién (pymes)",
+     "2"
+    ],
+    [
+     "Dice dónde (Centroamérica)",
+     "2"
+    ],
+    [
+     "Dice cómo (con tecnología)",
+     "1"
+    ],
+    [
+     "Dice para qué (impulsar su crecimiento)",
+     "2"
+    ]
+   ],
+   "nota": "Total = 9 de 10 (90 %) → misión sólida; mejorar el 'cómo' (diferencial concreto)",
+   "narracion": [
+    "Para evaluar una misión se puede usar una lista de verificación con puntaje de cero a dos. Dice qué hace: dos. Dice para quién: dos. Dice dónde: dos. Dice cómo, con tecnología: uno, porque es general. Y dice para qué: dos. El total es nueve de diez, noventa por ciento: una misión sólida, y se puede mejorar el cómo con un diferencial concreto."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La visión de una organización responde a:",
+   "opciones": [
+    "¿Qué productos vendemos hoy?",
+    "¿Cuánto ganamos?",
+    "¿A dónde queremos llegar en el futuro?",
+    "¿Quién es nuestro competidor?"
+   ],
+   "correcta": "c",
+   "explicacion": "La visión describe el futuro deseado.",
+   "explicacion_voz": "La visión describe el futuro deseado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una misión bien formulada indica principalmente:",
+   "opciones": [
+    "Qué hacemos, para quién y para qué existimos",
+    "Las metas financieras",
+    "El organigrama",
+    "Los resultados del año"
+   ],
+   "correcta": "a",
+   "explicacion": "La misión es la razón de ser: presente y propósito.",
+   "explicacion_voz": "La misión es la razón de ser: presente y propósito."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el modelo de Schein, el nivel más profundo de la cultura son:",
+   "opciones": [
+    "Los artefactos",
+    "Los valores declarados",
+    "El logo y el eslogan",
+    "Los supuestos básicos"
+   ],
+   "correcta": "d",
+   "explicacion": "Son creencias inconscientes, dadas por sentadas.",
+   "explicacion_voz": "Son creencias inconscientes, dadas por sentadas."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una startup dice: 'Queremos ser la mejor empresa de tecnología'. Su misión es: 'Vender software'. Sus valores declarados son 'innovación' y 'transparencia', pero los gerentes ocultan los errores y premian solo las ventas. (a) Evalúa la visión y la misión. (b) ¿Qué problema cultural hay según Schein?",
+   "narracion_enunciado": "Una startup dice: queremos ser la mejor empresa de tecnología. Su misión es: vender software. Sus valores declarados son innovación y transparencia, pero los gerentes ocultan los errores y premian solo las ventas. Evalúa la visión y la misión. Qué problema cultural hay según Schein.",
+   "solucion": [
+    "**Visión**: vaga, sin horizonte ni alcance; mejorar: 'Ser en 2030 la plataforma de software líder en Latinoamérica'",
+    "**Misión**: solo dice 'qué' (vender software); faltan **para quién, dónde, cómo y para qué**",
+    "Valores declarados: **innovación** y **transparencia**",
+    "Conducta real: **ocultar errores** y premiar solo ventas (supuestos básicos)",
+    "Problema: **brecha** entre valores declarados y supuestos básicos → cultura incoherente"
+   ],
+   "narracion_solucion": [
+    "La visión es vaga: no tiene horizonte ni alcance. Se mejoraría con algo como ser en dos mil treinta la plataforma de software líder en Latinoamérica. La misión solo dice qué, vender software, y faltan para quién, dónde, cómo y para qué. Los valores declarados son innovación y transparencia, pero la conducta real, ocultar errores y premiar solo las ventas, muestra los supuestos básicos. El problema según Schein es la brecha entre los valores declarados y los supuestos básicos: una cultura incoherente."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Visión**: a dónde llegar · **Misión**: para qué existimos",
+    "**Valores**: cómo nos comportamos · **Objetivos**: metas medibles",
+    "Misión: **qué, para quién, dónde, cómo, para qué**",
+    "**Schein**: artefactos → valores declarados → **supuestos básicos**",
+    "Cultura: **clan, adhocracia, mercado, jerarquía**; alinear con la estrategia"
+   ],
+   "narracion": [
+    "Para llevar al examen: la visión es a dónde llegar y la misión es para qué existimos. Los valores son cómo nos comportamos y los objetivos son metas medibles. Una buena misión indica qué hacemos, para quién, dónde, cómo y para qué. Según Schein, la cultura tiene artefactos, valores declarados y supuestos básicos. Los tipos de cultura son clan, adhocracia, mercado y jerarquía. Y la cultura debe alinearse con la estrategia."
+   ]
+  }
+ ]
+}

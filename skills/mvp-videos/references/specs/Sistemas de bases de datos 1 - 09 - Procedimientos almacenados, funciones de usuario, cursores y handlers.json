@@ -1,0 +1,146 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Procedimientos almacenados, funciones de usuario, cursores y handlers",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "Procedimientos, ==funciones==, cursores y handlers",
+      "subtitulo": "Programar dentro de la base de datos · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: programación dentro de la base de datos. Veremos procedimientos almacenados, funciones de usuario, cursores y el manejo de errores con handlers. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Procedimiento almacenado contra función",
+      "a": {"tag": "Procedimiento · CALL", "titulo": "CREATE PROCEDURE", "items": ["Parámetros IN, OUT e INOUT", "Puede ejecutar DML y transacciones", "Puede devolver varios resultsets"]},
+      "b": {"tag": "Función (UDF) · RETURNS", "color": "verde", "titulo": "CREATE FUNCTION", "items": ["Devuelve un único valor", "Se usa dentro de un SELECT o WHERE", "No debería modificar datos"]},
+      "pie": "Los dos se ejecutan dentro de la base de datos: menos tráfico de red y lógica reutilizable.",
+      "narracion": [
+        "Un procedimiento almacenado se crea con create procedure y se ejecuta con call. Acepta parámetros de entrada, de salida y de entrada y salida, puede ejecutar inserciones, actualizaciones y transacciones, y puede devolver varios resultados.",
+        "Una función de usuario se crea con create function y devuelve un único valor con returns. Por eso se puede usar dentro de un select o de un where, y no debería modificar datos.",
+        "En ambos casos, la lógica se ejecuta dentro de la base de datos, así que hay menos tráfico de red y se puede reutilizar."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Un procedimiento con parámetros IN y OUT",
+      "codigo": "DELIMITER //\nCREATE PROCEDURE sp_depto_empleados(\n  IN p_depto CHAR(4), OUT p_total INT)\nBEGIN\n  SELECT COUNT(*) INTO p_total\n  FROM dept_emp\n  WHERE dept_no = p_depto AND to_date = '9999-01-01';\nEND //\nDELIMITER ;\n\nCALL sp_depto_empleados('d005', @total);\nSELECT @total;",
+      "nota": "**DELIMITER //** cambia el terminador para poder usar `;` dentro del cuerpo del procedimiento.",
+      "narracion": [
+        "Este procedimiento recibe un departamento como parámetro de entrada y devuelve el total de empleados vigentes en un parámetro de salida. El cuerpo va entre begin y end.",
+        "Delimiter cambia el terminador, para poder usar punto y coma dentro del cuerpo. Se ejecuta con call, y el resultado se lee de la variable de salida."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Estructuras de control",
+      "columnas": ["Estructura", "Para qué sirve"],
+      "filas": [
+        ["IF / ELSEIF / CASE", "Tomar decisiones"],
+        ["LOOP … END LOOP", "Ciclo que se corta con LEAVE"],
+        ["WHILE … DO", "Repite mientras la condición sea verdadera"],
+        ["REPEAT … UNTIL", "Repite hasta que la condición sea verdadera"],
+        ["LEAVE / ITERATE", "Salir del ciclo / pasar a la siguiente vuelta"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Dentro de un procedimiento hay estructuras de control. If, elseif y case sirven para tomar decisiones. Loop es un ciclo que se corta con leave. While repite mientras la condición sea verdadera, y repeat repite hasta que lo sea.",
+        "Leave sale del ciclo, e iterate pasa a la siguiente vuelta."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Cursor: recorrer filas una por una (ejemplo de clase)",
+      "codigo": "DECLARE done BOOLEAN DEFAULT FALSE;\nDECLARE b INT;\nDECLARE cur1 CURSOR FOR\n  SELECT emp_no FROM dept_emp;\nDECLARE CONTINUE HANDLER FOR NOT FOUND\n  SET done = TRUE;\n\nOPEN cur1;\nread_loop: LOOP\n  FETCH cur1 INTO b;\n  IF done THEN LEAVE read_loop; END IF;\nEND LOOP;\nCLOSE cur1;",
+      "nota": "Orden obligatorio de los DECLARE: **variables → cursores → handlers**.",
+      "narracion": [
+        "Un cursor recorre el resultado de una consulta fila por fila. Se declara con declare cursor for select, se abre con open, se lee dentro de un ciclo con fetch, y se cierra con close.",
+        "Para saber cuándo se acabaron las filas, se declara un handler para not found que activa una variable, aquí llamada done. Dentro del ciclo, si done es verdadero, se sale con leave. Y recuerda el orden de los declare: primero variables, luego cursores y al final handlers."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Handlers: manejo de errores",
+      "columnas": ["Handler / condición", "Qué hace"],
+      "filas": [
+        ["CONTINUE", "Maneja el error y sigue ejecutando"],
+        ["EXIT", "Maneja el error y termina el bloque"],
+        ["SQLEXCEPTION", "Captura errores"],
+        ["SQLWARNING", "Captura advertencias"],
+        ["NOT FOUND", "Detecta el fin de un cursor"],
+        ["1062 / SQLSTATE '23000'", "Llave duplicada"]
+      ],
+      "nota": "**SIGNAL** lanza un error propio. Los handlers se declaran después de las variables.",
+      "revelar_filas": true,
+      "narracion": [
+        "Los handlers manejan errores y condiciones. Continue maneja el error y sigue ejecutando, y exit maneja el error y termina el bloque.",
+        "Las condiciones pueden ser sqlexception, que captura errores, sqlwarning, que captura advertencias, y not found, que detecta el fin de un cursor. También se puede usar el código de MySQL, como mil sesenta y dos para llave duplicada, o un sqlstate. Y signal permite lanzar un error propio."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "El Ejercicio 6: cursor contra consulta por conjuntos",
+      "a": {"tag": "Cursor", "color": "rojo", "titulo": "Fila por fila", "texto": "FindEmployeeWithLargestRaise recorre unos 300 mil empleados y hace 2 consultas por cada uno: lento."},
+      "b": {"tag": "Por conjuntos", "color": "verde", "titulo": "Una sola consulta", "texto": "Con LAG() o un self-join se obtiene el mayor aumento de una vez. Es la mejor opción cuando se puede."},
+      "pie": "SQL está pensado para trabajar por conjuntos: el cursor es el último recurso.",
+      "narracion": [
+        "En el ejercicio seis, un procedimiento con cursor recorre unos trescientos mil empleados y hace dos consultas por cada uno, para encontrar el mayor aumento de salario. Funciona, pero es lento.",
+        "Se resuelve mejor por conjuntos, con una sola consulta que use la función lag o una unión de la tabla consigo misma. S Q L está pensado para trabajar por conjuntos, así que el cursor es el último recurso."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se necesita una rutina que reciba un departamento y devuelva su total de empleados, para usarla dentro de un SELECT. ¿Qué crea?",
+      "pregunta_voz": "Se necesita una rutina que reciba un departamento y devuelva su total de empleados, para usarla dentro de un select. ¿Qué crea?",
+      "opciones": ["Un procedimiento que se ejecuta con CALL", "Una vista", "Un trigger", "Una función con RETURNS"],
+      "opciones_voz": "a: un procedimiento que se ejecuta con call. b: una vista. c: un trigger. d: una función con returns.",
+      "correcta": "d",
+      "explicacion": "La función devuelve un valor y se usa dentro de un SELECT; el procedimiento se invoca con CALL.",
+      "explicacion_voz": "La función devuelve un único valor y se puede usar dentro de un select. El procedimiento no se usa dentro de un select, sino que se invoca con call."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En un procedimiento con cursor, ¿cómo se detecta que ya no hay más filas?",
+      "opciones": ["DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE", "IF cursor IS NULL THEN LEAVE", "Con un COMMIT dentro del ciclo", "Con CLOSE antes del FETCH"],
+      "opciones_voz": "a: declare continue handler for not found, set done igual a true. b: if cursor is null then leave. c: con un commit dentro del ciclo. d: con close antes del fetch.",
+      "correcta": "a",
+      "explicacion": "El handler NOT FOUND activa la bandera cuando FETCH ya no devuelve filas.",
+      "explicacion_voz": "El handler para not found activa una bandera cuando fetch ya no devuelve filas, y con esa bandera se sale del ciclo."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un procedimiento debe mostrar un mensaje y terminar su bloque si se intenta insertar una llave duplicada (error 1062). ¿Qué declara?",
+      "pregunta_voz": "Un procedimiento debe mostrar un mensaje y terminar su bloque si se intenta insertar una llave duplicada, error mil sesenta y dos. ¿Qué declara?",
+      "opciones": ["DECLARE CONTINUE HANDLER FOR NOT FOUND", "DECLARE cur CURSOR FOR 1062", "DECLARE EXIT HANDLER FOR 1062", "SIGNAL SQLSTATE '00000'"],
+      "opciones_voz": "a: declare continue handler for not found. b: declare cursor for mil sesenta y dos. c: declare exit handler for mil sesenta y dos. d: signal sqlstate cero cero cero cero cero.",
+      "correcta": "c",
+      "explicacion": "EXIT termina el bloque tras manejar el error; 1062 es la llave duplicada.",
+      "explicacion_voz": "Un exit handler maneja el error y termina el bloque, y mil sesenta y dos es el código de llave duplicada. Not found es para el fin de un cursor."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "En la base employees se pide un procedimiento que dé de alta a un empleado en dept_emp. Si la llave se repite (error 1062) debe responder 'ya existe' sin detener al llamador, y además devolver el total vigente del departamento. ==Describa su estructura.==",
+      "narracion_enunciado": "Caso aplicado. En la base employees se pide un procedimiento que dé de alta a un empleado en dept emp. Si la llave se repite, error mil sesenta y dos, debe responder ya existe sin detener al llamador, y además devolver el total vigente del departamento. Describe su estructura.",
+      "solucion": [
+        "`CREATE PROCEDURE sp_alta_empleado(IN p_emp INT, IN p_dept CHAR(4), OUT p_total INT)`",
+        "`DECLARE EXIT HANDLER FOR 1062 SELECT 'ya existe'`, después de las variables",
+        "`INSERT INTO dept_emp ...` dentro del bloque BEGIN … END",
+        "`SELECT COUNT(*) INTO p_total` de los registros vigentes del departamento",
+        "Se invoca con `CALL sp_alta_empleado(10001, 'd005', @total)`"
+      ],
+      "narracion_solucion": "Propuesta. Se crea el procedimiento con dos parámetros de entrada, el empleado y el departamento, y uno de salida para el total. Después de declarar las variables, se declara un exit handler para el error mil sesenta y dos, que muestra el mensaje ya existe. Exit termina solo el bloque del procedimiento, así que el llamador sigue su ejecución. Dentro del bloque se hace el insert en dept emp, y luego un select count asignado al parámetro de salida, contando los registros vigentes. Se invoca con call, y el total se lee de la variable de salida."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Procedimiento:** CALL, parámetros IN/OUT/INOUT · **Función:** RETURNS, un valor, dentro del SELECT",
+        "**Cursor:** DECLARE → OPEN → FETCH en un ciclo → CLOSE",
+        "Fin del cursor: **CONTINUE HANDLER FOR NOT FOUND**",
+        "**CONTINUE** sigue · **EXIT** termina el bloque · **SIGNAL** lanza errores propios",
+        "Orden de DECLARE: **variables → cursores → handlers** · mejor por conjuntos que por cursor"
+      ],
+      "narracion": ["Para llevar al examen: el procedimiento se ejecuta con call y admite parámetros de entrada y salida, y la función devuelve un valor y se usa dentro de un select. El cursor se declara, se abre, se lee con fetch en un ciclo y se cierra, y el fin se detecta con un handler para not found. Continue sigue ejecutando, exit termina el bloque, y signal lanza errores propios. Declara primero variables, luego cursores y al final handlers, y prefiere siempre las consultas por conjuntos. ¡Éxito en tu privado!"]
+    }
+  ]
+}

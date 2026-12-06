@@ -1,0 +1,172 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Recolección y priorización de requerimientos (técnicas, MoSCoW, QFT)",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "==Requerimientos==: recolectar y priorizar",
+      "subtitulo": "Técnicas de recolección · MoSCoW · QFT · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: requerimientos. Veremos qué es un buen requerimiento, las técnicas para recolectarlos, cómo priorizarlos con el método Moscow, y la técnica de formulación de preguntas. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "¿Qué es un requerimiento?",
+      "items": [
+        "SWEBOK: **propiedad que debe exhibir el software** para resolver un problema del mundo real",
+        "**Funcional:** lo que el sistema debe hacer · **No funcional:** restricciones de calidad, organización o ley",
+        "Buen requerimiento: claro, necesario, completo, verificable, consistente, priorizado, modificable, factible y correcto"
+      ],
+      "pie": "Frase de clase: el éxito del proyecto depende del cuidado al capturar y gestionar los requisitos.",
+      "narracion": [
+        "Según el S W E B O K, un requerimiento es una propiedad que debe exhibir el software para resolver un problema del mundo real. Se clasifican en funcionales, que dicen lo que el sistema debe hacer, y no funcionales, que son restricciones.",
+        "Un buen requerimiento es claro, necesario, completo, verificable, consistente, priorizado, modificable, factible y correcto. Y la frase de clase lo resume: el éxito del proyecto depende del cuidado al capturar y gestionar los requisitos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Técnicas para recolectar requerimientos",
+      "columnas": ["Técnica", "Cómo se usa", "A tener en cuenta"],
+      "filas": [
+        ["Entrevistas", "Individuales o en grupo, planificadas", "Las primeras dan visión general; las siguientes, detalle"],
+        ["Encuestas y cuestionarios", "Usuarios remotos o con poca participación", "Dan estadísticas rápidas y prioridades relativas"],
+        ["Sesiones facilitadas y JAD", "Un grupo grande con un propósito común", "En JAD no se sale hasta acordar y documentar todo"],
+        ["Prototipos", "Implementación parcial iterada con el cliente", "Útil cuando los requerimientos son confusos"],
+        ["Observación", "Ver cómo funcionan los procesos reales", "Información de primera mano, pero más lenta"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Las principales técnicas de recolección son cinco. Las entrevistas, individuales o en grupo, que deben planificarse: las primeras dan una visión general y las siguientes buscan detalle.",
+        "Las encuestas y cuestionarios sirven para usuarios remotos o con poca participación, y dan estadísticas rápidas. Las sesiones facilitadas reúnen a un grupo grande; en una sesión J A D, el grupo no sale hasta acordar y documentar todo.",
+        "Los prototipos son una implementación parcial que se itera con el cliente, y ayudan cuando los requerimientos son confusos. Y la observación da información de primera mano, aunque es más lenta."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Lo mínimo que se recolecta por requerimiento",
+      "columnas": ["Campo", "Ejemplo: autenticación por REST"],
+      "filas": [
+        ["Interesado", "Product Owner"],
+        ["Descripción", "El sistema debe autenticar y gestionar usuarios mediante servicios REST"],
+        ["Categoría", "Funcional"],
+        ["Prioridad", "Must have"],
+        ["Criterios de aceptación", "Cada usuario tiene password · sin autenticar no accede a nada · autenticado solo hace pedidos y ve el catálogo"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Por cada requerimiento hay que recolectar como mínimo cinco datos: el interesado, la descripción, la categoría, la prioridad y los criterios de aceptación.",
+        "El ejemplo de clase es un módulo de autenticación por servicios REST. Cada usuario tiene un password, los usuarios sin autenticar no acceden a nada, y el autenticado solo puede hacer pedidos y ver el catálogo. Esos son los criterios de aceptación."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Priorización de requerimientos",
+      "a": {"tag": "¿Para qué?", "titulo": "Entregar valor desde el principio", "texto": "Asegura que las características más importantes lleguen primero al cliente, que así empieza a recibir valor desde el inicio."},
+      "b": {"tag": "Factores", "color": "verde", "items": ["**Valor** para el usuario", "**Costo** de implementarlo", "**Riesgo** de desarrollarlo", "**Aprendizaje** que gana el equipo", "**Dependencias** con otros requerimientos"]},
+      "narracion": [
+        "Se priorizan los requerimientos para que las características más importantes lleguen primero al cliente, y así empiece a recibir valor desde el inicio.",
+        "Los factores son el valor para el usuario, el costo de implementarlo, el riesgo de desarrollarlo, el aprendizaje que gana el equipo, y las dependencias con otros requerimientos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Método MoSCoW",
+      "columnas": ["Categoría", "Significado", "Ejemplo: sistema de ventas"],
+      "filas": [
+        ["Must have", "Imprescindible: sin esto el producto no sirve", "Registrar la venta"],
+        ["Should have", "Importante, pero hay una alternativa temporal", "Enviar la factura por correo"],
+        ["Could have", "Deseable si sobra tiempo y presupuesto", "Modo oscuro de la interfaz"],
+        ["Would / Won't have", "Queda fuera de esta entrega; quizá en otra", "Login con huella dactilar"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "El método Moscow es una técnica de priorización basada en el valor. Aunque todos los requisitos parezcan importantes, hay que destacar los que aportan más valor.",
+        "Must have es lo imprescindible, sin lo cual el producto no sirve. Should have es importante, pero hay una alternativa temporal. Could have es deseable, si sobra tiempo y presupuesto. Y would have queda fuera de esta entrega, y quizá se haga en otra."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "QFT: Técnica de Formulación de Preguntas (6 pasos)",
+      "columnas": ["Paso", "Qué se hace"],
+      "filas": [
+        ["1 · Foco de la pregunta", "Un estímulo: tema, imagen, frase o situación que dispare preguntas"],
+        ["2 · Producir preguntas", "Anotar todas, sin discutir, juzgar ni responder"],
+        ["3 · Mejorar las preguntas", "Clasificarlas en abiertas o cerradas y practicar el cambio entre ambas"],
+        ["4 · Priorizar", "Elegir las de mayor prioridad y justificar por qué"],
+        ["5 · Próximos pasos", "Convertirlas en acciones (action items)"],
+        ["6 · Reflexión", "Qué se aprendió y cómo usarlo: una especie de retrospective"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "La técnica de formulación de preguntas, o Q F T, es un proceso de seis pasos que facilita hacer muchas preguntas durante el descubrimiento de requisitos.",
+        "Primero, el foco de la pregunta: un estímulo como un tema o una situación. Segundo, producir preguntas: se anotan todas, sin discutir, juzgar ni responder. Tercero, mejorar: se clasifican en abiertas o cerradas y se practica cambiar de tipo.",
+        "Cuarto, priorizar las más importantes y justificar. Quinto, los próximos pasos: convertirlas en acciones. Y sexto, la reflexión sobre lo aprendido, una especie de retrospective."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "QFT, ejemplo de clase: app para administrar un condominio",
+      "a": {"tag": "Pregunta cerrada", "titulo": "Se responde con sí o no", "texto": "«¿Los residentes tendrán acceso a la aplicación?» · «¿Debe conectarse a un sistema bancario?»"},
+      "b": {"tag": "Pregunta abierta", "color": "verde", "titulo": "Pide aclaración o detalle", "texto": "«¿Qué tipo de reportes esperan generar?» · «¿Qué tipo de notificaciones tienen?»"},
+      "pie": "Cambiar de tipo: «¿Cómo sectorizan el condominio?» ⇄ «¿Tienen sectorizado el condominio?». Se prioriza lo que cambia el diseño o amplía el alcance.",
+      "narracion": [
+        "El ejemplo de clase es una aplicación para administrar un condominio, con cuotas, amenidades, multas y notificaciones por sector.",
+        "Una pregunta cerrada se responde con sí o no, por ejemplo, si los residentes tendrán acceso a la aplicación. Una abierta pide aclaración, por ejemplo, qué tipo de reportes esperan generar.",
+        "Se puede cambiar una pregunta de un tipo al otro, y se prioriza las que cambian la estructura del diseño o amplían mucho el alcance."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se deben recopilar requisitos de 200 sucursales remotas, con usuarios que darán una entrada menor, y se quieren estadísticas rápidas. ¿Qué técnica conviene?",
+      "opciones": ["Observación directa", "Una sesión JAD", "Encuestas o cuestionarios", "Prototipos"],
+      "opciones_voz": "a: observación directa. b: una sesión J A D. c: encuestas o cuestionarios. d: prototipos.",
+      "correcta": "c",
+      "explicacion": "Los cuestionarios sirven para usuarios remotos y dan estadísticas rápidas.",
+      "explicacion_voz": "Los cuestionarios sirven para usuarios remotos o con poca participación, y dan estadísticas rápidas. La observación y el J A D no escalan a doscientas sucursales."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En un sistema de ventas, «registrar la venta» es indispensable, «enviar la factura por correo» es importante pero puede ser manual al inicio, y «modo oscuro» es deseable. ¿Cómo se clasifican en MoSCoW, en ese orden?",
+      "pregunta_voz": "En un sistema de ventas, registrar la venta es indispensable, enviar la factura por correo es importante pero puede ser manual al inicio, y el modo oscuro es deseable. ¿Cómo se clasifican en Moscow, en ese orden?",
+      "opciones": ["Must · Should · Could", "Should · Must · Won't", "Must · Could · Should", "Could · Should · Must"],
+      "opciones_voz": "a: must, should, could. b: should, must, won't. c: must, could, should. d: could, should, must.",
+      "correcta": "a",
+      "explicacion": "Indispensable = Must · importante con alternativa = Should · deseable = Could.",
+      "explicacion_voz": "Lo indispensable es must have, lo importante con alternativa temporal es should have, y lo deseable es could have."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En la técnica QFT, el equipo anota todas las preguntas que se le ocurren sin discutirlas, juzgarlas ni responderlas. ¿Qué paso es?",
+      "pregunta_voz": "En la técnica Q F T, el equipo anota todas las preguntas que se le ocurren sin discutirlas, juzgarlas ni responderlas. ¿Qué paso es?",
+      "opciones": ["El foco de la pregunta", "Producir preguntas", "Mejorar las preguntas", "Priorizar las preguntas"],
+      "correcta": "b",
+      "explicacion": "Paso 2: producir preguntas, sin discutir, juzgar ni responder.",
+      "explicacion_voz": "Es el paso dos, producir preguntas: se anotan todas tal como surgen, sin discutir, juzgar ni responder."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Un condominio quiere una app para cuotas, rentas de amenidades y multas, con notificaciones por sector. El administrador solo dijo «quiero algo que me ahorre tiempo». ==Defina cómo recolectaría y priorizaría los requerimientos.==",
+      "narracion_enunciado": "Caso aplicado. Un condominio quiere una aplicación para cuotas, rentas de amenidades y multas, con notificaciones por sector. El administrador solo dijo, quiero algo que me ahorre tiempo. Define cómo recolectarías y priorizarías los requerimientos.",
+      "solucion": [
+        "**QFT:** foco = «el administrador pierde mucho tiempo en cuotas, amenidades y multas»; producir 10 o más preguntas",
+        "Recolectar: **entrevista** al administrador, **encuesta** a los residentes, **observación** de un cobro y **prototipo** de pantallas",
+        "Priorizar preguntas: primero las que cambian el diseño (¿web o móvil?, ¿conexión bancaria?, ¿acceso de residentes?)",
+        "Documentar: interesado, descripción, categoría, prioridad y **criterios de aceptación**",
+        "**MoSCoW:** Must registrar pagos · Should notificaciones por sector · Could reportes · Won't (ahora) multas automáticas"
+      ],
+      "narracion_solucion": "Propuesta. Se empieza con la técnica Q F T: el foco es que el administrador pierde mucho tiempo en cuotas, amenidades y multas, y se producen diez o más preguntas. Para recolectar, una entrevista al administrador, una encuesta a los residentes, la observación de un cobro real y un prototipo de pantallas. Se priorizan primero las preguntas que cambian el diseño, como si es web o móvil, si hay conexión bancaria, y si los residentes tendrán acceso. Cada requerimiento se documenta con su interesado, descripción, categoría, prioridad y criterios de aceptación. Y con Moscow: registrar pagos es must, las notificaciones por sector son should, los reportes son could, y las multas automáticas quedan para después."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Requerimiento** (SWEBOK): propiedad que debe exhibir el software; funcional y no funcional",
+        "**Técnicas:** entrevistas, encuestas, sesiones facilitadas/JAD, prototipos, observación",
+        "Mínimo por requerimiento: **interesado, descripción, categoría, prioridad, criterios de aceptación**",
+        "Priorizar por **valor, costo, riesgo, aprendizaje y dependencias** · **MoSCoW**: Must, Should, Could, Would",
+        "**QFT:** foco → producir → mejorar → priorizar → próximos pasos → reflexión"
+      ],
+      "narracion": ["Para llevar al examen: un requerimiento es una propiedad que debe exhibir el software, funcional o no funcional. Las técnicas de recolección son entrevistas, encuestas, sesiones facilitadas, prototipos y observación. Cada requerimiento lleva interesado, descripción, categoría, prioridad y criterios de aceptación. Se prioriza por valor, costo, riesgo, aprendizaje y dependencias, y con Moscow: must, should, could y would. Y la técnica Q F T tiene seis pasos: foco, producir, mejorar, priorizar, próximos pasos y reflexión. ¡Éxito en tu privado!"]
+    }
+  ]
+}

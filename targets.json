@@ -2,7 +2,7 @@
   "harnesses": {
     "claude": {
       "dir": "~/.claude/skills",
-      "skills": []
+      "skills": ["mvp-videos", "implementacion-completa", "arquitectura-html"]
     },
     "codex": {
       "dir": "~/.codex/skills",

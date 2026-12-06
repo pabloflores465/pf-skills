@@ -1,0 +1,189 @@
+{
+ "curso": "Sistemas operativos",
+ "tema": "Administración de la memoria principal",
+ "aviso": "Basado en el programa del curso, el proyecto SOSM y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas operativos · Tema 5",
+   "titulo": "Administración de la memoria principal",
+   "subtitulo": "Asignación contigua, fragmentación, paginación y segmentación",
+   "narracion": [
+    "En este video vemos cómo el sistema operativo administra la memoria principal: asignación contigua con First-Fit y Best-Fit, fragmentación, paginación y segmentación."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Asignación contigua: algoritmos de ajuste",
+   "columnas": [
+    "Algoritmo",
+    "Elige el hueco…"
+   ],
+   "filas": [
+    [
+     "**First-Fit**",
+     "El primero que sea suficiente"
+    ],
+    [
+     "**Best-Fit**",
+     "El más pequeño que sea suficiente"
+    ],
+    [
+     "**Worst-Fit**",
+     "El más grande disponible"
+    ]
+   ],
+   "nota": "First-Fit es rápido · Best-Fit aprovecha mejor el espacio pero deja huecos diminutos",
+   "narracion": [
+    "La asignación contigua usa algoritmos de ajuste. First-Fit elige el primer hueco que sea suficiente. Best-Fit, el hueco más pequeño que sea suficiente. Y Worst-Fit, el hueco más grande disponible. First-Fit es rápido; Best-Fit aprovecha mejor el espacio, pero deja huecos diminutos."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Fragmentación",
+   "a": {
+    "tag": "Externa",
+    "color": "rojo",
+    "items": [
+     "Hay **suficiente memoria libre total**, pero en **huecos separados**",
+     "Ocurre con **asignación contigua**",
+     "Se reduce con **compactación**",
+     "Se evita con **paginación**"
+    ]
+   },
+   "b": {
+    "tag": "Interna",
+    "color": "verde",
+    "items": [
+     "Se asigna **más** memoria de la solicitada",
+     "El **desperdicio queda dentro** del bloque asignado",
+     "Típica de la **paginación** (última página incompleta)",
+     "Se reduce con **páginas más pequeñas**"
+    ]
+   },
+   "narracion": [
+    "La fragmentación externa ocurre cuando hay suficiente memoria libre en total, pero en huecos separados. Es propia de la asignación contigua. Se reduce con compactación y se evita con paginación.",
+    "La fragmentación interna ocurre cuando se asigna más memoria de la solicitada y el desperdicio queda dentro del bloque. Es típica de la paginación, por la última página incompleta, y se reduce con páginas más pequeñas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Paginación y segmentación",
+   "a": {
+    "tag": "Paginación",
+    "color": "verde",
+    "items": [
+     "Memoria física en **marcos** y lógica en **páginas** del mismo tamaño",
+     "**Tabla de páginas**: página → marco",
+     "Dirección lógica = **página + desplazamiento (offset)**",
+     "**Sin fragmentación externa**"
+    ]
+   },
+   "b": {
+    "tag": "Segmentación",
+    "color": "rojo",
+    "items": [
+     "Divide según la **vista del programa**: código, datos, pila",
+     "Segmentos de **tamaño variable**",
+     "Dirección = **(segmento, desplazamiento)**",
+     "Puede sufrir **fragmentación externa**"
+    ]
+   },
+   "narracion": [
+    "En la paginación, la memoria física se divide en marcos y la lógica en páginas del mismo tamaño. Una tabla de páginas traduce página a marco. La dirección lógica es página más desplazamiento. No hay fragmentación externa.",
+    "La segmentación divide según la vista del programa: código, datos y pila, en segmentos de tamaño variable. La dirección es segmento y desplazamiento, y puede sufrir fragmentación externa."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Traducción de direcciones",
+   "formulas": [
+    {
+     "nombre": "Página y offset",
+     "expr": "página = dir ÷ tamaño de página",
+     "nota": "offset = dir mod tamaño de página"
+    },
+    {
+     "nombre": "Dirección física",
+     "expr": "física = marco × tamaño + offset",
+     "nota": "se consulta la tabla de páginas"
+    },
+    {
+     "nombre": "Ejemplo: página de 4 KB (4096), dirección 10000",
+     "expr": "página = 2 · offset = 10000 − 8192 = 1808",
+     "nota": "si la página 2 está en el marco 3 → 3 × 4096 + 1808 = 14096"
+    }
+   ],
+   "narracion": [
+    "La dirección lógica se divide en número de página, que es la división entera entre el tamaño de página, y desplazamiento, que es el residuo. La dirección física es el marco por el tamaño, más el desplazamiento. Por ejemplo, con páginas de cuatro kilobytes, o cuatro mil noventa y seis, la dirección diez mil da página dos y desplazamiento mil ochocientos ocho. Si la página dos está en el marco tres, la dirección física es tres por cuatro mil noventa y seis, más mil ochocientos ocho: catorce mil noventa y seis."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El algoritmo que elige el hueco más pequeño que sea suficiente es:",
+   "opciones": [
+    "First-Fit",
+    "Best-Fit",
+    "Worst-Fit",
+    "Round Robin"
+   ],
+   "correcta": "b",
+   "explicacion": "Best-Fit minimiza el hueco sobrante en cada asignación.",
+   "explicacion_voz": "Best-Fit minimiza el hueco sobrante en cada asignación."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La paginación elimina la fragmentación:",
+   "opciones": [
+    "Interna",
+    "De disco",
+    "Externa",
+    "De cache"
+   ],
+   "correcta": "c",
+   "explicacion": "Pero puede producir fragmentación interna.",
+   "explicacion_voz": "Pero puede producir fragmentación interna."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Con páginas de 4096 bytes, la dirección lógica 10000 corresponde a la página:",
+   "opciones": [
+    "2",
+    "3",
+    "1",
+    "0"
+   ],
+   "correcta": "a",
+   "explicacion": "10000 ÷ 4096 = 2, con offset 1808.",
+   "explicacion_voz": "10000 ÷ 4096 = 2, con offset 1808."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Huecos libres de memoria (en KB): 100, 500, 200, 300 y 600. Llegan procesos de 212, 417, 112 y 426 KB. (a) ¿Qué ocurre con First-Fit? (b) ¿Y con Best-Fit? (c) ¿Cuál aprovecha mejor la memoria? (d) Con páginas de 4096 bytes, ¿qué página y offset tiene la dirección 10000?",
+   "narracion_enunciado": "Huecos libres de memoria, en kilobytes: cien, quinientos, doscientos, trescientos y seiscientos. Llegan procesos de doscientos doce, cuatrocientos diecisiete, ciento doce y cuatrocientos veintiséis. Qué ocurre con First-Fit, qué ocurre con Best-Fit, cuál aprovecha mejor la memoria, y con páginas de cuatro mil noventa y seis bytes, qué página y offset tiene la dirección diez mil.",
+   "solucion": [
+    "**First-Fit**: 212 → 500 · 417 → 600 · 112 → 288 · **426 no cabe** (queda esperando)",
+    "**Best-Fit**: 212 → 300 · 417 → 500 · 112 → 200 · 426 → 600: **los cuatro caben**",
+    "Aquí **Best-Fit** aprovecha mejor la memoria",
+    "Fragmentación externa: huecos sobrantes de **100, 83, 88, 88 y 174** KB",
+    "Dirección 10000 con páginas de 4096: **página 2, offset 1808**"
+   ],
+   "narracion_solucion": [
+    "Con First-Fit, el de doscientos doce va al hueco de quinientos, el de cuatrocientos diecisiete al de seiscientos, el de ciento doce al sobrante de doscientos ochenta y ocho, y el de cuatrocientos veintiséis no cabe: queda esperando. Con Best-Fit, el de doscientos doce va al de trescientos, el de cuatrocientos diecisiete al de quinientos, el de ciento doce al de doscientos, y el de cuatrocientos veintiséis al de seiscientos: los cuatro caben. Aquí Best-Fit aprovecha mejor la memoria, aunque deja huecos pequeños. Y la dirección diez mil, con páginas de cuatro mil noventa y seis, es la página dos con desplazamiento mil ochocientos ocho."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**First-Fit** primero que cabe · **Best-Fit** el más ajustado · **Worst-Fit** el mayor",
+    "**Externa**: huecos separados · **interna**: desperdicio dentro del bloque",
+    "**Paginación**: marcos y páginas fijos, tabla de páginas",
+    "**Segmentación**: segmentos variables (segmento, offset)",
+    "**Página = dir ÷ tamaño** · **offset = dir mod tamaño**"
+   ],
+   "narracion": [
+    "Para llevar al examen: First-Fit elige el primer hueco que cabe, Best-Fit el más ajustado y Worst-Fit el mayor. La fragmentación externa son huecos separados y la interna, desperdicio dentro del bloque. La paginación usa marcos y páginas fijos con tabla de páginas. La segmentación usa segmentos variables. Y la página es la dirección entre el tamaño, y el desplazamiento es el residuo."
+   ]
+  }
+ ]
+}

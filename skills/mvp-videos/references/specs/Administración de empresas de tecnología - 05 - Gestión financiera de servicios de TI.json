@@ -1,0 +1,219 @@
+{
+ "curso": "Administración de empresas de tecnología",
+ "tema": "Gestión financiera de servicios de TI",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Administración de Empresas de Tecnología · Tema 5",
+   "titulo": "Gestión financiera de servicios de TI",
+   "subtitulo": "Costos, business case y actividades financieras",
+   "narracion": [
+    "En este video vemos la gestión financiera de servicios de TI: su propósito, el modelo de costos con sus tipos, el escudo fiscal, el análisis costo beneficio dentro del business case, y las actividades financieras."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "La tecnología no es gratis",
+   "a": {
+    "tag": "Qué se busca",
+    "color": "verde",
+    "items": [
+     "**Saber dónde invertir** y cómo hacerlo",
+     "Hacer de TI **un activo**, no solo un costo",
+     "**Reducir** el costo"
+    ]
+   },
+   "b": {
+    "tag": "Propósito del proceso",
+    "color": "rojo",
+    "items": [
+     "Asegurar el **nivel adecuado de fondos**",
+     "Para **diseñar, desarrollar y entregar** servicios",
+     "Que cumplan la **estrategia** de la organización"
+    ]
+   },
+   "narracion": [
+    "Todo lo que tiene que ver con tecnología no es barato, ni mucho menos gratis. Se busca saber dónde invertir y cómo hacerlo, hacer de TI un activo y no solo un costo, y reducir el costo.",
+    "El propósito de la gestión financiera es asegurar el nivel adecuado de fondos para diseñar, desarrollar y entregar servicios que cumplan la estrategia de la organización. Primero hay que conocer el costo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Modelo de costos: tipos",
+   "columnas": [
+    "Tipo",
+    "Idea clave"
+   ],
+   "filas": [
+    [
+     "Directo",
+     "Atribuible a un producto o servicio específico"
+    ],
+    [
+     "Indirecto",
+     "Compartido por un grupo de personas o elementos; no es explícito"
+    ],
+    [
+     "Capital",
+     "Infraestructura y equipos: crea ganancia futura y se deprecia"
+    ],
+    [
+     "Operacional",
+     "Mantenimiento mensual o anual; no tiene valor en el tiempo"
+    ],
+    [
+     "Por servicio",
+     "Costos para levantar y sostener cada servicio, según demanda"
+    ]
+   ],
+   "nota": "Un modelo de costos permite determinar el costo de los servicios y asignarlos correctamente",
+   "narracion": [
+    "Un modelo de costos permite determinar el costo de proveer servicios y asignarlo correctamente. Los tipos. Directo: atribuible a un producto o servicio específico. Indirecto: compartido por un grupo de personas o elementos, no es explícito en el producto. Capital: infraestructura y equipos que crean ganancia futura y se deprecian. Operacional: mantenimiento mensual o anual, sin valor en el tiempo, es un gasto irrecuperable. Y costo por servicio: lo necesario para levantar y sostener cada servicio, y sirve para aumentar o disminuir capacidades según la demanda."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Depreciación y escudo fiscal",
+   "formulas": [
+    {
+     "nombre": "Depreciación lineal",
+     "expr": "(costo − salvamento) / vida útil",
+     "nota": "los bienes de capital pierden valor en el tiempo (activos tangibles)"
+    },
+    {
+     "nombre": "Escudo fiscal",
+     "expr": "depreciación × tasa de impuesto",
+     "nota": "ahorro de impuestos porque la depreciación reduce la utilidad gravable"
+    },
+    {
+     "nombre": "Ejemplo",
+     "expr": "(200,000 − 0)/5 = 40,000 · 40,000 × 25 % = 10,000",
+     "nota": "servidor de Q200,000, 5 años, tasa de 25 % (supuesto)"
+    }
+   ],
+   "narracion": [
+    "Los bienes de capital se deprecian. La depreciación lineal es costo menos salvamento, entre la vida útil. El escudo fiscal es la depreciación por la tasa de impuesto: el ahorro de impuestos porque la depreciación reduce la utilidad gravable. Por ejemplo, un servidor de doscientos mil quetzales a cinco años se deprecia cuarenta mil al año, y con una tasa supuesta de veinticinco por ciento el escudo fiscal es diez mil."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Business case y análisis costo-beneficio",
+   "pasos": [
+    {
+     "titulo": "Documento con toda la información del servicio e inversión",
+     "texto": ""
+    },
+    {
+     "titulo": "Costo-beneficio: proyectar costos vs beneficios esperados",
+     "texto": ""
+    },
+    {
+     "titulo": "Secciones: introducción, métodos, impacto, riesgos, recomendaciones",
+     "texto": ""
+    },
+    {
+     "titulo": "Se firma y se asigna el dinero de inversión",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El business case es un documento con toda la información del servicio y la inversión.",
+    "Incluye el análisis costo beneficio: la proyección de los costos del servicio comparada con los beneficios esperados.",
+    "Tiene las secciones de introducción, métodos y supuestos, impacto, riesgos y recomendaciones.",
+    "Y se prepara para ser firmado y para asignar el dinero de inversión al servicio."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Actividades financieras",
+   "columnas": [
+    "Actividad",
+    "Qué es"
+   ],
+   "filas": [
+    [
+     "Budgeting (presupuesto)",
+     "Todos los ingresos y egresos y hacia dónde va el dinero"
+    ],
+    [
+     "Accounting (contabilidad)",
+     "Libros contables: las cuentas día a día"
+    ],
+    [
+     "Charging (cobro)",
+     "Cobros según acuerdos de pago con los clientes"
+    ]
+   ],
+   "nota": "El project charter continúa al business case: incluye los requerimientos del proyecto",
+   "narracion": [
+    "Las actividades financieras son tres. Budgeting, el presupuesto: todos los ingresos y egresos, y hacia dónde va el dinero. Accounting, la contabilidad: los libros contables con las cuentas del día a día. Y charging, el cobro: los cobros según los acuerdos de pago con los clientes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El costo que se refiere al mantenimiento mensual o anual y no tiene valor en el tiempo es el costo:",
+   "opciones": [
+    "De capital",
+    "Directo",
+    "Indirecto",
+    "Operacional"
+   ],
+   "correcta": "d",
+   "explicacion": "El costo operacional es un gasto recurrente y recuperable solo a través del servicio.",
+   "explicacion_voz": "El costo operacional es un gasto recurrente y recuperable solo a través del servicio."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué actividad financiera lleva los libros contables día a día?",
+   "opciones": [
+    "Accounting",
+    "Budgeting",
+    "Charging",
+    "Retire"
+   ],
+   "correcta": "a",
+   "explicacion": "Accounting = contabilidad.",
+   "explicacion_voz": "Accounting = contabilidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un equipo de Q200,000, vida útil de 5 años y sin salvamento, tiene depreciación anual lineal de:",
+   "opciones": [
+    "Q20,000",
+    "Q50,000",
+    "Q40,000",
+    "Q200,000"
+   ],
+   "correcta": "c",
+   "explicacion": "200,000 / 5 = Q40,000.",
+   "explicacion_voz": "200,000 / 5 = Q40,000."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un servicio usa servidores de Q200,000 (vida 5 años, sin salvamento) y tiene costos operativos de Q60,000 al año (soporte, licencias, energía). Genera beneficios de Q130,000 al año. Tasa de impuesto: 25 %. (a) Clasifica cada costo. (b) Calcula el costo anual total y el beneficio neto. (c) Calcula la razón beneficio/costo. (d) Calcula el escudo fiscal.",
+   "narracion_enunciado": "Un servicio usa servidores de doscientos mil quetzales, con vida de cinco años y sin salvamento, y tiene costos operativos de sesenta mil al año. Genera beneficios de ciento treinta mil al año. La tasa de impuesto es veinticinco por ciento. Clasifica cada costo. Calcula el costo anual total y el beneficio neto. Calcula la razón beneficio costo. Y calcula el escudo fiscal.",
+   "solucion": [
+    "Servidores = **costo de capital** · soporte, licencias y energía = **costo operacional**",
+    "Depreciación = 200,000 / 5 = **Q40,000** · costo anual total = 40,000 + 60,000 = **Q100,000**",
+    "Beneficio neto = 130,000 − 100,000 = **Q30,000** · B/C = 130,000 / 100,000 = **1.3**",
+    "Escudo fiscal = 40,000 × 25 % = **Q10,000** al año"
+   ],
+   "narracion_solucion": [
+    "Los servidores son costo de capital, y el soporte, las licencias y la energía son costo operacional. La depreciación es doscientos mil entre cinco: cuarenta mil. El costo anual total es cuarenta mil más sesenta mil: cien mil. El beneficio neto es ciento treinta mil menos cien mil: treinta mil, y la razón beneficio costo es uno punto tres. El escudo fiscal es cuarenta mil por veinticinco por ciento: diez mil quetzales al año."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**TI no es gratis**: invertir bien y hacerla **un activo**",
+    "Costos: **directo, indirecto, capital, operacional**",
+    "**Depreciación** y **escudo fiscal** (dep. × tasa)",
+    "**Business case** + análisis **costo-beneficio**",
+    "Actividades: **budgeting, accounting, charging**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la tecnología no es gratis, y se busca invertir bien y hacerla un activo. Los costos son directo, indirecto, de capital y operacional. La depreciación genera el escudo fiscal, que es depreciación por tasa de impuesto. El business case incluye el análisis costo beneficio. Y las actividades financieras son presupuesto, contabilidad y cobro."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "Interés simple vs compuesto, tasa nominal vs efectiva y capitalización continua",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 3",
+   "titulo": "Interés simple vs compuesto, tasa nominal vs efectiva y capitalización continua",
+   "subtitulo": "La fórmula básica y la regla del 69",
+   "narracion": [
+    "En este video comparamos el interés simple con el compuesto, la tasa nominal con la efectiva, vemos la capitalización continua, y la regla del sesenta y nueve para estimar cuánto tarda en duplicarse el dinero."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Interés simple vs compuesto",
+   "a": {
+    "tag": "Interés simple",
+    "color": "rojo",
+    "items": [
+     "Interés **solo sobre el capital inicial**",
+     "**F = P(1 + n·i)**",
+     "Crecimiento **lineal**"
+    ]
+   },
+   "b": {
+    "tag": "Interés compuesto",
+    "color": "verde",
+    "items": [
+     "Interés **sobre capital + intereses acumulados**",
+     "**F = P(1 + i)^{n}**",
+     "Crecimiento **exponencial**"
+    ]
+   },
+   "narracion": [
+    "En el interés simple se cobra interés solo sobre el capital inicial. F es P por uno más n por i, y el crecimiento es lineal.",
+    "En el interés compuesto se cobra interés sobre el capital más los intereses acumulados. F es P por uno más i, elevado a la n, y el crecimiento es exponencial."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: P = Q1,000 · i = 10 % anual · 3 años",
+   "columnas": [
+    "Año",
+    "Simple",
+    "Compuesto"
+   ],
+   "filas": [
+    [
+     "1",
+     "Q1,100",
+     "Q1,100"
+    ],
+    [
+     "2",
+     "Q1,200",
+     "Q1,210"
+    ],
+    [
+     "3",
+     "Q1,300",
+     "Q1,331"
+    ]
+   ],
+   "nota": "La diferencia crece con el tiempo y con la tasa",
+   "narracion": [
+    "Con mil quetzales al diez por ciento anual. En el año uno ambos dan mil cien. En el año dos, simple da mil doscientos y compuesto mil doscientos diez. En el año tres, simple da mil trescientos y compuesto mil trescientos treinta y uno. La diferencia crece con el tiempo y con la tasa."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Tasa nominal vs efectiva",
+   "a": {
+    "tag": "Nominal (r)",
+    "color": "rojo",
+    "items": [
+     "**No considera** la capitalización de intereses",
+     "Puede expresarse en **cualquier periodo**",
+     "También llamada **TPA**"
+    ]
+   },
+   "b": {
+    "tag": "Efectiva (i)",
+    "color": "verde",
+    "items": [
+     "**Toma en cuenta** la acumulación del interés",
+     "Generalmente **anual**",
+     "También llamada **RPA**"
+    ]
+   },
+   "narracion": [
+    "La tasa nominal no considera la capitalización de intereses, puede expresarse en cualquier periodo, y se llama también tasa porcentual anual.",
+    "La tasa efectiva toma en cuenta la acumulación del interés, generalmente es anual, y se llama también rendimiento porcentual anual."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "De nominal a efectiva",
+   "formulas": [
+    {
+     "nombre": "Tasa efectiva por periodo",
+     "expr": "i = r / m",
+     "nota": "m = número de capitalizaciones en el periodo"
+    },
+    {
+     "nombre": "Tasa efectiva anual",
+     "expr": "i_{a} = (1 + r/m)^{m} − 1",
+     "nota": "r = tasa nominal anual"
+    },
+    {
+     "nombre": "Ejemplo de clase",
+     "expr": "18 % anual compuesto semanalmente",
+     "nota": "0.18/52 = 0.346 % semanal → (1.00346)^{52} − 1 = 19.68 %"
+    }
+   ],
+   "narracion": [
+    "La tasa efectiva por periodo es r entre m, donde m es el número de capitalizaciones. La tasa efectiva anual es uno más r entre m, elevado a la m, menos uno. En el ejemplo de clase, dieciocho por ciento anual compuesto semanalmente: cero punto dieciocho entre cincuenta y dos es cero punto trescientos cuarenta y seis por ciento semanal, y la tasa efectiva anual es uno punto cero cero trescientos cuarenta y seis a la cincuenta y dos, menos uno: diecinueve punto sesenta y ocho por ciento."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Capitalización continua y regla del 69",
+   "formulas": [
+    {
+     "nombre": "Valor futuro continuo",
+     "expr": "F = P · e^{rt}",
+     "nota": "capitalización en cada instante"
+    },
+    {
+     "nombre": "Tasa efectiva continua",
+     "expr": "i_{a} = e^{r} − 1",
+     "nota": "el límite cuando m tiende a infinito"
+    },
+    {
+     "nombre": "Regla del 69 (o 72)",
+     "expr": "t ≈ 69 / (tasa en %)",
+     "nota": "años para duplicar el dinero"
+    }
+   ],
+   "narracion": [
+    "En capitalización continua, el valor futuro es P por e elevado a r por t, y la tasa efectiva es e elevado a r, menos uno, que es el límite cuando m tiende a infinito. La regla del sesenta y nueve, o setenta y dos, estima los años para duplicar el dinero: sesenta y nueve entre la tasa en porcentaje."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el interés compuesto, el interés se calcula sobre:",
+   "opciones": [
+    "Solo el capital inicial",
+    "Solo los intereses",
+    "El impuesto",
+    "El capital más los intereses acumulados"
+   ],
+   "correcta": "d",
+   "explicacion": "El compuesto capitaliza los intereses acumulados.",
+   "explicacion_voz": "El compuesto capitaliza los intereses acumulados."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una tasa de 12 % anual capitalizada mensualmente tiene una tasa efectiva anual:",
+   "opciones": [
+    "Mayor que 12 %",
+    "Igual a 12 %",
+    "Menor que 12 %",
+    "No se puede calcular"
+   ],
+   "correcta": "a",
+   "explicacion": "(1 + 0.12/12)^12 − 1 = 12.68 %, mayor que la nominal.",
+   "explicacion_voz": "(1 + 0.12/12)^12 − 1 = 12.68 %, mayor que la nominal."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Con la regla del 69, ¿en cuántos años se duplica el dinero a 10 % anual?",
+   "opciones": [
+    "Cerca de 3 años",
+    "Cerca de 7 años",
+    "Cerca de 10 años",
+    "Cerca de 20 años"
+   ],
+   "correcta": "b",
+   "explicacion": "69 / 10 ≈ 7 años.",
+   "explicacion_voz": "69 / 10 ≈ 7 años."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un banco ofrece 12 % anual capitalizado mensualmente. (a) Calcula la tasa efectiva mensual. (b) Calcula la tasa efectiva anual. (c) Con la regla del 69, ¿en cuántos años se duplica el dinero a 12 %? (d) ¿Cuánto tendrás en un año si depositas Q10,000?",
+   "narracion_enunciado": "Un banco ofrece doce por ciento anual capitalizado mensualmente. Calcula la tasa efectiva mensual. Calcula la tasa efectiva anual. Con la regla del sesenta y nueve, en cuántos años se duplica el dinero a doce por ciento. Y cuánto tendrás en un año si depositas diez mil quetzales.",
+   "solucion": [
+    "Mensual: i = 0.12 / 12 = **1 %**",
+    "Anual: (1.01)^{12} − 1 = **12.68 %**",
+    "Duplicar: 69 / 12 ≈ **5.75 años** (cerca de 6)",
+    "F = 10,000 × (1.01)^{12} = **Q11,268.25**"
+   ],
+   "narracion_solucion": [
+    "La tasa mensual es doce por ciento entre doce: uno por ciento. La efectiva anual es uno punto cero uno a la doce, menos uno: doce punto sesenta y ocho por ciento. Para duplicar, sesenta y nueve entre doce son casi seis años. Y el valor futuro es diez mil por uno punto cero uno a la doce: once mil doscientos sesenta y ocho quetzales con veinticinco."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Simple**: F = P(1 + n·i) · **compuesto**: F = P(1 + i)^{n}",
+    "**Nominal** r no capitaliza · **efectiva** i sí",
+    "**i_{a} = (1 + r/m)^{m} − 1**",
+    "**Continua**: F = P·e^{rt}, i_{a} = e^{r} − 1",
+    "**Regla del 69**: años ≈ 69 / tasa %"
+   ],
+   "narracion": [
+    "Para llevar al examen: el interés simple es P por uno más n por i, y el compuesto es P por uno más i a la n. La tasa nominal no capitaliza, y la efectiva sí. La efectiva anual es uno más r entre m, a la m, menos uno. La continua es P por e a la r t, con efectiva e a la r menos uno. Y la regla del sesenta y nueve estima los años para duplicar."
+   ]
+  }
+ ]
+}

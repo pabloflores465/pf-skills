@@ -1,0 +1,210 @@
+{
+ "curso": "Inteligencia Artificial",
+ "tema": "Máquinas de soporte vectorial (SVM)",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Inteligencia Artificial · Tema 5",
+   "titulo": "Máquinas de soporte vectorial (SVM)",
+   "subtitulo": "Margen máximo, vectores de soporte y kernels",
+   "narracion": [
+    "En este video vemos las máquinas de soporte vectorial: el hiperplano de margen máximo, los vectores de soporte, el margen blando con el parámetro C, y el truco del kernel."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "SVM lineal de margen duro",
+   "formulas": [
+    {
+     "nombre": "Hiperplano y clasificación",
+     "expr": "f(x) = wᵀx + b  ·  ŷ = signo(f(x))",
+     "nota": "Frontera: f(x) = 0 · clases y ∈ {+1, −1}"
+    },
+    {
+     "nombre": "Margen",
+     "expr": "margen = 2 / ‖w‖",
+     "nota": "Las rectas f = +1 y f = −1 pasan por los puntos más cercanos"
+    },
+    {
+     "nombre": "Problema de optimización",
+     "expr": "min ½‖w‖²   sujeto a   yᵢ(wᵀxᵢ + b) ≥ 1",
+     "nota": "Maximizar el margen ≡ minimizar ‖w‖"
+    }
+   ],
+   "narracion": [
+    "La SVM lineal clasifica con el signo de f de x, igual a w transpuesta x más b. La frontera es donde f vale cero, y las clases son más uno y menos uno. El margen es dos entre la norma de w: las rectas f igual a más uno y menos uno pasan por los puntos más cercanos. El problema es minimizar un medio de la norma de w al cuadrado, sujeto a que cada punto cumpla y i por f de x i, mayor o igual a uno. Maximizar el margen equivale a minimizar la norma de w."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Vectores de soporte",
+   "items": [
+    "Son los puntos **sobre el margen** (yᵢ·f(xᵢ) = 1)",
+    "Son los **más cercanos** a la frontera",
+    "**Solo ellos** determinan el hiperplano",
+    "Quitar otros puntos **no cambia** la solución",
+    "En la forma dual: solo tienen **αᵢ > 0**"
+   ],
+   "narracion": [
+    "Los vectores de soporte son los puntos sobre el margen, los más cercanos a la frontera. Solo ellos determinan el hiperplano: si se quitan otros puntos, la solución no cambia. En la forma dual, solo tienen multiplicador alfa mayor que cero."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Margen blando y pérdida de bisagra (hinge)",
+   "formulas": [
+    {
+     "nombre": "Margen blando",
+     "expr": "min ½‖w‖² + C · Σ ξᵢ   con   yᵢ f(xᵢ) ≥ 1 − ξᵢ,  ξᵢ ≥ 0",
+     "nota": "ξᵢ: holgura (violación del margen) · C: penalización"
+    },
+    {
+     "nombre": "Pérdida de bisagra",
+     "expr": "ξᵢ = max(0, 1 − yᵢ · f(xᵢ))",
+     "nota": "0 si el punto está bien clasificado fuera del margen · > 1 si está mal clasificado"
+    },
+    {
+     "nombre": "Efecto de C",
+     "expr": "C grande → margen estrecho, pocos errores   ·   C pequeño → margen amplio, más tolerancia",
+     "nota": "C grande: riesgo de sobreajuste · C pequeño: riesgo de subajuste"
+    }
+   ],
+   "narracion": [
+    "Con datos que no son perfectamente separables se usa margen blando: se añade una holgura ξ i para cada punto, penalizada con el parámetro C. La holgura es la pérdida de bisagra: el máximo entre cero y uno menos y i por f de x i. Es cero si el punto está bien clasificado fuera del margen, y mayor que uno si está mal clasificado. Un C grande da un margen estrecho y pocos errores, con riesgo de sobreajuste; un C pequeño da un margen amplio y más tolerancia, con riesgo de subajuste."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "El truco del kernel (datos no lineales)",
+   "columnas": [
+    "Kernel",
+    "Fórmula K(x, z)",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "Lineal",
+     "xᵀz",
+     "Frontera lineal"
+    ],
+    [
+     "Polinomial",
+     "(xᵀz + c)^d",
+     "Curvas de grado d"
+    ],
+    [
+     "RBF (gaussiano)",
+     "exp(−γ‖x − z‖²)",
+     "Fronteras muy flexibles; γ controla el alcance"
+    ]
+   ],
+   "nota": "Ejemplo RBF: x = (0,0), z = (1,0), γ = 1 → K = e⁻¹ ≈ 0.37 · f(x) = Σ αᵢ yᵢ K(xᵢ, x) + b",
+   "narracion": [
+    "El truco del kernel permite separar datos no lineales sin calcular explícitamente el espacio de características: se reemplaza el producto punto por una función kernel K de x y z. El kernel lineal da una frontera lineal. El polinomial usa x transpuesta z más c, a la d, y da curvas de grado d. Y el R B F, o gaussiano, usa e a la menos gamma por la distancia al cuadrado, y da fronteras muy flexibles, con gamma controlando el alcance. Con x igual a cero cero, z igual a uno cero y gamma uno, K es e a la menos uno, cerca de cero punto treinta y siete."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: w = (1, 1), b = −3 → frontera x₁ + x₂ = 3",
+   "columnas": [
+    "Punto",
+    "f(x) = x₁ + x₂ − 3",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "(2, 2)",
+     "1",
+     "Clase +1, **sobre el margen** (vector de soporte)"
+    ],
+    [
+     "(1, 1)",
+     "−1",
+     "Clase −1, **sobre el margen** (vector de soporte)"
+    ],
+    [
+     "(3, 2)",
+     "2",
+     "Clase +1, fuera del margen"
+    ],
+    [
+     "Margen",
+     "2 / ‖w‖ = 2 / √2",
+     "≈ 1.414"
+    ]
+   ],
+   "nota": "Distancia de un punto a la frontera = |f(x)| / ‖w‖",
+   "narracion": [
+    "Con w igual a uno, uno y b igual a menos tres, la frontera es x uno más x dos igual a tres. El punto dos, dos da f igual a uno: clase más uno y sobre el margen, un vector de soporte. El punto uno, uno da f igual a menos uno: clase menos uno, también sobre el margen. El punto tres, dos da f igual a dos: clase más uno, fuera del margen. El margen es dos entre raíz de dos, cerca de uno punto cuatrocientos catorce."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El margen de una SVM lineal es:",
+   "opciones": [
+    "‖w‖ / 2",
+    "2 / ‖w‖",
+    "‖w‖²",
+    "1 / b"
+   ],
+   "correcta": "b",
+   "explicacion": "margen = 2/‖w‖: maximizar el margen es minimizar ‖w‖.",
+   "explicacion_voz": "margen = 2/‖w‖: maximizar el margen es minimizar ‖w‖."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Los vectores de soporte son:",
+   "opciones": [
+    "Los puntos más alejados",
+    "Todos los puntos de entrenamiento",
+    "Los puntos mal etiquetados",
+    "Los puntos sobre el margen, los más cercanos a la frontera"
+   ],
+   "correcta": "d",
+   "explicacion": "Solo ellos determinan el hiperplano.",
+   "explicacion_voz": "Solo ellos determinan el hiperplano."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El truco del kernel permite:",
+   "opciones": [
+    "Separar datos no lineales sin calcular explícitamente el espacio de características",
+    "Eliminar el parámetro C",
+    "Hacer la SVM más lenta",
+    "Usar solo datos lineales"
+   ],
+   "correcta": "a",
+   "explicacion": "Se reemplaza el producto punto por K(x, z).",
+   "explicacion_voz": "Se reemplaza el producto punto por K(x, z)."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Con w = (1, 1) y b = −3, clasifica (3, 2) y (2, 0.5), calcula la distancia de (3, 2) a la frontera y la holgura de (2, 0.5) si su etiqueta real es +1.",
+   "narracion_enunciado": "Con w igual a uno, uno y b igual a menos tres, clasifica los puntos tres, dos y dos, cero punto cinco, calcula la distancia del punto tres, dos a la frontera y la holgura del punto dos, cero punto cinco si su etiqueta real es más uno.",
+   "solucion": [
+    "(3, 2): f = 3 + 2 − 3 = **2** → **clase +1**",
+    "Distancia = |f| / ‖w‖ = 2 / √2 ≈ **1.414** (fuera del margen)",
+    "(2, 0.5): f = 2 + 0.5 − 3 = **−0.5** → predice **−1**",
+    "Con y = +1: ξ = max(0, 1 − (+1)(−0.5)) = **1.5**",
+    "**ξ > 1** → está **mal clasificado**; un C grande lo penalizaría fuertemente"
+   ],
+   "narracion_solucion": [
+    "Para tres, dos, f es tres más dos menos tres, dos: clase más uno, con distancia dos entre raíz de dos, cerca de uno punto cuatrocientos catorce, fuera del margen. Para dos, cero punto cinco, f es menos cero punto cinco: se predice menos uno. Si la etiqueta real es más uno, la holgura es el máximo entre cero y uno menos menos cero punto cinco, uno punto cinco. Como es mayor que uno, está mal clasificado, y un C grande lo penalizaría fuertemente."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**f(x) = wᵀx + b** · margen **2/‖w‖**",
+    "Min **½‖w‖²** con **yᵢ f(xᵢ) ≥ 1**",
+    "**Vectores de soporte** definen el hiperplano",
+    "Margen blando: **ξ = max(0, 1 − y f(x))**, parámetro **C**",
+    "**Kernel** lineal, polinomial, **RBF**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la SVM clasifica con el signo de w transpuesta x más b, con margen dos entre la norma de w. Se minimiza un medio de la norma al cuadrado con la restricción y i por f de x i, mayor o igual a uno. Los vectores de soporte definen el hiperplano. En margen blando, la holgura es la pérdida de bisagra y C controla la penalización. Y con el truco del kernel, lineal, polinomial o R B F, se separan datos no lineales."
+   ]
+  }
+ ]
+}

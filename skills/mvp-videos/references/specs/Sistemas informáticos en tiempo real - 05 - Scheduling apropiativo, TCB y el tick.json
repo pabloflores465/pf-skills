@@ -1,0 +1,203 @@
+{
+ "curso": "Sistemas informáticos en tiempo real",
+ "tema": "Scheduling apropiativo, TCB y el tick",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas informáticos en tiempo real",
+   "titulo": "Scheduling ==apropiativo==, TCB y el tick",
+   "subtitulo": "Preemptive · colas · estados · contexto · quantum",
+   "narracion": [
+    "Repaso de sistemas informáticos en tiempo real. Tema cinco: scheduling apropiativo, T C B y el tick. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Apropiativo vs cooperativo",
+   "a": {
+    "tag": "Apropiativo (preemptive)",
+    "color": "verde",
+    "items": [
+     "Una tarea de **mayor prioridad** desaloja **de inmediato** a la que corre",
+     "El **kernel** decide el cambio",
+     "**Mejor respuesta** a eventos urgentes",
+     "Exige **proteger datos compartidos**"
+    ]
+   },
+   "b": {
+    "tag": "Cooperativo",
+    "items": [
+     "La tarea **cede** el CPU por voluntad propia",
+     "Cambio solo en **puntos definidos**",
+     "Una tarea que no cede **bloquea** a las demás"
+    ]
+   },
+   "narracion": [
+    "En el scheduling apropiativo, una tarea de mayor prioridad desaloja de inmediato a la que corre. El kernel decide el cambio, la respuesta a eventos urgentes es mejor, pero hay que proteger los datos compartidos.",
+    "En el cooperativo, la tarea cede el procesador por voluntad propia, y una tarea que no cede bloquea a las demás."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Estados de una tarea",
+   "nodos": [
+    {
+     "titulo": "Lista",
+     "texto": "Espera el CPU"
+    },
+    {
+     "titulo": "Ejecutando",
+     "texto": "Tiene el CPU"
+    },
+    {
+     "titulo": "Bloqueada",
+     "texto": "Espera evento o tiempo"
+    },
+    {
+     "titulo": "Suspendida",
+     "texto": "Detenida a propósito"
+    }
+   ],
+   "pie": "Lista ↔ Ejecutando por el planificador · Ejecutando → Bloqueada al esperar · Bloqueada → Lista al llegar el evento",
+   "narracion": [
+    "Una tarea puede estar lista, esperando el procesador; ejecutando, con el procesador; bloqueada, esperando un evento o un tiempo; o suspendida, detenida a propósito. El planificador mueve las tareas entre lista y ejecutando. Al esperar, pasan a bloqueada, y al llegar el evento, vuelven a lista."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Uso de colas",
+   "items": [
+    "**Cola de listas:** ordenada por **prioridad**",
+    "El planificador toma la **primera** de la cola de listas",
+    "**Cola de bloqueadas:** espera de eventos o de un **retardo**",
+    "Al cumplirse la espera, la tarea pasa a la cola de **listas**"
+   ],
+   "narracion": [
+    "La cola de listas está ordenada por prioridad, y el planificador toma la primera. La cola de bloqueadas guarda las tareas que esperan eventos o un retardo. Al cumplirse la espera, la tarea pasa a la cola de listas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Bloque de control de tareas (TCB)",
+   "columnas": [
+    "Campo",
+    "Para qué sirve"
+   ],
+   "filas": [
+    [
+     "**Identificador y nombre**",
+     "Distinguir la tarea"
+    ],
+    [
+     "**Prioridad**",
+     "Orden de planificación"
+    ],
+    [
+     "**Estado**",
+     "Lista, ejecutando, bloqueada o suspendida"
+    ],
+    [
+     "**Puntero de pila**",
+     "Dónde guardó su **contexto**"
+    ],
+    [
+     "**Contexto**",
+     "Registros y contador de programa"
+    ]
+   ],
+   "nota": "El TCB (descriptor) permite guardar y restaurar la tarea en un cambio de contexto",
+   "narracion": [
+    "El bloque de control de tareas, o T C B, también llamado descriptor, guarda el identificador, la prioridad, el estado, el puntero de pila y el contexto, que son los registros y el contador de programa. Gracias a él se guarda y restaura la tarea en un cambio de contexto."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "El tick y el quantum",
+   "formulas": [
+    {
+     "nombre": "Tick",
+     "expr": "interrupción periódica del temporizador",
+     "nota": "Ejemplo: 1 ms. Cuenta el tiempo y despierta al planificador"
+    },
+    {
+     "nombre": "Quantum",
+     "expr": "quantum = N ticks",
+     "nota": "Tiempo máximo antes de ceder entre tareas de igual prioridad"
+    },
+    {
+     "nombre": "Respuesta",
+     "expr": "mayor prioridad → menor tiempo de respuesta",
+     "nota": "Las de baja prioridad esperan más y sufren más interferencia"
+    }
+   ],
+   "narracion": [
+    "El tick es una interrupción periódica del temporizador, por ejemplo cada milisegundo. Cuenta el tiempo y despierta al planificador. El quantum es un número de ticks: el tiempo máximo antes de ceder entre tareas de igual prioridad. Y a mayor prioridad, menor tiempo de respuesta: las de baja prioridad esperan más."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un scheduler apropiativo, cuando una tarea de mayor prioridad queda lista:",
+   "opciones": [
+    "Espera a que termine la actual",
+    "Desaloja de inmediato a la que corre",
+    "Se pone en la cola de bloqueadas",
+    "Se suspende"
+   ],
+   "correcta": "b",
+   "explicacion": "Preempt: la de mayor prioridad toma el CPU enseguida.",
+   "explicacion_voz": "Preempt: la de mayor prioridad toma el procesador enseguida."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál de estos datos NO guarda normalmente el TCB?",
+   "opciones": [
+    "Prioridad",
+    "Puntero de pila",
+    "Estado",
+    "Código fuente de la tarea"
+   ],
+   "correcta": "d",
+   "explicacion": "El TCB guarda datos de control, no el código fuente.",
+   "explicacion_voz": "El T C B guarda datos de control, no el código fuente."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El tick del sistema es:",
+   "opciones": [
+    "Una interrupción periódica del temporizador",
+    "Un error de la tarea",
+    "La prioridad más alta",
+    "Una cola de bloqueadas"
+   ],
+   "correcta": "a",
+   "explicacion": "Marca el paso del tiempo y activa al planificador.",
+   "explicacion_voz": "Marca el paso del tiempo y activa al planificador."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Tick = 1 ms. La tarea A (alta prioridad) llama a un retardo de 5 ticks; B (media) y C (baja) están listas. (1) ¿Quién corre cuando A se bloquea? (2) ¿Qué pasa a los 5 ms? (3) ¿Qué datos se guardan al desalojar a B? (4) ¿Dónde está A durante el retardo? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. El tick es de un milisegundo. La tarea A, de alta prioridad, llama a un retardo de cinco ticks. B, de prioridad media, y C, de prioridad baja, están listas. Uno: quién corre cuando A se bloquea. Dos: qué pasa a los cinco milisegundos. Tres: qué datos se guardan al desalojar a B. Cuatro: dónde está A durante el retardo. Resuelve.",
+   "solucion": [
+    "(1) **B**: la de mayor prioridad en la cola de listas",
+    "(2) A **vuelve a lista** y, al ser mayor, **desaloja a B**",
+    "(3) **Contexto** de B (registros, PC) en su **pila**, referenciado por su **TCB**",
+    "(4) En la **cola de bloqueadas**, hasta cumplir el retardo"
+   ],
+   "narracion_solucion": "Propuesta. Uno: corre B, la de mayor prioridad entre las listas. Dos: a los cinco milisegundos, A vuelve a la cola de listas y, como tiene mayor prioridad, desaloja a B. Tres: se guarda el contexto de B, es decir registros y contador de programa, en su pila, referenciado por su T C B. Y cuatro: A está en la cola de bloqueadas hasta cumplir el retardo."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Apropiativo:** la mayor prioridad **desaloja** de inmediato",
+    "Estados: **lista, ejecutando, bloqueada, suspendida**",
+    "**TCB:** prioridad, estado, puntero de pila, contexto",
+    "**Tick:** interrupción periódica; **quantum** = N ticks",
+    "A mayor prioridad, **menor tiempo de respuesta**"
+   ],
+   "narracion": [
+    "Para llevar al examen. En el apropiativo, la mayor prioridad desaloja de inmediato. Los estados son lista, ejecutando, bloqueada y suspendida. El T C B guarda prioridad, estado, puntero de pila y contexto. El tick es una interrupción periódica y el quantum son N ticks. Y a mayor prioridad, menor tiempo de respuesta."
+   ]
+  }
+ ]
+}

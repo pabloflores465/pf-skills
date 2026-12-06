@@ -1,0 +1,280 @@
+{
+ "curso": "Análisis de datos",
+ "tema": "Factorización de matrices y PCA",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Análisis de datos · Tema 8",
+   "titulo": "Factorización de matrices y PCA",
+   "subtitulo": "LU, QR y análisis de componentes principales",
+   "narracion": [
+    "En este video vemos la factorización de matrices, L U y Q R, y el análisis de componentes principales, o P C A: cómo se deriva a partir de la matriz de covarianza, cómo se interpreta y cuántos componentes conservar."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Factorización de matrices",
+   "columnas": [
+    "Factorización",
+    "Forma",
+    "Uso principal"
+   ],
+   "filas": [
+    [
+     "LU",
+     "A = L·U",
+     "Resolver Ax = b; determinante"
+    ],
+    [
+     "QR",
+     "A = Q·R (Q ortogonal)",
+     "Mínimos cuadrados estables"
+    ],
+    [
+     "Autodescomp.",
+     "A = V·Λ·V⁻¹",
+     "PCA (covarianza)"
+    ],
+    [
+     "SVD",
+     "A = U·Σ·Vᵀ",
+     "PCA, compresión, recomendación"
+    ]
+   ],
+   "nota": "Descomponer una matriz en factores simples facilita calcular, resolver y reducir dimensión",
+   "narracion": [
+    "La factorización L U escribe A como una matriz triangular inferior por una triangular superior: sirve para resolver sistemas rápido y calcular determinantes. La Q R escribe A como una matriz ortogonal por una triangular superior: da mínimos cuadrados estables. La autodescomposición escribe A como V por lambda por V inversa, y en matrices simétricas V es ortogonal: base de P C A. Y la S V D escribe A como U por sigma por V transpuesta: sirve para P C A, compresión y sistemas de recomendación."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo LU: A = [[2, 1], [4, 3]], b = (3, 7)",
+   "columnas": [
+    "Paso",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Eliminación: factor 4/2",
+     "L = [[1, 0], [2, 1]]  ·  U = [[2, 1], [0, 1]]",
+     "A = L·U ✓"
+    ],
+    [
+     "Sustitución hacia adelante: L·y = b",
+     "y₁ = 3 · y₂ = 7 − 2·3",
+     "y = (3, 1)"
+    ],
+    [
+     "Sustitución hacia atrás: U·x = y",
+     "x₂ = 1 · 2x₁ + 1 = 3",
+     "x = (1, 1)"
+    ],
+    [
+     "Determinante",
+     "det A = 2·1",
+     "2"
+    ]
+   ],
+   "nota": "Factorizar una vez y reutilizar L y U para muchos vectores b",
+   "narracion": [
+    "Para A igual a dos, uno, cuatro, tres, y b igual a tres, siete: la eliminación con factor cuatro entre dos da L igual a uno, cero, dos, uno, y U igual a dos, uno, cero, uno. La sustitución hacia adelante resuelve L por y igual a b: y uno es tres, y dos es siete menos dos por tres, uno. La sustitución hacia atrás resuelve U por x igual a y: x dos es uno, y dos x uno más uno es tres, así que x uno es uno. El determinante es dos por uno, dos. Se factoriza una vez y se reutilizan L y U para muchos vectores b."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo QR por Gram–Schmidt: columnas a₁ = (3, 4), a₂ = (1, 2)",
+   "columnas": [
+    "Paso",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "q₁ = a₁ / ‖a₁‖",
+     "‖a₁‖ = 5",
+     "q₁ = (0.6, 0.8), r₁₁ = 5"
+    ],
+    [
+     "r₁₂ = q₁ · a₂",
+     "0.6·1 + 0.8·2",
+     "2.2"
+    ],
+    [
+     "u₂ = a₂ − r₁₂·q₁",
+     "(1, 2) − 2.2·(0.6, 0.8) = (−0.32, 0.24)",
+     "‖u₂‖ = 0.4 = r₂₂"
+    ],
+    [
+     "q₂ = u₂ / ‖u₂‖",
+     "(−0.32, 0.24) / 0.4",
+     "q₂ = (−0.8, 0.6)"
+    ],
+    [
+     "Resultado",
+     "R = [[5, 2.2], [0, 0.4]]",
+     "Q = [q₁ q₂], QᵀQ = I"
+    ]
+   ],
+   "nota": "Q tiene columnas ortonormales; R es triangular superior",
+   "narracion": [
+    "En la Q R por Gram Schmidt, con columnas tres, cuatro y uno, dos: q uno es a uno entre su norma, cinco, así que q uno es cero punto seis, cero punto ocho. El producto de q uno con a dos es cero punto seis más uno punto seis, dos punto dos. Se resta esa componente de a dos: queda menos cero punto treinta y dos, cero punto veinticuatro, de norma cero punto cuatro. Normalizando, q dos es menos cero punto ocho, cero punto seis. Entonces R es cinco, dos punto dos, cero, cero punto cuatro, y Q tiene columnas ortonormales."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "PCA: análisis de componentes principales",
+   "pasos": [
+    {
+     "titulo": "Centrar (y estandarizar) las variables",
+     "texto": ""
+    },
+    {
+     "titulo": "Calcular la matriz de covarianza C = XᵀX/(n − 1)",
+     "texto": ""
+    },
+    {
+     "titulo": "Hallar valores y vectores propios de C",
+     "texto": ""
+    },
+    {
+     "titulo": "Ordenar por valor propio: PC₁ = mayor varianza",
+     "texto": ""
+    },
+    {
+     "titulo": "Proyectar: Z = X·W (columnas de W = vectores propios elegidos)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El P C A tiene cinco pasos. Se centran, y casi siempre se estandarizan, las variables. Se calcula la matriz de covarianza, X transpuesta X entre n menos uno. Se hallan sus valores y vectores propios. Se ordenan por valor propio: el primer componente tiene la mayor varianza. Y se proyectan los datos con Z igual a X por W, donde las columnas de W son los vectores propios elegidos."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Derivación e interpretación",
+   "formulas": [
+    {
+     "nombre": "Idea",
+     "expr": "max_w Var(Xw) = wᵀ C w   sujeto a   ‖w‖ = 1   →   C w = λ w",
+     "nota": "La dirección de máxima varianza es el vector propio de mayor valor propio"
+    },
+    {
+     "nombre": "Varianza explicada",
+     "expr": "VE_k = λ_k / Σ λ_j      acumulada: Σ_{i≤k} λ_i / Σ λ_j",
+     "nota": "Conservar componentes hasta ≈ 80–95 % acumulado, o por el codo del scree plot"
+    },
+    {
+     "nombre": "Relación con SVD",
+     "expr": "X = U Σ Vᵀ   →   λ_k = σ_k² / (n − 1);  V = vectores propios",
+     "nota": "En la práctica PCA se calcula con SVD (más estable)"
+    }
+   ],
+   "narracion": [
+    "La derivación busca la dirección w de norma uno que maximice la varianza de X por w, que es w transpuesta C w. La solución cumple C w igual a lambda w: el vector propio con mayor valor propio. La varianza explicada de cada componente es su valor propio entre la suma de todos, y se conservan componentes hasta cerca de ochenta a noventa y cinco por ciento acumulado, o por el codo del gráfico de sedimentación. Y en la práctica el P C A se calcula con la S V D, donde lambda es sigma cuadrado entre n menos uno y V contiene los vectores propios."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo PCA: C = [[3, 1], [1, 3]]",
+   "columnas": [
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Valores propios: det(C − λI) = (3 − λ)² − 1 = 0",
+     "λ₁ = 4, λ₂ = 2"
+    ],
+    [
+     "Vectores propios (normalizados)",
+     "v₁ = (1, 1)/√2 · v₂ = (1, −1)/√2"
+    ],
+    [
+     "Varianza explicada",
+     "PC₁: 4/6 = 66.7 % · PC₂: 33.3 %"
+    ],
+    [
+     "Proyección de x = (2, 0) sobre PC₁: (2·1 + 0·1)/√2",
+     "z₁ ≈ 1.414"
+    ],
+    [
+     "Reconstrucción solo con PC₁: z₁·v₁",
+     "(1, 1)"
+    ]
+   ],
+   "nota": "Reducir de 2 a 1 dimensión conserva 66.7 % de la varianza",
+   "narracion": [
+    "Con la matriz de covarianza tres, uno, uno, tres: el determinante de C menos lambda I es tres menos lambda, al cuadrado, menos uno, igual a cero, con valores propios cuatro y dos. Los vectores propios normalizados son uno, uno entre raíz de dos, y uno, menos uno entre raíz de dos. La varianza explicada del primer componente es cuatro entre seis, sesenta y seis punto siete por ciento, y la del segundo, treinta y tres punto tres. El punto centrado dos, cero se proyecta sobre el primer componente en dos por uno más cero, entre raíz de dos: uno punto cuatrocientos catorce. Reconstruyendo con solo ese componente se obtiene uno, uno. Reducir de dos a una dimensión conserva sesenta y seis punto siete por ciento de la varianza."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La primera componente principal (PC₁) corresponde a:",
+   "opciones": [
+    "El vector propio de menor valor propio",
+    "La media de los datos",
+    "El vector propio de mayor valor propio de la matriz de covarianza",
+    "La primera variable original"
+   ],
+   "correcta": "c",
+   "explicacion": "PC₁ es la dirección de máxima varianza.",
+   "explicacion_voz": "PC₁ es la dirección de máxima varianza."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La factorización LU se usa principalmente para:",
+   "opciones": [
+    "Resolver sistemas lineales de forma eficiente",
+    "Calcular la media",
+    "Agrupar datos",
+    "Normalizar variables"
+   ],
+   "correcta": "a",
+   "explicacion": "Se factoriza una vez y se resuelven muchos sistemas Ax = b.",
+   "explicacion_voz": "Se factoriza una vez y se resuelven muchos sistemas Ax = b."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la factorización QR:",
+   "opciones": [
+    "Q es triangular y R es ortogonal",
+    "Q es diagonal",
+    "R es la inversa de Q",
+    "Q tiene columnas ortonormales y R es triangular superior"
+   ],
+   "correcta": "d",
+   "explicacion": "A = Q·R con QᵀQ = I y R triangular superior.",
+   "explicacion_voz": "A = Q·R con QᵀQ = I y R triangular superior."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una matriz de covarianza es C = [[3, 1], [1, 3]]. (a) Halla la varianza explicada acumulada de PC₁. (b) ¿Cuántos componentes conservar para ≥ 90 %? (c) Resuelve con LU el sistema 2x₁ + x₂ = 3, 4x₁ + 3x₂ = 7.",
+   "narracion_enunciado": "Una matriz de covarianza es C igual a tres, uno, uno, tres. Halla la varianza explicada acumulada del primer componente. Cuántos componentes conservar para al menos noventa por ciento. Y resuelve con L U el sistema dos x uno más x dos igual a tres, cuatro x uno más tres x dos igual a siete.",
+   "solucion": [
+    "Valores propios **λ₁ = 4, λ₂ = 2** · suma = **6**",
+    "**PC₁**: 4/6 = **66.7 %** (acumulada)",
+    "≥ 90 % → hacen falta **2 componentes** (PC₁ + PC₂ = 100 %)",
+    "LU: L = [[1,0],[2,1]], U = [[2,1],[0,1]] → L·y = (3, 7) → **y = (3, 1)**",
+    "U·x = y → x₂ = 1, 2x₁ + 1 = 3 → **x = (1, 1)**"
+   ],
+   "narracion_solucion": [
+    "Los valores propios son cuatro y dos, con suma seis. El primer componente explica cuatro entre seis, sesenta y seis punto siete por ciento. Para llegar a noventa por ciento hacen falta los dos componentes, que suman cien por ciento. Con L U, L es uno, cero, dos, uno y U es dos, uno, cero, uno. Al resolver L por y igual a tres, siete, sale y igual a tres, uno. Al resolver U por x igual a y, x dos es uno, y dos x uno más uno es tres, así que x uno es uno: la solución es uno, uno."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**LU**: A = LU · **QR**: A = QR (Q ortogonal)",
+    "**PCA**: centrar → covarianza → **valores/vectores propios** → proyectar",
+    "**PC₁** = vector propio de **mayor λ**; **VE = λₖ/Σλ**",
+    "**SVD**: λ = σ²/(n − 1); así se calcula en la práctica",
+    "Conservar componentes por **varianza acumulada** (≈ 90 %) o **codo**"
+   ],
+   "narracion": [
+    "Para llevar al examen: A igual a L U y A igual a Q R son factorizaciones, con Q ortogonal. El P C A centra los datos, calcula la covarianza, halla valores y vectores propios y proyecta. El primer componente es el vector propio de mayor valor propio, y la varianza explicada es lambda k entre la suma. En la práctica se calcula con S V D, donde lambda es sigma cuadrado entre n menos uno. Y se conservan componentes por varianza acumulada, cerca de noventa por ciento, o por el codo."
+   ]
+  }
+ ]
+}

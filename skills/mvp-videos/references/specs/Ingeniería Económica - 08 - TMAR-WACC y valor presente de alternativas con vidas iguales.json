@@ -1,0 +1,217 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "TMAR/WACC y valor presente de alternativas con vidas iguales",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 8",
+   "titulo": "TMAR/WACC y valor presente de alternativas con vidas iguales",
+   "subtitulo": "Tipos de proyectos, tasa mínima y comparación por VP",
+   "narracion": [
+    "En este video vemos los tipos de proyectos, cómo se determina la tasa mínima atractiva de retorno con el costo promedio ponderado de capital, y cómo comparar alternativas con vidas iguales usando el valor presente."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Tipos de proyectos",
+   "a": {
+    "tag": "Independientes",
+    "color": "verde",
+    "items": [
+     "Su ejecución **no depende** de otros",
+     "Uno **no afecta** al otro",
+     "Única restricción: el **presupuesto**",
+     "Se aceptan **todos** los de VP ≥ 0"
+    ]
+   },
+   "b": {
+    "tag": "Mutuamente excluyentes",
+    "color": "rojo",
+    "items": [
+     "Elegir uno **impide** realizar otros",
+     "Compiten por el **mismo propósito**",
+     "Se compara y se elige **solo uno**",
+     "Se elige el de **mayor VP**"
+    ]
+   },
+   "narracion": [
+    "Los proyectos independientes no dependen de otros, uno no afecta al otro, y la única restricción es el presupuesto. Se aceptan todos los que tengan valor presente mayor o igual a cero.",
+    "Los proyectos mutuamente excluyentes compiten por el mismo propósito: elegir uno impide realizar los otros. Se compara y se elige solo uno, el de mayor valor presente."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "TMAR y CPPC (WACC)",
+   "formulas": [
+    {
+     "nombre": "Balance general",
+     "expr": "Activo = Pasivo + Capital",
+     "nota": "las fuentes de capital financian los activos"
+    },
+    {
+     "nombre": "CPPC / WACC",
+     "expr": "WACC = Σ (peso_{j} × costo_{j})",
+     "nota": "promedio ponderado del costo de cada fuente de capital"
+    },
+    {
+     "nombre": "Ejemplo",
+     "expr": "40 % deuda a 10 % + 60 % capital a 15 % = 13 %",
+     "nota": "0.40 × 10 + 0.60 × 15 = 4 + 9 = 13 %"
+    }
+   ],
+   "narracion": [
+    "Antes de evaluar, se determina la tasa mínima atractiva de retorno. Se parte del balance general: activo es igual a pasivo más capital, es decir, las fuentes de capital financian los activos. El costo promedio ponderado de capital, o W A C C, es el promedio ponderado del costo de cada fuente. Por ejemplo, cuarenta por ciento de deuda al diez por ciento y sesenta por ciento de capital propio al quince por ciento dan trece por ciento. Esa tasa sirve para evaluar el proyecto."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Valor presente con vidas iguales (Capítulo 5)",
+   "pasos": [
+    {
+     "titulo": "Dibujar el diagrama de flujo de cada alternativa",
+     "texto": ""
+    },
+    {
+     "titulo": "Pasar cada flujo al presente con la tasa i",
+     "texto": ""
+    },
+    {
+     "titulo": "Sumar: costo inicial + operación (P/A) + salvamento (P/F)",
+     "texto": ""
+    },
+    {
+     "titulo": "Comparar VP: elegir el mayor (menos negativo)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Con vidas iguales, los proyectos abarcan el mismo tiempo. Primero se dibuja el diagrama de flujo de cada alternativa.",
+    "Se pasa cada flujo al presente con la tasa i.",
+    "Se suma el costo inicial, la operación llevada con P sobre A, y el salvamento llevado con P sobre F.",
+    "Y se compara el valor presente: se elige el mayor, es decir, el menos negativo cuando son costos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo de clase: luces de una cancha (i = 10 %, 5 años)",
+   "columnas": [
+    "Alternativa",
+    "Costo · Operación · Salvamento",
+    "VP"
+   ],
+   "filas": [
+    [
+     "LED",
+     "2,500 · 900/año · 200",
+     "−5,787.52"
+    ],
+    [
+     "Halógenas",
+     "3,500 · 700/año · 350",
+     "−5,936.23"
+    ],
+    [
+     "Xenón",
+     "6,000 · 50/año · 100",
+     "−6,127.45"
+    ]
+   ],
+   "nota": "LED: −2,500 − 900(3.7908) + 200(0.6209) · se elige LED (mayor VP)",
+   "narracion": [
+    "Ejemplo de clase: las luces de una cancha, con tasa de diez por ciento y cinco años. Las LED cuestan dos mil quinientos, con operación de novecientos al año y salvamento de doscientos: valor presente de menos cinco mil setecientos ochenta y siete con cincuenta y dos. Las halógenas, tres mil quinientos, setecientos al año y trescientos cincuenta: menos cinco mil novecientos treinta y seis con veintitrés. El xenón, seis mil, cincuenta al año y cien: menos seis mil ciento veintisiete con cuarenta y cinco. Se elige LED, que tiene el mayor valor presente."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Regla de decisión",
+   "a": {
+    "tag": "Dos o más alternativas",
+    "color": "verde",
+    "items": [
+     "Elegir la de **mayor VP**",
+     "Con solo costos, la de **menor costo** equivalente",
+     "Considerar la opción de **no hacer nada**"
+    ]
+   },
+   "b": {
+    "tag": "Una sola alternativa",
+    "color": "rojo",
+    "items": [
+     "Aceptar si **VP ≥ 0**",
+     "Si VP < 0, **rechazar**",
+     "Proyectos independientes: **todos** los de VP ≥ 0"
+    ]
+   },
+   "narracion": [
+    "Con dos o más alternativas, se elige la de mayor valor presente. Con solo costos, la de menor costo equivalente, y hay que considerar también la opción de no hacer nada.",
+    "Con una sola alternativa, se acepta si el valor presente es mayor o igual a cero, y se rechaza si es menor. En proyectos independientes se aceptan todos los de valor presente mayor o igual a cero."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un proyecto cuya ejecución no depende de otros se llama:",
+   "opciones": [
+    "Mutuamente excluyente",
+    "Dependiente",
+    "Independiente",
+    "Contingente"
+   ],
+   "correcta": "c",
+   "explicacion": "Independiente: su ejecución no afecta ni depende de otros.",
+   "explicacion_voz": "Independiente: su ejecución no afecta ni depende de otros."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Con alternativas de costos y vidas iguales, se elige la de:",
+   "opciones": [
+    "Mayor VP (el menos negativo)",
+    "Menor salvamento",
+    "Mayor costo inicial",
+    "Mayor número de periodos"
+   ],
+   "correcta": "a",
+   "explicacion": "Se elige el mayor valor presente, es decir, el menos negativo.",
+   "explicacion_voz": "Se elige el mayor valor presente, es decir, el menos negativo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El CPPC (WACC) es:",
+   "opciones": [
+    "El costo de la deuda",
+    "La tasa de inflación",
+    "La tasa libre de riesgo",
+    "El promedio ponderado de los costos de las fuentes de capital"
+   ],
+   "correcta": "d",
+   "explicacion": "El WACC pondera el costo de cada fuente por su participación en el capital.",
+   "explicacion_voz": "El WACC pondera el costo de cada fuente por su participación en el capital."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Dos máquinas con vida de 4 años y tasa i = 12 %. Máquina A: costo Q20,000, operación Q3,000/año, salvamento Q4,000. Máquina B: costo Q15,000, operación Q4,500/año, salvamento Q2,000. (a) Calcula el VP de cada una. (b) ¿Cuál conviene? (c) ¿Qué factores usaste?",
+   "narracion_enunciado": "Dos máquinas con vida de cuatro años y tasa de doce por ciento. La máquina A cuesta veinte mil, con operación de tres mil al año y salvamento de cuatro mil. La máquina B cuesta quince mil, con operación de cuatro mil quinientos al año y salvamento de dos mil. Calcula el valor presente de cada una. Di cuál conviene. Y qué factores usaste.",
+   "solucion": [
+    "P/A (12 %, 4) = **3.0373** · P/F (12 %, 4) = **0.6355**",
+    "VP A = −20,000 − 3,000(3.0373) + 4,000(0.6355) = **−Q26,569.98**",
+    "VP B = −15,000 − 4,500(3.0373) + 2,000(0.6355) = **−Q27,397.04**",
+    "**Conviene A**: mayor VP (menos negativo) · factores **(P/A)** y **(P/F)**"
+   ],
+   "narracion_solucion": [
+    "El factor P sobre A a doce por ciento y cuatro años es tres punto cero tres siete tres, y P sobre F es cero punto seis tres cinco cinco. El valor presente de A es menos veinte mil, menos tres mil por tres punto cero tres siete tres, más cuatro mil por cero punto seis tres cinco cinco: menos veintiséis mil quinientos sesenta y nueve con noventa y ocho. El de B es menos veintisiete mil trescientos noventa y siete con cero cuatro. Conviene la A, porque tiene el mayor valor presente, el menos negativo. Los factores usados son P sobre A y P sobre F."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Independientes**: aceptar todos con VP ≥ 0",
+    "**Excluyentes**: elegir **uno**, el de mayor VP",
+    "**WACC** = promedio ponderado de las fuentes de capital",
+    "VP = costo inicial + operación(**P/A**) + salvamento(**P/F**)",
+    "Considerar siempre la opción de **no hacer nada**"
+   ],
+   "narracion": [
+    "Para llevar al examen: los proyectos independientes se aceptan si su valor presente es mayor o igual a cero. En los mutuamente excluyentes se elige uno, el de mayor valor presente. El W A C C es el promedio ponderado de las fuentes de capital. El valor presente es costo inicial, más operación con P sobre A, más salvamento con P sobre F. Y siempre hay que considerar la opción de no hacer nada."
+   ]
+  }
+ ]
+}

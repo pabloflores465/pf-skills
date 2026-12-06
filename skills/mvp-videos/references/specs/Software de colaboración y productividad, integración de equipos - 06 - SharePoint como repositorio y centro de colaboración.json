@@ -1,0 +1,175 @@
+{
+ "curso": "Software de colaboración y productividad",
+ "tema": "SharePoint como repositorio y centro de colaboración",
+ "aviso": "Basado en el programa del curso, el examen de casos y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Software de colaboración y productividad · Tema 6",
+   "titulo": "SharePoint como repositorio y centro de colaboración",
+   "subtitulo": "Sitios, bibliotecas, listas y su integración con otras herramientas",
+   "narracion": [
+    "En este video vemos cómo se usa SharePoint como repositorio central y centro de colaboración: sitios, bibliotecas con control de versiones, listas, documentación colaborativa e integraciones."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Componentes de SharePoint en el proyecto",
+   "columnas": [
+    "Componente",
+    "Para qué sirve"
+   ],
+   "filas": [
+    [
+     "**Sitio del proyecto**",
+     "Página inicial: objetivos, integrantes y visión"
+    ],
+    [
+     "**Bibliotecas**",
+     "Documentos con control de versiones y permisos"
+    ],
+    [
+     "**Listas**",
+     "Registro de cambios y seguimiento de tareas"
+    ],
+    [
+     "**Wiki / manual**",
+     "Documentación colaborativa y FAQs"
+    ],
+    [
+     "**Vistas y dashboards**",
+     "Avance visible para todo el equipo"
+    ]
+   ],
+   "nota": "SharePoint actúa como centralizador del proyecto y base de conocimiento de la oficina virtual",
+   "narracion": [
+    "Los componentes de SharePoint en el proyecto. El sitio del proyecto, con una página inicial que muestra objetivos, integrantes y visión. Las bibliotecas, con documentos, control de versiones y permisos. Las listas, para el registro de cambios y el seguimiento de tareas. La wiki y el manual, para documentación colaborativa y preguntas frecuentes. Y las vistas y dashboards, que muestran el avance. SharePoint centraliza el proyecto y funciona como base de conocimiento de la oficina virtual."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Bibliotecas y listas",
+   "a": {
+    "tag": "Biblioteca de documentos",
+    "color": "verde",
+    "items": [
+     "Guarda **archivos** organizados",
+     "**Control de versiones**: historial de cambios",
+     "**Metadatos** para clasificar y buscar",
+     "**Permisos** por persona o grupo"
+    ]
+   },
+   "b": {
+    "tag": "Lista",
+    "color": "rojo",
+    "items": [
+     "Guarda **registros** estructurados (columnas)",
+     "Ej.: **registro de cambios** o tareas",
+     "**Vistas** filtradas y gráficas",
+     "Puede disparar un **flujo de aprobación**"
+    ]
+   },
+   "narracion": [
+    "Una biblioteca de documentos guarda archivos organizados, con control de versiones que conserva el historial de cambios, metadatos para clasificar y buscar, y permisos por persona o grupo.",
+    "Una lista guarda registros estructurados en columnas, como un registro de cambios o de tareas, con vistas filtradas y gráficas, y puede disparar un flujo de aprobación."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Integraciones del ecosistema",
+   "nodos": [
+    {
+     "titulo": "Teams",
+     "texto": "Chat y reuniones del sitio"
+    },
+    {
+     "titulo": "OneDrive",
+     "texto": "Sincroniza archivos"
+    },
+    {
+     "titulo": "SharePoint",
+     "texto": "Repositorio central"
+    },
+    {
+     "titulo": "Power Automate",
+     "texto": "Flujos de aprobación"
+    },
+    {
+     "titulo": "Power BI",
+     "texto": "Dashboards"
+    }
+   ],
+   "pie": "SharePoint conecta comunicación, archivos, automatización y análisis en un solo ecosistema",
+   "narracion": [
+    "SharePoint se integra con otras herramientas. Con Teams, para el chat y las reuniones del sitio. Con OneDrive, que sincroniza archivos. Con Power Automate, para flujos de aprobación. Y con Power B I, para dashboards. Así conecta comunicación, archivos, automatización y análisis en un solo ecosistema."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El control de versiones de una biblioteca permite:",
+   "opciones": [
+    "Enviar correos masivos",
+    "Conservar el historial y recuperar versiones anteriores",
+    "Crear gráficas automáticas",
+    "Calcular nómina"
+   ],
+   "correcta": "b",
+   "explicacion": "Guarda cada cambio del documento.",
+   "explicacion_voz": "Guarda cada cambio del documento."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para registrar solicitudes de cambio con aprobación, en SharePoint se usa:",
+   "opciones": [
+    "Una wiki",
+    "Una biblioteca de imágenes",
+    "Un sitio vacío",
+    "Una lista con flujo de Power Automate"
+   ],
+   "correcta": "d",
+   "explicacion": "La lista guarda el registro; Power Automate gestiona la aprobación.",
+   "explicacion_voz": "La lista guarda el registro; Power Automate gestiona la aprobación."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué herramienta se integra con SharePoint para dashboards?",
+   "opciones": [
+    "Power BI",
+    "Zoom",
+    "Trello",
+    "Miro"
+   ],
+   "correcta": "a",
+   "explicacion": "Power BI muestra indicadores de las listas y bibliotecas.",
+   "explicacion_voz": "Power B I muestra indicadores de las listas y bibliotecas."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un equipo remoto debe usar SharePoint como centro de su oficina digital. (a) ¿Qué debe tener el sitio del proyecto? (b) ¿Cómo organizarías los documentos y qué función evita perder versiones? (c) ¿Cómo gestionarías los cambios con aprobación y cómo mostrarías el avance?",
+   "narracion_enunciado": "Un equipo remoto debe usar SharePoint como centro de su oficina digital. Qué debe tener el sitio del proyecto. Cómo organizarías los documentos y qué función evita perder versiones. Y cómo gestionarías los cambios con aprobación y cómo mostrarías el avance.",
+   "solucion": [
+    "Sitio: **página inicial** con objetivos, integrantes y visión",
+    "Documentos: **bibliotecas** organizadas con **permisos** y **metadatos**",
+    "Evitar perder versiones: **control de versiones**",
+    "Cambios: **lista** de registro de cambios + **flujo de aprobación** en Power Automate",
+    "Avance: **lista de tareas** con vistas y **dashboard en Power BI**"
+   ],
+   "narracion_solucion": [
+    "El sitio debe tener una página inicial con objetivos, integrantes y visión. Los documentos se organizan en bibliotecas con permisos y metadatos, y el control de versiones evita perder versiones. Los cambios se gestionan con una lista de registro de cambios y un flujo de aprobación en Power Automate. Y el avance se muestra con una lista de tareas con vistas y un dashboard en Power B I."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Sitio**: página inicial con objetivos, integrantes, visión",
+    "**Bibliotecas**: versiones, metadatos, permisos",
+    "**Listas**: cambios y tareas, con vistas",
+    "Integra **Teams, OneDrive, Power Automate, Power BI**",
+    "Centraliza el proyecto: **base de conocimiento**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el sitio de SharePoint tiene página inicial con objetivos, integrantes y visión. Las bibliotecas ofrecen versiones, metadatos y permisos. Las listas gestionan cambios y tareas con vistas. Se integra con Teams, OneDrive, Power Automate y Power B I. Y centraliza el proyecto como base de conocimiento."
+   ]
+  }
+ ]
+}

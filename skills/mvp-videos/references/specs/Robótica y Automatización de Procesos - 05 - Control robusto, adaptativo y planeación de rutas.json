@@ -1,0 +1,224 @@
+{
+ "curso": "Robótica y Automatización de Procesos",
+ "tema": "Control robusto, adaptativo y planeación de rutas",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robótica · Tema 5",
+   "titulo": "Control robusto, adaptativo y planeación de rutas",
+   "subtitulo": "Incertidumbre, MRAC, RRT y PRM",
+   "narracion": [
+    "En este video vemos el control robusto y el adaptativo para enfrentar incertidumbre, y los algoritmos de planeación de trayectorias R R T y P R M para robots móviles."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Robusto vs adaptativo",
+   "a": {
+    "tag": "Control robusto",
+    "color": "verde",
+    "items": [
+     "**Un solo controlador fijo** diseñado para toda una **banda de incertidumbre**",
+     "Garantiza estabilidad y desempeño **en el peor caso**",
+     "Ej.: **modos deslizantes**, **H∞**",
+     "Puede ser **conservador**"
+    ]
+   },
+   "b": {
+    "tag": "Control adaptativo",
+    "color": "rojo",
+    "items": [
+     "El controlador **ajusta sus parámetros en línea**",
+     "Estima la planta mientras opera",
+     "Ej.: **MRAC**, regla del MIT",
+     "Más complejo; requiere **excitación** y análisis de estabilidad"
+    ]
+   },
+   "narracion": [
+    "El control robusto usa un solo controlador fijo, diseñado para una banda de incertidumbre, y garantiza estabilidad y desempeño en el peor caso. Por ejemplo, modos deslizantes o H infinito. Puede ser conservador.",
+    "El control adaptativo ajusta sus parámetros en línea y estima la planta mientras opera. Por ejemplo, el M R A C y la regla del M I T. Es más complejo y requiere análisis de estabilidad."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "MRAC: control adaptativo con modelo de referencia",
+   "nodos": [
+    {
+     "titulo": "Referencia r",
+     "texto": "Entrada"
+    },
+    {
+     "titulo": "Controlador",
+     "texto": "θ ajustable"
+    },
+    {
+     "titulo": "Planta",
+     "texto": "Incierta"
+    },
+    {
+     "titulo": "Modelo",
+     "texto": "Respuesta deseada y_m"
+    },
+    {
+     "titulo": "Adaptación",
+     "texto": "dθ/dt = −γ·e·y_m"
+    }
+   ],
+   "pie": "El error e = y − y_m alimenta la ley de adaptación que ajusta los parámetros",
+   "narracion": [
+    "En el M R A C, la referencia entra al controlador con parámetros ajustables, que actúa sobre una planta incierta. Un modelo de referencia define la respuesta deseada. El error entre la salida de la planta y la del modelo alimenta la ley de adaptación, por ejemplo la regla del M I T: la derivada del parámetro es menos gamma por el error por la salida del modelo. Así se ajustan los parámetros hasta que la planta se comporta como el modelo."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "RRT: Rapidly-exploring Random Tree",
+   "pasos": [
+    {
+     "titulo": "Muestrear un punto aleatorio q_rand en el espacio libre",
+     "texto": ""
+    },
+    {
+     "titulo": "Hallar el nodo más cercano del árbol q_near",
+     "texto": ""
+    },
+    {
+     "titulo": "Avanzar un paso δ hacia q_rand: q_new",
+     "texto": ""
+    },
+    {
+     "titulo": "Si el tramo no choca, agregar q_new al árbol",
+     "texto": ""
+    },
+    {
+     "titulo": "Repetir hasta alcanzar la meta",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El R R T muestrea un punto aleatorio, busca el nodo más cercano del árbol, avanza un paso delta hacia el punto para obtener q nuevo, y si el tramo no choca con obstáculos lo agrega al árbol. Se repite hasta alcanzar la meta. Es eficiente en espacios de alta dimensión, pero no es óptimo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "RRT frente a PRM",
+   "columnas": [
+    "Característica",
+    "RRT",
+    "PRM"
+   ],
+   "filas": [
+    [
+     "Idea",
+     "Árbol que crece desde el inicio",
+     "Grafo (mapa de ruta) de nodos libres"
+    ],
+    [
+     "Fases",
+     "Una sola consulta",
+     "Aprendizaje + consulta"
+    ],
+    [
+     "Mejor para",
+     "Una consulta, entorno cambiante",
+     "Muchas consultas, entorno estático"
+    ],
+    [
+     "Búsqueda final",
+     "Seguir el árbol hasta la meta",
+     "A* o Dijkstra en el grafo"
+    ],
+    [
+     "Óptimo",
+     "No (RRT* sí, asintóticamente)",
+     "No (PRM* sí, asintóticamente)"
+    ]
+   ],
+   "nota": "Ambos son probabilísticamente completos",
+   "narracion": [
+    "El R R T construye un árbol que crece desde el inicio, es de una sola consulta, y sirve para entornos cambiantes. El P R M tiene dos fases: aprendizaje, donde se muestrea y se conecta un grafo de nodos libres, y consulta, donde se conecta inicio y meta y se busca con A estrella o Dijkstra. Es mejor con muchas consultas en un entorno estático. Ninguno es óptimo, aunque R R T estrella y P R M estrella lo son asintóticamente, y ambos son probabilísticamente completos."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Cuándo usar cada técnica",
+   "items": [
+    "Masa de carga **desconocida o variable** → **adaptativo**",
+    "Perturbaciones y errores de modelo **acotados** → **robusto**",
+    "Mapa estático, **muchas consultas** → **PRM**",
+    "Una consulta, **alta dimensión** o entorno dinámico → **RRT**",
+    "Combinar: **planeación** global + **control** local robusto"
+   ],
+   "narracion": [
+    "Si la masa de la carga es desconocida o variable, conviene el control adaptativo. Si hay perturbaciones y errores de modelo acotados, el robusto. Con un mapa estático y muchas consultas, P R M. Con una sola consulta, alta dimensión o un entorno dinámico, R R T. Y en la práctica se combina planeación global con control local robusto."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "RRT significa:",
+   "opciones": [
+    "Robot Routing Tool",
+    "Random Route Table",
+    "Rapidly-exploring Random Tree",
+    "Real-time Robot Trajectory"
+   ],
+   "correcta": "c",
+   "explicacion": "Rapidly-exploring Random Tree: árbol aleatorio de exploración rápida.",
+   "explicacion_voz": "Rapidly-exploring Random Tree: árbol aleatorio de exploración rápida."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Las dos fases de PRM son:",
+   "opciones": [
+    "Aprendizaje (mapa de ruta) y consulta",
+    "Muestreo y borrado",
+    "Control y adaptación",
+    "Simulación y calibración"
+   ],
+   "correcta": "a",
+   "explicacion": "Primero se construye el grafo y luego se consulta con inicio y meta.",
+   "explicacion_voz": "Primero se construye el grafo y luego se consulta con inicio y meta."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El control adaptativo se caracteriza por:",
+   "opciones": [
+    "Un controlador fijo para el peor caso",
+    "No usar sensores",
+    "Eliminar el modelo",
+    "Ajustar sus parámetros en línea"
+   ],
+   "correcta": "d",
+   "explicacion": "El controlador adaptativo ajusta parámetros mientras opera.",
+   "explicacion_voz": "El controlador adaptativo ajusta parámetros mientras opera."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un robot manipulador recoge cargas de masa desconocida y cambiante, y su base móvil debe llegar a una meta en un almacén con obstáculos. Elige técnicas de control y de planeación. Además, en un RRT con paso δ = 0.5 m, el nodo más cercano es (2, 0) y la muestra es (2, 4): ¿cuál es q_new?",
+   "narracion_enunciado": "Un robot manipulador recoge cargas de masa desconocida y cambiante, y su base móvil debe llegar a una meta en un almacén con obstáculos. Elige técnicas de control y de planeación. Además, en un R R T con paso de cero punto cinco metros, el nodo más cercano es dos, cero y la muestra es dos, cuatro: ¿cuál es q nuevo?",
+   "solucion": [
+    "Masa desconocida y variable → **control adaptativo (MRAC)**",
+    "Alternativa: **robusto** si la masa varía en un rango acotado",
+    "Almacén estático y varias entregas → **PRM** (consultas repetidas)",
+    "Entorno cambiante o consulta única → **RRT**",
+    "RRT: dirección = (0, 4)/4 = (0, 1) → **q_new = (2, 0) + 0.5·(0, 1) = (2, 0.5)**"
+   ],
+   "narracion_solucion": [
+    "Para la masa desconocida y variable conviene el control adaptativo, un M R A C. Si la masa varía en un rango acotado, sirve el robusto. Para un almacén estático con varias entregas, un P R M, por las consultas repetidas. Si el entorno cambia o hay una sola consulta, un R R T. En el R R T, la dirección hacia la muestra es cero, uno, así que q nuevo es dos, cero más cero punto cinco por cero, uno: dos, cero punto cinco."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Robusto**: controlador fijo para un rango de incertidumbre",
+    "**Adaptativo**: ajusta parámetros en línea (**MRAC**)",
+    "**RRT**: árbol, una consulta, alta dimensión",
+    "**PRM**: grafo, aprendizaje + consulta",
+    "Planeación **global** + control **local**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el control robusto usa un controlador fijo para un rango de incertidumbre, y el adaptativo ajusta parámetros en línea, como el M R A C. El R R T crece un árbol y sirve para una consulta y alta dimensión. El P R M construye un grafo con una fase de aprendizaje y otra de consulta. Y se combina planeación global con control local."
+   ]
+  }
+ ]
+}

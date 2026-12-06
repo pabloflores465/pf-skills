@@ -1,0 +1,215 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Patrones peer-to-peer, eventos (pub-sub), blackboard y basados en datos",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Peer-to-peer, ==eventos== y blackboard",
+   "subtitulo": "P2P · publicación-suscripción · blackboard · basados en datos",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema tres: patrones peer to peer, eventos, blackboard y arquitecturas basadas en datos. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Peer-to-peer (P2P)",
+   "a": {
+    "tag": "Idea",
+    "color": "verde",
+    "items": [
+     "Red de **igual a igual**: cada nodo tiene las **mismas capacidades y responsabilidades**",
+     "Se comparten **recursos y requests**",
+     "Uso común: **distribuir contenido**"
+    ]
+   },
+   "b": {
+    "tag": "Características",
+    "items": [
+     "**Descentralizada**: sin visión global",
+     "**Escalable**: nodos ilimitados",
+     "Conectividad **ad-hoc**",
+     "Almacenamiento **distribuido**"
+    ]
+   },
+   "narracion": [
+    "En peer to peer, o red de igual a igual, cada nodo tiene las mismas capacidades y responsabilidades. Se comparten recursos y requests, y su uso más común es distribuir contenido.",
+    "Es descentralizada, sin una visión global de los recursos. Es escalable, permite un número ilimitado de nodos, tiene conectividad ad hoc y almacenamiento distribuido."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Tipos de nodos",
+   "a": {
+    "tag": "Peers simples",
+    "color": "verde",
+    "items": [
+     "Nodos conectados a la red, cada uno con sus recursos",
+     "Se conectan **dinámicamente**",
+     "Capacidades **diferentes**"
+    ]
+   },
+   "b": {
+    "tag": "Super peers",
+    "items": [
+     "Nodos con **rol especial** y gran capacidad",
+     "Controlan un número de **peers simples**",
+     "Guardan en **caché** las búsquedas recientes o frecuentes"
+    ]
+   },
+   "narracion": [
+    "Hay dos tipos de nodos. Los peers simples se conectan dinámicamente y pueden tener capacidades distintas. Los super peers tienen un rol especial y gran capacidad, controlan varios peers simples y guardan en caché las búsquedas más recientes o frecuentes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de P2P",
+   "columnas": [
+    "Tipo",
+    "Características"
+   ],
+   "filas": [
+    [
+     "Puro o descentralizado",
+     "Todos conocen las conexiones; sin servidor central; búsqueda lenta si el recurso no es popular"
+    ],
+    [
+     "Centralizado",
+     "Servidor central con BD de peers y direcciones; guarda la **referencia**, no el contenido; problemas de **escalabilidad y seguridad**"
+    ],
+    [
+     "Híbrido",
+     "Algunos nodos son **super peers**; cada nodo se asocia a uno, que decide si comparte la información"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "El P2P puro o descentralizado no necesita servidor central; todos conocen las conexiones, y la búsqueda es lenta con recursos poco populares.",
+    "El centralizado tiene un servidor con una base de datos de peers y direcciones. Guarda solo la referencia, no el contenido, y presenta problemas de escalabilidad y seguridad. El híbrido usa super peers, y cada nodo se asocia a uno de ellos."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Eventos: publicación-suscripción",
+   "nodos": [
+    {
+     "titulo": "Componente publicador",
+     "texto": "anuncia un evento"
+    },
+    {
+     "titulo": "Bus de eventos",
+     "texto": "conecta a todos los componentes"
+    },
+    {
+     "titulo": "Componentes suscritos",
+     "texto": "reciben el evento y reaccionan"
+    }
+   ],
+   "pie": "Interacción mediante **eventos o mensajes asíncronos**; componentes **débilmente acoplados**. Puede ser punto a punto o pub-sub.",
+   "narracion": [
+    "En la arquitectura de eventos, los componentes interactúan con eventos o mensajes asíncronos. En publicación suscripción, los conectores se suscriben a eventos, hay un bus que conecta a todos los componentes, los componentes anuncian eventos al bus y el bus los entrega a los suscritos."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Blackboard (pizarra)",
+   "nodos": [
+    {
+     "titulo": "Fuentes de conocimiento",
+     "texto": "algoritmos independientes"
+    },
+    {
+     "titulo": "Blackboard",
+     "texto": "almacén central de datos y de control"
+    },
+    {
+     "titulo": "Componente de control",
+     "texto": "bucle que monitorea los cambios"
+    }
+   ],
+   "pie": "Útil cuando **no hay estrategia de solución determinista**: análisis de imágenes, sistemas expertos. Desventaja: **cuello de botella** y baja eficiencia.",
+   "narracion": [
+    "El blackboard sirve cuando no se conocen estrategias de solución deterministas, como en análisis de imágenes o sistemas expertos. Tiene tres partes: la pizarra, un almacén central de datos; las fuentes de conocimiento, que son algoritmos independientes; y el componente de control, que ejecuta un bucle monitoreando los cambios.",
+    "Su desventaja es que puede ser un cuello de botella, con baja eficiencia si los algoritmos están mal diseñados."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Arquitectura basada en datos",
+   "items": [
+    "Datos **centralizados o distribuidos**",
+    "Los **clientes modifican** los datos que requieren",
+    "Los **dueños de la información son los clientes**",
+    "Se accede a los datos **independientemente** de las acciones de otros clientes",
+    "Ejemplo: **Dropbox**. Desventaja: **sobreescritura**"
+   ],
+   "narracion": [
+    "En la arquitectura basada en datos, los datos pueden estar centralizados o distribuidos. Los clientes modifican los datos que necesitan, y son los dueños de la información. Se accede a los datos de forma independiente de las acciones de otros clientes. El ejemplo es Dropbox, y su desventaja es la sobreescritura."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En una red donde todos los nodos tienen las mismas capacidades y no hay servidor central, ¿qué tipo de arquitectura es?",
+   "opciones": [
+    "Cliente-servidor",
+    "Peer-to-peer puro",
+    "Blackboard",
+    "Maestro-esclavo"
+   ],
+   "correcta": "b",
+   "explicacion": "Nodos iguales y sin servidor central: P2P puro o descentralizado.",
+   "explicacion_voz": "Nodos iguales y sin servidor central es peer to peer puro, o descentralizado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un problema sin estrategia de solución determinista se resuelve con algoritmos independientes que leen y escriben en un repositorio común. ¿Qué patrón es?",
+   "opciones": [
+    "Basado en datos",
+    "Eventos",
+    "Peer-to-peer",
+    "Blackboard"
+   ],
+   "correcta": "d",
+   "explicacion": "Fuentes de conocimiento sobre una pizarra central: blackboard.",
+   "explicacion_voz": "Fuentes de conocimiento que trabajan sobre una pizarra central son el patrón blackboard."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Los componentes se suscriben a un bus que les entrega los eventos anunciados por otros. ¿Qué patrón es?",
+   "opciones": [
+    "Publicación-suscripción",
+    "Blackboard",
+    "P2P centralizado",
+    "Capas"
+   ],
+   "correcta": "a",
+   "explicacion": "Bus de eventos con suscriptores: publicación-suscripción.",
+   "explicacion_voz": "Un bus de eventos con suscriptores es publicación suscripción."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una app de archivos en la nube: (1) los clientes son dueños de sus archivos y los modifican, (2) comparten contenido directamente entre equipos, con nodos potentes que guardan en caché las búsquedas, (3) cada cambio se anuncia y notifica a los dispositivos suscritos. ==Identifique la arquitectura de cada punto y un riesgo.==",
+   "narracion_enunciado": "Caso aplicado. Una aplicación de archivos en la nube: uno, los clientes son dueños de sus archivos y los modifican. Dos, comparten contenido directamente entre equipos, con nodos potentes que guardan en caché las búsquedas. Tres, cada cambio se anuncia y se notifica a los dispositivos suscritos. Identifica la arquitectura de cada punto y un riesgo.",
+   "solucion": [
+    "(1) **Basada en datos** (tipo Dropbox): los clientes son dueños de los datos",
+    "(2) **P2P híbrida**: **super peers** con caché de búsquedas",
+    "(3) **Eventos (pub-sub)**: el bus entrega el cambio a los suscritos",
+    "Riesgo: **sobreescritura** de datos modificados por varios clientes"
+   ],
+   "narracion_solucion": "Propuesta. Uno: arquitectura basada en datos, como Dropbox, donde los clientes son dueños de los datos. Dos: P2P híbrida, con super peers que guardan en caché las búsquedas. Tres: eventos con publicación suscripción, donde el bus entrega el cambio a los dispositivos suscritos. Y el riesgo principal es la sobreescritura cuando varios clientes modifican los mismos datos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P2P:** nodos iguales; puro, centralizado o híbrido (super peers)",
+    "**Eventos:** mensajes asíncronos; bus y suscriptores",
+    "**Blackboard:** pizarra + fuentes de conocimiento + control",
+    "**Basada en datos:** los clientes son dueños; riesgo de sobreescritura"
+   ],
+   "narracion": [
+    "Para llevar al examen. P2P: nodos iguales, que puede ser puro, centralizado o híbrido con super peers. Eventos: mensajes asíncronos con un bus y suscriptores. Blackboard: pizarra, fuentes de conocimiento y control. Y basada en datos: los clientes son dueños de los datos, con riesgo de sobreescritura."
+   ]
+  }
+ ]
+}

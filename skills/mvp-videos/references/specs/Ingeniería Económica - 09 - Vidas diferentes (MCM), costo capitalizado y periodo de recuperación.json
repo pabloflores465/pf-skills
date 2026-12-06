@@ -1,0 +1,244 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "Vidas diferentes (MCM), costo capitalizado y periodo de recuperación",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 9",
+   "titulo": "Vidas diferentes (MCM), costo capitalizado y periodo de recuperación",
+   "subtitulo": "Comparar alternativas con distinta duración o con vida infinita",
+   "narracion": [
+    "En este video vemos cómo comparar alternativas con vidas diferentes usando el mínimo común múltiplo, cómo evaluar proyectos de vida infinita con el costo capitalizado, y qué es el periodo de recuperación y por qué no se recomienda para elegir proyectos."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Vidas diferentes: mínimo común múltiplo (MCM)",
+   "pasos": [
+    {
+     "titulo": "Los proyectos deben abarcar el mismo tiempo",
+     "texto": ""
+    },
+    {
+     "titulo": "Encontrar el MCM de las vidas (ej. 3 y 2 años → 6 años)",
+     "texto": ""
+    },
+    {
+     "titulo": "Repetir cada alternativa hasta cubrir el MCM",
+     "texto": ""
+    },
+    {
+     "titulo": "Calcular el VP de todos los flujos en el MCM",
+     "texto": ""
+    },
+    {
+     "titulo": "Comparar y elegir el de mayor VP",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Para comparar alternativas con vidas diferentes, los proyectos deben abarcar el mismo tiempo.",
+    "Se encuentra el mínimo común múltiplo de las vidas: por ejemplo, tres y dos años dan seis años.",
+    "Cada alternativa se repite hasta cubrir ese periodo.",
+    "Se calcula el valor presente de todos los flujos dentro del mínimo común múltiplo.",
+    "Y se compara, eligiendo la de mayor valor presente."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo de clase: apartamentos al 8 %",
+   "columnas": [
+    "Concepto",
+    "Apto A",
+    "Apto B"
+   ],
+   "filas": [
+    [
+     "Depósito (no se devuelve)",
+     "6,000",
+     "8,000"
+    ],
+    [
+     "Renta anual",
+     "4,000",
+     "3,750"
+    ],
+    [
+     "Gastos de limpieza (al final)",
+     "2,000",
+     "2,500"
+    ],
+    [
+     "Periodo de arrendamiento",
+     "3 años",
+     "2 años"
+    ],
+    [
+     "MCM = 6 años → VP",
+     "−32,102.52",
+     "−43,631.09"
+    ]
+   ],
+   "nota": "A se repite 2 veces y B 3 veces · conviene el Apto A (mayor VP, menos negativo)",
+   "narracion": [
+    "Ejemplo de clase: dos apartamentos a ocho por ciento. El A tiene depósito de seis mil, renta de cuatro mil, limpieza de dos mil, y contrato de tres años. El B, depósito de ocho mil, renta de tres mil setecientos cincuenta, limpieza de dos mil quinientos, y contrato de dos años. El mínimo común múltiplo es seis años: A se repite dos veces y B tres. El valor presente de A es menos treinta y dos mil ciento dos con cincuenta y dos, y el de B, menos cuarenta y tres mil seiscientos treinta y uno con nueve. Conviene el apartamento A."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Vida infinita: costo capitalizado",
+   "formulas": [
+    {
+     "nombre": "Para proyectos que duran para siempre",
+     "expr": "P = A / i",
+     "nota": "anualidad perpetua: n tiende a infinito en P/A"
+    },
+    {
+     "nombre": "Costo capitalizado",
+     "expr": "CC = costos únicos + A_{total} / i",
+     "nota": "A_{total} = costos anuales + costos periódicos convertidos a anual"
+    },
+    {
+     "nombre": "Costo periódico a anual",
+     "expr": "A = costo × (A/F, i, n)",
+     "nota": "ej. pavimentación cada 10 años"
+    }
+   ],
+   "narracion": [
+    "Para proyectos que duran para siempre, el valor presente de una anualidad perpetua es A entre i, porque n tiende a infinito en el factor P sobre A. El costo capitalizado es los costos únicos más el costo anual total entre i. El costo anual total incluye los costos anuales y los costos periódicos convertidos a anual con el factor A sobre F, por ejemplo una pavimentación cada diez años."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo de clase: puente paso a desnivel (i = 6 %)",
+   "columnas": [
+    "Concepto",
+    "Diseño A",
+    "Diseño B"
+   ],
+   "filas": [
+    [
+     "Construcción + derecho de paso",
+     "52 millones",
+     "40 millones"
+    ],
+    [
+     "Mantenimiento anual",
+     "35,000",
+     "20,000"
+    ],
+    [
+     "Pavimentación c/10 años",
+     "100,000",
+     "190,000"
+    ],
+    [
+     "Pintura c/3 años",
+     "N.A.",
+     "40,000"
+    ],
+    [
+     "Costo capitalizado",
+     "≈ 52.7 millones",
+     "≈ 40.8 millones"
+    ]
+   ],
+   "nota": "Conviene el Diseño B: menor costo capitalizado (≈ 40 millones, como en clase)",
+   "narracion": [
+    "Ejemplo de clase: un puente paso a desnivel, con tasa de seis por ciento. El diseño A suma cincuenta y dos millones entre construcción y derecho de paso, con mantenimiento de treinta y cinco mil al año y pavimentación de cien mil cada diez años. El B suma cuarenta millones, con mantenimiento de veinte mil, pavimentación de ciento noventa mil cada diez años, y pintura de cuarenta mil cada tres. El costo capitalizado de A es unos cincuenta y dos punto siete millones, y el de B unos cuarenta punto ocho millones. Conviene el diseño B, el de menor costo capitalizado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Periodo de recuperación (payback)",
+   "a": {
+    "tag": "Qué es",
+    "color": "verde",
+    "items": [
+     "**Tiempo** en que se recupera la inversión",
+     "**Ej.**: Q40,000 / Q2,500 al mes = **16 meses**",
+     "Útil como **orientación general**"
+    ]
+   },
+   "b": {
+    "tag": "Limitaciones",
+    "color": "rojo",
+    "items": [
+     "**No se recomienda** para elegir proyectos",
+     "**Ignora** los flujos posteriores a la recuperación",
+     "Si la vida es menor al payback, **no recupera**"
+    ]
+   },
+   "narracion": [
+    "El periodo de recuperación es el tiempo en que se recupera la inversión. Por ejemplo, un vehículo de cuarenta mil que ahorra dos mil quinientos al mes se recupera en dieciséis meses. Sirve como orientación general.",
+    "Pero no se recomienda para elegir proyectos, porque ignora los flujos posteriores a la recuperación, y si la vida del activo es menor al periodo de recuperación, no se recupera la inversión."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El mínimo común múltiplo de vidas de 3 y 2 años es:",
+   "opciones": [
+    "5 años",
+    "6 años",
+    "3 años",
+    "12 años"
+   ],
+   "correcta": "b",
+   "explicacion": "MCM(3, 2) = 6 años.",
+   "explicacion_voz": "MCM(3, 2) = 6 años."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El costo capitalizado de un costo anual A con tasa i es:",
+   "opciones": [
+    "A × i",
+    "A × n",
+    "A / i",
+    "A / n"
+   ],
+   "correcta": "c",
+   "explicacion": "Para vida infinita, P = A / i.",
+   "explicacion_voz": "Para vida infinita, P = A / i."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un vehículo de Q40,000 ahorra Q2,500 al mes. ¿En cuánto tiempo se recupera?",
+   "opciones": [
+    "24 meses",
+    "12 meses",
+    "20 meses",
+    "16 meses"
+   ],
+   "correcta": "d",
+   "explicacion": "40,000 / 2,500 = 16 meses.",
+   "explicacion_voz": "40,000 / 2,500 = 16 meses."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "(a) Un tanque de agua que durará para siempre cuesta Q10,000,000, con mantenimiento anual de Q50,000 y repintado de Q30,000 cada 5 años, i = 8 %. Calcula su costo capitalizado. (b) Un vehículo de Q40,000 ahorra Q2,500 al mes y dura 14 meses: ¿recupera la inversión?",
+   "narracion_enunciado": "Un tanque de agua que durará para siempre cuesta diez millones de quetzales, con mantenimiento anual de cincuenta mil y repintado de treinta mil cada cinco años, con tasa de ocho por ciento. Calcula su costo capitalizado. Y un vehículo de cuarenta mil ahorra dos mil quinientos al mes y dura catorce meses: recupera la inversión.",
+   "solucion": [
+    "Repintado: A = 30,000 × (A/F, 8 %, 5) = 30,000 × 0.17046 = **Q5,113.69 al año**",
+    "CC = 10,000,000 + 50,000 / 0.08 + 5,113.69 / 0.08",
+    "CC = 10,000,000 + 625,000 + 63,921 = **Q10,688,921**",
+    "Vehículo: payback = 40,000 / 2,500 = **16 meses > 14 meses de vida** → **no recupera** (ahorra solo Q35,000)"
+   ],
+   "narracion_solucion": [
+    "El repintado equivale a treinta mil por el factor A sobre F al ocho por ciento y cinco años, cero punto uno siete cero cuatro seis: cinco mil ciento trece con sesenta y nueve al año. El costo capitalizado es diez millones, más cincuenta mil entre cero punto cero ocho, más cinco mil ciento trece con sesenta y nueve entre cero punto cero ocho: diez millones seiscientos ochenta y ocho mil novecientos veintiuno. En el vehículo, el periodo de recuperación son dieciséis meses, mayor que los catorce meses de vida, así que no recupera la inversión: solo ahorra treinta y cinco mil."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Vidas diferentes**: repetir hasta el **MCM** y comparar VP",
+    "**Vida infinita**: **CC = costos únicos + A / i**",
+    "Costo periódico → anual con **(A/F, i, n)**",
+    "**Payback** = inversión / ahorro periódico",
+    "Payback **no** considera valor del dinero ni flujos posteriores"
+   ],
+   "narracion": [
+    "Para llevar al examen: con vidas diferentes se repite hasta el mínimo común múltiplo y se compara el valor presente. Con vida infinita, el costo capitalizado es costos únicos más A entre i, y los costos periódicos se pasan a anual con el factor A sobre F. El periodo de recuperación es inversión entre ahorro periódico, y no considera el valor del dinero en el tiempo ni los flujos posteriores."
+   ]
+  }
+ ]
+}

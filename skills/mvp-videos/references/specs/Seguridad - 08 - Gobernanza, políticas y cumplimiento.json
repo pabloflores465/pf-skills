@@ -1,0 +1,289 @@
+{
+ "curso": "Seguridad",
+ "tema": "Gobernanza, políticas y cumplimiento",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Seguridad",
+   "titulo": "==Gobernanza==, políticas y cumplimiento",
+   "subtitulo": "Misión y metas · tipos de política · SLA · NIST/ISO · riesgo · clasificación de datos",
+   "narracion": [
+    "Repaso de seguridad. Tema ocho: gobernanza, políticas y cumplimiento. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Gobernanza: alinear la seguridad con la organización",
+   "a": {
+    "tag": "Misión, metas y objetivos",
+    "color": "verde",
+    "items": [
+     "**Misión:** la **razón de ser** de la organización",
+     "**Metas (goals):** lo que se espera lograr a **mediano plazo**; deben ser **medibles y realistas**",
+     "**Objetivos:** **hitos (milestones)**, metas cortas o resultados esperados",
+     "La seguridad **ayuda a lograrlos**; estos pueden **cambiar**"
+    ]
+   },
+   "b": {
+    "tag": "Activos y valor",
+    "items": [
+     "Todo activo tiene un **valor** para la organización",
+     "El valor **decae con el tiempo** (**depreciación**)",
+     "Se protege **según su valor**: más valor, más control",
+     "Base para el **análisis de riesgos**"
+    ]
+   },
+   "narracion": [
+    "La misión es la razón de ser de la organización. Las metas son lo que se espera lograr a mediano plazo; deben ser medibles y realistas. Los objetivos son hitos, metas cortas o resultados esperados. La seguridad ayuda a lograrlos, y estos pueden cambiar.",
+    "Todo activo tiene un valor para la organización, y ese valor decae con el tiempo, es decir, se deprecia. Se protege según su valor: más valor, más control. Y es la base del análisis de riesgos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de política",
+   "columnas": [
+    "Tipo",
+    "Qué hace",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "**Regulatoria**",
+     "**Obligatoria**; su incumplimiento tiene **penalización**",
+     "Uso de VPN, protocolos permitidos, bloqueo de spam, **prohibido estacionarse en retroceso**"
+    ],
+    [
+     "**Consultiva (advisory)**",
+     "**Previene o alerta** de las **consecuencias** de no seguir buenas prácticas",
+     "Aviso: «el uso indebido puede sancionarse»"
+    ],
+    [
+     "**Informativa**",
+     "**Informa**, sin advertir ni obligar",
+     "**Extintor** con instrucciones, **salida de emergencia**"
+    ]
+   ],
+   "nota": "Pregunta de examen: «prohibido estacionarse en retroceso» → política regulatoria",
+   "narracion": [
+    "La política regulatoria es obligatoria, y su incumplimiento tiene penalización; por ejemplo, el uso de V P N, los protocolos permitidos, el bloqueo de spam, o prohibido estacionarse en retroceso. La política consultiva, advisory, previene o alerta de las consecuencias de no seguir buenas prácticas. Y la informativa informa, sin advertir ni obligar; por ejemplo, un extintor con instrucciones o una salida de emergencia. Pregunta de examen: prohibido estacionarse en retroceso es una política regulatoria."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Jerarquía de documentos de seguridad",
+   "columnas": [
+    "Documento",
+    "Carácter",
+    "Descripción"
+   ],
+   "filas": [
+    [
+     "**Política**",
+     "**Obligatoria**, alto nivel",
+     "Declaración de la dirección: qué se debe hacer"
+    ],
+    [
+     "**Estándar (standard)**",
+     "**Obligatorio**",
+     "Requisitos **a alto nivel** que se deben cumplir"
+    ],
+    [
+     "**Línea base (baseline)**",
+     "**Mínimo requerido**",
+     "Base y **prerrequisitos** para cumplir los estándares"
+    ],
+    [
+     "**Guía (guideline)**",
+     "**No obligatoria**",
+     "**Buenas prácticas** recomendadas"
+    ],
+    [
+     "**Procedimiento**",
+     "**Operativo**",
+     "**Pasos** (como un algoritmo) para implementar"
+    ]
+   ],
+   "nota": "De lo general a lo específico: política → estándar → línea base → guía → procedimiento",
+   "narracion": [
+    "La política es obligatoria y de alto nivel: la declaración de la dirección de qué se debe hacer. El estándar es obligatorio: requisitos a alto nivel que se deben cumplir. La línea base es el mínimo requerido: la base y los prerrequisitos para cumplir los estándares. La guía no es obligatoria: son buenas prácticas recomendadas. Y el procedimiento es operativo: los pasos, como un algoritmo, para implementar. Va de lo general a lo específico."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Terceros: outsourcing, SLA e identidad",
+   "items": [
+    "**Outsourcing:** **contratar a otras empresas** para tareas o personal",
+    "**SLA (Service Level Agreement):** acuerdo con terceros que fija el **desempeño y la reacción mínimos** del servicio (redes, sistemas, aplicaciones, seguridad)",
+    "La **RSE** (responsabilidad social empresarial) **no es un estándar**: son **buenas prácticas**",
+    "**Gestión de identidad:** facturación, **orden de compra** y autorización deben existir para **acceder a los recursos**"
+   ],
+   "narracion": [
+    "Outsourcing es contratar a otras empresas para tareas o personal. El S L A, acuerdo de nivel de servicio, es el acuerdo con terceros que fija el desempeño y la reacción mínimos del servicio, sea de redes, sistemas, aplicaciones o seguridad. La R S E, responsabilidad social empresarial, no es un estándar: son buenas prácticas. Y en la gestión de identidad, la facturación, la orden de compra y la autorización deben existir para acceder a los recursos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Marcos y normativas de cumplimiento",
+   "columnas": [
+    "Marco",
+    "Ámbito"
+   ],
+   "filas": [
+    [
+     "**NIST** (p. ej. SP 800-53)",
+     "Marco de **controles** (manejado por **controles**)"
+    ],
+    [
+     "**ISO/IEC 27001**",
+     "Marco de **dominios**: «gemelo» de NIST"
+    ],
+    [
+     "**HIPAA**",
+     "**Datos de salud** (EE. UU.)"
+    ],
+    [
+     "**PCI DSS**",
+     "**Tarjetas de pago**"
+    ],
+    [
+     "**GDPR**",
+     "**Datos personales** de la UE"
+    ],
+    [
+     "**ITIL**",
+     "**Gestión de servicios** de TI"
+    ],
+    [
+     "**COBIT**",
+     "**Gobierno y gestión** de TI"
+    ]
+   ],
+   "nota": "NIST e ISO son marcos de control complementarios: NIST organiza por controles; ISO, por dominios",
+   "narracion": [
+    "N I S T es un marco de controles. I S O veintisiete mil uno es un marco de dominios, y es el gemelo de N I S T. H I P A A protege datos de salud en Estados Unidos. P C I D S S, tarjetas de pago. G D P R, datos personales de la Unión Europea. I T I L, la gestión de servicios de T I. Y C O B I T, el gobierno y gestión de T I. N I S T e I S O son marcos de control complementarios: N I S T organiza por controles; I S O, por dominios."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Análisis cuantitativo de riesgos",
+   "formulas": [
+    {
+     "nombre": "Pérdida por incidente (SLE)",
+     "expr": "SLE = AV × EF",
+     "nota": "AV = valor del activo · EF = factor de exposición (% que se pierde)"
+    },
+    {
+     "nombre": "Pérdida anual esperada (ALE)",
+     "expr": "ALE = SLE × ARO",
+     "nota": "ARO = tasa anual de ocurrencia (veces por año)"
+    },
+    {
+     "nombre": "Respuestas al riesgo",
+     "expr": "mitigar · transferir (seguro) · aceptar · evitar",
+     "nota": "Un control vale la pena si cuesta menos que la pérdida que evita"
+    }
+   ],
+   "narracion": [
+    "La pérdida por incidente, S L E, es el valor del activo por el factor de exposición, el porcentaje que se pierde. La pérdida anual esperada, A L E, es el S L E por la tasa anual de ocurrencia, las veces por año. Y las respuestas al riesgo son mitigar, transferir, con un seguro, aceptar o evitar. Un control vale la pena si cuesta menos que la pérdida que evita."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Clasificación de la información",
+   "columnas": [
+    "Nivel",
+    "Ejemplo",
+    "Control"
+   ],
+   "filas": [
+    [
+     "**Pública**",
+     "Sitio web, folletos",
+     "Sin restricción"
+    ],
+    [
+     "**Interna**",
+     "Memos, directorios",
+     "Solo personal"
+    ],
+    [
+     "**Confidencial**",
+     "Contratos, nóminas",
+     "Acceso por necesidad"
+    ],
+    [
+     "**Restringida / secreta**",
+     "Secretos industriales, historiales",
+     "Cifrado + control estricto"
+    ]
+   ],
+   "nota": "Militar: unclassified → confidential → secret → top secret · El dueño del dato lo clasifica; el nivel define quién accede y cómo se protege",
+   "narracion": [
+    "La información pública, como un sitio web o folletos, no tiene restricción. La interna, como memos y directorios, es solo para el personal. La confidencial, como contratos y nóminas, tiene acceso por necesidad. Y la restringida o secreta, como secretos industriales e historiales, requiere cifrado y control estricto. En el ámbito militar: no clasificado, confidencial, secreto y ultra secreto. El dueño del dato lo clasifica, y el nivel define quién accede y cómo se protege."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "«Está prohibido estacionarse en retroceso» es una política de tipo:",
+   "opciones": [
+    "Informativa",
+    "Consultiva",
+    "Regulatoria",
+    "Guía"
+   ],
+   "correcta": "c",
+   "explicacion": "Es obligatoria y su incumplimiento se penaliza: regulatoria.",
+   "explicacion_voz": "Es obligatoria y su incumplimiento se penaliza: regulatoria."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un SLA es:",
+   "opciones": [
+    "Un acuerdo con terceros que fija desempeño y reacción mínimos",
+    "Un estándar de cifrado",
+    "Una política informativa",
+    "Un tipo de firewall"
+   ],
+   "correcta": "a",
+   "explicacion": "Define los niveles mínimos de servicio acordados.",
+   "explicacion_voz": "Define los niveles mínimos de servicio acordados."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La pérdida anual esperada (ALE) se calcula como:",
+   "opciones": [
+    "AV + EF",
+    "SLE ÷ ARO",
+    "AV − SLE",
+    "SLE × ARO"
+   ],
+   "correcta": "d",
+   "explicacion": "ALE = SLE × ARO.",
+   "explicacion_voz": "A L E es S L E por A R O."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un servidor vale US$100 000; un incidente destruye el 40 % y ocurre 0,5 veces al año. (1) Calcule SLE. (2) Calcule ALE. (3) ¿Conviene un control de US$8 000 al año que elimina el riesgo? (4) ¿Qué tipo de política es «los empleados deben usar VPN fuera de la oficina» y qué marco rige los pagos con tarjeta? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un servidor vale cien mil dólares; un incidente destruye el cuarenta por ciento y ocurre cero coma cinco veces al año. Uno: calcula el S L E. Dos: calcula el A L E. Tres: conviene un control de ocho mil dólares al año que elimina el riesgo. Cuatro: qué tipo de política es que los empleados deben usar V P N fuera de la oficina, y qué marco rige los pagos con tarjeta. Resuelve.",
+   "solucion": [
+    "(1) **SLE = 100 000 × 0,40 = US$40 000**",
+    "(2) **ALE = 40 000 × 0,5 = US$20 000** al año",
+    "(3) **Sí**: el control cuesta **8 000** y evita **20 000** de pérdida anual esperada",
+    "(4) **Regulatoria** (obligatoria); **PCI DSS** para tarjetas de pago"
+   ],
+   "narracion_solucion": "Propuesta. Uno: S L E es cien mil por cero coma cuarenta, cuarenta mil dólares. Dos: A L E es cuarenta mil por cero coma cinco, veinte mil dólares al año. Tres: sí conviene, porque el control cuesta ocho mil y evita veinte mil de pérdida anual esperada. Y cuatro: es una política regulatoria, obligatoria; y el marco para pagos con tarjeta es P C I D S S."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Misión** (razón de ser) · **metas** medibles · **objetivos** (hitos)",
+    "**Políticas:** regulatoria (obligatoria) · consultiva (alerta) · informativa · **Estándar > baseline > guía > procedimiento**",
+    "**SLA** con terceros · **NIST** (controles) e **ISO 27001** (dominios) · HIPAA, PCI DSS, GDPR, ITIL, COBIT",
+    "**Riesgo:** SLE = AV×EF · ALE = SLE×ARO · **clasificación:** pública, interna, confidencial, restringida"
+   ],
+   "narracion": [
+    "Para llevar al examen. Misión es la razón de ser; las metas son medibles; los objetivos son hitos. Las políticas pueden ser regulatorias, obligatorias; consultivas, que alertan; o informativas. Y la jerarquía es estándar, línea base, guía y procedimiento. El S L A es con terceros; N I S T es de controles e I S O veintisiete mil uno de dominios; y también H I P A A, P C I D S S, G D P R, I T I L y C O B I T. En riesgo: S L E es A V por E F, y A L E es S L E por A R O. Y la información se clasifica en pública, interna, confidencial y restringida."
+   ]
+  }
+ ]
+}

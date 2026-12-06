@@ -1,0 +1,228 @@
+{
+ "curso": "Análisis, Diseño y Fabricación de Sistemas",
+ "tema": "Pruebas de software: unitarias, humo, funcionales, regresión, integración y seguridad",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+   "titulo": "Pruebas de ==software==",
+   "subtitulo": "Unitarias · humo · funcionales · regresión · integración · seguridad",
+   "narracion": [
+    "Repaso de análisis, diseño y fabricación de sistemas. Tema: pruebas de software. Veremos las pruebas unitarias, de humo, funcionales, de regresión, de integración y de seguridad. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué son las pruebas de software?",
+   "items": [
+    "Permiten **asegurar la calidad** del software en las distintas etapas",
+    "Certifican que las funcionalidades esperadas por los **stakeholders** funcionan",
+    "Cada tipo de prueba tiene su **momento** y su **forma**",
+    "Orden típico: **unitaria → humo → funcional → regresión → integración**; la de **seguridad** va en todo el ciclo"
+   ],
+   "narracion": [
+    "Las pruebas de software permiten asegurar la calidad del software en las distintas etapas, y certificar que las funcionalidades esperadas por los interesados funcionan bien.",
+    "Cada tipo de prueba tiene su momento y su forma. El orden típico es: unitaria, humo, funcional, regresión e integración. La prueba de seguridad se aplica en todo el ciclo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Pruebas unitarias",
+   "a": {
+    "tag": "Qué son",
+    "color": "verde",
+    "items": [
+     "**Primer nivel**: prueban unidades individuales de código",
+     "Las escribe el **equipo de desarrollo**",
+     "**Automatizadas** en el pipeline, antes de instalar en los servidores",
+     "Útiles al hacer **refactor**"
+    ]
+   },
+   "b": {
+    "tag": "Test-first",
+    "titulo": "Escribir el test antes",
+    "items": [
+     "Al pensar el test se **mejora el diseño** de la funcionalidad",
+     "Los **requerimientos se traducen a pruebas**",
+     "Garantiza el cumplimiento de todos los requerimientos"
+    ]
+   },
+   "narracion": [
+    "Las pruebas unitarias son el primer nivel: prueban unidades individuales del código. Las escribe el equipo de desarrollo, se automatizan en el pipeline para correr siempre antes de instalar en los servidores, y son muy útiles al hacer refactor.",
+    "Se busca seguir el principio test first: escribir el test antes de la funcionalidad. Así se mejora el diseño y los requerimientos se traducen a pruebas."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Pruebas de humo (smoke testing)",
+   "pasos": [
+    {
+     "titulo": "Nuevo build",
+     "texto": "llega una nueva compilación (build)"
+    },
+    {
+     "titulo": "Subconjunto clave",
+     "texto": "QA ejecuta los casos de las funciones más importantes"
+    },
+    {
+     "titulo": "Si falla",
+     "texto": "se detienen las pruebas y se pide un nuevo build"
+    },
+    {
+     "titulo": "Si pasa",
+     "texto": "se continúa con las pruebas funcionales"
+    }
+   ],
+   "pie": "Cubren las funciones principales, **nunca en profundidad**. Exponen problemas de integración de forma temprana. Se automatizan si los builds son frecuentes.",
+   "narracion": [
+    "La prueba de humo es una revisión rápida de las funciones clave de una compilación. Si la compilación nueva falla, se detienen las pruebas y se pide un nuevo build. Si pasa, se continúa con las pruebas funcionales.",
+    "Cubre las funciones principales, pero nunca en profundidad. Si la aplicación está muy dañada, probar a detalle sería una pérdida de tiempo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Pruebas de regresión: cuatro enfoques",
+   "columnas": [
+    "Enfoque",
+    "Qué hace"
+   ],
+   "filas": [
+    [
+     "Volver a probar todo",
+     "Se re-ejecutan todos los casos; el más **costoso**"
+    ],
+    [
+     "Selección",
+     "Solo los casos afectados por el cambio de código del módulo"
+    ],
+    [
+     "Priorización",
+     "Primero los de prioridad alta: criticidad, impacto y frecuencia de uso"
+    ],
+    [
+     "Híbrido",
+     "Selección + priorización: solo los seleccionados, por prioridad"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Verifican que un **cambio** (mejora, corrección o nuevo desarrollo) **no rompa** lo que ya funcionaba. Suelen **automatizarse**.",
+   "narracion": [
+    "La regresión verifica que un cambio de código no afecte la funcionalidad existente. Se re-ejecutan casos previos. Hay cuatro enfoques: volver a probar todo, que es el más costoso; selección, solo los casos afectados por el cambio; priorización, primero los de alta prioridad según criticidad, impacto y frecuencia de uso; e híbrido, que combina selección y priorización.",
+    "Suelen automatizarse y revisarse cada sprint."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Pruebas de integración: orden de las pruebas",
+   "columnas": [
+    "Enfoque",
+    "Cómo se prueba"
+   ],
+   "filas": [
+    [
+     "Arriba a abajo (Top Down)",
+     "Primero los módulos de nivel superior, luego los inferiores"
+    ],
+    [
+     "Abajo a arriba (Bottom Up)",
+     "Primero los de nivel inferior; se simulan los superiores"
+    ],
+    [
+     "Híbrido",
+     "Combinación, según las prioridades del sistema"
+    ],
+    [
+     "Big Bang",
+     "Todas o casi todas las unidades se prueban de una sola vez"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Segundo nivel, tras las unitarias. Buscan defectos en **interfaces** e **interacciones** entre componentes. Que las unitarias pasen **no garantiza** que el conjunto funcione.",
+   "narracion": [
+    "La prueba de integración combina unidades individuales y las prueba como grupo. Es el segundo nivel, después de las unitarias, y busca defectos en las interfaces y en las interacciones entre componentes.",
+    "Los enfoques son: arriba a abajo, abajo a arriba, híbrido y big bang, donde todo se prueba de una sola vez. Aunque las pruebas unitarias pasen, el sistema puede fallar al integrarse."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Pruebas de seguridad",
+   "items": [
+    "Aseguran la **información** y el **acceso según el rol** del usuario",
+    "**Acceso:** varias cuentas con distintos roles; cada rol ve **solo sus módulos, pantallas y menús**",
+    "**Datos:** cada usuario ve solo sus datos; datos sensibles **cifrados** en la BD y en tránsito",
+    "Se valida también: SQL Injection, cross site scripting, manejo de sesiones y servicios de terceros"
+   ],
+   "pie": "Se definen los estándares de seguridad **al inicio** del proyecto y se prueba en **todo el ciclo**.",
+   "narracion": [
+    "Las pruebas de seguridad aseguran la información y el acceso según el rol del usuario. En el acceso se prueban varias cuentas con roles distintos, y cada rol debe ver solo sus propios módulos, pantallas y menús.",
+    "En la protección de la información, cada usuario ve solo sus datos, y los datos sensibles, como contraseñas y tarjetas, se cifran en la base de datos y en tránsito. También se validan inyección de S Q L, cross site scripting, manejo de sesiones y servicios de terceros."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Tras recibir un nuevo build, QA ejecuta rápido un subconjunto de casos clave; si falla, se detienen las demás pruebas. ¿Qué prueba es?",
+   "opciones": [
+    "Regresión",
+    "Integración",
+    "Humo (smoke)",
+    "Unitaria"
+   ],
+   "correcta": "c",
+   "explicacion": "Revisión rápida de funciones clave que decide si el build es estable: prueba de humo.",
+   "explicacion_voz": "Una revisión rápida de las funciones clave, que decide si el build es estable, es la prueba de humo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Tras corregir un error, se vuelven a ejecutar casos previos para confirmar que no se dañó lo que ya funcionaba. ¿Qué prueba es?",
+   "opciones": [
+    "Regresión",
+    "Seguridad",
+    "Unitaria",
+    "Big Bang"
+   ],
+   "correcta": "a",
+   "explicacion": "Verifica que un cambio no afecte la funcionalidad existente: regresión.",
+   "explicacion_voz": "Verificar que un cambio no afecte la funcionalidad existente es una prueba de regresión."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Todas las pruebas unitarias pasaron, pero el sistema falla al combinar los módulos. ¿Qué nivel de prueba detectaría esos defectos de interfaces?",
+   "opciones": [
+    "Unitarias",
+    "Humo",
+    "Seguridad",
+    "Integración"
+   ],
+   "correcta": "d",
+   "explicacion": "Las pruebas de integración exponen defectos en interfaces e interacciones entre componentes.",
+   "explicacion_voz": "Las pruebas de integración exponen defectos en las interfaces y en las interacciones entre componentes."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un equipo entrega un build de la app de ventas. (1) Primero verifican en minutos que login y registro de venta funcionen, (2) corrigen un error en descuentos y quieren confirmar que nada más se dañó, priorizando lo más crítico, (3) un vendedor logra ver el menú de administración, (4) el desarrollador valida cada función de cálculo antes de subir el código. ==Identifique el tipo de prueba de cada situación.==",
+   "narracion_enunciado": "Caso aplicado. Un equipo entrega un build de la app de ventas. Uno: primero verifican en minutos que el login y el registro de venta funcionen. Dos: corrigen un error en descuentos y quieren confirmar que nada más se dañó, priorizando lo más crítico. Tres: un vendedor logra ver el menú de administración. Cuatro: el desarrollador valida cada función de cálculo antes de subir el código. Identifica el tipo de prueba de cada situación.",
+   "solucion": [
+    "(1) **Humo**: subconjunto rápido de funciones clave del build",
+    "(2) **Regresión** con **priorización**: críticos primero",
+    "(3) Falla de **seguridad** (control de acceso por rol): se registra el problema",
+    "(4) **Unitaria**: unidades individuales, automatizada en el pipeline",
+    "Después de las unitarias llega la **integración** entre componentes"
+   ],
+   "narracion_solucion": "Propuesta. Verificar en minutos el login y el registro de venta es una prueba de humo. Confirmar que la corrección no dañó nada, priorizando lo crítico, es regresión con priorización. Que un vendedor vea el menú de administración es una falla de seguridad en el control de acceso por rol, y se registra como problema. Y validar cada función de cálculo es una prueba unitaria, automatizada en el pipeline. Después, la integración probaría los componentes combinados."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Unitaria:** unidad individual, la escribe el desarrollador, test-first",
+    "**Humo:** revisión rápida del build; si falla, se detiene todo",
+    "**Regresión:** un cambio no debe romper lo existente; 4 enfoques",
+    "**Integración:** interfaces entre componentes; top-down, bottom-up, híbrido, big bang",
+    "**Seguridad:** roles, cifrado y acceso; en todo el ciclo"
+   ],
+   "narracion": [
+    "Para llevar al examen. Unitaria: una unidad individual, escrita por el desarrollador, con test first. Humo: revisión rápida del build; si falla, se detiene todo. Regresión: un cambio no debe romper lo existente, con cuatro enfoques. Integración: interfaces entre componentes, con arriba a abajo, abajo a arriba, híbrido y big bang. Y seguridad: roles, cifrado y acceso, durante todo el ciclo."
+   ]
+  }
+ ]
+}

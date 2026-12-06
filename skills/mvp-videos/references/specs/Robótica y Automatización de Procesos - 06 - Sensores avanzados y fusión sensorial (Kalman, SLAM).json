@@ -1,0 +1,231 @@
+{
+ "curso": "Robótica y Automatización de Procesos",
+ "tema": "Sensores avanzados y fusión sensorial (Kalman, SLAM)",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robótica · Tema 6",
+   "titulo": "Sensores avanzados y fusión sensorial (Kalman, SLAM)",
+   "subtitulo": "LIDAR, cámaras, IMU, GPS y cómo combinarlos",
+   "narracion": [
+    "En este video vemos los sensores avanzados de un robot, cómo se combinan con el filtro de Kalman, y qué es el S L A M, localización y mapeo simultáneos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Sensores en robótica",
+   "columnas": [
+    "Sensor",
+    "Mide",
+    "Ventaja",
+    "Limitación"
+   ],
+   "filas": [
+    [
+     "LIDAR",
+     "Distancias con láser (2D/3D)",
+     "Mapas precisos",
+     "Costo; superficies reflectantes"
+    ],
+    [
+     "Cámara RGB",
+     "Color y textura",
+     "Mucha información, barata",
+     "Sin profundidad directa"
+    ],
+    [
+     "Cámara estéreo",
+     "Profundidad por disparidad",
+     "Profundidad pasiva",
+     "Calibración; poca textura"
+    ],
+    [
+     "IMU",
+     "Aceleración y giro",
+     "Alta frecuencia",
+     "Deriva con el tiempo"
+    ],
+    [
+     "GPS",
+     "Posición global",
+     "Sin deriva",
+     "Solo exteriores; error de metros"
+    ]
+   ],
+   "nota": "Ningún sensor es perfecto: se combinan por fusión sensorial",
+   "narracion": [
+    "El LIDAR mide distancias con láser y da mapas precisos, pero es caro. La cámara R G B da color y textura, pero no profundidad directa. La estéreo obtiene profundidad por disparidad, y exige calibración. La I M U mide aceleración y giro con alta frecuencia, pero tiene deriva. Y el G P S da posición global sin deriva, pero solo en exteriores y con error de metros. Ningún sensor es perfecto, por eso se combinan."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Profundidad con cámara estéreo",
+   "formulas": [
+    {
+     "nombre": "Profundidad por disparidad",
+     "expr": "Z = f · B / d",
+     "nota": "f: focal (px) · B: línea base (m) · d: disparidad (px)"
+    },
+    {
+     "nombre": "Ejemplo",
+     "expr": "Z = 700 · 0.12 / 20 = 4.2 m",
+     "nota": "A mayor disparidad, menor distancia"
+    },
+    {
+     "nombre": "Fusión sensorial",
+     "expr": "Kalman · partículas · complementario",
+     "nota": "Combina sensores ruidosos para estimar mejor el estado"
+    }
+   ],
+   "narracion": [
+    "En una cámara estéreo, la profundidad Z es la focal por la línea base entre la disparidad. Con focal de setecientos píxeles, línea base de doce centímetros y disparidad de veinte píxeles, Z es cuatro punto dos metros. A mayor disparidad, menor distancia. Y la fusión sensorial combina sensores ruidosos con filtros de Kalman, de partículas o complementarios."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Filtro de Kalman (1 dimensión)",
+   "formulas": [
+    {
+     "nombre": "Predicción",
+     "expr": "x̂⁻ = x̂ · P⁻ = P + Q",
+     "nota": "Q: ruido del proceso (incertidumbre del modelo)"
+    },
+    {
+     "nombre": "Ganancia de Kalman",
+     "expr": "K = P⁻ / (P⁻ + R)",
+     "nota": "R: ruido de la medición · 0 ≤ K ≤ 1"
+    },
+    {
+     "nombre": "Corrección",
+     "expr": "x̂ = x̂⁻ + K·(z − x̂⁻) · P = (1 − K)·P⁻",
+     "nota": "z: medición · (z − x̂⁻): innovación"
+    }
+   ],
+   "narracion": [
+    "El filtro de Kalman predice y corrige. En la predicción, el estado se mantiene y la incertidumbre P sube con el ruido del proceso Q. La ganancia de Kalman es P menos entre P menos más R, con R el ruido de la medición. En la corrección, el estado se actualiza sumando K por la innovación, que es la medición menos la predicción, y la incertidumbre baja a uno menos K por P menos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo numérico de Kalman",
+   "columnas": [
+    "Paso",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Estado previo",
+     "x̂ = 10, P = 4, Q = 1, R = 5",
+     "—"
+    ],
+    [
+     "Predicción",
+     "P⁻ = 4 + 1",
+     "5"
+    ],
+    [
+     "Ganancia",
+     "K = 5 / (5 + 5)",
+     "0.5"
+    ],
+    [
+     "Corrección (z = 12)",
+     "x̂ = 10 + 0.5·(12 − 10)",
+     "11"
+    ],
+    [
+     "Incertidumbre",
+     "P = (1 − 0.5)·5",
+     "2.5"
+    ]
+   ],
+   "nota": "La incertidumbre baja de 5 a 2.5 tras incorporar la medición",
+   "narracion": [
+    "Con estado previo diez, P de cuatro, Q de uno y R de cinco: la predicción da P de cinco, la ganancia es cinco entre diez, cero punto cinco. Con una medición de doce, el estado corregido es diez más cero punto cinco por dos, once. Y la incertidumbre baja de cinco a dos punto cinco."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "SLAM",
+   "items": [
+    "**S**imultaneous **L**ocalization **A**nd **M**apping",
+    "El robot **construye el mapa** y **se localiza** en él al mismo tiempo",
+    "Variantes: **EKF-SLAM**, **FastSLAM** (partículas), **graph-SLAM**",
+    "**Cierre de lazo** (loop closure): reconocer un lugar ya visitado reduce el error",
+    "En ROS: **gmapping**, **Cartographer** con LIDAR"
+   ],
+   "narracion": [
+    "S L A M significa localización y mapeo simultáneos: el robot construye el mapa y se localiza en él al mismo tiempo. Hay variantes como E K F S L A M, Fast S L A M con partículas, y graph S L A M. El cierre de lazo, reconocer un lugar ya visitado, reduce el error acumulado. En R O S se usan paquetes como gmapping y Cartographer con LIDAR."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En una cámara estéreo, la profundidad se calcula con:",
+   "opciones": [
+    "Z = d / (f·B)",
+    "Z = f + B + d",
+    "Z = f·d / B",
+    "Z = f·B / d"
+   ],
+   "correcta": "d",
+   "explicacion": "Z = f·B/d: focal por línea base entre disparidad.",
+   "explicacion_voz": "Z = f·B/d: focal por línea base entre disparidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si el ruido de medición R es muy grande, la ganancia de Kalman K tiende a:",
+   "opciones": [
+    "0: se confía en la predicción",
+    "1: se confía en la medición",
+    "∞",
+    "Q"
+   ],
+   "correcta": "a",
+   "explicacion": "K = P⁻/(P⁻ + R) → 0 cuando R es grande.",
+   "explicacion_voz": "K = P⁻/(P⁻ + R) → 0 cuando R es grande."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "SLAM significa:",
+   "opciones": [
+    "Sensor Link and Mapping",
+    "Servo Logic and Motion",
+    "Simultaneous Localization and Mapping",
+    "Simple Laser Arrangement Model"
+   ],
+   "correcta": "c",
+   "explicacion": "Localización y mapeo simultáneos.",
+   "explicacion_voz": "Localización y mapeo simultáneos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un robot estima su posición con x̂ = 8 m y P = 3 m². El modelo añade Q = 1 m², y un sensor mide z = 9 m con R = 4 m². Calcula la nueva estimación y su incertidumbre. ¿Qué sensores usarías para exteriores y para interiores?",
+   "narracion_enunciado": "Un robot estima su posición con x sombrero de ocho metros y P de tres. El modelo añade Q de uno, y un sensor mide nueve metros con R de cuatro. Calcula la nueva estimación y su incertidumbre. ¿Qué sensores usarías para exteriores y para interiores?",
+   "solucion": [
+    "Predicción: **P⁻ = 3 + 1 = 4**; x̂⁻ = 8",
+    "**K = 4 / (4 + 4) = 0.5**",
+    "**x̂ = 8 + 0.5·(9 − 8) = 8.5 m**",
+    "**P = (1 − 0.5)·4 = 2 m²**",
+    "Exteriores: **GPS + IMU**; interiores: **LIDAR + IMU** (SLAM)"
+   ],
+   "narracion_solucion": [
+    "La predicción da P menos de tres más uno, cuatro. La ganancia es cuatro entre cuatro más cuatro, cero punto cinco. La nueva estimación es ocho más cero punto cinco por uno, ocho punto cinco metros. Y la incertidumbre es la mitad de cuatro, dos. Para exteriores se usaría G P S más I M U, y para interiores LIDAR más I M U con S L A M."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**LIDAR**, **cámaras**, **IMU**, **GPS**: ninguno es perfecto",
+    "Estéreo: **Z = f·B/d**",
+    "**Kalman**: predicción + corrección con **K = P⁻/(P⁻+R)**",
+    "**SLAM**: mapear y localizar a la vez",
+    "**Cierre de lazo** reduce el error"
+   ],
+   "narracion": [
+    "Para llevar al examen: LIDAR, cámaras, I M U y G P S tienen ventajas y límites. La profundidad estéreo es focal por línea base entre disparidad. El filtro de Kalman predice y corrige con la ganancia P menos entre P menos más R. S L A M mapea y localiza a la vez, y el cierre de lazo reduce el error."
+   ]
+  }
+ ]
+}

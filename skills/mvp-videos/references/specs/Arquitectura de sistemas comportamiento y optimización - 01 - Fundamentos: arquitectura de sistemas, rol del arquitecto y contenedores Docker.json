@@ -1,0 +1,220 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Fundamentos: arquitectura de sistemas, rol del arquitecto y contenedores Docker",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Fundamentos de ==arquitectura== y Docker",
+   "subtitulo": "Arquitectura · rol del arquitecto · contenedores · 3 preguntas y un caso",
+   "narracion": [
+    "Repaso de arquitectura de sistemas, comportamiento y optimización. Tema uno: fundamentos de arquitectura, el rol del arquitecto y contenedores Docker. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es arquitectura de sistemas?",
+   "items": [
+    "**ANSI/IEEE 1471-2000:** la organización fundamental de un sistema: sus **componentes**, sus **relaciones** entre sí y con el ambiente, y los **principios** que gobiernan su diseño y evolución",
+    "Es un **modelo conceptual** con estructura, comportamiento y vistas",
+    "**Sistema informático** = hardware + software + personas",
+    "**Patrón de arquitectura:** estrategia con esquema estructural que resuelve problemas recurrentes"
+   ],
+   "narracion": [
+    "Según el estándar A N S I I E E E mil cuatrocientos setenta y uno, la arquitectura es la organización fundamental de un sistema: sus componentes, sus relaciones entre sí y con el ambiente, y los principios que gobiernan su diseño y evolución.",
+    "Es un modelo conceptual con estructura, comportamiento y vistas. Un sistema informático es hardware, software y personas. Y un patrón de arquitectura es una estrategia, con un esquema estructural, que resuelve problemas recurrentes."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Preguntas para estudiar una arquitectura",
+   "pasos": [
+    {
+     "titulo": "Decisiones y requerimientos",
+     "texto": "¿qué decisiones la definieron? ¿cuáles fueron los requerimientos?"
+    },
+    {
+     "titulo": "Modularización y conexiones",
+     "texto": "¿cómo se descompuso? ¿están claras las conexiones entre componentes?"
+    },
+    {
+     "titulo": "Resultado y usuarios",
+     "texto": "performance obtenido vs esperado; usuarios esperados vs reales"
+    },
+    {
+     "titulo": "Escalabilidad y presupuesto",
+     "texto": "¿es escalable? ¿el presupuesto era acorde a los requerimientos?"
+    }
+   ],
+   "narracion": [
+    "Para estudiar una arquitectura hay preguntas clave. Qué decisiones la definieron y cuáles fueron los requerimientos. Cómo se descompuso y modularizó, y si están claras las conexiones entre componentes.",
+    "Cuál es el resultado obtenido contra el esperado, y cuántos usuarios se esperaban contra los reales. Y si el sistema es escalable y si el presupuesto era acorde a los requerimientos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de arquitectura",
+   "columnas": [
+    "Tipo",
+    "Qué define"
+   ],
+   "filas": [
+    [
+     "Empresarial",
+     "Estrategia de negocio, gobernabilidad, organización y procesos clave"
+    ],
+    [
+     "De tecnología",
+     "Hardware y software necesarios para desplegar los servicios"
+    ],
+    [
+     "De datos",
+     "Estructura lógica y física de los datos y recursos de información"
+    ],
+    [
+     "De aplicaciones",
+     "Plan de los sistemas, su interacción y su relación con los procesos de negocio"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Datos y aplicaciones forman la **arquitectura de sistemas de información**.",
+   "narracion": [
+    "Hay varios tipos de arquitectura. La empresarial define la estrategia de negocio, la gobernabilidad y los procesos clave. La de tecnología describe el hardware y software para desplegar los servicios.",
+    "La arquitectura de sistemas de información incluye la de datos, que define la estructura lógica y física de los datos, y la de aplicaciones, que es el plan de los sistemas, su interacción y su relación con los procesos de negocio."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Habilidades del arquitecto de software",
+   "items": [
+    "**Experiencia en el dominio** del problema, para dar soluciones óptimas",
+    "**Liderazgo** y autoridad para tomar decisiones técnicas",
+    "**Comunicación:** ganar confianza, persuadir y orientar; respeto del equipo, el PM y los stakeholders",
+    "**Orientación a objetivos** y proactividad, centrada en resultados"
+   ],
+   "narracion": [
+    "El arquitecto necesita cuatro habilidades. Experiencia en el dominio del problema. Liderazgo, con autoridad para tomar decisiones técnicas. Comunicación, para ganar confianza, persuadir y orientar, con el respeto del equipo, del P M y de los interesados. Y orientación a objetivos y proactividad, centrándose en los resultados."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Contenedor frente a máquina virtual",
+   "a": {
+    "tag": "Contenedor",
+    "color": "verde",
+    "items": [
+     "Comparte el **kernel del host**",
+     "Corre como un **proceso** discreto: **ligero**",
+     "Portátil, escalable e intercambiable"
+    ]
+   },
+   "b": {
+    "tag": "Máquina virtual",
+    "color": "rojo",
+    "items": [
+     "Ejecuta un **SO invitado completo**",
+     "Accede a recursos mediante el **hypervisor**",
+     "Consume **más recursos** de los que la aplicación necesita"
+    ]
+   },
+   "narracion": [
+    "Un contenedor comparte el kernel de la máquina host y corre como un proceso discreto, por eso es ligero, portátil y escalable. Una máquina virtual, en cambio, ejecuta un sistema operativo invitado completo, accede a los recursos mediante el hypervisor y consume más recursos de los que la aplicación necesita."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Docker: de la imagen al contenedor",
+   "nodos": [
+    {
+     "titulo": "Imagen",
+     "texto": "plantilla con código, librerías, variables y dependencias"
+    },
+    {
+     "titulo": "docker run",
+     "texto": "se instancia la imagen"
+    },
+    {
+     "titulo": "Contenedor",
+     "texto": "imagen en ejecución"
+    }
+   ],
+   "pie": "Comandos básicos: `docker pull`, `docker run`, `docker ps`, `docker image ls`. Docker es una plataforma **open source**.",
+   "narracion": [
+    "Docker es una plataforma open source para empaquetar aplicaciones en contenedores. La imagen es la plantilla con todo lo necesario: código, librerías, variables de entorno y dependencias. Un contenedor es una imagen instanciada, o sea, en ejecución.",
+    "Los comandos básicos son docker pull, docker run, docker ps y docker image ls."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué diferencia a un contenedor Docker de una máquina virtual?",
+   "opciones": [
+    "El contenedor ejecuta un SO invitado completo",
+    "El contenedor comparte el kernel del host",
+    "El contenedor requiere un hypervisor",
+    "El contenedor consume más recursos"
+   ],
+   "opciones_voz": [
+    "El contenedor ejecuta un sistema operativo invitado completo",
+    "El contenedor comparte el kernel del host",
+    "El contenedor requiere un hypervisor",
+    "El contenedor consume más recursos"
+   ],
+   "correcta": "b",
+   "explicacion": "El contenedor comparte el kernel del host y corre como proceso: es ligero.",
+   "explicacion_voz": "El contenedor comparte el kernel del host y corre como un proceso, por eso es ligero."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un contenedor Docker es, en esencia:",
+   "opciones": [
+    "Una plantilla sin ejecutar",
+    "Un archivo de configuración",
+    "Una imagen instanciada, en ejecución",
+    "Un hypervisor"
+   ],
+   "correcta": "c",
+   "explicacion": "La imagen es la plantilla; el contenedor es esa imagen en ejecución.",
+   "explicacion_voz": "La imagen es la plantilla, y el contenedor es esa imagen en ejecución."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Define la estrategia de negocio, la gobernabilidad y los procesos clave de una organización:",
+   "opciones": [
+    "Arquitectura de datos",
+    "Arquitectura de aplicaciones",
+    "Arquitectura de tecnología",
+    "Arquitectura empresarial"
+   ],
+   "correcta": "d",
+   "explicacion": "La arquitectura empresarial define estrategia, gobernabilidad y procesos de negocio clave.",
+   "explicacion_voz": "La arquitectura empresarial define la estrategia, la gobernabilidad y los procesos de negocio clave."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Como arquitectos, una empresa les pide: (1) un pipeline con GitHub, Jenkins y Docker con tres ambientes, (2) que solo una persona apruebe los pull requests, (3) que antes del merge pasen revisión de código, unit tests y SonarQube, (4) justificar por qué usar contenedores y no máquinas virtuales. ==Proponga la solución.==",
+   "narracion_enunciado": "Caso aplicado. Como arquitectos, una empresa les pide: uno, un pipeline con Git Hub, Jenkins y Docker con tres ambientes. Dos, que solo una persona apruebe los pull requests. Tres, que antes del merge pasen revisión de código, unit tests y Sonar Qube. Y cuatro, justificar por qué usar contenedores y no máquinas virtuales. Propón la solución.",
+   "solucion": [
+    "(1) Ambientes por branch: **dev**, **uat/QA** y **master (producción)**; cada merge actualiza su ambiente",
+    "(2) Solo el **lead developer** aprueba los pull requests, asegurando que QA se complete",
+    "(3) Si falla revisión, unit tests o SonarQube: **correo** al lead developer y al product owner",
+    "(4) Contenedores: **ligeros**, **portátiles** y **escalables**; comparten el kernel",
+    "Imagen única promovida entre ambientes: mismo comportamiento en dev, UAT y producción"
+   ],
+   "narracion_solucion": "Propuesta. Primero, tres ambientes ligados a branches: dev, uat o QA, y master para producción; cada merge actualiza su ambiente. Segundo, solo el lead developer aprueba los pull requests, para asegurar que QA se complete. Tercero, si falla la revisión de código, los unit tests o Sonar Qube, se envía un correo al lead developer y al product owner. Y cuarto, se usan contenedores porque son ligeros, portátiles y escalables, ya que comparten el kernel del host. Así la misma imagen se promueve entre ambientes y se comporta igual."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Arquitectura:** componentes, relaciones y principios de diseño y evolución (IEEE 1471)",
+    "**Tipos:** empresarial, tecnología, datos y aplicaciones",
+    "**Arquitecto:** dominio, liderazgo, comunicación, orientación a objetivos",
+    "**Contenedor** comparte el kernel (ligero); **VM** corre un SO completo",
+    "**Imagen** = plantilla; **contenedor** = imagen en ejecución"
+   ],
+   "narracion": [
+    "Para llevar al examen. Arquitectura: componentes, relaciones y principios de diseño y evolución. Tipos: empresarial, tecnología, datos y aplicaciones. El arquitecto necesita dominio, liderazgo, comunicación y orientación a objetivos. El contenedor comparte el kernel y es ligero; la máquina virtual corre un sistema operativo completo. Y la imagen es la plantilla, mientras que el contenedor es la imagen en ejecución."
+   ]
+  }
+ ]
+}

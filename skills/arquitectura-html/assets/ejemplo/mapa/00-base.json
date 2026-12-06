@@ -1,0 +1,1214 @@
+{
+ "_parte": "base",
+ "_seccion": {
+  "orden": 20,
+  "id": "arquitectura",
+  "nav": "Arquitectura",
+  "titulo": "Arquitectura"
+ },
+ "_bloques_despues": [],
+ "tipo": "mapa",
+ "id": "arq",
+ "titulo": "Arquitectura (fases 1 y 2)",
+ "columnas": 6,
+ "filas": 6.25,
+ "zonas": [
+  {
+   "titulo": "Usuarios",
+   "col": [
+    0,
+    0
+   ],
+   "fila": [
+    0,
+    1
+   ],
+   "detalle": "Quién entra al sistema.\n\n- **4 roles:** analista de precios, gerente comercial, arquitecto y operaciones.\n- Entran desde el navegador por un solo puerto: `9102`.\n- Cada rol ve y hace solo lo que le toca."
+  },
+  {
+   "titulo": "DMZ",
+   "sub": "172.28.10.0/28",
+   "col": [
+    1,
+    1
+   ],
+   "fila": [
+    0,
+    1
+   ],
+   "detalle": "La única puerta de entrada.\n\n- **Nginx** recibe todo el tráfico de afuera.\n- Entrega la aplicación web.\n- Reenvía `/api/` a la API y `/sim/` al simulador.\n- Agrega las cabeceras de seguridad: nada de lo que está detrás queda expuesto.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Aplicación",
+   "sub": "app 172.28.10.16/28",
+   "col": [
+    2,
+    3
+   ],
+   "fila": [
+    0,
+    2
+   ],
+   "detalle": "Donde se decide cada precio.\n\n- **API:** login, roles y reglas del negocio.\n- **Servicio de precios:** listas versionadas; publicar una no requiere desplegar.\n- **Fachada:** decide si cada precio lo calcula el sistema actual o el nuevo.\n- **Compuerta:** avanza la publicación por partes o la revierte si algo empeora.\n- **Analítica:** ordena qué módulo se interviene primero.\n- **Bus de eventos:** manda las novedades en vivo a la pantalla.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "IoT · simulador",
+   "sub": "172.28.10.48/28 · internal · simulado",
+   "col": [
+    4,
+    5
+   ],
+   "fila": [
+    0,
+    1
+   ],
+   "detalle": "Lo que en la realidad está fuera del software.\n\n- **Andenes de despacho:** muestran en vivo si la bodega sigue despachando.\n- **Flujo de pedidos:** genera pedidos como los de vendedores y web.\n- **Sistema actual:** un mock que responde precios como lo haría el de verdad.",
+   "simulado": true
+  },
+  {
+   "titulo": "Datos",
+   "sub": "172.28.10.32/28 · internal",
+   "col": [
+    4,
+    5
+   ],
+   "fila": [
+    2,
+    2
+   ],
+   "detalle": "Donde se guarda todo.\n\n- **PostgreSQL:** listas de precios, reglas, comparaciones, publicaciones, cotizaciones, lecturas e incidentes.\n- Está en una red interna: solo la API llega a la base de datos.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Desarrollo · GitHub",
+   "sub": "código e integración continua",
+   "col": [
+    0,
+    2
+   ],
+   "fila": [
+    4.25,
+    5.25
+   ],
+   "detalle": "Dónde vive el código y cómo llega a producción.\n\n- **Repositorio privado** en GitHub con todo el MVP.\n- **GitHub Actions** prueba, construye y verifica cada cambio.\n- El registro de imágenes y el despliegue automático quedan diseñados.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Servicios extraídos",
+   "sub": "planeados desde F3",
+   "col": [
+    3,
+    5
+   ],
+   "fila": [
+    3,
+    3
+   ],
+   "detalle": "Lo que sale del sistema actual después de precios.\n\n- **Facturación** (fase 3), **cobros** (fase 4) e **inventario** (fase 5).\n- Cada uno se comunica por eventos, no leyendo tablas ajenas.\n- Mueve la línea de fases para verlos aparecer.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Sistema actual · hoy",
+   "sub": "legacy · una sola aplicación",
+   "col": [
+    1,
+    3
+   ],
+   "fila": [
+    0,
+    2
+   ],
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Así funciona hoy la distribuidora.\n\n- Una aplicación con pedidos, inventario, facturación, cobros y el cálculo de precios.\n- Una base de datos que todos los módulos leen y escriben.\n- Cada cambio se publica con una ventana que **detiene el despacho**."
+  },
+  {
+   "titulo": "Servicios externos",
+   "sub": "proveedores",
+   "col": [
+    3,
+    5
+   ],
+   "fila": [
+    4.25,
+    4.25
+   ],
+   "detalle": "Terceros de los que depende la operación.\n\n- **Internet:** la salida del proveedor; única entrada desde afuera.\n- **Respaldo fuera de sitio:** copia diaria cifrada (diseñado).\n- **Proveedor de lectores:** reemplaza un lector dañado en ≤ 1 h."
+  }
+ ],
+ "nodos": [
+  {
+   "id": "usuarios",
+   "titulo": "Roles",
+   "sub": "analista · gerente · arquitecto · ops",
+   "tipo": "cliente",
+   "col": 0,
+   "fila": 0,
+   "detalle": "Quienes usan la solución.\n\n- **Analista:** crea listas de precios y las compara con el sistema actual.\n- **Gerente:** aprueba (nunca lo que él mismo creó) y lanza la publicación.\n- **Arquitecto:** ve dependencias y el plan de fases.\n- **Operaciones:** vigila el despacho y atiende incidentes.",
+   "archivos": [
+    "backend/app/routers/auth.py"
+   ],
+   "curso": "Seguridad · 03 - Control de acceso",
+   "porque": "Separar roles evita que una misma persona cree y apruebe un precio, y cada uno ve solo lo que necesita."
+  },
+  {
+   "id": "spa",
+   "titulo": "SPA React",
+   "sub": "Vite · ShellLateral",
+   "col": 0,
+   "fila": 1,
+   "detalle": "La aplicación web que se abre en el navegador.\n\n- Tablero de la transición, dependencias, listas de precios, monitor en vivo e incidentes.\n- Se actualiza sola con los eventos en vivo.\n- Cada pantalla tiene estados de carga, vacío y error.",
+   "archivos": [
+    "frontend/src/pages/",
+    "frontend/src/App.tsx"
+   ],
+   "curso": "Arquitectura · 09 - Servicios REST, APIs y SPA",
+   "porque": "Una sola aplicación web para todos: no hay que instalar nada y el avance de la transición se ve en vivo."
+  },
+  {
+   "id": "nginx",
+   "titulo": "Nginx",
+   "sub": ":9102 → :80 · 172.28.10.0/28",
+   "col": 1,
+   "fila": 0,
+   "detalle": "La puerta de entrada.\n\n- Único puerto abierto: `9102`.\n- Entrega la aplicación web y reenvía `/api/` a la API y `/sim/` al simulador.\n- Agrega las cabeceras de seguridad.",
+   "archivos": [
+    "infra/nginx/nginx.conf",
+    "docker-compose.yml"
+   ],
+   "curso": "Arquitectura · 08 - Arquitectura web",
+   "porque": "Con una sola puerta se puede cerrar todo lo demás y poner la seguridad en un único lugar."
+  },
+  {
+   "id": "analitica",
+   "titulo": "Analítica de fases",
+   "sub": "puntaje 0–100 · orden topológico",
+   "col": 2,
+   "fila": 0,
+   "detalle": "Decide qué módulo conviene intervenir primero.\n\n- Da a cada módulo un puntaje de 0 a 100 según cuánto cambia, cuánto detiene el despacho, si comparte escritura de tablas y qué tan crítico es.\n- Muestra cuánto aporta cada factor.\n- Respeta las dependencias: nadie sale antes que aquello de lo que depende.",
+   "archivos": [
+    "analitica/puntaje.py",
+    "analitica/fases.py"
+   ],
+   "curso": "Sistemas Inteligentes · 01 - Representación del conocimiento",
+   "porque": "El orden de intervención tiene que salir de datos (cambios, paros, dependencias) y poder explicarse, no de opiniones."
+  },
+  {
+   "id": "api",
+   "titulo": "API FastAPI",
+   "sub": "api:8000 · JWT · RBAC",
+   "col": 2,
+   "fila": 1,
+   "detalle": "El centro de la aplicación.\n\n- Login, roles y permisos.\n- Recibe las órdenes de crear, comparar, aprobar, avanzar o revertir una lista.\n- Guarda todo en la base de datos y avisa al bus de eventos.",
+   "archivos": [
+    "backend/app/main.py",
+    "backend/app/routers/",
+    "backend/app/repos/"
+   ],
+   "curso": "Análisis, Diseño · 10 - Patrones de arquitectura",
+   "porque": "Concentra las reglas y los permisos en un solo lugar, separado de la pantalla y de la base de datos."
+  },
+  {
+   "id": "bus",
+   "titulo": "Bus de eventos",
+   "sub": "pub-sub → SSE",
+   "tipo": "cola",
+   "col": 2,
+   "fila": 2,
+   "detalle": "El que avisa en vivo.\n\n- Recibe cada novedad: lecturas de los andenes, incidentes, avance de la publicación.\n- La envía al instante a las pantallas abiertas.",
+   "archivos": [
+    "backend/app/eventos/bus.py"
+   ],
+   "curso": "Arquitectura · 03 - Eventos (pub-sub)",
+   "porque": "Operaciones necesita enterarse al instante si el despacho se detiene o si una publicación se revierte, sin recargar la página."
+  },
+  {
+   "id": "precios",
+   "titulo": "Servicio de precios",
+   "sub": "listas versionadas · intérprete",
+   "col": 3,
+   "fila": 0,
+   "detalle": "El servicio nuevo de precios (la primera fase).\n\n- Guarda las listas de precios con versión.\n- Las reglas que estaban escondidas en el código pasan a ser datos que se pueden leer y cambiar.\n- Publicar una lista nueva **no requiere desplegar** nada.",
+   "archivos": [
+    "backend/app/precios/reglas.py",
+    "backend/app/precios/servicio.py"
+   ],
+   "curso": "Arquitectura · 05 - Microservicios y patrón Intérprete",
+   "porque": "Es el módulo que más cambia y el que hoy obliga a detener el despacho: sacarlo primero da el mayor beneficio con el menor riesgo."
+  },
+  {
+   "id": "fachada",
+   "titulo": "Fachada de cotización",
+   "sub": "Strangler Fig · hash % 100",
+   "col": 3,
+   "fila": 1,
+   "detalle": "Decide quién calcula cada precio.\n\n- Envía una parte de las consultas al servicio nuevo (10, 50 o 100 %) y el resto al sistema actual.\n- Siempre compara en sombra el precio nuevo con el del sistema actual.",
+   "archivos": [
+    "backend/app/fachada/enrutador.py"
+   ],
+   "curso": "Arquitectura · 04 - Arquitectura orientada a servicios (SOA)",
+   "porque": "Permite pasar al sistema nuevo sin apagar el anterior: si algo falla, basta con volver a enviar todo al sistema actual."
+  },
+  {
+   "id": "compuerta",
+   "titulo": "Compuerta de canary",
+   "sub": "cada 10 s · ventana 60 s",
+   "col": 3,
+   "fila": 2,
+   "detalle": "Vigila la publicación por partes.\n\n- Cada 10 segundos revisa errores, tiempo de respuesta y coincidencia de precios.\n- Si todo va bien, avanza al siguiente porcentaje.\n- Si algo empeora, **vuelve sola a la lista anterior** y abre un incidente.",
+   "archivos": [
+    "backend/app/fachada/compuerta.py"
+   ],
+   "curso": "Arquitectura · 11 - CI-CD y aplicaciones distribuidas",
+   "porque": "Nadie tiene que vigilar a mano cada publicación: si los números empeoran, se revierte sola en minutos."
+  },
+  {
+   "id": "flujo",
+   "titulo": "Flujo de pedidos",
+   "sub": "2 · Poisson 20–60/min",
+   "tipo": "dispositivo",
+   "simulado": true,
+   "col": 4,
+   "fila": 0,
+   "detalle": "Pedidos simulados que entran sin parar.\n\n- Imita los pedidos de vendedores y de la web.\n- Cada pedido pide su precio a la fachada, como lo haría una venta real.",
+   "archivos": [
+    "simulador/dispositivos.json",
+    "simulador/simulador.py"
+   ],
+   "curso": "Métricas · 05 - Llegadas Poisson y exponencial",
+   "porque": "Sin pedidos entrando no se puede demostrar que las ventas siguen durante el cambio."
+  },
+  {
+   "id": "andenes",
+   "titulo": "Andenes de despacho",
+   "sub": "3 · 3–9 despachos/min",
+   "tipo": "dispositivo",
+   "simulado": true,
+   "col": 5,
+   "fila": 0,
+   "detalle": "Los andenes de la bodega, simulados.\n\n- Reportan en vivo cuántos despachos salen por minuto.\n- Si un andén deja de reportar, se abre un incidente.\n- Sirven para demostrar que el despacho **no se detiene** al cambiar un precio.",
+   "archivos": [
+    "simulador/dispositivos.json"
+   ],
+   "curso": "Robótica · 08 - PLC, SCADA, IIoT",
+   "porque": "Es la prueba de lo que pide el caso: que el despacho no se detenga mientras cambian los precios."
+  },
+  {
+   "id": "monolito",
+   "titulo": "Monolito legado",
+   "sub": "mock · versión 7.4.2",
+   "tipo": "externo",
+   "simulado": true,
+   "col": 5,
+   "fila": 1,
+   "detalle": "El sistema actual de la distribuidora, como mock.\n\n- Responde precios como lo haría la aplicación de siempre.\n- Entrega qué módulo lee y escribe cada tabla, y su historial de cambios.\n- Se le pueden provocar fallas (lentitud o error) para la demo.",
+   "archivos": [
+    "backend/app/adaptadores/monolito.py",
+    "simulador/mocks/"
+   ],
+   "curso": "Arquitectura · 12 - Integración de datos vs aplicaciones",
+   "porque": "La solución convive con el sistema actual; el mock permite comparar precios y provocar fallas sin tocar el sistema real.",
+   "legacy": true,
+   "fases": {
+    "F1": "Es la aplicación única de hoy, ahora detrás de la fachada: todo lo nuevo le pregunta por un adaptador y nadie lee sus tablas directo."
+   }
+  },
+  {
+   "id": "db",
+   "titulo": "PostgreSQL 16",
+   "sub": "esquema relevo · 16 tablas",
+   "tipo": "bd",
+   "col": 4,
+   "fila": 2,
+   "detalle": "La base de datos de la solución.\n\n- Guarda listas, reglas, comparaciones, publicaciones, cotizaciones, lecturas e incidentes.\n- Solo la API puede llegar a ella.\n- Impide por diseño dos publicaciones a la vez y que alguien apruebe lo que creó.",
+   "archivos": [
+    "db/migrations/001_init.sql"
+   ],
+   "curso": "Bases de datos 1 · 08 - Transacciones ACID",
+   "porque": "Los precios y su historial son datos críticos: necesitan transacciones, reglas de integridad y respaldo."
+  },
+  {
+   "id": "repo",
+   "titulo": "Repositorio",
+   "sub": "GitHub · privado",
+   "tipo": "externo",
+   "col": 0,
+   "fila": 4.25,
+   "detalle": "El código de todo el MVP.\n\n- Repositorio **privado**: [distribuidora-modernizacion-mvp](https://github.com/pabloflores465/distribuidora-modernizacion-mvp).\n- Cada cambio llega por un pull request a `main`.",
+   "porque": "Una sola fuente de verdad del código, con historial de quién cambió qué.",
+   "archivos": [
+    "README.md",
+    ".github/workflows/ci.yml"
+   ],
+   "curso": "Arquitectura · 11 - Integración y entrega continua (CI-CD)",
+   "simulado": false
+  },
+  {
+   "id": "actions",
+   "titulo": "GitHub Actions",
+   "sub": "CI · .github/workflows/ci.yml",
+   "col": 1,
+   "fila": 4.25,
+   "detalle": "La integración continua.\n\n- Con cada push o pull request corre las pruebas, compila el frontend y construye las imágenes.\n- Levanta todo el sistema y corre la prueba de humo de punta a punta.\n- Si algo falla, **no se puede fusionar**.",
+   "porque": "Un cambio de precio o de código no debe llegar a la bodega sin haber pasado las mismas pruebas siempre.",
+   "archivos": [
+    ".github/workflows/ci.yml",
+    "scripts/smoke.sh"
+   ],
+   "curso": "Arquitectura · 11 - Integración y entrega continua (CI-CD)"
+  },
+  {
+   "id": "registro",
+   "titulo": "Registro de imágenes",
+   "sub": "ghcr.io · por commit",
+   "col": 2,
+   "fila": 4.25,
+   "categoria": "Diseñado",
+   "detalle": "Dónde se guardan las imágenes construidas.\n\n- Una imagen por servicio y por commit: `relevo-api:<sha>`, `relevo-nginx:<sha>`.\n- Desde aquí se despliega al servidor; revertir es volver a la imagen anterior.\n- El despliegue al servidor (VLAN 40) queda **diseñado**: hoy el MVP corre con `./start.sh`.",
+   "porque": "Desplegar siempre la misma imagen que se probó, y poder volver atrás en minutos.",
+   "curso": "Arquitectura · 01 - Contenedores Docker"
+  },
+  {
+   "id": "facturacion",
+   "titulo": "Servicio de facturación",
+   "sub": "desde F3",
+   "col": 3,
+   "fila": 3,
+   "categoria": "Diseñado",
+   "detalle": "Emite facturas.\n\n- Escucha el evento `pedido_cerrado`.\n- Toma el precio del servicio de precios, no de la tabla del sistema actual.",
+   "porque": "Solo depende de precios, que ya salió en la fase 2."
+  },
+  {
+   "id": "cobros",
+   "titulo": "Servicio de cobros",
+   "sub": "desde F4",
+   "col": 4,
+   "fila": 3,
+   "categoria": "Diseñado",
+   "detalle": "Registra pagos.\n\n- Escucha el evento `factura_emitida`.",
+   "porque": "Lee facturas: tiene que salir después de facturación."
+  },
+  {
+   "id": "inventario",
+   "titulo": "Servicio de inventario",
+   "sub": "desde F5 · API de reservas",
+   "col": 5,
+   "fila": 3,
+   "categoria": "Diseñado",
+   "detalle": "Dueño único del stock.\n\n- Pedidos reserva stock por una API, ya no escribe la tabla.\n- Publica `stock_reservado` con outbox.",
+   "porque": "Es el más riesgoso (el stock lo escriben dos módulos): va al final, con lo aprendido."
+  },
+  {
+   "id": "legado-app",
+   "titulo": "Aplicación única",
+   "sub": "5 módulos juntos",
+   "col": 2,
+   "fila": 0,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Pedidos, inventario, facturación, cobros y precios en un solo despliegue.",
+   "porque": "Es lo que se va a ir desarmando fase por fase.",
+   "legacy": true
+  },
+  {
+   "id": "legado-deploy",
+   "titulo": "Despliegue manual",
+   "sub": "detiene el despacho",
+   "col": 1,
+   "fila": 1,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Cualquier cambio, aunque sea un precio, publica la aplicación completa y detiene el despacho.",
+   "porque": "Es el dolor principal del caso.",
+   "legacy": true
+  },
+  {
+   "id": "legado-reglas",
+   "titulo": "Reglas en el código",
+   "sub": "PrecioCalc.java",
+   "col": 3,
+   "fila": 1,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Descuentos, tope y redondeo solo existen en el código.",
+   "porque": "Hay que descubrirlas antes de sacar precios.",
+   "legacy": true
+  },
+  {
+   "id": "legado-bd",
+   "titulo": "BD compartida",
+   "sub": "todos leen y escriben",
+   "tipo": "bd",
+   "col": 2,
+   "fila": 2,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Precios, stock, pedidos, facturas y pagos en las mismas tablas; el stock lo escriben dos módulos.",
+   "porque": "Fija el orden en que se puede sacar cada módulo.",
+   "legacy": true
+  },
+  {
+   "id": "cmdb",
+   "titulo": "CMDB · gestión de cambios",
+   "sub": "esquema itsm · misma instancia",
+   "tipo": "bd",
+   "col": 5,
+   "fila": 2,
+   "detalle": "El registro ITIL de cambios y de elementos de configuración.\n\n- **Cambios:** cada publicación de precios es un cambio estándar con quién lo pidió, quién lo aprobó y cómo terminó (exitoso o revertido).\n- **Elementos de configuración:** servicios, contenedores e imágenes (por commit) y cómo dependen entre sí.\n- Vive en **PostgreSQL**, en un esquema aparte (`itsm`), no en otra base de datos.",
+   "porque": "Aprobar una lista y registrar su cambio tienen que ocurrir **en la misma transacción**: si el cambio fuera a otra base, podría quedar una lista publicada sin su registro (o al revés). Un esquema aparte lo separa de los datos de negocio sin perder esa garantía."
+  },
+  {
+   "id": "internet",
+   "titulo": "Internet",
+   "sub": "ISP · 200 Mb/s",
+   "tipo": "externo",
+   "col": 3,
+   "fila": 4.25,
+   "detalle": "La salida del proveedor. Entra solo por el router de borde y el firewall.",
+   "porque": "Es el único punto por donde algo de afuera alcanza la red.",
+   "simulado": false
+  },
+  {
+   "id": "respaldo-ext",
+   "titulo": "Respaldo fuera de sitio",
+   "sub": "IPsec · copia diaria",
+   "tipo": "externo",
+   "col": 4,
+   "fila": 4.25,
+   "categoria": "Diseñado",
+   "detalle": "Copia diaria cifrada de la base de datos en otro sitio.",
+   "porque": "Si se pierde el servidor entero, la información sigue a salvo.",
+   "simulado": true
+  },
+  {
+   "id": "proveedor-lectores",
+   "titulo": "Proveedor de lectores",
+   "sub": "contrato · reemplazo ≤ 1 h",
+   "tipo": "externo",
+   "col": 5,
+   "fila": 4.25,
+   "detalle": "Reemplaza los lectores handheld de los andenes con stock en sitio.",
+   "porque": "Respalda el SLA de incidentes P1 (2 h).",
+   "simulado": false
+  },
+  {
+   "id": "acuerdos",
+   "titulo": "Acuerdos de servicio",
+   "sub": "ops/acuerdos.yml · 8 acuerdos",
+   "col": 0,
+   "fila": 5.25,
+   "detalle": "Los SLA, OLA, el contrato y el SLR, escritos en el repositorio.\n\n- Cada acuerdo dice su meta y qué servicios cubre.\n- La integración continua revisa en cada cambio que las métricas sigan cumpliendo.\n- Al hacer clic se trazan sus líneas hacia los servicios que respalda.",
+   "porque": "Versionados junto al código, los acuerdos cambian con revisión y siempre se sabe qué servicio debe cumplir qué.",
+   "archivos": [
+    "ops/acuerdos.yml",
+    "ops/sla.sh"
+   ]
+  }
+ ],
+ "enlaces": [
+  {
+   "de": "usuarios",
+   "a": "spa"
+  },
+  {
+   "de": "spa",
+   "a": "nginx",
+   "etiqueta": "HTTPS :9102",
+   "flujo": true
+  },
+  {
+   "de": "nginx",
+   "a": "api",
+   "etiqueta": "proxy /api → :8000",
+   "flujo": true
+  },
+  {
+   "de": "api",
+   "a": "analitica",
+   "etiqueta": "puntaje() · fases()"
+  },
+  {
+   "de": "api",
+   "a": "precios",
+   "etiqueta": "crear · caracterizar"
+  },
+  {
+   "de": "precios",
+   "a": "monolito",
+   "etiqueta": "12 casos golden",
+   "estilo": "async"
+  },
+  {
+   "de": "flujo",
+   "a": "api",
+   "etiqueta": "pedidos/min",
+   "flujo": true,
+   "paquetes": 3
+  },
+  {
+   "de": "andenes",
+   "a": "api",
+   "etiqueta": "despachos/min",
+   "flujo": true,
+   "paquetes": 2
+  },
+  {
+   "de": "api",
+   "a": "fachada",
+   "etiqueta": "cotiza",
+   "flujo": true,
+   "paquetes": 2
+  },
+  {
+   "de": "fachada",
+   "a": "precios",
+   "etiqueta": "ruta nuevo (%)",
+   "flujo": true
+  },
+  {
+   "de": "fachada",
+   "a": "monolito",
+   "etiqueta": "monolito + sombra",
+   "flujo": true,
+   "estilo": "async"
+  },
+  {
+   "de": "compuerta",
+   "a": "fachada",
+   "etiqueta": "fija % · revierte"
+  },
+  {
+   "de": "compuerta",
+   "a": "db",
+   "etiqueta": "ventana 60 s"
+  },
+  {
+   "de": "api",
+   "a": "db",
+   "etiqueta": "SQL parametrizado",
+   "flujo": true
+  },
+  {
+   "de": "api",
+   "a": "bus",
+   "etiqueta": "publica"
+  },
+  {
+   "de": "bus",
+   "a": "spa",
+   "etiqueta": "SSE /api/stream",
+   "flujo": true,
+   "estilo": "async"
+  },
+  {
+   "de": "repo",
+   "a": "actions"
+  },
+  {
+   "de": "actions",
+   "a": "registro"
+  },
+  {
+   "de": "bus",
+   "a": "facturacion",
+   "estilo": "async"
+  },
+  {
+   "de": "facturacion",
+   "a": "cobros",
+   "estilo": "async"
+  },
+  {
+   "de": "inventario",
+   "a": "db",
+   "estilo": "async"
+  },
+  {
+   "de": "usuarios",
+   "a": "legado-app"
+  },
+  {
+   "de": "legado-deploy",
+   "a": "legado-app",
+   "estilo": "async"
+  },
+  {
+   "de": "legado-reglas",
+   "a": "legado-app",
+   "estilo": "async"
+  },
+  {
+   "de": "legado-app",
+   "a": "legado-bd"
+  },
+  {
+   "de": "flujo",
+   "a": "legado-app"
+  },
+  {
+   "de": "db",
+   "a": "cmdb"
+  },
+  {
+   "de": "repo",
+   "a": "acuerdos"
+  },
+  {
+   "de": "acuerdos",
+   "a": "actions",
+   "estilo": "async"
+  }
+ ],
+ "interaccion": "detalle",
+ "frontera": {
+  "titulo": "Frontera de la solución",
+  "zonas": [
+   "DMZ",
+   "Aplicación",
+   "Datos",
+   "Servicios extraídos"
+  ],
+  "detalle": "Lo que está dentro de la línea ámbar es **la solución nueva**. Afuera quedan los **usuarios**, los **dispositivos de la bodega** el **sistema actual** y **GitHub** (código e integración continua).\n\n- Todo lo que cruza la frontera se autentica: personas con JWT, dispositivos con `SIM_TOKEN`.\n- Las personas solo entran por Nginx (9102); los dispositivos, por la red `iot`.\n- Todo corre con `docker compose`: 4 contenedores (nginx, api, db y simulador) y **solo se publica el puerto 9102**.",
+  "seguridad": [
+   {
+    "t": "Defensa en profundidad",
+    "ref": "segmentación",
+    "d": "Redes `datos` (172.28.10.32/28) e `iot` (172.28.10.48/28) **internas**; solo Nginx publica un puerto."
+   },
+   {
+    "t": "Secretos fuera del código",
+    "ref": "OWASP A02",
+    "d": "`JWT_SECRETO` y `SIM_TOKEN` viven en `.env`, fuera del repositorio y nunca en el HTML."
+   },
+   {
+    "t": "Nada entra sin identificarse",
+    "ref": "OWASP A01 · A07",
+    "d": "Cada petición que cruza trae un JWT o el token de servicio; si no, 401."
+   }
+  ],
+  "notas": {
+   "DMZ": "Nginx · único puerto 9102",
+   "Aplicación": "API · precios · fachada · compuerta",
+   "Datos": "PostgreSQL · red interna, sin puerto",
+   "Servicios extraídos": "facturación · cobros · inventario (planeados)"
+  },
+  "cruces": [
+   {
+    "desde": "Usuarios",
+    "sub": "JWT · HTTPS :9102",
+    "hacia": "DMZ",
+    "lado": "izq"
+   },
+   {
+    "desde": "Dispositivos de bodega",
+    "sub": "SIM_TOKEN · red iot",
+    "hacia": "Aplicación",
+    "lado": "izq"
+   },
+   {
+    "desde": "Sistema actual",
+    "sub": "Adapter · mock",
+    "hacia": "Aplicación",
+    "lado": "der",
+    "sale": true
+   },
+   {
+    "desde": "GitHub Actions",
+    "sub": "despliega imágenes :sha",
+    "hacia": "DMZ",
+    "lado": "der"
+   }
+  ],
+  "extras": [
+   "redes_docker"
+  ],
+  "desde_etapa": 1
+ },
+ "fronteras": [
+  {
+   "titulo": "Frontera de todo el sistema",
+   "holgura": [
+    34,
+    14,
+    3,
+    14
+   ],
+   "zonas": [
+    "Usuarios",
+    "DMZ",
+    "Aplicación",
+    "IoT · simulador",
+    "Datos",
+    "Servicios extraídos"
+   ],
+   "detalle": "Todo lo que corre en la red de la distribuidora: usuarios, bodega, el sistema actual y la solución nueva. Afuera solo quedan **Internet**, **GitHub** y el **respaldo fuera de sitio**.\n\n- La única entrada desde Internet es el router de borde y el firewall.\n- Adentro, el switch núcleo separa todo en VLAN y aplica las reglas entre zonas.",
+   "notas": {
+    "Usuarios": "VLAN 10 · 30 · oficinas",
+    "DMZ": "router de borde · firewall",
+    "Aplicación": "VLAN 40 · servidores",
+    "IoT · simulador": "VLAN 20 · bodega · sistema actual",
+    "Datos": "VLAN 40 · BD · NAS",
+    "Servicios extraídos": "facturación · cobros · inventario (planeados)"
+   },
+   "cadena": false
+  },
+  {
+   "titulo": "Backend",
+   "nodos": [
+    "api",
+    "precios",
+    "fachada",
+    "compuerta",
+    "analitica",
+    "bus"
+   ],
+   "pad": 12,
+   "etiqueta": "centro",
+   "detalle": "La API en capas: cada petición entra por un router, la regla vive en un servicio y el SQL solo en los repositorios.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Frontend",
+   "nodos": [
+    "spa"
+   ],
+   "pad": 12,
+   "detalle": "La SPA en React: siete pantallas, se actualiza sola con los eventos en vivo y cada pantalla tiene sus 4 estados. Abajo, cada flujo con su camino normal, sus alternativas y sus errores.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Fuentes y sistemas externos",
+   "zonas": [
+    "Desarrollo · GitHub",
+    "Servicios externos"
+   ],
+   "holgura": [
+    8,
+    14,
+    10,
+    14
+   ],
+   "etiqueta": "abajo",
+   "estilo": "ext",
+   "detalle": "Todo lo que el sistema usa pero no controla: el código, los acuerdos de servicio y la integración continua en GitHub, Internet, el respaldo fuera de sitio y el proveedor de lectores.\n\n- Cada uno tiene un acuerdo que lo respalda (OLA de integración continua, OLA de respaldo, contrato del proveedor).\n- Nada de esto entra a la red sin pasar por la frontera de todo el sistema."
+  }
+ ],
+ "evolucion": {
+  "titulo": "Evolución por fases",
+  "inicial": 2,
+  "nota_kpis": "«Aún no aplica»: todavía no hay qué medir en esa fase. «En medición»: se toma la línea base. «Vigente»: aplica y se mide contra su meta.",
+  "etapas": [
+   {
+    "titulo": "Situación actual: una sola aplicación",
+    "corto": "Start",
+    "nota": "Una sola aplicación y una base compartida: cambiar un precio exige desplegar todo y **detener el despacho**. Pasa el cursor por los ⚠ para ver cada problema.",
+    "ocultar": [
+     "actions",
+     "acuerdos",
+     "analitica",
+     "api",
+     "bus",
+     "cmdb",
+     "cobros",
+     "compuerta",
+     "db",
+     "fachada",
+     "facturacion",
+     "inventario",
+     "monolito",
+     "nginx",
+     "precios",
+     "registro",
+     "repo",
+     "respaldo-ext",
+     "spa"
+    ],
+    "sub": {
+     "monolito": "4 módulos + precios"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "legado-app",
+      "estado": "abierto",
+      "t": "Para tocar un módulo hay que publicar los cinco."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "abierto",
+      "t": "Cada despliegue detiene el despacho."
+     },
+     {
+      "n": 3,
+      "nodo": "legado-bd",
+      "estado": "abierto",
+      "t": "Todos leen y escriben las mismas tablas; el stock tiene dos dueños."
+     },
+     {
+      "n": 4,
+      "nodo": "legado-reglas",
+      "estado": "abierto",
+      "t": "Descuentos, tope y redondeo solo viven en el código."
+     },
+     {
+      "n": 5,
+      "nodo": "legado-deploy",
+      "estado": "abierto",
+      "t": "No se puede apagar el sistema para reescribirlo."
+     }
+    ],
+    "migra": []
+   },
+   {
+    "titulo": "Fase 1: preparar",
+    "corto": "F1",
+    "nota": "Aparecen la **fachada**, la **compuerta**, el monitoreo y la **integración continua**. Todo el tráfico sigue yendo al sistema actual, ahora comparado en sombra.",
+    "ocultar": [
+     "precios",
+     "registro",
+     "facturacion",
+     "cobros",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "4 módulos + precios"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "fachada",
+      "estado": "curso",
+      "t": "La fachada ya está delante; todavía no sale ningún módulo."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "abierto",
+      "t": "Los precios aún se publican con el sistema actual."
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "abierto",
+      "t": "Las tablas siguen compartidas."
+     },
+     {
+      "n": 4,
+      "nodo": "fachada",
+      "estado": "curso",
+      "t": "La comparación en sombra empieza a descubrir las reglas."
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": "La compuerta permite cambiar sin apagar nada."
+     }
+    ],
+    "migra": []
+   },
+   {
+    "titulo": "Fase 2: precios (piloto, alcance del MVP)",
+    "corto": "F2",
+    "nota": "Nace el **servicio de precios**: publicar una lista es un cambio de datos y se activa por partes. El sistema actual pierde el cálculo de precios.",
+    "ocultar": [
+     "registro",
+     "facturacion",
+     "cobros",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "4 módulos, sin precios"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "precios",
+      "estado": "curso",
+      "t": "Sale el primer módulo: precios."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": "Publicar un precio ya no detiene el despacho."
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "abierto",
+      "t": "Stock, pedidos y facturas siguen compartidos."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": "Las reglas son datos con su origen en el código."
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": "Se avanza por partes y se revierte solo."
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "precios",
+      "t": "migra precios y reglas"
+     }
+    ]
+   },
+   {
+    "titulo": "Fase 3: facturación",
+    "corto": "F3",
+    "nota": "Sale **facturación**: escucha `pedido_cerrado` y toma los precios del servicio nuevo.",
+    "ocultar": [
+     "registro",
+     "cobros",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "pedidos · inventario · cobros"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "facturacion",
+      "estado": "curso",
+      "t": "Sale facturación."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "curso",
+      "t": "Facturación se entera por eventos, no leyendo tablas."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": ""
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "facturacion",
+      "t": "migra facturas"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Servicios extraídos": {
+       "sub": "facturación · cobros e inventario planeados"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Fase 4: cobros",
+    "corto": "F4",
+    "nota": "Sale **cobros**, que escucha `factura_emitida`.",
+    "ocultar": [
+     "registro",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "pedidos · inventario"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "cobros",
+      "estado": "curso",
+      "t": "Sale cobros."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "curso",
+      "t": "Cobros escucha factura_emitida."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": ""
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "cobros",
+      "t": "migra pagos"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Servicios extraídos": {
+       "sub": "facturación · cobros · inventario planeado"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Fase 5: inventario en construcción",
+    "corto": "F5",
+    "nota": "Se construye la **API de reservas** de inventario; pedidos empieza a reservar stock por ella.",
+    "ocultar": [
+     "registro"
+    ],
+    "sub": {
+     "monolito": "pedidos · inventario",
+     "inventario": "fase 5 · en construcción"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "inventario",
+      "estado": "curso",
+      "t": "Inventario se está extrayendo."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "inventario",
+      "estado": "curso",
+      "t": "El stock empieza a tener un solo dueño."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": ""
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "inventario",
+      "t": "migra stock"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Servicios extraídos": {
+       "sub": "facturación · cobros · inventario en construcción"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Estado final",
+    "corto": "End",
+    "nota": "Inventario ya es dueño del stock; el sistema actual queda como núcleo de **pedidos** y cada imagen se guarda por commit.",
+    "ocultar": [],
+    "sub": {
+     "monolito": "núcleo de pedidos"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "monolito",
+      "estado": "resuelto",
+      "t": "Salieron precios, facturación, cobros e inventario; solo queda pedidos."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "inventario",
+      "estado": "resuelto",
+      "t": "El stock tiene un solo dueño (API de reservas + outbox)."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "resuelto",
+      "t": "La transición terminó sin detener las ventas."
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "inventario",
+      "t": "stock con un solo dueño"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Servicios extraídos": {
+       "sub": "facturación · cobros · inventario"
+      }
+     }
+    }
+   }
+  ],
+  "problemas_titulos": {
+   "1": "Todo está en una sola aplicación",
+   "2": "Cambiar un precio para la bodega",
+   "3": "Los módulos comparten tablas",
+   "4": "Hay reglas que solo están en el código",
+   "5": "Poco tiempo y sin poder parar"
+  }
+ },
+ "ancho_celda": 300,
+ "alto_celda": 150,
+ "ancho_nodo": 212,
+ "alto_nodo": 62
+}

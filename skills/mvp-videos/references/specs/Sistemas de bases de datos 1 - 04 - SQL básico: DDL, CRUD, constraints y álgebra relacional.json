@@ -1,0 +1,150 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "SQL básico: DDL, CRUD, constraints y álgebra relacional",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "==SQL== básico: crear, consultar y la teoría detrás",
+      "subtitulo": "DDL · CRUD · constraints · álgebra relacional · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: S Q L básico. Veremos cómo se crean tablas con restricciones, el ciclo completo de consultas, y la teoría de álgebra relacional que hay detrás. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "table",
+      "kicker": "SQL es declarativo: dices qué, no cómo",
+      "columnas": ["Sublenguaje", "Para qué sirve", "Comandos"],
+      "filas": [
+        ["DDL", "Definir la estructura", "CREATE, ALTER, DROP"],
+        ["DML", "Manipular los datos", "INSERT, SELECT, UPDATE, DELETE"],
+        ["DCL", "Controlar permisos", "GRANT, REVOKE"],
+        ["TCL", "Controlar transacciones", "COMMIT, ROLLBACK"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "S Q L es un lenguaje declarativo: tú dices qué quieres, y el motor decide cómo obtenerlo. Se divide en sublenguajes.",
+        "D D L define la estructura, con create, alter y drop. D M L manipula los datos, con insert, select, update y delete, y de ahí viene la sigla CRUD. D C L controla los permisos, con grant y revoke. Y T C L controla las transacciones, con commit y rollback."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "DDL: crear una tabla con restricciones (ejemplo de clase)",
+      "codigo": "CREATE TABLE usuarios (\n  id_usuario INT PRIMARY KEY,\n  nombre     VARCHAR(100) NOT NULL,\n  correo     VARCHAR(100) UNIQUE,\n  edad       INT CHECK (edad >= 18),\n  estado     VARCHAR(20) DEFAULT 'ACTIVO'\n);",
+      "nota": "**PRIMARY KEY** única y no nula · **NOT NULL** obligatorio · **UNIQUE** sin repetidos · **CHECK** regla de valores · **DEFAULT** valor por omisión.",
+      "narracion": [
+        "Este es el ejemplo de clase. La llave primaria es única y no nula. Not null hace obligatorio el nombre. Unique impide correos repetidos.",
+        "Check obliga a que la edad sea mayor o igual a dieciocho, y default asigna el estado activo cuando no se indica otro. Las llaves foráneas se declaran con foreign key, para la integridad referencial."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "DML: el ciclo CRUD",
+      "codigo": "INSERT INTO usuarios (id_usuario, nombre, correo, edad)\nVALUES (1, 'Ana', 'ana@mail.com', 25);\n\nSELECT nombre, edad FROM usuarios WHERE estado = 'ACTIVO';\n\nUPDATE usuarios SET edad = 26 WHERE id_usuario = 1;\n\nDELETE FROM usuarios WHERE id_usuario = 1;",
+      "nota": "Ojo: UPDATE y DELETE **sin WHERE** afectan **todas** las filas de la tabla.",
+      "narracion": [
+        "Insert into agrega un registro. Select consulta las columnas que pidas, y where filtra las filas.",
+        "Update modifica registros existentes y delete los borra. Cuidado: si olvidas la cláusula where, update y delete afectan todas las filas de la tabla."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Filtrar, ordenar y paginar",
+      "columnas": ["Cláusula", "Ejemplo", "Qué hace"],
+      "filas": [
+        ["BETWEEN", "edad BETWEEN 18 AND 30", "Rango, incluye los extremos"],
+        ["IN", "estado IN ('ACTIVO','PENDIENTE')", "Cualquiera de una lista"],
+        ["LIKE", "nombre LIKE 'A%'", "Patrón: % varios caracteres, _ uno"],
+        ["ORDER BY", "ORDER BY edad DESC", "Ordena; ascendente por defecto"],
+        ["LIMIT / OFFSET", "LIMIT 10 OFFSET 20", "Pagina: omite 20 y trae 10"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Para filtrar, between toma un rango e incluye los extremos. In acepta cualquier valor de una lista. Like busca patrones: el porcentaje reemplaza varios caracteres y el guion bajo reemplaza uno solo.",
+        "Order by ordena, y por defecto es ascendente. Limit y offset sirven para paginar: offset veinte omite los primeros veinte registros y limit diez trae los siguientes diez."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Álgebra relacional: la base teórica de SQL",
+      "columnas": ["Operador", "Nombre", "En SQL"],
+      "filas": [
+        ["σ", "Selección", "WHERE"],
+        ["π", "Proyección", "Columnas del SELECT"],
+        ["×", "Producto cartesiano", "CROSS JOIN"],
+        ["∪ ∩ −", "Unión, intersección, diferencia", "UNION, INTERSECT, EXCEPT"],
+        ["⋈", "Join", "JOIN … ON"],
+        ["ρ", "Renombrar", "AS"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "El álgebra relacional es la base teórica de S Q L. La selección, sigma, equivale a where: filtra filas. La proyección, pi, equivale a las columnas del select.",
+        "El producto cartesiano genera todas las combinaciones, que es el cross join. Unión, intersección y diferencia trabajan con conjuntos de filas. El join combina tablas relacionadas, y renombrar equivale a as."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Teoría de conjuntos aplicada a los joins",
+      "a": {"tag": "INNER JOIN", "titulo": "Solo las coincidencias", "texto": "Es como la intersección: únicamente las filas que existen en ambas tablas."},
+      "b": {"tag": "LEFT JOIN", "color": "verde", "titulo": "Todo lo de la izquierda", "texto": "Más las coincidencias de la derecha; si no hay pareja, queda NULL."},
+      "pie": "RIGHT JOIN es lo mismo, pero conservando todo lo de la tabla derecha.",
+      "narracion": [
+        "Los joins se entienden con teoría de conjuntos. El inner join devuelve solo las coincidencias, como una intersección.",
+        "El left join conserva todo lo de la tabla izquierda y agrega las coincidencias de la derecha; si no hay pareja, queda null. El right join hace lo mismo desde el lado derecho."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se necesita que edad nunca sea menor de 18 y que estado valga 'ACTIVO' si no se indica. ¿Qué restricciones usa?",
+      "pregunta_voz": "Se necesita que la edad nunca sea menor de dieciocho y que el estado valga activo si no se indica. ¿Qué restricciones usa en el create table?",
+      "opciones": ["CHECK (edad >= 18) y DEFAULT 'ACTIVO'", "UNIQUE y PRIMARY KEY", "NOT NULL y FOREIGN KEY", "INDEX y VIEW"],
+      "opciones_voz": "a: check de edad mayor o igual a dieciocho, y default activo. b: unique y primary key. c: not null y foreign key. d: index y view.",
+      "correcta": "a",
+      "explicacion": "CHECK valida la regla de la edad; DEFAULT da el valor por omisión.",
+      "explicacion_voz": "Check valida la regla de que la edad sea al menos dieciocho, y default asigna el valor por omisión. Unique evita repetidos, primary key identifica la fila, y foreign key relaciona tablas."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una pantalla muestra 10 usuarios por página, ordenados por nombre. ¿Cómo consulta la página 3?",
+      "pregunta_voz": "Una pantalla muestra diez usuarios por página, ordenados por nombre. ¿Cómo consulta la página tres?",
+      "opciones": ["ORDER BY nombre LIMIT 3", "WHERE pagina = 3", "ORDER BY nombre LIMIT 10 OFFSET 20", "GROUP BY nombre LIMIT 30"],
+      "opciones_voz": "a: order by nombre, limit tres. b: where página igual a tres. c: order by nombre, limit diez, offset veinte. d: group by nombre, limit treinta.",
+      "correcta": "c",
+      "explicacion": "Página 3 = omitir 20 (páginas 1 y 2) y traer 10.",
+      "explicacion_voz": "La página tres se obtiene omitiendo las veinte filas de las páginas uno y dos, con offset veinte, y trayendo diez con limit diez."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "La expresión σ edad>=18 (Usuarios) del álgebra relacional equivale en SQL a:",
+      "pregunta_voz": "La expresión sigma, edad mayor o igual a dieciocho, aplicada a usuarios, en álgebra relacional, equivale en S Q L a:",
+      "opciones": ["SELECT edad FROM usuarios", "SELECT * FROM usuarios WHERE edad >= 18", "SELECT * FROM usuarios ORDER BY edad", "DELETE FROM usuarios WHERE edad >= 18"],
+      "opciones_voz": "a: select edad from usuarios. b: select todo from usuarios where edad mayor o igual a dieciocho. c: select todo from usuarios order by edad. d: delete from usuarios where edad mayor o igual a dieciocho.",
+      "correcta": "b",
+      "explicacion": "σ (selección) = WHERE: filtra filas y no cambia las columnas.",
+      "explicacion_voz": "La selección, sigma, filtra filas y equivale a la cláusula where. La opción a sería una proyección, que elige columnas."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una librería guarda libros y su autor (un autor por libro). ==Escriba las restricciones de la tabla libro== (id, título obligatorio, ISBN único, precio mayor que 0, autor) ==y la consulta de los 5 libros más caros entre Q50 y Q200.==",
+      "narracion_enunciado": "Caso aplicado. Una librería guarda libros y su autor, con un autor por libro. Escribe las restricciones de la tabla libro: identificador, título obligatorio, I S B N único, precio mayor que cero y autor. Y después la consulta de los cinco libros más caros entre cincuenta y doscientos quetzales.",
+      "solucion": [
+        "**id** INT PRIMARY KEY · **titulo** VARCHAR(150) NOT NULL",
+        "**isbn** VARCHAR(20) UNIQUE · **precio** DECIMAL(8,2) CHECK (precio > 0)",
+        "**id_autor** INT con FOREIGN KEY hacia autor(id_autor)",
+        "`SELECT * FROM libro WHERE precio BETWEEN 50 AND 200`",
+        "`ORDER BY precio DESC LIMIT 5`"
+      ],
+      "narracion_solucion": "Propuesta. El identificador es llave primaria y el título es not null. El I S B N es unique, y el precio es decimal con un check que exige que sea mayor que cero. El autor se guarda como una llave foránea hacia la tabla autor. La consulta filtra con where precio between cincuenta y doscientos, ordena con order by precio descendente, y limita el resultado a cinco registros con limit cinco."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**DDL** estructura · **DML** datos · **DCL** permisos · **TCL** transacciones",
+        "Constraints: PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT, FOREIGN KEY",
+        "UPDATE y DELETE **sin WHERE** afectan todas las filas",
+        "BETWEEN · IN · LIKE · ORDER BY · LIMIT + OFFSET para paginar",
+        "σ = WHERE · π = columnas del SELECT · ⋈ = JOIN"
+      ],
+      "narracion": ["Para llevar al examen: D D L define la estructura y D M L maneja los datos. Las restricciones son primary key, not null, unique, check, default y foreign key. Update y delete sin where afectan todas las filas. Para paginar se usa limit con offset. Y en álgebra relacional, sigma es where, pi son las columnas del select, y el join une tablas. ¡Éxito en tu privado!"]
+    }
+  ]
+}

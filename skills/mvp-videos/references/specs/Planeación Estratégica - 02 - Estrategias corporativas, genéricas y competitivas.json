@@ -1,0 +1,262 @@
+{
+ "curso": "Planeación Estratégica",
+ "tema": "Estrategias corporativas, genéricas y competitivas",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Planeación Estratégica · Tema 2",
+   "titulo": "Estrategias corporativas, genéricas y competitivas",
+   "subtitulo": "Ansoff, Porter y las posiciones competitivas en el mercado",
+   "narracion": [
+    "En este video vemos las estrategias corporativas de crecimiento, estabilidad y reducción, la matriz de Ansoff, las estrategias genéricas de Porter, y las estrategias competitivas según la posición en el mercado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estrategias corporativas",
+   "columnas": [
+    "Tipo",
+    "Idea",
+    "Ejemplos"
+   ],
+   "filas": [
+    [
+     "Crecimiento",
+     "Crecer en ventas, mercados o negocios",
+     "Penetración, expansión, diversificación, fusiones"
+    ],
+    [
+     "Integración",
+     "Controlar la cadena de valor",
+     "Vertical (proveedores/clientes) · horizontal (competidores)"
+    ],
+    [
+     "Estabilidad",
+     "Mantener la posición actual",
+     "Consolidar, cosechar márgenes"
+    ],
+    [
+     "Reducción",
+     "Recortar para recuperar rentabilidad",
+     "Reestructuración, desinversión, liquidación"
+    ]
+   ],
+   "nota": "La estrategia corporativa decide en qué negocios competir y cómo asignar recursos",
+   "narracion": [
+    "Las estrategias corporativas deciden en qué negocios competir y cómo asignar recursos. El crecimiento busca más ventas, mercados o negocios, con penetración, expansión, diversificación o fusiones. La integración controla la cadena de valor: vertical, con proveedores o clientes, y horizontal, con competidores. La estabilidad mantiene la posición actual. Y la reducción recorta para recuperar rentabilidad, con reestructuración, desinversión o liquidación."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Matriz de Ansoff (crecimiento)",
+   "columnas": [
+    "",
+    "Mercado actual",
+    "Mercado nuevo"
+   ],
+   "filas": [
+    [
+     "Producto actual",
+     "Penetración de mercado (riesgo bajo)",
+     "Desarrollo de mercados (riesgo medio)"
+    ],
+    [
+     "Producto nuevo",
+     "Desarrollo de productos (riesgo medio)",
+     "Diversificación (riesgo alto)"
+    ]
+   ],
+   "nota": "Ejemplo: ventas actuales de 10 M; penetración +5 % → 10.5 M; nueva línea en nuevo mercado = diversificación",
+   "narracion": [
+    "La matriz de Ansoff cruza producto y mercado. Con producto y mercado actuales, penetración de mercado, de riesgo bajo. Con producto actual en mercado nuevo, desarrollo de mercados. Con producto nuevo en mercado actual, desarrollo de productos. Y con producto y mercado nuevos, diversificación, de riesgo alto. Por ejemplo, con ventas actuales de diez millones, una penetración de cinco por ciento las lleva a diez punto cinco millones."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estrategias genéricas de Porter",
+   "columnas": [
+    "",
+    "Ventaja: costo bajo",
+    "Ventaja: diferenciación"
+   ],
+   "filas": [
+    [
+     "Alcance amplio",
+     "Liderazgo en costos",
+     "Diferenciación"
+    ],
+    [
+     "Alcance estrecho (nicho)",
+     "Enfoque en costos",
+     "Enfoque en diferenciación"
+    ]
+   ],
+   "nota": "'Atascado en el medio': sin costos bajos ni diferenciación → sin ventaja competitiva",
+   "narracion": [
+    "Porter propone estrategias genéricas según dos dimensiones: la fuente de ventaja, costo bajo o diferenciación, y el alcance, amplio o estrecho. Con alcance amplio hay liderazgo en costos o diferenciación. Con alcance estrecho, o nicho, hay enfoque en costos o enfoque en diferenciación. Quien no logra ninguna queda atascado en el medio, sin ventaja competitiva."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Liderazgo en costos y diferenciación",
+   "a": {
+    "tag": "Liderazgo en costos",
+    "color": "verde",
+    "items": [
+     "**Costo unitario más bajo** del sector",
+     "Economías de escala, eficiencia, estandarización",
+     "Compite en **precio** o gana **mayor margen**",
+     "Riesgo: otro competidor **copia o baja más** el costo"
+    ]
+   },
+   "b": {
+    "tag": "Diferenciación",
+    "color": "rojo",
+    "items": [
+     "Producto **único** (calidad, marca, diseño, servicio)",
+     "Cobra un **precio premium**",
+     "Requiere **innovación** y marca fuerte",
+     "Riesgo: los clientes **no valoran** la diferencia o la imitan"
+    ]
+   },
+   "narracion": [
+    "El liderazgo en costos busca el costo unitario más bajo del sector, con economías de escala, eficiencia y estandarización. Compite en precio o gana mayor margen. Su riesgo es que otro competidor copie o baje más el costo.",
+    "La diferenciación ofrece un producto único, por calidad, marca, diseño o servicio, y cobra un precio premium. Requiere innovación y marca fuerte. Su riesgo es que los clientes no valoren la diferencia o que la imiten."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estrategias competitivas según la posición en el mercado",
+   "columnas": [
+    "Rol",
+    "Cuota típica",
+    "Estrategia"
+   ],
+   "filas": [
+    [
+     "Líder",
+     "≈ 40 %",
+     "Defender cuota, ampliar el mercado"
+    ],
+    [
+     "Retador",
+     "≈ 25 %",
+     "Atacar al líder (frontal, flanco)"
+    ],
+    [
+     "Seguidor",
+     "≈ 20 %",
+     "Imitar con bajo riesgo y bajo costo"
+    ],
+    [
+     "Nicho (especialista)",
+     "≈ 15 %",
+     "Especializarse en un segmento"
+    ]
+   ],
+   "nota": "Ofensivas: frontal, de flanco, de cerco, de guerrilla · Defensivas: de posición, de flanco, preventiva, contraofensiva",
+   "narracion": [
+    "Según su posición en el mercado, el líder, con cerca de cuarenta por ciento de cuota, defiende su cuota y amplía el mercado. El retador, con cerca de veinticinco por ciento, ataca al líder, de frente o por el flanco. El seguidor, con veinte por ciento, imita con bajo riesgo y bajo costo. Y el especialista de nicho, con cerca de quince, se especializa en un segmento. Las estrategias ofensivas pueden ser frontal, de flanco, de cerco o de guerrilla, y las defensivas, de posición, de flanco, preventiva o contraofensiva."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo numérico: costos vs diferenciación",
+   "columnas": [
+    "Empresa",
+    "Costo",
+    "Precio",
+    "Margen",
+    "Margen / precio"
+   ],
+   "filas": [
+    [
+     "A: liderazgo en costos",
+     "60",
+     "80",
+     "20",
+     "25 %"
+    ],
+    [
+     "B: diferenciación",
+     "90",
+     "130",
+     "40",
+     "30.8 %"
+    ]
+   ],
+   "nota": "Distintas rutas: A gana por volumen y eficiencia; B por precio premium",
+   "narracion": [
+    "Un ejemplo: la empresa A, con liderazgo en costos, tiene un costo de sesenta, vende a ochenta, y gana un margen de veinte: veinticinco por ciento del precio. La empresa B, con diferenciación, tiene un costo de noventa, vende a ciento treinta, y gana un margen de cuarenta: treinta punto ocho por ciento. Son rutas distintas: A gana por volumen y eficiencia, y B por precio premium."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un producto nuevo en un mercado nuevo, según Ansoff, es:",
+   "opciones": [
+    "Penetración de mercado",
+    "Diversificación",
+    "Desarrollo de mercados",
+    "Desarrollo de productos"
+   ],
+   "correcta": "b",
+   "explicacion": "Producto nuevo + mercado nuevo = diversificación (riesgo alto).",
+   "explicacion_voz": "Producto nuevo + mercado nuevo = diversificación (riesgo alto)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Las estrategias genéricas de Porter son:",
+   "opciones": [
+    "Penetración, desarrollo y diversificación",
+    "Líder, retador y seguidor",
+    "Estabilidad, crecimiento y reducción",
+    "Liderazgo en costos, diferenciación y enfoque"
+   ],
+   "correcta": "d",
+   "explicacion": "Costos, diferenciación y enfoque (en costos o en diferenciación).",
+   "explicacion_voz": "Costos, diferenciación y enfoque (en costos o en diferenciación)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "'Atascado en el medio' significa que la empresa:",
+   "opciones": [
+    "No logra ni costos bajos ni diferenciación, y carece de ventaja",
+    "Domina el mercado",
+    "Se enfoca en un nicho",
+    "Tiene el mayor margen"
+   ],
+   "correcta": "a",
+   "explicacion": "Sin una estrategia genérica clara, no hay ventaja competitiva.",
+   "explicacion_voz": "Sin una estrategia genérica clara, no hay ventaja competitiva."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una cervecería artesanal con ventas de 8 M quiere: (a) vender más en su mercado actual con sus productos actuales, (b) lanzar una línea de bebidas sin alcohol en su mercado actual, (c) exportar su cerveza actual a otro país. Clasifica cada opción en Ansoff y ordénalas por riesgo. Además, si (a) logra +5 %, ¿cuánto vende?",
+   "narracion_enunciado": "Una cervecería artesanal con ventas de ocho millones quiere: vender más en su mercado actual con sus productos actuales; lanzar una línea de bebidas sin alcohol en su mercado actual; y exportar su cerveza actual a otro país. Clasifica cada opción en Ansoff y ordénalas por riesgo. Además, si la primera logra cinco por ciento más, cuánto vende.",
+   "solucion": [
+    "(a) Producto actual + mercado actual = **penetración** (riesgo **bajo**)",
+    "(b) Producto nuevo + mercado actual = **desarrollo de productos** (riesgo **medio**)",
+    "(c) Producto actual + mercado nuevo = **desarrollo de mercados** (riesgo **medio**)",
+    "Orden de riesgo: **(a) < (b) ≈ (c)** · diversificación sería producto y mercado nuevos",
+    "(a): 8 M × 1.05 = **8.4 M**"
+   ],
+   "narracion_solucion": [
+    "Vender más con productos y mercado actuales es penetración, de riesgo bajo. Lanzar bebidas sin alcohol en el mercado actual es desarrollo de productos, de riesgo medio. Exportar la cerveza actual a otro país es desarrollo de mercados, también de riesgo medio. El orden de riesgo es penetración menor que desarrollo de productos, aproximadamente igual a desarrollo de mercados; la diversificación sería producto y mercado nuevos. Y con cinco por ciento más, ocho millones por uno punto cero cinco son ocho punto cuatro millones."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Corporativas: **crecimiento, integración, estabilidad, reducción**",
+    "**Ansoff**: penetración, desarrollo de mercados/productos, **diversificación**",
+    "**Porter**: **costos**, **diferenciación**, **enfoque**; evitar 'atascado en el medio'",
+    "Roles: **líder, retador, seguidor, nicho**",
+    "Margen = **precio − costo** (margen/precio)"
+   ],
+   "narracion": [
+    "Para llevar al examen: las estrategias corporativas son crecimiento, integración, estabilidad y reducción. Ansoff cruza producto y mercado: penetración, desarrollo de mercados, desarrollo de productos y diversificación. Porter propone costos, diferenciación y enfoque, y hay que evitar quedar atascado en el medio. Los roles competitivos son líder, retador, seguidor y nicho. Y el margen es precio menos costo."
+   ]
+  }
+ ]
+}

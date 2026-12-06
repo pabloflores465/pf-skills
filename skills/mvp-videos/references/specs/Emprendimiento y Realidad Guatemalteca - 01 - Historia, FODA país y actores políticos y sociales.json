@@ -1,0 +1,234 @@
+{
+ "curso": "Emprendimiento y Realidad Guatemalteca",
+ "tema": "Historia, FODA país y actores políticos y sociales",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Emprendimiento y Realidad Guatemalteca · Tema 1",
+   "titulo": "Historia, FODA país y actores políticos y sociales",
+   "subtitulo": "Entender el país para emprender en él",
+   "narracion": [
+    "En este video repasamos las eras del desarrollo humano, los hitos de la historia de Guatemala, el F O D A del país, y los actores políticos y sociales que lo mueven."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Eras del desarrollo humano",
+   "nodos": [
+    {
+     "titulo": "Recolectora",
+     "texto": "Caza y recolección"
+    },
+    {
+     "titulo": "Agrícola",
+     "texto": "Sedentarismo"
+    },
+    {
+     "titulo": "Industrial",
+     "texto": "Máquinas y fábricas"
+    },
+    {
+     "titulo": "Información",
+     "texto": "Datos y conocimiento"
+    }
+   ],
+   "pie": "Cada era cambia cómo se produce, se trabaja y se organiza la sociedad",
+   "narracion": [
+    "Las eras del desarrollo humano van de la era recolectora, de caza y recolección, a la agrícola, con el sedentarismo. Luego la industrial, con máquinas y fábricas. Y la era de la información, basada en datos y conocimiento. Cada era cambia cómo se produce, se trabaja y se organiza la sociedad."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Hitos de la historia de Guatemala",
+   "columnas": [
+    "Hito",
+    "Año",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "Colonia",
+     "1524–1821",
+     "Dominio español, encomienda y economía agroexportadora"
+    ],
+    [
+     "Independencia",
+     "1821",
+     "Fin del dominio español (15 de septiembre)"
+    ],
+    [
+     "Revolución",
+     "1944",
+     "Fin de la dictadura; reformas sociales"
+    ],
+    [
+     "Conflicto armado",
+     "1960–1996",
+     "Enfrentamiento interno de 36 años"
+    ],
+    [
+     "Acuerdos de Paz",
+     "1996",
+     "Firma que pone fin al conflicto"
+    ]
+   ],
+   "nota": "Muchos problemas actuales (desigualdad, exclusión) tienen raíces históricas",
+   "narracion": [
+    "Los hitos de la historia de Guatemala. La colonia, de mil quinientos veinticuatro a mil ochocientos veintiuno: dominio español y economía agroexportadora. La independencia en mil ochocientos veintiuno, el quince de septiembre. La revolución de mil novecientos cuarenta y cuatro, que terminó con la dictadura e impulsó reformas sociales. El conflicto armado interno, de mil novecientos sesenta a mil novecientos noventa y seis, de treinta y seis años. Y los Acuerdos de Paz, firmados en mil novecientos noventa y seis. Muchos problemas actuales, como la desigualdad y la exclusión, tienen raíces históricas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "FODA país: lo interno",
+   "a": {
+    "tag": "Fortalezas",
+    "color": "verde",
+    "items": [
+     "**Ubicación** estratégica",
+     "**Diversidad** cultural y natural",
+     "**Población joven** y remesas"
+    ]
+   },
+   "b": {
+    "tag": "Debilidades",
+    "color": "rojo",
+    "items": [
+     "**Institucionalidad** débil",
+     "Alta **informalidad** y pobreza",
+     "**Brechas** en educación y salud"
+    ]
+   },
+   "narracion": [
+    "En el F O D A del país, las fortalezas son la ubicación estratégica, la diversidad cultural y natural, y una población joven, además de las remesas.",
+    "Las debilidades son una institucionalidad débil, alta informalidad y pobreza, y brechas en educación y salud."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "FODA país: lo externo",
+   "a": {
+    "tag": "Oportunidades",
+    "color": "verde",
+    "items": [
+     "**Nearshoring** y comercio exterior",
+     "**Turismo** y servicios",
+     "**Tecnología** y emprendimiento"
+    ]
+   },
+   "b": {
+    "tag": "Amenazas",
+    "color": "rojo",
+    "items": [
+     "**Corrupción** e inseguridad",
+     "**Desastres** naturales y cambio climático",
+     "**Migración** y dependencia externa"
+    ]
+   },
+   "narracion": [
+    "Las oportunidades son el nearshoring y el comercio exterior, el turismo y los servicios, y la tecnología y el emprendimiento.",
+    "Las amenazas son la corrupción y la inseguridad, los desastres naturales y el cambio climático, y la migración con la dependencia externa."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Actores políticos y sociales",
+   "columnas": [
+    "Actor",
+    "Papel"
+   ],
+   "filas": [
+    [
+     "Estado",
+     "Gobierna, legisla y administra justicia"
+    ],
+    [
+     "Partidos políticos",
+     "Representan y compiten por el poder"
+    ],
+    [
+     "Sector privado (CACIF)",
+     "Genera empleo e inversión; defiende intereses empresariales"
+    ],
+    [
+     "Sociedad civil y sindicatos",
+     "Fiscalizan y representan a trabajadores y ciudadanos"
+    ],
+    [
+     "Pueblos indígenas",
+     "Aportan identidad y autoridades propias; demandan participación"
+    ]
+   ],
+   "nota": "CACIF = Comité Coordinador de Asociaciones Agrícolas, Comerciales, Industriales y Financieras",
+   "narracion": [
+    "Los actores políticos y sociales. El Estado gobierna, legisla y administra justicia. Los partidos políticos representan y compiten por el poder. El sector privado, representado por el C A C I F, genera empleo e inversión. La sociedad civil y los sindicatos fiscalizan y representan a ciudadanos y trabajadores. Y los pueblos indígenas aportan identidad y autoridades propias, y demandan participación. El C A C I F es el Comité Coordinador de Asociaciones Agrícolas, Comerciales, Industriales y Financieras."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿En qué año se firmaron los Acuerdos de Paz en Guatemala?",
+   "opciones": [
+    "1944",
+    "1986",
+    "1960",
+    "1996"
+   ],
+   "correcta": "d",
+   "explicacion": "Los Acuerdos de Paz se firmaron en 1996, tras 36 años de conflicto armado.",
+   "explicacion_voz": "Los Acuerdos de Paz se firmaron en 1996, tras 36 años de conflicto armado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál de estos es una debilidad dentro del FODA del país?",
+   "opciones": [
+    "Población joven",
+    "Institucionalidad débil",
+    "Nearshoring",
+    "Ubicación estratégica"
+   ],
+   "correcta": "b",
+   "explicacion": "Las debilidades son internas: institucionalidad débil, informalidad, brechas sociales.",
+   "explicacion_voz": "Las debilidades son internas: institucionalidad débil, informalidad, brechas sociales."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El CACIF representa principalmente al:",
+   "opciones": [
+    "Sector privado empresarial",
+    "Sindicatos",
+    "Pueblos indígenas",
+    "Partidos políticos"
+   ],
+   "correcta": "a",
+   "explicacion": "El CACIF agrupa asociaciones del sector privado.",
+   "explicacion_voz": "El CACIF agrupa asociaciones del sector privado."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una emprendedora quiere abrir una empresa de logística para exportación en Guatemala. (a) Identifica una fortaleza y una amenaza del país que le afecten. (b) ¿Qué oportunidad externa aprovecharía? (c) ¿Qué actor puede ayudarle en su relación con el Estado?",
+   "narracion_enunciado": "Una emprendedora quiere abrir una empresa de logística para exportación en Guatemala. Identifica una fortaleza y una amenaza del país que le afecten. Di qué oportunidad externa aprovecharía. Y qué actor puede ayudarle en su relación con el Estado.",
+   "solucion": [
+    "**Fortaleza**: ubicación estratégica entre dos océanos y cerca de Estados Unidos",
+    "**Amenaza**: inseguridad y desastres naturales que afectan rutas y carga",
+    "**Oportunidad**: nearshoring y crecimiento del comercio exterior",
+    "**Actor**: gremiales del sector privado (CACIF y cámaras) para incidir en políticas"
+   ],
+   "narracion_solucion": [
+    "Como fortaleza, la ubicación estratégica, entre dos océanos y cerca de Estados Unidos. Como amenaza, la inseguridad y los desastres naturales, que afectan rutas y carga. La oportunidad externa es el nearshoring y el crecimiento del comercio exterior. Y para relacionarse con el Estado, puede apoyarse en las gremiales del sector privado, como el C A C I F y las cámaras, para incidir en las políticas."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Eras**: recolectora, agrícola, industrial, información",
+    "**Hitos**: independencia 1821 · revolución 1944 · Paz 1996",
+    "**FODA país**: F y D internas · O y A externas",
+    "**Actores**: Estado, partidos, CACIF, sociedad civil, indígenas",
+    "Conocer la historia explica los problemas actuales"
+   ],
+   "narracion": [
+    "Para llevar al examen: las eras son recolectora, agrícola, industrial y de la información. Los hitos clave son la independencia en mil ochocientos veintiuno, la revolución de mil novecientos cuarenta y cuatro, y la paz en mil novecientos noventa y seis. En el F O D A del país, fortalezas y debilidades son internas, y oportunidades y amenazas externas. Los actores son el Estado, los partidos, el C A C I F, la sociedad civil y los pueblos indígenas. Y conocer la historia ayuda a explicar los problemas actuales."
+   ]
+  }
+ ]
+}

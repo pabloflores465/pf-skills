@@ -1,0 +1,187 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Integración de datos vs integración de aplicaciones: escenarios y retos",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Integración de ==datos== frente a aplicaciones",
+   "subtitulo": "ETL · tiempo real · ventajas · escenarios y retos",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema doce: integración de datos frente a integración de aplicaciones, con sus escenarios comunes y retos. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Integración de datos e integración de aplicaciones",
+   "a": {
+    "tag": "De datos",
+    "color": "verde",
+    "items": [
+     "Reúne los datos de forma **estándar y no redundante**, sin sacrificar calidad",
+     "Orientada a **lotes** y a **datos en reposo**",
+     "Usos: **ETL** y limpieza de datos",
+     "Cantidad: de un registro a **terabytes**"
+    ]
+   },
+   "b": {
+    "tag": "De aplicaciones",
+    "items": [
+     "Integra **datos operativos en vivo**, en **tiempo real**",
+     "Un **evento** dispara un flujo que actualiza otras aplicaciones",
+     "Intercambio **confiable y oportuno de mensajes** entre aplicaciones",
+     "Poco dato por tarea, **miles de tareas por hora**"
+    ]
+   },
+   "narracion": [
+    "La integración de datos reúne los datos de forma estándar y no redundante, sin sacrificar su calidad. Está orientada a lotes y datos en reposo, y sus usos son E T L y limpieza de datos. Puede mover desde un registro hasta terabytes.",
+    "La integración de aplicaciones integra datos operativos en vivo, en tiempo real. Un evento dispara un flujo que actualiza otras aplicaciones, con un intercambio confiable y oportuno de mensajes. Cada tarea mueve poco dato, pero puede haber miles por hora."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Comparación",
+   "columnas": [
+    "Aspecto",
+    "Integración de datos",
+    "Integración de aplicaciones"
+   ],
+   "filas": [
+    [
+     "Enfoque",
+     "Mueve y transforma datos; ignora la lógica de negocio",
+     "Vincula sistemas a nivel de la **lógica de aplicación**; los datos son espectadores"
+    ],
+    [
+     "Modo",
+     "**Lotes**, datos en reposo",
+     "**Tiempo real**, mensajes"
+    ],
+    [
+     "Mecanismo",
+     "Bases de datos y sus módulos de migración",
+     "**APIs**"
+    ],
+    [
+     "Frecuencia",
+     "Programada: semanal, diaria, por hora",
+     "Muchas veces por hora"
+    ],
+    [
+     "Disponibilidad",
+     "Requiere que la BD no esté en uso",
+     "Datos disponibles en todo momento"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Comparemos. La integración de datos mueve y transforma datos e ignora la lógica de negocio; la de aplicaciones vincula sistemas al nivel de la lógica de aplicación.",
+    "La de datos trabaja por lotes, con datos en reposo, a través de las bases de datos. La de aplicaciones trabaja en tiempo real, con mensajes y A P I s. La de datos requiere que la base no esté en uso; en la de aplicaciones, los datos están disponibles en todo momento."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Ventajas de la integración de aplicaciones",
+   "items": [
+    "**Datificación instantánea:** integración en tiempo real para detectar anomalías y decidir con datos",
+    "**Datos fragmentados** entre aplicaciones (SaaS): se consultan por **API**",
+    "**Agilidad:** responder rápido a nuevas fuentes, cambios de lógica y nuevas aplicaciones",
+    "**APIs de cloud y open source:** reducen la complejidad de integrar en tiempo real"
+   ],
+   "narracion": [
+    "Sus ventajas: datificación instantánea, porque al integrar en tiempo real se detectan anomalías y se decide con datos. Datos fragmentados entre aplicaciones, por el uso de SaaS, que se consultan por A P I. Agilidad, para responder rápido a nuevas fuentes y cambios. Y A P I s de nube y open source, que reducen la complejidad."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Retos y escenarios comunes",
+   "a": {
+    "tag": "Integración de datos",
+    "color": "rojo",
+    "items": [
+     "**Falta de disponibilidad:** la BD no debe estar en uso",
+     "**Compatibilidad:** tipos de datos distintos entre bases",
+     "**Dificultad:** duplicados, faltantes e **inconsistencia** al unir fuentes"
+    ]
+   },
+   "b": {
+    "tag": "Integración de aplicaciones",
+    "color": "rojo",
+    "items": [
+     "**APIs mal documentadas:** retrasan la integración",
+     "**Problemas de conexión:** procesos encolados por resolver",
+     "**APIs mal desarrolladas:** sin estándares ni buenas prácticas"
+    ]
+   },
+   "narracion": [
+    "En la integración de datos los retos son: la falta de disponibilidad, porque la base no debe estar en uso; la compatibilidad, porque cada base maneja los tipos de datos distinto; y la dificultad de unir fuentes, que causa duplicados, datos faltantes e inconsistencia.",
+    "En la integración de aplicaciones: A P I s mal documentadas, que retrasan la integración; problemas de conexión, que dejan procesos encolados; y A P I s mal desarrolladas, sin estándares ni buenas prácticas."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Cada noche se extraen, transforman y cargan millones de registros desde varias bases a un almacén. ¿Qué es?",
+   "opciones": [
+    "Integración de aplicaciones",
+    "Integración de datos (ETL)",
+    "Arquitectura de eventos",
+    "Balanceo de carga"
+   ],
+   "correcta": "b",
+   "explicacion": "Proceso por lotes con datos en reposo: integración de datos (ETL).",
+   "explicacion_voz": "Un proceso por lotes con datos en reposo es integración de datos, E T L."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Cuando se registra una venta, un evento actualiza al instante el inventario y la facturación en otras aplicaciones. ¿Qué es?",
+   "opciones": [
+    "Integración de aplicaciones",
+    "Limpieza de datos",
+    "Migración por lotes",
+    "Replicación nocturna"
+   ],
+   "correcta": "a",
+   "explicacion": "Un evento dispara el flujo en tiempo real entre aplicaciones: integración de aplicaciones.",
+   "explicacion_voz": "Un evento que dispara un flujo en tiempo real entre aplicaciones es integración de aplicaciones."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es un reto típico de la integración de datos?",
+   "opciones": [
+    "APIs mal documentadas",
+    "Procesos encolados por falla de conexión",
+    "Duplicados e inconsistencia al unir fuentes",
+    "APIs sin estándares"
+   ],
+   "correcta": "c",
+   "explicacion": "Al unir fuentes pueden aparecer duplicados, faltantes e inconsistencia; las otras opciones son retos de integración de aplicaciones.",
+   "explicacion_voz": "Al unir fuentes pueden aparecer duplicados, datos faltantes e inconsistencia. Las demás opciones son retos de integración de aplicaciones."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una cadena de tiendas necesita: (1) consolidar cada madrugada las ventas de 50 sucursales en un almacén central, (2) que la web notifique el pedido a bodega y facturación al instante, (3) integrar un API de pagos con documentación pobre. ==Indique el tipo de integración y un reto para cada punto.==",
+   "narracion_enunciado": "Caso aplicado. Una cadena de tiendas necesita: uno, consolidar cada madrugada las ventas de cincuenta sucursales en un almacén central. Dos, que la web notifique el pedido a bodega y facturación al instante. Tres, integrar una A P I de pagos con documentación pobre. Indica el tipo de integración y un reto para cada punto.",
+   "solucion": [
+    "(1) **Integración de datos** (ETL por lotes); reto: **duplicados e inconsistencias**, disponibilidad de la BD",
+    "(2) **Integración de aplicaciones** en tiempo real (evento + API); reto: **problemas de conexión**",
+    "(3) **Integración de aplicaciones**; reto: **API mal documentada** que retrasa la integración",
+    "Mitigar: validar y limpiar datos, colas con reintentos y documentar las API"
+   ],
+   "narracion_solucion": "Propuesta. Uno: integración de datos, un E T L por lotes; el reto son los duplicados y las inconsistencias, además de la disponibilidad de la base. Dos: integración de aplicaciones en tiempo real, con eventos y A P I; el reto son los problemas de conexión. Tres: integración de aplicaciones; el reto es la A P I mal documentada, que retrasa la integración. Para mitigar: validar y limpiar datos, usar colas con reintentos y documentar las A P I."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Datos:** lotes, datos en reposo, ETL; ignora la lógica de negocio",
+    "**Aplicaciones:** tiempo real, mensajes y APIs; vincula la lógica de aplicación",
+    "**Ventajas de aplicaciones:** datificación instantánea, agilidad, APIs",
+    "**Retos de datos:** disponibilidad, compatibilidad, duplicados",
+    "**Retos de aplicaciones:** APIs mal documentadas o desarrolladas, conexión"
+   ],
+   "narracion": [
+    "Para llevar al examen. Integración de datos: lotes, datos en reposo, E T L, e ignora la lógica de negocio. Integración de aplicaciones: tiempo real, mensajes y A P I s, vinculando la lógica de aplicación. Ventajas de la de aplicaciones: datificación instantánea, agilidad y A P I s. Retos de datos: disponibilidad, compatibilidad y duplicados. Retos de aplicaciones: A P I s mal documentadas o desarrolladas, y problemas de conexión."
+   ]
+  }
+ ]
+}

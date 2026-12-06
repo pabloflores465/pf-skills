@@ -1,0 +1,214 @@
+{
+ "curso": "Robótica y Automatización de Procesos",
+ "tema": "Cinemática inversa, Jacobiano y robots móviles",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robótica · Tema 2",
+   "titulo": "Cinemática inversa, Jacobiano y robots móviles",
+   "subtitulo": "De la posición deseada a los ángulos, y de los ángulos a las velocidades",
+   "narracion": [
+    "En este video vemos la cinemática inversa de un brazo, la matriz Jacobiana que relaciona velocidades articulares con velocidades del efector, y la cinemática de robots móviles."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Directa e inversa",
+   "a": {
+    "tag": "Cinemática directa",
+    "color": "verde",
+    "items": [
+     "**Entrada**: ángulos articulares",
+     "**Salida**: posición y orientación del efector",
+     "Solución **única**",
+     "Se resuelve multiplicando matrices"
+    ]
+   },
+   "b": {
+    "tag": "Cinemática inversa",
+    "color": "rojo",
+    "items": [
+     "**Entrada**: pose deseada del efector",
+     "**Salida**: ángulos articulares",
+     "Puede haber **varias soluciones o ninguna**",
+     "Métodos **analíticos** y **numéricos**"
+    ]
+   },
+   "narracion": [
+    "La cinemática directa parte de los ángulos articulares y da la pose del efector, con una solución única.",
+    "La cinemática inversa parte de la pose deseada y busca los ángulos. Puede tener varias soluciones o ninguna, y se resuelve con métodos analíticos o numéricos."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Cinemática inversa del brazo plano 2R",
+   "formulas": [
+    {
+     "nombre": "Segunda articulación",
+     "expr": "cosθ₂ = (x² + y² − l₁² − l₂²) / (2·l₁·l₂)",
+     "nota": "Alcanzable solo si −1 ≤ cosθ₂ ≤ 1 · θ₂ = ± arccos(·)"
+    },
+    {
+     "nombre": "Primera articulación",
+     "expr": "θ₁ = atan2(y, x) − atan2(l₂·senθ₂, l₁ + l₂·cosθ₂)",
+     "nota": "Dos soluciones: codo abajo (θ₂ > 0) y codo arriba (θ₂ < 0)"
+    },
+    {
+     "nombre": "Espacio de trabajo",
+     "expr": "|l₁ − l₂| ≤ √(x² + y²) ≤ l₁ + l₂",
+     "nota": "Fuera de este anillo no hay solución"
+    }
+   ],
+   "narracion": [
+    "Para el brazo plano de dos articulaciones, el coseno de theta dos es x cuadrado más y cuadrado menos l uno cuadrado menos l dos cuadrado, entre dos l uno l dos. Solo es alcanzable si está entre menos uno y uno. Theta uno es el arco tangente de y entre x, menos el arco tangente de l dos seno theta dos entre l uno más l dos coseno theta dos. Hay dos soluciones, codo abajo y codo arriba. Y el espacio de trabajo es un anillo entre la diferencia y la suma de los eslabones."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Jacobiano",
+   "formulas": [
+    {
+     "nombre": "Relación de velocidades",
+     "expr": "v = J(q) · q̇",
+     "nota": "v: velocidad del efector · q̇: velocidades articulares"
+    },
+    {
+     "nombre": "Jacobiano del brazo 2R",
+     "expr": "J = [[−l₁s₁ − l₂s₁₂, −l₂s₁₂], [l₁c₁ + l₂c₁₂, l₂c₁₂]]",
+     "nota": "s₁₂ = sen(θ₁ + θ₂) · c₁₂ = cos(θ₁ + θ₂)"
+    },
+    {
+     "nombre": "Singularidades",
+     "expr": "det J = l₁·l₂·senθ₂ = 0  →  θ₂ = 0 o π",
+     "nota": "Brazo extendido o plegado: se pierde un grado de libertad"
+    }
+   ],
+   "narracion": [
+    "El Jacobiano relaciona las velocidades articulares con la velocidad del efector: v es J por q punto. Para el brazo de dos articulaciones tiene la forma de la pantalla, con senos y cosenos de theta uno y de la suma. Su determinante es l uno por l dos por seno de theta dos. Las singularidades ocurren cuando es cero, o sea con theta dos igual a cero o pi: el brazo extendido o plegado, donde se pierde un grado de libertad."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Robot móvil de tracción diferencial",
+   "columnas": [
+    "Variable",
+    "Fórmula",
+    "Con v_R = 0.6, v_L = 0.4 m/s, L = 0.5 m"
+   ],
+   "filas": [
+    [
+     "Velocidad lineal",
+     "v = (v_R + v_L) / 2",
+     "0.5 m/s"
+    ],
+    [
+     "Velocidad angular",
+     "ω = (v_R − v_L) / L",
+     "0.4 rad/s"
+    ],
+    [
+     "Modelo",
+     "ẋ = v·cosφ · ẏ = v·senφ · φ̇ = ω",
+     "Avanza y gira a la izquierda"
+    ]
+   ],
+   "nota": "Radio de giro R = v/ω · mismas velocidades → línea recta",
+   "narracion": [
+    "En un robot de tracción diferencial, la velocidad lineal es el promedio de las velocidades de las ruedas, y la angular es la diferencia entre la derecha y la izquierda, entre la distancia L entre ruedas. El modelo es x punto igual a v coseno phi, y punto igual a v seno phi, y phi punto igual a omega. Con zero punto seis y cero punto cuatro metros por segundo y L de cero punto cinco, v es cero punto cinco y omega cero punto cuatro radianes por segundo. Si las ruedas van igual, avanza en línea recta."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Holonómicos y no holonómicos",
+   "a": {
+    "tag": "Holonómico",
+    "color": "verde",
+    "items": [
+     "Se puede mover **en cualquier dirección** instantáneamente",
+     "Ej.: ruedas **omnidireccionales o mecanum**",
+     "Grados de libertad controlables = grados de libertad totales"
+    ]
+   },
+   "b": {
+    "tag": "No holonómico",
+    "color": "rojo",
+    "items": [
+     "**Restricciones** en la velocidad (no se mueve de lado)",
+     "Ej.: **tracción diferencial**, auto",
+     "Requiere **maniobras** para llegar a cualquier pose"
+    ]
+   },
+   "narracion": [
+    "Un robot holonómico puede moverse instantáneamente en cualquier dirección, por ejemplo con ruedas omnidireccionales. Un robot no holonómico, como el de tracción diferencial o un auto, tiene restricciones en la velocidad: no se mueve de lado, y necesita maniobras para llegar a cualquier pose."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La cinemática inversa de un brazo 2R suele tener:",
+   "opciones": [
+    "Una única solución siempre",
+    "Hasta dos soluciones (codo arriba y abajo)",
+    "Infinitas soluciones siempre",
+    "Ninguna solución"
+   ],
+   "correcta": "b",
+   "explicacion": "Hay dos configuraciones: codo arriba y codo abajo.",
+   "explicacion_voz": "Hay dos configuraciones: codo arriba y codo abajo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un robot está en una singularidad cuando:",
+   "opciones": [
+    "La velocidad es cero",
+    "Los eslabones son iguales",
+    "El efector no se mueve",
+    "det(J) = 0"
+   ],
+   "correcta": "d",
+   "explicacion": "Con det(J) = 0 se pierde un grado de libertad.",
+   "explicacion_voz": "Con det(J) = 0 se pierde un grado de libertad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La velocidad lineal de un robot diferencial es:",
+   "opciones": [
+    "(v_R + v_L) / 2",
+    "v_R − v_L",
+    "(v_R − v_L) / L",
+    "v_R · v_L"
+   ],
+   "correcta": "a",
+   "explicacion": "v es el promedio de las velocidades de las ruedas.",
+   "explicacion_voz": "v es el promedio de las velocidades de las ruedas."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un brazo plano 2R con l₁ = l₂ = 1 m debe llegar al punto (1, 1). Halla θ₁ y θ₂ para codo abajo y codo arriba, y verifica si hay singularidad.",
+   "narracion_enunciado": "Un brazo plano de dos articulaciones con eslabones de un metro debe llegar al punto uno, uno. Halla theta uno y theta dos para codo abajo y codo arriba, y verifica si hay singularidad.",
+   "solucion": [
+    "cosθ₂ = (1 + 1 − 1 − 1) / 2 = **0** → θ₂ = **±90°**",
+    "**Codo abajo**: θ₂ = +90° → θ₁ = 45° − atan2(1, 1) = 45° − 45° = **0°**",
+    "**Codo arriba**: θ₂ = −90° → θ₁ = 45° − atan2(−1, 1) = 45° + 45° = **90°**",
+    "Verificación codo abajo: x = 1 + 0 = 1 · y = 0 + 1 = 1 ✓",
+    "det J = l₁l₂senθ₂ = ±1 ≠ 0 → **sin singularidad**"
+   ],
+   "narracion_solucion": [
+    "El coseno de theta dos es uno más uno menos uno menos uno, entre dos: cero, así que theta dos vale más o menos noventa grados. Codo abajo, theta dos es noventa y theta uno es cuarenta y cinco menos cuarenta y cinco: cero grados. Codo arriba, theta dos es menos noventa y theta uno es cuarenta y cinco más cuarenta y cinco: noventa grados. Se verifica que el efector llega a uno, uno. El determinante es más o menos uno, distinto de cero: no hay singularidad."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Inversa**: pose → ángulos; **varias soluciones**",
+    "2R: **cosθ₂ = (x²+y²−l₁²−l₂²)/(2l₁l₂)**",
+    "**v = J·q̇**; singularidad cuando **det J = 0**",
+    "Diferencial: **v = (v_R+v_L)/2**, **ω = (v_R−v_L)/L**",
+    "**Holonómico** vs **no holonómico**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la cinemática inversa parte de la pose y busca los ángulos, con varias soluciones posibles. En el brazo de dos articulaciones, el coseno de theta dos sale de la ley de cosenos. El Jacobiano relaciona velocidades y hay singularidad cuando su determinante es cero. En un robot diferencial, v es el promedio de las ruedas y omega su diferencia entre L. Y los robots pueden ser holonómicos o no holonómicos."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "curso": "Software de colaboración y productividad",
+ "tema": "CRM: gestión de la relación con clientes",
+ "aviso": "Basado en el programa del curso, el examen de casos y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Software de colaboración y productividad · Tema 3",
+   "titulo": "CRM: gestión de la relación con clientes",
+   "subtitulo": "Funcionalidades, KPIs y beneficios frente a las hojas de cálculo",
+   "narracion": [
+    "En este video vemos qué es un C R M, qué problemas resuelve, sus funcionalidades principales, los indicadores clave para medir la relación con clientes, y cómo responder un caso de examen."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Hojas de cálculo vs CRM",
+   "a": {
+    "tag": "Hojas de cálculo",
+    "color": "rojo",
+    "items": [
+     "Datos **duplicados** y desordenados",
+     "Sin historial **compartido** de cada cliente",
+     "Reclamos sin **seguimiento**",
+     "Reportes manuales"
+    ]
+   },
+   "b": {
+    "tag": "CRM",
+    "color": "verde",
+    "items": [
+     "**Base única** de clientes sin duplicados",
+     "Historial y **vista 360°** del cliente",
+     "**Ticketing** de reclamos post-venta",
+     "Reportes y **trazabilidad** automáticos"
+    ]
+   },
+   "narracion": [
+    "Las hojas de cálculo generan datos duplicados y desordenados, sin historial compartido, sin seguimiento de reclamos y con reportes manuales.",
+    "Un C R M ofrece una base única de clientes sin duplicados, historial y vista trescientos sesenta grados, ticketing de reclamos post-venta, y reportes con trazabilidad automática."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Funcionalidades clave de un CRM",
+   "columnas": [
+    "Funcionalidad",
+    "Qué resuelve"
+   ],
+   "filas": [
+    [
+     "**Contactos e historial**",
+     "Vista 360° del cliente"
+    ],
+    [
+     "**Embudo de ventas**",
+     "Seguimiento de oportunidades"
+    ],
+    [
+     "**Ticketing**",
+     "Reclamos y casos post-venta"
+    ],
+    [
+     "**Marketing automatizado**",
+     "Campañas segmentadas"
+    ],
+    [
+     "**Omnicanalidad**",
+     "Tiendas, web y redes en un solo lugar"
+    ]
+   ],
+   "nota": "Ejemplos: Salesforce, HubSpot, Dynamics",
+   "narracion": [
+    "Las funcionalidades clave. Contactos e historial, que dan la vista trescientos sesenta grados del cliente. Embudo de ventas, para seguir oportunidades. Ticketing, para reclamos y casos post-venta. Marketing automatizado, para campañas segmentadas. Y omnicanalidad, para unir tiendas, web y redes en un solo lugar. Ejemplos de C R M: Salesforce, HubSpot y Dynamics."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "KPIs de la relación con clientes",
+   "columnas": [
+    "KPI",
+    "Qué mide"
+   ],
+   "filas": [
+    [
+     "**Retención / churn**",
+     "Clientes que se quedan o se pierden"
+    ],
+    [
+     "**CSAT**",
+     "Satisfacción con una interacción"
+    ],
+    [
+     "**NPS**",
+     "Lealtad: % promotores − % detractores"
+    ],
+    [
+     "**Tiempo de resolución**",
+     "Rapidez en atender reclamos"
+    ],
+    [
+     "**Recompra y CLV**",
+     "Frecuencia y valor del cliente en el tiempo"
+    ]
+   ],
+   "nota": "Churn = clientes perdidos / clientes al inicio · NPS = promotores − detractores",
+   "narracion": [
+    "Los indicadores clave. Retención y churn: cuántos clientes se quedan o se pierden. C SAT: la satisfacción con una interacción. N P S: la lealtad, calculada como porcentaje de promotores menos porcentaje de detractores. Tiempo de resolución: la rapidez para atender reclamos. Y recompra y valor del cliente en el tiempo. El churn es clientes perdidos entre clientes al inicio."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La «vista 360° del cliente» se logra con:",
+   "opciones": [
+    "Hojas de cálculo separadas",
+    "Contactos con historial centralizado en el CRM",
+    "Solo el correo",
+    "Un reporte contable"
+   ],
+   "correcta": "b",
+   "explicacion": "El CRM centraliza contactos, interacciones y casos.",
+   "explicacion_voz": "El C R M centraliza contactos, interacciones y casos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El NPS se calcula como:",
+   "opciones": [
+    "Clientes perdidos / clientes iniciales",
+    "Ventas totales / clientes",
+    "Tiempo de respuesta promedio",
+    "% promotores − % detractores"
+   ],
+   "correcta": "d",
+   "explicacion": "Mide lealtad: promotores menos detractores.",
+   "explicacion_voz": "Mide lealtad: promotores menos detractores."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Se tenían 500 clientes y se perdieron 40. El churn es:",
+   "opciones": [
+    "8 %",
+    "40 %",
+    "92 %",
+    "12 %"
+   ],
+   "correcta": "a",
+   "explicacion": "40 / 500 = 8 %; la retención es 92 %.",
+   "explicacion_voz": "40 entre 500 es 8 por ciento; la retención es 92 por ciento."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa de retail con tiendas físicas y e-commerce usa hojas de cálculo con contactos duplicados y no da seguimiento a reclamos post-venta. (a) ¿Qué funcionalidades de un CRM resolverían esto? (b) ¿Qué KPIs implementarías? (c) Si de 500 clientes se pierden 40, ¿cuál es el churn y la retención?",
+   "narracion_enunciado": "Una empresa de retail con tiendas físicas y e-commerce usa hojas de cálculo con contactos duplicados y no da seguimiento a reclamos post-venta. Qué funcionalidades de un C R M resolverían esto, qué indicadores implementarías, y si de quinientos clientes se pierden cuarenta, cuál es el churn y la retención.",
+   "solucion": [
+    "**Base única** de clientes sin duplicados y **vista 360°** con historial",
+    "**Ticketing** para seguimiento de reclamos post-venta",
+    "**Omnicanalidad** (tienda + e-commerce) y campañas segmentadas",
+    "KPIs: **retención/churn**, **CSAT**, **NPS**, **tiempo de resolución**, **recompra**",
+    "Churn = 40 / 500 = **8 %** · retención = **92 %**"
+   ],
+   "narracion_solucion": [
+    "Una base única de clientes sin duplicados con vista trescientos sesenta grados e historial. Ticketing para dar seguimiento a los reclamos. Omnicanalidad para unir tienda y comercio electrónico, con campañas segmentadas. Los indicadores: retención y churn, C SAT, N P S, tiempo de resolución y recompra. Y el churn es cuarenta entre quinientos: ocho por ciento; la retención es noventa y dos por ciento."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "CRM = **base única** + **vista 360°** del cliente",
+    "Funciones: **embudo, ticketing, marketing, omnicanalidad**",
+    "KPIs: **churn/retención, CSAT, NPS, tiempo de resolución, CLV**",
+    "Churn = **perdidos / iniciales**",
+    "Justificar con **beneficios medibles**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el C R M ofrece una base única y la vista trescientos sesenta grados del cliente. Sus funciones son embudo de ventas, ticketing, marketing automatizado y omnicanalidad. Los indicadores son churn y retención, C SAT, N P S, tiempo de resolución y valor del cliente. El churn es perdidos entre iniciales. Y siempre se justifica con beneficios medibles."
+   ]
+  }
+ ]
+}

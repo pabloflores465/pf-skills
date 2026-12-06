@@ -1,0 +1,260 @@
+{
+ "curso": "Sistemas Inteligentes",
+ "tema": "Entropía, entropía cruzada y correlación cruzada",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas Inteligentes · Tema 4",
+   "titulo": "Entropía, entropía cruzada y correlación cruzada",
+   "subtitulo": "Medir información, comparar distribuciones y comparar señales",
+   "narracion": [
+    "En este video vemos la entropía de Shannon, la entropía cruzada y la divergencia K L para comparar distribuciones, y la correlación cruzada para comparar señales, que es la base de las convoluciones en las redes neuronales convolucionales."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Entropía de Shannon",
+   "formulas": [
+    {
+     "nombre": "Definición (en bits)",
+     "expr": "H(X) = − Σ p(x) · log₂ p(x)",
+     "nota": "Incertidumbre promedio · mide la información esperada por símbolo"
+    },
+    {
+     "nombre": "Propiedades",
+     "expr": "0 ≤ H(X) ≤ log₂ n",
+     "nota": "Mínimo (0) si un resultado es seguro · máximo si es uniforme"
+    },
+    {
+     "nombre": "Información de un evento",
+     "expr": "I(x) = − log₂ p(x)",
+     "nota": "Eventos raros aportan más información (sorpresa)"
+    }
+   ],
+   "narracion": [
+    "La entropía de Shannon es menos la suma de p de x por logaritmo en base dos de p de x, y se mide en bits. Es la incertidumbre promedio o la información esperada por símbolo. Está entre cero y logaritmo de n: cero si un resultado es seguro, y máxima si la distribución es uniforme. La información de un evento es menos el logaritmo de su probabilidad: los eventos raros aportan más información."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplos de entropía",
+   "columnas": [
+    "Distribución p",
+    "Cálculo",
+    "H (bits)"
+   ],
+   "filas": [
+    [
+     "(1, 0, 0)",
+     "Resultado seguro",
+     "0"
+    ],
+    [
+     "(0.5, 0.25, 0.25)",
+     "0.5·1 + 0.25·2 + 0.25·2",
+     "1.5"
+    ],
+    [
+     "Uniforme de 4 símbolos",
+     "4 · (¼ · 2)",
+     "2"
+    ],
+    [
+     "Moneda justa (0.5, 0.5)",
+     "2 · (½ · 1)",
+     "1"
+    ],
+    [
+     "Moneda sesgada (0.9, 0.1)",
+     "0.137 + 0.332",
+     "≈ 0.469"
+    ]
+   ],
+   "nota": "Más uniforme → más incertidumbre → mayor entropía",
+   "narracion": [
+    "Un resultado seguro tiene entropía cero. Con cero punto cinco, cero punto veinticinco y cero punto veinticinco, la entropía es cero punto cinco por uno, más dos veces cero punto veinticinco por dos: uno punto cinco bits. Una distribución uniforme de cuatro símbolos tiene dos bits. Una moneda justa, un bit. Y una moneda sesgada con cero punto nueve y cero punto uno, cerca de cero punto cuatrocientos sesenta y nueve bits. Mientras más uniforme, mayor entropía."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Entropía cruzada y divergencia KL",
+   "formulas": [
+    {
+     "nombre": "Entropía cruzada (p real, q modelo)",
+     "expr": "H(p, q) = − Σ p(x) · log₂ q(x)",
+     "nota": "Bits promedio si se codifica con q datos que siguen p"
+    },
+    {
+     "nombre": "Divergencia de Kullback–Leibler",
+     "expr": "D_KL(p ‖ q) = H(p, q) − H(p) = Σ p · log₂(p / q)",
+     "nota": "≥ 0 · = 0 solo si p = q · no es simétrica"
+    },
+    {
+     "nombre": "Pérdida en clasificación",
+     "expr": "L = − Σ yₖ · log q_k   (etiqueta one-hot)",
+     "nota": "Minimizar la entropía cruzada ≡ minimizar D_KL ≡ máxima verosimilitud"
+    }
+   ],
+   "narracion": [
+    "La entropía cruzada entre la distribución real p y el modelo q es menos la suma de p por logaritmo de q: los bits promedio al codificar con q datos que siguen p. La divergencia de Kullback Leibler es la entropía cruzada menos la entropía de p. Siempre es mayor o igual a cero, es cero solo si p es igual a q, y no es simétrica. En clasificación, la pérdida es menos la suma de la etiqueta por el logaritmo de la predicción. Minimizarla equivale a minimizar la divergencia K L y a la máxima verosimilitud."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: p = (0.5, 0.25, 0.25)  ·  q = (0.25, 0.25, 0.5)",
+   "columnas": [
+    "Magnitud",
+    "Cálculo",
+    "Valor (bits)"
+   ],
+   "filas": [
+    [
+     "H(p)",
+     "0.5·1 + 0.25·2 + 0.25·2",
+     "1.5"
+    ],
+    [
+     "H(p, q)",
+     "0.5·2 + 0.25·2 + 0.25·1",
+     "1.75"
+    ],
+    [
+     "D_KL(p ‖ q)",
+     "H(p, q) − H(p)",
+     "0.25"
+    ],
+    [
+     "D_KL(q ‖ p)",
+     "0.25·(−1) + 0.25·0 + 0.5·(+1)",
+     "0.25 (coincide aquí)"
+    ]
+   ],
+   "nota": "En general D_KL(p‖q) ≠ D_KL(q‖p)",
+   "narracion": [
+    "Con p igual a cero punto cinco, cero punto veinticinco, cero punto veinticinco, y q igual a cero punto veinticinco, cero punto veinticinco, cero punto cinco: la entropía de p es uno punto cinco bits. La entropía cruzada es cero punto cinco por dos, más cero punto veinticinco por dos, más cero punto veinticinco por uno: uno punto setenta y cinco. La divergencia K L es la diferencia, cero punto veinticinco bits. En general la divergencia no es simétrica."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Correlación cruzada de señales",
+   "formulas": [
+    {
+     "nombre": "Correlación cruzada discreta",
+     "expr": "r_xy[k] = Σₙ x[n] · y[n + k]",
+     "nota": "Similitud entre x y y desplazada k muestras"
+    },
+    {
+     "nombre": "Retardo estimado",
+     "expr": "k* = argmax_k r_xy[k]",
+     "nota": "El pico indica cuánto está retrasada y respecto a x"
+    },
+    {
+     "nombre": "Convolución vs correlación",
+     "expr": "(x ∗ y)[k] = Σ x[n]·y[k − n]   ·   correlación = convolución sin invertir y",
+     "nota": "En las CNN, la 'convolución' es en realidad correlación cruzada"
+    }
+   ],
+   "narracion": [
+    "La correlación cruzada discreta es la suma de x de n por y de n más k: mide la similitud entre x y y desplazada k muestras. El retardo estimado es el valor de k donde la correlación tiene su pico. La convolución es igual, pero invirtiendo una de las señales. En las redes convolucionales, lo que se llama convolución es en realidad correlación cruzada, con un núcleo que desliza sobre la entrada."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: x = [1, 2, 3, 0]  ·  y = [0, 1, 2, 3] (y[n] = x[n−1])",
+   "columnas": [
+    "Retardo k",
+    "Cálculo r_xy[k]",
+    "Valor"
+   ],
+   "filas": [
+    [
+     "0",
+     "1·0 + 2·1 + 3·2 + 0·3",
+     "8"
+    ],
+    [
+     "1",
+     "1·1 + 2·2 + 3·3 + 0·0",
+     "14 (pico)"
+    ],
+    [
+     "2",
+     "1·2 + 2·3",
+     "8"
+    ]
+   ],
+   "nota": "Pico en k = 1: la señal y está retrasada 1 muestra respecto a x",
+   "narracion": [
+    "Con x igual a uno, dos, tres, cero, y y igual a x retrasada una muestra, cero, uno, dos, tres: con retardo cero, la correlación es dos más seis, ocho. Con retardo uno, uno más cuatro más nueve, catorce: el pico. Con retardo dos, dos más seis, ocho. El pico en k igual a uno indica que y está retrasada una muestra respecto a x."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La entropía de una moneda justa es:",
+   "opciones": [
+    "0 bits",
+    "1 bit",
+    "2 bits",
+    "0.5 bits"
+   ],
+   "correcta": "b",
+   "explicacion": "H = −2·(½·log₂½) = 1 bit.",
+   "explicacion_voz": "H = −2·(½·log₂½) = 1 bit."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La divergencia KL D_KL(p‖q) cumple:",
+   "opciones": [
+    "Siempre es negativa",
+    "Es simétrica",
+    "Vale H(p) + H(q)",
+    "≥ 0 y es 0 solo si p = q"
+   ],
+   "correcta": "d",
+   "explicacion": "D_KL(p‖q) = H(p,q) − H(p) ≥ 0, con igualdad si p = q.",
+   "explicacion_voz": "D_KL(p‖q) = H(p,q) − H(p) ≥ 0, con igualdad si p = q."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En las redes convolucionales (CNN), la operación llamada 'convolución' es realmente:",
+   "opciones": [
+    "Correlación cruzada",
+    "Transformada de Fourier",
+    "Una derivada",
+    "Una normalización"
+   ],
+   "correcta": "a",
+   "explicacion": "El núcleo se desliza sin invertirse: correlación cruzada.",
+   "explicacion_voz": "El núcleo se desliza sin invertirse: correlación cruzada."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "p = (0.5, 0.5) es la distribución real de una moneda y un modelo predice q = (0.9, 0.1). Calcula H(p), la entropía cruzada H(p, q) y D_KL(p‖q). Luego, con x = [1, 2, 3, 0] e y = [0, 1, 2, 3], determina el retardo.",
+   "narracion_enunciado": "P igual a cero punto cinco, cero punto cinco es la distribución real de una moneda, y un modelo predice q igual a cero punto nueve, cero punto uno. Calcula la entropía de p, la entropía cruzada y la divergencia K L. Luego, con x igual a uno, dos, tres, cero, y y igual a cero, uno, dos, tres, determina el retardo.",
+   "solucion": [
+    "**H(p)** = 1 bit",
+    "**H(p, q)** = −[0.5·log₂0.9 + 0.5·log₂0.1] = 0.5·0.152 + 0.5·3.322 ≈ **1.737 bits**",
+    "**D_KL(p‖q)** = 1.737 − 1 ≈ **0.737 bits** (el modelo está mal calibrado)",
+    "Correlación: r[0] = 8, **r[1] = 14**, r[2] = 8",
+    "**Retardo = 1 muestra** (pico de la correlación)"
+   ],
+   "narracion_solucion": [
+    "La entropía de p es un bit. La entropía cruzada es menos la suma de cero punto cinco por log dos de cero punto nueve, y cero punto cinco por log dos de cero punto uno: cero punto cinco por cero punto ciento cincuenta y dos, más cero punto cinco por tres punto trescientos veintidós, cerca de uno punto setecientos treinta y siete bits. La divergencia K L es uno punto setecientos treinta y siete menos uno, cerca de cero punto setecientos treinta y siete bits: el modelo está mal calibrado. Para las señales, la correlación vale ocho con retardo cero, catorce con retardo uno y ocho con retardo dos. El pico indica un retardo de una muestra."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**H(X) = −Σ p·log₂ p**: máxima si es uniforme",
+    "**H(p, q) = −Σ p·log q** · **D_KL = H(p, q) − H(p) ≥ 0**",
+    "Entropía cruzada = **pérdida** de clasificación",
+    "**r_xy[k] = Σ x[n]·y[n+k]**: pico = retardo",
+    "CNN: **'convolución' = correlación cruzada**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la entropía de Shannon es menos la suma de p por logaritmo de p, y es máxima si la distribución es uniforme. La entropía cruzada es menos la suma de p por logaritmo de q, y la divergencia K L es esa entropía cruzada menos la entropía de p, siempre mayor o igual a cero. La entropía cruzada se usa como pérdida en clasificación. La correlación cruzada mide similitud entre señales, y su pico indica el retardo. Y en las C N N, la convolución es en realidad correlación cruzada."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "titulo": "Relevo · Modernización por etapas",
+ "marca": "Relevo",
+ "estado": "diseño",
+ "secciones": [],
+ "trazabilidad": [
+  {
+   "curso": "Administración de empresas de tecnología",
+   "video": "07 - Gestión de niveles de servicio: SLA, OLA y SLR",
+   "concepto": "SLA P1 2 h / P2 8 h / P3 48 h, OLA de reversión ≤ 5 min, contrato de soporte de lectores y SLR",
+   "aplicado_en": "backend/app/dominio/estados.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Análisis y Administración de Riesgos",
+   "video": "06 - Roles, separación de funciones y rotación de puestos",
+   "concepto": "Separación de funciones: creador de la lista ≠ aprobador (CHECK + 403)",
+   "aplicado_en": "backend/app/repos/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Análisis, Diseño y Fabricación de sistemas",
+   "video": "09 - Patrones de diseño GoF: creacionales, estructurales y de comportamiento",
+   "concepto": "Adapter / anticorrupción (`MonolitoMock`, `MonolitoReal`), Intérprete de reglas, Observer",
+   "aplicado_en": "backend/app/adaptadores/monolito.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Arquitectura de sistemas comportamiento y optimización",
+   "video": "12 - Integración de datos vs integración de aplicaciones: escenarios y retos",
+   "concepto": "Strangler Fig, fachada y outbox para dejar de compartir tablas",
+   "aplicado_en": "backend/app/fachada/enrutador.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Circuitos eléctricos 1",
+   "video": "01 - Análisis sistemático, mallas, nudos y transformación triángulo-estrella",
+   "concepto": "No aplica: el MVP es software de modernización; no hay diseño de circuitos",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Circuitos Eléctricos 2",
+   "video": "01 - Lógica digital: mux, demux, flip-flops, contadores y mapas de Karnaugh",
+   "concepto": "No aplica: no hay hardware propio; los andenes y lectores son simulados",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Curso Libre Configuración 2",
+   "video": "02 - Variables aleatorias y distribuciones",
+   "concepto": "Flujo de pedidos y despachos como variables Poisson del simulador",
+   "aplicado_en": "simulador/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Elaboración de Proyectos 1",
+   "video": "07 - Recursos: RACI, esfuerzo vs duración y calendarios de recursos",
+   "concepto": "RACI del plan de transición y gestión del cambio",
+   "aplicado_en": "docs/arquitectura/secciones/80-itil.json",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Elaboración de Proyectos 2",
+   "video": "03 - Kanban: flujo, WIP y métricas",
+   "concepto": "Definition of Done y lead time del cambio de precio como métrica de flujo",
+   "aplicado_en": "CONTRATO.md",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Emprendimiento y Realidad Guatemalteca",
+   "video": "01 - Historia, FODA país y actores políticos y sociales",
+   "concepto": "No aplica: es la modernización de una distribuidora existente, no un emprendimiento",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Factor Humano",
+   "video": "06 - Desempeño, capacitación y nuevas capacidades digitales",
+   "concepto": "Capacitación por rol en listas versionadas, caracterización y reversión",
+   "aplicado_en": "docs/arquitectura/secciones/80-itil.json",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Fundamentos de Orden Social",
+   "video": "01 - Legado de Grecia, Roma y la Edad Media",
+   "concepto": "No aplica: contenido histórico sin aplicación técnica al MVP",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Ingeniería Económica",
+   "video": "01 - Qué es la ingeniería económica: costo de oportunidad y decisiones",
+   "concepto": "Costo de oportunidad: cada despliegue completo detiene el despacho; separar precios lo evita",
+   "aplicado_en": "docs/arquitectura/secciones/20-arquitectura.json",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Inteligencia Artificial",
+   "video": "01 - Introducción a la IA y algoritmos de búsqueda",
+   "concepto": "Orden topológico de fases sobre el grafo de dependencias (búsqueda en grafo)",
+   "aplicado_en": "analitica/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Métricas, Modelación y Simulación de Sistemas",
+   "video": "06 - Teoría de colas II: notación de Kendall y M-M-1",
+   "concepto": "M/M/c de la cotización (λ 20–60 pedidos/min) y del monolito con sombra",
+   "aplicado_en": "analitica/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Planeación Estratégica",
+   "video": "07 - Modelos de negocio, ejecución y medición: BSC y OKR",
+   "concepto": "KPI de la transición con línea base y meta",
+   "aplicado_en": "backend/app/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Redes de Telecomunicaciones",
+   "video": "02 - Diseño jerárquico de redes y tipos de equipos",
+   "concepto": "Red física de sede y bodega por VLAN (diseñado)",
+   "aplicado_en": "docker-compose.yml",
+   "tipo": "infra"
+  },
+  {
+   "curso": "Robótica y Automatización de Procesos",
+   "video": "08 - Automatización industrial: PLC, SCADA, IIoT y cobots",
+   "concepto": "Andenes y lectores handheld como dispositivos IIoT simulados",
+   "aplicado_en": "simulador/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Seguridad",
+   "video": "03 - Control de acceso",
+   "concepto": "RBAC por rol, bcrypt y rate limit 5/min/IP",
+   "aplicado_en": "backend/app/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Sistemas de bases de datos 1",
+   "video": "08 - Vistas, sesiones y transacciones: ACID, COMMIT-ROLLBACK y deadlocks",
+   "concepto": "Transacción SERIALIZABLE de aprobar y lanzar canary",
+   "aplicado_en": "backend/app/repos/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Sistemas de Bases de Datos 2",
+   "video": "02 - Redo log y logs de la base de datos",
+   "concepto": "Bitácora `auditoria` y `cotizaciones` append-only; outbox como log de eventos (diseñado)",
+   "aplicado_en": "db/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Sistemas Inalámbricos",
+   "video": "08 - Modelos empíricos y simplificados de propagación",
+   "concepto": "RSSI de lectores handheld Wi-Fi en bodega y falla de desconexión (simulado)",
+   "aplicado_en": "simulador/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Sistemas informáticos en tiempo real",
+   "video": "05 - Scheduling apropiativo, TCB y el tick",
+   "concepto": "Tick de 10 s del worker de cotización y de la compuerta",
+   "aplicado_en": "backend/app/fachada/compuerta.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Sistemas Inteligentes",
+   "video": "01 - Sistemas inteligentes: clasificación y representación del conocimiento",
+   "concepto": "Representación del conocimiento: reglas de precio como datos y puntaje explicable",
+   "aplicado_en": "backend/app/precios/reglas.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Sistemas operativos",
+   "video": "03 - Hilos, threads y modelos de concurrencia",
+   "concepto": "Worker asyncio de cotización, compuerta y SSE concurrentes",
+   "aplicado_en": "backend/app/eventos/bus.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Software de colaboración y productividad, integración de equipos",
+   "video": "04 - ERP, integración de finanzas y operaciones",
+   "concepto": "Monolito tipo ERP (pedidos, inventario, facturación, cobros) y su extracción por módulos",
+   "aplicado_en": "backend/app/adaptadores/monolito.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Tecnología IP",
+   "video": "03 - Direccionamiento IP y segmentación (subnetting)",
+   "concepto": "Subnetting 172.28.10.0/24 en /28 y VLSM 10.30.0.0/22",
+   "aplicado_en": "docker-compose.yml",
+   "tipo": "infra"
+  },
+  {
+   "curso": "Teoría general de sistemas",
+   "video": "03 - Conceptos básicos de sistemas: entidad, atributo, relación, frontera, ambiente, entropía y tipos",
+   "concepto": "Monolito como sistema acoplado: frontera de cada módulo y relaciones por tablas compartidas",
+   "aplicado_en": "backend/app/",
+   "tipo": "diagrama"
+  }
+ ],
+ "perfil": "arquitectura"
+}

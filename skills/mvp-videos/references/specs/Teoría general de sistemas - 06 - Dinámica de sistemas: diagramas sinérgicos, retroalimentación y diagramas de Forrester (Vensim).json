@@ -1,0 +1,205 @@
+{
+ "curso": "Teoría General de Sistemas",
+ "tema": "Dinámica de sistemas: diagramas sinérgicos, retroalimentación y diagramas de Forrester (Vensim)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Teoría General de Sistemas",
+   "titulo": "==Dinámica== de sistemas",
+   "subtitulo": "Diagramas sinérgicos · ciclos de retroalimentación · diagramas de Forrester",
+   "narracion": [
+    "Repaso de teoría general de sistemas. Tema seis: dinámica de sistemas, con los diagramas sinérgicos, los ciclos de retroalimentación y los diagramas de Forrester. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Dinámica de sistemas",
+   "items": [
+    "Estudia el **comportamiento y evolución** de los sistemas mediante **modelos y simulaciones**",
+    "Un **sistema dinámico** formaliza partes y relaciones, para describir el comportamiento **a través del tiempo**",
+    "Influencias **endógenas** (internas) y **exógenas** (externas)",
+    "Describe y predice procesos de **importación, transformación y exportación** de energía"
+   ],
+   "narracion": [
+    "La dinámica de sistemas estudia el comportamiento y la evolución de los sistemas mediante modelos y simulaciones. Un sistema dinámico formaliza las partes y relaciones para describir el comportamiento a través del tiempo, con influencias endógenas, internas, y exógenas, externas. Describe y predice procesos de importación, transformación y exportación de energía."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Diagramas sinérgicos y tipos de relación",
+   "a": {
+    "tag": "Diagrama sinérgico (de influencias)",
+    "color": "verde",
+    "items": [
+     "Subsistemas unidos por **flechas**: muestran su **estructura**",
+     "Una flecha de H a C: la **salida** de H es **entrada** de C",
+     "Describe **intercambios de energía** entre subsistemas"
+    ]
+   },
+   "b": {
+    "tag": "Relaciones",
+    "items": [
+     "**Positiva (+):** si H logra más su objetivo, C también (**mismo sentido**)",
+     "**Negativa (−):** si H logra más, C logra **menos** (**sentido contrario**)"
+    ]
+   },
+   "narracion": [
+    "Los diagramas sinérgicos, o de influencias, unen los subsistemas con flechas para mostrar su estructura. Una flecha de H a C indica que una salida de H es entrada de C. Describen los intercambios de energía entre subsistemas.",
+    "Las relaciones pueden ser positivas, cuando al aumentar el logro del objetivo de H también aumenta el de C, o negativas, cuando al aumentar el de H disminuye el de C."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estructuras y ciclos de retroalimentación",
+   "columnas": [
+    "Concepto",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "Estructura **simple**",
+     "No hay **caminos cerrados**"
+    ],
+    [
+     "Estructura **compleja**",
+     "Tiene **cadenas cerradas**: bucles o ciclos de retroalimentación"
+    ],
+    [
+     "Ciclo **positivo**",
+     "El efecto se propaga y **refuerza** la variación inicial; **número par** de relaciones negativas"
+    ],
+    [
+     "Ciclo **negativo**",
+     "El efecto se propaga y produce un cambio de **sentido contrario**; **número impar** de relaciones negativas"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Una estructura simple no tiene caminos cerrados. Una compleja tiene cadenas cerradas, llamadas bucles o ciclos de retroalimentación.",
+    "En un ciclo positivo, el efecto se propaga y refuerza la variación inicial; tiene un número par de relaciones negativas. En un ciclo negativo, el efecto se propaga y produce una variación de sentido contrario; tiene un número impar de relaciones negativas."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Ejemplo: población de pollos",
+   "nodos": [
+    {
+     "titulo": "Nacimientos",
+     "texto": "entre 2 y 50 al mes"
+    },
+    {
+     "titulo": "Población de pollos",
+     "texto": "nivel: empieza con 240"
+    },
+    {
+     "titulo": "Muertes y ventas",
+     "texto": "1 a 5 mueren; vende 0 a 10 %"
+    }
+   ],
+   "pie": "**Nacimientos** → población (ciclo **positivo**: más pollos, más nacimientos). **Muertes y ventas** reducen la población (ciclo **negativo**).",
+   "narracion": [
+    "En el ejemplo de la población de pollos, se compran doscientos cuarenta. Los nacimientos aumentan la población, y más pollos generan más nacimientos: un ciclo positivo. Las muertes y las ventas la reducen: un ciclo negativo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Diagrama de Forrester (de flujos)",
+   "columnas": [
+    "Elemento",
+    "Función"
+   ],
+   "filas": [
+    [
+     "Diagrama de Forrester",
+     "Traduce el diagrama causal a una forma que permite escribir **ecuaciones** y **simular** en computadora"
+    ],
+    [
+     "Niveles",
+     "Acumulan: p. ej. **población**"
+    ],
+    [
+     "Flujos",
+     "Cambian los niveles: p. ej. **nacimientos, muertes, ventas**"
+    ],
+    [
+     "Auxiliares",
+     "Variables de apoyo: tasas, constantes"
+    ],
+    [
+     "Vensim",
+     "Software para construir y simular estos modelos"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "El diagrama de Forrester, o de flujos, es el diagrama característico de la dinámica de sistemas. Traduce el diagrama causal a una forma que permite escribir ecuaciones y simular en computadora.",
+    "Sus elementos son los niveles, que acumulan, como la población; los flujos, que cambian los niveles, como nacimientos, muertes y ventas; y los auxiliares, que son variables de apoyo. Un software para construirlos es Vensim."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un diagrama sinérgico, si al aumentar el logro del objetivo de H disminuye el de C, la relación es:",
+   "opciones": [
+    "Positiva",
+    "Negativa",
+    "Exógena",
+    "Simple"
+   ],
+   "correcta": "b",
+   "explicacion": "Relación negativa: variaciones en sentido contrario.",
+   "explicacion_voz": "Es una relación negativa: las variaciones van en sentido contrario."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un ciclo de retroalimentación positivo se caracteriza por:",
+   "opciones": [
+    "Un número impar de relaciones negativas",
+    "Un número par de relaciones negativas",
+    "No tener relaciones",
+    "Carecer de bucles"
+   ],
+   "correcta": "b",
+   "explicacion": "Ciclo positivo: refuerza el efecto inicial; número par de relaciones negativas.",
+   "explicacion_voz": "Un ciclo positivo refuerza el efecto inicial y tiene un número par de relaciones negativas."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un diagrama de Forrester, los nacimientos, muertes y ventas son:",
+   "opciones": [
+    "Niveles",
+    "Flujos",
+    "Constantes",
+    "Fronteras"
+   ],
+   "correcta": "b",
+   "explicacion": "Los flujos cambian los niveles; la población es el nivel.",
+   "explicacion_voz": "Los flujos cambian los niveles; la población es el nivel."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un agricultor cría conejos: los jóvenes maduran en un mes, mueren algunos, y vende hasta el 10 % de los adultos. (1) ¿Qué elementos serían niveles y cuáles flujos? (2) ¿Más conejos adultos, más nacimientos: qué ciclo? (3) ¿Y más ventas, menos adultos? (4) ¿Qué herramienta usaría para simular? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un agricultor cría conejos: los jóvenes maduran en un mes, mueren algunos, y vende hasta el diez por ciento de los adultos. Uno: qué elementos serían niveles y cuáles flujos. Dos: más conejos adultos, más nacimientos, qué ciclo. Tres: y más ventas, menos adultos. Cuatro: qué herramienta usaría para simular. Resuelve.",
+   "solucion": [
+    "(1) **Niveles:** conejos jóvenes y adultos; **flujos:** nacimientos, maduración, muertes y ventas",
+    "(2) **Ciclo positivo**: refuerza la variación (crecimiento)",
+    "(3) **Ciclo negativo**: contrarresta la variación (regula)",
+    "(4) **Diagrama de Forrester** simulado en **Vensim**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: los niveles son los conejos jóvenes y adultos; los flujos son los nacimientos, la maduración, las muertes y las ventas. Dos: más adultos y más nacimientos es un ciclo positivo, que refuerza la variación. Tres: más ventas y menos adultos es un ciclo negativo, que la contrarresta. Cuatro: un diagrama de Forrester, simulado en Vensim."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Dinámica:** modelos y simulaciones del comportamiento en el tiempo",
+    "**Diagrama sinérgico:** flechas de influencia; relaciones **+** y **−**",
+    "**Ciclo positivo:** refuerza, número **par** de negativas; **negativo:** contrarresta, **impar**",
+    "**Forrester:** niveles, flujos y auxiliares; ecuaciones y simulación",
+    "**Vensim:** herramienta de simulación"
+   ],
+   "narracion": [
+    "Para llevar al examen. Dinámica: modelos y simulaciones del comportamiento en el tiempo. Diagrama sinérgico: flechas de influencia, con relaciones positivas y negativas. Ciclo positivo: refuerza, con número par de relaciones negativas; ciclo negativo: contrarresta, con número impar. Forrester: niveles, flujos y auxiliares, con ecuaciones y simulación. Y Vensim es la herramienta de simulación."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Planificación: EDT, CPM/ruta crítica, PERT y Gantt",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "==Planificación== de proyectos: EDT, CPM, PERT y Gantt",
+      "subtitulo": "Ruta crítica, holguras y cronograma · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: planificación de proyectos. Veremos la estructura de descomposición del trabajo, el método de la ruta crítica, PERT, el diagrama de Gantt y la planeación ágil. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Planificar: el programa de actuación para alcanzar los objetivos (basado en consenso)",
+      "pasos": [
+        {"titulo": "1 · Definir las actividades", "texto": "con la EDT, se divide el proyecto en partes manejables"},
+        {"titulo": "2 · Ordenar las actividades", "texto": "identificar las dependencias entre ellas"},
+        {"titulo": "3 · Asignar recursos y estimar la duración", "texto": "quién hace cada actividad y cuánto tarda"},
+        {"titulo": "4 · Calcular la programación", "texto": "cuándo debe hacerse cada actividad"}
+      ],
+      "narracion": [
+        "Planificar es realizar el programa de actuación para alcanzar unos objetivos previamente definidos. Es el elemento que permite coordinar a todas las partes, y por eso debe basarse en el consenso.",
+        "Los pasos tradicionales son cuatro. Primero, definir las actividades. Segundo, ordenarlas e identificar las dependencias entre ellas. Tercero, asignar recursos a las actividades y estimar su duración. Y cuarto, calcular la programación: cuándo tiene que hacerse cada actividad."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Definición de actividades: la EDT",
+      "a": {"tag": "EDT / WBS", "titulo": "Estructura de descomposición del trabajo", "items": ["Divide el proyecto en partes pequeñas y manejables", "Permite ganar nivel de detalle", "Es la base para definir las actividades"]},
+      "b": {"tag": "Tipos de actividades", "color": "verde", "items": ["**Discretas:** tareas interrelacionadas con inicio y fin bien definidos", "**Continuas:** tareas sin un inicio o un fin bien establecido"]},
+      "narracion": [
+        "Para definir las actividades se usa la EDT, la estructura de descomposición del trabajo, que divide el proyecto en partes pequeñas y manejables, para ganar nivel de detalle.",
+        "Las actividades pueden ser discretas, cuando tienen un inicio y un fin bien definidos, o continuas, cuando no tienen un inicio o un fin bien establecido."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "CPM: método de la ruta crítica",
+      "nodos": [
+        {"titulo": "Actividades", "texto": "identificarlas y relacionar las predecesoras"},
+        {"titulo": "Grafo", "texto": "construirlo y definir tiempos y costos"},
+        {"titulo": "Holguras", "texto": "holgura = tardío − temprano"},
+        {"titulo": "Ruta crítica", "texto": "las actividades con holgura 0"}
+      ],
+      "pie": "La duración de la **ruta crítica** es la duración del proyecto: cualquier retraso en ella retrasa la fecha final, porque no hay holgura.",
+      "narracion": [
+        "El CPM permite programar la ejecución y el control de proyectos, y establecer la ruta crítica. Sus pasos son identificar las actividades, establecer la relación entre ellas, construir un grafo, definir costos y tiempos, determinar las holguras y determinar la ruta crítica.",
+        "La holgura es la diferencia entre el tiempo tardío y el temprano de una actividad. La ruta crítica está formada por las actividades con holgura cero, y su duración determina la duración de todo el proyecto. Cualquier retraso en ella afecta la fecha de término."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "CPM, ejemplo de clase: la producción de un libro de texto",
+      "columnas": ["Actividad", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
+      "filas": [
+        ["Holgura", "0", "1", "7", "5", "0", "0", "0", "5", "0", "0"]
+      ],
+      "nota": "La **ruta crítica es A-E-F-G-I-J**: las actividades con holgura 0. Hay que asegurar que no haya retrasos en ella; B, C, D y H tienen margen.",
+      "narracion": [
+        "En el ejemplo de clase, un editor tiene un contrato con un autor para publicar un libro de texto, y se pide encontrar la ruta crítica.",
+        "La tabla de holguras muestra cero para las actividades A, E, F, G, I y J. Por eso la ruta crítica es A, E, F, G, I, J, y hay que asegurarse de que no tenga retrasos. Las demás actividades tienen margen, de uno a siete."
+      ]
+    },
+    {
+      "tipo": "formula",
+      "kicker": "PERT: método probabilístico",
+      "formulas": [
+        {"nombre": "Tiempo esperado (media)", "expr": "t_{e} = (a + 4m + b) / 6", "nota": "a = tiempo optimista · m = tiempo más probable · b = tiempo pesimista"},
+        {"nombre": "Varianza de la actividad", "expr": "σ^{2} = ((b − a) / 6)^{2}", "nota": "Mide la incertidumbre: crece cuando optimista y pesimista están lejos"}
+      ],
+      "pie": "PERT supone que la duración de cada actividad es una **variable aleatoria**, por eso usa tres estimaciones.",
+      "narracion": [
+        "PERT es un método probabilístico: supone que la duración de una actividad es una variable aleatoria, y por eso toma tres estimaciones de tiempo. El tiempo optimista, a, es la duración en las condiciones más favorables. El pesimista, b, en las peores condiciones. Y el más probable, m, es el valor más probable de la duración.",
+        "El tiempo esperado es a más cuatro veces m más b, todo dividido entre seis. Y la varianza es b menos a, entre seis, al cuadrado."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Gantt y matriz de responsabilidades",
+      "a": {"tag": "Diagrama de Gantt", "titulo": "Cronograma en barras, por fechas", "items": ["Muestra las tareas que se hacen en paralelo", "Muestra las dependencias entre tareas", "Se pueden dejar las holguras al final"]},
+      "b": {"tag": "Matriz de responsabilidades", "color": "verde", "titulo": "Quién hace cada tarea", "items": ["Cada tarea tiene un recurso o talento asignado", "Recursos = materiales · talento = personas", "No se deben sobreasignar"]},
+      "pie": "Programación basada en redes: CPM/PERT y ROY. Basada en barras: Gantt.",
+      "narracion": [
+        "El diagrama de Gantt permite tener un cronograma basado en fechas, observar las tareas que se pueden realizar en paralelo, y ver las dependencias entre las tareas.",
+        "La matriz de responsabilidades asigna a cada tarea un recurso o un talento: los recursos son materiales, y el talento es humano. No deben estar sobreasignados. La programación puede basarse en redes, como CPM, PERT y ROY, o en barras, como Gantt."
+      ]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "Planeación ágil",
+      "items": [
+        "**Sprint Planning** antes de iniciar cada sprint, con la lista de historias **priorizadas**",
+        "Se define el **Sprint Backlog** y el objetivo del sprint",
+        "El equipo se **compromete** a completar las historias en el tiempo del sprint",
+        "Cada miembro se **autoasigna** tareas estimadas en conjunto por el equipo"
+      ],
+      "pie": "La duración del sprint debe estar definida de antemano.",
+      "narracion": [
+        "En la planeación ágil, se realiza una sesión antes de cada sprint, llamada sprint planning. Dada una lista de historias priorizadas, el equipo define las historias a realizar, que forman el sprint backlog, adquiere el compromiso de completarlas en el tiempo del sprint, y establece el objetivo.",
+        "Cada miembro del equipo se autoasigna las tareas, estimadas previamente en conjunto. Y la duración del sprint debe estar establecida de antemano."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "La actividad C tiene holgura 7 y la actividad E, holgura 0. ¿Qué se concluye?",
+      "pregunta_voz": "La actividad C tiene holgura siete y la actividad E, holgura cero. ¿Qué se concluye?",
+      "opciones": ["C está en la ruta crítica", "E puede retrasarse 7 unidades sin afectar el proyecto", "Ambas son críticas", "E es crítica; C puede retrasarse 7 unidades sin afectar el fin"],
+      "correcta": "d",
+      "explicacion": "Holgura 0 = ruta crítica; holgura 7 = margen de 7 unidades sin retrasar el proyecto.",
+      "explicacion_voz": "Holgura cero significa que está en la ruta crítica, y cualquier retraso afecta el proyecto. La holgura siete da un margen de siete unidades sin retrasar la fecha final."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una actividad tiene tiempo optimista 4 días, más probable 6 y pesimista 14. ¿Cuál es su tiempo esperado en PERT?",
+      "pregunta_voz": "Una actividad tiene tiempo optimista cuatro días, más probable seis y pesimista catorce. ¿Cuál es su tiempo esperado en PERT?",
+      "opciones": ["7 días", "8 días", "6 días", "9 días"],
+      "correcta": "a",
+      "explicacion": "te = (4 + 4·6 + 14) / 6 = 42 / 6 = 7 días.",
+      "explicacion_voz": "El tiempo esperado es cuatro más cuatro por seis, más catorce, entre seis. Eso es cuarenta y dos entre seis: siete días."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se quiere un cronograma por fechas que muestre qué tareas pueden hacerse en paralelo y sus dependencias. ¿Qué técnica usa?",
+      "opciones": ["Planning Poker", "PERT", "Diagrama de Gantt", "Matriz de responsabilidades"],
+      "correcta": "c",
+      "explicacion": "Gantt: cronograma de barras por fechas, con paralelismo y dependencias.",
+      "explicacion_voz": "El diagrama de Gantt es un cronograma de barras por fechas, que muestra el paralelismo y las dependencias entre tareas."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Un proyecto de inventario tiene 5 actividades: A analizar (2 semanas), B diseñar (3, depende de A), C programar (5, depende de B), D preparar el servidor (4, depende de A) y E pruebas (2, depende de C y D). ==Halle la ruta crítica, las holguras y cómo mostraría el plan.==",
+      "narracion_enunciado": "Caso aplicado. Un proyecto de inventario tiene cinco actividades. A, analizar, dos semanas. B, diseñar, tres semanas, depende de A. C, programar, cinco semanas, depende de B. D, preparar el servidor, cuatro semanas, depende de A. Y E, pruebas, dos semanas, depende de C y de D. Halla la ruta crítica, las holguras, y cómo mostrarías el plan.",
+      "solucion": [
+        "Rutas: **A-B-C-E** = 2 + 3 + 5 + 2 = **12 semanas** · A-D-E = 2 + 4 + 2 = 8 semanas",
+        "**Ruta crítica: A-B-C-E**; el proyecto dura **12 semanas**",
+        "Holguras: A, B, C y E = **0** · D = **4** semanas (puede atrasarse sin afectar el fin)",
+        "Mostrarlo en un **Gantt**: D en paralelo con B y C, con su holgura al final",
+        "Asignar responsables en la **matriz de responsabilidades**, sin sobreasignar a nadie"
+      ],
+      "narracion_solucion": "Propuesta. Hay dos rutas. A, B, C, E suma dos más tres más cinco más dos, doce semanas. A, D, E suma dos más cuatro más dos, ocho semanas. La ruta más larga es la crítica: A, B, C, E, y el proyecto dura doce semanas. Las actividades de la ruta crítica tienen holgura cero. La actividad D termina en la semana seis, pero E no puede empezar hasta la semana diez, así que D tiene cuatro semanas de holgura. En un diagrama de Gantt, D aparece en paralelo con B y C, con su holgura al final. Y se asignan los responsables en la matriz de responsabilidades, sin sobreasignar a nadie."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Planificar:** definir actividades (EDT) → ordenarlas → asignar recursos y estimar → calcular",
+        "**CPM:** holgura = tardío − temprano · **ruta crítica** = holgura 0 = duración del proyecto",
+        "**PERT:** te = (a + 4m + b) / 6 · probabilístico, con tres estimaciones",
+        "**Gantt:** barras por fechas, paralelismo y dependencias · **matriz de responsabilidades**",
+        "**Ágil:** Sprint Planning → Sprint Backlog, compromiso y autoasignación"
+      ],
+      "narracion": ["Para llevar al examen: se planifica definiendo actividades con la EDT, ordenándolas, asignando recursos y calculando la programación. En CPM, la holgura es tardío menos temprano, y la ruta crítica son las actividades con holgura cero: su duración es la del proyecto. PERT calcula el tiempo esperado como a más cuatro m más b, entre seis. Gantt muestra barras por fechas, con paralelismo y dependencias. Y en lo ágil, el sprint planning define el sprint backlog con compromiso y autoasignación. ¡Éxito en tu privado!"]
+    }
+  ]
+}

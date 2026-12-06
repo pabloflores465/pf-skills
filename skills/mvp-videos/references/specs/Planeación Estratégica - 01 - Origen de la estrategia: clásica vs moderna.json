@@ -1,0 +1,241 @@
+{
+ "curso": "Planeación Estratégica",
+ "tema": "Origen de la estrategia: clásica vs moderna",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Planeación Estratégica · Tema 1",
+   "titulo": "Origen de la estrategia: clásica vs moderna",
+   "subtitulo": "De los generales griegos a la estrategia emergente",
+   "narracion": [
+    "En este video vemos el origen de la estrategia, desde el campo militar hasta la empresa, y comparamos la escuela clásica de planificación formal con la visión moderna, adaptativa y emergente."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "De la guerra a la empresa",
+   "columnas": [
+    "Aporte",
+    "Idea clave"
+   ],
+   "filas": [
+    [
+     "Strategos (Grecia)",
+     "'General': el arte de conducir un ejército"
+    ],
+    [
+     "Sun Tzu · El arte de la guerra",
+     "Conocerse y conocer al rival; ganar sin combatir"
+    ],
+    [
+     "Clausewitz · De la guerra (1832)",
+     "La guerra como continuación de la política; la incertidumbre"
+    ],
+    [
+     "Chandler (1962) y Ansoff (1965)",
+     "Estrategia = metas de largo plazo + asignación de recursos"
+    ],
+    [
+     "Porter (1980) y Mintzberg (1994)",
+     "Ventaja competitiva · estrategia emergente"
+    ]
+   ],
+   "nota": "La palabra 'estrategia' pasa del ámbito militar al empresarial a mediados del siglo XX",
+   "narracion": [
+    "La palabra estrategia viene del griego strategos, general: el arte de conducir un ejército. Sun Tzu, en El arte de la guerra, propone conocerse y conocer al rival, y ganar sin combatir. Clausewitz, en De la guerra, de mil ochocientos treinta y dos, plantea la guerra como continuación de la política y destaca la incertidumbre. En la empresa, Chandler en mil novecientos sesenta y dos y Ansoff en mil novecientos sesenta y cinco definen la estrategia como metas de largo plazo y asignación de recursos. Luego vienen Porter, con la ventaja competitiva, y Mintzberg, con la estrategia emergente."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Escuela clásica y visión moderna",
+   "a": {
+    "tag": "Clásica (planificación)",
+    "color": "verde",
+    "items": [
+     "Planificación **formal y deliberada**",
+     "**Top-down**: la alta dirección formula, los niveles bajos ejecutan",
+     "Análisis racional: **FODA**, planes a **3–5 años**",
+     "Entorno **estable y predecible**",
+     "Referentes: **Ansoff**, **Chandler**, Andrews"
+    ]
+   },
+   "b": {
+    "tag": "Moderna (adaptativa)",
+    "color": "rojo",
+    "items": [
+     "Estrategia **emergente** y aprendizaje continuo",
+     "Participación de **toda la organización**",
+     "**Agilidad** y experimentación; ciclos cortos",
+     "Entorno **volátil y ambiguo** (VUCA)",
+     "Referentes: **Mintzberg**, Prahalad y Hamel, Kim y Mauborgne"
+    ]
+   },
+   "narracion": [
+    "La escuela clásica es planificación formal y deliberada, de arriba hacia abajo: la alta dirección formula y los niveles bajos ejecutan. Usa análisis racional, como el F O D A, con planes a tres o cinco años, para entornos estables y predecibles. Sus referentes son Ansoff y Chandler.",
+    "La visión moderna es adaptativa: la estrategia es emergente y se aprende continuamente, con participación de toda la organización, agilidad y experimentación, para entornos volátiles y ambiguos. Sus referentes son Mintzberg, Prahalad y Hamel, y Kim y Mauborgne."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Mintzberg: estrategia deliberada y emergente",
+   "formulas": [
+    {
+     "nombre": "Estrategia pretendida",
+     "expr": "Pretendida = Deliberada + No realizada",
+     "nota": "Lo que se planeó: parte se ejecuta, parte no"
+    },
+    {
+     "nombre": "Estrategia realizada",
+     "expr": "Realizada = Deliberada + Emergente",
+     "nota": "Emergente: patrones que surgen de acciones y aprendizaje, sin plan previo"
+    },
+    {
+     "nombre": "Las 5 P de la estrategia",
+     "expr": "Plan · Pauta (ploy) · Patrón · Posición · Perspectiva",
+     "nota": "Estrategia como plan, maniobra, patrón de conducta, ubicación en el mercado y forma de ver el mundo"
+    }
+   ],
+   "narracion": [
+    "Para Mintzberg, la estrategia pretendida es la deliberada más la no realizada: lo que se planeó y parte no se ejecuta. La estrategia realizada es la deliberada más la emergente, que son patrones que surgen de acciones y aprendizaje, sin plan previo. Además propone las cinco P de la estrategia: plan, pauta o maniobra, patrón, posición y perspectiva."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo numérico: 10 iniciativas planificadas",
+   "columnas": [
+    "Concepto",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Pretendidas",
+     "10 iniciativas",
+     "10"
+    ],
+    [
+     "Deliberadas ejecutadas",
+     "6 de 10",
+     "6"
+    ],
+    [
+     "No realizadas",
+     "10 − 6",
+     "4"
+    ],
+    [
+     "Emergentes (surgieron sin plan)",
+     "3 nuevas",
+     "3"
+    ],
+    [
+     "Realizada y % deliberado",
+     "6 + 3 = 9 · 6 / 9",
+     "9 · ≈ 67 %"
+    ]
+   ],
+   "nota": "Un tercio de lo realizado fue emergente: la adaptación completó el plan",
+   "narracion": [
+    "Si se planificaron diez iniciativas y seis se ejecutaron, esas son las deliberadas; cuatro quedaron sin realizar. Surgieron además tres iniciativas nuevas, sin plan previo: las emergentes. La estrategia realizada suma seis más tres, nueve iniciativas, de las cuales seis entre nueve, cerca de sesenta y siete por ciento, fueron deliberadas. Un tercio de lo realizado fue emergente: la adaptación completó el plan."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Niveles de estrategia (up-to-down)",
+   "columnas": [
+    "Nivel",
+    "Pregunta que responde",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "Corporativa",
+     "¿En qué negocios competir?",
+     "Diversificar, adquirir, salir"
+    ],
+    [
+     "De negocio",
+     "¿Cómo competir en cada negocio?",
+     "Liderazgo en costos, diferenciación"
+    ],
+    [
+     "Funcional",
+     "¿Cómo apoyar la estrategia de negocio?",
+     "Marketing, operaciones, finanzas, TI"
+    ]
+   ],
+   "nota": "La estrategia desciende por niveles y cada uno debe estar alineado con el superior",
+   "narracion": [
+    "La estrategia se despliega por niveles, de arriba hacia abajo. La corporativa responde en qué negocios competir, por ejemplo diversificar, adquirir o salir. La de negocio responde cómo competir en cada negocio: con liderazgo en costos o diferenciación. Y la funcional responde cómo apoyar la estrategia de negocio desde marketing, operaciones, finanzas o tecnología. Cada nivel debe estar alineado con el superior."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La escuela clásica de la planeación estratégica se caracteriza por:",
+   "opciones": [
+    "Ser totalmente emergente",
+    "Rechazar el análisis del entorno",
+    "Planificación formal, deliberada y de arriba hacia abajo",
+    "Funcionar solo en empresas pequeñas"
+   ],
+   "correcta": "c",
+   "explicacion": "Plan formal, top-down y a largo plazo.",
+   "explicacion_voz": "Plan formal, top-down y a largo plazo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Según Mintzberg, una estrategia emergente es la que:",
+   "opciones": [
+    "Surge de acciones y aprendizaje sin un plan previo",
+    "Se planeó y se ejecutó tal cual",
+    "Define la misión",
+    "Solo existe en el nivel corporativo"
+   ],
+   "correcta": "a",
+   "explicacion": "Patrones que se forman en la práctica.",
+   "explicacion_voz": "Patrones que se forman en la práctica."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El nivel de estrategia que define cómo competir en cada negocio es:",
+   "opciones": [
+    "Corporativa",
+    "Funcional",
+    "Operativa",
+    "De negocio"
+   ],
+   "correcta": "d",
+   "explicacion": "La estrategia de negocio elige cómo competir: costos o diferenciación.",
+   "explicacion_voz": "La estrategia de negocio elige cómo competir: costos o diferenciación."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa planificó 12 iniciativas; ejecutó 9 y abandonó 3. Durante el año surgieron 4 iniciativas nuevas sin plan previo que sí se implementaron. Calcula la estrategia realizada y el % deliberado. Luego clasifica: (a) 'abrir una nueva línea de negocio' y (b) 'bajar costos de logística'.",
+   "narracion_enunciado": "Una empresa planificó doce iniciativas; ejecutó nueve y abandonó tres. Durante el año surgieron cuatro iniciativas nuevas sin plan previo que sí se implementaron. Calcula la estrategia realizada y el porcentaje deliberado. Luego clasifica abrir una nueva línea de negocio y bajar costos de logística.",
+   "solucion": [
+    "**Deliberadas** ejecutadas = 9 · **No realizadas** = 3 (9 + 3 = 12 ✓)",
+    "**Emergentes** = 4",
+    "**Realizada** = 9 + 4 = **13** iniciativas",
+    "**% deliberado** = 9 / 13 ≈ **69 %** · % emergente ≈ 31 %",
+    "(a) nueva línea de negocio: **corporativa** · (b) costos de logística: **funcional** (apoya la estrategia de negocio)"
+   ],
+   "narracion_solucion": [
+    "Las deliberadas ejecutadas son nueve y las no realizadas, tres, que suman las doce planificadas. Las emergentes son cuatro. La estrategia realizada es nueve más cuatro: trece iniciativas. El porcentaje deliberado es nueve entre trece, cerca de sesenta y nueve por ciento, y el emergente, cerca de treinta y uno. Abrir una nueva línea de negocio es una decisión corporativa, y bajar costos de logística es una decisión funcional, que apoya la estrategia de negocio."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Origen **militar**: strategos, **Sun Tzu**, **Clausewitz**",
+    "**Clásica**: plan formal, top-down · **Moderna**: adaptativa, emergente",
+    "**Realizada = Deliberada + Emergente** (Mintzberg)",
+    "Las **5 P**: plan, pauta, patrón, posición, perspectiva",
+    "Niveles: **corporativa → de negocio → funcional**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la estrategia tiene origen militar, con strategos, Sun Tzu y Clausewitz. La escuela clásica es planificación formal de arriba hacia abajo, y la moderna es adaptativa y emergente. Para Mintzberg, la estrategia realizada es la deliberada más la emergente. Las cinco P son plan, pauta, patrón, posición y perspectiva. Y los niveles son corporativa, de negocio y funcional."
+   ]
+  }
+ ]
+}

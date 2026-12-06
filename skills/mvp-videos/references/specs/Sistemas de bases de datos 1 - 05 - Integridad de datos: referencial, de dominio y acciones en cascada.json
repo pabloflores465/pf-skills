@@ -1,0 +1,132 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Integridad de datos: referencial, de dominio y acciones en cascada",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "==Integridad== de datos: referencial, de dominio y cascada",
+      "subtitulo": "Qué pasa con los hijos cuando se borra el padre · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: integridad de datos. Veremos los tipos de integridad y qué pasa con los registros hijos cuando se borra o se cambia el padre. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Tres tipos de integridad",
+      "columnas": ["Tipo", "Qué garantiza", "Mecanismo"],
+      "filas": [
+        ["De entidad", "Cada fila es única e identificable", "PRIMARY KEY: única y no nula"],
+        ["Referencial", "Toda FK apunta a una PK que existe, o es NULL", "FOREIGN KEY ... REFERENCES"],
+        ["De dominio", "Cada columna solo acepta valores válidos", "Tipo de dato, NOT NULL, CHECK, DEFAULT"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "La integridad de datos tiene tres tipos. La de entidad garantiza que cada fila sea única e identificable, y se logra con la llave primaria, que es única y no nula.",
+        "La referencial garantiza que toda llave foránea apunte a una llave primaria que existe, o sea nula. Y la de dominio garantiza que cada columna solo acepte valores válidos, con el tipo de dato, not null, check y default."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Integridad referencial: llave foránea con acciones",
+      "codigo": "CREATE TABLE factura (\n  id_factura INT PRIMARY KEY,\n  id_cliente INT,\n  total      DECIMAL(10,2) CHECK (total >= 0),\n  FOREIGN KEY (id_cliente)\n    REFERENCES cliente (id_cliente)\n    ON DELETE RESTRICT\n    ON UPDATE CASCADE\n);",
+      "nota": "**ON DELETE** y **ON UPDATE** definen qué hace el DBMS con los hijos cuando el padre se borra o cambia su llave.",
+      "narracion": [
+        "En la tabla factura, la llave foránea apunta a cliente. Fíjate en las dos cláusulas finales: on delete y on update.",
+        "Definen qué hace el motor con las facturas, que son los hijos, cuando el cliente, que es el padre, se borra o cambia su llave. Aquí, borrar el cliente se rechaza, y cambiar su llave se propaga a las facturas."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Acciones al borrar el padre",
+      "columnas": ["Acción", "Qué pasa con los hijos", "Úsala cuando"],
+      "filas": [
+        ["RESTRICT / NO ACTION", "Rechaza el borrado si hay hijos", "El historial no se puede perder"],
+        ["CASCADE", "Borra también a los hijos", "Los hijos no tienen sentido sin el padre"],
+        ["SET NULL", "Deja la FK en NULL", "Los hijos se conservan; la FK acepta NULL"],
+        ["SET DEFAULT", "Pone el valor por defecto", "InnoDB no lo soporta"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Restrict o no action rechaza el borrado del padre si todavía tiene hijos. Se usa cuando el historial no se puede perder. Cascade borra también a los hijos, y se usa cuando los hijos no tienen sentido sin el padre.",
+        "Set null deja la llave foránea en nulo, así los hijos se conservan, pero la columna debe aceptar nulos. Y set default pone un valor por defecto, aunque InnoDB, el motor de MySQL, no lo soporta."
+      ]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Ejemplo: borrar un cliente que tiene 3 facturas",
+      "pasos": [
+        {"titulo": "RESTRICT", "texto": "el DELETE falla: el cliente tiene facturas"},
+        {"titulo": "CASCADE", "texto": "se borra el cliente y también sus 3 facturas"},
+        {"titulo": "SET NULL", "texto": "se borra el cliente; las 3 facturas quedan con id_cliente en NULL"}
+      ],
+      "narracion": [
+        "Veamos el caso típico: borrar un cliente que tiene tres facturas. Con restrict, el borrado falla.",
+        "Con cascade, se borra el cliente y también sus tres facturas.",
+        "Y con set null, se borra el cliente, y las facturas quedan sin cliente asignado, con la llave foránea en nulo."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Integridad de dominio y constraints",
+      "a": {"tag": "Dominio", "titulo": "El conjunto de valores válidos", "texto": "Por ejemplo, una edad entre 18 y 120, o un estado que solo puede ser ACTIVO o INACTIVO."},
+      "b": {"tag": "Constraint", "color": "verde", "titulo": "El mecanismo que lo impone", "texto": "CHECK, NOT NULL, DEFAULT y el tipo de dato son restricciones que el DBMS hace cumplir."},
+      "pie": "En MySQL las llaves foráneas solo se aplican con el motor InnoDB: MyISAM las ignora.",
+      "narracion": [
+        "El dominio es el conjunto de valores válidos de una columna, por ejemplo, una edad entre dieciocho y ciento veinte. Los constraints son el mecanismo con el que el motor impone ese dominio: check, not null, default y el tipo de dato.",
+        "Un detalle importante: en MySQL las llaves foráneas solo se aplican con el motor InnoDB. El motor MyISAM las ignora."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se debe impedir que se borre un cliente que ya tiene facturas emitidas. ¿Qué acción ON DELETE usa?",
+      "pregunta_voz": "Se debe impedir que se borre un cliente que ya tiene facturas emitidas. ¿Qué acción on delete usa?",
+      "opciones": ["CASCADE", "SET NULL", "RESTRICT", "SET DEFAULT"],
+      "correcta": "c",
+      "explicacion": "RESTRICT rechaza el borrado del padre mientras tenga hijos.",
+      "explicacion_voz": "Restrict rechaza el borrado del padre mientras tenga hijos. Cascade borraría las facturas, y set null las dejaría sin cliente."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Al borrar un pedido deben desaparecer automáticamente sus renglones de detalle. ¿Qué configura?",
+      "opciones": ["ON DELETE CASCADE en la FK del detalle hacia el pedido", "ON DELETE RESTRICT en la FK del detalle", "ON DELETE SET NULL en la FK del detalle", "Un índice sobre la tabla de pedidos"],
+      "opciones_voz": "a: on delete cascade en la llave foránea del detalle hacia el pedido. b: on delete restrict en la llave foránea del detalle. c: on delete set null en la llave foránea del detalle. d: un índice sobre la tabla de pedidos.",
+      "correcta": "a",
+      "explicacion": "CASCADE propaga el borrado del padre a los hijos.",
+      "explicacion_voz": "Cascade propaga el borrado del padre a todos sus hijos. Restrict lo impediría, set null dejaría renglones huérfanos, y un índice solo acelera búsquedas."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En MySQL se declara una FK, pero se pueden borrar padres que tienen hijos. ¿Cuál es la causa más probable?",
+      "pregunta_voz": "En MySQL se declara una llave foránea, pero se pueden borrar padres que tienen hijos. ¿Cuál es la causa más probable?",
+      "opciones": ["CASCADE es la acción por defecto", "Falta un índice hash en la FK", "La PK del padre no es única", "La tabla usa MyISAM, que ignora las FK"],
+      "opciones_voz": "a: cascade es la acción por defecto. b: falta un índice hash en la llave foránea. c: la llave primaria del padre no es única. d: la tabla usa My I S A M, que ignora las llaves foráneas.",
+      "correcta": "d",
+      "explicacion": "Solo InnoDB aplica las llaves foráneas; MyISAM las ignora.",
+      "explicacion_voz": "Solo el motor InnoDB aplica las llaves foráneas. MyISAM acepta la sintaxis, pero las ignora, así que no protege la integridad referencial."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una biblioteca tiene socios, libros, ejemplares, préstamos y bibliotecarios. No se puede borrar un socio con préstamos; al quitar un libro se borran sus ejemplares; si se elimina un bibliotecario, sus préstamos se conservan sin asignar. ==Defina las acciones ON DELETE y el dominio del estado del préstamo.==",
+      "narracion_enunciado": "Caso aplicado. Una biblioteca tiene socios, libros, ejemplares, préstamos y bibliotecarios. No se puede borrar un socio con préstamos. Al quitar un libro, se borran sus ejemplares. Y si se elimina un bibliotecario, sus préstamos se conservan sin asignar. Define las acciones on delete y el dominio del estado del préstamo.",
+      "solucion": [
+        "**Préstamo → Socio:** ON DELETE **RESTRICT**: no se pierde el historial",
+        "**Ejemplar → Libro:** ON DELETE **CASCADE**: sin libro no hay ejemplares",
+        "**Préstamo → Bibliotecario:** ON DELETE **SET NULL** (la columna acepta NULL)",
+        "Dominio: `estado VARCHAR(10) CHECK (estado IN ('ACTIVO','DEVUELTO'))`",
+        "Todas las tablas con motor **InnoDB**, para que las FK se apliquen"
+      ],
+      "narracion_solucion": "Propuesta. Préstamo hacia socio lleva on delete restrict, porque no se debe perder el historial. Ejemplar hacia libro lleva on delete cascade, porque sin libro no hay ejemplares. Préstamo hacia bibliotecario lleva on delete set null, y esa columna debe aceptar nulos. Para el estado del préstamo se usa un check que solo permita activo o devuelto, con valor por defecto activo. Y todas las tablas deben usar el motor InnoDB, para que las llaves foráneas realmente se apliquen."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "Integridad: **de entidad** (PK) · **referencial** (FK) · **de dominio** (CHECK, tipo)",
+        "**RESTRICT** impide borrar · **CASCADE** borra hijos · **SET NULL** los deja huérfanos",
+        "**SET DEFAULT** no lo soporta InnoDB",
+        "Dominio = valores válidos; **constraint** = mecanismo que lo impone",
+        "En MySQL las FK solo funcionan con **InnoDB**"
+      ],
+      "narracion": ["Para llevar al examen: hay integridad de entidad, referencial y de dominio. Restrict impide borrar al padre, cascade borra los hijos, y set null los deja sin padre. Set default no lo soporta InnoDB. El dominio son los valores válidos, y el constraint es el mecanismo que los impone. Y en MySQL, las llaves foráneas solo funcionan con InnoDB. ¡Éxito en tu privado!"]
+    }
+  ]
+}

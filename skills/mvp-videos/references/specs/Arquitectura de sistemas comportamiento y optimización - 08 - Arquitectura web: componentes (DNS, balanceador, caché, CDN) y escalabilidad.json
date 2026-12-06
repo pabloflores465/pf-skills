@@ -1,0 +1,207 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Arquitectura web: componentes (DNS, balanceador, caché, CDN) y escalabilidad",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Arquitectura ==web== y escalabilidad",
+   "subtitulo": "DNS · balanceador · servidores · caché · colas · búsqueda · datos · CDN",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema ocho: arquitectura web. Veremos sus componentes: D N S, balanceador de carga, servidores, caché, colas de trabajo, búsqueda, datos, almacenamiento en la nube y C D N, además de la escalabilidad. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Ruta de una petición web",
+   "nodos": [
+    {
+     "titulo": "DNS",
+     "texto": "nombre de dominio a dirección IP"
+    },
+    {
+     "titulo": "Balanceador de carga",
+     "texto": "reparte entre servidores"
+    },
+    {
+     "titulo": "Servidores de aplicación",
+     "texto": "lógica de negocio"
+    },
+    {
+     "titulo": "BD, caché y servicios",
+     "texto": "datos y apoyo"
+    }
+   ],
+   "pie": "El **CDN** sirve los activos estáticos desde servidores **perimetrales** cercanos al usuario.",
+   "narracion": [
+    "Así viaja una petición. El D N S traduce el nombre de dominio a una dirección I P. El balanceador de carga reparte las solicitudes entre los servidores de aplicación, que ejecutan la lógica de negocio y se apoyan en bases de datos, caché y servicios. El C D N sirve los activos estáticos desde servidores perimetrales cercanos al usuario."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Escalado horizontal y vertical",
+   "a": {
+    "tag": "Horizontal",
+    "color": "verde",
+    "items": [
+     "Se **agregan más máquinas** al grupo",
+     "**Tolerante a fallas**",
+     "Permite **planificar interrupciones**",
+     "Es lo que se **prefiere** en la web"
+    ]
+   },
+   "b": {
+    "tag": "Vertical",
+    "color": "rojo",
+    "items": [
+     "Se agrega **más potencia** a una máquina (CPU, RAM, disco)",
+     "Tiene un **límite**",
+     "Punto único de falla"
+    ]
+   },
+   "pie": "El **balanceador de carga** reparte las solicitudes para que ningún servidor se sobrecargue.",
+   "narracion": [
+    "Hay dos formas de escalar. La horizontal agrega más máquinas; es tolerante a fallas y permite planificar interrupciones, por eso es la preferida en la web. La vertical agrega más potencia a una máquina, pero tiene un límite.",
+    "El balanceador de carga hace posible el escalado horizontal, repartiendo las solicitudes para que ningún servidor se sobrecargue."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Componentes de la arquitectura web (1 de 2)",
+   "columnas": [
+    "Componente",
+    "Función"
+   ],
+   "filas": [
+    [
+     "DNS",
+     "Búsqueda clave-valor: dominio a dirección IP"
+    ],
+    [
+     "Balanceador de carga",
+     "Enruta solicitudes y evita sobrecargar servidores"
+    ],
+    [
+     "Servidores de aplicación",
+     "Ejecutan la lógica de negocio y responden al usuario"
+    ],
+    [
+     "Servidores de BD",
+     "Definen, insertan, consultan, actualizan y eliminan datos"
+    ],
+    [
+     "Servicio de caché",
+     "Almacén clave-valor para resultados costosos: respuesta más rápida"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "El D N S es una búsqueda clave valor de dominio a dirección I P. El balanceador enruta solicitudes y evita sobrecargar servidores. Los servidores de aplicación ejecutan la lógica de negocio. Los servidores de base de datos almacenan y consultan los datos. Y el servicio de caché guarda resultados costosos de calcular para devolverlos más rápido."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Componentes de la arquitectura web (2 de 2)",
+   "columnas": [
+    "Componente",
+    "Función"
+   ],
+   "filas": [
+    [
+     "Colas de trabajo y servidores",
+     "Trabajo **asíncrono** en segundo plano: una cola de trabajos y servidores que los ejecutan"
+    ],
+    [
+     "Búsqueda full-text",
+     "Usa un **índice invertido** (ElasticSearch, Solr, Algolia)"
+    ],
+    [
+     "Servicios",
+     "Aplicaciones separadas: autenticación, pagos, conversión de datos"
+    ],
+    [
+     "Datos",
+     "Tubería: **firehose**, **warehouse** y almacenamiento transformado"
+    ],
+    [
+     "Almacenamiento en la nube",
+     "Guardar y compartir archivos por API REST sobre HTTP (Amazon S3)"
+    ],
+    [
+     "CDN",
+     "Activos estáticos servidos desde servidores **perimetrales**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Las colas de trabajo ejecutan tareas asíncronas en segundo plano. La búsqueda full text usa un índice invertido, con herramientas como ElasticSearch. Los servicios son aplicaciones separadas, como autenticación y pagos. La tubería de datos tiene firehose, warehouse y almacenamiento transformado. El almacenamiento en la nube, como Amazon S3, guarda archivos con una A P I REST. Y el C D N sirve activos estáticos desde servidores perimetrales."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Por qué en la web se prefiere el escalado horizontal?",
+   "opciones": [
+    "Porque no necesita balanceador",
+    "Porque tiene límite de crecimiento",
+    "Porque da tolerancia a fallas y no tiene el límite del vertical",
+    "Porque usa una sola máquina más potente"
+   ],
+   "correcta": "c",
+   "explicacion": "Agregar máquinas da tolerancia a fallas y evita el límite del escalado vertical.",
+   "explicacion_voz": "Agregar máquinas da tolerancia a fallas y evita el límite del escalado vertical."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué componente reduce la latencia sirviendo imágenes y CSS desde servidores cercanos al usuario?",
+   "opciones": [
+    "CDN",
+    "DNS",
+    "Cola de trabajos",
+    "Índice invertido"
+   ],
+   "correcta": "a",
+   "explicacion": "El CDN distribuye activos estáticos en servidores perimetrales.",
+   "explicacion_voz": "El C D N distribuye los activos estáticos en servidores perimetrales cercanos al usuario."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Enviar correos y generar reportes en segundo plano, sin bloquear la respuesta al usuario, se resuelve con:",
+   "opciones": [
+    "Servicio de caché",
+    "Balanceador de carga",
+    "Servidor DNS",
+    "Cola de trabajos y servidores de trabajo"
+   ],
+   "correcta": "d",
+   "explicacion": "La cola de trabajos ejecuta tareas asíncronas con servidores de trabajo.",
+   "explicacion_voz": "La cola de trabajos permite ejecutar tareas asíncronas con servidores de trabajo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una tienda en línea sufre lentitud en Black Friday. (1) ¿Cómo repartir el tráfico? (2) ¿Cómo evitar consultar la BD en cada visita al catálogo? (3) ¿Cómo acelerar fotos y CSS para usuarios lejanos? (4) ¿Dónde procesar el envío de correos de confirmación? ==Proponga componentes.==",
+   "narracion_enunciado": "Caso aplicado. Una tienda en línea sufre lentitud en Black Friday. Uno: cómo repartir el tráfico. Dos: cómo evitar consultar la base de datos en cada visita al catálogo. Tres: cómo acelerar fotos y C S S para usuarios lejanos. Cuatro: dónde procesar el envío de correos de confirmación. Propón componentes.",
+   "solucion": [
+    "(1) **Balanceador de carga** + escalado **horizontal** de servidores de aplicación",
+    "(2) **Servicio de caché** para el catálogo y resultados costosos",
+    "(3) **CDN** con servidores perimetrales para activos estáticos",
+    "(4) **Cola de trabajos** con servidores de trabajo (asíncrono)",
+    "Bonus: **búsqueda full-text** separada para el catálogo"
+   ],
+   "narracion_solucion": "Propuesta. Uno: un balanceador de carga con escalado horizontal de los servidores de aplicación. Dos: un servicio de caché para el catálogo. Tres: un C D N con servidores perimetrales para los activos estáticos. Cuatro: una cola de trabajos con servidores de trabajo, de forma asíncrona. Y como extra, un servicio de búsqueda full text separado para el catálogo."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Ruta:** DNS → balanceador → servidores de aplicación → BD, caché, servicios",
+    "**Escalado horizontal** preferido: tolerante a fallas, sin límite del vertical",
+    "**Caché** acelera; **cola de trabajos** hace lo asíncrono",
+    "**Full-text:** índice invertido; **datos:** firehose, warehouse",
+    "**CDN:** activos estáticos desde servidores perimetrales"
+   ],
+   "narracion": [
+    "Para llevar al examen. La ruta: D N S, balanceador, servidores de aplicación, y base de datos, caché y servicios. El escalado horizontal es el preferido, porque es tolerante a fallas. La caché acelera y la cola de trabajos hace lo asíncrono. La búsqueda full text usa índice invertido, y la tubería de datos tiene firehose y warehouse. Y el C D N sirve activos estáticos desde servidores perimetrales."
+   ]
+  }
+ ]
+}

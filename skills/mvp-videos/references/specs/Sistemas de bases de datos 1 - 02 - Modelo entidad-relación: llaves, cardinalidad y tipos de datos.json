@@ -1,0 +1,161 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Modelo entidad-relación, llaves, cardinalidad y tipos de datos",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "Modelo ==entidad-relación==: llaves, cardinalidad y tipos de datos",
+      "subtitulo": "Cómo se diseña una base de datos antes de crearla · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: el modelo entidad relación. Veremos sus elementos, los tipos de llaves, la cardinalidad y los tipos de datos. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Elementos del diagrama entidad-relación",
+      "nodos": [
+        {"titulo": "Entidad", "texto": "cuadro con su nombre y sus atributos adentro"},
+        {"titulo": "Relación", "texto": "rombo, con la cardinalidad en los extremos"},
+        {"titulo": "Entidad", "texto": "llaves foráneas marcadas con asterisco (*)"}
+      ],
+      "pie": "Ejemplo de clase: inventario de venta de repuestos de vehículos.",
+      "narracion": [
+        "El diagrama entidad relación es el plano de la base de datos. Cada entidad se dibuja como un cuadro con su nombre, y sus atributos van dentro del cuadro.",
+        "Las relaciones se dibujan con un rombo, y en los extremos se indica la cardinalidad.",
+        "En la notación de clase, las llaves foráneas se marcan con un asterisco. El ejemplo que vimos fue un inventario de venta de repuestos de vehículos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Tipos de llaves",
+      "columnas": ["Llave", "Qué es", "Ejemplo"],
+      "filas": [
+        ["Primaria (PK)", "Única y no nula; identifica la fila", "id_estudiante"],
+        ["Foránea (FK)", "Apunta a la PK de otra tabla", "Mascota.id_cliente"],
+        ["Simple", "Un solo campo", "id_curso"],
+        ["Compuesta", "Varios campos juntos", "id_estudiante + id_curso"],
+        ["Candidata", "Posible PK; las demás se vuelven únicas", "DPI, correo"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Las llaves identifican y conectan. La llave primaria es única y no nula, e identifica cada fila. La llave foránea apunta a la llave primaria de otra tabla, y eso permite la integridad referencial.",
+        "Una llave puede ser simple, con un solo campo, o compuesta, con varios campos juntos. Y una llave candidata es cualquier campo que podría ser la primaria; la que no se elige queda como única."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Cardinalidad",
+      "columnas": ["Cardinalidad", "Ejemplo", "En tablas"],
+      "filas": [
+        ["Uno a uno (1:1)", "Persona y DPI", "FK única en una tabla"],
+        ["Uno a muchos (1:N)", "Cliente y mascotas", "FK en el lado muchos"],
+        ["Muchos a uno (N:1)", "Mascotas y cliente", "Lo mismo, leído al revés"],
+        ["Muchos a muchos (N:M)", "Estudiante y curso", "Tabla intermedia"],
+        ["Mínima cero", "Cliente sin pedidos", "Participación opcional"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "La cardinalidad dice cuántos registros de un lado se relacionan con cuántos del otro. Puede ser uno a uno, uno a muchos, muchos a uno, o muchos a muchos.",
+        "En uno a muchos, la llave foránea va en el lado de muchos. En muchos a muchos, no se puede con una sola llave: se necesita una tabla intermedia. Y la cardinalidad cero significa que la participación es opcional, por ejemplo, un cliente que todavía no tiene pedidos."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Muchos a muchos se resuelve con una tabla intermedia",
+      "nodos": [
+        {"titulo": "Estudiante", "texto": "PK id_estudiante"},
+        {"titulo": "Inscripción", "texto": "id_estudiante*, id_curso*, período, nota"},
+        {"titulo": "Curso", "texto": "PK id_curso"}
+      ],
+      "pie": "Dos relaciones uno a muchos; la llave primaria de la tabla intermedia suele ser compuesta.",
+      "narracion": [
+        "Un estudiante se inscribe en muchos cursos, y un curso tiene muchos estudiantes. Eso es muchos a muchos.",
+        "Se resuelve con una tabla intermedia, aquí llamada inscripción, que lleva una llave foránea hacia estudiante y otra hacia curso, además de datos propios como el período y la nota. Así quedan dos relaciones uno a muchos, y la llave primaria de la tabla intermedia suele ser compuesta."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Tipos de datos en MySQL",
+      "columnas": ["Tipo", "Úsalo para", "Ojo"],
+      "filas": [
+        ["VARCHAR(n)", "Texto variable, como nombres", "CHAR es longitud fija"],
+        ["INT / BIGINT", "Enteros e identificadores", "El más pequeño que alcance"],
+        ["DECIMAL(p,s)", "Dinero y valores exactos", "No usar FLOAT"],
+        ["DATE / DATETIME", "Fechas y fecha con hora", "DATETIME incluye la hora"],
+        ["BOOLEAN", "Verdadero o falso", "En MySQL es TINYINT(1)"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Cada atributo necesita un tipo de dato. Varchar sirve para texto variable, como nombres, mientras que char tiene longitud fija. Int y big int son para enteros e identificadores, y conviene el más pequeño que alcance.",
+        "Para dinero se usa decimal, porque guarda valores exactos; float no es recomendable porque redondea. Date guarda fechas, datetime guarda fecha con hora, y boolean guarda verdadero o falso."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Redundancia de datos y anomalías",
+      "columnas": ["Anomalía", "Ejemplo con el proveedor repetido en cada fila"],
+      "filas": [
+        ["De inserción", "No puedo registrar un proveedor si aún no vende ningún repuesto"],
+        ["De actualización", "Cambiar su teléfono obliga a editar cientos de filas"],
+        ["De borrado", "Al borrar su último repuesto pierdo los datos del proveedor"]
+      ],
+      "revelar_filas": true,
+      "nota": "Se resuelve separando en tablas y relacionándolas con llaves.",
+      "narracion": [
+        "Cuando los mismos datos se repiten en muchas filas, aparecen anomalías. La anomalía de inserción impide registrar un dato sin otro. La de actualización obliga a corregir el mismo dato en muchos lugares. Y la de borrado hace perder información al eliminar una fila.",
+        "La solución es separar los datos en tablas y relacionarlas con llaves."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un estudiante se inscribe en muchos cursos y un curso tiene muchos estudiantes. ¿Cómo se implementa?",
+      "opciones": ["Una llave foránea de curso dentro de la tabla Estudiante", "Una columna con la lista de cursos separada por comas", "Tabla intermedia Inscripción con llaves foráneas a Estudiante y a Curso", "Una sola tabla sin llaves"],
+      "correcta": "c",
+      "explicacion": "Muchos a muchos se resuelve con una tabla intermedia con dos llaves foráneas.",
+      "explicacion_voz": "Una relación muchos a muchos se resuelve con una tabla intermedia que tenga una llave foránea hacia cada tabla. Una lista separada por comas ni siquiera cumple la primera forma normal."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Para guardar el precio de un repuesto con centavos, sin perder exactitud, ¿qué tipo usa?",
+      "opciones": ["DECIMAL(10,2)", "FLOAT", "VARCHAR(10)", "DATETIME"],
+      "opciones_voz": "a: decimal, diez coma dos. b: float. c: varchar diez. d: datetime.",
+      "correcta": "a",
+      "explicacion": "Dinero = DECIMAL: valores exactos. FLOAT redondea.",
+      "explicacion_voz": "Para dinero se usa decimal, porque guarda valores exactos. Float es aproximado y puede redondear. Varchar es texto y datetime es fecha."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un estudiante puede llevar el mismo curso en períodos distintos, pero no dos veces en el mismo período. ¿Qué llave primaria conviene en Inscripción?",
+      "pregunta_voz": "Un estudiante puede llevar el mismo curso en períodos distintos, pero no dos veces en el mismo período. ¿Qué llave primaria conviene en la tabla inscripción?",
+      "opciones": ["Solo el id del estudiante", "Solo el id del curso", "Solo la nota", "Compuesta: estudiante, curso y período"],
+      "opciones_voz": "a: solo el identificador del estudiante. b: solo el identificador del curso. c: solo la nota. d: compuesta por estudiante, curso y período.",
+      "correcta": "d",
+      "explicacion": "La combinación estudiante + curso + período es única y no se repite.",
+      "explicacion_voz": "La combinación de estudiante, curso y período identifica cada inscripción y no se puede repetir. Cualquiera de los campos por separado se repetiría."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Un taller guarda repuestos y proveedores en una sola hoja: cada fila repite el nombre, teléfono y dirección del proveedor. Un proveedor surte muchos repuestos y un repuesto puede venir de varios proveedores. ==Rediseñe con un diagrama entidad-relación.==",
+      "narracion_enunciado": "Caso aplicado. Un taller guarda repuestos y proveedores en una sola hoja, y cada fila repite el nombre, el teléfono y la dirección del proveedor. Un proveedor surte muchos repuestos, y un repuesto puede venir de varios proveedores. Rediseña con un diagrama entidad relación.",
+      "solucion": [
+        "Entidades **Repuesto** y **Proveedor**, cada una con su llave primaria",
+        "Relación **muchos a muchos** → tabla intermedia **Suministro**",
+        "Suministro lleva id_repuesto* e id_proveedor* (llave compuesta) y precio",
+        "Precio en **DECIMAL(10,2)**, fecha en **DATE**, teléfono en **VARCHAR**",
+        "Los datos del proveedor se guardan **una sola vez**: sin anomalías"
+      ],
+      "narracion_solucion": "Propuesta: dos entidades, repuesto y proveedor, cada una con su llave primaria. Como la relación es muchos a muchos, se crea una tabla intermedia llamada suministro, con una llave foránea hacia repuesto y otra hacia proveedor, que juntas forman la llave primaria, y además el precio de compra. El precio va en decimal, la fecha en date y el teléfono en varchar. Así los datos del proveedor se guardan una sola vez y desaparecen las anomalías de inserción, actualización y borrado."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "ER: **entidad** (cuadro) · **relación** (rombo) · FK con asterisco",
+        "**PK** única y no nula · **FK** apunta a otra PK · llave simple o compuesta",
+        "1:1 · 1:N · N:M → **tabla intermedia**; mínima cero = opcional",
+        "**DECIMAL** para dinero · VARCHAR texto · DATE/DATETIME fechas",
+        "Redundancia → anomalías de inserción, actualización y borrado"
+      ],
+      "narracion": ["Para llevar al examen: el diagrama usa cuadros para las entidades, rombos para las relaciones y asterisco para las llaves foráneas. La llave primaria es única y no nula, y puede ser compuesta. Muchos a muchos siempre se resuelve con una tabla intermedia. Para dinero, decimal. Y la redundancia causa anomalías de inserción, actualización y borrado. ¡Éxito en tu privado!"]
+    }
+  ]
+}

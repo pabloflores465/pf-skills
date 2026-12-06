@@ -1,0 +1,195 @@
+{
+ "curso": "Métricas, Modelación y Simulación de Sistemas",
+ "tema": "Simulación con Arena",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Métricas, Modelación y Simulación de Sistemas",
+   "titulo": "Simulación con ==Arena==",
+   "subtitulo": "Orientación al proceso · SIMAN · módulos básicos · ejemplo de célula productiva",
+   "narracion": [
+    "Repaso de métricas, modelación y simulación de sistemas. Tema ocho: simulación con Arena. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es Arena?",
+   "items": [
+    "Combina la **facilidad de uso** de simuladores de alto nivel con la **flexibilidad** de los lenguajes de simulación",
+    "Herramienta **orientada al proceso**: describe la experiencia de la **entidad** al fluir por el sistema",
+    "Más natural que la orientación al **evento**, que exige controlar todo",
+    "Construida sobre **SIMAN** (Simulation Modeling and Analysis): permite modificar el **código subyacente**"
+   ],
+   "narracion": [
+    "Arena combina la facilidad de uso de los simuladores de alto nivel con la flexibilidad de los lenguajes de simulación. Es una herramienta orientada al proceso: describe la experiencia de la entidad al fluir por el sistema, lo cual es más natural que la orientación al evento. Está construida sobre SIMAN, que permite modificar el código subyacente."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Construcción de modelos en Arena",
+   "a": {
+    "tag": "Dos tipos de módulos",
+    "color": "verde",
+    "items": [
+     "**Diagrama de flujo:** formas conectadas que describen la **lógica del proceso**, con animación",
+     "**Datos:** información del modelo, parámetros editables en **hoja de cálculo**"
+    ]
+   },
+   "b": {
+    "tag": "Barra de proyectos",
+    "items": [
+     "**Basic Process:** módulos básicos",
+     "**Reports:** resultados de la simulación",
+     "**Navigate:** vistas y submodelos",
+     "Otros: Advanced Process, Advanced Transfer, Blocks and Elements"
+    ]
+   },
+   "narracion": [
+    "En Arena hay dos tipos de módulos: de diagrama de flujo, formas conectadas que describen la lógica del proceso, y de datos, con la información del modelo, editable en una hoja de cálculo.",
+    "La barra de proyectos tiene el panel Basic Process, con los módulos básicos; Reports, con los resultados; y Navigate, para vistas y submodelos. Hay otros paneles, como Advanced Process, Advanced Transfer y Blocks and Elements."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Entidades",
+   "items": [
+    "Personas u objetos, **reales o imaginarios**, que son **producidos o atendidos**",
+    "Su movimiento por el sistema **cambia el estado**",
+    "Son **dinámicas**: se **crean**, circulan y **salen**",
+    "Tienen **atributos** (tiempo de llegada, prioridad, color…) que las diferencian"
+   ],
+   "narracion": [
+    "Las entidades son personas u objetos, reales o imaginarios, que están siendo producidos o atendidos. Su movimiento por el sistema cambia el estado. Son dinámicas: se crean, circulan y salen. Y tienen atributos, como el tiempo de llegada, la prioridad o el color, que las diferencian."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Módulos básicos del panel Basic Process",
+   "columnas": [
+    "Módulo",
+    "Función"
+   ],
+   "filas": [
+    [
+     "**Create**",
+     "**Punto de partida**: crea entidades según un **tiempo entre llegadas**"
+    ],
+    [
+     "**Process**",
+     "**Procesamiento** principal; captura y libera **recursos**; asigna el tiempo de proceso"
+    ],
+    [
+     "**Dispose**",
+     "**Punto final**: elimina entidades, registrando estadísticas"
+    ],
+    [
+     "**Assign**",
+     "Asigna valores a **variables, atributos**, tipos de entidad"
+    ],
+    [
+     "**Decide**",
+     "**Decisiones** por condición o por **probabilidad**"
+    ],
+    [
+     "**Record**",
+     "**Recopila estadísticas** (tiempo entre salidas, costos…)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Los módulos básicos: Create, el punto de partida, crea entidades según un tiempo entre llegadas. Process, el procesamiento principal, captura y libera recursos y asigna el tiempo de proceso. Dispose, el punto final, elimina entidades registrando estadísticas. Assign asigna valores a variables y atributos. Decide toma decisiones por condición o por probabilidad. Y Record recopila estadísticas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Módulos de datos y ejemplo",
+   "a": {
+    "tag": "Módulos de datos",
+    "color": "verde",
+    "items": [
+     "**Schedule:** calendarios de recursos o de llegadas",
+     "**Failure:** fallas de recursos",
+     "**Statistics:** estadísticas adicionales y archivos de salida"
+    ]
+   },
+   "b": {
+    "tag": "Ejemplo: célula productiva",
+    "items": [
+     "Torno **NORM(3,1)** → taladro **TRIA(2;3;4,5)** con **operador** → rectificadora **NORM(3,5;1,5)** (minutos)",
+     "Llegadas de piezas: **EXPO(3,5)** minutos",
+     "Simular **50 horas**"
+    ]
+   },
+   "narracion": [
+    "Los módulos de datos incluyen Schedule, para calendarios de recursos o llegadas; Failure, para fallas de recursos; y Statistics, para estadísticas adicionales y archivos de salida.",
+    "En el ejemplo de la célula productiva: un torno con tiempo normal de media tres y desviación uno, un taladro con tiempo triangular de dos, tres y cuatro coma cinco, que necesita un operador, y una rectificadora con tiempo normal de tres coma cinco y uno coma cinco. Las piezas llegan cada exponencial de tres coma cinco minutos, y se simula durante cincuenta horas."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Arena es una herramienta de simulación orientada:",
+   "opciones": [
+    "Al evento",
+    "Al proceso",
+    "Solo al código",
+    "A la base de datos"
+   ],
+   "correcta": "b",
+   "explicacion": "Orientada al proceso: describe la experiencia de la entidad en el sistema.",
+   "explicacion_voz": "Arena es una herramienta orientada al proceso."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué módulo de Arena es el punto de partida de las entidades?",
+   "opciones": [
+    "Dispose",
+    "Create",
+    "Decide",
+    "Record"
+   ],
+   "correcta": "b",
+   "explicacion": "Create crea entidades y es el punto de partida.",
+   "explicacion_voz": "Create crea las entidades y es el punto de partida del modelo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para decidir que el 30 % de las piezas vaya a reproceso se usa el módulo:",
+   "opciones": [
+    "Decide",
+    "Assign",
+    "Dispose",
+    "Create"
+   ],
+   "correcta": "a",
+   "explicacion": "Decide: decisiones por condición o por probabilidad.",
+   "explicacion_voz": "Decide permite decisiones por condición o por probabilidad."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Modelan en Arena una caja de supermercado. (1) ¿Qué módulo crea a los clientes? (2) ¿Cuál representa el cobro con el cajero como recurso? (3) ¿Cómo mandar el 20 % de clientes a una caja rápida? (4) ¿Qué módulo da por terminado al cliente? (5) ¿Para qué sirve Record? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Modelan en Arena una caja de supermercado. Uno: qué módulo crea a los clientes. Dos: cuál representa el cobro con el cajero como recurso. Tres: cómo mandar el veinte por ciento de clientes a una caja rápida. Cuatro: qué módulo da por terminado al cliente. Cinco: para qué sirve Record. Resuelve.",
+   "solucion": [
+    "(1) **Create**, con un tiempo entre llegadas (p. ej. EXPO)",
+    "(2) **Process**, capturando y liberando el **recurso cajero**",
+    "(3) **Decide**, por **probabilidad** (20 % / 80 %)",
+    "(4) **Dispose**: punto final de la entidad",
+    "(5) **Record** recopila **estadísticas** (tiempos, costos…)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: Create, con un tiempo entre llegadas, por ejemplo exponencial. Dos: Process, capturando y liberando el recurso cajero. Tres: Decide, por probabilidad, veinte y ochenta por ciento. Cuatro: Dispose, el punto final de la entidad. Y cinco: Record recopila estadísticas, como tiempos y costos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Arena:** orientada al **proceso**; sobre **SIMAN**",
+    "Módulos de **diagrama de flujo** y de **datos**",
+    "**Create → Process → Decide → Assign → Record → Dispose**",
+    "**Entidades** con **atributos**; **recursos** en Process",
+    "**Schedule, Failure, Statistics**"
+   ],
+   "narracion": [
+    "Para llevar al examen. Arena está orientada al proceso y se basa en SIMAN. Tiene módulos de diagrama de flujo y de datos. El flujo típico: Create, Process, Decide, Assign, Record y Dispose. Las entidades tienen atributos, y los recursos se usan en Process. Y los módulos de datos son Schedule, Failure y Statistics."
+   ]
+  }
+ ]
+}

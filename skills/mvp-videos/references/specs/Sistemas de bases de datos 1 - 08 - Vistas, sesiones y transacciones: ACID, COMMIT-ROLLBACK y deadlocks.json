@@ -1,0 +1,149 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Vistas, sesiones y transacciones: ACID, COMMIT y ROLLBACK, deadlocks",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "Vistas, ==transacciones== y deadlocks",
+      "subtitulo": "ACID · COMMIT y ROLLBACK · condiciones de Coffman · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: vistas, transacciones y deadlocks. Veremos para qué sirve una vista, las propiedades A C I D, commit y rollback, y por qué ocurre un deadlock. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Vista: una consulta guardada con nombre",
+      "codigo": "CREATE VIEW v_directorio AS\nSELECT e.emp_no, e.first_name, e.last_name, d.dept_name\nFROM employees e\nJOIN dept_emp de ON de.emp_no = e.emp_no\n AND de.to_date = '9999-01-01'\nJOIN departments d ON d.dept_no = de.dept_no;\n\nSELECT * FROM v_directorio WHERE dept_name = 'Sales';",
+      "nota": "No guarda datos: se ejecuta cada vez. Sirve para **simplificar** consultas, dar **seguridad** (ocultar columnas, como el salario) y **abstraer** el esquema.",
+      "narracion": [
+        "Una vista es una consulta almacenada con nombre, que se usa como si fuera una tabla virtual. Aquí, la vista directorio une empleados con su departamento actual.",
+        "La vista no guarda datos: ejecuta la consulta cada vez que se usa. Sirve para simplificar consultas repetidas, para dar seguridad, ocultando columnas como el salario, y para abstraer el esquema."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Transacción: una unidad lógica de trabajo",
+      "codigo": "START TRANSACTION;\n\nUPDATE cuentas SET saldo = saldo - 100 WHERE id = 1;\nUPDATE cuentas SET saldo = saldo + 100 WHERE id = 2;\n\nCOMMIT;      -- confirma todo\n-- ROLLBACK; -- deshace todo",
+      "nota": "**Todo o nada.** Cada conexión a la base es una **sesión**; sus bloqueos se liberan al terminar la transacción.",
+      "narracion": [
+        "Una transacción es una unidad lógica de trabajo. Start transaction la abre. Aquí se debita una cuenta y se acredita otra.",
+        "Commit confirma todo, y rollback deshace todo. Es todo o nada. Cada conexión a la base de datos es una sesión, y los bloqueos que toma una transacción se liberan cuando termina."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Propiedades ACID",
+      "columnas": ["Propiedad", "Significa", "Mecanismo"],
+      "filas": [
+        ["Atomicidad", "Todo o nada", "Undo / rollback"],
+        ["Consistencia", "De un estado válido a otro válido", "Restricciones: PK, FK, CHECK"],
+        ["Aislamiento", "Las transacciones concurrentes no se estorban", "Bloqueos y niveles de aislamiento"],
+        ["Durabilidad", "Lo confirmado sobrevive a una caída", "Redo log, escritura a disco"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Las propiedades A C I D son cuatro. Atomicidad: todo o nada, y se logra con el undo y el rollback. Consistencia: la base pasa de un estado válido a otro válido, respetando las restricciones.",
+        "Aislamiento: las transacciones concurrentes no se estorban entre sí, con bloqueos y niveles de aislamiento. Y durabilidad: lo confirmado sobrevive a una caída, gracias al redo log."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Deadlock: las 4 condiciones de Coffman",
+      "columnas": ["Condición", "En una base de datos"],
+      "filas": [
+        ["Exclusión mutua", "Un bloqueo exclusivo: una sola transacción a la vez"],
+        ["Retención y espera", "Retiene un bloqueo mientras espera otro"],
+        ["No apropiación", "El bloqueo no se puede quitar a la fuerza"],
+        ["Espera circular", "A espera a B y B espera a A"]
+      ],
+      "nota": "Deben cumplirse las **cuatro** a la vez para que haya deadlock.",
+      "revelar_filas": true,
+      "narracion": [
+        "Un deadlock ocurre cuando dos transacciones se esperan mutuamente y ninguna puede avanzar. Para que suceda, deben cumplirse las cuatro condiciones de Coffman.",
+        "Exclusión mutua: un bloqueo exclusivo lo tiene una sola transacción. Retención y espera: retiene un bloqueo mientras espera otro. No apropiación: el bloqueo no se puede quitar a la fuerza. Y espera circular: A espera a B, y B espera a A."
+      ]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Demo de clase: cómo se produce un deadlock",
+      "pasos": [
+        {"titulo": "Sesión 1", "texto": "actualiza la cuenta 1 y bloquea esa fila"},
+        {"titulo": "Sesión 2", "texto": "actualiza la cuenta 2 y bloquea esa fila"},
+        {"titulo": "Sesión 1", "texto": "pide la fila 2 y espera a la sesión 2"},
+        {"titulo": "Sesión 2", "texto": "pide la fila 1 y espera a la sesión 1: espera circular"},
+        {"titulo": "InnoDB", "texto": "detecta el deadlock y hace ROLLBACK a una víctima (error 1213)"}
+      ],
+      "narracion": [
+        "En la demo de clase hay una tabla de cuentas. La sesión uno actualiza la cuenta uno, y la sesión dos actualiza la cuenta dos. Cada una bloquea su fila.",
+        "Después, la sesión uno pide la fila dos y espera, y la sesión dos pide la fila uno y también espera. Es una espera circular.",
+        "InnoDB detecta el deadlock y hace rollback a una de las transacciones, la víctima, con el error mil doscientos trece."
+      ]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "Cómo prevenir deadlocks",
+      "items": [
+        "Acceder a las filas **siempre en el mismo orden**",
+        "Mantener las transacciones **cortas**",
+        "Usar **índices** adecuados: bloquean menos filas",
+        "Reintentar la transacción que fue elegida como víctima"
+      ],
+      "pie": "Romper la espera circular es la forma más práctica de evitarlos.",
+      "narracion": [
+        "Para prevenir deadlocks: accede a las filas siempre en el mismo orden, mantén las transacciones cortas, y usa índices adecuados, porque así se bloquean menos filas.",
+        "Y si de todos modos ocurre, haz que la aplicación reintente la transacción víctima. Lo más práctico es romper la espera circular."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "RR. HH. debe consultar nombre y departamento de los empleados, pero no ver los salarios. ¿Qué es lo más adecuado?",
+      "pregunta_voz": "Recursos humanos debe consultar el nombre y el departamento de los empleados, pero no ver los salarios. ¿Qué es lo más adecuado?",
+      "opciones": ["Darles acceso a todas las tablas", "Una vista con las columnas permitidas, con permiso solo sobre ella", "Duplicar las tablas para ellos", "Un trigger que oculte los salarios"],
+      "correcta": "b",
+      "explicacion": "Una vista expone solo las columnas permitidas: seguridad y abstracción.",
+      "explicacion_voz": "Una vista expone solo las columnas permitidas, y se da permiso únicamente sobre la vista. Así se logra seguridad sin duplicar datos."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una transferencia debita la cuenta A y el servidor cae antes de acreditar la B. Al reiniciar, el débito se deshizo. ¿Qué propiedad ACID se cumplió?",
+      "pregunta_voz": "Una transferencia debita la cuenta A y el servidor cae antes de acreditar la cuenta B. Al reiniciar, el débito se deshizo. ¿Qué propiedad A C I D se cumplió?",
+      "opciones": ["Atomicidad", "Durabilidad", "Aislamiento", "Consistencia"],
+      "correcta": "a",
+      "explicacion": "Atomicidad: todo o nada. Si no se completó, se deshace por completo.",
+      "explicacion_voz": "Atomicidad significa todo o nada. Como la transferencia no se completó, el débito se deshizo por completo."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "La sesión 1 tiene la fila 1 y pide la 2; la sesión 2 tiene la fila 2 y pide la 1. ¿Qué condición de Coffman es y cómo se previene?",
+      "pregunta_voz": "La sesión uno tiene la fila uno y pide la dos; la sesión dos tiene la fila dos y pide la uno. ¿Qué condición de Coffman es y cómo se previene?",
+      "opciones": ["Exclusión mutua; eliminar todos los bloqueos", "No apropiación; quitar los bloqueos a la fuerza", "Espera circular; acceder a las filas siempre en el mismo orden", "Retención y espera; agregar más memoria"],
+      "correcta": "c",
+      "explicacion": "A espera a B y B espera a A: espera circular. Se evita con un orden fijo.",
+      "explicacion_voz": "Cada sesión espera a la otra, y eso es una espera circular. Se previene accediendo a las filas siempre en el mismo orden."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Un banco guarda cuentas(id, saldo). Dos procesos nocturnos transfieren entre las mismas cuentas en sentido opuesto y a veces fallan con el error 1213. Además, auditoría debe ver los movimientos sin ver los saldos. ==Diagnostique el error y proponga la solución.==",
+      "narracion_enunciado": "Caso aplicado. Un banco guarda cuentas con identificador y saldo. Dos procesos nocturnos transfieren entre las mismas cuentas en sentido opuesto, y a veces fallan con el error mil doscientos trece. Además, auditoría debe ver los movimientos sin ver los saldos. Diagnostica el error y propón la solución.",
+      "solucion": [
+        "El error 1213 es un **deadlock**: espera circular entre dos transacciones",
+        "Bloquear siempre las cuentas en el **mismo orden** (primero la de menor id)",
+        "Transacciones **cortas**: START TRANSACTION … COMMIT sin pasos innecesarios",
+        "La aplicación **reintenta** la transacción que InnoDB eligió como víctima",
+        "Auditoría: una **vista** con los movimientos y sin saldos, con permiso solo sobre ella"
+      ],
+      "narracion_solucion": "Propuesta. El error mil doscientos trece es un deadlock, causado por una espera circular entre las dos transacciones, porque transfieren en sentido opuesto y bloquean las cuentas en distinto orden. La solución es bloquear siempre las cuentas en el mismo orden, por ejemplo, primero la de menor identificador. Además, mantener las transacciones cortas, y hacer que la aplicación reintente la transacción que InnoDB eligió como víctima. Para auditoría, se crea una vista con los movimientos y sin saldos, y se da permiso solo sobre la vista."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Vista** = consulta guardada: simplifica, da seguridad y abstrae",
+        "**Transacción:** START TRANSACTION → **COMMIT** confirma · **ROLLBACK** deshace",
+        "**ACID:** atomicidad · consistencia · aislamiento · durabilidad",
+        "**Deadlock:** Coffman = exclusión mutua, retención y espera, no apropiación, espera circular",
+        "Prevención: **mismo orden**, transacciones cortas, buenos índices, reintentar"
+      ],
+      "narracion": ["Para llevar al examen: una vista es una consulta guardada que simplifica, da seguridad y abstrae. Una transacción se confirma con commit y se deshace con rollback. Las propiedades A C I D son atomicidad, consistencia, aislamiento y durabilidad. El deadlock necesita las cuatro condiciones de Coffman, y se previene accediendo siempre en el mismo orden, con transacciones cortas y buenos índices. ¡Éxito en tu privado!"]
+    }
+  ]
+}

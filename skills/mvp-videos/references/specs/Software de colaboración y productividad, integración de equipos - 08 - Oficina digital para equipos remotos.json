@@ -1,0 +1,210 @@
+{
+ "curso": "Software de colaboración y productividad",
+ "tema": "Oficina digital para equipos remotos (proyecto integrador)",
+ "aviso": "Basado en el programa del curso, el examen de casos y el proyecto final (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Software de colaboración y productividad · Tema 8",
+   "titulo": "Oficina digital para equipos remotos",
+   "subtitulo": "Proyecto integrador: ecosistema, SharePoint, flujos ágiles y rúbrica",
+   "narracion": [
+    "En este video vemos el proyecto integrador del curso: diseñar una oficina digital para equipos remotos, qué herramientas integra, el papel de SharePoint, los flujos ágiles y cómo se evalúa."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "El ecosistema de la oficina digital",
+   "columnas": [
+    "Capa",
+    "Ejemplos"
+   ],
+   "filas": [
+    [
+     "**Comunicación**",
+     "Teams, Slack, Zoom"
+    ],
+    [
+     "**Gestión de tareas**",
+     "Jira, Trello, Project"
+    ],
+    [
+     "**Repositorio**",
+     "SharePoint, OneDrive, Google Drive"
+    ],
+    [
+     "**Automatización**",
+     "Power Automate, Zapier"
+    ],
+    [
+     "**Análisis**",
+     "Power BI, Looker Studio"
+    ]
+   ],
+   "nota": "El valor está en integrarlas: un equipo remoto trabaja de forma eficiente, colaborativa y organizada",
+   "narracion": [
+    "El ecosistema tiene cinco capas. Comunicación: Teams, Slack o Zoom. Gestión de tareas: Jira, Trello o Project. Repositorio: SharePoint, OneDrive o Google Drive. Automatización: Power Automate o Zapier. Y análisis: Power B I o Looker Studio. El valor está en integrarlas, para que un equipo remoto trabaje de forma eficiente, colaborativa y organizada."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "SharePoint obligatorio en el proyecto",
+   "pasos": [
+    {
+     "titulo": "Sitio con página inicial: objetivos, integrantes, visión",
+     "texto": ""
+    },
+    {
+     "titulo": "Bibliotecas organizadas con control de versiones",
+     "texto": ""
+    },
+    {
+     "titulo": "Registro de cambios con flujo de aprobación (Power Automate)",
+     "texto": ""
+    },
+    {
+     "titulo": "Documentación colaborativa: manual y wiki de FAQs",
+     "texto": ""
+    },
+    {
+     "titulo": "Seguimiento de tareas y dashboard en Power BI",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "SharePoint es un componente obligatorio del proyecto. Debe incluir: un sitio con página inicial que muestre objetivos, integrantes y visión; bibliotecas organizadas con control de versiones; un registro de cambios con flujo de aprobación en Power Automate; documentación colaborativa, con manual y wiki de preguntas frecuentes; y seguimiento de tareas con un dashboard en Power B I."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Flujo ágil dentro de la oficina digital",
+   "nodos": [
+    {
+     "titulo": "Backlog",
+     "texto": "Tareas priorizadas en Jira o Trello"
+    },
+    {
+     "titulo": "Sprint",
+     "texto": "Plan y daily en Teams"
+    },
+    {
+     "titulo": "Entrega",
+     "texto": "Archivos en SharePoint"
+    },
+    {
+     "titulo": "Revisión",
+     "texto": "Aprobación con flujo"
+    },
+    {
+     "titulo": "Métricas",
+     "texto": "Dashboard en Power BI"
+    }
+   ],
+   "pie": "Cada herramienta cubre un paso del flujo y los datos viajan sin retrabajo",
+   "narracion": [
+    "Un flujo ágil dentro de la oficina digital: el backlog con tareas priorizadas en Jira o Trello; el sprint, con plan y daily en Teams; la entrega, con archivos en SharePoint; la revisión, con aprobación mediante un flujo; y las métricas, en un dashboard de Power B I. Cada herramienta cubre un paso y los datos viajan sin retrabajo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Rúbrica del proyecto final (20 puntos)",
+   "columnas": [
+    "Criterio",
+    "Puntos"
+   ],
+   "filas": [
+    [
+     "Estructura de la oficina digital",
+     "4"
+    ],
+    [
+     "Integración de herramientas",
+     "4"
+    ],
+    [
+     "Uso de SharePoint",
+     "4"
+    ],
+    [
+     "Documentación del proyecto",
+     "4"
+    ],
+    [
+     "Presentación final",
+     "4"
+    ]
+   ],
+   "nota": "Entregables: ecosistema completo, sitio de SharePoint, reporte en PDF con justificación y presentación con simulación de flujos",
+   "narracion": [
+    "La rúbrica del proyecto final vale veinte puntos: estructura de la oficina digital, integración de herramientas, uso de SharePoint, documentación del proyecto y presentación final, cuatro puntos cada uno. Los entregables son el ecosistema completo, el sitio de SharePoint, un reporte en P D F con la justificación de las herramientas, y una presentación que simula flujos de trabajo."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuántos puntos vale el proyecto final?",
+   "opciones": [
+    "10",
+    "15",
+    "20",
+    "25"
+   ],
+   "correcta": "c",
+   "explicacion": "20 puntos: 5 criterios de 4 puntos.",
+   "explicacion_voz": "Veinte puntos: cinco criterios de cuatro puntos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué componente es obligatorio dentro de la oficina digital?",
+   "opciones": [
+    "Un servidor de juegos",
+    "SharePoint",
+    "Un ERP completo",
+    "Un LMS"
+   ],
+   "correcta": "b",
+   "explicacion": "SharePoint centraliza el proyecto y es parte de la evaluación.",
+   "explicacion_voz": "SharePoint centraliza el proyecto y es parte de la evaluación."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La aprobación de un registro de cambios en SharePoint se automatiza con:",
+   "opciones": [
+    "Miro",
+    "Zoom",
+    "Excel",
+    "Power Automate"
+   ],
+   "correcta": "d",
+   "explicacion": "Un flujo de Power Automate gestiona la aprobación.",
+   "explicacion_voz": "Un flujo de Power Automate gestiona la aprobación."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa con 15 personas en 4 países necesita una oficina digital. (a) Propón una herramienta por capa del ecosistema. (b) Describe el uso de SharePoint. (c) Da dos beneficios medibles que justifiquen el diseño.",
+   "narracion_enunciado": "Una empresa con quince personas en cuatro países necesita una oficina digital. Propón una herramienta por capa del ecosistema, describe el uso de SharePoint, y da dos beneficios medibles que justifiquen el diseño.",
+   "solucion": [
+    "**Teams** (comunicación) · **Jira/Trello** (tareas) · **SharePoint** (repositorio)",
+    "**Power Automate** (automatización) · **Power BI** (análisis)",
+    "SharePoint: **sitio** con visión, **bibliotecas con versiones**, **registro de cambios con aprobación**, **wiki**",
+    "Beneficio 1: **menos tiempo** buscando documentos y en reuniones de estado",
+    "Beneficio 2: **menos errores** de versiones y aprobaciones **más rápidas**"
+   ],
+   "narracion_solucion": [
+    "Teams para comunicación, Jira o Trello para tareas, SharePoint como repositorio, Power Automate para automatizar y Power B I para analizar. SharePoint tendría un sitio con la visión del equipo, bibliotecas con control de versiones, un registro de cambios con aprobación y una wiki. Dos beneficios medibles: menos tiempo buscando documentos y en reuniones de estado, y menos errores de versiones con aprobaciones más rápidas."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Ecosistema: **comunicación, tareas, repositorio, automatización, análisis**",
+    "**SharePoint** obligatorio: sitio, versiones, cambios con aprobación, wiki, dashboard",
+    "Flujo ágil: **backlog → sprint → entrega → revisión → métricas**",
+    "Rúbrica: **5 criterios × 4 = 20 puntos**",
+    "Justificar siempre con **beneficios medibles**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el ecosistema integra comunicación, tareas, repositorio, automatización y análisis. SharePoint es obligatorio, con sitio, versiones, cambios con aprobación, wiki y dashboard. El flujo ágil va de backlog a sprint, entrega, revisión y métricas. La rúbrica son cinco criterios de cuatro puntos, veinte en total. Y siempre se justifica con beneficios medibles."
+   ]
+  }
+ ]
+}

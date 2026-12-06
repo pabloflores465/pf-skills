@@ -1,0 +1,183 @@
+{
+ "curso": "Sistemas Inalámbricos",
+ "tema": "Señales pasa-banda y banda-base",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas Inalámbricos",
+   "titulo": "Señales ==pasa-banda== y banda-base",
+   "subtitulo": "Portadora · ancho de banda · I/Q · conversión",
+   "narracion": [
+    "Repaso de sistemas inalámbricos. Tema dos: señales pasa-banda y banda-base. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Banda-base vs pasa-banda",
+   "a": {
+    "tag": "Banda-base",
+    "color": "verde",
+    "items": [
+     "Espectro **alrededor de 0 Hz**",
+     "Es la señal **de información**, antes de modular",
+     "Se procesa **digitalmente** con facilidad",
+     "No se **irradia** bien por el aire"
+    ]
+   },
+   "b": {
+    "tag": "Pasa-banda",
+    "items": [
+     "Espectro **alrededor de la portadora fc**",
+     "Es la señal **modulada**, lista para el canal",
+     "Usa una **banda de RF** asignada",
+     "Se transmite por **antenas**"
+    ]
+   },
+   "narracion": [
+    "La señal en banda base tiene su espectro alrededor de cero hertz. Es la señal de información, antes de modular, se procesa digitalmente con facilidad y no se irradia bien por el aire.",
+    "La señal pasa-banda tiene su espectro alrededor de la portadora f c. Es la señal modulada, lista para el canal, usa una banda de radiofrecuencia asignada y se transmite por antenas."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ancho de banda",
+   "formulas": [
+    {
+     "nombre": "Banda de la señal pasa-banda",
+     "expr": "de fc − B/2 a fc + B/2",
+     "nota": "B = ancho de banda de la señal alrededor de la portadora"
+    },
+    {
+     "nombre": "Banda-base equivalente",
+     "expr": "de −B/2 a +B/2",
+     "nota": "El espectro se traslada a cero hertz"
+    },
+    {
+     "nombre": "Regla práctica",
+     "expr": "B ≪ fc",
+     "nota": "Banda angosta: el ancho es mucho menor que la portadora"
+    }
+   ],
+   "narracion": [
+    "La banda de una señal pasa-banda va de f c menos B medios a f c más B medios, donde B es el ancho de banda alrededor de la portadora. La banda-base equivalente va de menos B medios a más B medios: el espectro se traslada a cero hertz. Y la regla práctica es que B es mucho menor que f c: banda angosta."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Representación en banda base (I/Q)",
+   "formulas": [
+    {
+     "nombre": "Señal pasa-banda real",
+     "expr": "x(t) = Re{ xb(t) · e^(j2π fc t) }",
+     "nota": "xb(t) = envolvente compleja (banda-base)"
+    },
+    {
+     "nombre": "Componentes",
+     "expr": "xb(t) = I(t) + j·Q(t)",
+     "nota": "I = en fase · Q = en cuadratura"
+    },
+    {
+     "nombre": "Forma en cosenos",
+     "expr": "x(t) = I(t)·cos(2π fc t) − Q(t)·sen(2π fc t)"
+    }
+   ],
+   "narracion": [
+    "La señal pasa-banda real es x de t igual a la parte real de x b de t por e elevado a j dos pi f c t, donde x b es la envolvente compleja en banda base. Esa envolvente se descompone en I de t más j Q de t: I es la componente en fase y Q la componente en cuadratura. En forma de cosenos, x de t es I por coseno de dos pi f c t, menos Q por seno de dos pi f c t."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Conversión ascendente y descendente",
+   "nodos": [
+    {
+     "titulo": "Banda-base",
+     "texto": "I(t) y Q(t) digitales"
+    },
+    {
+     "titulo": "Up-conversion",
+     "texto": "Mezcla con la portadora fc"
+    },
+    {
+     "titulo": "Canal RF",
+     "texto": "Antena y propagación"
+    },
+    {
+     "titulo": "Down-conversion",
+     "texto": "Traslada fc a 0 Hz"
+    },
+    {
+     "titulo": "Banda-base",
+     "texto": "Se recupera I y Q"
+    }
+   ],
+   "pie": "Transmisor: banda-base → pasa-banda · Receptor: pasa-banda → banda-base",
+   "narracion": [
+    "La conversión ascendente, o up conversion, mezcla la banda-base, con I y Q, con la portadora f c para llevarla a radiofrecuencia. Luego viaja por el canal. En el receptor, la conversión descendente, o down conversion, traslada f c a cero hertz y se recuperan I y Q. El transmisor pasa de banda-base a pasa-banda; el receptor, de pasa-banda a banda-base."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una señal pasa-banda tiene su espectro concentrado alrededor de:",
+   "opciones": [
+    "0 Hz",
+    "La frecuencia de la portadora fc",
+    "Infinito",
+    "La frecuencia de muestreo"
+   ],
+   "correcta": "b",
+   "explicacion": "Pasa-banda = espectro alrededor de fc.",
+   "explicacion_voz": "Pasa-banda es espectro alrededor de f c."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la representación I/Q, la componente Q es:",
+   "opciones": [
+    "La envolvente de amplitud",
+    "La componente en fase",
+    "La portadora",
+    "La componente en cuadratura"
+   ],
+   "correcta": "d",
+   "explicacion": "I = en fase; Q = en cuadratura (desfasada 90°).",
+   "explicacion_voz": "I es en fase; Q es en cuadratura, desfasada noventa grados."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La conversión descendente (down-conversion) en el receptor:",
+   "opciones": [
+    "Traslada la señal de fc a banda-base",
+    "Amplifica la portadora",
+    "Sube la frecuencia a RF",
+    "Cifra la información"
+   ],
+   "correcta": "a",
+   "explicacion": "Lleva el espectro desde fc hasta cero hertz.",
+   "explicacion_voz": "Lleva el espectro desde f c hasta cero hertz."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un sistema Wi-Fi usa fc = 2,4 GHz y una señal de B = 20 MHz. (1) ¿Entre qué frecuencias está la señal pasa-banda? (2) ¿Qué rango tiene su banda-base equivalente? (3) ¿Se cumple B ≪ fc? (4) ¿Qué hace la down-conversion en el receptor? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un sistema Wi Fi usa portadora de dos coma cuatro gigahertz y una señal de ancho de banda de veinte megahertz. Uno: entre qué frecuencias está la señal pasa-banda. Dos: qué rango tiene su banda-base equivalente. Tres: se cumple que B es mucho menor que f c. Cuatro: qué hace la down conversion en el receptor. Resuelve.",
+   "solucion": [
+    "(1) **2,4 GHz ± 10 MHz** → de **2,390 GHz a 2,410 GHz**",
+    "(2) **−10 MHz a +10 MHz**, centrada en **0 Hz**",
+    "(3) **Sí**: 20 MHz ≪ 2 400 MHz (menos del 1 %)",
+    "(4) **Traslada la señal de 2,4 GHz a banda-base**, recuperando I y Q"
+   ],
+   "narracion_solucion": "Propuesta. Uno: dos coma cuatro gigahertz más o menos diez megahertz: de dos coma trescientos noventa a dos coma cuatrocientos diez gigahertz. Dos: de menos diez a más diez megahertz, centrada en cero hertz. Tres: sí, veinte megahertz es mucho menor que dos mil cuatrocientos, menos del uno por ciento. Y cuatro: traslada la señal de dos coma cuatro gigahertz a banda-base, recuperando I y Q."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Banda-base:** alrededor de 0 Hz · **pasa-banda:** alrededor de fc",
+    "**Banda:** fc ± B/2 · banda angosta: **B ≪ fc**",
+    "**x(t) = Re{xb(t)·e^(j2πfct)}** con **xb = I + jQ**",
+    "**Up-conversion** (TX) y **down-conversion** (RX)"
+   ],
+   "narracion": [
+    "Para llevar al examen. Banda-base es alrededor de cero hertz; pasa-banda, alrededor de f c. La banda es f c más o menos B medios, y la banda angosta cumple B mucho menor que f c. x de t es la parte real de x b por e elevado a j dos pi f c t, con x b igual a I más j Q. Y la conversión ascendente se hace en el transmisor y la descendente en el receptor."
+   ]
+  }
+ ]
+}

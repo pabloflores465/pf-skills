@@ -1,0 +1,195 @@
+{
+ "curso": "Teoría General de Sistemas",
+ "tema": "Paradigmas: enfoque reduccionista vs enfoque de sistemas",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Teoría General de Sistemas",
+   "titulo": "==Paradigmas==: reduccionismo y enfoque de sistemas",
+   "subtitulo": "Paradigma · Bertalanffy · enfoque reduccionista · enfoque de sistemas · niveles de Boulding",
+   "narracion": [
+    "Repaso de teoría general de sistemas. Tema uno: paradigmas, el enfoque reduccionista y el enfoque de sistemas. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Paradigma y paradigma de sistemas",
+   "items": [
+    "**Paradigma:** modelo, patrón o teoría que sirve de ejemplo para resolver problemas (Thomas Kuhn)",
+    "**Paradigma de sistemas:** introducido hacia **1930 por Ludwig von Bertalanffy**, aceptado desde **1945**",
+    "Modela objetos **con fines u objetivos**, en un entorno delimitado, que **evolucionan sin perder su identidad** (Le Moigne)",
+    "Al modelar un objeto: aspecto **funcional**, **orgánico** y **genético**"
+   ],
+   "narracion": [
+    "Un paradigma es un modelo, patrón o teoría que sirve de ejemplo para resolver problemas. El término lo popularizó Thomas Kuhn. El paradigma de sistemas lo introdujo Ludwig von Bertalanffy hacia mil novecientos treinta, y fue aceptado desde mil novecientos cuarenta y cinco.",
+    "Modela objetos con fines u objetivos, en un entorno delimitado, que evolucionan sin perder su identidad. Al modelar se atienden tres aspectos: funcional, orgánico y genético."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Enfoque reduccionista y enfoque de sistemas",
+   "a": {
+    "tag": "Reduccionista",
+    "color": "rojo",
+    "items": [
+     "Estudia un fenómeno complejo **analizando sus partes**",
+     "Separa el todo para **facilitar su estudio**",
+     "Al superponer las partes se vuelve al todo"
+    ]
+   },
+   "b": {
+    "tag": "De sistemas",
+    "color": "verde",
+    "items": [
+     "Los sistemas complejos tienen **muchas partes e interacciones complejas**",
+     "Se toma en cuenta su **medio** y su **totalidad**",
+     "Importa la totalidad, pero también **componentes e interacciones**"
+    ]
+   },
+   "narracion": [
+    "El enfoque reduccionista estudia un fenómeno complejo analizando las partes que lo componen. Separa el todo para facilitar su estudio, y al superponer las partes se vuelve al todo.",
+    "El enfoque de sistemas considera que, a medida que los sistemas se hacen más complejos, con más partes e interacciones, la explicación debe tomar en cuenta su medio y su totalidad. Un concepto totalizante es importante, pero también hay que conocer los componentes y sus interacciones."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Objetivos de la TGS y enfoques para lograrlos",
+   "items": [
+    "**Nivel de ambición bajo, alta confianza:** descubrir **isomorfismos** entre disciplinas y modelos útiles en al menos dos campos",
+    "**Nivel de ambición alto:** un **espectro de teorías**, un **sistema de sistemas**, con función de **gestalt**",
+    "**Gestalt:** el todo es diferente a la suma de sus partes",
+    "**Primer enfoque:** observar el universo empírico y hallar fenómenos generales (población, crecimiento, información)",
+    "**Segundo enfoque:** ordenar los campos en una **jerarquía** de complejidad"
+   ],
+   "narracion": [
+    "La teoría general de sistemas puede fijarse objetivos de distinta ambición. Con ambición baja y alta confianza, busca descubrir isomorfismos, es decir, similitudes entre disciplinas. Con ambición alta, busca un espectro de teorías, un sistema de sistemas, con función de gestalt: el todo es diferente a la suma de las partes.",
+    "Hay dos enfoques: observar el universo empírico y hallar fenómenos generales, o bien ordenar los campos en una jerarquía de complejidad."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Jerarquía de niveles de complejidad",
+   "columnas": [
+    "Nivel",
+    "Tipo",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "1",
+     "Estructuras estáticas",
+     "Electrones en el átomo"
+    ],
+    [
+     "2",
+     "Sistemas dinámicos simples",
+     "Sistema solar"
+    ],
+    [
+     "3",
+     "Sistemas cibernéticos o de control",
+     "Termostato"
+    ],
+    [
+     "4",
+     "Sistemas abiertos",
+     "La célula"
+    ],
+    [
+     "5",
+     "Genético-social",
+     "Las plantas"
+    ],
+    [
+     "6",
+     "Animal",
+     "Animales"
+    ],
+    [
+     "7",
+     "El hombre",
+     "Ser humano"
+    ],
+    [
+     "8",
+     "Estructuras sociales",
+     "Una empresa"
+    ],
+    [
+     "9",
+     "Sistemas trascendentes",
+     "Lo absoluto"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Los nueve niveles de complejidad: uno, estructuras estáticas, como el átomo. Dos, sistemas dinámicos simples, como el sistema solar. Tres, sistemas cibernéticos, como el termostato. Cuatro, sistemas abiertos, como la célula. Cinco, genético social, como las plantas. Seis, animal. Siete, el hombre. Ocho, estructuras sociales, como una empresa. Y nueve, sistemas trascendentes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Quién introdujo el paradigma de sistemas hacia 1930?",
+   "opciones": [
+    "Norbert Wiener",
+    "Ludwig von Bertalanffy",
+    "Thomas Kuhn",
+    "Peter Drucker"
+   ],
+   "correcta": "b",
+   "explicacion": "Ludwig von Bertalanffy introdujo el paradigma de sistemas hacia 1930.",
+   "explicacion_voz": "Ludwig von Bertalanffy introdujo el paradigma de sistemas hacia mil novecientos treinta."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Estudiar un fenómeno complejo analizando solo las partes que lo componen corresponde al enfoque:",
+   "opciones": [
+    "De sistemas",
+    "Gestalt",
+    "Cibernético",
+    "Reduccionista"
+   ],
+   "correcta": "d",
+   "explicacion": "El enfoque reduccionista analiza un fenómeno a través de sus partes.",
+   "explicacion_voz": "El enfoque reduccionista analiza un fenómeno a través de sus partes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la jerarquía de niveles, el termostato es un ejemplo de:",
+   "opciones": [
+    "Estructura estática",
+    "Sistema abierto",
+    "Sistema cibernético o de control",
+    "Sistema trascendente"
+   ],
+   "correcta": "c",
+   "explicacion": "El termostato es el ejemplo del tercer nivel: sistemas cibernéticos o de control.",
+   "explicacion_voz": "El termostato es el ejemplo del tercer nivel: sistemas cibernéticos o de control."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una clínica analiza por qué bajó la satisfacción de pacientes. Un equipo revisa solo cada departamento por separado; otro estudia cómo interactúan admisión, laboratorio y farmacia y el entorno (aseguradoras, competencia). (1) ¿Qué enfoque usa cada equipo? (2) ¿Cuál explica mejor el problema? (3) ¿Qué nivel de complejidad es la clínica? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una clínica analiza por qué bajó la satisfacción de pacientes. Un equipo revisa solo cada departamento por separado; otro estudia cómo interactúan admisión, laboratorio y farmacia, y el entorno, con aseguradoras y competencia. Uno: qué enfoque usa cada equipo. Dos: cuál explica mejor el problema. Tres: qué nivel de complejidad es la clínica. Resuelve.",
+   "solucion": [
+    "(1) Primer equipo: **reduccionista**; segundo equipo: **enfoque de sistemas**",
+    "(2) El **enfoque de sistemas**: considera interacciones, totalidad y **medio**",
+    "(3) **Nivel 8: estructura social** (organización)",
+    "Ideal: conocer componentes **y** sus interacciones"
+   ],
+   "narracion_solucion": "Propuesta. Uno: el primer equipo usa el enfoque reduccionista y el segundo el enfoque de sistemas. Dos: el enfoque de sistemas explica mejor el problema, porque considera las interacciones, la totalidad y el medio. Tres: la clínica es una estructura social, el nivel ocho. Lo ideal es conocer los componentes y también sus interacciones."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Paradigma de sistemas:** Bertalanffy (1930), modela objetos con fines",
+    "**Reduccionista:** analiza las partes; **de sistemas:** totalidad, partes, interacciones y medio",
+    "**TGS:** isomorfismos; **sistema de sistemas**; gestalt",
+    "**9 niveles:** del átomo a los sistemas trascendentes",
+    "Una empresa es el **nivel 8** (estructura social)"
+   ],
+   "narracion": [
+    "Para llevar al examen. Paradigma de sistemas: Bertalanffy, mil novecientos treinta, modela objetos con fines. El reduccionista analiza las partes; el de sistemas considera la totalidad, las partes, las interacciones y el medio. La T G S busca isomorfismos y un sistema de sistemas, con gestalt. Hay nueve niveles, del átomo a los sistemas trascendentes. Y una empresa es el nivel ocho."
+   ]
+  }
+ ]
+}

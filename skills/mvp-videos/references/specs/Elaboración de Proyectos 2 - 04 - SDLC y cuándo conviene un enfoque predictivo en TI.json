@@ -1,0 +1,194 @@
+{
+ "curso": "Elaboración de Proyectos 2",
+ "tema": "SDLC y cuándo conviene un enfoque predictivo en TI",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 2 · Tema 4",
+   "titulo": "SDLC y cuándo conviene un enfoque predictivo en TI",
+   "subtitulo": "Fases del desarrollo de sistemas y límites de ágil",
+   "narracion": [
+    "En este video vemos el ciclo de vida de desarrollo de software, S D L C, sus fases comunes, y por qué no todos los proyectos de tecnología encajan con un enfoque puramente ágil."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Fases comunes del SDLC",
+   "nodos": [
+    {
+     "titulo": "Requisitos",
+     "texto": "Análisis y planificación"
+    },
+    {
+     "titulo": "Diseño",
+     "texto": "Solución y arquitectura"
+    },
+    {
+     "titulo": "Desarrollo",
+     "texto": "Construcción"
+    },
+    {
+     "titulo": "Pruebas",
+     "texto": "Integración"
+    },
+    {
+     "titulo": "Entrega",
+     "texto": "Mantenimiento"
+    }
+   ],
+   "pie": "SDLC = Software Development Life Cycle: fases típicas y su progresión al desarrollar un sistema",
+   "narracion": [
+    "El S D L C describe las fases típicas del desarrollo de un sistema y la progresión entre ellas. Los elementos en común son: requisitos, análisis y planificación; diseño, solución y arquitectura; desarrollo, construcción e implementación; pruebas e integración; y entrega y mantenimiento."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Por qué no todo TI es ágil",
+   "a": {
+    "tag": "Limitaciones de ágil",
+    "color": "rojo",
+    "items": [
+     "No toda organización puede **adaptarse** a métodos ágiles",
+     "No todo proyecto de TI tiene requisitos **desconocidos o ambiguos**",
+     "Banca y salud exigen **documentación extensa**"
+    ]
+   },
+   "b": {
+    "tag": "Crear vs implementar",
+    "color": "verde",
+    "items": [
+     "**Crear** un servicio de TI (software, sistemas, plataformas)",
+     "**Implementar** un servicio de TI comercial ya existente",
+     "Implementar permite **costear** de forma predictiva"
+    ]
+   },
+   "narracion": [
+    "No toda organización puede adaptarse a métodos ágiles. No todos los proyectos de TI tienen requisitos desconocidos o ambiguos. Y industrias como banca y salud requieren documentación extensa, lo que contradice el principio de software funcionando sobre documentación extensiva.",
+    "Además hay una diferencia entre proyectos que crean servicios de TI, como software, sistemas o plataformas, y proyectos que implementan servicios de TI comerciales ya existentes. Implementar permite estimar costos de forma predictiva."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Ciclo predictivo para un proyecto de servicios TI",
+   "nodos": [
+    {
+     "titulo": "Iniciación",
+     "texto": "Acta, interesados"
+    },
+    {
+     "titulo": "Planificación",
+     "texto": "Alcance, cronograma, costo"
+    },
+    {
+     "titulo": "Ejecución",
+     "texto": "Monitoreo y control"
+    },
+    {
+     "titulo": "Cierre",
+     "texto": "Entrega y lecciones"
+    }
+   ],
+   "pie": "Si el costo de instalación debe conocerse de antemano, la planificación detallada inicial es necesaria",
+   "narracion": [
+    "Un proyecto de servicios de TI con ciclo predictivo sigue iniciación, planificación, ejecución con monitoreo y control, y cierre. Si usáramos una metodología puramente ágil, ¿cómo determinaríamos el costo de instalación de un servicio comercial? La planificación detallada inicial permite conocerlo de antemano."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "¿Predictivo o ágil en TI?",
+   "columnas": [
+    "Situación",
+    "Enfoque"
+   ],
+   "filas": [
+    [
+     "Requisitos claros y estables; costo fijo aprobado",
+     "**Predictivo**"
+    ],
+    [
+     "Implementar un producto comercial existente",
+     "**Predictivo**"
+    ],
+    [
+     "Industria regulada con documentación extensa",
+     "**Predictivo** (o híbrido)"
+    ],
+    [
+     "Producto nuevo con requisitos ambiguos y cambiantes",
+     "**Ágil**"
+    ]
+   ],
+   "nota": "El criterio es el contexto del proyecto, no la moda: se elige un punto en el continuo",
+   "narracion": [
+    "Entonces: con requisitos claros y estables y un costo fijo aprobado, conviene predictivo. Al implementar un producto comercial existente, también. En industrias reguladas con documentación extensa, predictivo o híbrido. Y para un producto nuevo con requisitos ambiguos y cambiantes, ágil. El criterio es el contexto del proyecto."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El SDLC describe:",
+   "opciones": [
+    "Solo las pruebas de software",
+    "Un enfoque exclusivamente ágil",
+    "Las fases típicas del desarrollo de un sistema",
+    "El presupuesto de TI"
+   ],
+   "correcta": "c",
+   "explicacion": "Requisitos, diseño, desarrollo, pruebas y entrega/mantenimiento.",
+   "explicacion_voz": "Requisitos, diseño, desarrollo, pruebas, y entrega y mantenimiento."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué industria requiere documentación extensa, en tensión con ágil?",
+   "opciones": [
+    "Banca y salud",
+    "Videojuegos",
+    "Prototipos de startup",
+    "Hackathons"
+   ],
+   "correcta": "a",
+   "explicacion": "Banca y salud exigen documentación extensiva y regulación.",
+   "explicacion_voz": "Banca y salud exigen documentación extensiva y regulación."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Implementar un servicio de TI comercial ya existente se presta a:",
+   "opciones": [
+    "Solo ágil puro",
+    "Ningún ciclo",
+    "Solo iterativo",
+    "Un enfoque predictivo con costo estimado"
+   ],
+   "correcta": "d",
+   "explicacion": "El alcance es conocido, así que se puede costear de antemano.",
+   "explicacion_voz": "El alcance es conocido, así que se puede costear de antemano."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un banco va a implementar una plataforma comercial de pagos con presupuesto aprobado, requisitos regulatorios y auditorías. Una startup, en cambio, crea una app nueva cuyo mercado aún no conoce. ¿Qué enfoque conviene a cada una y qué factores lo justifican?",
+   "narracion_enunciado": "Un banco va a implementar una plataforma comercial de pagos con presupuesto aprobado, requisitos regulatorios y auditorías. Una startup, en cambio, crea una app nueva cuyo mercado aún no conoce. Qué enfoque conviene a cada una y qué factores lo justifican.",
+   "solucion": [
+    "Banco: **predictivo** (o híbrido) por servicio comercial **implementado**",
+    "Presupuesto aprobado: se debe **costear** de antemano",
+    "Regulación y auditorías: **documentación extensa**",
+    "Startup: **ágil** porque **crea** un servicio con requisitos ambiguos",
+    "Necesita aprender del mercado con entregas pequeñas y feedback"
+   ],
+   "narracion_solucion": [
+    "El banco necesita un enfoque predictivo, o híbrido: implementa un servicio comercial, tiene presupuesto aprobado que exige costear de antemano, y la regulación y las auditorías demandan documentación extensa. La startup necesita ágil: crea un servicio nuevo con requisitos ambiguos, y debe aprender del mercado con entregas pequeñas y retroalimentación."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SDLC**: requisitos → diseño → desarrollo → pruebas → entrega/mantenimiento",
+    "**No todo TI es ágil**: organización, requisitos, regulación",
+    "**Banca y salud**: documentación extensa",
+    "**Crear** un servicio TI vs **implementar** uno comercial",
+    "Elegir según el **contexto**, no la moda"
+   ],
+   "narracion": [
+    "Para llevar al examen: el S D L C va de requisitos a diseño, desarrollo, pruebas y entrega con mantenimiento. No todo proyecto de TI es ágil: depende de la organización, los requisitos y la regulación. Banca y salud exigen documentación extensa. Hay que distinguir crear un servicio de TI de implementar uno comercial. Y se elige según el contexto, no según la moda."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "_parte": "patrones-acuerdos",
+ "nodos": [
+  {
+   "id": "api",
+   "patrones": [
+    {
+     "nombre": "Repository",
+     "tipo": "arquitectura",
+     "diagrama": {
+      "cols": [
+       [
+        "Servicio"
+       ],
+       [
+        "Repositorio"
+       ],
+       [
+        "PostgreSQL"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Servicio",
+        "Repositorio"
+       ],
+       [
+        "Repositorio",
+        "PostgreSQL",
+        "SQL parametrizado"
+       ]
+      ],
+      "base": "Repositorio"
+     },
+     "porque": "Todo el SQL vive en un solo lugar y parametrizado: la lógica **no depende de la base de datos** y se evita la inyección SQL."
+    },
+    {
+     "nombre": "Tabla de transiciones",
+     "tipo": "dominio",
+     "diagrama": {
+      "cols": [
+       [
+        "borrador"
+       ],
+       [
+        "lista p/ aprobar"
+       ],
+       [
+        "en canary"
+       ],
+       [
+        "vigente",
+        "revertida"
+       ]
+      ],
+      "base": "en canary"
+     },
+     "porque": "Solo permite los cambios de estado válidos: una lista **no puede quedar vigente sin pasar por canary**."
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "patrones": [
+    {
+     "nombre": "Observer (pub-sub)",
+     "tipo": "GoF comportamiento",
+     "diagrama": {
+      "cols": [
+       [
+        "API"
+       ],
+       [
+        "Bus de eventos"
+       ],
+       [
+        "Pantalla en vivo",
+        "Cola de incidentes"
+       ]
+      ],
+      "base": "Bus de eventos"
+     },
+     "porque": "Quien publica no conoce a quien escucha: **agregar una pantalla nueva no toca la API**."
+    }
+   ]
+  },
+  {
+   "id": "precios",
+   "patrones": [
+    {
+     "nombre": "Intérprete",
+     "tipo": "GoF comportamiento",
+     "diagrama": {
+      "cols": [
+       [
+        "Lista de precios"
+       ],
+       [
+        "Intérprete"
+       ],
+       [
+        "Volumen",
+        "Mayorista",
+        "Tope 10 %",
+        "Redondeo"
+       ]
+      ],
+      "base": "Intérprete"
+     },
+     "porque": "Las reglas que estaban escondidas en el código pasan a ser datos: cambiar un descuento es **editar una regla, no desplegar**."
+    }
+   ]
+  },
+  {
+   "id": "fachada",
+   "patrones": [
+    {
+     "nombre": "Strangler Fig",
+     "tipo": "migración",
+     "diagrama": {
+      "cols": [
+       [
+        "Pedido"
+       ],
+       [
+        "Fachada"
+       ],
+       [
+        "Servicio nuevo",
+        "Sistema actual"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Pedido",
+        "Fachada"
+       ],
+       [
+        "Fachada",
+        "Servicio nuevo",
+        "10 → 100 %"
+       ],
+       [
+        "Fachada",
+        "Sistema actual",
+        "el resto"
+       ]
+      ],
+      "base": "Fachada"
+     },
+     "porque": "Permite reemplazar el sistema actual **por partes, sin apagarlo**: la fachada decide qué parte de las consultas va a lo nuevo."
+    }
+   ]
+  },
+  {
+   "id": "compuerta",
+   "patrones": [
+    {
+     "nombre": "Compuerta de canary",
+     "tipo": "entrega continua",
+     "diagrama": {
+      "cols": [
+       [
+        "Métricas 60 s"
+       ],
+       [
+        "Compuerta"
+       ],
+       [
+        "Avanzar %",
+        "Revertir"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Métricas 60 s",
+        "Compuerta"
+       ],
+       [
+        "Compuerta",
+        "Avanzar %",
+        "todo bien"
+       ],
+       [
+        "Compuerta",
+        "Revertir",
+        "empeora"
+       ]
+      ],
+      "base": "Compuerta"
+     },
+     "porque": "Decide con datos si la publicación avanza o se deshace, **sin que nadie tenga que vigilarla**."
+    }
+   ]
+  },
+  {
+   "id": "monolito",
+   "patrones": [
+    {
+     "nombre": "Adapter (capa anticorrupción)",
+     "tipo": "GoF estructural",
+     "diagrama": {
+      "cols": [
+       [
+        "Servicio de precios"
+       ],
+       [
+        "MonolitoAdapter"
+       ],
+       [
+        "Sistema actual"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Servicio de precios",
+        "MonolitoAdapter",
+        "pide precio"
+       ],
+       [
+        "MonolitoAdapter",
+        "Sistema actual",
+        "traduce"
+       ]
+      ],
+      "base": "MonolitoAdapter"
+     },
+     "porque": "Aísla el modelo nuevo del formato del sistema actual: pasar del mock al sistema real **solo cambia el adaptador**."
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "patrones": [
+    {
+     "nombre": "Outbox transaccional",
+     "tipo": "integración",
+     "estado": "Diseñado",
+     "diagrama": {
+      "cols": [
+       [
+        "Transacción"
+       ],
+       [
+        "Tabla outbox"
+       ],
+       [
+        "Publicador"
+       ],
+       [
+        "Inventario"
+       ]
+      ],
+      "base": "Tabla outbox"
+     },
+     "porque": "Para la fase de inventario: el cambio y su evento se guardan en la misma transacción, así **el evento nunca se pierde ni se duplica**."
+    }
+   ]
+  }
+ ],
+ "evolucion": {
+  "acuerdos": [
+   {
+    "tipo": "SLA",
+    "titulo": "Cotización de precios",
+    "meta": "≥ 99,5 % · 06–22 h · p95 ≤ 300 ms",
+    "partes": "TI ↔ Dirección comercial",
+    "metas": [
+     [
+      "Disponibilidad",
+      "≥ 99,5 %"
+     ],
+     [
+      "Horario",
+      "06–22 h"
+     ],
+     [
+      "Respuesta (p95)",
+      "≤ 300 ms"
+     ]
+    ],
+    "cubre": [
+     "nginx",
+     "api",
+     "fachada",
+     "precios"
+    ],
+    "estados": [
+     "na",
+     "med",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "SLA",
+    "titulo": "Publicación de precios",
+    "meta": "≤ 1 h desde la aprobación · 0 min de paro",
+    "partes": "TI ↔ Dirección comercial",
+    "metas": [
+     [
+      "Publicado al 100 %",
+      "≤ 1 h desde la aprobación"
+     ],
+     [
+      "Despacho detenido",
+      "0 min"
+     ]
+    ],
+    "cubre": [
+     "precios",
+     "compuerta",
+     "fachada",
+     "actions"
+    ],
+    "estados": [
+     "na",
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "SLA",
+    "titulo": "Incidentes",
+    "meta": "P1 2 h · P2 8 h · P3 48 h",
+    "partes": "TI ↔ Operaciones",
+    "metas": [
+     [
+      "P1 · crítico",
+      "2 h"
+     ],
+     [
+      "P2",
+      "8 h"
+     ],
+     [
+      "P3",
+      "48 h"
+     ]
+    ],
+    "cubre": [
+     "andenes",
+     "bus",
+     "compuerta",
+     "api"
+    ],
+    "estados": [
+     "na",
+     "med",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "OLA",
+    "titulo": "Reversión de una publicación",
+    "meta": "≤ 5 min (equipo plataforma)",
+    "partes": "Equipo plataforma (interno)",
+    "metas": [
+     [
+      "Revertir un canary",
+      "≤ 5 min"
+     ]
+    ],
+    "respalda": "El tiempo de recuperación de los SLA",
+    "cubre": [
+     "compuerta",
+     "fachada"
+    ],
+    "estados": [
+     "na",
+     "med",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "OLA",
+    "titulo": "Respaldo de la base de datos",
+    "meta": "cada 15 min · restaurar ≤ 30 min",
+    "partes": "DBA (interno)",
+    "metas": [
+     [
+      "Copia",
+      "cada 15 min (RPO)"
+     ],
+     [
+      "Restauración probada",
+      "≤ 30 min"
+     ],
+     [
+      "Servicio de vuelta",
+      "≤ 1 h (RTO)"
+     ]
+    ],
+    "respalda": "SLA de cotización y de publicación",
+    "cubre": [
+     "db",
+     "cmdb",
+     "respaldo-ext"
+    ],
+    "estados": [
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "OLA",
+    "titulo": "Integración continua (repo)",
+    "meta": "todo cambio pasa CI antes de main · imagen por commit",
+    "partes": "Equipo de desarrollo (interno)",
+    "metas": [
+     [
+      "Antes de entrar a main",
+      "pasa la integración continua"
+     ],
+     [
+      "Cada versión",
+      "una imagen por commit"
+     ]
+    ],
+    "respalda": "SLA de publicación de precios",
+    "cubre": [
+     "repo",
+     "actions",
+     "registro",
+     "cmdb"
+    ],
+    "estados": [
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "Contrato",
+    "titulo": "Proveedor de lectores",
+    "meta": "reemplazo ≤ 1 h con stock en sitio",
+    "partes": "Proveedor de lectores handheld (externo)",
+    "metas": [
+     [
+      "Reemplazo de un lector",
+      "≤ 1 h"
+     ],
+     [
+      "Condición",
+      "stock en sitio"
+     ]
+    ],
+    "respalda": "SLA de incidentes P1 (2 h)",
+    "cubre": [
+     "andenes",
+     "proveedor-lectores"
+    ],
+    "estados": [
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "SLR",
+    "titulo": "Dirección comercial",
+    "meta": "cambiar precios el mismo día sin pedir ventana",
+    "partes": "Lo pide la Dirección comercial",
+    "metas": [
+     [
+      "Necesita",
+      "cambiar precios el mismo día"
+     ],
+     [
+      "Sin",
+      "pedir ventana de mantenimiento"
+     ]
+    ],
+    "respalda": "Da origen al SLA de publicación de precios",
+    "cubre": [
+     "usuarios",
+     "precios"
+    ],
+    "estados": [
+     "na",
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  ],
+  "nodo_acuerdos": "acuerdos"
+ }
+}

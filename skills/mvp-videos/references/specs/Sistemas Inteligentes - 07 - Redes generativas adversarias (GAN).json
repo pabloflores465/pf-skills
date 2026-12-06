@@ -1,0 +1,234 @@
+{
+ "curso": "Sistemas Inteligentes",
+ "tema": "Redes generativas adversarias (GAN)",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas Inteligentes · Tema 7",
+   "titulo": "Redes generativas adversarias (GAN)",
+   "subtitulo": "Generador, discriminador y el juego minimax",
+   "narracion": [
+    "En este video vemos las redes generativas adversarias: el generador y el discriminador, el juego minimax, el entrenamiento, el equilibrio, los problemas típicos como el colapso de modo, y sus aplicaciones."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Arquitectura de una GAN",
+   "nodos": [
+    {
+     "titulo": "Ruido z",
+     "texto": "z ~ N(0, I)"
+    },
+    {
+     "titulo": "Generador",
+     "texto": "G crea G(z)"
+    },
+    {
+     "titulo": "Muestra falsa",
+     "texto": "G(z)"
+    },
+    {
+     "titulo": "Discrim. D",
+     "texto": "¿Real o falso?"
+    },
+    {
+     "titulo": "Salida",
+     "texto": "D(x) ∈ (0, 1)"
+    }
+   ],
+   "pie": "G intenta engañar a D · D intenta distinguir muestras reales x de falsas G(z)",
+   "narracion": [
+    "Una G A N tiene dos redes. El generador recibe ruido z y produce una muestra falsa G de z. El discriminador recibe muestras reales x y falsas G de z, y da la probabilidad de que sean reales, un valor entre cero y uno. El generador intenta engañar al discriminador, y el discriminador intenta distinguir las muestras reales de las falsas."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "El juego minimax",
+   "formulas": [
+    {
+     "nombre": "Función de valor",
+     "expr": "V(D, G) = E_x~p_data[ ln D(x) ] + E_z~p_z[ ln(1 − D(G(z))) ]",
+     "nota": "D maximiza V (clasifica bien) · G minimiza V (engaña)"
+    },
+    {
+     "nombre": "Problema",
+     "expr": "min_G max_D V(D, G)",
+     "nota": "Juego de suma cero entre dos jugadores"
+    },
+    {
+     "nombre": "Discriminador óptimo",
+     "expr": "D*(x) = p_data(x) / ( p_data(x) + p_g(x) )",
+     "nota": "En el equilibrio p_g = p_data → D* = 1/2 y V = −ln 4"
+    }
+   ],
+   "narracion": [
+    "La función de valor es la esperanza del logaritmo de D de x sobre los datos reales, más la esperanza del logaritmo de uno menos D de G de z sobre el ruido. El discriminador maximiza V clasificando bien, y el generador la minimiza engañando. Es un juego de suma cero: el mínimo sobre G del máximo sobre D. El discriminador óptimo es p de los datos entre p de los datos más p del generador. En el equilibrio, el generador iguala la distribución real, D vale un medio y V vale menos ln de cuatro."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Entrenamiento alternado",
+   "pasos": [
+    {
+     "titulo": "Muestrear un lote de datos reales x y ruido z",
+     "texto": ""
+    },
+    {
+     "titulo": "Actualizar D: subir ln D(x) + ln(1 − D(G(z)))",
+     "texto": ""
+    },
+    {
+     "titulo": "Actualizar G: bajar ln(1 − D(G(z))) (o subir ln D(G(z)))",
+     "texto": ""
+    },
+    {
+     "titulo": "Repetir (a veces k pasos de D por 1 de G)",
+     "texto": ""
+    },
+    {
+     "titulo": "Equilibrio: D ≈ 0.5 y muestras realistas",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El entrenamiento es alternado. Se muestrea un lote de datos reales y de ruido. Se actualiza el discriminador para subir el logaritmo de D de x más el de uno menos D de G de z. Se actualiza el generador, bajando el logaritmo de uno menos D de G de z, o más usado, subiendo el logaritmo de D de G de z, la pérdida no saturante. Se repite, a veces con k pasos del discriminador por uno del generador. Y se llega al equilibrio con D cerca de cero punto cinco y muestras realistas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo numérico de la función de valor",
+   "columnas": [
+    "Situación",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "D(x) = 0.9 (real) · D(G(z)) = 0.2",
+     "V = ln 0.9 + ln(1 − 0.2) = −0.105 − 0.223",
+     "V ≈ −0.329 (D va bien)"
+    ],
+    [
+     "Equilibrio: D = 0.5",
+     "V = ln 0.5 + ln 0.5",
+     "V = −ln 4 ≈ −1.386"
+    ],
+    [
+     "Pérdida de G (no saturante), D(G(z)) = 0.2",
+     "−ln 0.2",
+     "1.609"
+    ],
+    [
+     "Tras mejorar G: D(G(z)) = 0.5",
+     "−ln 0.5",
+     "0.693 (menor)"
+    ],
+    [
+     "D óptimo: p_data = 0.6, p_g = 0.2",
+     "0.6 / (0.6 + 0.2)",
+     "D* = 0.75"
+    ]
+   ],
+   "nota": "G mejora cuando D(G(z)) sube: el discriminador cada vez se equivoca más",
+   "narracion": [
+    "Con D de x igual a cero punto nueve para datos reales y D de G de z igual a cero punto dos para falsos, V es ln de cero punto nueve más ln de cero punto ocho: cerca de menos cero punto trescientos veintinueve, el discriminador va bien. En el equilibrio, con D igual a cero punto cinco, V es menos ln de cuatro, cerca de menos uno punto trescientos ochenta y seis. La pérdida no saturante del generador, con D de G de z igual a cero punto dos, es menos ln de cero punto dos, uno punto seiscientos nueve; tras mejorar, con cero punto cinco, baja a cero punto seiscientos noventa y tres. Y con p de los datos de cero punto seis y p del generador de cero punto dos, el discriminador óptimo es cero punto setenta y cinco."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Problemas y aplicaciones",
+   "a": {
+    "tag": "Problemas",
+    "color": "rojo",
+    "items": [
+     "**Colapso de modo**: G produce pocas variedades",
+     "**Inestabilidad** del entrenamiento (no converge)",
+     "**Gradiente que se desvanece** si D es demasiado bueno",
+     "Difícil **evaluar** (FID, Inception Score)"
+    ]
+   },
+   "b": {
+    "tag": "Aplicaciones y mejoras",
+    "color": "verde",
+    "items": [
+     "**Generación de imágenes** (StyleGAN), **super-resolución**",
+     "**Aumento de datos**, traducción de imagen (CycleGAN)",
+     "**cGAN**: generación condicionada por etiqueta",
+     "**WGAN**, normalización espectral: entrenamiento más estable"
+    ]
+   },
+   "narracion": [
+    "Los problemas son el colapso de modo, donde el generador produce pocas variedades, la inestabilidad del entrenamiento, el gradiente que se desvanece si el discriminador es demasiado bueno, y la dificultad de evaluar, con métricas como F I D.",
+    "Las aplicaciones incluyen generación de imágenes con StyleGAN, súper resolución, aumento de datos, traducción de imágenes con CycleGAN, y generación condicionada con cGAN. Las mejoras como WGAN y la normalización espectral dan un entrenamiento más estable."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El discriminador de una GAN tiene como tarea:",
+   "opciones": [
+    "Generar muestras nuevas a partir de ruido",
+    "Comprimir los datos",
+    "Distinguir muestras reales de generadas",
+    "Calcular la entropía"
+   ],
+   "correcta": "c",
+   "explicacion": "D clasifica x real frente a G(z) falso.",
+   "explicacion_voz": "D clasifica x real frente a G(z) falso."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el equilibrio ideal de una GAN, el discriminador da:",
+   "opciones": [
+    "D = 0.5 para cualquier muestra",
+    "D = 1 para las reales",
+    "D = 0 para las falsas",
+    "D = 2"
+   ],
+   "correcta": "a",
+   "explicacion": "Con p_g = p_data, D* = 1/2 y V = −ln 4.",
+   "explicacion_voz": "Con p_g = p_data, D* = 1/2 y V = −ln 4."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El 'colapso de modo' consiste en que:",
+   "opciones": [
+    "El discriminador deja de aprender",
+    "La pérdida es siempre cero",
+    "Se usan pocos datos",
+    "El generador produce solo unas pocas variedades de muestras"
+   ],
+   "correcta": "d",
+   "explicacion": "G se concentra en pocos modos de la distribución real.",
+   "explicacion_voz": "G se concentra en pocos modos de la distribución real."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una GAN tiene p_data(x) = 0.6 y p_g(x) = 0.2 en un punto x. (a) Calcula D*(x). (b) Si D(x) = 0.8 en una muestra real y D(G(z)) = 0.3 en una falsa, calcula V. (c) ¿Qué indica que D(G(z)) suba de 0.3 a 0.5?",
+   "narracion_enunciado": "Una G A N tiene p de los datos de cero punto seis y p del generador de cero punto dos en un punto x. Calcula el discriminador óptimo. Si D de x es cero punto ocho en una muestra real y D de G de z es cero punto tres en una falsa, calcula V. Y qué indica que D de G de z suba de cero punto tres a cero punto cinco.",
+   "solucion": [
+    "**D\\*(x)** = 0.6 / (0.6 + 0.2) = **0.75**",
+    "**V** = ln 0.8 + ln(1 − 0.3) = −0.223 − 0.357 ≈ **−0.580**",
+    "D(G(z)): 0.3 → 0.5: el **generador mejora** (engaña más a D)",
+    "Pérdida de G: −ln 0.3 = 1.204 → −ln 0.5 = **0.693** (baja)",
+    "**D = 0.5** en todo x → equilibrio: p_g ≈ p_data"
+   ],
+   "narracion_solucion": [
+    "El discriminador óptimo es cero punto seis entre cero punto seis más cero punto dos: cero punto setenta y cinco. V es ln de cero punto ocho, más ln de uno menos cero punto tres: menos cero punto doscientos veintitrés, menos cero punto trescientos cincuenta y siete, cerca de menos cero punto quinientos ochenta. Que D de G de z suba de cero punto tres a cero punto cinco indica que el generador mejora: engaña más al discriminador, y su pérdida baja de uno punto doscientos cuatro a cero punto seiscientos noventa y tres. Con D igual a cero punto cinco en todo x, se llega al equilibrio, con p del generador casi igual a p de los datos."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**G(z)** genera · **D(x)** distingue real/falso",
+    "**min_G max_D** [ln D(x) + ln(1 − D(G(z)))]",
+    "**D\\* = p_data/(p_data + p_g)** · equilibrio **D = ½**, V = −ln 4",
+    "Problemas: **colapso de modo**, **inestabilidad**",
+    "Aplicaciones: imágenes, **aumento de datos**, cGAN, CycleGAN"
+   ],
+   "narracion": [
+    "Para llevar al examen: el generador crea muestras a partir de ruido y el discriminador distingue lo real de lo falso. Es un juego minimax sobre el logaritmo de D de x más el logaritmo de uno menos D de G de z. El discriminador óptimo es p de los datos entre la suma, y en el equilibrio D vale un medio y V menos ln de cuatro. Los problemas son el colapso de modo y la inestabilidad. Y se aplican a imágenes, aumento de datos, cGAN y CycleGAN."
+   ]
+  }
+ ]
+}

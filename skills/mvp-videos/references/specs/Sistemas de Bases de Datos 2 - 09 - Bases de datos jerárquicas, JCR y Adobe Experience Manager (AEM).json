@@ -1,0 +1,241 @@
+{
+ "curso": "Sistemas de Bases de Datos 2",
+ "tema": "Bases de datos jerárquicas, JCR y Adobe Experience Manager (AEM)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas de Bases de Datos 2",
+   "titulo": "Bases ==jerárquicas==, JCR y AEM",
+   "subtitulo": "Árboles de contenido y Adobe Experience Manager · 3 preguntas y un caso aplicado",
+   "narracion": [
+    "Repaso de bases de datos dos. Tema: bases de datos jerárquicas, J C R y Adobe Experience Manager, o A E M. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "El modelo jerárquico",
+   "items": [
+    "Datos con estructura natural de **árbol**: sitios web, organigramas, archivos",
+    "Nodos con propiedades y más nodos hijos: relación **1 a N**",
+    "Cada hijo tiene **un solo padre**; se accede por un **path** desde la raíz",
+    "Historia: **IBM IMS** (años 60, programa Apollo), antes del relacional",
+    "Productos: registro de Windows, **JCR** (Jahia, Jackrabbit, AEM), LDAP, XML"
+   ],
+   "narracion": [
+    "Una base jerárquica sirve para datos con estructura natural de árbol: sitios web, organigramas, sistemas de archivos y configuraciones. Son nodos con propiedades y más nodos hijos, con relación uno a muchos. Cada hijo tiene un solo padre, y se accede navegando por un path desde la raíz.",
+    "Su historia empieza con I B M I M S, en los años sesenta, para el programa Apollo: el primer modelo comercial, antes del relacional. Hoy están el registro de Windows, los repositorios J C R, como Jahia, Jackrabbit y A E M, además de L D A P y X M L."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Ventajas y desventajas",
+   "a": {
+    "tag": "Ventajas",
+    "color": "verde",
+    "items": [
+     "Muy rápida con datos en árbol",
+     "Navegación intuitiva: el **path** dice dónde está el dato",
+     "Integridad dada por la jerarquía",
+     "URL = path = contenido: buenas para SEO"
+    ]
+   },
+   "b": {
+    "tag": "Desventajas",
+    "color": "rojo",
+    "items": [
+     "Relaciones N a M o entre ramas: difíciles",
+     "Suele requerir mucha memoria",
+     "Cargas altas: clusterización y replicación",
+     "Consultas fuera de la jerarquía: costosas"
+    ]
+   },
+   "pie": "La integridad: un hijo no existe sin su padre; **borrar un padre borra su subárbol**.",
+   "narracion": [
+    "Ventajas: muy rápida con datos en árbol, navegación intuitiva porque el path dice dónde está el dato, e integridad dada por la jerarquía: un hijo no existe sin padre, y borrar un padre borra su subárbol. Además, la U R L es el path, lo que da direcciones legibles y buenas para S E O.",
+    "Desventajas: las relaciones muchos a muchos o entre ramas son difíciles, suele requerir mucha memoria, necesita clusterización y replicación para cargas altas, y las consultas fuera de la jerarquía son costosas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "JCR: conceptos clave",
+   "columnas": [
+    "Concepto",
+    "Qué es"
+   ],
+   "filas": [
+    [
+     "JCR",
+     "Java Content Repository: estándar de repositorio (JSR-170, JSR-283)"
+    ],
+    [
+     "Consultas",
+     "JCR-SQL2 y XPath"
+    ],
+    [
+     "Tipos de propiedad",
+     "String, Long, Date, Binary, Boolean, Reference, Path"
+    ],
+    [
+     "Indexamiento",
+     "Lucene, Solr, Elasticsearch"
+    ],
+    [
+     "Observation",
+     "Listeners: equivalen a los \"triggers\""
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "J C R es el Java Content Repository, un estándar de repositorio de contenido: J S R ciento setenta es la versión uno, y J S R doscientos ochenta y tres, la dos.",
+    "Se consulta con J C R S Q L dos o con XPath, y soporta tipos como string, long, date, binary, boolean, reference y path. Para indexar se usa Lucene, Solr o Elasticsearch. Y lo equivalente a los triggers es observation: listeners que reaccionan a eventos sobre nodos, como agregar, cambiar o borrar."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Reglas de modelado de David (JCR)",
+   "pasos": [
+    {
+     "titulo": "Data first, structure later",
+     "texto": "empezar con nodos sin tipo estricto"
+    },
+    {
+     "titulo": "Drive the hierarchy",
+     "texto": "diseñar el árbol a propósito"
+    },
+    {
+     "titulo": "Beware of same name siblings",
+     "texto": "hermanos con el mismo nombre"
+    },
+    {
+     "titulo": "References considered harmful",
+     "texto": "mejor usar paths"
+    },
+    {
+     "titulo": "IDs are evil",
+     "texto": "el path es el identificador natural"
+    }
+   ],
+   "narracion": [
+    "Algunas reglas de modelado de David Nuescheler para J C R. Data first, structure later: empieza con nodos sin tipo estricto. Drive the hierarchy: diseña el árbol a propósito, porque es la A P I de la aplicación y afecta acceso y permisos.",
+    "Cuidado con los hermanos con el mismo nombre. Las referencias se consideran dañinas: mejor usar paths. Y los identificadores son malos: el path es el identificador natural. Hay otras, como usar nt file para archivos."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Pila de AEM (Adobe Experience Manager)",
+   "nodos": [
+    {
+     "titulo": "Apache Felix",
+     "texto": "contenedor OSGi: bundles"
+    },
+    {
+     "titulo": "Apache Sling",
+     "texto": "URL → recurso → script"
+    },
+    {
+     "titulo": "Jackrabbit Oak",
+     "texto": "implementa el JCR (CRX)"
+    },
+    {
+     "titulo": "TarMK o MongoMK",
+     "texto": "almacenamiento físico"
+    }
+   ],
+   "pie": "Todo es **contenido en el árbol**: /content, /apps, /libs, /conf, /content/dam.",
+   "narracion": [
+    "AEM es un CMS empresarial donde todo es contenido en el árbol: código, imágenes, textos y configuraciones, en rutas como content, apps, libs, conf y content dam.",
+    "Su pila open source: Apache Felix, un contenedor O S G i de módulos; Apache Sling, que mapea la U R L a un recurso del repositorio y a un script que lo renderiza; y Jackrabbit Oak, que implementa el J C R. C R X es el repositorio comercial de Adobe. Oak guarda en TarMK, archivos tar, o en MongoMK, sobre Mongo D B: mismo árbol lógico, distinto almacenamiento físico."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Author, Publish y niveles de caché",
+   "nodos": [
+    {
+     "titulo": "Author",
+     "texto": "edición, en intranet"
+    },
+    {
+     "titulo": "Replicación",
+     "texto": "se activa el contenido"
+    },
+    {
+     "titulo": "Publish",
+     "texto": "sirve al público"
+    }
+   ],
+   "pie": "Caché: **navegador → aplicación → Dispatcher (web server) → CDN**. Otros CMS: Magnolia, Jahia, Bloomreach.",
+   "narracion": [
+    "AEM separa edición de publicación. En Author se edita, normalmente en intranet. Al activar el contenido, se replica a Publish, que sirve al público.",
+    "Para rendimiento hay varios niveles de caché: el navegador, la aplicación, el web server, que en AEM es el Dispatcher, y la C D N. También se usan balanceadores de carga y clusterización."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un portal institucional organiza páginas como secciones y subsecciones, y quiere URLs legibles que reflejen la estructura. ¿Qué modelo le conviene?",
+   "opciones": [
+    "Jerárquico: el path es la URL",
+    "Llave-valor sin estructura",
+    "Columnar",
+    "Una tabla relacional plana"
+   ],
+   "correcta": "a",
+   "explicacion": "Contenido en árbol: URL = path = nodo; legible y bueno para SEO.",
+   "explicacion_voz": "Es contenido en árbol: la U R L es el path y es el nodo, legible y bueno para S E O."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el árbol de contenido se elimina el nodo de una sección. ¿Qué pasa con sus páginas hijas?",
+   "opciones": [
+    "Quedan huérfanas",
+    "Se mueven a la raíz",
+    "Se eliminan con el subárbol",
+    "Se convierten en referencias"
+   ],
+   "correcta": "c",
+   "explicacion": "Integridad jerárquica: un hijo no existe sin padre; borrar el padre borra el subárbol.",
+   "explicacion_voz": "Por la integridad jerárquica, un hijo no existe sin padre; al borrar el padre se borra el subárbol."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En AEM, ¿qué componente traduce la URL solicitada a un recurso del repositorio y al script que lo renderiza?",
+   "opciones": [
+    "Apache Felix",
+    "Dispatcher",
+    "Jackrabbit Oak",
+    "Apache Sling"
+   ],
+   "opciones_voz": "a: Apache Felix. b: Dispatcher. c: Jackrabbit Oak. d: Apache Sling.",
+   "correcta": "d",
+   "explicacion": "Sling mapea URL → recurso → script (REST sobre contenido).",
+   "explicacion_voz": "Sling mapea la U R L a un recurso y a un script. Es REST sobre contenido."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un banco guatemalteco usa AEM para su sitio web. Editores trabajan en intranet y el público lo visita desde todo el país; en campañas el sitio se **satura** y los editores no quieren que el público vea borradores. ==¿Qué arquitectura propone?==",
+   "narracion_enunciado": "Caso aplicado. Un banco guatemalteco usa A E M para su sitio web. Los editores trabajan en la intranet y el público lo visita desde todo el país. En campañas el sitio se satura, y los editores no quieren que el público vea borradores. ¿Qué arquitectura propones?",
+   "solucion": [
+    "Separar **Author** (intranet, edición) de **Publish** (público)",
+    "Activar el contenido: se **replica** de Author a Publish",
+    "Varias instancias Publish con **balanceador de carga** y clúster",
+    "Cachés en capas: **Dispatcher** y **CDN**",
+    "Índices (Lucene o Solr) para las propiedades más consultadas"
+   ],
+   "narracion_solucion": "Propuesta. Separar Author, en la intranet, de Publish, para el público. El contenido se activa y se replica de Author a Publish, así los borradores nunca se ven. Para las campañas, varias instancias de Publish con balanceador de carga y clúster. Cachés en capas, con el Dispatcher y una C D N. Y índices con Lucene o Solr para las propiedades más consultadas."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Jerárquica: **árbol** de nodos, 1 a N, acceso por **path**; IBM IMS fue la primera",
+    "Fuerte en datos en árbol y URLs; débil en **N a M** y consultas fuera de la jerarquía",
+    "**JCR**: JCR-SQL2/XPath, Observation (triggers), índices con Lucene/Solr",
+    "AEM: **Felix** (OSGi) · **Sling** (URL → recurso) · **Oak** (JCR; TarMK o MongoMK)",
+    "**Author → Publish**; caché: navegador, app, Dispatcher, CDN"
+   ],
+   "narracion": [
+    "Para llevar al examen: la base jerárquica es un árbol de nodos, uno a muchos, con acceso por path, y I B M I M S fue la primera. Es fuerte en datos en árbol y U R L, y débil en relaciones muchos a muchos. J C R se consulta con S Q L dos o XPath, y observation hace de trigger. AEM usa Felix, Sling y Oak, con Author y Publish, y cachés en capas. ¡Éxito en tu privado!"
+   ]
+  }
+ ]
+}

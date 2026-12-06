@@ -1,0 +1,274 @@
+{
+ "curso": "Seguridad",
+ "tema": "Criptografía y PKI",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Seguridad",
+   "titulo": "==Criptografía== y PKI",
+   "subtitulo": "Simétrico · asimétrico · hash · CA y RA · certificados · ataques",
+   "narracion": [
+    "Repaso de seguridad. Tema seis: criptografía y P K I. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Familias de algoritmos criptográficos",
+   "columnas": [
+    "Familia",
+    "Clave",
+    "Ejemplos",
+    "Uso"
+   ],
+   "filas": [
+    [
+     "**Simétrico**",
+     "**Una sola** clave compartida",
+     "AES, 3DES, ChaCha20",
+     "**Cifrar datos** (rápido)"
+    ],
+    [
+     "**Asimétrico**",
+     "**Par**: pública y privada",
+     "RSA, ECC, Diffie-Hellman",
+     "**Claves, firmas**"
+    ],
+    [
+     "**Hash**",
+     "**Sin clave** (unidireccional)",
+     "SHA-256 (MD5 y SHA-1 rotos)",
+     "**Integridad**, contraseñas"
+    ],
+    [
+     "**Firma digital**",
+     "Privada firma, **pública verifica**",
+     "RSA, ECDSA",
+     "**Autenticidad y no repudio**"
+    ]
+   ],
+   "nota": "Principio de Kerckhoffs: la seguridad debe estar en la clave, no en ocultar el algoritmo",
+   "narracion": [
+    "El simétrico usa una sola clave compartida; ejemplos A E S, triple D E S y ChaCha veinte; sirve para cifrar datos de forma rápida. El asimétrico usa un par de claves, pública y privada; ejemplos R S A, E C C y Diffie Hellman; sirve para claves y firmas. El hash no usa clave, es unidireccional; ejemplos S H A doscientos cincuenta y seis, y M D cinco y S H A uno ya están rotos; sirve para integridad y contraseñas. Y la firma digital: la privada firma y la pública verifica; da autenticidad y no repudio. Según el principio de Kerckhoffs, la seguridad debe estar en la clave, no en ocultar el algoritmo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Simétrico vs asimétrico",
+   "a": {
+    "tag": "Simétrico",
+    "color": "verde",
+    "items": [
+     "**Misma clave** cifra y descifra",
+     "**Muy rápido**: ideal para grandes volúmenes",
+     "Problema: **compartir la clave** de forma segura",
+     "Con **n** personas: **n(n − 1)/2** claves"
+    ]
+   },
+   "b": {
+    "tag": "Asimétrico",
+    "items": [
+     "**Pública** (se comparte) y **privada** (se guarda)",
+     "**Más lento**: usa matemáticas pesadas",
+     "Resuelve la **distribución de claves** y las **firmas**",
+     "Con **n** personas: **n pares** de claves"
+    ]
+   },
+   "narracion": [
+    "En el simétrico, la misma clave cifra y descifra. Es muy rápido, ideal para grandes volúmenes. Su problema es compartir la clave de forma segura. Con n personas hacen falta n por n menos uno entre dos claves.",
+    "En el asimétrico hay una clave pública, que se comparte, y una privada, que se guarda. Es más lento. Resuelve la distribución de claves y las firmas. Con n personas hacen falta n pares de claves."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Cifrado híbrido (así funciona TLS)",
+   "pasos": [
+    {
+     "titulo": "1. El servidor presenta su certificado",
+     "texto": "Con su clave pública, firmado por una CA"
+    },
+    {
+     "titulo": "2. El cliente valida el certificado",
+     "texto": "Cadena de confianza, fechas, dominio"
+    },
+    {
+     "titulo": "3. Se acuerda una clave de sesión",
+     "texto": "Con cifrado asimétrico o Diffie-Hellman"
+    },
+    {
+     "titulo": "4. Los datos viajan cifrados",
+     "texto": "Con cifrado simétrico (AES) usando esa clave de sesión"
+    }
+   ],
+   "narracion": [
+    "Cifrado híbrido, como funciona T L S. Uno: el servidor presenta su certificado, con su clave pública, firmado por una C A. Dos: el cliente valida el certificado: cadena de confianza, fechas y dominio. Tres: se acuerda una clave de sesión, con cifrado asimétrico o Diffie Hellman. Y cuatro: los datos viajan cifrados con cifrado simétrico, A E S, usando esa clave de sesión."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PKI: infraestructura de clave pública",
+   "columnas": [
+    "Componente",
+    "Función"
+   ],
+   "filas": [
+    [
+     "**CA** (Certificate Authority)",
+     "**Firma los certificados**: es la entidad de confianza"
+    ],
+    [
+     "**RA** (Registration Authority)",
+     "**Verifica la identidad** del solicitante antes de que la CA firme"
+    ],
+    [
+     "**Certificado X.509**",
+     "Une **identidad + clave pública**, con **emisor, validez y firma**"
+    ],
+    [
+     "**CRL / OCSP**",
+     "Indican qué certificados fueron **revocados**"
+    ],
+    [
+     "**Cadena de confianza**",
+     "**Raíz → intermedia → certificado final**; la raíz está en el almacén del sistema"
+    ]
+   ],
+   "nota": "Si la CA es de confianza, el navegador confía en los certificados que ella firma",
+   "narracion": [
+    "La C A, autoridad certificadora, firma los certificados: es la entidad de confianza. La R A, autoridad de registro, verifica la identidad del solicitante antes de que la C A firme. El certificado X quinientos nueve une identidad y clave pública, con emisor, validez y firma. C R L y O C S P indican qué certificados fueron revocados. Y la cadena de confianza va de la raíz a la intermedia y al certificado final; la raíz está en el almacén del sistema. Si la C A es de confianza, el navegador confía en los certificados que ella firma."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de certificado según los dominios (DNS)",
+   "columnas": [
+    "Tipo",
+    "Cubre",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "**Simple** (un dominio)",
+     "**Un solo** nombre DNS",
+     "www.tienda.com"
+    ],
+    [
+     "**Múltiple** (SAN)",
+     "**Varios** nombres distintos en un certificado",
+     "tienda.com, api.tienda.com, otro.net"
+    ],
+    [
+     "**Wildcard** (comodín)",
+     "**Todos los subdominios** de un nivel",
+     "*.tienda.com"
+    ]
+   ],
+   "nota": "Validación: DV (dominio) · OV (organización) · EV (validación extendida) · Gestión de claves: generar, distribuir, almacenar (HSM), rotar, revocar, destruir",
+   "narracion": [
+    "El certificado simple cubre un solo nombre D N S, como www punto tienda punto com. El múltiple, S A N, cubre varios nombres distintos en un certificado. Y el wildcard, o comodín, cubre todos los subdominios de un nivel, como asterisco punto tienda punto com. La validación puede ser D V, de dominio; O V, de organización; o E V, de validación extendida. Y la gestión de claves incluye generar, distribuir, almacenar, en un H S M, rotar, revocar y destruir."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Métodos de ataque a la criptografía",
+   "columnas": [
+    "Ataque",
+    "Idea",
+    "Defensa"
+   ],
+   "filas": [
+    [
+     "**Fuerza bruta**",
+     "Probar **todas las claves**",
+     "**Claves largas** (AES-256)"
+    ],
+    [
+     "**Diccionario / rainbow tables**",
+     "Comparar **hashes** de claves comunes",
+     "**Sal (salt)** y hash lento (bcrypt)"
+    ],
+    [
+     "**MITM**",
+     "Certificado falso para interceptar",
+     "**Validar la cadena**, HSTS"
+    ],
+    [
+     "**Colisión de hash**",
+     "Dos mensajes con el **mismo hash**",
+     "No usar **MD5/SHA-1**"
+    ],
+    [
+     "**Implementación**",
+     "Fallas en el **software**, no en el algoritmo",
+     "**Parches**, librerías probadas"
+    ]
+   ],
+   "nota": "Casi nunca se rompe el algoritmo: se ataca la clave, la implementación o a la persona",
+   "narracion": [
+    "En la fuerza bruta se prueban todas las claves; la defensa son claves largas, como A E S doscientos cincuenta y seis. En diccionario y rainbow tables se comparan hashes de claves comunes; la defensa es la sal y un hash lento como bcrypt. En el M I T M se usa un certificado falso para interceptar; la defensa es validar la cadena y H S T S. En la colisión de hash, dos mensajes tienen el mismo hash; no se debe usar M D cinco ni S H A uno. Y en los ataques a la implementación, las fallas están en el software, no en el algoritmo; la defensa son parches y librerías probadas. Casi nunca se rompe el algoritmo: se ataca la clave, la implementación o a la persona."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para verificar una firma digital se usa:",
+   "opciones": [
+    "La clave privada del receptor",
+    "La clave pública del firmante",
+    "Una clave simétrica compartida",
+    "El hash de la contraseña"
+   ],
+   "correcta": "b",
+   "explicacion": "Se firma con la privada y se verifica con la pública del firmante.",
+   "explicacion_voz": "Se firma con la privada y se verifica con la pública del firmante."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un certificado wildcard como *.tienda.com cubre:",
+   "opciones": [
+    "Todos los subdominios de un nivel de tienda.com",
+    "Un solo dominio",
+    "Cualquier dominio de Internet",
+    "Solo la IP del servidor"
+   ],
+   "correcta": "a",
+   "explicacion": "Por ejemplo: api.tienda.com, mail.tienda.com, www.tienda.com.",
+   "explicacion_voz": "Por ejemplo: api punto tienda punto com, mail punto tienda punto com y www punto tienda punto com."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En una PKI, ¿quién firma los certificados?",
+   "opciones": [
+    "La RA",
+    "El usuario final",
+    "El navegador",
+    "La CA"
+   ],
+   "correcta": "d",
+   "explicacion": "La CA firma; la RA verifica la identidad previamente.",
+   "explicacion_voz": "La C A firma; la R A verifica la identidad previamente."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa de 20 personas quiere comunicaciones cifradas entre todos. Su sitio usa www.tienda.com, api.tienda.com y mail.tienda.com. (1) ¿Cuántas claves simétricas necesitaría entre todos? (2) ¿Y pares asimétricos? (3) ¿Qué certificado conviene para los tres nombres? (4) ¿Quién verifica la identidad y quién firma? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una empresa de veinte personas quiere comunicaciones cifradas entre todos. Su sitio usa www punto tienda punto com, api punto tienda punto com y mail punto tienda punto com. Uno: cuántas claves simétricas necesitaría entre todos. Dos: y cuántos pares asimétricos. Tres: qué certificado conviene para los tres nombres. Cuatro: quién verifica la identidad y quién firma. Resuelve.",
+   "solucion": [
+    "(1) **n(n − 1)/2 = 20 × 19 / 2 = 190 claves**",
+    "(2) **20 pares** (una pública y una privada por persona)",
+    "(3) **Wildcard** *.tienda.com (o **múltiple/SAN** con los tres nombres)",
+    "(4) La **RA verifica** la identidad y la **CA firma** el certificado"
+   ],
+   "narracion_solucion": "Propuesta. Uno: n por n menos uno entre dos, veinte por diecinueve entre dos, ciento noventa claves. Dos: veinte pares, uno por persona. Tres: un certificado wildcard, asterisco punto tienda punto com, o uno múltiple, S A N, con los tres nombres. Y cuatro: la R A verifica la identidad, y la C A firma el certificado."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Simétrico** (AES, una clave) · **asimétrico** (RSA, par) · **hash** (SHA-256) · **firma** (privada firma, pública verifica)",
+    "**TLS híbrido:** asimétrico para la clave de sesión, simétrico para los datos",
+    "**PKI:** **CA firma**, **RA verifica**, certificado X.509, CRL/OCSP, cadena de confianza",
+    "**Certificados:** simple, múltiple (SAN), wildcard · **Ataques:** fuerza bruta, diccionario, MITM, colisión"
+   ],
+   "narracion": [
+    "Para llevar al examen. Simétrico, como A E S, con una clave; asimétrico, como R S A, con un par; hash, como S H A doscientos cincuenta y seis; y firma, donde la privada firma y la pública verifica. T L S es híbrido: asimétrico para la clave de sesión y simétrico para los datos. En la P K I, la C A firma y la R A verifica, con certificado X quinientos nueve, C R L y O C S P, y cadena de confianza. Los certificados pueden ser simples, múltiples o wildcard. Y los ataques son fuerza bruta, diccionario, M I T M y colisión."
+   ]
+  }
+ ]
+}

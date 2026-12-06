@@ -1,0 +1,204 @@
+{
+ "curso": "Métricas, Modelación y Simulación de Sistemas",
+ "tema": "Teoría de colas II: notación de Kendall y M/M/1",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Métricas, Modelación y Simulación de Sistemas",
+   "titulo": "Teoría de ==colas== II: Kendall y M/M/1",
+   "subtitulo": "Notación de Kendall · factor de utilización · medidas de desempeño",
+   "narracion": [
+    "Repaso de métricas, modelación y simulación de sistemas. Tema seis: teoría de colas, segunda parte, con la notación de Kendall y el modelo M M uno. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Notación de Kendall: A / B / s / K / N / D",
+   "columnas": [
+    "Símbolo",
+    "Significa",
+    "Valores comunes"
+   ],
+   "filas": [
+    [
+     "**A**",
+     "Distribución de **llegadas**",
+     "**M** (markoviana: Poisson o exponencial), **D** (determinista), **G** (general)"
+    ],
+    [
+     "**B**",
+     "Distribución del **servicio**",
+     "M, D, G"
+    ],
+    [
+     "**s**",
+     "Número de **servidores**",
+     "1, 2, …"
+    ],
+    [
+     "**K**",
+     "**Capacidad** del sistema",
+     "Finita o infinita"
+    ],
+    [
+     "**N**",
+     "**Población** fuente",
+     "Finita o infinita"
+    ],
+    [
+     "**D**",
+     "**Disciplina** de servicio",
+     "**FIFO**, LIFO, prioridad"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "**M/M/1** = llegadas Poisson, servicio exponencial, **un** servidor, capacidad y población infinitas, **FIFO**.",
+   "narracion": [
+    "La notación de Kendall describe una cola con seis símbolos: A, la distribución de las llegadas; B, la del servicio; s, el número de servidores; K, la capacidad del sistema; N, la población fuente; y D, la disciplina de servicio.",
+    "M significa markoviana, es decir, Poisson o exponencial; D, determinista; y G, general. Un M M uno tiene llegadas Poisson, servicio exponencial, un servidor, capacidad y población infinitas, y disciplina F I F O."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Parámetros y estabilidad del M/M/s",
+   "a": {
+    "tag": "Parámetros",
+    "color": "verde",
+    "items": [
+     "**λ:** tasa de llegada (**1/λ** = tiempo medio entre llegadas)",
+     "**μ:** tasa de servicio (**1/μ** = tiempo medio de servicio)",
+     "**Política:** FIFO"
+    ]
+   },
+   "b": {
+    "tag": "Factor de utilización",
+    "items": [
+     "**M/M/1:** **ρ = λ / μ**",
+     "**M/M/s:** **ρ = λ / (s·μ)**",
+     "El sistema es **estable** si **ρ < 1**",
+     "Si **ρ ≥ 1**, la cola **crece sin límite**"
+    ]
+   },
+   "narracion": [
+    "Los parámetros son lambda, la tasa de llegada, y mu, la tasa de servicio, con política F I F O. El factor de utilización es rho igual a lambda entre mu para un servidor, y lambda entre s por mu para s servidores. El sistema es estable si rho es menor que uno; si no, la cola crece sin límite."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "M/M/1: medidas de desempeño (ρ < 1)",
+   "formulas": [
+    {
+     "nombre": "Utilización",
+     "expr": "ρ = λ / μ"
+    },
+    {
+     "nombre": "Clientes en el sistema (L) y en la cola (Lq)",
+     "expr": "L = ρ / (1 − ρ)   ·   Lq = ρ² / (1 − ρ)"
+    },
+    {
+     "nombre": "Tiempo en el sistema (W) y en la cola (Wq)",
+     "expr": "W = 1 / (μ − λ)   ·   Wq = ρ / (μ − λ)"
+    },
+    {
+     "nombre": "Ley de Little",
+     "expr": "L = λ · W   ·   Lq = λ · Wq"
+    }
+   ],
+   "narracion": [
+    "Para M M uno con rho menor que uno: el número medio de clientes en el sistema es L igual a rho entre uno menos rho, y en la cola, Lq igual a rho al cuadrado entre uno menos rho. El tiempo medio en el sistema es W igual a uno entre mu menos lambda, y en la cola, Wq igual a rho entre mu menos lambda. Y la ley de Little: L igual a lambda por W, y Lq igual a lambda por Wq."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ejemplo: cajero automático",
+   "formulas": [
+    {
+     "nombre": "Datos: llegadas cada 8 min, servicio 5 min",
+     "expr": "λ = 1/8 = 7,5 por hora   ·   μ = 1/5 = 12 por hora"
+    },
+    {
+     "nombre": "Utilización",
+     "expr": "ρ = 7,5 / 12 = 0,625  (estable)"
+    },
+    {
+     "nombre": "Cola: clientes y tiempo",
+     "expr": "Lq = 0,625² / 0,375 ≈ 1,04   ·   Wq = 0,625 / 4,5 h ≈ 8,3 min"
+    },
+    {
+     "nombre": "Probabilidad de que haya alguien en la cola",
+     "expr": "P(n ≥ 2) = ρ² ≈ 0,39"
+    }
+   ],
+   "narracion": [
+    "Ejemplo del cajero: llegadas cada ocho minutos y servicio de cinco minutos. Lambda es siete coma cinco por hora y mu es doce por hora. Rho es siete coma cinco entre doce, cero coma seiscientos veinticinco: el sistema es estable.",
+    "En la cola hay, en promedio, uno coma cero cuatro clientes, y cada cliente espera ocho coma tres minutos. La probabilidad de que haya alguien en la cola es rho al cuadrado, cerca de cero coma treinta y nueve."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la notación M/M/1, el primer M indica que las llegadas son:",
+   "opciones": [
+    "Deterministas",
+    "Markovianas (Poisson / exponencial)",
+    "Generales",
+    "Por prioridad"
+   ],
+   "correcta": "b",
+   "explicacion": "M = markoviana: llegadas Poisson o tiempos entre llegadas exponenciales.",
+   "explicacion_voz": "M significa markoviana: llegadas Poisson, o tiempos entre llegadas exponenciales."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un sistema M/M/1 es estable cuando el factor de utilización cumple:",
+   "opciones": [
+    "ρ > 1",
+    "ρ = 1",
+    "ρ < 1",
+    "ρ < 0"
+   ],
+   "correcta": "c",
+   "explicacion": "Es estable si ρ < 1; si no, la cola crece sin límite.",
+   "explicacion_voz": "Es estable si rho es menor que uno; si no, la cola crece sin límite."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si λ = 6 por hora y μ = 10 por hora en una cola M/M/1, ¿cuánto vale ρ?",
+   "opciones": [
+    "0,40",
+    "0,60",
+    "1,67",
+    "4,00"
+   ],
+   "correcta": "b",
+   "explicacion": "ρ = λ / μ = 6 / 10 = 0,60.",
+   "explicacion_voz": "Rho es lambda entre mu: seis entre diez, cero coma sesenta."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una ventanilla recibe 10 clientes por hora (Poisson) y atiende a 15 por hora (exponencial), con un solo empleado. (1) ¿Qué modelo de Kendall es? (2) Calcule ρ. (3) Calcule L. (4) Calcule W en minutos. (5) ¿Qué pasa si λ sube a 15? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una ventanilla recibe diez clientes por hora, Poisson, y atiende a quince por hora, exponencial, con un solo empleado. Uno: qué modelo de Kendall es. Dos: calcula rho. Tres: calcula L. Cuatro: calcula W en minutos. Cinco: qué pasa si lambda sube a quince. Resuelve.",
+   "solucion": [
+    "(1) **M/M/1** con disciplina FIFO",
+    "(2) **ρ = 10 / 15 ≈ 0,67** (estable)",
+    "(3) **L = ρ/(1−ρ) = 0,67/0,33 = 2** clientes",
+    "(4) **W = 1/(μ−λ) = 1/5 h = 12 minutos**",
+    "(5) **ρ = 1**: sistema **inestable**, la cola crece sin límite"
+   ],
+   "narracion_solucion": "Propuesta. Uno: M M uno con disciplina F I F O. Dos: rho es diez entre quince, cerca de cero coma sesenta y siete, estable. Tres: L es rho entre uno menos rho, igual a dos clientes. Cuatro: W es uno entre mu menos lambda, un quinto de hora, doce minutos. Y cinco: con lambda quince, rho es uno, el sistema es inestable y la cola crece sin límite."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Kendall:** A/B/s/K/N/D; **M** = markoviana",
+    "**M/M/1:** Poisson, exponencial, 1 servidor, FIFO",
+    "**ρ = λ/μ** (M/M/s: λ/sμ); **estable si ρ < 1**",
+    "**L = ρ/(1−ρ); Lq = ρ²/(1−ρ); W = 1/(μ−λ); Wq = ρ/(μ−λ)**",
+    "**Ley de Little:** L = λW"
+   ],
+   "narracion": [
+    "Para llevar al examen. Kendall: A, B, s, K, N, D, con M de markoviana. M M uno: Poisson, exponencial, un servidor y F I F O. Rho es lambda entre mu, y es estable si es menor que uno. L, Lq, W y Wq con sus fórmulas, y la ley de Little: L igual a lambda por W."
+   ]
+  }
+ ]
+}

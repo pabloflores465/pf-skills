@@ -1,0 +1,244 @@
+{
+ "curso": "Elaboración de Proyectos 2",
+ "tema": "Scrum (SBOK): principios, aspectos, roles y procesos",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 2 · Tema 5",
+   "titulo": "Scrum (SBOK): principios, aspectos, roles y procesos",
+   "subtitulo": "El marco de trabajo ágil más usado",
+   "narracion": [
+    "En este video vemos Scrum según la guía S B O K: sus seis principios, cinco aspectos, los roles principales y los diecinueve procesos agrupados en cinco fases."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "6 principios de Scrum",
+   "columnas": [
+    "Principio",
+    "Idea clave"
+   ],
+   "filas": [
+    [
+     "Control empírico del proceso",
+     "Transparencia, inspección y adaptación"
+    ],
+    [
+     "Autoorganización",
+     "El orden surge de la interacción individual"
+    ],
+    [
+     "Colaboración",
+     "Crear valor es un proceso compartido"
+    ],
+    [
+     "Priorización basada en valor",
+     "Entregar primero el máximo valor de negocio"
+    ],
+    [
+     "Time-boxing",
+     "El tiempo es una restricción que se gestiona"
+    ],
+    [
+     "Desarrollo iterativo",
+     "Gestionar cambios y satisfacer al cliente"
+    ]
+   ],
+   "nota": "Scrum se ejecuta en time-boxes con roles y responsabilidades definidos",
+   "narracion": [
+    "Los seis principios. Control empírico del proceso: transparencia, inspección y adaptación, aprendiendo por experimentación. Autoorganización: el orden surge de la interacción entre individuos. Colaboración: crear valor es un proceso compartido. Priorización basada en valor: entregar primero el máximo valor de negocio. Time-boxing: gestionar el tiempo como restricción. Y desarrollo iterativo: gestionar cambios y satisfacer las necesidades del cliente."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "5 aspectos de Scrum",
+   "columnas": [
+    "Aspecto",
+    "Qué cubre"
+   ],
+   "filas": [
+    [
+     "**Organización**",
+     "Roles y responsabilidades definidos"
+    ],
+    [
+     "**Justificación del negocio**",
+     "Evaluación y viabilidad antes de iniciar"
+    ],
+    [
+     "**Calidad**",
+     "Cumplir criterios de aceptación y valor esperado"
+    ],
+    [
+     "**Cambio**",
+     "Se acepta; cada sprint incorpora feedback"
+    ],
+    [
+     "**Riesgo**",
+     "Se minimiza trabajando en sprints"
+    ]
+   ],
+   "nota": "Riesgos: identificar, evaluar, priorizar, mitigar y comunicar",
+   "narracion": [
+    "Los cinco aspectos. Organización: roles y responsabilidades definidos. Justificación del negocio: la evaluación y viabilidad antes de iniciar el proyecto. Calidad: cumplir los criterios de aceptación y el valor esperado. Cambio: Scrum está diseñado para aceptarlo, incorporando la retroalimentación en cada sprint. Y riesgo: se minimiza al trabajar en sprints, y se identifica, evalúa, prioriza, mitiga y comunica."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Roles principales (core)",
+   "columnas": [
+    "Rol",
+    "Responsabilidad"
+   ],
+   "filas": [
+    [
+     "**Product Owner**",
+     "Voz del cliente; visión y justificación; prioriza el backlog"
+    ],
+    [
+     "**Scrum Master**",
+     "Facilitador; enseña Scrum y elimina impedimentos"
+    ],
+    [
+     "**Scrum Team**",
+     "Entiende requisitos, estima historias y crea entregables"
+    ]
+   ],
+   "nota": "Roles no principales (opcionales): interesados del negocio y proveedores",
+   "narracion": [
+    "Los roles principales son obligatorios. El Product Owner es la voz del cliente: articula los requisitos, mantiene la justificación del negocio y prioriza el backlog. El Scrum Master es el facilitador: enseña las prácticas de Scrum, elimina impedimentos y asegura que se sigan los procesos. Y el Scrum Team entiende los requisitos, estima las historias de usuario y crea los entregables. Los interesados del negocio y los proveedores son roles opcionales."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "19 procesos en 5 fases",
+   "nodos": [
+    {
+     "titulo": "Iniciar",
+     "texto": "1 a 6"
+    },
+    {
+     "titulo": "Planificar",
+     "texto": "7 a 12"
+    },
+    {
+     "titulo": "Ejecutar",
+     "texto": "13 a 15"
+    },
+    {
+     "titulo": "Revisar",
+     "texto": "16 y 17"
+    },
+    {
+     "titulo": "Liberar",
+     "texto": "18 y 19"
+    }
+   ],
+   "pie": "6 + 6 + 3 + 2 + 2 = 19 procesos · las fases centrales se repiten en cada sprint",
+   "narracion": [
+    "Los diecinueve procesos se agrupan en cinco fases. Iniciar, procesos uno a seis. Planificar y estimar, siete a doce. Implementar, trece a quince. Revisar y retrospectiva, dieciséis y diecisiete. Y liberar, dieciocho y diecinueve. Las fases centrales se repiten en cada sprint."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Procesos clave por fase",
+   "columnas": [
+    "Fase",
+    "Procesos"
+   ],
+   "filas": [
+    [
+     "Iniciar",
+     "Visión, Scrum Master e interesados, equipo, épicas, backlog priorizado, plan de releases"
+    ],
+    [
+     "Planificar",
+     "Historias, estimar, comprometer, tareas, sprint backlog"
+    ],
+    [
+     "Implementar",
+     "Crear entregables, daily standup, refinar backlog"
+    ],
+    [
+     "Revisar",
+     "Demostrar y validar sprint · retrospectiva"
+    ],
+    [
+     "Liberar",
+     "Enviar entregables · retrospectiva del release"
+    ]
+   ],
+   "nota": "Product Owner: define la visión, crea épicas y personas, prioriza el backlog y define el Done",
+   "narracion": [
+    "Los procesos clave. En iniciar: crear la visión, identificar al Scrum Master y los interesados, formar el equipo, desarrollar épicas, crear el backlog priorizado del producto y planificar los releases. En planificar: crear y estimar historias de usuario, comprometerlas, identificar y estimar tareas, y crear el sprint backlog. En implementar: crear entregables, la reunión diaria y refinar el backlog. En revisar: demostrar y validar el sprint, y la retrospectiva. Y en liberar: enviar los entregables y hacer la retrospectiva del release."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuántos principios tiene Scrum según el SBOK?",
+   "opciones": [
+    "3",
+    "5",
+    "6",
+    "12"
+   ],
+   "correcta": "c",
+   "explicacion": "Son 6 principios; los aspectos son 5 y los procesos 19.",
+   "explicacion_voz": "Son seis principios; los aspectos son cinco y los procesos diecinueve."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Quién elimina los impedimentos del equipo?",
+   "opciones": [
+    "El Scrum Master",
+    "El Product Owner",
+    "El cliente",
+    "El Scrum Team por separado"
+   ],
+   "correcta": "a",
+   "explicacion": "El Scrum Master facilita y elimina impedimentos.",
+   "explicacion_voz": "El Scrum Master facilita y elimina impedimentos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La fase «Implementar» incluye el proceso:",
+   "opciones": [
+    "Crear la visión",
+    "Estimar historias de usuario",
+    "Enviar entregables",
+    "Conducir el daily standup"
+   ],
+   "correcta": "d",
+   "explicacion": "Implementar: crear entregables, daily standup y refinar el backlog.",
+   "explicacion_voz": "Implementar: crear entregables, daily standup y refinar el backlog."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un equipo recién se forma para un producto nuevo. (a) ¿Quién define la visión y prioriza el backlog? (b) ¿Quién facilita la reunión y elimina bloqueos? (c) ¿Qué proceso y en qué fase se estima el esfuerzo de las historias? (d) ¿Qué principio guía el entregar primero lo que más valor aporta?",
+   "narracion_enunciado": "Un equipo recién se forma para un producto nuevo. Quién define la visión y prioriza el backlog. Quién facilita la reunión y elimina bloqueos. Qué proceso y en qué fase se estima el esfuerzo de las historias. Y qué principio guía el entregar primero lo que más valor aporta.",
+   "solucion": [
+    "Visión y backlog: **Product Owner**",
+    "Facilita y elimina bloqueos: **Scrum Master**",
+    "Estimar historias: proceso **Estimar historias de usuario**, fase **Planificar y estimar**",
+    "Entregar primero lo de más valor: **priorización basada en valor**",
+    "El Scrum Team **estima y crea** los entregables"
+   ],
+   "narracion_solucion": [
+    "La visión y el backlog los define el Product Owner. Quien facilita y elimina bloqueos es el Scrum Master. La estimación de historias es el proceso estimar historias de usuario, en la fase planificar y estimar. Y entregar primero lo que más valor aporta es el principio de priorización basada en valor. El Scrum Team estima y crea los entregables."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**6 principios** · **5 aspectos** · **19 procesos** en **5 fases**",
+    "Principios: empírico, autoorganización, colaboración, valor, time-boxing, iterativo",
+    "Roles: **Product Owner** · **Scrum Master** · **Scrum Team**",
+    "Fases: **iniciar, planificar, implementar, revisar, liberar**",
+    "Scrum acepta el **cambio** y reduce el **riesgo** con sprints"
+   ],
+   "narracion": [
+    "Para llevar al examen: Scrum tiene seis principios, cinco aspectos y diecinueve procesos en cinco fases. Los roles son Product Owner, Scrum Master y Scrum Team. Las fases son iniciar, planificar, implementar, revisar y liberar. Y Scrum acepta el cambio y reduce el riesgo trabajando en sprints."
+   ]
+  }
+ ]
+}

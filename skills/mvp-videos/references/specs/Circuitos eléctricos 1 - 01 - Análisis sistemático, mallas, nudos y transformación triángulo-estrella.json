@@ -1,0 +1,193 @@
+{
+ "curso": "Circuitos eléctricos 1",
+ "tema": "Análisis sistemático de circuitos: mallas, nudos y transformación triángulo-estrella",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos eléctricos 1 · Tema 1",
+   "titulo": "Análisis sistemático: mallas, nudos y transformación triángulo-estrella",
+   "subtitulo": "Leyes de Kirchhoff, método de mallas, método de nudos y Δ–Y",
+   "narracion": [
+    "En este video repasamos las leyes de Kirchhoff, el método de las mallas, el método de los nudos y la transformación triángulo estrella."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Leyes fundamentales",
+   "a": {
+    "tag": "Ley de Ohm y Kirchhoff",
+    "color": "verde",
+    "items": [
+     "**Ohm**: V = I · R",
+     "**KCL** (corrientes): la suma de corrientes en un nudo es **cero**",
+     "**KVL** (voltajes): la suma de voltajes en una malla es **cero**",
+     "Potencia: P = V · I = I² · R = V² / R"
+    ]
+   },
+   "b": {
+    "tag": "Serie y paralelo",
+    "color": "rojo",
+    "items": [
+     "**Serie**: la misma corriente · R total = R₁ + R₂ + …",
+     "**Paralelo**: el mismo voltaje · 1/R total = 1/R₁ + 1/R₂ + …",
+     "**Divisor de voltaje**: V₁ = V · R₁ / (R₁ + R₂)",
+     "**Divisor de corriente**: I₁ = I · R₂ / (R₁ + R₂)"
+    ]
+   },
+   "narracion": [
+    "La ley de Ohm dice que el voltaje es corriente por resistencia. La ley de corrientes de Kirchhoff dice que la suma de corrientes en un nudo es cero, y la de voltajes, que la suma de voltajes en una malla es cero. La potencia es voltaje por corriente, o corriente al cuadrado por resistencia.",
+    "En serie, la corriente es la misma y las resistencias se suman. En paralelo, el voltaje es el mismo y se suman los inversos. El divisor de voltaje reparte el voltaje en proporción a la resistencia, y el divisor de corriente, en proporción inversa."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Método de mallas",
+   "pasos": [
+    {
+     "titulo": "Identificar las **mallas** y asignar una corriente de malla (sentido horario)",
+     "texto": ""
+    },
+    {
+     "titulo": "Escribir **KVL** en cada malla",
+     "texto": ""
+    },
+    {
+     "titulo": "Las resistencias compartidas restan la corriente de la malla vecina",
+     "texto": ""
+    },
+    {
+     "titulo": "Resolver el **sistema de ecuaciones**",
+     "texto": ""
+    },
+    {
+     "titulo": "Obtener voltajes, corrientes de rama y **potencias**",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "En el método de mallas: primero, identificar las mallas y asignar una corriente de malla en sentido horario. Segundo, escribir la ley de voltajes en cada malla. Tercero, recordar que las resistencias compartidas restan la corriente de la malla vecina. Cuarto, resolver el sistema de ecuaciones. Y quinto, obtener voltajes, corrientes de rama y potencias."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ejemplo de mallas",
+   "formulas": [
+    {
+     "nombre": "Datos",
+     "expr": "Fuente 12 V · R₁ = 2 Ω · R₂ = 4 Ω (compartida) · R₃ = 6 Ω",
+     "nota": "dos mallas; la segunda sin fuente"
+    },
+    {
+     "nombre": "Ecuaciones",
+     "expr": "6·I₁ − 4·I₂ = 12 · −4·I₁ + 10·I₂ = 0",
+     "nota": "(R₁ + R₂) y (R₂ + R₃) en la diagonal"
+    },
+    {
+     "nombre": "Solución",
+     "expr": "I₁ = 2.73 A · I₂ = 1.09 A",
+     "nota": "potencia de la fuente: 12 × 2.73 = 32.7 W"
+    }
+   ],
+   "narracion": [
+    "Con una fuente de doce voltios, R uno de dos ohmios, R dos compartida de cuatro y R tres de seis. Las ecuaciones: seis I uno menos cuatro I dos igual a doce, y menos cuatro I uno más diez I dos igual a cero. Resolviendo, I uno es dos punto setenta y tres amperios e I dos, uno punto cero nueve. La fuente entrega treinta y dos punto siete vatios, igual a la suma de potencias de las tres resistencias."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Método de nudos y transformación triángulo-estrella",
+   "a": {
+    "tag": "Método de nudos",
+    "color": "verde",
+    "items": [
+     "Elegir un nudo de **referencia** (tierra)",
+     "Escribir **KCL** en cada nudo restante",
+     "Corrientes = (V nudo − V vecino) / R",
+     "Resolver para los **voltajes de nudo**",
+     "Conviene cuando hay **más mallas que nudos**"
+    ]
+   },
+   "b": {
+    "tag": "Triángulo-estrella (Δ–Y)",
+    "color": "rojo",
+    "items": [
+     "Δ → Y: **R_Y = producto de las dos adyacentes / suma de las tres**",
+     "Y → Δ: **R_Δ = (suma de productos de a dos) / resistencia opuesta**",
+     "Si las tres son iguales: **R_Y = R_Δ / 3**",
+     "Ej.: Δ de 10, 20 y 30 Ω → Y de **5, 3.33 y 10 Ω**"
+    ]
+   },
+   "narracion": [
+    "En el método de nudos se elige un nudo de referencia, o tierra, se escribe la ley de corrientes en cada nudo restante, con corrientes iguales a la diferencia de voltajes entre la resistencia, y se resuelve para los voltajes de nudo. Conviene cuando hay más mallas que nudos.",
+    "En la transformación triángulo estrella, cada resistencia de la estrella es el producto de las dos adyacentes de la delta, dividido entre la suma de las tres. Si las tres son iguales, la resistencia de la estrella es un tercio de la de la delta. Por ejemplo, una delta de diez, veinte y treinta ohmios da una estrella de cinco, tres punto treinta y tres y diez ohmios."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La ley de voltajes de Kirchhoff (KVL) establece que, en una malla, la suma de voltajes es:",
+   "opciones": [
+    "Igual a la corriente",
+    "Igual a la potencia",
+    "Cero",
+    "Infinita"
+   ],
+   "correcta": "c",
+   "explicacion": "Es conservación de energía en un lazo cerrado.",
+   "explicacion_voz": "Es conservación de energía en un lazo cerrado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una delta con tres resistencias de 30 Ω equivale a una estrella con:",
+   "opciones": [
+    "10 Ω cada una",
+    "90 Ω cada una",
+    "15 Ω cada una",
+    "30 Ω cada una"
+   ],
+   "correcta": "a",
+   "explicacion": "R_Y = R_Δ / 3 = 10 Ω.",
+   "explicacion_voz": "R_Y = R_Δ / 3 = 10 Ω."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El método de nudos aplica principalmente la ley de:",
+   "opciones": [
+    "Voltajes de Kirchhoff",
+    "Corrientes de Kirchhoff",
+    "Faraday",
+    "Lenz"
+   ],
+   "correcta": "b",
+   "explicacion": "Se escribe KCL en cada nudo.",
+   "explicacion_voz": "Se escribe KCL en cada nudo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Circuito de dos mallas: fuente de 12 V, R₁ = 2 Ω, R₂ = 4 Ω compartida y R₃ = 6 Ω. (a) Escribe las ecuaciones de malla. (b) Halla I₁ e I₂. (c) ¿Qué voltaje cae en R₂? (d) Comprueba el balance de potencia.",
+   "narracion_enunciado": "Circuito de dos mallas: fuente de doce voltios, R uno de dos ohmios, R dos de cuatro ohmios compartida y R tres de seis ohmios. Escribe las ecuaciones de malla, halla I uno e I dos, di qué voltaje cae en R dos, y comprueba el balance de potencia.",
+   "solucion": [
+    "Malla 1: **6·I₁ − 4·I₂ = 12** · Malla 2: **−4·I₁ + 10·I₂ = 0**",
+    "De la segunda: I₂ = 0.4·I₁ → 4.4·I₁ = 12 → **I₁ = 2.73 A**, **I₂ = 1.09 A**",
+    "V en R₂ = 4 × (I₁ − I₂) = 4 × 1.64 = **6.55 V**",
+    "Potencias: R₁ = **14.88 W**, R₂ = **10.71 W**, R₃ = **7.14 W** → total **32.73 W**",
+    "La fuente entrega 12 × 2.73 = **32.73 W**: el balance **cuadra**"
+   ],
+   "narracion_solucion": [
+    "La malla uno da seis I uno menos cuatro I dos igual a doce, y la malla dos, menos cuatro I uno más diez I dos igual a cero. De la segunda, I dos es cero punto cuatro I uno, así que cuatro punto cuatro I uno es doce: I uno es dos punto setenta y tres amperios e I dos, uno punto cero nueve. El voltaje en R dos es cuatro por la diferencia, uno punto sesenta y cuatro: seis punto cincuenta y cinco voltios. Las potencias son catorce punto ochenta y ocho, diez punto setenta y uno y siete punto catorce vatios: treinta y dos punto setenta y tres en total. La fuente entrega doce por dos punto setenta y tres, treinta y dos punto setenta y tres vatios: el balance cuadra."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**KCL**: corrientes en un nudo = 0 · **KVL**: voltajes en una malla = 0",
+    "**Mallas**: KVL por malla; compartidas restan",
+    "**Nudos**: KCL por nudo con referencia",
+    "**Δ → Y**: producto de adyacentes / suma",
+    "Igual valor: **R_Y = R_Δ / 3**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la ley de corrientes dice que en un nudo la suma es cero, y la de voltajes, que en una malla la suma es cero. Mallas aplica voltajes por malla, y las resistencias compartidas restan. Nudos aplica corrientes por nudo con un nudo de referencia. De delta a estrella, producto de adyacentes entre la suma. Y si son iguales, la estrella es la delta entre tres."
+   ]
+  }
+ ]
+}

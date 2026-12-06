@@ -1,0 +1,204 @@
+{
+ "curso": "Análisis de datos",
+ "tema": "Regularización L1 y L2",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Análisis de datos · Tema 5",
+   "titulo": "Regularización L1 y L2",
+   "subtitulo": "Ridge, Lasso y cómo elegir la penalización",
+   "narracion": [
+    "En este video vemos la regularización L uno y L dos en regresión: por qué se necesita, qué hacen Ridge y Lasso con los coeficientes, la intuición geométrica, y cómo elegir la penalización con validación cruzada."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ridge (L2) y Lasso (L1)",
+   "formulas": [
+    {
+     "nombre": "Ridge (L2)",
+     "expr": "min ‖y − Xβ‖² + λ · Σ βⱼ²      β̂ = (XᵀX + λI)⁻¹ Xᵀ y",
+     "nota": "Encoge todos los coeficientes; casi nunca los lleva a 0"
+    },
+    {
+     "nombre": "Lasso (L1)",
+     "expr": "min ½‖y − Xβ‖² + λ · Σ |βⱼ|",
+     "nota": "Lleva coeficientes exactamente a 0: selección de variables"
+    },
+    {
+     "nombre": "Elastic Net",
+     "expr": "min ½‖y − Xβ‖² + λ [ α·Σ|βⱼ| + (1 − α)/2 · Σ βⱼ² ]",
+     "nota": "Mezcla L1 y L2: útil con predictores correlacionados"
+    }
+   ],
+   "narracion": [
+    "Ridge, o L dos, minimiza el error cuadrático más lambda por la suma de los coeficientes al cuadrado, con solución cerrada: X transpuesta X más lambda por la identidad, invertida. Encoge todos los coeficientes, pero casi nunca los lleva a cero. Lasso, o L uno, suma lambda por los valores absolutos, y lleva coeficientes exactamente a cero: hace selección de variables. Elastic Net mezcla ambos y es útil con predictores correlacionados."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Geometría y enfoque bayesiano",
+   "a": {
+    "tag": "L2 (Ridge)",
+    "color": "verde",
+    "items": [
+     "Región de restricción: **círculo** (β₁² + β₂² ≤ t)",
+     "La solución toca el borde sin favorecer los ejes",
+     "Equivale a un **prior gaussiano** sobre β",
+     "Coeficientes pequeños pero **distintos de cero**"
+    ]
+   },
+   "b": {
+    "tag": "L1 (Lasso)",
+    "color": "rojo",
+    "items": [
+     "Región de restricción: **rombo** (|β₁| + |β₂| ≤ t)",
+     "Las **esquinas** están sobre los ejes → coeficientes en **0**",
+     "Equivale a un **prior de Laplace** sobre β",
+     "Modelo **disperso** e interpretable"
+    ]
+   },
+   "narracion": [
+    "Con L dos, la región de restricción es un círculo: la solución toca el borde sin favorecer los ejes. Equivale a un prior gaussiano, y deja coeficientes pequeños pero distintos de cero.",
+    "Con L uno, la región es un rombo, y sus esquinas están sobre los ejes, así que algunos coeficientes quedan en cero. Equivale a un prior de Laplace, y da modelos dispersos e interpretables."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo con una variable (datos centrados): Sxy = 12, Sxx = 8",
+   "columnas": [
+    "λ",
+    "Ridge: Sxy / (Sxx + λ)",
+    "Lasso: max(Sxy − λ, 0) / Sxx"
+   ],
+   "filas": [
+    [
+     "0",
+     "12 / 8 = 1.50",
+     "12 / 8 = 1.50"
+    ],
+    [
+     "2",
+     "12 / 10 = 1.20",
+     "10 / 8 = 1.25"
+    ],
+    [
+     "4",
+     "12 / 12 = 1.00",
+     "8 / 8 = 1.00"
+    ],
+    [
+     "8",
+     "12 / 16 = 0.75",
+     "4 / 8 = 0.50"
+    ],
+    [
+     "12",
+     "12 / 20 = 0.60",
+     "0 / 8 = 0.00"
+    ]
+   ],
+   "nota": "Ridge reduce de forma suave; Lasso resta una constante y llega a 0",
+   "narracion": [
+    "Con una variable centrada, S x y igual a doce y S x x igual a ocho, sin penalización el coeficiente es uno punto cinco. Con Ridge, el coeficiente es doce entre ocho más lambda: con lambda cuatro vale uno, con ocho, cero punto setenta y cinco, y con doce, cero punto sesenta. Con Lasso, es el máximo entre doce menos lambda y cero, entre ocho: con lambda cuatro vale uno, con ocho, cero punto cinco, y con doce, exactamente cero. Ridge reduce de forma suave, y Lasso resta una constante y llega a cero."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Cómo elegir λ y aplicar la regularización",
+   "pasos": [
+    {
+     "titulo": "Estandarizar los predictores (media 0, desviación 1)",
+     "texto": ""
+    },
+    {
+     "titulo": "No penalizar el intercepto β₀",
+     "texto": ""
+    },
+    {
+     "titulo": "Probar una rejilla de valores de λ (escala logarítmica)",
+     "texto": ""
+    },
+    {
+     "titulo": "Validación cruzada k-fold: elegir el λ de menor error",
+     "texto": ""
+    },
+    {
+     "titulo": "Regla de 1 error estándar: λ más simple dentro de 1 EE del mínimo",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Para aplicar la regularización: primero se estandarizan los predictores, porque la penalización depende de la escala. No se penaliza el intercepto. Se prueba una rejilla de valores de lambda en escala logarítmica. Con validación cruzada de k bloques se elige el lambda de menor error. Y con la regla de un error estándar se escoge el lambda más simple dentro de un error estándar del mínimo."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Por qué Lasso puede llevar coeficientes exactamente a cero?",
+   "opciones": [
+    "Porque usa un prior gaussiano",
+    "Porque su región de restricción (rombo) tiene esquinas sobre los ejes",
+    "Porque no tiene parámetro λ",
+    "Porque ignora el error"
+   ],
+   "correcta": "b",
+   "explicacion": "Las esquinas del rombo caen sobre los ejes: coeficientes en 0.",
+   "explicacion_voz": "Las esquinas del rombo caen sobre los ejes: coeficientes en 0."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Antes de aplicar regularización conviene:",
+   "opciones": [
+    "Eliminar el intercepto",
+    "Usar solo una variable",
+    "Aumentar n",
+    "Estandarizar los predictores"
+   ],
+   "correcta": "d",
+   "explicacion": "La penalización depende de la escala de cada variable.",
+   "explicacion_voz": "La penalización depende de la escala de cada variable."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El valor de λ se elige normalmente mediante:",
+   "opciones": [
+    "Validación cruzada",
+    "El valor de R²",
+    "El orden de las columnas",
+    "La mediana de Y"
+   ],
+   "correcta": "a",
+   "explicacion": "Se escoge el λ con menor error de validación cruzada.",
+   "explicacion_voz": "Se escoge el λ con menor error de validación cruzada."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un modelo tiene 200 predictores, n = 150 observaciones, muchos correlacionados, y se espera que solo ~10 sean relevantes. ¿Qué método usarías y por qué? Además, con Sxy = 12 y Sxx = 8, calcula el coeficiente Ridge con λ = 8 y el de Lasso con λ = 8.",
+   "narracion_enunciado": "Un modelo tiene doscientos predictores y ciento cincuenta observaciones, muchos correlacionados, y se espera que solo unos diez sean relevantes. Qué método usarías y por qué. Además, con S x y igual a doce y S x x igual a ocho, calcula el coeficiente de Ridge con lambda ocho y el de Lasso con lambda ocho.",
+   "solucion": [
+    "**p = 200 > n = 150**: mínimos cuadrados no tiene solución única",
+    "Pocas variables relevantes → **Lasso** (selecciona); correlacionadas → **Elastic Net**",
+    "**Ridge** (λ = 8): 12 / (8 + 8) = **0.75**",
+    "**Lasso** (λ = 8): (12 − 8) / 8 = **0.50**",
+    "Elegir λ con **validación cruzada** y predictores **estandarizados**"
+   ],
+   "narracion_solucion": [
+    "Como p es doscientos y n ciento cincuenta, mínimos cuadrados no tiene solución única. Con pocas variables relevantes conviene Lasso, que selecciona; y como están correlacionadas, mejor Elastic Net. El coeficiente Ridge con lambda ocho es doce entre dieciséis: cero punto setenta y cinco. El de Lasso es doce menos ocho, entre ocho: cero punto cinco. Y se elige lambda con validación cruzada, con predictores estandarizados."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Ridge (L2)**: λΣβ², encoge; prior gaussiano",
+    "**Lasso (L1)**: λΣ|β|, ceros; prior de Laplace",
+    "**Elastic Net**: mezcla de L1 y L2",
+    "**Estandarizar**, no penalizar β₀, **λ por validación cruzada**",
+    "**p > n** o multicolinealidad → regularizar"
+   ],
+   "narracion": [
+    "Para llevar al examen: Ridge usa L dos, encoge coeficientes y equivale a un prior gaussiano. Lasso usa L uno, produce ceros y equivale a un prior de Laplace. Elastic Net mezcla ambos. Se estandarizan los predictores, no se penaliza el intercepto, y lambda se elige por validación cruzada. Y cuando hay más predictores que observaciones o multicolinealidad, conviene regularizar."
+   ]
+  }
+ ]
+}

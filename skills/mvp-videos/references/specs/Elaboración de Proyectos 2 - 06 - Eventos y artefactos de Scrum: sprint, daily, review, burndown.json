@@ -1,0 +1,223 @@
+{
+ "curso": "Elaboración de Proyectos 2",
+ "tema": "Eventos y artefactos de Scrum: sprint, daily, review, burndown",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 2 · Tema 6",
+   "titulo": "Eventos y artefactos de Scrum",
+   "subtitulo": "Sprint, daily, review, retrospectiva, scrumboard y burndown",
+   "narracion": [
+    "En este video vemos los eventos con time-box de Scrum, el daily standup, el scrumboard, el burndown chart, y cómo se escriben las historias de usuario."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Time-boxes de un sprint de 4 semanas",
+   "columnas": [
+    "Evento",
+    "Duración máxima"
+   ],
+   "filas": [
+    [
+     "**Sprint**",
+     "1 a 4 semanas"
+    ],
+    [
+     "**Sprint Planning**",
+     "8 horas"
+    ],
+    [
+     "**Daily Standup**",
+     "15 minutos por día"
+    ],
+    [
+     "**Sprint Review**",
+     "4 horas"
+    ],
+    [
+     "**Retrospectiva del sprint**",
+     "4 horas"
+    ]
+   ],
+   "nota": "Time-boxing: fijar un tiempo para cada proceso y actividad → equipos enfocados y de alta velocidad",
+   "narracion": [
+    "Los eventos de Scrum tienen un tiempo máximo, un time-box. El sprint dura de una a cuatro semanas. Para un sprint de cuatro semanas, la planificación del sprint dura hasta ocho horas, el daily standup quince minutos cada día, la revisión del sprint hasta cuatro horas, y la retrospectiva del sprint hasta cuatro horas. El time-boxing produce equipos más enfocados y de alta velocidad."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Daily Standup",
+   "a": {
+    "tag": "Qué es",
+    "color": "verde",
+    "items": [
+     "Reunión diaria de **15 minutos**",
+     "Cada miembro responde: ¿qué **hice**? ¿qué **haré**? ¿qué **impedimentos** tengo?",
+     "Permite **autoorganizarse** y comprometerse entre sí"
+    ]
+   },
+   "b": {
+    "tag": "Qué NO es",
+    "color": "rojo",
+    "items": [
+     "Una reunión de **estado** para el gerente",
+     "Una reunión de **resolución de problemas**",
+     "Los problemas se atienden **después**, con las personas necesarias"
+    ]
+   },
+   "narracion": [
+    "El daily standup es una reunión diaria de quince minutos. Cada miembro responde tres preguntas: qué hice desde la última reunión, qué haré antes de la siguiente, y qué impedimentos tengo. Permite al equipo autoorganizarse y comprometerse entre sí.",
+    "No es una reunión de estado para el gerente, ni una reunión de resolución de problemas: los problemas se atienden después, con las personas necesarias."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Scrumboard (tablero de tareas)",
+   "nodos": [
+    {
+     "titulo": "Historias",
+     "texto": "Historias de usuario del sprint"
+    },
+    {
+     "titulo": "Por hacer",
+     "texto": "To do"
+    },
+    {
+     "titulo": "En curso",
+     "texto": "In progress"
+    },
+    {
+     "titulo": "Pruebas",
+     "texto": "Testing (opcional)"
+    },
+    {
+     "titulo": "Completo",
+     "texto": "Complete"
+    }
+   ],
+   "pie": "Tablero de progreso que muestra dónde está el equipo respecto a historias y tareas · se actualiza en el daily",
+   "narracion": [
+    "El scrumboard, también llamado tablero de tareas, es un rastreador visual del progreso durante el sprint. Las filas son las historias de usuario y las columnas son por hacer, en curso, a veces pruebas, y completo. Muestra dónde está el equipo respecto a completar las historias y tareas, y se actualiza en el daily."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Burndown chart",
+   "formulas": [
+    {
+     "nombre": "Qué muestra",
+     "expr": "Trabajo restante vs tiempo restante",
+     "nota": "eje Y: story points u horas · eje X: días del sprint"
+    },
+    {
+     "nombre": "Línea ideal",
+     "expr": "Restante = total − (total / días) × día",
+     "nota": "el último día no debe quedar trabajo"
+    },
+    {
+     "nombre": "Ejemplo: 20 puntos, 10 días",
+     "expr": "Día 5 ideal = 20 − 2 × 5 = 10 puntos",
+     "nota": "si el real es 14, el equipo va atrasado"
+    }
+   ],
+   "narracion": [
+    "El burndown chart es un gráfico del trabajo restante en relación con el tiempo restante, en story points u horas, contra los días del sprint. Se actualiza a diario. La línea ideal baja de forma constante, y el último día no debe quedar trabajo. Por ejemplo, con veinte puntos y diez días, el ideal al día cinco es veinte menos dos por cinco: diez puntos. Si el real es catorce, el equipo va atrasado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Historias de usuario y retrospectiva",
+   "a": {
+    "tag": "Historia de usuario",
+    "color": "verde",
+    "items": [
+     "**Como** <rol> **quiero** <función> **para** <beneficio>",
+     "Lleva **criterios de aceptación**",
+     "Se estima en **story points**"
+    ]
+   },
+   "b": {
+    "tag": "Retrospectiva",
+    "color": "rojo",
+    "items": [
+     "Reflexión del equipo para **mejorar**",
+     "Datos **cualitativos y cuantitativos**",
+     "Pocas **acciones** accionables (Kaizen)",
+     "Sin **buscar culpables**"
+    ]
+   },
+   "narracion": [
+    "Una historia de usuario se escribe: como un rol, quiero una función, para obtener un beneficio. Lleva criterios de aceptación y se estima en story points.",
+    "La retrospectiva es una reflexión del equipo para mejorar. Usa datos cualitativos y cuantitativos, limita las acciones a unas pocas, y evita buscar culpables: la responsabilidad es compartida."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para un sprint de 4 semanas, el Sprint Planning dura como máximo:",
+   "opciones": [
+    "4 horas",
+    "8 horas",
+    "15 minutos",
+    "2 días"
+   ],
+   "correcta": "b",
+   "explicacion": "Planning 8 h; review y retrospectiva 4 h; daily 15 min.",
+   "explicacion_voz": "Planning, ocho horas. Review y retrospectiva, cuatro horas. Daily, quince minutos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué NO se responde en el daily standup?",
+   "opciones": [
+    "Qué hice desde la última reunión",
+    "Qué haré hasta la próxima",
+    "Qué impedimentos tengo",
+    "Cuánto cuesta el proyecto"
+   ],
+   "correcta": "d",
+   "explicacion": "El daily no es reunión de estado ni de costos.",
+   "explicacion_voz": "El daily no es una reunión de estado ni de costos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Sprint de 20 puntos y 10 días. El trabajo restante ideal al día 5 es:",
+   "opciones": [
+    "10 puntos",
+    "5 puntos",
+    "15 puntos",
+    "20 puntos"
+   ],
+   "correcta": "a",
+   "explicacion": "20 − 2 × 5 = 10 puntos.",
+   "explicacion_voz": "20 menos 2 por 5, igual a 10 puntos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Sprint de 10 días con 20 story points. Al día 5 quedan 14 puntos. (a) ¿Cuánto debería quedar según la línea ideal? (b) ¿El equipo va adelantado o atrasado? (c) Escribe una historia de usuario para «recuperar contraseña» y (d) di en qué evento se revisa la causa del atraso.",
+   "narracion_enunciado": "Sprint de diez días con veinte story points. Al día cinco quedan catorce puntos. Cuánto debería quedar según la línea ideal. Si el equipo va adelantado o atrasado. Escribe una historia de usuario para recuperar contraseña. Y di en qué evento se revisa la causa del atraso.",
+   "solucion": [
+    "Ideal al día 5 = 20 − (20 / 10) × 5 = **10 puntos**",
+    "Quedan 14: **4 puntos de atraso** → equipo **atrasado**",
+    "Historia: **Como** usuario **quiero** recuperar mi contraseña **para** volver a entrar a mi cuenta",
+    "Criterio de aceptación: llega un enlace al correo registrado",
+    "Causas y mejoras: **retrospectiva** del sprint (impedimentos, en el **daily**)"
+   ],
+   "narracion_solucion": [
+    "El ideal al día cinco es veinte menos dos por cinco: diez puntos. Quedan catorce, cuatro puntos de atraso: el equipo va atrasado. Una historia: como usuario quiero recuperar mi contraseña para volver a entrar a mi cuenta, con el criterio de aceptación de que llega un enlace al correo registrado. Las causas y mejoras se revisan en la retrospectiva del sprint, y los impedimentos se reportan en el daily."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Time-boxes (sprint de 4 sem): **planning 8 h** · **daily 15 min** · **review 4 h** · **retro 4 h**",
+    "Daily: **hice · haré · impedimentos**",
+    "**Scrumboard**: historias × por hacer / en curso / completo",
+    "**Burndown**: trabajo restante vs días · ideal vs real",
+    "Historia: **Como… quiero… para…** + criterios de aceptación"
+   ],
+   "narracion": [
+    "Para llevar al examen: en un sprint de cuatro semanas, la planificación dura ocho horas, el daily quince minutos, la revisión cuatro horas y la retrospectiva cuatro horas. En el daily se responde qué hice, qué haré y qué impedimentos tengo. El scrumboard muestra historias contra por hacer, en curso y completo. El burndown muestra el trabajo restante contra los días, ideal contra real. Y una historia es: como, quiero, para, con criterios de aceptación."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "curso": "Sistemas Inteligentes",
+ "tema": "Máquina de Boltzmann y modelos basados en energía",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas Inteligentes · Tema 3",
+   "titulo": "Máquina de Boltzmann y modelos basados en energía",
+   "subtitulo": "Energía, temperatura, RBM y divergencia contrastiva",
+   "narracion": [
+    "En este video vemos la máquina de Boltzmann y los modelos basados en energía: la función de energía, la distribución de Boltzmann, la máquina restringida de Boltzmann, su entrenamiento con divergencia contrastiva, y su relación con las redes de Hopfield."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Modelos basados en energía",
+   "formulas": [
+    {
+     "nombre": "Energía de una configuración s (unidades binarias)",
+     "expr": "E(s) = − Σ_{i<j} wᵢⱼ sᵢ sⱼ − Σ bᵢ sᵢ",
+     "nota": "Configuraciones de baja energía = más probables"
+    },
+    {
+     "nombre": "Distribución de Boltzmann",
+     "expr": "P(s) = e^(−E(s)/T) / Z",
+     "nota": "T: temperatura · Z = Σ e^(−E/T): función de partición (normaliza)"
+    },
+    {
+     "nombre": "Activación estocástica de la unidad i",
+     "expr": "P(sᵢ = 1) = σ(ΔEᵢ / T) = 1 / (1 + e^(−ΔEᵢ/T))",
+     "nota": "ΔEᵢ: diferencia de energía entre sᵢ = 0 y sᵢ = 1"
+    }
+   ],
+   "narracion": [
+    "Un modelo basado en energía asigna una energía a cada configuración: menos la suma de los pesos por los productos de las unidades, menos los sesgos por las unidades. Las configuraciones de baja energía son más probables. La distribución de Boltzmann dice que la probabilidad es e a la menos la energía entre T, dividida entre Z, la función de partición que normaliza. Cada unidad se activa de forma estocástica con la sigmoide de la diferencia de energía entre T."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Efecto de la temperatura (ΔE = 2)",
+   "columnas": [
+    "Temperatura T",
+    "P(unidad = 1) = σ(2 / T)",
+    "Comportamiento"
+   ],
+   "filas": [
+    [
+     "T → ∞",
+     "→ 0.5",
+     "Totalmente aleatorio"
+    ],
+    [
+     "T = 2",
+     "σ(1) = 0.731",
+     "Muy exploratorio"
+    ],
+    [
+     "T = 1",
+     "σ(2) = 0.881",
+     "Moderado"
+    ],
+    [
+     "T → 0",
+     "→ 1",
+     "Determinista (como Hopfield)"
+    ]
+   ],
+   "nota": "Recocido simulado: empezar con T alta y enfriar para escapar de mínimos locales",
+   "narracion": [
+    "La temperatura controla la aleatoriedad. Con T muy grande, la probabilidad tiende a cero punto cinco: totalmente aleatorio. Con T igual a dos y diferencia de energía de dos, la probabilidad es la sigmoide de uno, cero punto setecientos treinta y uno. Con T igual a uno, cero punto ochocientos ochenta y uno. Y con T tendiendo a cero, la unidad se vuelve determinista, como en una red de Hopfield. El recocido simulado empieza con temperatura alta y enfría, para escapar de mínimos locales."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Hopfield, Boltzmann y RBM",
+   "a": {
+    "tag": "Hopfield",
+    "color": "rojo",
+    "items": [
+     "Unidades binarias **deterministas**",
+     "Minimiza la **energía** (memoria asociativa)",
+     "Puede quedar atrapada en **mínimos locales**",
+     "Sin unidades ocultas ni temperatura"
+    ]
+   },
+   "b": {
+    "tag": "Boltzmann / RBM",
+    "color": "verde",
+    "items": [
+     "Unidades **estocásticas** con temperatura",
+     "Unidades **visibles y ocultas**",
+     "**RBM**: bipartita, **sin conexiones dentro de una capa**",
+     "Aprende una **distribución de probabilidad**"
+    ]
+   },
+   "narracion": [
+    "La red de Hopfield usa unidades binarias deterministas, minimiza la energía como memoria asociativa, y puede quedar atrapada en mínimos locales. No tiene unidades ocultas ni temperatura.",
+    "La máquina de Boltzmann usa unidades estocásticas con temperatura, con unidades visibles y ocultas. La máquina restringida, o R B M, es bipartita: no tiene conexiones dentro de una misma capa. Aprende una distribución de probabilidad."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Máquina restringida de Boltzmann (RBM)",
+   "formulas": [
+    {
+     "nombre": "Energía",
+     "expr": "E(v, h) = − aᵀv − bᵀh − vᵀ W h",
+     "nota": "v: visibles · h: ocultas · a, b: sesgos · W: pesos visible–oculta"
+    },
+    {
+     "nombre": "Probabilidad conjunta",
+     "expr": "P(v, h) = e^(−E(v,h)) / Z",
+     "nota": "P(v) = Σₕ P(v, h) (marginal)"
+    },
+    {
+     "nombre": "Condicionales factorizan (por no haber conexiones intra-capa)",
+     "expr": "P(hⱼ = 1 | v) = σ(bⱼ + Σᵢ vᵢ Wᵢⱼ)   ·   P(vᵢ = 1 | h) = σ(aᵢ + Σⱼ Wᵢⱼ hⱼ)",
+     "nota": "Permite muestreo de Gibbs por bloques: eficiente"
+    }
+   ],
+   "narracion": [
+    "En la R B M, la energía es menos a transpuesta v, menos b transpuesta h, menos v transpuesta por W por h. La probabilidad conjunta es e a la menos la energía, entre Z, y la marginal se obtiene sumando sobre las ocultas. Como no hay conexiones dentro de una capa, las condicionales factorizan: la probabilidad de que una oculta valga uno, dado v, es la sigmoide de b j más la suma de v i por W i j, y de forma análoga para las visibles. Eso permite un muestreo de Gibbs por bloques, muy eficiente."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Entrenamiento: divergencia contrastiva (CD-1)",
+   "pasos": [
+    {
+     "titulo": "Fase positiva: tomar v (dato) y muestrear h ~ P(h | v)",
+     "texto": ""
+    },
+    {
+     "titulo": "Fase negativa: reconstruir v′ ~ P(v | h) y luego h′ ~ P(h | v′)",
+     "texto": ""
+    },
+    {
+     "titulo": "Calcular ⟨v hᵀ⟩ en datos y ⟨v′ h′ᵀ⟩ en reconstrucción",
+     "texto": ""
+    },
+    {
+     "titulo": "Actualizar: ΔW = ε ( ⟨v hᵀ⟩_datos − ⟨v′ h′ᵀ⟩_recon )",
+     "texto": ""
+    },
+    {
+     "titulo": "Repetir por lotes; apilar RBM para redes profundas (DBN)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El entrenamiento con divergencia contrastiva tiene cinco pasos. En la fase positiva se toma un dato v y se muestrea h dado v. En la fase negativa se reconstruye v prima a partir de h, y luego h prima. Se calculan las correlaciones en los datos y en la reconstrucción, y se actualizan los pesos con epsilon por la diferencia entre ambas. Se repite por lotes, y se pueden apilar R B M para formar redes profundas de creencia."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo RBM: 2 visibles, 1 oculta · a = (0, 0) · b = −0.5 · W = (1, 1)",
+   "columnas": [
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "P(h = 1 | v = (1,1)) = σ(−0.5 + 2)",
+     "σ(1.5) = 0.818"
+    ],
+    [
+     "P(h = 1 | v = (1,0)) = σ(−0.5 + 1)",
+     "σ(0.5) = 0.622"
+    ],
+    [
+     "P(h = 1 | v = (0,0)) = σ(−0.5)",
+     "σ(−0.5) = 0.378"
+    ],
+    [
+     "E(v=(1,1), h=1) = −b − 2",
+     "0.5 − 2 = −1.5 → e^(1.5) = 4.48"
+    ],
+    [
+     "Z = 4 + (0.607 + 2·1.649 + 4.482)",
+     "≈ 12.39 → P(v=(1,1), h=1) ≈ 0.362"
+    ]
+   ],
+   "nota": "Más visibles activas empujan a h = 1 y reducen su energía",
+   "narracion": [
+    "En el ejemplo de la R B M, con dos visibles, una oculta, a igual a cero, b igual a menos cero punto cinco y W igual a uno, uno: con v igual a uno, uno, la probabilidad de h igual a uno es la sigmoide de uno punto cinco, cero punto ochocientos dieciocho. Con v igual a uno, cero, la sigmoide de cero punto cinco, cero punto seiscientos veintidós. Con v igual a cero, cero, la sigmoide de menos cero punto cinco, cero punto trescientos setenta y ocho. La energía de v igual a uno, uno con h igual a uno es menos uno punto cinco, y e a la uno punto cinco es cuatro punto cuarenta y ocho. Sumando todas las configuraciones, Z es unos doce punto treinta y nueve, y la probabilidad conjunta es cerca de cero punto trescientos sesenta y dos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En una RBM, la restricción consiste en que:",
+   "opciones": [
+    "No hay unidades ocultas",
+    "Todas las unidades se conectan entre sí",
+    "No hay conexiones dentro de la misma capa",
+    "Las unidades son continuas"
+   ],
+   "correcta": "c",
+   "explicacion": "Solo hay conexiones visible–oculta: grafo bipartito.",
+   "explicacion_voz": "Solo hay conexiones visible–oculta: grafo bipartito."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En P(s) = e^(−E(s)/T) / Z, la constante Z es:",
+   "opciones": [
+    "La función de partición (normalización)",
+    "La temperatura",
+    "La energía mínima",
+    "El número de unidades"
+   ],
+   "correcta": "a",
+   "explicacion": "Z suma e^(−E/T) sobre todas las configuraciones.",
+   "explicacion_voz": "Z suma e^(−E/T) sobre todas las configuraciones."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Cuando T → 0, una unidad de Boltzmann se comporta de forma:",
+   "opciones": [
+    "Totalmente aleatoria",
+    "Con probabilidad 0.5",
+    "Independiente de la energía",
+    "Determinista"
+   ],
+   "correcta": "d",
+   "explicacion": "Con T → 0, σ(ΔE/T) tiende a 0 o 1.",
+   "explicacion_voz": "Con T → 0, σ(ΔE/T) tiende a 0 o 1."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Con la RBM del ejemplo (a = (0,0), b = −0.5, W = (1,1)) y v = (1, 0): calcula P(h = 1 | v). Luego, para una unidad con ΔE = 2 y T = 1, calcula P(unidad = 1) y di qué pasa si T baja a 0.1.",
+   "narracion_enunciado": "Con la R B M del ejemplo, con v igual a uno, cero, calcula la probabilidad de que h valga uno. Luego, para una unidad con diferencia de energía de dos y T igual a uno, calcula la probabilidad de que valga uno, y di qué pasa si T baja a cero punto uno.",
+   "solucion": [
+    "**P(h = 1 | v = (1,0))** = σ(b + v₁W₁ + v₂W₂) = σ(−0.5 + 1 + 0) = σ(0.5) ≈ **0.622**",
+    "Unidad con **ΔE = 2, T = 1**: P = σ(2) = 1/(1 + e⁻²) ≈ **0.881**",
+    "Con **T = 0.1**: P = σ(20) ≈ **1.000**",
+    "Menor T → comportamiento **casi determinista**",
+    "Mayor T → más **exploración** (útil para escapar de mínimos locales)"
+   ],
+   "narracion_solucion": [
+    "La probabilidad de h igual a uno, dado v igual a uno, cero, es la sigmoide de menos cero punto cinco más uno más cero, la sigmoide de cero punto cinco, cerca de cero punto seiscientos veintidós. Para la unidad con diferencia de energía de dos y T de uno, es la sigmoide de dos, cero punto ochocientos ochenta y uno. Con T de cero punto uno, es la sigmoide de veinte, prácticamente uno: casi determinista. Una temperatura mayor da más exploración, útil para escapar de mínimos locales."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P(s) = e^(−E/T)/Z**: baja energía = más probable",
+    "**Boltzmann**: unidades estocásticas · **Hopfield**: deterministas",
+    "**RBM**: bipartita, condicionales **σ(·)** factorizan",
+    "**CD-1**: ΔW = ε(⟨vhᵀ⟩_datos − ⟨v′h′ᵀ⟩_recon)",
+    "**T alta** explora · **T → 0** determinista (recocido)"
+   ],
+   "narracion": [
+    "Para llevar al examen: la probabilidad de una configuración es e a la menos E entre T, sobre Z, y las de baja energía son más probables. Boltzmann usa unidades estocásticas, y Hopfield, deterministas. La R B M es bipartita y sus condicionales son sigmoides que factorizan. La divergencia contrastiva actualiza los pesos con la diferencia entre las correlaciones en los datos y en la reconstrucción. Y una temperatura alta explora, mientras que con temperatura cero es determinista."
+   ]
+  }
+ ]
+}

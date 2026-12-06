@@ -1,0 +1,206 @@
+{
+ "curso": "Redes de Telecomunicaciones",
+ "tema": "Diseño jerárquico de redes y tipos de equipos",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Redes de Telecomunicaciones",
+   "titulo": "Diseño ==jerárquico== de redes y tipos de equipos",
+   "subtitulo": "Acceso · distribución · núcleo · stackable · chasis · sobresuscripción",
+   "narracion": [
+    "Repaso de redes de telecomunicaciones. Tema dos: diseño jerárquico de redes y tipos de equipos. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Topologías y factores de diseño",
+   "items": [
+    "Topologías: **bus, estrella, anillo, malla**",
+    "Factores: **interferencia**, **colisiones**, **ancho de banda**",
+    "También: **cantidad de rutas**, **redundancia**, **sobrecarga**, **escalabilidad**",
+    "La duda clave: **¿qué capacidad se necesita en cada nivel de red?**"
+   ],
+   "narracion": [
+    "Las topologías son bus, estrella, anillo y malla. Los factores de diseño son la interferencia, las colisiones, el ancho de banda, la cantidad de rutas, la redundancia, la sobrecarga y la escalabilidad. La duda clave es qué capacidad se necesita en cada nivel de red."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Modelo jerárquico de tres capas",
+   "columnas": [
+    "Capa",
+    "Propósito",
+    "Funciones"
+   ],
+   "filas": [
+    [
+     "**Acceso**",
+     "**Entrada** de estaciones y servidores a la red",
+     "Control de acceso, **AAA**, filtrado, **WLAN**"
+    ],
+    [
+     "**Distribución**",
+     "**Frontera** entre acceso y núcleo",
+     "**Políticas**, dominios de **broadcast**, manipulación de paquetes"
+    ],
+    [
+     "**Núcleo (core)**",
+     "**Backbone** de alta velocidad",
+     "**Muy disponible y redundante**; **no manipula tráfico**"
+    ]
+   ],
+   "nota": "AAA = autenticación, autorización y contabilización",
+   "narracion": [
+    "El modelo jerárquico tiene tres capas. La capa de acceso es la entrada de estaciones y servidores a la red; controla el acceso, hace autenticación, autorización y contabilización, filtra tráfico y contempla las redes inalámbricas. La capa de distribución es la frontera entre acceso y núcleo; aplica políticas, segmenta dominios de broadcast y manipula paquetes. Y el núcleo, o core, es el backbone de alta velocidad; debe ser muy disponible y redundante, y no manipula tráfico."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de equipos",
+   "columnas": [
+    "Tipo",
+    "Cómo es",
+    "Uso ideal"
+   ],
+   "filas": [
+    [
+     "**Standalone**",
+     "Gestión **independiente**; se conecta por **puertos uplink**",
+     "Redes **pequeñas**"
+    ],
+    [
+     "**Stackable (apilable)**",
+     "Se **apila** con cable especial; **una sola IP** de gestión",
+     "Acceso de **alta densidad** de puertos"
+    ],
+    [
+     "**Chasis**",
+     "**Modular**: tarjetas en un **backplane**",
+     "**Core** y distribución de redes grandes"
+    ]
+   ],
+   "nota": "Stackable: más equipos = más capacidad · Chasis: se escala cambiando módulos",
+   "narracion": [
+    "Un equipo standalone tiene gestión independiente y se conecta por puertos uplink; sirve en redes pequeñas. Un stackable o apilable se une con un cable de apilamiento y se administra con una sola I P; es ideal para acceso de alta densidad de puertos. Y un equipo de chasis es modular: tarjetas en un backplane; se asocia al core y a la distribución de redes grandes. En el stackable se escala agregando equipos; en el chasis, cambiando módulos."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Sobresuscripción",
+   "formulas": [
+    {
+     "nombre": "Concepto",
+     "expr": "capacidad total posible de los puertos de acceso ÷ capacidad del uplink",
+     "nota": "Relaciona lo disponible con lo que podría necesitarse en el peor caso"
+    },
+    {
+     "nombre": "Ejemplo",
+     "expr": "24 puertos × 1 Gbps = 24 Gbps sobre un uplink de 10 Gbps → 2,4 : 1"
+    },
+    {
+     "nombre": "Interpretación",
+     "expr": "mayor relación → más riesgo de congestión en horas pico"
+    }
+   ],
+   "narracion": [
+    "La sobresuscripción relaciona la capacidad total posible de los puertos de acceso con la capacidad del uplink. Por ejemplo, veinticuatro puertos de un gigabit suman veinticuatro gigabits sobre un uplink de diez: una relación de dos coma cuatro a uno. Cuanto mayor es la relación, más riesgo de congestión en horas pico."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Pasos para dimensionar una red",
+   "pasos": [
+    {
+     "titulo": "1. Requisitos de capacidad",
+     "texto": "Usuarios, dispositivos, ancho de banda y QoS"
+    },
+    {
+     "titulo": "2. Tipo de red",
+     "texto": "LAN, WAN o PAN"
+    },
+    {
+     "titulo": "3. Topología",
+     "texto": "Cómo se conectan los equipos"
+    },
+    {
+     "titulo": "4. Equipos",
+     "texto": "Switches, routers, firewall según capacidad"
+    },
+    {
+     "titulo": "5. Configurar y probar",
+     "texto": ""
+    },
+    {
+     "titulo": "6. Monitorear y administrar",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Pasos para dimensionar una red. Uno: identificar requisitos de capacidad, con usuarios, dispositivos, ancho de banda y calidad de servicio. Dos: elegir el tipo de red, L A N, W A N o P A N. Tres: diseñar la topología. Cuatro: seleccionar los equipos, como switches, routers y firewall. Cinco: configurar y probar. Y seis: monitorear y administrar."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué capa del modelo jerárquico es el backbone de alta velocidad y no manipula tráfico?",
+   "opciones": [
+    "Acceso",
+    "Distribución",
+    "Núcleo (core)",
+    "Aplicación"
+   ],
+   "correcta": "c",
+   "explicacion": "El core solo transporta a alta velocidad, con redundancia.",
+   "explicacion_voz": "El core solo transporta a alta velocidad, con redundancia."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un equipo apilable (stackable) se caracteriza por:",
+   "opciones": [
+    "Estar formado por tarjetas en un backplane",
+    "Administrarse con una sola IP aunque haya varios equipos",
+    "Ser exclusivo del core",
+    "No tener puertos uplink"
+   ],
+   "correcta": "b",
+   "explicacion": "La pila se gestiona como una sola unidad lógica.",
+   "explicacion_voz": "La pila se gestiona como una sola unidad lógica."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿En qué capa se controla el acceso, la autenticación y se contemplan las redes inalámbricas?",
+   "opciones": [
+    "Acceso",
+    "Núcleo",
+    "Distribución",
+    "Transporte"
+   ],
+   "correcta": "a",
+   "explicacion": "El acceso es la entrada de usuarios y dispositivos a la red.",
+   "explicacion_voz": "El acceso es la entrada de usuarios y dispositivos a la red."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un edificio tiene 100 usuarios: 10 de ancho de banda alto, 50 moderado y 40 bajo. Un switch de acceso de 48 puertos a 1 Gbps tiene uplink de 10 Gbps. (1) ¿Qué tipo de equipo para el acceso? (2) ¿Cuál es la sobresuscripción? (3) ¿Qué capa lleva políticas y dominios de broadcast? (4) ¿Qué equipo para el core? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un edificio tiene cien usuarios: diez de ancho de banda alto, cincuenta moderado y cuarenta bajo. Un switch de acceso de cuarenta y ocho puertos a un gigabit tiene uplink de diez gigabits. Uno: qué tipo de equipo para el acceso. Dos: cuál es la sobresuscripción. Tres: qué capa lleva políticas y dominios de broadcast. Cuatro: qué equipo para el core. Resuelve.",
+   "solucion": [
+    "(1) **Stackable**: alta densidad de puertos, **una sola IP** de gestión",
+    "(2) **48 × 1 = 48 Gbps** sobre **10 Gbps** → **4,8 : 1**",
+    "(3) La capa de **distribución**",
+    "(4) Equipo de **chasis**, **modular** y **redundante**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: stackable, por la alta densidad de puertos y una sola I P de gestión. Dos: cuarenta y ocho por uno son cuarenta y ocho gigabits sobre diez: cuatro coma ocho a uno. Tres: la capa de distribución. Y cuatro: un equipo de chasis, modular y redundante."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Tres capas:** acceso, distribución, núcleo",
+    "**Acceso:** entrada y control · **Distribución:** políticas y broadcast · **Core:** alta velocidad, sin manipular tráfico",
+    "**Standalone, stackable (una IP), chasis (modular, backplane)**",
+    "**Sobresuscripción** = capacidad de puertos ÷ capacidad del uplink"
+   ],
+   "narracion": [
+    "Para llevar al examen. El modelo tiene tres capas: acceso, distribución y núcleo. Acceso es entrada y control; distribución aplica políticas y segmenta broadcast; el core es alta velocidad y no manipula tráfico. Los equipos son standalone, stackable con una sola I P, y chasis, modular con backplane. Y la sobresuscripción es la capacidad de los puertos entre la capacidad del uplink."
+   ]
+  }
+ ]
+}

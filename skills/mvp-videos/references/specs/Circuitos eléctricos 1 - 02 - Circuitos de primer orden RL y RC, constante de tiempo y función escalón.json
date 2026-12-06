@@ -1,0 +1,194 @@
+{
+ "curso": "Circuitos eléctricos 1",
+ "tema": "Circuitos de primer orden RL y RC: constante de tiempo y función escalón",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos eléctricos 1 · Tema 2",
+   "titulo": "Circuitos de primer orden RL y RC",
+   "subtitulo": "Constante de tiempo, respuesta natural y respuesta al escalón",
+   "narracion": [
+    "En este video vemos los circuitos de primer orden R L y R C: la constante de tiempo, la respuesta natural, la respuesta al escalón unitario y la respuesta natural más forzada."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Elementos que almacenan energía",
+   "a": {
+    "tag": "Condensador (C)",
+    "color": "verde",
+    "items": [
+     "Almacena energía en un **campo eléctrico**",
+     "i = C · dv/dt",
+     "El **voltaje no puede cambiar bruscamente**",
+     "En CD estable se comporta como un **circuito abierto**"
+    ]
+   },
+   "b": {
+    "tag": "Inductor (L)",
+    "color": "rojo",
+    "items": [
+     "Almacena energía en un **campo magnético**",
+     "v = L · di/dt",
+     "La **corriente no puede cambiar bruscamente**",
+     "En CD estable se comporta como un **cortocircuito**"
+    ]
+   },
+   "narracion": [
+    "El condensador almacena energía en un campo eléctrico. Su corriente es C por la derivada del voltaje, el voltaje no puede cambiar bruscamente, y en corriente directa estable se comporta como un circuito abierto.",
+    "El inductor almacena energía en un campo magnético. Su voltaje es L por la derivada de la corriente, la corriente no puede cambiar bruscamente, y en corriente directa estable se comporta como un cortocircuito."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Constante de tiempo y respuesta natural",
+   "formulas": [
+    {
+     "nombre": "Constante de tiempo",
+     "expr": "τ = R · C (circuito RC) · τ = L / R (circuito RL)",
+     "nota": "en segundos"
+    },
+    {
+     "nombre": "Respuesta natural (sin fuente)",
+     "expr": "x(t) = x(0) · e^(−t / τ)",
+     "nota": "decae al 36.8 % en t = τ"
+    },
+    {
+     "nombre": "Regla práctica",
+     "expr": "a 5τ el circuito alcanza el estado estable",
+     "nota": "99.3 % del cambio completado"
+    }
+   ],
+   "narracion": [
+    "La constante de tiempo es R por C en un circuito R C, y L entre R en un circuito R L. La respuesta natural, sin fuente, es el valor inicial por e a la menos t entre tau: decae al treinta y seis punto ocho por ciento en t igual a tau. Como regla práctica, a cinco tau el circuito alcanza el estado estable, con noventa y nueve punto tres por ciento del cambio completado."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Respuesta al escalón unitario",
+   "formulas": [
+    {
+     "nombre": "Forma general",
+     "expr": "x(t) = x_final + (x_inicial − x_final) · e^(−t / τ)",
+     "nota": "respuesta natural + respuesta forzada"
+    },
+    {
+     "nombre": "Carga de un RC desde 0",
+     "expr": "v(t) = V · (1 − e^(−t / τ))",
+     "nota": "tiende a V"
+    },
+    {
+     "nombre": "Corriente de un RL desde 0",
+     "expr": "i(t) = (V / R) · (1 − e^(−t / τ))",
+     "nota": "tiende a V / R"
+    }
+   ],
+   "narracion": [
+    "La forma general de la respuesta al escalón es el valor final más la diferencia entre el inicial y el final, por e a la menos t entre tau. Es la suma de la respuesta natural y la forzada. En la carga de un R C desde cero, el voltaje es V por uno menos e a la menos t entre tau, y tiende a V. En un R L, la corriente es V entre R por uno menos e a la menos t entre tau, y tiende a V entre R."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Valores clave de la exponencial",
+   "columnas": [
+    "Tiempo",
+    "Carga (% del final)",
+    "Descarga (% del inicial)"
+   ],
+   "filas": [
+    [
+     "**1 τ**",
+     "63.2 %",
+     "36.8 %"
+    ],
+    [
+     "**2 τ**",
+     "86.5 %",
+     "13.5 %"
+    ],
+    [
+     "**3 τ**",
+     "95.0 %",
+     "5.0 %"
+    ],
+    [
+     "**5 τ**",
+     "99.3 %",
+     "0.7 %"
+    ]
+   ],
+   "nota": "Ejemplo: RC con τ = 1 s y 12 V → a 1 τ: 7.59 V · a 5 τ: 11.92 V",
+   "narracion": [
+    "Valores clave de la exponencial. En un tau, la carga llega al sesenta y tres punto dos por ciento y la descarga cae al treinta y seis punto ocho. En dos tau, ochenta y seis punto cinco y trece punto cinco. En tres tau, noventa y cinco y cinco. Y en cinco tau, noventa y nueve punto tres y cero punto siete. Por ejemplo, un R C con tau de un segundo y doce voltios llega a siete punto cincuenta y nueve voltios en un tau, y a once punto noventa y dos en cinco tau."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La constante de tiempo de un circuito RL es:",
+   "opciones": [
+    "R · L",
+    "R / L",
+    "L / R",
+    "L · C"
+   ],
+   "correcta": "c",
+   "explicacion": "τ = L / R; en un RC es τ = R · C.",
+   "explicacion_voz": "τ = L / R; en un RC es τ = R · C."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Tras un tiempo igual a τ, un condensador que se carga alcanza aproximadamente:",
+   "opciones": [
+    "63 % del voltaje final",
+    "37 % del voltaje final",
+    "100 % del voltaje final",
+    "10 % del voltaje final"
+   ],
+   "correcta": "a",
+   "explicacion": "1 − e⁻¹ = 0.632.",
+   "explicacion_voz": "1 − e⁻¹ = 0.632."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un inductor, no puede cambiar bruscamente:",
+   "opciones": [
+    "El voltaje",
+    "La resistencia",
+    "La capacitancia",
+    "La corriente"
+   ],
+   "correcta": "d",
+   "explicacion": "Un cambio brusco de corriente implicaría voltaje infinito.",
+   "explicacion_voz": "Un cambio brusco de corriente implicaría voltaje infinito."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "RC con R = 10 kΩ, C = 100 µF y fuente de 12 V (condensador inicialmente descargado). (a) Calcula τ. (b) ¿Cuánto vale v(t) a 1 s y a 5 s? (c) En un RL con L = 0.5 H y R = 100 Ω, calcula τ y la corriente final con 12 V. (d) ¿Cuánto vale i(t) en t = τ?",
+   "narracion_enunciado": "R C con R de diez kiloohmios, C de cien microfaradios y fuente de doce voltios, con el condensador inicialmente descargado. Calcula tau. Cuánto vale v de t a un segundo y a cinco segundos. En un R L con L de cero punto cinco henrios y R de cien ohmios, calcula tau y la corriente final con doce voltios. Y cuánto vale i de t en t igual a tau.",
+   "solucion": [
+    "τ = R·C = 10 000 × 100×10⁻⁶ = **1 s**",
+    "v(1 s) = 12 · (1 − e⁻¹) = **7.59 V** · v(5 s) = 12 · (1 − e⁻⁵) = **11.92 V**",
+    "RL: τ = L / R = 0.5 / 100 = **5 ms** · i(∞) = 12 / 100 = **0.12 A**",
+    "i(τ) = 0.12 · (1 − e⁻¹) = **75.9 mA**",
+    "A 5τ (25 ms) la corriente ya alcanza el **99.3 %** de 0.12 A"
+   ],
+   "narracion_solucion": [
+    "Tau es R por C: diez mil por cien microfaradios, un segundo. A un segundo, v es doce por uno menos e a la menos uno: siete punto cincuenta y nueve voltios. A cinco segundos, once punto noventa y dos. En el R L, tau es cero punto cinco entre cien: cinco milisegundos, y la corriente final es doce entre cien: cero punto doce amperios. En t igual a tau, la corriente es cero punto doce por uno menos e a la menos uno: setenta y cinco punto nueve miliamperios. Y a cinco tau, veinticinco milisegundos, ya alcanza el noventa y nueve punto tres por ciento."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**τ = RC** · **τ = L / R**",
+    "Natural: **x(0) · e^(−t/τ)**",
+    "Escalón: **x_f + (x_0 − x_f) · e^(−t/τ)**",
+    "**1 τ**: 63.2 % · **5 τ**: estado estable",
+    "**C**: voltaje continuo · **L**: corriente continua"
+   ],
+   "narracion": [
+    "Para llevar al examen: tau es R por C, o L entre R. La respuesta natural es el valor inicial por e a la menos t entre tau. La del escalón es el valor final más la diferencia por e a la menos t entre tau. En un tau se llega al sesenta y tres punto dos por ciento, y a cinco tau, al estado estable. El condensador mantiene continuo el voltaje y el inductor, la corriente."
+   ]
+  }
+ ]
+}

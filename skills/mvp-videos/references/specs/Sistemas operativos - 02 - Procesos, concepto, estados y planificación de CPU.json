@@ -1,0 +1,200 @@
+{
+ "curso": "Sistemas operativos",
+ "tema": "Procesos: concepto, estados y planificación de CPU",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas operativos · Tema 2",
+   "titulo": "Procesos: estados y planificación de CPU",
+   "subtitulo": "De proceso a algoritmo de planificación y tiempo de espera",
+   "narracion": [
+    "En este video vemos qué es un proceso, sus estados, y los algoritmos de planificación de C P U: primero en llegar, trabajo más corto primero, Round Robin y prioridades, con un cálculo del tiempo promedio de espera."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Programa vs proceso",
+   "a": {
+    "tag": "Proceso",
+    "color": "verde",
+    "items": [
+     "**Programa en ejecución**",
+     "Tiene **código, datos, pila y heap**",
+     "Registros y **contador de programa**",
+     "Se describe en un **PCB** (bloque de control del proceso)"
+    ]
+   },
+   "b": {
+    "tag": "Programa",
+    "color": "rojo",
+    "items": [
+     "Entidad **pasiva**: archivo en disco",
+     "Se vuelve **proceso** al cargarse en memoria",
+     "Un programa puede tener **varios procesos**",
+     "El SO crea procesos con `fork` y los termina con `exit`"
+    ]
+   },
+   "narracion": [
+    "Un proceso es un programa en ejecución. Tiene código, datos, pila y heap, registros y contador de programa, y se describe en un P C B, el bloque de control del proceso.",
+    "Un programa es una entidad pasiva: un archivo en disco. Se vuelve proceso al cargarse en memoria. Un programa puede originar varios procesos, y el sistema operativo los crea con fork y los termina con exit."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Estados de un proceso",
+   "nodos": [
+    {
+     "titulo": "Nuevo",
+     "texto": "Se crea"
+    },
+    {
+     "titulo": "Listo",
+     "texto": "Espera CPU"
+    },
+    {
+     "titulo": "Ejecución",
+     "texto": "Usa la CPU"
+    },
+    {
+     "titulo": "Espera",
+     "texto": "Bloqueado por E/S"
+    },
+    {
+     "titulo": "Terminado",
+     "texto": "Finaliza"
+    }
+   ],
+   "pie": "Listo → ejecución (despachador) · ejecución → listo (se acaba el quantum) · ejecución → espera (pide E/S) · espera → listo (termina la E/S)",
+   "narracion": [
+    "Los estados de un proceso: nuevo, cuando se crea; listo, esperando la C P U; en ejecución, usando la C P U; en espera, bloqueado por entrada salida; y terminado. De listo pasa a ejecución por el despachador; de ejecución vuelve a listo si termina su quantum; pasa a espera si pide entrada salida; y de espera vuelve a listo cuando termina la operación."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Algoritmos de planificación",
+   "columnas": [
+    "Algoritmo",
+    "Idea",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "**FCFS**",
+     "Primero en llegar, primero en servirse",
+     "Simple; efecto convoy"
+    ],
+    [
+     "**SJF**",
+     "El trabajo más corto primero",
+     "Mínimo espera promedio"
+    ],
+    [
+     "**Round Robin**",
+     "Quantum de tiempo por turno",
+     "Justo; bueno para tiempo compartido"
+    ],
+    [
+     "**Prioridades**",
+     "Gana el de mayor prioridad",
+     "Riesgo de inanición; se usa envejecimiento"
+    ]
+   ],
+   "nota": "Expulsivo (preemptive) vs no expulsivo: si el SO puede quitar la CPU antes de que el proceso termine",
+   "narracion": [
+    "Los algoritmos. F C F S: primero en llegar, primero en servirse; es simple, pero produce el efecto convoy. S J F: el trabajo más corto primero; da el mínimo tiempo de espera promedio. Round Robin: cada proceso recibe un quantum de tiempo por turno; es justo y bueno para tiempo compartido. Y prioridades: gana el de mayor prioridad, con riesgo de inanición, que se evita con envejecimiento. Pueden ser expulsivos o no, según si el sistema operativo puede quitar la C P U antes de que el proceso termine."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Métricas de planificación",
+   "formulas": [
+    {
+     "nombre": "Tiempo de espera",
+     "expr": "Espera = Retorno − Ráfaga",
+     "nota": "tiempo en la cola de listos"
+    },
+    {
+     "nombre": "Tiempo de retorno",
+     "expr": "Retorno = Fin − Llegada",
+     "nota": "de que llega hasta que termina"
+    },
+    {
+     "nombre": "Ejemplo: P1 = 5, P2 = 3, P3 = 8 (llegan en 0)",
+     "expr": "FCFS: 0 + 5 + 8 = 13 → 13 / 3 = 4.33",
+     "nota": "SJF: 0 + 3 + 8 = 11 → 11 / 3 = 3.67 · RR (q = 4): 7 + 4 + 8 = 19 → 6.33"
+    }
+   ],
+   "narracion": [
+    "El tiempo de espera es el retorno menos la ráfaga de CPU. Con tres procesos de ráfagas cinco, tres y ocho, que llegan en cero: en F C F S las esperas son cero, cinco y ocho, promedio cuatro punto treinta y tres. En S J F, cero, tres y ocho, promedio tres punto sesenta y siete. Y en Round Robin con quantum de cuatro, las esperas son siete, cuatro y ocho, promedio seis punto treinta y tres."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué algoritmo da el menor tiempo de espera promedio?",
+   "opciones": [
+    "FCFS",
+    "Round Robin",
+    "SJF (trabajo más corto primero)",
+    "Prioridades"
+   ],
+   "correcta": "c",
+   "explicacion": "Es óptimo en espera promedio si se conocen las ráfagas.",
+   "explicacion_voz": "Es óptimo en espera promedio si se conocen las ráfagas."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un proceso que pide una operación de E/S pasa de ejecución a:",
+   "opciones": [
+    "Terminado",
+    "Listo",
+    "Nuevo",
+    "Espera (bloqueado)"
+   ],
+   "correcta": "d",
+   "explicacion": "Espera hasta que termine la operación de E/S.",
+   "explicacion_voz": "Espera hasta que termine la operación de E/S."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El riesgo principal de la planificación por prioridades es:",
+   "opciones": [
+    "La inanición de procesos de baja prioridad",
+    "El quantum muy corto",
+    "La fragmentación",
+    "El efecto convoy"
+   ],
+   "correcta": "a",
+   "explicacion": "Se mitiga con envejecimiento.",
+   "explicacion_voz": "Se mitiga con envejecimiento."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Tres procesos llegan en t = 0 con ráfagas P1 = 5, P2 = 3 y P3 = 8. (a) Calcula la espera promedio con FCFS en orden P1, P2, P3. (b) Con SJF. (c) ¿Cuál conviene y por qué? (d) ¿Qué problema hay con FCFS si P3 llega primero?",
+   "narracion_enunciado": "Tres procesos llegan en cero con ráfagas P1 cinco, P2 tres y P3 ocho. Calcula la espera promedio con F C F S en orden P1, P2, P3. Calcula con S J F. Di cuál conviene y por qué. Y qué problema hay con F C F S si P3 llega primero.",
+   "solucion": [
+    "FCFS: esperas **0, 5, 8** → 13 / 3 = **4.33**",
+    "SJF (orden P2, P1, P3): esperas **0, 3, 8** → 11 / 3 = **3.67**",
+    "Conviene **SJF**: menor espera promedio",
+    "Con FCFS si P3 llega primero, P1 y P2 esperan 8 → **efecto convoy**",
+    "Desventaja de SJF: necesita **conocer la ráfaga** y puede causar **inanición**"
+   ],
+   "narracion_solucion": [
+    "Con F C F S las esperas son cero, cinco y ocho: trece entre tres, cuatro punto treinta y tres. Con S J F, en orden P2, P1, P3, las esperas son cero, tres y ocho: once entre tres, tres punto sesenta y siete. Conviene S J F por su menor espera promedio. Con F C F S, si P3 llega primero, P1 y P2 esperan ocho: es el efecto convoy. La desventaja de S J F es que necesita conocer la ráfaga y puede causar inanición."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Proceso** = programa en ejecución, descrito por el **PCB**",
+    "Estados: **nuevo, listo, ejecución, espera, terminado**",
+    "**FCFS** simple · **SJF** mínima espera · **RR** quantum · **prioridades**",
+    "**Espera = retorno − ráfaga**",
+    "Prioridades: **inanición** → **envejecimiento**"
+   ],
+   "narracion": [
+    "Para llevar al examen: un proceso es un programa en ejecución, descrito por el P C B. Sus estados son nuevo, listo, ejecución, espera y terminado. F C F S es simple, S J F da la mínima espera, Round Robin usa un quantum y prioridades gana el más importante. La espera es el retorno menos la ráfaga. Y la inanición de las prioridades se evita con envejecimiento."
+   ]
+  }
+ ]
+}

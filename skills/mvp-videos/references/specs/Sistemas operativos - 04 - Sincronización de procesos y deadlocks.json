@@ -1,0 +1,195 @@
+{
+ "curso": "Sistemas operativos",
+ "tema": "Sincronización de procesos y deadlocks",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas operativos · Tema 4",
+   "titulo": "Sincronización de procesos y deadlocks",
+   "subtitulo": "Condiciones de carrera, semáforos, monitores e interbloqueos",
+   "narracion": [
+    "En este video vemos las condiciones de carrera y la sección crítica, los semáforos y monitores, y los interbloqueos o deadlocks con sus cuatro condiciones y cómo manejarlos, incluido el algoritmo del banquero."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Condición de carrera y sección crítica",
+   "a": {
+    "tag": "Problema",
+    "color": "rojo",
+    "items": [
+     "**Condición de carrera**: el resultado depende del **orden** en que se ejecutan los procesos",
+     "Ocurre al acceder a **datos compartidos** sin control",
+     "**Sección crítica**: código que accede al recurso compartido"
+    ]
+   },
+   "b": {
+    "tag": "Requisitos de una solución",
+    "color": "verde",
+    "items": [
+     "**Exclusión mutua**: solo uno en la sección crítica",
+     "**Progreso**: quien quiere entrar no queda bloqueado sin razón",
+     "**Espera limitada**: nadie espera indefinidamente"
+    ]
+   },
+   "narracion": [
+    "Una condición de carrera ocurre cuando el resultado depende del orden en que se ejecutan los procesos al acceder a datos compartidos sin control. La sección crítica es el código que accede al recurso compartido.",
+    "Una solución debe cumplir exclusión mutua, que solo uno esté en la sección crítica; progreso, que quien quiere entrar no quede bloqueado sin razón; y espera limitada, que nadie espere indefinidamente."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Semáforos y monitores",
+   "a": {
+    "tag": "Semáforo",
+    "color": "verde",
+    "items": [
+     "Variable entera con operaciones atómicas **wait (P)** y **signal (V)**",
+     "**Binario** (mutex, 0 o 1) o **contador** (n recursos)",
+     "`wait`: decrementa y **bloquea** si es negativo",
+     "`signal`: incrementa y **despierta** a un proceso"
+    ]
+   },
+   "b": {
+    "tag": "Monitor",
+    "color": "rojo",
+    "items": [
+     "Abstracción de **alto nivel**",
+     "Solo **un proceso activo** dentro del monitor a la vez",
+     "Usa **variables de condición**: `wait` y `signal`",
+     "Más **seguro** que semáforos: el compilador impone la exclusión"
+    ]
+   },
+   "narracion": [
+    "Un semáforo es una variable entera con operaciones atómicas wait, o P, y signal, o V. Puede ser binario, como un mutex, o contador, para varios recursos. Wait decrementa y bloquea si es negativo; signal incrementa y despierta a un proceso.",
+    "Un monitor es una abstracción de alto nivel: solo un proceso está activo dentro del monitor a la vez. Usa variables de condición con wait y signal. Es más seguro que los semáforos porque el compilador impone la exclusión."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Deadlock: condiciones de Coffman",
+   "columnas": [
+    "Condición",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "**Exclusión mutua**",
+     "Un recurso se usa por un solo proceso a la vez"
+    ],
+    [
+     "**Retención y espera**",
+     "Retiene recursos mientras espera otros"
+    ],
+    [
+     "**Sin expropiación**",
+     "No se le quita un recurso a la fuerza"
+    ],
+    [
+     "**Espera circular**",
+     "Cadena cerrada de procesos esperándose"
+    ]
+   ],
+   "nota": "Un deadlock exige las cuatro condiciones a la vez · romper una lo previene",
+   "narracion": [
+    "Un deadlock exige cuatro condiciones a la vez. Exclusión mutua: un recurso se usa por un solo proceso. Retención y espera: retiene recursos mientras espera otros. Sin expropiación: no se le quita un recurso a la fuerza. Y espera circular: una cadena cerrada de procesos esperándose. Romper una de ellas previene el deadlock."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Manejo de deadlocks",
+   "a": {
+    "tag": "Estrategias",
+    "color": "verde",
+    "items": [
+     "**Prevención**: negar una condición de Coffman",
+     "**Evitación**: algoritmo del **banquero**, solo estados **seguros**",
+     "**Detección y recuperación**: grafo de espera; terminar procesos o expropiar",
+     "**Ignorar** (algoritmo del avestruz): lo hacen muchos SO"
+    ]
+   },
+   "b": {
+    "tag": "Estado seguro (banquero)",
+    "color": "rojo",
+    "items": [
+     "Existe una **secuencia segura** en la que todos terminan",
+     "Necesidad = **Máximo − Asignado**",
+     "Se concede si hay **disponible ≥ necesidad**",
+     "Ejemplo: total 10; asignados 3, 2, 2 → disponible **3**"
+    ]
+   },
+   "narracion": [
+    "Las estrategias: prevención, que niega una condición de Coffman; evitación, con el algoritmo del banquero, que solo permite estados seguros; detección y recuperación, con grafo de espera y terminando procesos o expropiando; e ignorar el problema, el algoritmo del avestruz, que usan muchos sistemas.",
+    "Un estado es seguro si existe una secuencia en la que todos terminan. La necesidad es el máximo menos lo asignado, y se concede si lo disponible es mayor o igual a la necesidad. Por ejemplo, con diez recursos y asignados tres, dos y dos, quedan tres disponibles."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál NO es una condición necesaria de Coffman?",
+   "opciones": [
+    "Exclusión mutua",
+    "Espera circular",
+    "Retención y espera",
+    "Planificación Round Robin"
+   ],
+   "correcta": "d",
+   "explicacion": "Las cuatro son: exclusión mutua, retención y espera, sin expropiación y espera circular.",
+   "explicacion_voz": "Las cuatro son: exclusión mutua, retención y espera, sin expropiación y espera circular."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un semáforo binario se usa principalmente como:",
+   "opciones": [
+    "Cola de impresión",
+    "Mutex para exclusión mutua",
+    "Memoria virtual",
+    "Reloj del sistema"
+   ],
+   "correcta": "b",
+   "explicacion": "Vale 0 o 1 y protege la sección crítica.",
+   "explicacion_voz": "Vale 0 o 1 y protege la sección crítica."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Según el banquero, la necesidad de un proceso se calcula como:",
+   "opciones": [
+    "Asignado + Disponible",
+    "Máximo + Asignado",
+    "Máximo − Asignado",
+    "Disponible − Asignado"
+   ],
+   "correcta": "c",
+   "explicacion": "Necesidad = Máximo − Asignado.",
+   "explicacion_voz": "Necesidad = Máximo − Asignado."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Recursos totales = 10. P0: máximo 7, asignado 3. P1: máximo 4, asignado 2. P2: máximo 9, asignado 2. (a) ¿Cuántos recursos hay disponibles? (b) Calcula la necesidad de cada proceso. (c) ¿El estado es seguro? Da una secuencia. (d) ¿Qué condición de Coffman se rompe al exigir pedir todos los recursos de una vez?",
+   "narracion_enunciado": "Recursos totales, diez. P0: máximo siete, asignado tres. P1: máximo cuatro, asignado dos. P2: máximo nueve, asignado dos. Cuántos recursos hay disponibles. Calcula la necesidad de cada proceso. Si el estado es seguro y da una secuencia. Y qué condición de Coffman se rompe al exigir pedir todos los recursos de una vez.",
+   "solucion": [
+    "Disponibles = 10 − (3 + 2 + 2) = **3**",
+    "Necesidad: P0 = 7 − 3 = **4** · P1 = 4 − 2 = **2** · P2 = 9 − 2 = **7**",
+    "P1 (2 ≤ 3) termina → disponible **5**; P0 (4 ≤ 5) → **8**; P2 (7 ≤ 8)",
+    "Secuencia segura: **P1, P0, P2** → estado **seguro**",
+    "Pedir todo de una vez rompe **retención y espera**"
+   ],
+   "narracion_solucion": [
+    "Los disponibles son diez menos siete: tres. Las necesidades: P0, cuatro; P1, dos; P2, siete. P1 necesita dos y hay tres: termina y quedan cinco. P0 necesita cuatro: termina y quedan ocho. P2 necesita siete: termina. La secuencia segura es P1, P0, P2, así que el estado es seguro. Y exigir pedir todos los recursos de una vez rompe la condición de retención y espera."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Condición de carrera**: resultado depende del orden",
+    "Sección crítica: **exclusión mutua, progreso, espera limitada**",
+    "**Semáforos** (wait/signal) y **monitores**",
+    "**Coffman**: exclusión mutua, retención y espera, sin expropiación, espera circular",
+    "Manejo: **prevenir, evitar (banquero), detectar, ignorar**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la condición de carrera depende del orden de ejecución. La sección crítica exige exclusión mutua, progreso y espera limitada. Se resuelve con semáforos y monitores. El deadlock requiere las cuatro condiciones de Coffman: exclusión mutua, retención y espera, sin expropiación y espera circular. Y se maneja previniendo, evitando con el banquero, detectando o ignorando."
+   ]
+  }
+ ]
+}

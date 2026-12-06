@@ -1,0 +1,231 @@
+{
+ "curso": "Administración de empresas de tecnología",
+ "tema": "Gestión del portafolio de servicios, riesgos y business case",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Administración de Empresas de Tecnología · Tema 3",
+   "titulo": "Gestión del portafolio de servicios, riesgos y business case",
+   "subtitulo": "Qué ofrecer, qué riesgos asumir y cómo justificarlo",
+   "narracion": [
+    "En este video vemos la gestión del portafolio de servicios, sus actividades y decisiones, la gestión de riesgos, y cómo estructurar un business case para justificar una inversión."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Portafolio de servicios",
+   "a": {
+    "tag": "Qué es",
+    "color": "verde",
+    "items": [
+     "**El conjunto completo** de servicios que gestiona el proveedor",
+     "Responde: **¿qué servicios?, ¿qué hay en el pipeline?, ¿a dónde va el dinero?**",
+     "Se apoya en **herramientas y bases de datos**"
+    ]
+   },
+   "b": {
+    "tag": "Preguntas estratégicas",
+    "color": "rojo",
+    "items": [
+     "¿**Qué servicios** ofrecer y **a quién**?",
+     "¿Cómo **diferenciarnos** de la competencia?",
+     "¿Cómo **crear y capturar valor**?",
+     "¿Cómo **justificar** la inversión?"
+    ]
+   },
+   "narracion": [
+    "El portafolio de servicios es el conjunto completo de servicios que gestiona el proveedor. Responde qué servicios hay, qué hay en el pipeline y a dónde va el dinero. Se apoya en herramientas y bases de datos.",
+    "Las preguntas estratégicas: qué servicios ofrecer y a quién, cómo diferenciarse de la competencia, cómo crear y capturar valor, y cómo justificar la inversión. Primero van los qué, y luego el valor y para quién."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Actividades de gestión del portafolio",
+   "pasos": [
+    {
+     "titulo": "Iniciar: estrategia, relaciones con el negocio, CSI",
+     "texto": ""
+    },
+    {
+     "titulo": "Definir los servicios y la inversión",
+     "texto": ""
+    },
+    {
+     "titulo": "Analizar: éxito o fracaso, demanda y finanzas",
+     "texto": ""
+    },
+    {
+     "titulo": "Aprobar: retener, reemplazar, racionalizar, refactorizar, renovar o retirar",
+     "texto": ""
+    },
+    {
+     "titulo": "Aprobar propuestas de cambio y emitir el charter",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Primero se inicia el proceso: estrategia de servicios, relaciones con el negocio y mejora continua.",
+    "Se definen los servicios y la inversión.",
+    "Se analiza cómo se logrará el éxito o el fracaso del servicio, considerando demanda y finanzas.",
+    "Se aprueba, con una de seis decisiones.",
+    "Y se aprueban las propuestas de cambio y se emite el charter, que da forma al proyecto."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Decisiones de aprobación (las 6 R)",
+   "columnas": [
+    "Decisión",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "Retain",
+     "Mantener el servicio como está"
+    ],
+    [
+     "Replace",
+     "Reemplazarlo por otro servicio o proveedor"
+    ],
+    [
+     "Rationalize",
+     "Usar bien los activos, consolidar y evitar duplicados"
+    ],
+    [
+     "Re-factor · Renew",
+     "Rediseñarlo · actualizarlo o renovarlo"
+    ],
+    [
+     "Retire",
+     "Sacar el servicio del mercado"
+    ]
+   ],
+   "nota": "Charter = marco del servicio: da forma al proyecto",
+   "narracion": [
+    "Las decisiones de aprobación. Retain: mantener el servicio como está. Replace: reemplazarlo por otro servicio o proveedor. Rationalize: usar bien los activos, consolidando y evitando duplicados. Re-factor y renew: rediseñarlo, o actualizarlo y renovarlo. Y retire: sacar el servicio del mercado. El charter es el marco del servicio, que da forma al proyecto."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Gestión de riesgos",
+   "nodos": [
+    {
+     "titulo": "Identificar",
+     "texto": "Nombrar riesgos, lluvia de ideas"
+    },
+    {
+     "titulo": "Analizar",
+     "texto": "Impacto y probabilidad"
+    },
+    {
+     "titulo": "Gestionar",
+     "texto": "Acciones y revisiones"
+    }
+   ],
+   "pie": "Cualitativo: consecuencias en palabras · Cuantitativo: valor numérico para ordenar el riesgo",
+   "narracion": [
+    "La gestión de riesgos tiene tres pasos. Identificar: nombrar los riesgos, con lluvia de ideas, sin explicarlos ni cuantificarlos todavía, y documentar las posibles consecuencias. Analizar: cuantificar el impacto y la probabilidad. Gestionar: hacer revisiones periódicas para asegurar que las acciones se tomaron y funcionan. El análisis cualitativo describe consecuencias en palabras, y el cuantitativo asigna un valor numérico para ordenar el riesgo."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Estructura del business case",
+   "pasos": [
+    {
+     "titulo": "Introducción: problema, qué se hará y por qué",
+     "texto": ""
+    },
+    {
+     "titulo": "Métodos y supuestos: cómo se analiza (Scrum, etc.)",
+     "texto": ""
+    },
+    {
+     "titulo": "Impacto de negocio: ahorro de costos, satisfacción",
+     "texto": ""
+    },
+    {
+     "titulo": "Riesgos y contingencias: qué puede fallar y cómo mitigarlo",
+     "texto": ""
+    },
+    {
+     "titulo": "Recomendaciones (luego, project charter)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "El business case es una herramienta de apoyo a la decisión y planificación que proyecta las consecuencias probables de una acción de negocio.",
+    "Empieza con la introducción: el problema, qué se hará y por qué.",
+    "Sigue con métodos y supuestos: cómo se hará el análisis.",
+    "Luego el impacto de negocio, como ahorro de costos o más satisfacción de clientes.",
+    "Después riesgos y contingencias: qué puede fallar y cómo se mitiga.",
+    "Y termina con las recomendaciones. El business case es el primer paso, y el project charter es la continuación."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la gestión del portafolio, 'Retire' significa:",
+   "opciones": [
+    "Renovar el servicio",
+    "Reutilizar los activos",
+    "Sacar el servicio del mercado",
+    "Mantener el servicio igual"
+   ],
+   "correcta": "c",
+   "explicacion": "Retire = sacar el servicio del mercado.",
+   "explicacion_voz": "Retire = sacar el servicio del mercado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el análisis cuantitativo del riesgo se:",
+   "opciones": [
+    "Asigna un valor numérico para ordenar el riesgo",
+    "Describe las consecuencias solo con palabras",
+    "Evita medir la probabilidad",
+    "Elimina todos los riesgos"
+   ],
+   "correcta": "a",
+   "explicacion": "El análisis cuantitativo asigna valores numéricos a impacto y probabilidad.",
+   "explicacion_voz": "El análisis cuantitativo asigna valores numéricos a impacto y probabilidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es el orden sugerido de las secciones de un business case?",
+   "opciones": [
+    "Recomendaciones, introducción, métodos, riesgos, impacto",
+    "Riesgos, introducción, impacto, métodos, recomendaciones",
+    "Métodos, riesgos, introducción, recomendaciones, impacto",
+    "Introducción, métodos y supuestos, impacto de negocio, riesgos y contingencias, recomendaciones"
+   ],
+   "correcta": "d",
+   "explicacion": "Introducción, métodos y supuestos, impacto, riesgos y contingencias, recomendaciones.",
+   "explicacion_voz": "Introducción, métodos y supuestos, impacto, riesgos y contingencias, recomendaciones."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "El servicio 'impresión corporativa' tiene poco uso y costo alto; existe un proveedor externo más barato. (a) ¿Qué decisión de portafolio evalúas? (b) Un riesgo tiene probabilidad de 40 % e impacto de Q50,000: calcula la exposición. (c) ¿En qué sección del business case va el ahorro de costos?",
+   "narracion_enunciado": "El servicio de impresión corporativa tiene poco uso y costo alto, y existe un proveedor externo más barato. Qué decisión de portafolio evalúas. Un riesgo tiene probabilidad de cuarenta por ciento e impacto de cincuenta mil quetzales: calcula la exposición. Y en qué sección del business case va el ahorro de costos.",
+   "solucion": [
+    "Decisión: **Replace** (cambiar al proveedor externo) o **Retire** si ya no aporta valor",
+    "Exposición = probabilidad × impacto = 0.40 × 50,000 = **Q20,000**",
+    "El ahorro de costos va en **Impacto de negocio**",
+    "El riesgo del proveedor externo va en **Riesgos y contingencias**"
+   ],
+   "narracion_solucion": [
+    "La decisión a evaluar es Replace, cambiar al proveedor externo, o Retire si el servicio ya no aporta valor. La exposición al riesgo es probabilidad por impacto: cero punto cuarenta por cincuenta mil, veinte mil quetzales. El ahorro de costos va en la sección de impacto de negocio, y el riesgo del proveedor externo va en riesgos y contingencias."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Portafolio**: el conjunto completo de servicios gestionados",
+    "Aprobar: **retain, replace, rationalize, re-factor, renew, retire**",
+    "Riesgos: **identificar → analizar → gestionar**",
+    "Cuantitativo: **probabilidad × impacto**",
+    "**Business case** primero, luego **project charter**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el portafolio es el conjunto completo de servicios gestionados. Las decisiones son retain, replace, rationalize, re-factor, renew y retire. Los riesgos se identifican, analizan y gestionan, y la exposición cuantitativa es probabilidad por impacto. Y el business case va primero, seguido del project charter."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "curso": "Circuitos eléctricos 1",
+ "tema": "Potencia en régimen sinusoidal: activa, reactiva y aparente",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos eléctricos 1 · Tema 5",
+   "titulo": "Potencia en régimen sinusoidal",
+   "subtitulo": "Potencia activa, reactiva, aparente y factor de potencia",
+   "narracion": [
+    "En este video vemos la potencia en régimen permanente sinusoidal: potencia activa, reactiva y aparente, el triángulo de potencias, el factor de potencia y su corrección."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Los tres tipos de potencia",
+   "columnas": [
+    "Potencia",
+    "Fórmula",
+    "Unidad",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "**Activa P**",
+     "V·I·cos φ = I²·R",
+     "W",
+     "Potencia que realiza trabajo útil"
+    ],
+    [
+     "**Reactiva Q**",
+     "V·I·sen φ = I²·X",
+     "var",
+     "Se intercambia con L y C, sin trabajo neto"
+    ],
+    [
+     "**Aparente S**",
+     "V·I = √(P² + Q²)",
+     "VA",
+     "Potencia total entregada por la fuente"
+    ]
+   ],
+   "nota": "Con valores eficaces (rms) · φ = ángulo de la impedancia · Potencia compleja: S = V · I* = P + jQ",
+   "narracion": [
+    "Los tres tipos de potencia, con valores eficaces. La potencia activa P es V por I por coseno de fi, o I cuadrado por R; se mide en vatios y es la que realiza trabajo útil. La reactiva Q es V por I por seno de fi, o I cuadrado por X; se mide en vares, se intercambia con inductores y condensadores y no produce trabajo neto. Y la aparente S es V por I, la raíz de P cuadrado más Q cuadrado, en voltamperios; es la potencia total entregada por la fuente. La potencia compleja es V por el conjugado de I, igual a P más j Q."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Factor de potencia",
+   "a": {
+    "tag": "Definición",
+    "color": "verde",
+    "items": [
+     "**fp = cos φ = P / S**",
+     "Va de **0 a 1**",
+     "**Atrasado** si la carga es **inductiva** (I atrasa a V)",
+     "**Adelantado** si la carga es **capacitiva**"
+    ]
+   },
+   "b": {
+    "tag": "Por qué importa y su corrección",
+    "color": "rojo",
+    "items": [
+     "Un **fp bajo** exige más **corriente** para la misma P",
+     "Aumenta las **pérdidas** y el tamaño de los conductores",
+     "Se corrige con un **condensador en paralelo** que aporta Q negativa",
+     "**Q_C = Q_carga** para llevar el fp a **1**"
+    ]
+   },
+   "narracion": [
+    "El factor de potencia es el coseno de fi, igual a P entre S. Va de cero a uno. Es atrasado si la carga es inductiva, porque la corriente atrasa al voltaje, y adelantado si la carga es capacitiva.",
+    "Un factor de potencia bajo exige más corriente para la misma potencia activa, lo que aumenta las pérdidas y el tamaño de los conductores. Se corrige con un condensador en paralelo que aporta potencia reactiva negativa. Para llevar el factor de potencia a uno, la reactiva del condensador debe igualar la de la carga."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ejemplo: V = 120 V rms, Z = 30 + j20 Ω",
+   "formulas": [
+    {
+     "nombre": "Corriente",
+     "expr": "I = 120 / (30 + j20) = 3.33 ∠ −33.69° A",
+     "nota": "|Z| = 36.06 Ω"
+    },
+    {
+     "nombre": "Potencias",
+     "expr": "P = I²·R = 332.3 W · Q = I²·X = 221.5 var · S = 399.4 VA",
+     "nota": "S = V·I = 120 × 3.328 = 399.4 VA"
+    },
+    {
+     "nombre": "Factor de potencia",
+     "expr": "fp = P / S = cos 33.69° = 0.832 (atrasado)",
+     "nota": "corrección a fp = 1: C = Q / (ω·V²) = 15.4 µF a 1000 rad/s"
+    }
+   ],
+   "narracion": [
+    "Con ciento veinte voltios eficaces y Z de treinta más j veinte ohmios, la corriente es tres punto treinta y tres amperios con ángulo de menos treinta y tres punto sesenta y nueve. La potencia activa es corriente al cuadrado por R: trescientos treinta y dos punto tres vatios; la reactiva, doscientos veintiuno punto cinco vares; y la aparente, trescientos noventa y nueve punto cuatro voltamperios. El factor de potencia es P entre S: cero punto ochocientos treinta y dos, atrasado. Y para corregirlo a uno se necesita un condensador de Q entre omega V cuadrado: quince punto cuatro microfaradios a mil radianes por segundo."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La potencia que realiza trabajo útil es la:",
+   "opciones": [
+    "Reactiva",
+    "Activa",
+    "Aparente",
+    "Compleja"
+   ],
+   "correcta": "b",
+   "explicacion": "Se mide en vatios (W).",
+   "explicacion_voz": "Se mide en vatios (W)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si P = 800 W y S = 1000 VA, el factor de potencia es:",
+   "opciones": [
+    "0.6",
+    "1.25",
+    "0.8",
+    "0.2"
+   ],
+   "correcta": "c",
+   "explicacion": "fp = P / S = 0.8; además Q = 600 var.",
+   "explicacion_voz": "fp = P / S = 0.8; además Q = 600 var."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un condensador en paralelo con una carga inductiva sirve para:",
+   "opciones": [
+    "Aumentar la potencia reactiva",
+    "Disminuir la tensión de la fuente",
+    "Convertir CA en CD",
+    "Mejorar (corregir) el factor de potencia"
+   ],
+   "correcta": "d",
+   "explicacion": "Aporta Q capacitiva que compensa la inductiva.",
+   "explicacion_voz": "Aporta Q capacitiva que compensa la inductiva."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una carga con Z = 30 + j20 Ω se alimenta con 120 V rms. (a) Calcula P, Q y S. (b) ¿Cuál es el factor de potencia y es atrasado o adelantado? (c) ¿Qué potencia reactiva debe aportar un condensador para llevar el fp a 1? (d) Si P = 800 W y S = 1000 VA en otra carga, ¿cuánto vale Q?",
+   "narracion_enunciado": "Una carga con Z de treinta más j veinte ohmios se alimenta con ciento veinte voltios eficaces. Calcula P, Q y S. Cuál es el factor de potencia y si es atrasado o adelantado. Qué potencia reactiva debe aportar un condensador para llevar el factor de potencia a uno. Y si en otra carga P es ochocientos vatios y S mil voltamperios, cuánto vale Q.",
+   "solucion": [
+    "I = 120 / 36.06 = **3.328 A** · P = I²·R = 11.08 × 30 = **332.3 W**",
+    "Q = I²·X = 11.08 × 20 = **221.5 var** · S = V·I = **399.4 VA**",
+    "fp = P / S = **0.832 atrasado** (carga inductiva)",
+    "Condensador: debe aportar **Q_C = 221.5 var** → fp = 1; con ω = 1000 rad/s, **C = 15.4 µF**",
+    "Otra carga: Q = √(S² − P²) = √(1000² − 800²) = **600 var** (fp = 0.8)"
+   ],
+   "narracion_solucion": [
+    "La corriente es ciento veinte entre treinta y seis punto cero seis: tres punto trescientos veintiocho amperios. P es corriente al cuadrado por R: trescientos treinta y dos punto tres vatios. Q es corriente al cuadrado por X: doscientos veintiuno punto cinco vares. Y S es V por I: trescientos noventa y nueve punto cuatro voltamperios. El factor de potencia es cero punto ochocientos treinta y dos, atrasado, porque la carga es inductiva. El condensador debe aportar doscientos veintiuno punto cinco vares; con omega de mil radianes por segundo, son quince punto cuatro microfaradios. Y en la otra carga, Q es la raíz de mil al cuadrado menos ochocientos al cuadrado: seiscientos vares, con factor de potencia de cero punto ocho."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P** (W) trabajo útil · **Q** (var) intercambio · **S** (VA) total",
+    "**S² = P² + Q²** · **S = V · I\\***",
+    "**fp = cos φ = P / S**",
+    "Inductiva → **atrasado** · capacitiva → **adelantado**",
+    "Corrección: **condensador en paralelo**, **Q_C = Q_carga**"
+   ],
+   "narracion": [
+    "Para llevar al examen: P, en vatios, es el trabajo útil; Q, en vares, es el intercambio; y S, en voltamperios, es el total. S al cuadrado es P cuadrado más Q cuadrado. El factor de potencia es el coseno de fi, igual a P entre S. Inductiva es atrasado y capacitiva es adelantado. Y la corrección se hace con un condensador en paralelo que aporta la Q de la carga."
+   ]
+  }
+ ]
+}

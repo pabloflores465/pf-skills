@@ -1,0 +1,199 @@
+{
+ "curso": "Factor Humano",
+ "tema": "Liderazgo, motivación y supervisión",
+ "aviso": "Basado en el programa, el documento de supervisión del curso y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Factor Humano · Tema 5",
+   "titulo": "Liderazgo, motivación y supervisión",
+   "subtitulo": "Jefe, gestor y líder; teorías de motivación y supervisión",
+   "narracion": [
+    "En este video vemos la diferencia entre gestor, jefe y líder, los estilos de liderazgo, las teorías de la motivación, y el concepto, los objetivos y las características de la supervisión."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Gestor, jefe y líder",
+   "columnas": [
+    "Rol",
+    "Rasgo principal"
+   ],
+   "filas": [
+    [
+     "**Gestor**",
+     "Planifica y administra recursos y procesos"
+    ],
+    [
+     "**Jefe**",
+     "Manda por autoridad del cargo"
+    ],
+    [
+     "**Líder**",
+     "Influye e inspira; logra seguidores y resultados"
+    ]
+   ],
+   "nota": "Un líder efectivo logra objetivos usando bien los recursos; un líder responsable rinde cuentas",
+   "narracion": [
+    "El gestor planifica y administra recursos y procesos. El jefe manda por la autoridad de su cargo. Y el líder influye e inspira, logrando seguidores y resultados. Un líder efectivo logra objetivos usando bien los recursos, y uno responsable rinde cuentas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estilos de liderazgo",
+   "columnas": [
+    "Estilo",
+    "Cómo se decide"
+   ],
+   "filas": [
+    [
+     "**Autocrático**",
+     "El líder decide solo"
+    ],
+    [
+     "**Democrático**",
+     "Se decide con el equipo"
+    ],
+    [
+     "**Laissez-faire**",
+     "El equipo decide con mínima intervención"
+    ],
+    [
+     "**Transformacional**",
+     "Inspira una visión y desarrolla personas"
+    ],
+    [
+     "**Situacional**",
+     "Se adapta al nivel del equipo y la situación"
+    ]
+   ],
+   "nota": "No hay un estilo mejor en todos los casos: depende de la situación y de las personas",
+   "narracion": [
+    "Los estilos de liderazgo. Autocrático: el líder decide solo. Democrático: se decide con el equipo. Laissez faire: el equipo decide con mínima intervención. Transformacional: inspira una visión y desarrolla personas. Y situacional: se adapta al nivel del equipo y a la situación. No hay un estilo mejor en todos los casos."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Motivación",
+   "a": {
+    "tag": "Intrínseca vs extrínseca",
+    "color": "verde",
+    "items": [
+     "**Intrínseca**: viene de la persona (logro, interés, sentido)",
+     "**Extrínseca**: viene de fuera (salario, premios, reconocimiento)",
+     "Ambas influyen en el actuar laboral"
+    ]
+   },
+   "b": {
+    "tag": "Teorías clásicas",
+    "color": "rojo",
+    "items": [
+     "**Maslow**: pirámide de 5 necesidades",
+     "**Herzberg**: factores higiénicos y motivadores",
+     "**McClelland**: logro, poder y afiliación",
+     "**Vroom**: expectativas"
+    ]
+   },
+   "narracion": [
+    "La motivación intrínseca viene de la persona: logro, interés y sentido. La extrínseca viene de fuera: salario, premios y reconocimiento. Ambas influyen en el actuar laboral.",
+    "Teorías clásicas: Maslow, con su pirámide de cinco necesidades; Herzberg, con factores higiénicos y motivadores; McClelland, con logro, poder y afiliación; y Vroom, con las expectativas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Supervisión",
+   "a": {
+    "tag": "Concepto y objetivos",
+    "color": "verde",
+    "items": [
+     "«**Mirar desde lo alto**»: visión global del trabajo",
+     "**Inspeccionar** lo delegado conforme al plan",
+     "**Apoyar** a los colaboradores",
+     "Mejorar **productividad** y **rentabilidad**, y **desarrollar** al personal"
+    ]
+   },
+   "b": {
+    "tag": "Características",
+    "color": "rojo",
+    "items": [
+     "**Sociológica**: necesidades y aspiraciones de las personas",
+     "**Cooperativa**: participa todo el equipo",
+     "**Creadora**: estimula talento e iniciativa",
+     "**Técnica y científica**: «el que lo sabe hacer, lo sabe mandar»",
+     "**Productiva**: resuelve con prontitud"
+    ]
+   },
+   "narracion": [
+    "La supervisión, de la etimología mirar desde lo alto, tiene una visión global del trabajo. Sirve para inspeccionar que lo delegado se haga conforme al plan, y para apoyar a los colaboradores. Busca mejorar la productividad y la rentabilidad, y desarrollar al personal.",
+    "Sus características: sociológica, porque comprende las necesidades y aspiraciones de las personas; cooperativa, porque participa todo el equipo; creadora, porque estimula el talento y la iniciativa; técnica y científica, porque quien sabe hacer, sabe mandar; y productiva, porque resuelve con prontitud."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El líder que decide solo, sin consultar al equipo, tiene un estilo:",
+   "opciones": [
+    "Democrático",
+    "Laissez-faire",
+    "Autocrático",
+    "Transformacional"
+   ],
+   "correcta": "c",
+   "explicacion": "Autocrático: el líder concentra la decisión.",
+   "explicacion_voz": "Autocrático: el líder concentra la decisión."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El salario y los premios son ejemplos de motivación:",
+   "opciones": [
+    "Intrínseca",
+    "Extrínseca",
+    "Espiritual",
+    "Situacional"
+   ],
+   "correcta": "b",
+   "explicacion": "Vienen de fuera de la persona.",
+   "explicacion_voz": "Vienen de fuera de la persona."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La etimología de «supervisión» significa:",
+   "opciones": [
+    "Mirar desde lo alto",
+    "Mandar con rigor",
+    "Vigilar siempre",
+    "Controlar el costo"
+   ],
+   "correcta": "a",
+   "explicacion": "Implica una visión global del trabajo.",
+   "explicacion_voz": "Implica una visión global del trabajo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un supervisor de soporte técnico revisa cada ticket a escondidas, regaña en público y no explica los criterios. Hay baja motivación y rotación. (a) ¿Qué objetivo de la supervisión incumple? (b) ¿Qué características de supervisión faltan? (c) ¿Qué estilo y acciones sugieres? (d) Menciona un factor higiénico y uno motivador según Herzberg.",
+   "narracion_enunciado": "Un supervisor de soporte técnico revisa cada ticket a escondidas, regaña en público y no explica los criterios. Hay baja motivación y rotación. Qué objetivo de la supervisión incumple, qué características de supervisión faltan, qué estilo y acciones sugieres, y menciona un factor higiénico y uno motivador según Herzberg.",
+   "solucion": [
+    "Incumple **apoyar** a los colaboradores y **desarrollarlos**",
+    "Faltan lo **cooperativo**, lo **creador** y lo **sociológico** (necesidades de las personas)",
+    "Estilo **democrático o situacional**: explicar criterios, dar feedback privado y reconocer logros",
+    "Higiénico: **salario o condiciones**; motivador: **reconocimiento o logro**",
+    "Meta: más **productividad** y menos **rotación**"
+   ],
+   "narracion_solucion": [
+    "Incumple el objetivo de apoyar a los colaboradores y desarrollarlos. Faltan las características cooperativa, creadora y sociológica, que atienden las necesidades de las personas. Sugiero un estilo democrático o situacional: explicar los criterios, dar retroalimentación en privado y reconocer los logros. Un factor higiénico de Herzberg es el salario o las condiciones; un motivador, el reconocimiento o el logro. La meta es más productividad y menos rotación."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Gestor** administra · **jefe** manda por cargo · **líder** inspira",
+    "Estilos: **autocrático, democrático, laissez-faire, transformacional, situacional**",
+    "Motivación **intrínseca** vs **extrínseca**; Maslow, Herzberg",
+    "Supervisión = **mirar desde lo alto**: inspeccionar y **apoyar**",
+    "Características: **sociológica, cooperativa, creadora, técnica, productiva**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el gestor administra, el jefe manda por su cargo y el líder inspira. Los estilos son autocrático, democrático, laissez faire, transformacional y situacional. La motivación puede ser intrínseca o extrínseca, con teorías como Maslow y Herzberg. La supervisión es mirar desde lo alto: inspeccionar y apoyar. Y es sociológica, cooperativa, creadora, técnica y productiva."
+   ]
+  }
+ ]
+}

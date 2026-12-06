@@ -1,0 +1,200 @@
+{
+ "curso": "Tecnología IP",
+ "tema": "Ataques comunes en redes IP",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Tecnología IP",
+   "titulo": "==Ataques== comunes en redes IP",
+   "subtitulo": "Sniffers · spoofing · MITM · DoS/DDoS · contramedidas",
+   "narracion": [
+    "Repaso de tecnología I P. Tema seis: ataques comunes en redes I P y cómo defenderse. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Rastreadores (sniffers) y suplantación de IP",
+   "a": {
+    "tag": "Sniffer (captura de tráfico)",
+    "color": "verde",
+    "items": [
+     "**Captura paquetes** que pasan por la red (NIC en **modo promiscuo**)",
+     "Expone datos **en claro**: **HTTP, FTP, Telnet, SMTP**",
+     "Herramientas legítimas de diagnóstico: **Wireshark, tcpdump**",
+     "Ataque **pasivo**: difícil de detectar"
+    ]
+   },
+   "b": {
+    "tag": "Suplantación de IP (IP spoofing)",
+    "items": [
+     "Se **falsifica la IP de origen** del paquete",
+     "Oculta al atacante o **se hace pasar por otro equipo**",
+     "Base de **ataques DoS por reflexión**",
+     "Funciona mejor sobre **UDP** que sobre TCP (que exige el saludo)"
+    ]
+   },
+   "narracion": [
+    "Un sniffer captura los paquetes que pasan por la red, con la tarjeta en modo promiscuo. Expone datos en claro, como H T T P, F T P, Telnet y S M T P. Sus herramientas son legítimas para diagnóstico, como Wireshark y tcpdump. Es un ataque pasivo, difícil de detectar.",
+    "En la suplantación de I P se falsifica la I P de origen del paquete. Oculta al atacante o lo hace pasar por otro equipo. Es la base de los ataques D o S por reflexión, y funciona mejor sobre U D P que sobre TCP, que exige el saludo."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "ARP spoofing y ataque del hombre en el medio (MITM)",
+   "pasos": [
+    {
+     "titulo": "1. ARP no autentica las respuestas",
+     "texto": "Cualquier equipo puede anunciar «esta IP es mi MAC»"
+    },
+    {
+     "titulo": "2. El atacante envía respuestas ARP falsas",
+     "texto": "Asocia su MAC con la IP del gateway"
+    },
+    {
+     "titulo": "3. Las víctimas envían su tráfico al atacante",
+     "texto": "Este se coloca en medio de la comunicación"
+    },
+    {
+     "titulo": "4. El atacante lee o modifica y reenvía",
+     "texto": "La víctima casi no nota el cambio"
+    }
+   ],
+   "narracion": [
+    "ARP spoofing y ataque del hombre en el medio. Uno: ARP no autentica las respuestas; cualquier equipo puede anunciar que una I P es su M A C. Dos: el atacante envía respuestas ARP falsas y asocia su M A C con la I P del gateway. Tres: las víctimas envían su tráfico al atacante, que se coloca en medio. Y cuatro: el atacante lee o modifica el tráfico y lo reenvía, y la víctima casi no nota el cambio."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ataques de denegación de servicio (DoS / DDoS)",
+   "columnas": [
+    "Ataque",
+    "Cómo funciona",
+    "Efecto"
+   ],
+   "filas": [
+    [
+     "**DoS**",
+     "Un solo origen **agota recursos** o ancho de banda",
+     "El servicio deja de responder"
+    ],
+    [
+     "**DDoS**",
+     "**Muchos orígenes** coordinados (**botnet**)",
+     "Mucho más difícil de bloquear"
+    ],
+    [
+     "**SYN flood**",
+     "Envía **muchos SYN sin completar** el saludo de 3 vías",
+     "Se llena la tabla de **conexiones semiabiertas**"
+    ],
+    [
+     "**Amplificación / reflexión**",
+     "Pequeña consulta con **IP origen falsa (la víctima)** a servidores **DNS o NTP**",
+     "La **respuesta grande** inunda a la víctima"
+    ]
+   ],
+   "nota": "Factor de amplificación = tamaño de la respuesta ÷ tamaño de la consulta",
+   "narracion": [
+    "En un D o S, un solo origen agota recursos o ancho de banda y el servicio deja de responder. En un D D o S hay muchos orígenes coordinados, una botnet, y es mucho más difícil de bloquear. En un S Y N flood se envían muchos S Y N sin completar el saludo de tres vías y se llena la tabla de conexiones semiabiertas. Y en la amplificación o reflexión, una consulta pequeña con I P de origen falsa, la de la víctima, se envía a servidores D N S o N T P, y la respuesta grande inunda a la víctima. El factor de amplificación es el tamaño de la respuesta entre el de la consulta."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Contramedidas",
+   "columnas": [
+    "Amenaza",
+    "Contramedida"
+   ],
+   "filas": [
+    [
+     "**Sniffers**",
+     "**Cifrar** (TLS, SSH, IPsec); switches en lugar de hubs; **802.1X**"
+    ],
+    [
+     "**IP spoofing**",
+     "**Filtrado de ingreso y egreso** (BCP 38), **uRPF**, ACL anti-spoofing"
+    ],
+    [
+     "**ARP spoofing / MITM**",
+     "**Dynamic ARP Inspection**, **DHCP snooping**, VLAN, cifrado"
+    ],
+    [
+     "**DoS / SYN flood**",
+     "**SYN cookies**, **límites de tasa**, servicios anti-DDoS"
+    ],
+    [
+     "**Detección**",
+     "**IDS** (detecta y alerta) · **IPS** (en línea, **bloquea**)"
+    ]
+   ],
+   "nota": "Además: segmentación (VLAN, DMZ), parches y mínimo privilegio",
+   "narracion": [
+    "Contramedidas. Para sniffers: cifrar, con T L S, S S H e I P sec, usar switches en lugar de hubs y 802 punto 1 X. Para I P spoofing: filtrado de ingreso y egreso, B C P treinta y ocho, u R P F y A C L anti spoofing. Para ARP spoofing: Dynamic ARP Inspection, D H C P snooping, V LAN y cifrado. Para D o S y S Y N flood: S Y N cookies, límites de tasa y servicios anti D D o S. Y para detección: el I D S detecta y alerta; el I P S está en línea y bloquea. Además: segmentación, parches y mínimo privilegio."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un ataque SYN flood busca:",
+   "opciones": [
+    "Robar contraseñas",
+    "Cifrar el tráfico",
+    "Agotar recursos con conexiones semiabiertas",
+    "Suplantar la MAC"
+   ],
+   "correcta": "c",
+   "explicacion": "Llena la tabla de conexiones sin completar el saludo.",
+   "explicacion_voz": "Llena la tabla de conexiones sin completar el saludo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La mejor defensa contra un sniffer en una red que usa HTTP, FTP y Telnet es:",
+   "opciones": [
+    "Cifrar el tráfico (HTTPS, SFTP, SSH)",
+    "Aumentar el ancho de banda",
+    "Cambiar de color los cables",
+    "Usar más hubs"
+   ],
+   "correcta": "a",
+   "explicacion": "Si el contenido está cifrado, la captura no revela datos.",
+   "explicacion_voz": "Si el contenido está cifrado, la captura no revela datos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El ARP spoofing permite al atacante:",
+   "opciones": [
+    "Aumentar el TTL",
+    "Eliminar el firewall",
+    "Cambiar la máscara de subred",
+    "Ponerse en medio de la comunicación (MITM)"
+   ],
+   "correcta": "d",
+   "explicacion": "Asocia su MAC con la IP de otro equipo.",
+   "explicacion_voz": "Asocia su M A C con la I P de otro equipo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un atacante envía consultas DNS de 60 bytes con IP origen falsa (la de la víctima); cada respuesta mide 3 000 bytes. Genera 10 Mbps de consultas. (1) ¿Factor de amplificación? (2) ¿Tráfico que recibe la víctima? (3) ¿Por qué necesita falsificar la IP? (4) Dos contramedidas. ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un atacante envía consultas D N S de sesenta bytes con I P de origen falsa, la de la víctima; cada respuesta mide tres mil bytes. Genera diez megabits por segundo de consultas. Uno: factor de amplificación. Dos: tráfico que recibe la víctima. Tres: por qué necesita falsificar la I P. Cuatro: dos contramedidas. Resuelve.",
+   "solucion": [
+    "(1) **3 000 ÷ 60 = 50×**",
+    "(2) **10 Mbps × 50 = 500 Mbps**",
+    "(3) Para que el servidor **responda a la víctima**, no al atacante",
+    "(4) **Filtrado anti-spoofing (BCP 38)** y **limitar la tasa / cerrar resolvers abiertos**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: tres mil entre sesenta, cincuenta veces. Dos: diez megabits por cincuenta, quinientos megabits por segundo. Tres: porque con la I P de la víctima, el servidor responde a la víctima y no al atacante. Y cuatro: filtrado anti spoofing, B C P treinta y ocho, y limitar la tasa o cerrar los resolvers abiertos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Sniffer:** captura tráfico en claro → **cifrar**",
+    "**IP spoofing:** falsifica el origen → **filtrado de ingreso/egreso**",
+    "**ARP spoofing/MITM:** MAC falsa → **DAI, DHCP snooping**",
+    "**DoS/DDoS/SYN flood/amplificación** → **SYN cookies, límites de tasa** · **IDS** detecta, **IPS** bloquea"
+   ],
+   "narracion": [
+    "Para llevar al examen. El sniffer captura tráfico en claro: se combate cifrando. El I P spoofing falsifica el origen: se combate con filtrado de ingreso y egreso. El ARP spoofing y el M I T M usan una M A C falsa: se combaten con D A I y D H C P snooping. Los ataques D o S, D D o S, S Y N flood y amplificación se combaten con S Y N cookies y límites de tasa. Y el I D S detecta; el I P S bloquea."
+   ]
+  }
+ ]
+}

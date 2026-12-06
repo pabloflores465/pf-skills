@@ -1,0 +1,318 @@
+{
+ "curso": "Planeación Estratégica",
+ "tema": "Toolkit del estratega: PESTEL, Porter, FODA y matrices",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Planeación Estratégica · Tema 4",
+   "titulo": "Toolkit del estratega: PESTEL, Porter, FODA y matrices",
+   "subtitulo": "Herramientas para analizar el entorno y decidir",
+   "narracion": [
+    "En este video vemos el toolkit básico del estratega: el análisis PESTEL del macroentorno, las cinco fuerzas de Porter, el F O D A con su versión cruzada, la matriz B C G, y la matriz de evaluación de factores externos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PESTEL: el macroentorno (externo)",
+   "columnas": [
+    "Factor",
+    "Qué analiza",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "Político",
+     "Estabilidad, políticas, impuestos",
+     "Cambio de gobierno"
+    ],
+    [
+     "Económico",
+     "Inflación, tipo de cambio, crecimiento",
+     "Alza de tasas de interés"
+    ],
+    [
+     "Social",
+     "Demografía, hábitos, valores",
+     "Envejecimiento, e-commerce"
+    ],
+    [
+     "Tecnológico",
+     "Innovación, automatización, IA",
+     "Pagos digitales"
+    ],
+    [
+     "Ecológico",
+     "Clima, sostenibilidad",
+     "Regulación ambiental"
+    ],
+    [
+     "Legal",
+     "Leyes, normas, contratos",
+     "Protección de datos"
+    ]
+   ],
+   "nota": "Se analiza qué factores son oportunidad o amenaza, y su impacto y probabilidad",
+   "narracion": [
+    "El análisis PESTEL examina el macroentorno, externo a la empresa. El factor político analiza estabilidad, políticas e impuestos. El económico, inflación, tipo de cambio y crecimiento. El social, demografía, hábitos y valores. El tecnológico, innovación, automatización e inteligencia artificial. El ecológico, clima y sostenibilidad. Y el legal, leyes, normas y contratos. Se analiza qué factores son oportunidad o amenaza, con su impacto y probabilidad."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cinco fuerzas de Porter: el entorno de la industria",
+   "columnas": [
+    "Fuerza",
+    "Es alta cuando…"
+   ],
+   "filas": [
+    [
+     "Rivalidad entre competidores",
+     "Muchos rivales, poco crecimiento, productos similares"
+    ],
+    [
+     "Amenaza de nuevos entrantes",
+     "Pocas barreras de entrada, baja inversión"
+    ],
+    [
+     "Amenaza de sustitutos",
+     "Alternativas baratas o equivalentes"
+    ],
+    [
+     "Poder de proveedores",
+     "Pocos proveedores, insumos únicos"
+    ],
+    [
+     "Poder de los clientes",
+     "Pocos clientes grandes, bajo costo de cambiar"
+    ]
+   ],
+   "nota": "Fuerzas altas → industria menos atractiva (menor rentabilidad potencial)",
+   "narracion": [
+    "Las cinco fuerzas de Porter analizan el entorno de la industria. La rivalidad entre competidores es alta con muchos rivales, poco crecimiento y productos similares. La amenaza de nuevos entrantes es alta cuando hay pocas barreras de entrada. La amenaza de sustitutos, cuando hay alternativas baratas o equivalentes. El poder de proveedores, cuando hay pocos o con insumos únicos. Y el poder de los clientes, cuando son pocos y grandes, o cambiar cuesta poco. Con fuerzas altas, la industria es menos atractiva."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "FODA y FODA cruzado",
+   "columnas": [
+    "",
+    "Oportunidades (O)",
+    "Amenazas (A)"
+   ],
+   "filas": [
+    [
+     "Fortalezas (F)",
+     "FO: ofensiva · usar fortalezas para aprovechar oportunidades",
+     "FA: defensiva · usar fortalezas para enfrentar amenazas"
+    ],
+    [
+     "Debilidades (D)",
+     "DO: reorientación · corregir debilidades aprovechando oportunidades",
+     "DA: supervivencia · reducir debilidades y evitar amenazas"
+    ]
+   ],
+   "nota": "F y D son internas (controlables) · O y A son externas (no controlables)",
+   "narracion": [
+    "El F O D A identifica fortalezas y debilidades, internas y controlables, y oportunidades y amenazas, externas y no controlables. En el F O D A cruzado, fortalezas con oportunidades dan una estrategia ofensiva: usar fortalezas para aprovechar oportunidades. Fortalezas con amenazas, defensiva. Debilidades con oportunidades, reorientación: corregir debilidades aprovechando oportunidades. Y debilidades con amenazas, supervivencia: reducir debilidades y evitar amenazas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Matriz BCG: portafolio de negocios",
+   "columnas": [
+    "Cuadrante",
+    "Crecimiento del mercado",
+    "Cuota relativa",
+    "Acción"
+   ],
+   "filas": [
+    [
+     "Estrella",
+     "Alto",
+     "Alta",
+     "Invertir para crecer"
+    ],
+    [
+     "Vaca lechera",
+     "Bajo",
+     "Alta",
+     "Cosechar: genera caja"
+    ],
+    [
+     "Interrogante",
+     "Alto",
+     "Baja",
+     "Decidir: invertir o salir"
+    ],
+    [
+     "Perro",
+     "Bajo",
+     "Baja",
+     "Desinvertir o liquidar"
+    ]
+   ],
+   "nota": "Cuota relativa = cuota de la empresa / cuota del mayor competidor (corte: 1.0) · crecimiento (corte típico: 10 %)",
+   "narracion": [
+    "La matriz B C G clasifica el portafolio de negocios según el crecimiento del mercado y la cuota relativa. La estrella tiene alto crecimiento y alta cuota: se invierte para crecer. La vaca lechera, bajo crecimiento y alta cuota: se cosecha, genera caja. El interrogante, alto crecimiento y baja cuota: hay que decidir si invertir o salir. Y el perro, bajo crecimiento y baja cuota: se desinvierte o liquida. La cuota relativa es la cuota de la empresa entre la del mayor competidor, con corte en uno, y el crecimiento tiene un corte típico de diez por ciento."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo BCG con cuatro productos",
+   "columnas": [
+    "Producto",
+    "Crecimiento",
+    "Cuota / competidor",
+    "Cuota relativa",
+    "Cuadrante"
+   ],
+   "filas": [
+    [
+     "A",
+     "15 %",
+     "30 / 20",
+     "1.5",
+     "Estrella"
+    ],
+    [
+     "B",
+     "4 %",
+     "40 / 20",
+     "2.0",
+     "Vaca lechera"
+    ],
+    [
+     "C",
+     "12 %",
+     "5 / 25",
+     "0.2",
+     "Interrogante"
+    ],
+    [
+     "D",
+     "3 %",
+     "4 / 24",
+     "0.17",
+     "Perro"
+    ]
+   ],
+   "nota": "Estrategia de portafolio: B financia a A y a C; D se desinvierte",
+   "narracion": [
+    "Con cuatro productos: A crece quince por ciento, con cuota de treinta contra veinte del competidor: cuota relativa uno punto cinco. Es una estrella. B crece cuatro por ciento, con cuarenta contra veinte: dos punto cero. Es una vaca lechera. C crece doce por ciento, con cinco contra veinticinco: cero punto dos. Es un interrogante. Y D crece tres por ciento, con cuatro contra veinticuatro: cero punto diecisiete. Es un perro. En el portafolio, B financia a A y a C, y D se desinvierte."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Matriz EFE: evaluación de factores externos",
+   "columnas": [
+    "Factor",
+    "Peso",
+    "Calificación (1–4)",
+    "Ponderado"
+   ],
+   "filas": [
+    [
+     "O: crece el e-commerce",
+     "0.30",
+     "4",
+     "1.20"
+    ],
+    [
+     "O: nuevo tratado comercial",
+     "0.20",
+     "3",
+     "0.60"
+    ],
+    [
+     "A: entra un competidor",
+     "0.30",
+     "2",
+     "0.60"
+    ],
+    [
+     "A: inflación",
+     "0.20",
+     "3",
+     "0.60"
+    ],
+    [
+     "Total",
+     "1.00",
+     "",
+     "3.00"
+    ]
+   ],
+   "nota": "Promedio = 2.5 · 3.00 > 2.5 → la empresa responde bien a su entorno",
+   "narracion": [
+    "La matriz de evaluación de factores externos pondera oportunidades y amenazas: cada factor tiene un peso, los pesos suman uno, y una calificación de uno a cuatro según qué tan bien responde la empresa. El crecimiento del e commerce pesa cero punto treinta con calificación cuatro: uno punto veinte. El nuevo tratado comercial, cero punto veinte por tres: cero punto sesenta. La entrada de un competidor, cero punto treinta por dos: cero punto sesenta. Y la inflación, cero punto veinte por tres: cero punto sesenta. El total es tres. Como el promedio es dos punto cinco, la empresa responde bien a su entorno."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El análisis PESTEL examina:",
+   "opciones": [
+    "Las fortalezas internas",
+    "El macroentorno externo: político, económico, social, tecnológico, ecológico y legal",
+    "Solo a los competidores",
+    "Los costos de producción"
+   ],
+   "correcta": "b",
+   "explicacion": "PESTEL = entorno externo general.",
+   "explicacion_voz": "PESTEL = entorno externo general."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál NO es una de las cinco fuerzas de Porter?",
+   "opciones": [
+    "Amenaza de sustitutos",
+    "Poder de los clientes",
+    "Rivalidad entre competidores",
+    "Cultura organizacional"
+   ],
+   "correcta": "d",
+   "explicacion": "Las cinco fuerzas son rivalidad, entrantes, sustitutos, proveedores y clientes.",
+   "explicacion_voz": "Las cinco fuerzas son rivalidad, entrantes, sustitutos, proveedores y clientes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la matriz BCG, un negocio con alto crecimiento y baja cuota relativa es:",
+   "opciones": [
+    "Interrogante",
+    "Vaca lechera",
+    "Perro",
+    "Estrella"
+   ],
+   "correcta": "a",
+   "explicacion": "Alto crecimiento + baja cuota relativa = interrogante.",
+   "explicacion_voz": "Alto crecimiento + baja cuota relativa = interrogante."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un negocio tiene cuota de mercado de 12 %, su mayor competidor tiene 36 %, y el mercado crece 18 %. (a) Calcula la cuota relativa y clasifícalo en BCG. (b) En FODA cruzado, ¿qué estrategia es 'usar fortalezas para aprovechar oportunidades'? (c) En una EFE, un factor con peso 0.25 y calificación 4 aporta cuánto?",
+   "narracion_enunciado": "Un negocio tiene cuota de mercado de doce por ciento, su mayor competidor tiene treinta y seis por ciento, y el mercado crece dieciocho por ciento. Calcula la cuota relativa y clasifícalo en B C G. En F O D A cruzado, qué estrategia es usar fortalezas para aprovechar oportunidades. Y en una matriz E F E, un factor con peso cero punto veinticinco y calificación cuatro aporta cuánto.",
+   "solucion": [
+    "**Cuota relativa** = 12 / 36 = **0.33** (< 1)",
+    "Crecimiento **18 %** (> 10 %) → alto crecimiento, baja cuota → **interrogante**",
+    "Decisión: **invertir** para ganar cuota o **salir** si no es viable",
+    "FODA cruzado FO = estrategia **ofensiva**",
+    "EFE: 0.25 × 4 = **1.00**"
+   ],
+   "narracion_solucion": [
+    "La cuota relativa es doce entre treinta y seis: cero punto treinta y tres, menor que uno. El crecimiento de dieciocho por ciento es alto, así que es un interrogante: hay que invertir para ganar cuota o salir si no es viable. En el F O D A cruzado, la combinación F O es la estrategia ofensiva. Y en la matriz E F E, cero punto veinticinco por cuatro aporta uno."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PESTEL**: Político, Económico, Social, Tecnológico, Ecológico, Legal",
+    "**Porter**: rivalidad, entrantes, sustitutos, proveedores, clientes",
+    "**FODA**: F y D internas · O y A externas · cruzado **FO, DO, FA, DA**",
+    "**BCG**: estrella, vaca, interrogante, perro · cuota relativa",
+    "**EFE**: Σ peso × calificación (promedio 2.5)"
+   ],
+   "narracion": [
+    "Para llevar al examen: PESTEL son los factores político, económico, social, tecnológico, ecológico y legal. Las cinco fuerzas de Porter son rivalidad, entrantes, sustitutos, proveedores y clientes. El F O D A tiene fortalezas y debilidades internas, y oportunidades y amenazas externas, con las combinaciones F O, D O, F A y D A. La matriz B C G tiene estrellas, vacas, interrogantes y perros, según la cuota relativa. Y la matriz E F E suma peso por calificación, con promedio dos punto cinco."
+   ]
+  }
+ ]
+}

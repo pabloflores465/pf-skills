@@ -1,0 +1,210 @@
+{
+ "curso": "Software de colaboración y productividad",
+ "tema": "Fundamentos y tipos de software de colaboración",
+ "aviso": "Basado en el programa del curso, el examen de casos y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Software de colaboración y productividad · Tema 1",
+   "titulo": "Fundamentos y tipos de software de colaboración",
+   "subtitulo": "Síncrono vs asíncrono, categorías de herramientas y cómo elegirlas",
+   "narracion": [
+    "En este video vemos qué es el software de colaboración, la diferencia entre colaboración síncrona y asíncrona, las categorías de herramientas, los sistemas empresariales, y los criterios para seleccionar una herramienta."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Síncrona vs asíncrona",
+   "a": {
+    "tag": "Síncrona (en vivo)",
+    "color": "verde",
+    "items": [
+     "**Videollamadas** y reuniones",
+     "**Chat** en tiempo real",
+     "Respuesta **inmediata**",
+     "Requiere coincidir en horario"
+    ]
+   },
+   "b": {
+    "tag": "Asíncrona (diferida)",
+    "color": "rojo",
+    "items": [
+     "**Correo** y documentos compartidos",
+     "**Tableros** de tareas y comentarios",
+     "Cada quien responde a su **ritmo**",
+     "Ideal con husos horarios distintos"
+    ]
+   },
+   "narracion": [
+    "La colaboración síncrona ocurre en vivo: videollamadas, reuniones y chat en tiempo real. Da respuesta inmediata, pero exige coincidir en horario.",
+    "La asíncrona es diferida: correo, documentos compartidos, tableros de tareas y comentarios. Cada persona responde a su ritmo, lo que es ideal cuando hay husos horarios distintos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Categorías de herramientas",
+   "columnas": [
+    "Categoría",
+    "Función",
+    "Ejemplos"
+   ],
+   "filas": [
+    [
+     "**Comunicación**",
+     "Mensajes y reuniones",
+     "Teams, Slack, Zoom"
+    ],
+    [
+     "**Gestión de proyectos**",
+     "Tareas y cronogramas",
+     "Jira, Trello, Project"
+    ],
+    [
+     "**Repositorio**",
+     "Almacenar y versionar",
+     "SharePoint, OneDrive, Drive"
+    ],
+    [
+     "**Automatización**",
+     "Flujos sin trabajo manual",
+     "Power Automate, Zapier"
+    ],
+    [
+     "**Análisis**",
+     "Tableros e indicadores",
+     "Power BI, Looker Studio"
+    ]
+   ],
+   "nota": "Una oficina digital integra una herramienta de cada categoría",
+   "narracion": [
+    "Las categorías principales. Comunicación: mensajes y reuniones, con Teams, Slack y Zoom. Gestión de proyectos: tareas y cronogramas, con Jira, Trello y Project. Repositorio: almacenar y versionar documentos, con SharePoint, OneDrive y Drive. Automatización: flujos sin trabajo manual, con Power Automate y Zapier. Y análisis: tableros e indicadores, con Power B I y Looker Studio. Una oficina digital integra una herramienta de cada categoría."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Sistemas empresariales",
+   "columnas": [
+    "Sistema",
+    "Qué gestiona"
+   ],
+   "filas": [
+    [
+     "**ERP**",
+     "Finanzas y operaciones integradas"
+    ],
+    [
+     "**CRM**",
+     "Relación con clientes y ventas"
+    ],
+    [
+     "**HRMS**",
+     "Recursos humanos: nómina y reclutamiento"
+    ],
+    [
+     "**LMS**",
+     "Aprendizaje: cursos, tareas y exámenes"
+    ]
+   ],
+   "nota": "Son los cuatro sistemas que se aplican en los casos del curso, junto con project management y BPMN",
+   "narracion": [
+    "Los sistemas empresariales. El E R P gestiona finanzas y operaciones de forma integrada. El C R M gestiona la relación con clientes y las ventas. El H R M S gestiona recursos humanos: nómina y reclutamiento. Y el L M S gestiona el aprendizaje: cursos, tareas y exámenes."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Criterios para seleccionar una herramienta",
+   "pasos": [
+    {
+     "titulo": "Necesidad del negocio y funcionalidades",
+     "texto": ""
+    },
+    {
+     "titulo": "Integración con las herramientas existentes",
+     "texto": ""
+    },
+    {
+     "titulo": "Costo y licencias",
+     "texto": ""
+    },
+    {
+     "titulo": "Seguridad y cumplimiento",
+     "texto": ""
+    },
+    {
+     "titulo": "Curva de aprendizaje y escalabilidad",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Para seleccionar una herramienta se evalúan cinco criterios. Primero, la necesidad del negocio y las funcionalidades. Segundo, la integración con las herramientas existentes. Tercero, el costo y las licencias. Cuarto, la seguridad y el cumplimiento. Y quinto, la curva de aprendizaje y la escalabilidad."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un tablero de tareas donde cada persona comenta cuando puede es colaboración:",
+   "opciones": [
+    "Síncrona",
+    "Asíncrona",
+    "Presencial",
+    "Telefónica"
+   ],
+   "correcta": "b",
+   "explicacion": "No requiere coincidir en horario: es diferida.",
+   "explicacion_voz": "No requiere coincidir en horario: es diferida."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Power Automate y Zapier pertenecen a la categoría de:",
+   "opciones": [
+    "Comunicación",
+    "Repositorio",
+    "Análisis",
+    "Automatización"
+   ],
+   "correcta": "d",
+   "explicacion": "Automatizan flujos para reducir trabajo manual.",
+   "explicacion_voz": "Automatizan flujos para reducir trabajo manual."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué sistema gestiona nómina y reclutamiento?",
+   "opciones": [
+    "HRMS",
+    "CRM",
+    "ERP",
+    "LMS"
+   ],
+   "correcta": "a",
+   "explicacion": "El HRMS centraliza los procesos de recursos humanos.",
+   "explicacion_voz": "El H R M S centraliza los procesos de recursos humanos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un equipo remoto de 12 personas en tres países necesita comunicarse, repartir tareas, guardar documentos con versiones, automatizar aprobaciones y ver indicadores. (a) Propón una herramienta por categoría. (b) ¿Qué tipo de colaboración favorece por los husos horarios? (c) Menciona dos criterios de selección.",
+   "narracion_enunciado": "Un equipo remoto de doce personas en tres países necesita comunicarse, repartir tareas, guardar documentos con versiones, automatizar aprobaciones y ver indicadores. Propón una herramienta por categoría, di qué tipo de colaboración favorece por los husos horarios, y menciona dos criterios de selección.",
+   "solucion": [
+    "Comunicación: **Teams** · tareas: **Jira o Trello**",
+    "Repositorio con versiones: **SharePoint** · automatización: **Power Automate**",
+    "Indicadores: **Power BI**",
+    "Husos horarios: favorece la colaboración **asíncrona** (documentos, tableros, comentarios)",
+    "Criterios: **integración** entre herramientas y **costo/licencias**"
+   ],
+   "narracion_solucion": [
+    "Comunicación con Teams, tareas con Jira o Trello, repositorio con versiones en SharePoint, automatización con Power Automate e indicadores con Power B I. Por los husos horarios conviene la colaboración asíncrona, con documentos, tableros y comentarios. Y dos criterios de selección son la integración entre herramientas y el costo de las licencias."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Síncrona** (en vivo) vs **asíncrona** (diferida)",
+    "5 categorías: **comunicación, proyectos, repositorio, automatización, análisis**",
+    "Sistemas: **ERP, CRM, HRMS, LMS**",
+    "Selección: **necesidad, integración, costo, seguridad, escalabilidad**",
+    "Justificar con **beneficios medibles**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la colaboración puede ser síncrona o asíncrona. Las cinco categorías son comunicación, proyectos, repositorio, automatización y análisis. Los sistemas empresariales son E R P, C R M, H R M S y L M S. Se selecciona por necesidad, integración, costo, seguridad y escalabilidad. Y siempre se justifica con beneficios medibles."
+   ]
+  }
+ ]
+}

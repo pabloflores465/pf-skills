@@ -1,0 +1,208 @@
+{
+ "curso": "Circuitos Eléctricos 2",
+ "tema": "Amplificadores operacionales",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos 2 · Tema 11",
+   "titulo": "Amplificadores operacionales",
+   "subtitulo": "Reglas de oro, configuraciones básicas, integrador y derivador",
+   "narracion": [
+    "En este video vemos los amplificadores operacionales: el amplificador ideal, sus reglas de oro con realimentación negativa, y las configuraciones básicas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "El amplificador operacional ideal",
+   "columnas": [
+    "Característica",
+    "Ideal",
+    "Real"
+   ],
+   "filas": [
+    [
+     "Ganancia de voltaje",
+     "Infinita",
+     "≈ 200 000"
+    ],
+    [
+     "Impedancia de entrada",
+     "Infinita (no entra corriente)",
+     "≈ 10^12 Ω (FET)"
+    ],
+    [
+     "Impedancia de salida",
+     "Cero",
+     "Baja; máx. 5–25 mA"
+    ],
+    [
+     "Ancho de banda",
+     "Infinito",
+     "Unos pocos MHz"
+    ]
+   ],
+   "nota": "Dos entradas: inversora (−) y no inversora (+); una salida; alimentación V+ y V−",
+   "narracion": [
+    "El operacional ideal tiene ganancia infinita, impedancia de entrada infinita, de modo que no entra corriente, impedancia de salida cero y ancho de banda infinito. En la realidad la ganancia ronda doscientos mil, la entrada tiene unos diez a la doce ohms en tipos de FET, y el ancho de banda es de unos pocos megahertz. Tiene dos entradas, inversora y no inversora, y una salida."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Realimentación y reglas de oro",
+   "items": [
+    "Sin realimentación: **V_out = A · (V⁺ − V⁻)** → satura casi siempre",
+    "**Realimentación negativa** → estabilidad",
+    "**Regla 1**: las entradas **no absorben corriente**",
+    "**Regla 2**: la salida hace **V⁺ = V⁻** (diferencia cero)",
+    "**Realimentación positiva** → se va a los rieles de alimentación"
+   ],
+   "narracion": [
+    "Sin realimentación, la salida es la ganancia por la diferencia entre las entradas, así que casi siempre satura. Con realimentación negativa el circuito se estabiliza, y se cumplen dos reglas de oro: las entradas no absorben corriente, y la salida hace lo necesario para que la diferencia entre ambas entradas sea cero. La realimentación positiva, en cambio, lleva la salida a los rieles de alimentación."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Amplificadores básicos",
+   "formulas": [
+    {
+     "nombre": "Inversor",
+     "expr": "V_out = −(R₂ / R₁) · V_in",
+     "nota": "La entrada − es una tierra virtual; la ganancia es negativa"
+    },
+    {
+     "nombre": "No inversor",
+     "expr": "V_out = (1 + R₂ / R₁) · V_in",
+     "nota": "Ganancia ≥ 1 y positiva · seguidor: ganancia 1"
+    },
+    {
+     "nombre": "Sumador inversor",
+     "expr": "V_out = −R_f · (V₁/R₁ + V₂/R₂)",
+     "nota": "Si R₁ = R₂ = R_f: V_out = −(V₁ + V₂)"
+    }
+   ],
+   "narracion": [
+    "En el inversor la entrada negativa es una tierra virtual y la salida es menos R dos entre R uno por la entrada. En el no inversor la ganancia es uno más R dos entre R uno, siempre positiva, y si se conecta la salida a la entrada negativa se obtiene un seguidor con ganancia uno. El sumador inversor suma las corrientes de cada entrada y da menos R f por la suma de cada voltaje entre su resistencia."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Diferenciador e integrador",
+   "formulas": [
+    {
+     "nombre": "Restador (diferencial)",
+     "expr": "V_out = (R₂ / R₁) · (V⁺ − V⁻)",
+     "nota": "Con divisores R₁–R₂ iguales en ambas entradas"
+    },
+    {
+     "nombre": "Integrador (pasabajas)",
+     "expr": "V_out = −(1 / RC) · ∫ V_in dt",
+     "nota": "Capacitor en la realimentación"
+    },
+    {
+     "nombre": "Diferenciador (pasaaltas)",
+     "expr": "V_out = −RC · dV_in / dt",
+     "nota": "Capacitor en la entrada; amplifica el ruido de alta frecuencia"
+    }
+   ],
+   "narracion": [
+    "El restador da la ganancia R dos entre R uno por la diferencia entre las entradas. El integrador, con un capacitor en la realimentación, da menos uno entre R C por la integral de la entrada, y se comporta como un pasabajas. El diferenciador, con el capacitor en la entrada, da menos R C por la derivada de la entrada, y actúa como un pasaaltas que amplifica el ruido de alta frecuencia."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Cómo analizar un circuito con op-amp",
+   "pasos": [
+    {
+     "titulo": "Verificar que haya realimentación negativa",
+     "texto": ""
+    },
+    {
+     "titulo": "Aplicar V⁺ = V⁻ (tierra virtual si V⁺ = 0)",
+     "texto": ""
+    },
+    {
+     "titulo": "Aplicar I⁺ = I⁻ = 0 (no entra corriente)",
+     "texto": ""
+    },
+    {
+     "titulo": "Escribir ley de nodos en la entrada inversora",
+     "texto": ""
+    },
+    {
+     "titulo": "Despejar V_out y revisar saturación (±V_cc)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Primero se verifica que haya realimentación negativa. Luego se aplica que el voltaje de las dos entradas es igual, con tierra virtual si la positiva está a tierra. Después se aplica que no entra corriente a las entradas, se escribe la ley de nodos en la entrada inversora, y se despeja la salida, revisando que no sature en el voltaje de alimentación."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La ganancia del amplificador inversor es:",
+   "opciones": [
+    "−R₂ / R₁",
+    "1 + R₂ / R₁",
+    "R₂ / R₁",
+    "−R₁ / R₂"
+   ],
+   "correcta": "a",
+   "explicacion": "V_out = −(R₂/R₁)·V_in.",
+   "explicacion_voz": "V_out = −(R₂/R₁)·V_in."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La ganancia del amplificador no inversor es:",
+   "opciones": [
+    "−R₂ / R₁",
+    "R₂ / R₁",
+    "1 + R₂ / R₁",
+    "1 − R₂ / R₁"
+   ],
+   "correcta": "c",
+   "explicacion": "V_out = (1 + R₂/R₁)·V_in.",
+   "explicacion_voz": "V_out = (1 + R₂/R₁)·V_in."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Con realimentación negativa, la diferencia V⁺ − V⁻ del op-amp ideal es:",
+   "opciones": [
+    "V_cc",
+    "Infinita",
+    "200 000 V",
+    "0 V"
+   ],
+   "correcta": "d",
+   "explicacion": "La salida se ajusta hasta que V⁺ = V⁻.",
+   "explicacion_voz": "La salida se ajusta hasta que V⁺ = V⁻."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un amplificador inversor con R₁ = 2 kΩ y R₂ = 10 kΩ está alimentado con ±12 V. Calcula V_out para V_in = 0.5 V y para V_in = 3 V, y la salida de un no inversor con las mismas resistencias para V_in = 0.5 V.",
+   "narracion_enunciado": "Un amplificador inversor con R uno de dos kiloohms y R dos de diez kiloohms está alimentado con más y menos doce volts. Calcula la salida para una entrada de cero punto cinco volts y para tres volts, y la salida de un no inversor con las mismas resistencias para cero punto cinco volts.",
+   "solucion": [
+    "Ganancia inversora: **−R₂/R₁ = −10k/2k = −5**",
+    "V_in = 0.5 V → **V_out = −2.5 V**",
+    "V_in = 3 V → −15 V calculados, pero **satura en ≈ −12 V**",
+    "No inversor: ganancia **1 + 5 = 6** → **V_out = +3 V**",
+    "El inversor invierte; el no inversor conserva el signo"
+   ],
+   "narracion_solucion": [
+    "La ganancia del inversor es menos diez entre dos, menos cinco. Con cero punto cinco volts, la salida es menos dos punto cinco volts. Con tres volts saldrían menos quince, pero satura en unos menos doce volts por la alimentación. En el no inversor la ganancia es uno más cinco, seis, así que con cero punto cinco volts salen tres volts. El inversor invierte el signo y el no inversor lo conserva."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Ideal: **ganancia ∞**, **Z_in ∞**, **Z_out 0**",
+    "Reglas de oro: **I = 0** y **V⁺ = V⁻**",
+    "Inversor **−R₂/R₁** · No inversor **1 + R₂/R₁**",
+    "Sumador, restador, **integrador**, **diferenciador**",
+    "Revisar **saturación** en ±V_cc"
+   ],
+   "narracion": [
+    "Para llevar al examen: el operacional ideal tiene ganancia infinita, impedancia de entrada infinita e impedancia de salida cero. Las reglas de oro son corriente cero en las entradas y V más igual a V menos. El inversor tiene ganancia menos R dos entre R uno, y el no inversor uno más R dos entre R uno. Existen el sumador, el restador, el integrador y el diferenciador, y hay que revisar la saturación en el voltaje de alimentación."
+   ]
+  }
+ ]
+}

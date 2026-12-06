@@ -1,0 +1,224 @@
+{
+ "curso": "Redes de Telecomunicaciones",
+ "tema": "Fundamentos: telecomunicaciones, organismos y modelos OSI / TCP-IP",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Redes de Telecomunicaciones",
+   "titulo": "Fundamentos: ==OSI== y TCP/IP",
+   "subtitulo": "Telecomunicaciones · organismos · capas",
+   "narracion": [
+    "Repaso de redes de telecomunicaciones. Tema uno: fundamentos, organismos y los modelos O S I y TCP I P. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué son las telecomunicaciones?",
+   "items": [
+    "Rama de la tecnología que estudia la **transmisión de información**: voz, imagen, datos",
+    "Usa **cables**, **ondas electromagnéticas**, **infrarrojos**, satélites",
+    "Una **red** = **hardware** (parte física) + **software** (parte lógica)",
+    "El equipo almacena información con **código binario** o **ASCII**"
+   ],
+   "narracion": [
+    "Las telecomunicaciones son la rama de la tecnología que estudia la transmisión de información: voz, imagen y datos. Usan cables, ondas electromagnéticas, infrarrojos y satélites. Una red es hardware, la parte física, más software, la parte lógica. Y los equipos almacenan la información con código binario o A S C I I."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Organismos que regulan y estandarizan",
+   "columnas": [
+    "Organismo",
+    "Qué hace"
+   ],
+   "filas": [
+    [
+     "**ITU**",
+     "Unión Internacional de Telecomunicaciones"
+    ],
+    [
+     "**ISO**",
+     "Normalización internacional (modelo **OSI**)"
+    ],
+    [
+     "**IEEE**",
+     "Estándares como Ethernet y WLAN"
+    ],
+    [
+     "**IETF**",
+     "Protocolos de Internet (RFC)"
+    ],
+    [
+     "**ICANN / IANA**",
+     "Nombres y números asignados de Internet"
+    ],
+    [
+     "**ANSI · EIA/TIA**",
+     "Normas de EE. UU. y de cableado"
+    ],
+    [
+     "**ARIN · ISOC**",
+     "Registro de direcciones · Sociedad de Internet"
+    ]
+   ],
+   "nota": "Se piden en examen por sigla y función",
+   "narracion": [
+    "Los organismos principales. La I T U, Unión Internacional de Telecomunicaciones. La I S O, normalización internacional, creadora del modelo O S I. El I triple E, que define Ethernet y las redes inalámbricas. La I E T F, protocolos de Internet. ICANN e IANA, nombres y números asignados. ANSI, EIA y TIA, normas de Estados Unidos y de cableado. Y ARIN e ISOC: el registro de direcciones y la Sociedad de Internet."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Modelo OSI: capas 1 a 4",
+   "columnas": [
+    "Capa",
+    "Unidad",
+    "Función clave"
+   ],
+   "filas": [
+    [
+     "**1 Física**",
+     "**Bits**",
+     "Medio, voltajes, conectores **RJ45, V.35, RS232**"
+    ],
+    [
+     "**2 Enlace**",
+     "**Tramas**",
+     "Acceso al medio, direcciones **MAC**, detecta errores"
+    ],
+    [
+     "**3 Red**",
+     "**Paquetes**",
+     "**Rutas** y direcciones lógicas (**IP**), congestión"
+    ],
+    [
+     "**4 Transporte**",
+     "**Segmentos**",
+     "Entrega extremo a extremo, **retransmisión**, orden"
+    ]
+   ],
+   "nota": "Aspecto crítico de la capa física: la calidad de la señal",
+   "narracion": [
+    "La capa uno, física, transmite bits por el medio: voltajes, codificación y conectores como R J cuarenta y cinco, V treinta y cinco y R S doscientos treinta y dos. La capa dos, enlace, maneja tramas, el acceso al medio y las direcciones M A C, y detecta errores. La capa tres, red, establece rutas con direcciones lógicas, como I P, y controla la congestión. Y la capa cuatro, transporte, divide en segmentos, asegura la entrega, retransmite lo perdido y ordena."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Modelo OSI: capas 5 a 7",
+   "columnas": [
+    "Capa",
+    "Función clave",
+    "Ejemplos"
+   ],
+   "filas": [
+    [
+     "**5 Sesión**",
+     "**Establece, controla y termina** conexiones",
+     "Orientada o no orientada a la conexión"
+    ],
+    [
+     "**6 Presentación**",
+     "**Codificación, compresión y cifrado**",
+     "Formatos de representación"
+    ],
+    [
+     "**7 Aplicación**",
+     "**Servicios** que usa el usuario",
+     "Correo, transferencia de archivos, terminal virtual"
+    ]
+   ],
+   "nota": "Mnemotecnia de abajo hacia arriba: Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación",
+   "narracion": [
+    "La capa cinco, sesión, establece, controla y termina conexiones, orientadas o no a la conexión. La capa seis, presentación, hace codificación, compresión y cifrado. Y la capa siete, aplicación, ofrece los servicios que usa el usuario, como correo, transferencia de archivos y terminal virtual."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "TCP/IP vs OSI",
+   "nodos": [
+    {
+     "titulo": "Aplicación",
+     "texto": "OSI 5, 6 y 7"
+    },
+    {
+     "titulo": "Transporte",
+     "texto": "OSI 4: TCP y UDP"
+    },
+    {
+     "titulo": "Internet",
+     "texto": "OSI 3: IP"
+    },
+    {
+     "titulo": "Acceso a red",
+     "texto": "OSI 1 y 2"
+    }
+   ],
+   "pie": "TCP/IP tiene 4 capas; OSI tiene 7. Ambos usan capas y encapsulan datos",
+   "narracion": [
+    "TCP I P tiene cuatro capas y O S I tiene siete. La capa de aplicación de TCP I P agrupa las capas cinco, seis y siete de O S I. Transporte corresponde a la cuatro, con TCP y UDP. Internet corresponde a la tres, con I P. Y acceso a red agrupa las capas uno y dos. Ambos usan capas y encapsulan datos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué capa OSI usa direcciones MAC y maneja tramas?",
+   "opciones": [
+    "Física",
+    "Enlace de datos",
+    "Red",
+    "Transporte"
+   ],
+   "correcta": "b",
+   "explicacion": "Enlace: tramas, MAC y control de acceso al medio.",
+   "explicacion_voz": "Enlace: tramas, M A C y control de acceso al medio."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La unidad de datos de la capa de transporte es el:",
+   "opciones": [
+    "Bit",
+    "Paquete",
+    "Trama",
+    "Segmento"
+   ],
+   "correcta": "d",
+   "explicacion": "Transporte trabaja con segmentos.",
+   "explicacion_voz": "Transporte trabaja con segmentos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué organismo creó el modelo de referencia OSI?",
+   "opciones": [
+    "ISO",
+    "IEEE",
+    "IETF",
+    "ARIN"
+   ],
+   "correcta": "a",
+   "explicacion": "OSI proviene de la ISO.",
+   "explicacion_voz": "O S I proviene de la I S O."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un usuario envía un correo desde su laptop (Wi‑Fi) a un servidor remoto. Describa qué hace cada capa OSI. (1) Capa 7 y 6. (2) Capa 5 y 4. (3) Capa 3 y 2. (4) Capa 1. ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un usuario envía un correo desde su laptop por Wi Fi a un servidor remoto. Describe qué hace cada capa O S I. Uno: capas siete y seis. Dos: capas cinco y cuatro. Tres: capas tres y dos. Cuatro: capa uno. Resuelve.",
+   "solucion": [
+    "(1) **Aplicación:** el programa de correo; **Presentación:** codifica, comprime y **cifra** el mensaje",
+    "(2) **Sesión:** abre la conexión; **Transporte:** lo divide en **segmentos** y asegura la entrega",
+    "(3) **Red:** pone **IP** de origen y destino y elige la ruta; **Enlace:** arma **tramas** con **MAC**",
+    "(4) **Física:** convierte las tramas en **bits/señal** de radio (Wi‑Fi)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: aplicación es el programa de correo; presentación codifica, comprime y cifra el mensaje. Dos: sesión abre la conexión; transporte lo divide en segmentos y asegura la entrega. Tres: red pone la I P de origen y destino y elige la ruta; enlace arma tramas con direcciones M A C. Y cuatro: física convierte las tramas en bits y en señal de radio."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Telecomunicaciones:** transmisión de voz, imagen y datos; red = hardware + software",
+    "**Organismos:** ITU, ISO, IEEE, IETF, ICANN, IANA, ANSI, EIA/TIA, ARIN, ISOC",
+    "**OSI:** Física (bits), Enlace (tramas/MAC), Red (paquetes/IP), Transporte (segmentos), Sesión, Presentación, Aplicación",
+    "**TCP/IP:** 4 capas ↔ OSI 7 capas"
+   ],
+   "narracion": [
+    "Para llevar al examen. Telecomunicaciones es la transmisión de voz, imagen y datos; la red es hardware más software. Conoce los organismos: I T U, I S O, I triple E, I E T F, ICANN, IANA, ANSI, EIA y TIA, ARIN e ISOC. O S I tiene física con bits, enlace con tramas y M A C, red con paquetes e I P, transporte con segmentos, sesión, presentación y aplicación. Y TCP I P tiene cuatro capas que corresponden a las siete de O S I."
+   ]
+  }
+ ]
+}

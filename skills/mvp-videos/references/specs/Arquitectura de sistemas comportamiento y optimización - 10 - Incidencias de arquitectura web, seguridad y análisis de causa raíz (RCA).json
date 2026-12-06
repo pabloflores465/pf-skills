@@ -1,0 +1,227 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Incidencias de arquitectura web, seguridad y análisis de causa raíz (RCA)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Incidencias web, seguridad y ==RCA==",
+   "subtitulo": "Incidencias físicas y de aplicación · seguridad · análisis de causa raíz",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema diez: incidencias de arquitectura web, seguridad y análisis de causa raíz, R C A. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Incidencias físicas y de aplicación",
+   "a": {
+    "tag": "Físicas",
+    "color": "rojo",
+    "items": [
+     "**Capacidad del servidor:** disco, memoria, conexión",
+     "**Ubicación:** tiempo de respuesta y conexión entre servidores",
+     "**Ancho de banda** y protocolos de Internet"
+    ]
+   },
+   "b": {
+    "tag": "De aplicación",
+    "items": [
+     "**Escalabilidad:** sincronizar servidores, tiempos entre ellos, ubicaciones, módulos difíciles de escalar",
+     "**SEO incorrecto o faltante**: se debe pensar desde el inicio"
+    ]
+   },
+   "pie": "Un buen arquitecto entiende el **futuro del sistema** y elige el **nivel correcto** de arquitectura: un MVP no necesita sobrediseño.",
+   "narracion": [
+    "Las incidencias físicas nacen de la capacidad del servidor, como disco, memoria y conexión, de la ubicación, que afecta el tiempo de respuesta, y del ancho de banda.",
+    "Las de aplicación incluyen problemas de escalabilidad: sincronizar servidores, tiempos de respuesta entre ellos, diferentes ubicaciones y módulos difíciles de escalar. Y el S E O incorrecto o faltante, que debe pensarse desde el inicio. Un buen arquitecto entiende el futuro del sistema y elige el nivel correcto de arquitectura; un M V P no necesita sobrediseño."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Incidencias de seguridad (1 de 2)",
+   "columnas": [
+    "Ataque",
+    "En qué consiste"
+   ],
+   "filas": [
+    [
+     "Inyección SQL",
+     "El atacante usa el código de la aplicación para **leer, alterar o eliminar datos** de la BD"
+    ],
+    [
+     "Cross-Site Scripting (XSS)",
+     "Inyecta **scripts del lado del cliente** que se ejecutan en el navegador de la víctima: secuestra sesiones o redirige"
+    ],
+    [
+     "Mal manejo de autenticación",
+     "Credenciales o ID de sesión desprotegidos: se **secuestra la sesión** y se asume la identidad"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "La inyección S Q L usa el código de la aplicación para leer, alterar o eliminar datos de la base de datos. El cross site scripting, o X S S, inyecta scripts del lado del cliente que se ejecutan en el navegador de la víctima. Y el mal manejo de autenticación deja credenciales o identificadores de sesión sin proteger, permitiendo secuestrar la sesión."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Incidencias de seguridad (2 de 2)",
+   "columnas": [
+    "Ataque",
+    "En qué consiste"
+   ],
+   "filas": [
+    [
+     "Exposición de referencias a objetos",
+     "La URL expone archivos, registros o claves internas y el hacker las manipula para ver **datos de otros**"
+    ],
+    [
+     "Configuración incorrecta",
+     "Falta de mantenimiento de la configuración de app, servidores y plataforma: puede dar **compromiso total**"
+    ],
+    [
+     "CSRF",
+     "Un sitio de terceros **engaña al usuario autenticado** para ejecutar una acción que no quería"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "La mejor forma de saber si hay vulnerabilidades: **auditorías de seguridad periódicas**.",
+   "narracion": [
+    "La exposición de referencias a objetos ocurre cuando la U R L muestra archivos o registros internos, y el hacker los manipula para ver datos de otros usuarios. La configuración incorrecta es la falta de mantenimiento de la configuración, y puede comprometer todo el sistema. Y el C S R F engaña a un usuario autenticado para que ejecute una acción que no quería.",
+    "La mejor forma de detectar vulnerabilidades es hacer auditorías de seguridad periódicas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Análisis de causa raíz (RCA)",
+   "a": {
+    "tag": "Qué es",
+    "color": "verde",
+    "items": [
+     "Técnica para responder **por qué ocurrió el problema**",
+     "Determina **qué pasó**, **por qué** y **cómo reducir** que se repita",
+     "Supone sistemas **interrelacionados**; puede revelar **más de una causa raíz**"
+    ]
+   },
+   "b": {
+    "tag": "Tipos de causas",
+    "items": [
+     "**Físicas:** falló algo material",
+     "**Humanas:** alguien hizo algo mal o no hizo lo necesario",
+     "**Organizativas:** un sistema, proceso o política defectuoso"
+    ]
+   },
+   "narracion": [
+    "El análisis de causa raíz responde por qué ocurrió el problema. Determina qué pasó, por qué sucedió y qué hacer para reducir la probabilidad de que se repita. Supone que los sistemas están interrelacionados y puede revelar más de una causa raíz.",
+    "Hay tres tipos de causas: físicas, cuando falla algo material; humanas, cuando alguien hizo algo mal o no hizo lo necesario; y organizativas, cuando un sistema, proceso o política es defectuoso."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Los 5 pasos del RCA",
+   "pasos": [
+    {
+     "titulo": "1. Definir el problema",
+     "texto": "¿Qué ves? ¿Cuáles son los síntomas?"
+    },
+    {
+     "titulo": "2. Recopilar datos",
+     "texto": "¿Qué prueba hay? ¿Desde cuándo? ¿Cuál es el impacto?"
+    },
+    {
+     "titulo": "3. Identificar factores causales",
+     "texto": "5 porqués, profundizar, apreciación, diagrama de causa y efecto"
+    },
+    {
+     "titulo": "4. Identificar la(s) causa(s) raíz",
+     "texto": "¿Por qué existe cada factor?"
+    },
+    {
+     "titulo": "5. Recomendar e implementar soluciones",
+     "texto": "qué, cómo, quién y qué riesgos"
+    }
+   ],
+   "narracion": [
+    "El R C A tiene cinco pasos. Uno, definir el problema y sus síntomas. Dos, recopilar datos: pruebas, duración e impacto. Tres, identificar factores causales con herramientas como los cinco porqués, profundizar, apreciación y diagramas de causa y efecto. Cuatro, identificar las causas raíz. Y cinco, recomendar e implementar soluciones, definiendo quién es responsable y qué riesgos hay."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Herramientas para analizar una arquitectura web",
+   "items": [
+    "**Velocidad de página:** PageSpeed Insights",
+    "**Monitoreo** del sitio y los servidores",
+    "**Pruebas de estrés:** JMeter (p. ej. 100 usuarios o threads)",
+    "**Auditorías de seguridad** periódicas"
+   ],
+   "narracion": [
+    "Para analizar una arquitectura web se usan herramientas de velocidad de página, como PageSpeed Insights; de monitoreo; de pruebas de estrés, como JMeter, con por ejemplo cien usuarios; y auditorías de seguridad periódicas."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un atacante inyecta JavaScript en la salida de una aplicación para ejecutarlo en el navegador de la víctima. ¿Qué ataque es?",
+   "opciones": [
+    "Inyección SQL",
+    "CSRF",
+    "Mala configuración",
+    "Cross-Site Scripting (XSS)"
+   ],
+   "correcta": "d",
+   "explicacion": "XSS: inyección de scripts del lado del cliente en el navegador de la víctima.",
+   "explicacion_voz": "X S S: inyección de scripts del lado del cliente que se ejecutan en el navegador de la víctima."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un sitio de terceros hace que un usuario ya autenticado en su banco ejecute una transferencia sin querer. ¿Qué ataque es?",
+   "opciones": [
+    "CSRF",
+    "Inyección SQL",
+    "Exposición de referencias",
+    "XSS"
+   ],
+   "correcta": "a",
+   "explicacion": "CSRF: se engaña al usuario autenticado para ejecutar una acción no deseada.",
+   "explicacion_voz": "C S R F: se engaña al usuario autenticado para que ejecute una acción no deseada."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el RCA, ¿qué herramienta consiste en preguntar «¿por qué?» repetidamente hasta llegar a la raíz?",
+   "opciones": [
+    "Diagrama de Gantt",
+    "Los 5 porqués",
+    "PageSpeed Insights",
+    "Prueba de estrés"
+   ],
+   "correcta": "b",
+   "explicacion": "Los 5 porqués: preguntar por qué hasta llegar a la raíz del problema.",
+   "explicacion_voz": "Los cinco porqués consisten en preguntar por qué hasta llegar a la raíz del problema."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "El sitio de una universidad tarda 12 s en cargar en matrícula y a veces muestra datos de otro alumno al cambiar el ID en la URL. (1) ¿Qué herramienta mide la velocidad? (2) ¿Cómo simular 500 usuarios? (3) ¿Qué vulnerabilidad es el caso del ID en la URL? (4) ¿Qué técnica usarían para hallar el origen de la lentitud? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. El sitio de una universidad tarda doce segundos en cargar en matrícula y a veces muestra datos de otro alumno al cambiar el I D en la U R L. Uno: qué herramienta mide la velocidad. Dos: cómo simular quinientos usuarios. Tres: qué vulnerabilidad es el caso del I D en la U R L. Cuatro: qué técnica usarían para hallar el origen de la lentitud. Resuelve.",
+   "solucion": [
+    "(1) **PageSpeed Insights**",
+    "(2) **JMeter**: prueba de estrés con 500 usuarios (threads)",
+    "(3) **Exposición de referencias directas a objetos**: falta validar la autorización",
+    "(4) **RCA**: definir, recopilar datos, factores causales (5 porqués, causa-efecto), causa raíz y solución",
+    "Además: **auditorías de seguridad periódicas**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: PageSpeed Insights. Dos: JMeter, con una prueba de estrés de quinientos usuarios. Tres: exposición de referencias directas a objetos, porque falta validar la autorización. Cuatro: análisis de causa raíz, con sus cinco pasos y herramientas como los cinco porqués y el diagrama de causa y efecto. Y además, auditorías de seguridad periódicas."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Incidencias físicas:** capacidad, ubicación, ancho de banda",
+    "**Aplicación:** escalabilidad y SEO",
+    "**Seguridad:** SQL injection, XSS, autenticación, referencias, configuración, CSRF",
+    "**RCA:** causas físicas, humanas y organizativas; 5 pasos",
+    "**Herramientas:** PageSpeed, monitoreo, JMeter"
+   ],
+   "narracion": [
+    "Para llevar al examen. Incidencias físicas: capacidad, ubicación y ancho de banda. De aplicación: escalabilidad y S E O. De seguridad: inyección S Q L, X S S, autenticación, referencias, configuración y C S R F. El R C A tiene causas físicas, humanas y organizativas, y cinco pasos. Y las herramientas son PageSpeed, monitoreo y JMeter."
+   ]
+  }
+ ]
+}

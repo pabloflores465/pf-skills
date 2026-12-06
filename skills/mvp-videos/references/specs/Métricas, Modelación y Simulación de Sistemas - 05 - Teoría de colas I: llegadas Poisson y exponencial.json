@@ -1,0 +1,164 @@
+{
+ "curso": "Métricas, Modelación y Simulación de Sistemas",
+ "tema": "Teoría de colas I: llegadas Poisson y exponencial",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Métricas, Modelación y Simulación de Sistemas",
+   "titulo": "Teoría de ==colas== I: Poisson y exponencial",
+   "subtitulo": "Red de colas · población fuente · proceso de llegadas · distribución de Poisson",
+   "narracion": [
+    "Repaso de métricas, modelación y simulación de sistemas. Tema cinco: teoría de colas, primera parte, con el proceso de llegadas, la distribución de Poisson y la exponencial. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es un sistema de colas?",
+   "items": [
+    "Situación donde **llegan** personas, equipos o materiales a una **unidad de servicio** y **esperan** si el servidor está **ocupado**",
+    "El proceso se modela como una **red de colas**: **nodos** = grupos de máquinas; **arcos** = itinerarios entre ellos",
+    "Elementos: **población fuente**, **proceso de llegadas**, cola, servidor"
+   ],
+   "narracion": [
+    "Un sistema de colas es una situación donde llegan personas, equipos o materiales a una unidad de servicio y esperan si el servidor está ocupado. El proceso se modela como una red de colas: los nodos son grupos de máquinas y los arcos son los itinerarios entre ellos. Sus elementos son la población fuente, el proceso de llegadas, la cola y el servidor."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Población fuente y proceso de llegadas",
+   "a": {
+    "tag": "Población fuente",
+    "color": "verde",
+    "items": [
+     "**Origen** de las entidades que piden el servicio",
+     "Su característica básica es su **dimensión**: **finita o infinita**"
+    ]
+   },
+   "b": {
+    "tag": "Proceso de llegadas",
+    "items": [
+     "Formaliza **cómo llegan** las unidades al sistema",
+     "**Determinista:** reglas prefijadas (calendario de mantenimiento)",
+     "**Aleatorio:** solo se conoce la **probabilidad**; se describe con una distribución"
+    ]
+   },
+   "narracion": [
+    "La población fuente es el origen de las entidades que requieren el servicio; su característica básica es su dimensión, finita o infinita.",
+    "El proceso de llegadas formaliza cómo llegan las unidades al sistema. Puede ser determinista, con reglas prefijadas como un calendario de mantenimiento, o aleatorio, donde solo se conoce la probabilidad y se describe con una distribución de probabilidad."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Poisson y exponencial: dos descripciones de las llegadas",
+   "a": {
+    "tag": "Poisson (discreta)",
+    "color": "verde",
+    "items": [
+     "Describe el **número de llegadas** en un intervalo de tiempo **T**",
+     "Llegadas **independientes** entre intervalos",
+     "Una llegada en un intervalo muy corto es **proporcional** a su duración; **más de una** es insignificante"
+    ]
+   },
+   "b": {
+    "tag": "Exponencial (continua)",
+    "items": [
+     "Describe el **tiempo entre llegadas** sucesivas",
+     "Si el número de llegadas es **Poisson**, el tiempo entre llegadas es **exponencial**",
+     "Tasa media **λ** llegadas por unidad de tiempo"
+    ]
+   },
+   "pie": "**P(n llegadas en T) = e^{−λT}·(λT)^{n} / n!** · Tiempo medio entre llegadas = **1/λ**",
+   "narracion": [
+    "La distribución de Poisson, discreta, describe el número de llegadas en un intervalo de tiempo T. Las llegadas son independientes entre intervalos, la probabilidad de una llegada en un intervalo muy corto es proporcional a su duración, y la de más de una es insignificante.",
+    "La exponencial, continua, describe el tiempo entre llegadas sucesivas. Si el número de llegadas es Poisson, el tiempo entre llegadas es exponencial, con tasa media lambda. La probabilidad de n llegadas en el tiempo T es e a la menos lambda T, por lambda T a la n, entre n factorial. El tiempo medio entre llegadas es uno entre lambda."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Cálculo con Poisson",
+   "narracion": [
+    "Un ejemplo, el del taller: llegan cincuenta trabajos por día de ocho horas. La tasa por hora es cincuenta entre ocho, seis coma veinticinco trabajos por hora. El tiempo medio entre llegadas es uno entre seis coma veinticinco, cero coma dieciséis horas, unos nueve coma seis minutos."
+   ],
+   "formulas": [
+    {
+     "nombre": "Poisson: número de llegadas en T",
+     "expr": "P(n) = e^{−λT} · (λT)^{n} / n!",
+     "nota": "λ = tasa media de llegadas"
+    },
+    {
+     "nombre": "Tasa por hora (taller: 50 trabajos en 8 h)",
+     "expr": "λ = 50 / 8 = 6,25 trabajos por hora"
+    },
+    {
+     "nombre": "Tiempo medio entre llegadas",
+     "expr": "1/λ = 0,16 h ≈ 9,6 minutos"
+    }
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La distribución que describe el tiempo entre llegadas sucesivas es la:",
+   "opciones": [
+    "Poisson",
+    "Exponencial",
+    "Binomial",
+    "Geométrica"
+   ],
+   "correcta": "b",
+   "explicacion": "La exponencial describe el tiempo entre llegadas; Poisson el número de llegadas.",
+   "explicacion_voz": "La exponencial describe el tiempo entre llegadas; la Poisson, el número de llegadas en un intervalo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La característica básica de la población fuente es su:",
+   "opciones": [
+    "Velocidad",
+    "Dimensión: finita o infinita",
+    "Prioridad",
+    "Costo"
+   ],
+   "correcta": "b",
+   "explicacion": "La dimensión: finita o infinita.",
+   "explicacion_voz": "La característica básica de la población fuente es su dimensión, finita o infinita."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un calendario de mantenimiento preventivo es un ejemplo de proceso de llegadas:",
+   "opciones": [
+    "Aleatorio",
+    "Determinista",
+    "Poisson",
+    "Exponencial"
+   ],
+   "correcta": "b",
+   "explicacion": "Determinista: reglas prefijadas que fijan el momento de la llegada.",
+   "explicacion_voz": "Determinista: reglas prefijadas que fijan el momento de la llegada."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A una ventanilla llegan en promedio 12 clientes por hora, como un proceso de Poisson. (1) ¿Cuál es λ? (2) ¿Tiempo medio entre llegadas? (3) ¿Qué distribución modela el tiempo entre llegadas? (4) ¿La población fuente es finita o infinita si cualquier persona de la ciudad puede llegar? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. A una ventanilla llegan en promedio doce clientes por hora, como un proceso de Poisson. Uno: cuál es lambda. Dos: tiempo medio entre llegadas. Tres: qué distribución modela el tiempo entre llegadas. Cuatro: la población fuente es finita o infinita si cualquier persona de la ciudad puede llegar. Resuelve.",
+   "solucion": [
+    "(1) **λ = 12 clientes por hora**",
+    "(2) **1/λ = 1/12 h = 5 minutos**",
+    "(3) **Exponencial**, con media 1/λ",
+    "(4) **Infinita** (o muy grande): cualquier persona puede llegar"
+   ],
+   "narracion_solucion": "Propuesta. Uno: lambda es doce clientes por hora. Dos: uno entre doce de hora, es decir, cinco minutos. Tres: la exponencial, con media uno entre lambda. Y cuatro: población infinita, o muy grande, porque cualquier persona puede llegar."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Sistema de colas:** llegadas, espera y servidor; red de colas",
+    "**Población fuente:** finita o infinita",
+    "**Llegadas:** deterministas o aleatorias",
+    "**Poisson:** número de llegadas; **exponencial:** tiempo entre llegadas",
+    "**λ:** tasa; **1/λ:** tiempo medio entre llegadas"
+   ],
+   "narracion": [
+    "Para llevar al examen. Un sistema de colas tiene llegadas, espera y servidor. La población fuente es finita o infinita. Las llegadas pueden ser deterministas o aleatorias. Poisson describe el número de llegadas, y la exponencial, el tiempo entre llegadas. Lambda es la tasa, y uno entre lambda, el tiempo medio entre llegadas."
+   ]
+  }
+ ]
+}

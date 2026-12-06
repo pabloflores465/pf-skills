@@ -1,0 +1,218 @@
+{
+ "curso": "Sistemas de Bases de Datos 2",
+ "tema": "MongoDB: CRUD, cursores, agregaciones, índices, atomicidad y transacciones",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas de Bases de Datos 2",
+   "titulo": "==MongoDB==: CRUD, agregaciones y transacciones",
+   "subtitulo": "Documentos, índices y atomicidad · 3 preguntas y un caso aplicado",
+   "narracion": [
+    "Repaso de bases de datos dos. Tema: Mongo D B. Veremos su estructura, las operaciones crud, los cursores, el pipeline de agregación, los índices, y la atomicidad y las transacciones. Después, tres preguntas y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estructura de MongoDB",
+   "columnas": [
+    "Mongo",
+    "Equivale a",
+    "Detalle"
+   ],
+   "filas": [
+    [
+     "Base de datos",
+     "Base de datos",
+     "Agrupa colecciones"
+    ],
+    [
+     "Colección",
+     "Tabla",
+     "Sus documentos pueden tener campos distintos"
+    ],
+    [
+     "Documento",
+     "Fila",
+     "BSON, máximo 16 MB"
+    ],
+    [
+     "Campo",
+     "Columna",
+     "Tipos BSON: Date, ObjectId, NumberLong…"
+    ],
+    [
+     "_id",
+     "Llave primaria",
+     "Obligatorio, único e inmutable"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Si no das `_id`, genera un **ObjectId** de 12 bytes. Es el índice por defecto.",
+   "narracion": [
+    "Mongo es una base de documentos orientada a disponibilidad con replica sets, escalabilidad con sharding, y flexibilidad de estructura. Una base agrupa colecciones; una colección es como una tabla, pero sus documentos pueden tener campos distintos.",
+    "Un documento es como una fila, en formato B S O N, un J S O N binario con más tipos, y con un máximo de dieciséis megabytes. El campo _id es obligatorio, único e inmutable; si no lo das, se genera un ObjectId de doce bytes, y es el índice por defecto."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "CRUD: crear y leer",
+   "codigo": "db.inventory.insertOne({ item: \"paper\", qty: 25,\n  status: \"A\", size: { h: 8, uom: \"in\" },\n  tags: [\"red\", \"blank\"] })\n\ndb.inventory.find(\n  { status: \"A\", qty: { $lt: 30 } },\n  { item: 1, _id: 0 }\n)\n\ndb.inventory.find({ \"size.uom\": \"in\" })\ndb.inventory.find({ tags: \"red\" })",
+   "nota": "Segundo parámetro de `find` = **proyección**. Punto para subdocumentos; un valor sobre un arreglo busca **dentro** del arreglo.",
+   "narracion": [
+    "Para crear, insert one o insert many. Para leer, find: el primer parámetro es el filtro, y el segundo, la proyección. Aquí, estado A y cantidad menor a treinta, mostrando solo item.",
+    "Con notación de punto se consulta dentro de subdocumentos, como size punto uom. Y si el campo es un arreglo, buscar un valor revisa dentro del arreglo."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "CRUD: actualizar y borrar",
+   "codigo": "db.inventory.updateOne(\n  { item: \"paper\" },\n  { $set: { \"size.uom\": \"cm\", status: \"P\" } }\n)\n\ndb.inventory.updateMany(\n  { qty: { $lt: 50 } }, { $inc: { qty: 10 } })\n\ndb.inventory.replaceOne(\n  { item: \"paper\" }, { item: \"paper\", qty: 5 })\n\ndb.inventory.deleteMany({ status: \"D\" })",
+   "nota": "**$set** modifica campos; **replaceOne** sustituye TODO el documento (menos `_id`): los campos omitidos desaparecen.",
+   "narracion": [
+    "Para actualizar, update one y update many, con operadores como set e inc. Set modifica solo los campos indicados. Replace one, en cambio, sustituye el documento completo, excepto el _id, y los campos que no incluyas desaparecen.",
+    "Para borrar, delete one y delete many."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Operadores principales",
+   "columnas": [
+    "Tipo",
+    "Operadores"
+   ],
+   "filas": [
+    [
+     "Comparación",
+     "$eq $ne $gt $gte $lt $lte $in $nin"
+    ],
+    [
+     "Lógicos",
+     "$and $or $not $nor"
+    ],
+    [
+     "Arreglos",
+     "$all $elemMatch $size"
+    ],
+    [
+     "Actualización",
+     "$set $unset $inc $push $pull $addToSet"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "`find()` devuelve un **cursor**, no los documentos: se itera con `forEach`, `hasNext`, `toArray`, y admite `sort`, `limit`, `skip`.",
+   "narracion": [
+    "Los operadores se agrupan así: de comparación, como gt, lt e in; lógicos, como and y or; de arreglos, como all, elem match y size; y de actualización, como set, unset, inc, push y pull.",
+    "Importante: find devuelve un cursor, no los documentos. Se itera con for each, o con to array, y admite sort, limit y skip. Los resultados llegan por lotes y el cursor expira por inactividad, unos diez minutos."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Pipeline de agregación",
+   "codigo": "db.orders.aggregate([\n  { $match: { status: \"A\" } },\n  { $group: { _id: \"$cust_id\",\n              total: { $sum: \"$amount\" } } },\n  { $sort: { total: -1 } },\n  { $limit: 5 }\n])\n\ndb.col.createIndex({ name: 1 })\ndb.col.createIndex({ ts: 1 },\n  { expireAfterSeconds: 3600 })",
+   "nota": "$match ≈ WHERE · $group ≈ GROUP BY · $project ≈ SELECT · $lookup ≈ LEFT JOIN · $unwind desarma arreglos.",
+   "narracion": [
+    "El aggregation pipeline encadena etapas. Match equivale a where, group a group by con sum o avg, sort ordena, project es el select, y limit recorta. Lookup equivale a un left join entre colecciones, y unwind desarma arreglos. Este ejemplo suma el monto por cliente y muestra los cinco mayores.",
+    "Los índices se crean con create index: uno ascendente, menos uno descendente. Hay simples, compuestos, multikey sobre arreglos, de texto, geoespaciales, hashed para sharding, y T T L, que expiran documentos."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Atomicidad y transacciones",
+   "a": {
+    "tag": "Por defecto",
+    "titulo": "Atómico por documento",
+    "items": [
+     "Incluye subdocumentos y arreglos",
+     "Por eso se recomienda **embeber** lo que cambia junto",
+     "Rápido, sin coordinación"
+    ]
+   },
+   "b": {
+    "tag": "Multi-documento",
+    "color": "verde",
+    "titulo": "Transacciones",
+    "items": [
+     "Desde 4.0 (replica sets) y 4.2 (sharded)",
+     "startTransaction, commit, abort",
+     "Cuestan rendimiento y coordinación"
+    ]
+   },
+   "pie": "Sin joins complejos: lecturas rápidas, pero relaciones complejas difíciles ($lookup limitado, duplicación).",
+   "narracion": [
+    "Por defecto, Mongo es atómico a nivel de un solo documento, incluidos sus subdocumentos y arreglos. Por eso se recomienda embeber lo que debe cambiar junto.",
+    "Desde la versión cuatro punto cero en replica sets, y cuatro punto dos en sharded, existen transacciones multi documento, con start transaction, commit y abort. No son el default por su costo de rendimiento y coordinación distribuida.",
+    "Y como ventaja y desventaja a la vez: no hay joins complejos, así que las lecturas son rápidas, pero las relaciones complejas se dificultan."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Se ejecuta replaceOne({item:\"paper\"}, {qty: 5}) sobre un documento con item, qty, status y tags. ¿Qué queda?",
+   "pregunta_voz": "Se ejecuta replace one sobre el documento con item paper, reemplazándolo por un documento que solo trae qty igual a cinco. El original tenía item, qty, status y tags. ¿Qué queda?",
+   "opciones": [
+    "Solo qty = 5 y el _id",
+    "item, status y tags intactos y qty = 5",
+    "Error: falta el operador $set",
+    "El documento se borra"
+   ],
+   "opciones_voz": "a: solo qty igual a cinco y el _id. b: item, status y tags intactos y qty igual a cinco. c: error, falta el operador set. d: el documento se borra.",
+   "correcta": "a",
+   "explicacion": "replaceOne sustituye todo el documento (menos _id); los campos omitidos desaparecen.",
+   "explicacion_voz": "Replace one sustituye todo el documento, menos el _id. Los campos omitidos desaparecen."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Se necesita el total de ventas por cliente solo de pedidos activos, de mayor a menor. ¿Qué pipeline usa?",
+   "opciones": [
+    "$sort, $match, $group",
+    "$group, $limit, $unwind",
+    "$lookup, $project, $set",
+    "$match, $group, $sort"
+   ],
+   "opciones_voz": "a: sort, match, group. b: group, limit, unwind. c: lookup, project, set. d: match, group, sort.",
+   "correcta": "d",
+   "explicacion": "Primero filtrar ($match), luego agrupar con $sum ($group) y ordenar ($sort).",
+   "explicacion_voz": "Primero se filtra con match, luego se agrupa con sum, y al final se ordena con sort."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una transferencia debe restar saldo en una cuenta y sumarlo en otra, en documentos distintos, todo o nada. ¿Qué hace?",
+   "opciones": [
+    "Dos updateOne seguidos, sin más",
+    "Una transacción multi-documento con commit y abort",
+    "Crear un índice TTL",
+    "Usar replaceOne en ambas cuentas"
+   ],
+   "opciones_voz": "a: dos update one seguidos, sin más. b: una transacción multi documento con commit y abort. c: crear un índice T T L. d: usar replace one en ambas cuentas.",
+   "correcta": "b",
+   "explicacion": "Dos documentos exigen transacción multi-documento (o rediseñar para embeber ambos).",
+   "explicacion_voz": "Con dos documentos hay que usar una transacción multi documento, o rediseñar para embeber ambos en uno."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una app de pedidos en Mongo guarda los pedidos con sus líneas embebidas. Gerencia pide **total vendido por departamento (solo pedidos entregados)**, el **top 5**, y que las **sesiones de usuario expiren a la hora**. ==¿Cómo lo resuelve?==",
+   "narracion_enunciado": "Caso aplicado. Una aplicación de pedidos en Mongo guarda los pedidos con sus líneas embebidas. Gerencia pide el total vendido por departamento, solo de pedidos entregados, el top cinco, y que las sesiones de usuario expiren a la hora. ¿Cómo lo resuelves?",
+   "solucion": [
+    "`$match` con `status: \"entregado\"`",
+    "`$unwind` de las **líneas** y `$group` por departamento con `$sum`",
+    "`$sort` descendente y `$limit: 5`",
+    "Índice **TTL** con `expireAfterSeconds: 3600` en las sesiones",
+    "Índice compuesto en `status` y departamento para acelerar el `$match`"
+   ],
+   "narracion_solucion": "Propuesta. Un pipeline: primero match con el estado entregado. Luego unwind sobre las líneas embebidas y group por departamento, sumando los montos. Después sort descendente y limit cinco. Para las sesiones, un índice T T L con expire after seconds tres mil seiscientos. Y un índice compuesto sobre estado y departamento para acelerar el match."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "BD → colección → documento (**BSON**, 16 MB) → campo; `_id` único",
+    "**$set** modifica; **replaceOne** sustituye todo el documento",
+    "`find()` devuelve un **cursor**; el pipeline: match, group, sort, project, lookup",
+    "Índices: simple, compuesto, multikey, texto, geo, hashed, **TTL**",
+    "Atómico por **documento**; transacciones multi-documento desde 4.0"
+   ],
+   "narracion": [
+    "Para llevar al examen: base de datos, colección, documento B S O N de hasta dieciséis megabytes, y _id único. Set modifica, replace one sustituye todo. Find devuelve un cursor, y el pipeline encadena match, group, sort, project y lookup. Hay índices simples, compuestos, multikey, texto, geo, hashed y T T L. Y la atomicidad es por documento, con transacciones multi documento desde la versión cuatro. ¡Éxito en tu privado!"
+   ]
+  }
+ ]
+}

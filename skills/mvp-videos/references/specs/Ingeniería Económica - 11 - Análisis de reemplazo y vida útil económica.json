@@ -1,0 +1,244 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "Análisis de reemplazo y vida útil económica",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 11",
+   "titulo": "Análisis de reemplazo y vida útil económica",
+   "subtitulo": "Defensor, retador y VUE",
+   "narracion": [
+    "En este video vemos el análisis de reemplazo: qué son el defensor y el retador, cómo se calcula la vida útil económica de un activo, y cómo decidir si conviene reemplazar un equipo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Definiciones del análisis de reemplazo",
+   "columnas": [
+    "Término",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "Motivos",
+     "Rendimiento disminuido, requisitos alterados u obsolescencia"
+    ],
+    [
+     "Defensor",
+     "Activo actual que se evalúa conservar"
+    ],
+    [
+     "Retador",
+     "Mejor alternativa de reemplazo"
+    ],
+    [
+     "Costo inicial del defensor",
+     "Valor comercial actual + costo de mejoras"
+    ],
+    [
+     "Costo inicial del retador",
+     "No incluye costos hundidos"
+    ]
+   ],
+   "nota": "Punto de vista: asesor de la compañía (se mira el futuro, no lo que ya se pagó)",
+   "narracion": [
+    "Los motivos de reemplazo son el rendimiento disminuido, los requisitos alterados o la obsolescencia. El defensor es el activo actual que se evalúa conservar, y el retador es la mejor alternativa de reemplazo. El costo inicial del defensor es su valor comercial actual más el costo de mejoras. El del retador no incluye costos hundidos. El punto de vista es el de un asesor de la compañía: se mira el futuro, no lo que ya se pagó."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Vida útil económica (VUE)",
+   "a": {
+    "tag": "Definición",
+    "color": "verde",
+    "items": [
+     "Número de años **n** en que el **VA de costos** es **mínimo**",
+     "Usa los costos **más actuales**",
+     "Considera **todos los años** que el activo puede dar servicio"
+    ]
+   },
+   "b": {
+    "tag": "Componentes del VA",
+    "color": "rojo",
+    "items": [
+     "**Costo de recuperación de capital** (baja con los años)",
+     "**Costos operativos anuales** (suben con los años)",
+     "**VA total = ambos**: la curva tiene un mínimo"
+    ]
+   },
+   "narracion": [
+    "La vida útil económica es el número de años n en que el valor anual de los costos es mínimo, usando los costos más actuales y considerando todos los años que el activo puede dar servicio.",
+    "El valor anual total tiene dos componentes: el costo de recuperación de capital, que baja con los años, y los costos operativos anuales, que suben. La suma tiene un mínimo, y ahí está la VUE."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Cálculo del VA para cada año n",
+   "formulas": [
+    {
+     "nombre": "Recuperación de capital",
+     "expr": "CRC_{n} = (P − S_{n})(A/P, i, n) + S_{n}·i",
+     "nota": "P = valor comercial actual · S_{n} = valor comercial al año n"
+    },
+    {
+     "nombre": "Costos operativos anuales",
+     "expr": "COA_{n} = [Σ C_{t} / (1 + i)^{t}] (A/P, i, n)",
+     "nota": "C_{t} = costo de operación del año t"
+    },
+    {
+     "nombre": "VA total",
+     "expr": "VA_{n} = CRC_{n} + COA_{n}",
+     "nota": "VUE = n con el menor VA_{n}"
+    }
+   ],
+   "narracion": [
+    "Para cada año n, el costo de recuperación de capital es P menos S n, por A sobre P, más S n por i, donde P es el valor comercial actual y S n el valor comercial al año n. Los costos operativos anuales son el valor presente de los costos hasta n, multiplicado por A sobre P. El valor anual total es la suma, y la VUE es el n con el menor valor anual."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo de clase: P = $13,000 · i = 10 %",
+   "columnas": [
+    "Año n",
+    "Valor comercial",
+    "Costo oper.",
+    "VA total"
+   ],
+   "filas": [
+    [
+     "1",
+     "9,000",
+     "2,500",
+     "7,800.00"
+    ],
+    [
+     "2",
+     "8,000",
+     "2,700",
+     "6,276.19"
+    ],
+    [
+     "3",
+     "6,000",
+     "3,000",
+     "6,132.33"
+    ],
+    [
+     "4",
+     "2,000",
+     "3,500",
+     "6,556.30"
+    ],
+    [
+     "5",
+     "0",
+     "4,500",
+     "6,579.84"
+    ]
+   ],
+   "nota": "El mínimo VA está en n = 3 → VUE = 3 años · VA = $6,132.33",
+   "narracion": [
+    "Ejemplo de clase: un activo con valor comercial de trece mil dólares y tasa de diez por ciento. Calculando el valor anual total para cada año: año uno, siete mil ochocientos. Año dos, seis mil doscientos setenta y seis con diecinueve. Año tres, seis mil ciento treinta y dos con treinta y tres. Año cuatro, seis mil quinientos cincuenta y seis con treinta. Y año cinco, seis mil quinientos setenta y nueve con ochenta y cuatro. El mínimo está en el año tres: la vida útil económica es de tres años, con valor anual de seis mil ciento treinta y dos con treinta y tres."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Cómo decidir si reemplazar",
+   "pasos": [
+    {
+     "titulo": "Definir defensor y retador desde el punto de vista del asesor",
+     "texto": ""
+    },
+    {
+     "titulo": "Calcular el VA (o la VUE) de cada uno con costos actuales",
+     "texto": ""
+    },
+    {
+     "titulo": "Comparar los VA de costos: elegir el menor",
+     "texto": ""
+    },
+    {
+     "titulo": "Excluir los costos hundidos de la decisión",
+     "texto": ""
+    },
+    {
+     "titulo": "Opcional: hallar el precio mínimo de reventa que justifica el cambio",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Primero se definen el defensor y el retador desde el punto de vista del asesor.",
+    "Se calcula el valor anual de cada uno con costos actuales.",
+    "Se comparan los valores anuales de costos y se elige el menor.",
+    "Los costos hundidos se excluyen de la decisión.",
+    "Y, opcionalmente, se halla el precio mínimo de reventa que justifica el cambio."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La vida útil económica (VUE) es el número de años en que:",
+   "opciones": [
+    "El VA de costos es máximo",
+    "El activo se deprecia por completo",
+    "Dura físicamente el activo",
+    "El VA de costos es mínimo"
+   ],
+   "correcta": "d",
+   "explicacion": "La VUE minimiza el valor anual equivalente de los costos.",
+   "explicacion_voz": "La VUE minimiza el valor anual equivalente de los costos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El costo inicial del defensor es:",
+   "opciones": [
+    "Su precio de compra original",
+    "Su valor comercial actual (más mejoras)",
+    "Cero",
+    "Su valor en libros"
+   ],
+   "correcta": "b",
+   "explicacion": "Se usa el valor comercial actual, no lo que se pagó.",
+   "explicacion_voz": "Se usa el valor comercial actual, no lo que se pagó."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el análisis de reemplazo, los costos hundidos:",
+   "opciones": [
+    "No se incluyen",
+    "Se suman al retador",
+    "Se suman al defensor",
+    "Se multiplican por i"
+   ],
+   "correcta": "a",
+   "explicacion": "Los costos hundidos no se recuperan y no afectan la decisión.",
+   "explicacion_voz": "Los costos hundidos no se recuperan y no afectan la decisión."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "i = 10 %. Defensor: valor comercial actual Q8,000, le quedan 3 años, operación Q5,000/año y salvamento Q2,000. Retador: costo Q20,000, vida 8 años, operación Q2,000/año y salvamento Q4,000. (a) Calcula el VA de costos de cada uno. (b) ¿Se reemplaza? (c) El defensor se compró en Q30,000 hace 4 años: ¿se incluye?",
+   "narracion_enunciado": "Tasa de diez por ciento. El defensor tiene valor comercial actual de ocho mil, le quedan tres años, operación de cinco mil al año y salvamento de dos mil. El retador cuesta veinte mil, vive ocho años, con operación de dos mil al año y salvamento de cuatro mil. Calcula el valor anual de costos de cada uno. Di si se reemplaza. Y si el defensor se compró en treinta mil hace cuatro años, se incluye.",
+   "solucion": [
+    "**Defensor**: 8,000(A/P,10 %,3) − 2,000(A/F,10 %,3) + 5,000 = 3,216.92 − 604.23 + 5,000 = **Q7,612.69**",
+    "**Retador**: 20,000(A/P,10 %,8) − 4,000(A/F,10 %,8) + 2,000 = 3,748.88 − 349.78 + 2,000 = **Q5,399.10**",
+    "**Se reemplaza**: el retador tiene menor VA de costos (ahorra ≈ Q2,213 al año)",
+    "Los **Q30,000** son **costo hundido**: no se incluyen; se usa el valor comercial **Q8,000**"
+   ],
+   "narracion_solucion": [
+    "El valor anual del defensor es ocho mil por A sobre P, tres mil doscientos dieciséis con noventa y dos, menos dos mil por A sobre F, seiscientos cuatro con veintitrés, más cinco mil: siete mil seiscientos doce con sesenta y nueve. El del retador es tres mil setecientos cuarenta y ocho con ochenta y ocho, menos trescientos cuarenta y nueve con setenta y ocho, más dos mil: cinco mil trescientos noventa y nueve con diez. Se reemplaza, porque el retador tiene menor valor anual de costos y ahorra unos dos mil doscientos trece al año. Los treinta mil son un costo hundido y no se incluyen: se usa el valor comercial de ocho mil."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Defensor** (actual) vs **retador** (reemplazo)",
+    "Costo inicial del defensor = **valor comercial actual**",
+    "**VUE** = n con el **menor VA** de costos",
+    "VA = **recuperación de capital + costos operativos**",
+    "**Costos hundidos**: nunca se incluyen"
+   ],
+   "narracion": [
+    "Para llevar al examen: el defensor es el activo actual y el retador es el reemplazo. El costo inicial del defensor es su valor comercial actual. La vida útil económica es el año con el menor valor anual de costos. El valor anual es recuperación de capital más costos operativos. Y los costos hundidos nunca se incluyen."
+   ]
+  }
+ ]
+}

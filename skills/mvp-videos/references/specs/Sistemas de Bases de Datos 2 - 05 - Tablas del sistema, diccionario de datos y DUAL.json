@@ -1,0 +1,207 @@
+{
+ "curso": "Sistemas de Bases de Datos 2",
+ "tema": "Tablas del sistema, diccionario de datos y DUAL",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas de Bases de Datos 2",
+   "titulo": "Tablas del sistema y ==diccionario de datos==",
+   "subtitulo": "Metadata, vistas USER, ALL, DBA y V$, y la tabla DUAL · 3 preguntas y un caso",
+   "narracion": [
+    "Repaso de bases de datos dos. Tema: tablas del sistema, diccionario de datos y la tabla dual. Veremos qué guarda la metadata, cómo se consulta en Oracle y en My S Q L. Después, tres preguntas y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es el diccionario de datos?",
+   "items": [
+    "Tablas y vistas con la **metadata**: datos sobre los datos",
+    "Guarda tablas, columnas, índices, usuarios, privilegios y estadísticas",
+    "Lo mantiene el DBMS cada vez que ejecutas **DDL**",
+    "Para el usuario es de **solo lectura**: tocarlo a mano puede corromper la base",
+    "Regla 4 de Codd: **catálogo en línea relacional**, consultable con el mismo SQL"
+   ],
+   "narracion": [
+    "El diccionario de datos son las tablas y vistas con la metadata, es decir, datos sobre los datos: tablas, columnas, índices, usuarios, privilegios y estadísticas.",
+    "Lo mantiene el D B M S cada vez que ejecutas D D L, y para el usuario es de solo lectura; modificarlo a mano puede corromper la base. Cumple la regla cuatro de Codd: un catálogo en línea, relacional, que se consulta con el mismo S Q L."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "¿Para qué sirve la metadata?",
+   "pasos": [
+    {
+     "titulo": "Optimizar",
+     "texto": "las estadísticas guían el plan de ejecución"
+    },
+    {
+     "titulo": "Validar",
+     "texto": "¿existe la tabla o la columna?"
+    },
+    {
+     "titulo": "Proteger",
+     "texto": "privilegios y seguridad"
+    },
+    {
+     "titulo": "Descubrir",
+     "texto": "las herramientas leen la estructura"
+    },
+    {
+     "titulo": "Invalidar",
+     "texto": "recompilar dependientes si cambia un objeto"
+    }
+   ],
+   "narracion": [
+    "La metadata resuelve varias cosas. Optimizar: las estadísticas guían al optimizador para elegir el plan. Validar: comprobar si existe la tabla o la columna. Proteger: manejar privilegios y seguridad.",
+    "Descubrir: las herramientas leen la estructura de la base. E invalidar: si cambia un objeto, se recompilan los dependientes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Prefijos de vistas en Oracle",
+   "columnas": [
+    "Prefijo",
+    "Qué muestra"
+   ],
+   "filas": [
+    [
+     "USER_",
+     "Objetos que yo poseo"
+    ],
+    [
+     "ALL_",
+     "Objetos a los que tengo acceso"
+    ],
+    [
+     "DBA_",
+     "Toda la base (requiere privilegios)"
+    ],
+    [
+     "V$",
+     "Vistas dinámicas: estado de la instancia en memoria"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Ejemplos: `USER_TABLES`, `ALL_TABLES`, `DBA_USERS`, `V$LOG`, `V$LOGFILE`, `V$SESSION`.",
+   "narracion": [
+    "En Oracle, los prefijos indican el alcance. User guion bajo: los objetos que yo poseo. All: los objetos a los que tengo acceso. D B A: toda la base, y requiere privilegios.",
+    "Y las que empiezan con v dólar son vistas dinámicas de rendimiento: muestran el estado en memoria de la instancia, como sesiones, locks y el redo, con v dólar log y v dólar logfile."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tablas del sistema de TimesTen",
+   "columnas": [
+    "Tabla",
+    "Contenido"
+   ],
+   "filas": [
+    [
+     "SYS.TABLES",
+     "Tablas; NUMTUPS = número de filas"
+    ],
+    [
+     "SYS.COLUMNS",
+     "Columnas de cada tabla"
+    ],
+    [
+     "SYS.VIEWS",
+     "Vistas definidas"
+    ],
+    [
+     "SYS.COL_STATS",
+     "Estadísticas por columna: distintos, nulos, mín y máx"
+    ],
+    [
+     "SYS.ALL_DEPENDENCIES",
+     "Qué objeto depende de cuál"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "TimesTen es la base relacional **en memoria** de Oracle.",
+   "narracion": [
+    "En clase se vio TimesTen, la base relacional en memoria de Oracle. Sus tablas del sistema: sys tables, con el campo numtups, que es el número de filas; sys columns y sys views.",
+    "Sys col stats guarda estadísticas por columna, como valores distintos, nulos, mínimo y máximo, que el optimizador usa. Y sys all dependencies dice qué objeto depende de cuál: una vista o procedimiento depende de una tabla, y el sistema lo usa para invalidar y recompilar."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "La tabla DUAL y consultas al catálogo",
+   "codigo": "-- DUAL: 1 fila, 1 columna (DUMMY = 'X'), de SYS\nSELECT SYSDATE FROM dual;\nSELECT mi_funcion(5) FROM dual;\n\n-- Mis tablas (Oracle)\nSELECT table_name FROM user_tables;\n\n-- MySQL: information_schema\nSELECT table_name, table_rows\nFROM information_schema.tables\nWHERE table_schema = 'tienda';",
+   "nota": "MySQL permite `SELECT NOW();` sin FROM; DUAL existe por compatibilidad. Otros esquemas: **performance_schema**, **mysql**, **sys**.",
+   "narracion": [
+    "Dual es una tabla de una fila y una columna, dummy igual a X, del usuario sys. Sirve en Oracle para evaluar expresiones o funciones que no necesitan una tabla, como select sysdate from dual.",
+    "Para ver mis tablas, user tables. En My S Q L, el catálogo estándar es information schema. Además existen performance schema, mysql y sys. Y en My S Q L se puede hacer select now sin from; dual existe por compatibilidad."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un DBA quiere listar TODAS las tablas de la base de datos Oracle, de cualquier usuario. ¿Qué vista consulta?",
+   "opciones": [
+    "USER_TABLES",
+    "DBA_TABLES",
+    "ALL_TABLES",
+    "V$LOG"
+   ],
+   "opciones_voz": "a: user tables. b: D B A tables. c: all tables. d: v dólar log.",
+   "correcta": "b",
+   "explicacion": "DBA_ muestra toda la base (con privilegios); USER_ solo lo propio y ALL_ lo accesible.",
+   "explicacion_voz": "D B A muestra toda la base, con privilegios. User muestra solo lo propio, y all lo accesible."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un desarrollador necesita ver qué sesiones están activas ahora mismo en la instancia. ¿Dónde mira?",
+   "opciones": [
+    "USER_TABLES",
+    "DUAL",
+    "La tabla de clientes",
+    "V$SESSION"
+   ],
+   "opciones_voz": "a: user tables. b: dual. c: la tabla de clientes. d: v dólar session.",
+   "correcta": "d",
+   "explicacion": "Las vistas V$ son dinámicas: reflejan el estado en memoria de la instancia.",
+   "explicacion_voz": "Las vistas v dólar son dinámicas: reflejan el estado en memoria de la instancia."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Se modifica una tabla y una vista que dependía de ella queda inválida. ¿Qué metadata permite al sistema detectarlo?",
+   "opciones": [
+    "COL_STATS",
+    "DUAL",
+    "ALL_DEPENDENCIES",
+    "El binlog"
+   ],
+   "opciones_voz": "a: col stats. b: dual. c: all dependencies. d: el binlog.",
+   "correcta": "c",
+   "explicacion": "ALL_DEPENDENCIES registra qué objeto depende de cuál, para invalidar y recompilar.",
+   "explicacion_voz": "All dependencies registra qué objeto depende de cuál, para invalidar y recompilar."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa guatemalteca migra de Oracle a MySQL. Su script de auditoría usa `SELECT SYSDATE FROM dual` y consulta `USER_TABLES` y `DBA_USERS`. ==¿Cómo lo adapta y qué precauciones tiene?==",
+   "narracion_enunciado": "Caso aplicado. Una empresa guatemalteca migra de Oracle a My S Q L. Su script de auditoría usa select sysdate from dual, y consulta user tables y D B A users. ¿Cómo lo adaptas y qué precauciones tomas?",
+   "solucion": [
+    "Fecha: `SELECT NOW();` sin FROM (DUAL funciona por compatibilidad)",
+    "Tablas: `information_schema.tables` filtrando por **table_schema**",
+    "Usuarios y privilegios: base **mysql** (usuarios) e information_schema",
+    "Estado de la instancia (antes V$): **performance_schema** y **sys**",
+    "Solo **leer** el catálogo; nunca modificarlo a mano"
+   ],
+   "narracion_solucion": "Propuesta. Para la fecha, select now sin from; dual funciona solo por compatibilidad. Para las tablas, information schema punto tables, filtrando por table schema. Los usuarios y privilegios están en la base mysql y en information schema. El estado de la instancia, que en Oracle era v dólar, ahora está en performance schema y en sys. Y como precaución: el catálogo solo se lee, nunca se modifica a mano."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Diccionario = **metadata** mantenida por el DBMS; solo lectura",
+    "Codd regla 4: catálogo en línea consultable con **SQL**",
+    "**USER_** lo mío · **ALL_** lo accesible · **DBA_** todo · **V$** dinámicas",
+    "**DUAL**: 1 fila, 1 columna, para evaluar expresiones en Oracle",
+    "MySQL: **information_schema**, performance_schema, mysql, sys"
+   ],
+   "narracion": [
+    "Para llevar al examen: el diccionario es la metadata que mantiene el D B M S, de solo lectura, y cumple la regla cuatro de Codd. User es lo mío, all lo accesible, D B A todo, y v dólar las vistas dinámicas. Dual es una tabla de una fila para evaluar expresiones en Oracle. Y en My S Q L, el catálogo es information schema. ¡Éxito en tu privado!"
+   ]
+  }
+ ]
+}

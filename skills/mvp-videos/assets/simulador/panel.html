@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador en vivo</title>
+<style>
+html{overflow-anchor:none} /* datos en vivo: que el scroll no salte solo */
+:root{--bg:#f6f6f3;--surface:#fff;--surface-2:#efeee9;--text:#1d1d1b;--muted:#64635c;--border:#dcdad2;
+  --accent:#c4552d;--accent-2:#2d6fc4;--ok:#2e7d4f;--warn:#b7791f;--err:#b3261e;--band:rgba(46,125,79,.08);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151513;--surface:#1f1f1c;--surface-2:#2a2a26;--text:#ecebe6;--muted:#a3a299;--border:#3a3934;--accent:#e9825b;--accent-2:#6fa3e9;--ok:#5bbd85;--warn:#e0b25a;--err:#f08a80;--band:rgba(91,189,133,.10)}}
+:root[data-theme="dark"]{--bg:#151513;--surface:#1f1f1c;--surface-2:#2a2a26;--text:#ecebe6;--muted:#a3a299;--border:#3a3934;--accent:#e9825b;--accent-2:#6fa3e9;--ok:#5bbd85;--warn:#e0b25a;--err:#f08a80;--band:rgba(91,189,133,.10)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.bar{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0} .sp{flex:1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--err);display:inline-block;transition:background .3s}
+.dot.on{background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.pill{font-size:11.5px;border:1px solid var(--border);border-radius:99px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+.pill.sim{color:var(--accent-2);border-color:var(--accent-2)} .pill.err{color:var(--err);border-color:var(--err)}
+.kpis{max-width:1400px;margin:0 auto;padding:0 16px 10px;display:flex;gap:8px;flex-wrap:wrap}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
+.kpi.err b{color:var(--err)}
+input[type=search],select{font:inherit;font-size:13px;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px 8px}
+main{max-width:1400px;margin:0 auto;padding:12px 16px;display:grid;grid-template-columns:1fr 330px;gap:16px}
+@media (max-width:960px){main{grid-template-columns:1fr}}
+h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grupo{margin-bottom:18px}
+.gctl{display:inline-flex;gap:4px;flex-wrap:wrap;text-transform:none;letter-spacing:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;transition:border-color .3s,box-shadow .3s}
+.card.alerta{border-color:var(--err);box-shadow:0 0 0 3px color-mix(in srgb,var(--err) 18%,transparent)}
+.card.off,.card.mudo{opacity:.55}
+.top{display:flex;align-items:center;gap:6px} .top b{flex:1;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.val{font:700 24px var(--sans);letter-spacing:-.02em;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.val small{font-size:12px;color:var(--muted);font-weight:500;margin-left:4px}
+.sub{font:11.5px var(--mono);color:var(--muted);min-height:17px;overflow-wrap:anywhere}
+.iot{font:11px var(--mono);color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.bat{display:inline-block;width:26px;height:9px;border:1px solid var(--muted);border-radius:2px;position:relative;vertical-align:middle}
+.bat i{position:absolute;left:1px;top:1px;bottom:1px;background:var(--ok);border-radius:1px}
+canvas{width:100%;height:70px;display:block;margin:4px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
+button{font:inherit;font-size:11.5px;color:inherit;background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:2px 7px;cursor:pointer}
+button:hover{border-color:var(--accent)} button.on{background:var(--err);border-color:var(--err);color:#fff}
+button.pw.on{background:var(--ok);border-color:var(--ok)}
+details summary{cursor:pointer;font-size:11.5px;color:var(--muted);margin-top:4px}
+input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
+.sp-lbl{font:11.5px var(--mono);color:var(--muted)}
+.log{background:var(--surface);border:1px solid var(--border);border-radius:12px;max-height:calc(100dvh - 190px);overflow:auto;position:sticky;top:150px}
+.ev{padding:7px 10px;border-bottom:1px solid var(--border);font-size:12.5px;animation:in .35s ease}
+@keyframes in{from{background:color-mix(in srgb,var(--accent) 22%,transparent)}}
+.ev .h{display:flex;gap:6px;color:var(--muted);font:11px var(--mono);flex-wrap:wrap}
+.ev.incidente{border-left:3px solid var(--err)} .ev.resuelto{border-left:3px solid var(--ok)} .ev.falla{border-left:3px solid var(--warn)} .ev.comando{border-left:3px solid var(--accent-2)}
+.mock pre{font:11px var(--mono);background:var(--surface-2);border-radius:8px;padding:8px;margin:8px 0 0;max-height:150px;overflow:auto;white-space:pre-wrap}
+@media (prefers-reduced-motion: reduce){.dot.on,.ev{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="dot" id="dot"></span><h1>Simulador en vivo</h1><span class="pill sim">simulado</span>
+    <span class="pill" id="info">conectando…</span><span class="sp"></span>
+    <input type="search" id="filtro" placeholder="Filtrar dispositivos…">
+    <select id="agrupar" title="Agrupar por"></select>
+    <button id="pausa">Pausar gráficos</button><button id="tema">Tema</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+<main>
+  <section><div id="grupos"></div>
+    <div class="grupo"><h2>Servicios externos (mocks)</h2><div class="grid" id="mocks"></div></div>
+  </section>
+  <aside><h2>Eventos e incidentes</h2><div class="log" id="log"></div></aside>
+</main>
+<script>
+(() => {
+const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+const api = p => base + p, $ = s => document.querySelector(s);
+const el = (t, a={}, ...k) => { const e=document.createElement(t); for (const [x,v] of Object.entries(a)) x==='class'?e.className=v:x==='text'?e.textContent=v:e.setAttribute(x,v); e.append(...k); return e; };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const post = (p, b) => fetch(api(p), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(b)}).then(r=>r.json());
+const N = 120, cards = {}; let FALLAS = [], DISP = [], pausa = false, abiertos = new Map(), lect = 0, lectT = performance.now(), tasa = 0;
+
+$('#tema').onclick = () => { const d = document.documentElement; const dark = d.dataset.theme ? d.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; d.dataset.theme = dark?'light':'dark'; };
+$('#pausa').onclick = e => { pausa=!pausa; e.target.textContent = pausa?'Reanudar gráficos':'Pausar gráficos'; };
+const visibles = new Set(), porCard = new WeakMap();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)));
+
+function card(d){
+  const val = el('div',{class:'val'},'—'), sub = el('div',{class:'sub'}), iot = el('div',{class:'iot'}), cv = el('canvas');
+  const etq = Object.values(d.etiquetas||{}).join(' · ');
+  const c = el('div',{class:'card','data-q':(d.id+' '+d.nombre+' '+d.modelo+' '+etq).toLowerCase()},
+    el('div',{class:'top'}, el('b',{text:d.nombre,title:d.id}), el('span',{class:'pill',text:d.modelo})), val, sub, d.iot?iot:'', cv);
+  const st = {d, val, sub, iot, cv, c, serie:[], filt:[], sp:[], fallas:new Set(d.fallas), botones:{}};
+  const ctl = el('div',{class:'ctl'});
+  const pw = el('button',{class:'pw on',title:'Encender o apagar'},'On');
+  pw.onclick = async () => upd(await post(`dispositivos/${d.id}/comando`, {encendido: !st.encendido}));
+  ctl.append(pw);
+  if (d.modelo==='inventario') { const b = el('button',{},'Reponer'); b.onclick = async () => upd(await post(`dispositivos/${d.id}/comando`, {reponer:true})); ctl.append(b); }
+  const det = el('details',{}, el('summary',{},'Fallas'), el('div',{class:'ctl'}));
+  FALLAS.filter(f => d.iot || !['bateria_baja','sin_cobertura'].includes(f)).forEach(f => {
+    const b = el('button',{title:'Inyectar o retirar'}, f.replace(/_/g,' '));
+    b.onclick = async () => upd(await post(`dispositivos/${d.id}/falla`, {tipo:f, activa: !st.fallas.has(f)}));
+    st.botones[f]=b; det.lastChild.append(b); });
+  c.append(ctl, det);
+  if (['pid','primer_orden','segundo_orden','cadena_frio'].includes(d.modelo)) {
+    const lo = d.rango?.[0] ?? 0, hi = d.rango?.[1] ?? 100;
+    const r = el('input',{type:'range',min:lo,max:hi,step:(hi-lo)/200,value:d.setpoint}), lbl = el('span',{class:'sp-lbl'}, (+d.setpoint).toFixed(1));
+    r.oninput = () => lbl.textContent = (+r.value).toFixed(1);
+    r.onchange = async () => upd(await post(`dispositivos/${d.id}/comando`, {setpoint: +r.value}));
+    c.append(el('div',{class:'ctl'}, el('span',{class:'sp-lbl'},'Objetivo'), r, lbl));
+  }
+  function upd(s){ st.fallas = new Set(s.fallas); st.encendido = s.encendido;
+    Object.entries(st.botones).forEach(([f,b])=>b.classList.toggle('on', st.fallas.has(f)));
+    pw.classList.toggle('on', s.encendido); pw.textContent = s.encendido?'On':'Off'; c.classList.toggle('off', !s.encendido);
+    det.querySelector('summary').textContent = st.fallas.size ? `Fallas (${st.fallas.size} ${st.fallas.size === 1 ? 'activa' : 'activas'})` : 'Fallas'; }
+  st.upd = upd; upd(d); cards[d.id] = st; porCard.set(c, st); io.observe(c); return c;
+}
+
+function mockCard(m){
+  const out = el('pre',{}, 'Sin llamadas todavía');
+  const c = el('div',{class:'card mock'}, el('div',{class:'top'}, el('b',{text:m.nombre}), el('span',{class:'pill sim',text:'mock'})));
+  const probar = el('button',{},'Probar llamada'), ctl = el('div',{class:'ctl'}, probar);
+  probar.onclick = async () => { out.textContent='…'; const t=performance.now();
+    const r = await fetch(api(`mock/${m.id}`),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prueba:true})});
+    out.textContent = `HTTP ${r.status} · ${Math.round(performance.now()-t)} ms\n` + JSON.stringify(await r.json(), null, 1); };
+  ['latencia','error'].forEach(f => { const b = el('button',{}, f); b.classList.toggle('on', (m.fallas||[]).includes(f));
+    b.onclick = async () => { const on = !b.classList.contains('on'); await post(`dispositivos/${m.id}/falla`, {tipo:f, activa:on}); b.classList.toggle('on', on); }; ctl.append(b); });
+  c.append(ctl, out); return c;
+}
+
+function render(){
+  const g = $('#grupos'); g.innerHTML = ''; io.disconnect(); visibles.clear();
+  const k = $('#agrupar').value, grupos = {};
+  DISP.forEach(d => { const v = k==='modelo' ? d.modelo : (d.etiquetas?.[k] ?? 'sin etiqueta'); (grupos[v] ||= []).push(d); });
+  Object.entries(grupos).sort().forEach(([v, ds]) => {
+    const gctl = el('span',{class:'gctl'});
+    if (k!=='modelo') ['desconexion','sin_cobertura'].forEach(f => { const b = el('button',{title:`Falla en todo el grupo ${v}`}, `${f.replace('_',' ')} (grupo)`);
+      b.onclick = async () => { const on = !b.classList.contains('on'); await post('grupo/falla', {etiqueta:k, valor:v, tipo:f, activa:on}); b.classList.toggle('on', on);
+        const s = await fetch(api('dispositivos')).then(r=>r.json()); s.dispositivos.forEach(x => cards[x.id] && cards[x.id].upd(x)); }; gctl.append(b); });
+    const grid = el('div',{class:'grid'}); ds.forEach(d => { const st = cards[d.id]; grid.append(st ? (io.observe(st.c), st.c) : card(d)); });
+    g.append(el('div',{class:'grupo'}, el('h2',{}, `${v} · ${ds.length}`, gctl), grid));
+  });
+  filtrar();
+}
+function filtrar(){ const q = $('#filtro').value.toLowerCase().trim(); Object.values(cards).forEach(s => s.c.style.display = !q || s.c.dataset.q.includes(q) ? '' : 'none'); }
+$('#filtro').oninput = filtrar; $('#agrupar').onchange = render;
+
+function draw(st){
+  const cv = st.cv, dpr = devicePixelRatio||1, w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+  if (cv.width !== w*dpr) { cv.width = w*dpr; cv.height = h*dpr; }
+  const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+  const all = st.serie.concat(st.filt, st.sp).filter(v=>v!=null); if (!all.length) return;
+  let lo = Math.min(...all), hi = Math.max(...all); const [rl, rh] = st.d.rango||[];
+  if (rl!=null) lo = Math.min(lo, rl); if (rh!=null) hi = Math.max(hi, rh); if (hi===lo){hi+=1;lo-=1;}
+  const pad=(hi-lo)*.08; lo-=pad; hi+=pad; const y = v => h - (v-lo)/(hi-lo)*h, x = i => i/(N-1)*w;
+  if (rl!=null || rh!=null){ g.fillStyle = css('--band'); const a = y(rh ?? hi), b = y(rl ?? lo); g.fillRect(0, a, w, b-a); }
+  const line = (arr, color, wd, dash) => { g.beginPath(); g.setLineDash(dash||[]); g.strokeStyle=color; g.lineWidth=wd;
+    let s=false; arr.forEach((v,i)=>{ if(v==null){s=false;return;} const xi = x(i + N - arr.length); s?g.lineTo(xi,y(v)):g.moveTo(xi,y(v)); s=true; }); g.stroke(); };
+  line(st.sp, css('--muted'), 1, [4,4]); line(st.serie, css('--accent'), 1.5);
+  if (st.filt.some(v=>v!=null)) line(st.filt, css('--accent-2'), 1.5);
+}
+
+function lectura(l){
+  lect++; const st = cards[l.id]; if (!st) return;
+  const push = (a,v) => { a.push(v); if (a.length>N) a.shift(); };
+  push(st.serie, l.valor); push(st.filt, l.filtrado ?? null); push(st.sp, l.setpoint ?? null);
+  st.val.innerHTML = ''; st.val.append(String(+(+l.valor).toFixed(2)), el('small',{text:l.unidad||''}));
+  const ex = [];
+  if (l.canales) Object.entries(l.canales).forEach(([k,v]) => { if (typeof v==='boolean') { if (v) ex.push(k.replace(/_/g,' ')); } else ex.push(`${k} ${typeof v==='number'?+v.toFixed(2):v}`); });
+  if (l.filtrado!=null) ex.push(`kalman ${l.filtrado.toFixed(2)}`);
+  if (l.u!=null) ex.push(`u ${l.u}`);
+  st.sub.textContent = ex.join(' · ');
+  if (l.iot) { const b = l.iot.bateria; st.iot.innerHTML='';
+    const bat = el('span',{class:'bat',title:`batería ${b}%`}, el('i',{style:`width:${Math.max(0,Math.min(24,b/100*24))}px;background:${b<15?css('--err'):b<40?css('--warn'):css('--ok')}`}));
+    st.iot.append(el('span',{}, bat, ` ${b}%`), el('span',{text:`${l.iot.rssi} dBm`}), el('span',{text:`#${l.iot.seq} · perdidos ${l.iot.perdidos}`}), el('span',{text:l.iot.protocolo})); }
+  st.ultimo = performance.now(); st.c.classList.remove('mudo');
+}
+
+function evento(e){
+  const d = new Date(e.ts*1000).toLocaleTimeString(), etq = Object.values(e.etiquetas||{}).join(' · ');
+  const n = el('div',{class:'ev '+e.tipo}, el('div',{class:'h'}, el('span',{text:d}), el('span',{text:e.tipo}), el('span',{text:e.dispositivo}), etq?el('span',{text:etq}):''), el('div',{text:e.detalle}));
+  $('#log').prepend(n); while ($('#log').children.length>300) $('#log').lastChild.remove();
+  const st = cards[e.dispositivo];
+  if (e.tipo==='incidente') { abiertos.set(e.dispositivo+'|'+e.detalle.split(':')[0], e); st && st.c.classList.add('alerta'); }
+  if (e.tipo==='resuelto') { [...abiertos.keys()].filter(k=>k.startsWith(e.dispositivo+'|')).forEach(k=>abiertos.delete(k)); st && st.c.classList.remove('alerta'); }
+}
+
+function kpis(){
+  const ahora = performance.now(), dt = (ahora-lectT)/1000; if (dt>=1){ tasa = lect/dt; lect=0; lectT=ahora; }
+  const vivos = Object.values(cards).filter(s => s.ultimo && ahora - s.ultimo < 3000).length;
+  Object.values(cards).forEach(s => s.c.classList.toggle('mudo', !!s.ultimo && ahora - s.ultimo > 3000));
+  const conAlerta = new Set([...abiertos.values()].map(e=>e.dispositivo)).size;
+  $('#kpis').innerHTML = '';
+  [['Dispositivos', DISP.length], ['Transmitiendo', vivos], ['Lecturas/s', tasa.toFixed(1)], ['Incidentes abiertos', abiertos.size, 'err'], ['Dispositivos con alerta', conAlerta, 'err']]
+    .forEach(([t,v,c]) => $('#kpis').append(el('div',{class:'kpi'+(c&&v>0?' '+c:'')}, el('b',{text:String(v)}), t)));
+}
+
+async function init(){
+  const s = await fetch(api('dispositivos')).then(r=>r.json());
+  FALLAS = s.fallas; DISP = s.dispositivos;
+  const sal = [s.salidas?.api && 'API', s.salidas?.mqtt && 'MQTT'].filter(Boolean).join(' + ') || 'sin reenvío';
+  $('#info').textContent = `${DISP.length} dispositivos · ${s.mocks.length} mocks · ${s.hz} Hz · x${s.rapido} · ${sal}`;
+  const claves = new Set(); DISP.forEach(d => Object.keys(d.etiquetas||{}).forEach(k=>claves.add(k)));
+  [...claves, 'modelo'].forEach(k => $('#agrupar').append(el('option',{value:k}, 'Agrupar: '+k)));
+  render();
+  s.mocks.forEach(m => $('#mocks').append(mockCard(m)));
+  (await fetch(api('eventos?n=100')).then(r=>r.json())).forEach(evento);
+  const es = new EventSource(api('stream'));
+  es.onopen = () => $('#dot').classList.add('on'); es.onerror = () => $('#dot').classList.remove('on');
+  es.addEventListener('lecturas', m => JSON.parse(m.data).forEach(lectura));
+  es.addEventListener('evento', m => evento(JSON.parse(m.data)));
+  (function loop(){ if (!pausa) visibles.forEach(c => { const st = porCard.get(c); st && draw(st); }); requestAnimationFrame(loop); })();
+  setInterval(kpis, 1000); kpis();
+}
+init().catch(e => { $('#info').textContent = 'Error: ' + e.message; $('#info').classList.add('err'); });
+})();
+</script>
+</body>
+</html>

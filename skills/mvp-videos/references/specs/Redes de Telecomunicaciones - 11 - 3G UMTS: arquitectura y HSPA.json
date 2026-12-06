@@ -1,0 +1,226 @@
+{
+ "curso": "Redes de Telecomunicaciones",
+ "tema": "3G UMTS: arquitectura y HSPA",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Redes de Telecomunicaciones",
+   "titulo": "==3G UMTS==: arquitectura y HSPA",
+   "subtitulo": "WCDMA · Nodo B · RNC · SGSN · GGSN · interfaces Iu",
+   "narracion": [
+    "Repaso de redes de telecomunicaciones. Tema once: tres G U M T S, su arquitectura y H S P A. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "3G y UMTS",
+   "items": [
+    "**3G:** transferencia de **multimedia**, conectividad permanente y hasta **7 veces más rápida** que la conexión telefónica estándar",
+    "**UMTS** (Universal Mobile Telecommunications System): estándar 3G definido por **3GPP**",
+    "Velocidad de hasta **2 Mbps**; permite **videollamadas**",
+    "Más **estabilidad y seguridad** que 2G: autenticación y cifrado"
+   ],
+   "narracion": [
+    "La tercera generación busca transferir multimedia, con conectividad permanente y hasta siete veces más velocidad que la conexión telefónica estándar. U M T S es el estándar tres G definido por el 3 G P P, con velocidades de hasta dos megabits, que permite videollamadas y ofrece más estabilidad y seguridad que dos G, con autenticación y cifrado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Evolución de la velocidad",
+   "columnas": [
+    "Tecnología",
+    "Nombre",
+    "Velocidad aproximada"
+   ],
+   "filas": [
+    [
+     "**GSM**",
+     "2G",
+     "14,4 kbps"
+    ],
+    [
+     "**GPRS**",
+     "2.5G",
+     "56 – 114 kbps"
+    ],
+    [
+     "**UMTS**",
+     "3G (WCDMA)",
+     "hasta **2 Mbps**"
+    ],
+    [
+     "**HSDPA («H»)**",
+     "3.5G, 3G+, Turbo3G",
+     "hasta **14 Mbps** (bajada)"
+    ],
+    [
+     "**HSPA+ («H+»)**",
+     "3.75G",
+     "más de **14 Mbps**; hasta 21 Mbps"
+    ]
+   ],
+   "nota": "HSDPA = High Speed Downlink Packet Access",
+   "narracion": [
+    "G S M, dos G, catorce coma cuatro kilobits. G P R S, dos coma cinco G, de cincuenta y seis a ciento catorce kilobits. U M T S, tres G con W C D M A, hasta dos megabits. H S D P A, la H en la pantalla, conocida como tres coma cinco G, tres G más o Turbo tres G, hasta catorce megabits en bajada. Y H S P A más, la H más, con más de catorce megabits, hasta veintiuno."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Arquitectura general de UMTS",
+   "nodos": [
+    {
+     "titulo": "UE",
+     "texto": "Equipo de usuario"
+    },
+    {
+     "titulo": "Node B",
+     "texto": "Estación base (interfaz Uu)"
+    },
+    {
+     "titulo": "RNC",
+     "texto": "Controla varios Node B"
+    },
+    {
+     "titulo": "Núcleo (CN)",
+     "texto": "MSC, SGSN, GGSN"
+    }
+   ],
+   "pie": "UTRAN = Node B + RNC (red de acceso) · Núcleo en dos dominios: CS (circuitos) y PS (paquetes)",
+   "narracion": [
+    "La arquitectura va del equipo de usuario, U E, al Node B, la estación base, con la interfaz aérea U u. El Node B se conecta al R N C, que controla varios Node B. Luego viene el núcleo, con M S C, S G S N y G G S N. La red de acceso, U T R A N, es Node B más R N C. Y el núcleo se divide en dos dominios: conmutación de circuitos y conmutación de paquetes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Elementos de la red UMTS",
+   "columnas": [
+    "Elemento",
+    "Función"
+   ],
+   "filas": [
+    [
+     "**Node B**",
+     "Interfaz aérea: **transmite y recibe** señales de radio; **control de potencia**"
+    ],
+    [
+     "**RNC**",
+     "Controla varios Node B: **acceso, handover y recursos de radio**"
+    ],
+    [
+     "**MSC**",
+     "Centro de conmutación: **llamadas de voz**, movilidad y autenticación"
+    ],
+    [
+     "**SGSN**",
+     "**Paquetes**: movilidad, autenticación y enrutamiento hacia el exterior"
+    ],
+    [
+     "**GGSN**",
+     "**Pasarela a Internet**: enrutamiento y asignación de direcciones IP"
+    ]
+   ],
+   "nota": "Dominio CS: MSC · Dominio PS: SGSN y GGSN",
+   "narracion": [
+    "El Node B maneja la interfaz aérea: transmite y recibe señales de radio y controla la potencia. El R N C controla varios Node B: acceso, handover y recursos de radio. La M S C es el centro de conmutación de voz. El S G S N maneja paquetes: movilidad, autenticación y enrutamiento. Y el G G S N es la pasarela a Internet, con enrutamiento y asignación de direcciones I P. El dominio de circuitos usa la M S C; el de paquetes, el S G S N y el G G S N."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Interfaces y protocolos",
+   "columnas": [
+    "Interfaz",
+    "Une",
+    "Protocolo"
+   ],
+   "filas": [
+    [
+     "**Uu**",
+     "UE ↔ Node B (**WCDMA**)",
+     "—"
+    ],
+    [
+     "**Iub**",
+     "Node B ↔ RNC",
+     "**NBAP**, ALCAP"
+    ],
+    [
+     "**Iur**",
+     "RNC ↔ RNC (**nueva**, sin equivalente en GSM; permite **soft handover**)",
+     "**RNSAP**"
+    ],
+    [
+     "**Iu** (Iu-CS / Iu-PS)",
+     "RNC ↔ núcleo (MSC / SGSN)",
+     "**RANAP**"
+    ]
+   ],
+   "nota": "El transporte en la red de acceso usa ATM",
+   "narracion": [
+    "La interfaz U u une el equipo de usuario con el Node B, mediante W C D M A. La interfaz I u b une el Node B con el R N C, con los protocolos N B A P y A L C A P. La I u r une un R N C con otro; es nueva, sin equivalente en G S M, y permite el soft handover, con el protocolo R N S A P. Y la I u une el R N C con el núcleo, M S C o S G S N, con R A N A P. El transporte en la red de acceso usa A T M."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué interfaz aérea usa UMTS entre el equipo de usuario y el Node B?",
+   "opciones": [
+    "TDMA",
+    "WCDMA",
+    "FDMA puro",
+    "OFDMA"
+   ],
+   "correcta": "b",
+   "explicacion": "La interfaz Uu se basa en WCDMA.",
+   "explicacion_voz": "La interfaz U u se basa en W C D M A."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué elemento actúa como pasarela hacia Internet y asigna direcciones IP?",
+   "opciones": [
+    "RNC",
+    "SGSN",
+    "MSC",
+    "GGSN"
+   ],
+   "correcta": "d",
+   "explicacion": "El GGSN conecta la red UMTS con redes externas.",
+   "explicacion_voz": "El G G S N conecta la red U M T S con redes externas."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La interfaz Iur permite:",
+   "opciones": [
+    "Soft handover entre RNC distintos",
+    "Conectar el Node B con el RNC",
+    "Conectar el núcleo con Internet",
+    "Cifrar la SIM"
+   ],
+   "correcta": "a",
+   "explicacion": "Iur comunica RNC con RNC; sin ella, solo hay hard handover.",
+   "explicacion_voz": "I u r comunica un R N C con otro; sin ella, solo hay hard handover."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un usuario hace una videollamada en un auto y pasa del área de un RNC a otra de un RNC distinto. (1) ¿Qué interfaz permite el soft handover? (2) ¿Qué elemento controla el handover? (3) ¿Qué elemento da salida a Internet para sus datos? (4) ¿Cuánto tarda en bajar un archivo de 28 MB a 2 Mbps? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un usuario hace una videollamada en un auto y pasa del área de un R N C a la de otro R N C distinto. Uno: qué interfaz permite el soft handover. Dos: qué elemento controla el handover. Tres: qué elemento da salida a Internet para sus datos. Cuatro: cuánto tarda en bajar un archivo de veintiocho megabytes a dos megabits por segundo. Resuelve.",
+   "solucion": [
+    "(1) La interfaz **Iur** (RNC ↔ RNC)",
+    "(2) El **RNC**",
+    "(3) El **GGSN** (vía el SGSN, dominio de paquetes)",
+    "(4) **28 MB × 8 = 224 Mbit ÷ 2 Mbps = 112 s** (≈ 1 min 52 s)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: la interfaz I u r, entre R N C. Dos: el R N C. Tres: el G G S N, a través del S G S N, en el dominio de paquetes. Y cuatro: veintiocho megabytes por ocho son doscientos veinticuatro megabits, entre dos megabits por segundo: ciento doce segundos, casi dos minutos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**UMTS:** 3G con **WCDMA**, hasta 2 Mbps; **HSDPA** hasta 14 Mbps; **HSPA+** 21 Mbps",
+    "**UTRAN:** Node B + RNC · **Núcleo:** MSC (circuitos), SGSN y GGSN (paquetes)",
+    "**Interfaces:** Uu, Iub, **Iur** (soft handover), Iu · **NBAP, ALCAP, RANAP, RNSAP**",
+    "Transporte en la red de acceso: **ATM**"
+   ],
+   "narracion": [
+    "Para llevar al examen. U M T S es tres G con W C D M A, hasta dos megabits; H S D P A llega a catorce megabits y H S P A más, a veintiuno. La U T R A N es Node B más R N C, y el núcleo tiene M S C para circuitos, y S G S N y G G S N para paquetes. Las interfaces son U u, I u b, I u r, que permite soft handover, e I u. Los protocolos son N B A P, A L C A P, R A N A P y R N S A P. Y el transporte en la red de acceso es A T M."
+   ]
+  }
+ ]
+}

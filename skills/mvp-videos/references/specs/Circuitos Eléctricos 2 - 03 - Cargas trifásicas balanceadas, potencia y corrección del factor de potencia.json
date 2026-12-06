@@ -1,0 +1,207 @@
+{
+ "curso": "Circuitos Eléctricos 2",
+ "tema": "Cargas trifásicas balanceadas, potencia y corrección del factor de potencia",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos 2 · Tema 3",
+   "titulo": "Cargas balanceadas, potencia y factor de potencia",
+   "subtitulo": "Potencia trifásica, vatímetros y corrección con capacitores",
+   "narracion": [
+    "En este video vemos las cargas trifásicas balanceadas, el cálculo de la potencia trifásica, la medición con vatímetros y cómo corregir el factor de potencia con capacitores."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Carga balanceada en estrella",
+   "items": [
+    "**Z_AN = Z_BN = Z_CN**: mismas impedancias",
+    "Corriente de neutro **I_N = 0**",
+    "**I_A = V_AN / Z_AN**, desfasadas 120° entre sí",
+    "Se puede **reducir a monofásico**: una fase con neutro",
+    "Un delta equivale a una Y con **Z_Y = Z_Δ / 3**"
+   ],
+   "narracion": [
+    "En una carga balanceada en estrella las tres impedancias son iguales, la corriente de neutro es cero, y cada corriente de línea es el voltaje de fase entre la impedancia, desfasadas ciento veinte grados. Se puede reducir a un circuito monofásico, con una fase y neutro, y un delta equivale a una estrella con impedancia igual a la del delta entre tres."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Potencia trifásica",
+   "formulas": [
+    {
+     "nombre": "Potencia activa",
+     "expr": "P_T = 3 V_F I_F cosθ = √3 V_L I_L cosθ",
+     "nota": "θ = ángulo de la impedancia · en W"
+    },
+    {
+     "nombre": "Potencia reactiva",
+     "expr": "Q_T = √3 V_L I_L senθ",
+     "nota": "en VAR"
+    },
+    {
+     "nombre": "Aparente y factor de potencia",
+     "expr": "S_T = √3 V_L I_L · Fp = cosθ = P_T / S_T",
+     "nota": "en VA"
+    }
+   ],
+   "narracion": [
+    "La potencia activa trifásica es tres veces el voltaje de fase por la corriente de fase por el coseno de theta, que es igual a raíz de tres por el voltaje de línea, por la corriente de línea, por coseno de theta. La reactiva usa el seno, y la aparente es raíz de tres por V L por I L. El factor de potencia es el coseno de theta, la potencia activa entre la aparente."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: Y balanceada, Z = 30∠45° Ω, V_L = 208 V",
+   "columnas": [
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "V_F = 208 / √3",
+     "120 V"
+    ],
+    [
+     "I = 120 / 30",
+     "4 A"
+    ],
+    [
+     "P por fase = 120 · 4 · cos 45°",
+     "339.4 W"
+    ],
+    [
+     "P_T = 3 × 339.4",
+     "≈ 1019 W"
+    ]
+   ],
+   "nota": "También: P_T = √3 · 208 · 4 · cos 45° ≈ 1019 W",
+   "narracion": [
+    "Con una carga en estrella de treinta ohms a cuarenta y cinco grados y doscientos ocho volts de línea, el voltaje de fase es ciento veinte volts y la corriente es cuatro amperes. La potencia por fase es ciento veinte por cuatro por coseno de cuarenta y cinco, trescientos treinta y nueve punto cuatro watts. La total es tres veces eso, unos mil diecinueve watts, el mismo resultado de la fórmula con voltaje de línea."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Medición con vatímetros",
+   "a": {
+    "tag": "Dos vatímetros",
+    "color": "verde",
+    "items": [
+     "Referencia en una línea (ej. B)",
+     "**W_T = W_A + W_C**",
+     "Sirve con cargas **balanceadas o no**",
+     "Sin neutro: 3 hilos"
+    ]
+   },
+   "b": {
+    "tag": "Tres vatímetros",
+    "color": "rojo",
+    "items": [
+     "Uno por **cada fase**",
+     "**W_T = W_A + W_B + W_C**",
+     "También sirve **desbalanceada**",
+     "Con neutro: 4 hilos"
+    ]
+   },
+   "narracion": [
+    "Con el método de dos vatímetros, se toma una línea como referencia y la potencia total es la suma de las dos lecturas. Sirve con cargas balanceadas o no, sin neutro.",
+    "Con tres vatímetros se mide una por cada fase y se suman. También sirve con cargas desbalanceadas, en sistemas con neutro."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Mejorar el factor de potencia",
+   "pasos": [
+    {
+     "titulo": "Calcular P, Q y el ángulo actuales",
+     "texto": ""
+    },
+    {
+     "titulo": "Fijar el nuevo Fp: Q_nuevo = P · tan θ_nuevo",
+     "texto": ""
+    },
+    {
+     "titulo": "Capacitores: Q_C = Q_ant − Q_nuevo",
+     "texto": ""
+    },
+    {
+     "titulo": "Dividir entre 3: Q_C por fase",
+     "texto": ""
+    },
+    {
+     "titulo": "X_C = V_F² / Q_C1  y  C = 1 / (ω X_C)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Para mejorar el factor de potencia, se calculan primero la potencia activa, la reactiva y el ángulo actuales. Luego se fija el nuevo factor de potencia, con Q nuevo igual a P por la tangente del nuevo ángulo. Los capacitores aportan Q C igual a Q anterior menos Q nuevo, se divide entre tres para cada fase, y se calcula la reactancia capacitiva y la capacitancia."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La potencia activa trifásica de una carga balanceada es:",
+   "opciones": [
+    "√3 V_L I_L senθ",
+    "3 V_L I_L",
+    "√3 V_L I_L cosθ",
+    "V_L I_L cosθ"
+   ],
+   "correcta": "c",
+   "explicacion": "P_T = √3 · V_L · I_L · cosθ.",
+   "explicacion_voz": "P_T = √3 · V_L · I_L · cosθ."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una carga en Δ de 30 Ω por fase equivale a una Y de:",
+   "opciones": [
+    "10 Ω",
+    "30 Ω",
+    "90 Ω",
+    "3 Ω"
+   ],
+   "correcta": "a",
+   "explicacion": "Z_Y = Z_Δ / 3 = 10 Ω.",
+   "explicacion_voz": "Z_Y = Z_Δ / 3 = 10 Ω."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para corregir el factor de potencia de una carga inductiva se agregan:",
+   "opciones": [
+    "Inductores en serie",
+    "Capacitores en paralelo",
+    "Resistencias",
+    "Más carga inductiva"
+   ],
+   "correcta": "b",
+   "explicacion": "Los capacitores aportan reactiva y compensan la inductiva.",
+   "explicacion_voz": "Los capacitores aportan reactiva y compensan la inductiva."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una planta trifásica consume P = 100 kW con Fp = 0.8 en atraso. Se quiere subir el Fp a 0.95 en atraso con capacitores. Calcula la potencia reactiva que deben aportar los capacitores.",
+   "narracion_enunciado": "Una planta trifásica consume cien kilowatts con factor de potencia de cero punto ocho en atraso. Se quiere subir el factor de potencia a cero punto noventa y cinco en atraso con capacitores. Calcula la potencia reactiva que deben aportar los capacitores.",
+   "solucion": [
+    "Fp = 0.8 → θ = 36.87° → **Q_ant = 100 · tan 36.87° = 75 kVAR**",
+    "Fp nuevo = 0.95 → θ = 18.19° → **Q_nuevo = 100 · tan 18.19° ≈ 32.9 kVAR**",
+    "**Q_C = 75 − 32.9 ≈ 42.1 kVAR**",
+    "Por fase: Q_C1 ≈ 14 kVAR",
+    "Con V_F: X_C = V_F² / Q_C1 y C = 1 / (ω X_C)"
+   ],
+   "narracion_solucion": [
+    "Con factor de potencia cero punto ocho, theta es treinta y seis punto ochenta y siete grados, y la reactiva anterior es cien por la tangente: setenta y cinco kilovars. Con cero punto noventa y cinco, theta es dieciocho punto diecinueve grados, y la reactiva nueva es unos treinta y dos punto nueve kilovars. Los capacitores deben aportar la diferencia: unos cuarenta y dos punto uno kilovars, o unos catorce por fase."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Balanceada: **I_N = 0**, reducción a monofásico",
+    "**P_T = √3 V_L I_L cosθ**",
+    "**Z_Y = Z_Δ / 3**",
+    "Vatímetros: **dos o tres**",
+    "Corregir Fp: **Q_C = Q_ant − Q_nuevo**"
+   ],
+   "narracion": [
+    "Para llevar al examen: en una carga balanceada la corriente de neutro es cero y se reduce a monofásico. La potencia activa es raíz de tres por V L por I L por coseno de theta. Un delta equivale a una estrella con impedancia entre tres. Se miden con dos o tres vatímetros. Y para corregir el factor de potencia, los capacitores aportan Q anterior menos Q nuevo."
+   ]
+  }
+ ]
+}

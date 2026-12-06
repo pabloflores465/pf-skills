@@ -1,0 +1,259 @@
+{
+ "curso": "Planeación Estratégica",
+ "tema": "Estrategia basada en valor y los canvas",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Planeación Estratégica · Tema 5",
+   "titulo": "Estrategia basada en valor y los canvas",
+   "subtitulo": "Propuesta de valor, Business Model Canvas y océano azul",
+   "narracion": [
+    "En este video vemos la estrategia basada en valor: el lienzo de propuesta de valor, el Business Model Canvas con sus nueve bloques, y el océano azul con la matriz E R I C."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Value Proposition Canvas",
+   "a": {
+    "tag": "Perfil del cliente",
+    "color": "verde",
+    "items": [
+     "**Trabajos** que quiere resolver",
+     "**Frustraciones**: obstáculos, riesgos y costos",
+     "**Alegrías**: beneficios que espera o desea"
+    ]
+   },
+   "b": {
+    "tag": "Mapa de valor",
+    "color": "rojo",
+    "items": [
+     "**Productos y servicios** que ofreces",
+     "**Aliviadores** de frustraciones",
+     "**Creadores** de alegrías"
+    ]
+   },
+   "narracion": [
+    "El lienzo de propuesta de valor tiene dos lados. El perfil del cliente describe los trabajos que quiere resolver, sus frustraciones, es decir obstáculos, riesgos y costos, y sus alegrías, los beneficios que espera.",
+    "El mapa de valor describe los productos y servicios que ofreces, los aliviadores de frustraciones y los creadores de alegrías. Hay encaje cuando los aliviadores y creadores responden a las frustraciones y alegrías del cliente."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Business Model Canvas: lado del cliente",
+   "columnas": [
+    "Bloque",
+    "Pregunta clave"
+   ],
+   "filas": [
+    [
+     "Segmentos de clientes",
+     "¿Para quién creamos valor?"
+    ],
+    [
+     "Propuesta de valor",
+     "¿Qué valor entregamos?"
+    ],
+    [
+     "Canales",
+     "¿Cómo llegamos al cliente?"
+    ],
+    [
+     "Relaciones con clientes",
+     "¿Cómo nos relacionamos?"
+    ],
+    [
+     "Fuentes de ingresos",
+     "¿Por qué paga el cliente?"
+    ]
+   ],
+   "nota": "Lado derecho del lienzo: mercado y valor",
+   "narracion": [
+    "El Business Model Canvas tiene nueve bloques. Del lado del cliente: segmentos de clientes, para quién creamos valor. Propuesta de valor, qué valor entregamos. Canales, cómo llegamos al cliente. Relaciones con clientes, cómo nos relacionamos. Y fuentes de ingresos, por qué paga el cliente."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Business Model Canvas: lado de la operación",
+   "columnas": [
+    "Bloque",
+    "Pregunta clave"
+   ],
+   "filas": [
+    [
+     "Recursos clave",
+     "¿Qué activos necesitamos?"
+    ],
+    [
+     "Actividades clave",
+     "¿Qué debemos hacer bien?"
+    ],
+    [
+     "Socios clave",
+     "¿Quién nos ayuda?"
+    ],
+    [
+     "Estructura de costos",
+     "¿Cuánto cuesta operar?"
+    ]
+   ],
+   "nota": "Lado izquierdo: eficiencia · la propuesta de valor une ambos lados",
+   "narracion": [
+    "Del lado de la operación: recursos clave, qué activos necesitamos. Actividades clave, qué debemos hacer bien. Socios clave, quién nos ayuda. Y estructura de costos, cuánto cuesta operar. La propuesta de valor une ambos lados del lienzo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Océano rojo vs océano azul",
+   "a": {
+    "tag": "Océano rojo",
+    "color": "rojo",
+    "items": [
+     "Mercado **existente** y saturado",
+     "**Competir** por la misma demanda",
+     "Elegir entre **diferenciación o costo**"
+    ]
+   },
+   "b": {
+    "tag": "Océano azul",
+    "color": "verde",
+    "items": [
+     "Espacio de mercado **nuevo**",
+     "Hacer la competencia **irrelevante**",
+     "**Diferenciación y bajo costo** a la vez"
+    ]
+   },
+   "narracion": [
+    "En el océano rojo, el mercado existe y está saturado, se compite por la misma demanda y se elige entre diferenciación o costo.",
+    "En el océano azul se crea un espacio de mercado nuevo, se hace la competencia irrelevante y se busca diferenciación y bajo costo al mismo tiempo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Matriz ERIC: cuatro acciones",
+   "columnas": [
+    "Acción",
+    "Pregunta",
+    "Efecto"
+   ],
+   "filas": [
+    [
+     "Eliminar",
+     "¿Qué factor damos por obvio y sobra?",
+     "Reduce costos"
+    ],
+    [
+     "Reducir",
+     "¿Qué bajar muy por debajo del estándar?",
+     "Reduce costos"
+    ],
+    [
+     "Incrementar",
+     "¿Qué subir muy por encima del estándar?",
+     "Eleva valor"
+    ],
+    [
+     "Crear",
+     "¿Qué factor nunca se ha ofrecido?",
+     "Eleva valor"
+    ]
+   ],
+   "nota": "Eliminar y reducir bajan costos · incrementar y crear elevan el valor",
+   "narracion": [
+    "La matriz E R I C tiene cuatro acciones. Eliminar: qué factor se da por obvio y sobra. Reducir: qué bajar muy por debajo del estándar. Incrementar: qué subir muy por encima del estándar. Y crear: qué factor nunca se ha ofrecido. Eliminar y reducir bajan costos, e incrementar y crear elevan el valor."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cómo se construye un océano azul",
+   "nodos": [
+    {
+     "titulo": "Curva actual",
+     "texto": "Perfil de la industria"
+    },
+    {
+     "titulo": "Matriz ERIC",
+     "texto": "Cuatro acciones"
+    },
+    {
+     "titulo": "Nueva curva",
+     "texto": "Valor distinto"
+    },
+    {
+     "titulo": "Modelo",
+     "texto": "Llevarlo al canvas"
+    }
+   ],
+   "pie": "Innovación en valor = valor para el cliente + costos bajos",
+   "narracion": [
+    "Se parte de la curva de valor actual de la industria. Se aplica la matriz E R I C. Se obtiene una nueva curva de valor distinta. Y se lleva al modelo de negocio en el canvas. Esto es innovación en valor: más valor para el cliente con costos bajos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el Value Proposition Canvas, ¿qué describe el perfil del cliente?",
+   "opciones": [
+    "Productos y aliviadores",
+    "Trabajos, frustraciones y alegrías",
+    "Canales y socios",
+    "Costos e ingresos"
+   ],
+   "correcta": "b",
+   "explicacion": "Perfil del cliente = trabajos, frustraciones y alegrías.",
+   "explicacion_voz": "Perfil del cliente = trabajos, frustraciones y alegrías."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuántos bloques tiene el Business Model Canvas?",
+   "opciones": [
+    "Cuatro",
+    "Siete",
+    "Nueve",
+    "Doce"
+   ],
+   "correcta": "c",
+   "explicacion": "El BMC tiene nueve bloques.",
+   "explicacion_voz": "El BMC tiene nueve bloques."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la matriz ERIC, ¿qué acciones bajan costos?",
+   "opciones": [
+    "Incrementar y crear",
+    "Eliminar y reducir",
+    "Crear y reducir",
+    "Incrementar y eliminar"
+   ],
+   "correcta": "b",
+   "explicacion": "Eliminar y reducir bajan costos; incrementar y crear elevan el valor.",
+   "explicacion_voz": "Eliminar y reducir bajan costos; incrementar y crear elevan el valor."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un gimnasio tradicional compite por precio y equipos. Propone un modelo de entrenamientos cortos de 20 minutos, sin regaderas ni salones, con rutinas guiadas por app. (a) Clasifica cada decisión en ERIC. (b) ¿Es océano rojo o azul? (c) ¿Qué bloque del canvas cambia más?",
+   "narracion_enunciado": "Un gimnasio tradicional compite por precio y equipos. Propone un modelo de entrenamientos cortos de veinte minutos, sin regaderas ni salones, con rutinas guiadas por una app. Clasifica cada decisión en E R I C. Di si es océano rojo o azul. Y qué bloque del canvas cambia más.",
+   "solucion": [
+    "**Eliminar**: regaderas y salones · **Reducir**: tiempo por sesión (20 min)",
+    "**Incrementar**: conveniencia y personalización · **Crear**: rutinas guiadas por app",
+    "Es **océano azul**: nuevo espacio de mercado con bajo costo",
+    "Cambian más **propuesta de valor**, **canales** (app) y **estructura de costos**"
+   ],
+   "narracion_solucion": [
+    "Se elimina regaderas y salones, y se reduce el tiempo por sesión. Se incrementa la conveniencia y la personalización, y se crea la rutina guiada por app. Es un océano azul, porque abre un espacio de mercado nuevo con bajo costo. En el canvas cambian más la propuesta de valor, los canales, por la app, y la estructura de costos."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**VPC**: perfil del cliente (trabajos, frustraciones, alegrías) + mapa de valor",
+    "**BMC**: nueve bloques, la propuesta de valor al centro",
+    "**Océano rojo**: competir · **océano azul**: crear mercado nuevo",
+    "**ERIC**: eliminar, reducir, incrementar, crear",
+    "Innovación en valor = más valor con menos costo"
+   ],
+   "narracion": [
+    "Para llevar al examen: el lienzo de propuesta de valor une el perfil del cliente con el mapa de valor. El Business Model Canvas tiene nueve bloques, con la propuesta de valor al centro. El océano rojo es competir, y el azul es crear mercado nuevo. La matriz E R I C es eliminar, reducir, incrementar y crear. Y la innovación en valor es más valor con menos costo."
+   ]
+  }
+ ]
+}

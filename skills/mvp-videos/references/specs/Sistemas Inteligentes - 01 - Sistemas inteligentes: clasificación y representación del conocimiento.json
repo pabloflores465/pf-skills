@@ -1,0 +1,235 @@
+{
+ "curso": "Sistemas Inteligentes",
+ "tema": "Sistemas inteligentes: clasificación y representación del conocimiento",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Sistemas Inteligentes · Tema 1",
+   "titulo": "Sistemas inteligentes: clasificación y representación del conocimiento",
+   "subtitulo": "Tipos de sistemas, formas de representar el conocimiento y sistemas basados en reglas",
+   "narracion": [
+    "En este video vemos qué caracteriza a un sistema inteligente, cómo se clasifican, las formas de representar el conocimiento, y cómo funciona un sistema basado en reglas con encadenamiento hacia adelante y hacia atrás."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Características de un sistema inteligente",
+   "items": [
+    "**Aprende** de la experiencia o de los datos",
+    "**Razona**: infiere conclusiones a partir del conocimiento",
+    "**Se adapta** a entornos cambiantes",
+    "Maneja **incertidumbre** e información incompleta",
+    "Resuelve problemas donde los métodos tradicionales **no dan resultados en tiempos razonables**"
+   ],
+   "narracion": [
+    "Un sistema inteligente aprende de la experiencia o de los datos, razona e infiere conclusiones a partir del conocimiento, y se adapta a entornos cambiantes. También maneja incertidumbre e información incompleta, y resuelve problemas donde los métodos tradicionales no dan resultados en tiempos razonables."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Clasificación de sistemas inteligentes",
+   "columnas": [
+    "Tipo",
+    "Idea",
+    "Ejemplos"
+   ],
+   "filas": [
+    [
+     "Simbólicos",
+     "Reglas y lógica explícitas",
+     "Sistemas expertos"
+    ],
+    [
+     "Conexionistas",
+     "Aprenden de datos",
+     "Redes neuronales, SVM"
+    ],
+    [
+     "Evolutivos",
+     "Selección, cruce, mutación",
+     "Algoritmos genéticos"
+    ],
+    [
+     "Difusos",
+     "Grados de verdad 0–1",
+     "Control difuso"
+    ],
+    [
+     "Híbridos",
+     "Combinan enfoques",
+     "Neuro-difuso"
+    ]
+   ],
+   "nota": "Distinción clave: simbólico (conocimiento explícito) vs conexionista (conocimiento en pesos aprendidos)",
+   "narracion": [
+    "Los sistemas basados en conocimiento, o simbólicos, usan reglas y lógica explícitas, como los sistemas expertos. Los conexionistas aprenden de datos con redes de unidades simples: redes neuronales, S V M y aprendizaje profundo. Los evolutivos optimizan con selección, cruce y mutación, como los algoritmos genéticos. Los difusos razonan con grados de verdad entre cero y uno. Y los híbridos combinan enfoques, como los neuro difusos. La distinción clave es simbólico, con conocimiento explícito, frente a conexionista, con conocimiento en pesos aprendidos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Representación del conocimiento",
+   "columnas": [
+    "Forma",
+    "Descripción",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "Reglas de producción",
+     "IF condición THEN acción/conclusión",
+     "IF fiebre AND tos THEN gripe"
+    ],
+    [
+     "Lógica",
+     "Proposicional y de primer orden",
+     "∀x Humano(x) → Mortal(x)"
+    ],
+    [
+     "Redes semánticas",
+     "Nodos (conceptos) y arcos (relaciones)",
+     "Canario —es-un→ Ave —tiene→ Alas"
+    ],
+    [
+     "Marcos (frames)",
+     "Objetos con ranuras y herencia",
+     "Marco 'Ave': vuela = sí, patas = 2"
+    ],
+    [
+     "Ontologías",
+     "Conceptos y relaciones formales de un dominio",
+     "Taxonomías médicas"
+    ]
+   ],
+   "nota": "Buena representación: expresiva, inferible, eficiente y mantenible",
+   "narracion": [
+    "Las reglas de producción tienen la forma si condición entonces conclusión. La lógica puede ser proposicional o de primer orden. Las redes semánticas usan nodos para conceptos y arcos para relaciones, por ejemplo canario es un ave, y el ave tiene alas. Los marcos, o frames, son objetos con ranuras y herencia. Y las ontologías definen formalmente conceptos y relaciones de un dominio. Una buena representación debe ser expresiva, inferible, eficiente y mantenible."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Arquitectura de un sistema basado en reglas",
+   "nodos": [
+    {
+     "titulo": "Base de reglas",
+     "texto": "Conocimiento IF-THEN"
+    },
+    {
+     "titulo": "Memoria de trabajo",
+     "texto": "Hechos actuales"
+    },
+    {
+     "titulo": "Motor de inferencia",
+     "texto": "Razona"
+    },
+    {
+     "titulo": "Explicación",
+     "texto": "¿Por qué?"
+    },
+    {
+     "titulo": "Usuario",
+     "texto": "Interfaz"
+    }
+   ],
+   "pie": "El motor de inferencia combina las reglas con los hechos para derivar conclusiones nuevas",
+   "narracion": [
+    "Un sistema basado en reglas tiene una base de conocimiento con reglas si entonces, una memoria de trabajo con los hechos actuales, un motor de inferencia que razona, un módulo de explicación que dice por qué se llegó a una conclusión, y una interfaz de usuario. El motor de inferencia combina las reglas con los hechos para derivar conclusiones nuevas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Encadenamiento hacia adelante y hacia atrás",
+   "a": {
+    "tag": "Hacia adelante",
+    "color": "verde",
+    "items": [
+     "Guiado por los **datos** (data-driven)",
+     "Parte de los **hechos** y aplica reglas",
+     "Se detiene al no haber **reglas aplicables**",
+     "Útil para **monitoreo y diagnóstico**"
+    ]
+   },
+   "b": {
+    "tag": "Hacia atrás",
+    "color": "rojo",
+    "items": [
+     "Guiado por la **meta** (goal-driven)",
+     "Parte de la **hipótesis** y busca sus premisas",
+     "Pregunta solo lo **necesario**",
+     "Útil para **verificar** una conclusión concreta"
+    ]
+   },
+   "narracion": [
+    "En el encadenamiento hacia adelante, guiado por los datos, se parte de los hechos y se aplican las reglas cuyas condiciones se cumplen, hasta que no haya más reglas aplicables. Es útil para monitoreo y diagnóstico.",
+    "En el encadenamiento hacia atrás, guiado por la meta, se parte de la hipótesis y se buscan las premisas que la sustentan, preguntando solo lo necesario. Es útil para verificar una conclusión concreta."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El encadenamiento hacia adelante es un razonamiento guiado por:",
+   "opciones": [
+    "La meta",
+    "El usuario",
+    "Los datos (hechos)",
+    "El azar"
+   ],
+   "correcta": "c",
+   "explicacion": "Parte de los hechos y deriva conclusiones nuevas.",
+   "explicacion_voz": "Parte de los hechos y deriva conclusiones nuevas."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Los dos componentes centrales de un sistema experto basado en reglas son:",
+   "opciones": [
+    "Base de conocimiento y motor de inferencia",
+    "Base de datos y compilador",
+    "Red neuronal y GPU",
+    "Sensor y actuador"
+   ],
+   "correcta": "a",
+   "explicacion": "Reglas (conocimiento) + mecanismo que las aplica (inferencia).",
+   "explicacion_voz": "Reglas (conocimiento) + mecanismo que las aplica (inferencia)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una representación con nodos (conceptos) y arcos (relaciones) es una:",
+   "opciones": [
+    "Regla de producción",
+    "Base de datos relacional",
+    "Ontología binaria",
+    "Red semántica"
+   ],
+   "correcta": "d",
+   "explicacion": "Las redes semánticas representan conceptos y sus relaciones.",
+   "explicacion_voz": "Las redes semánticas representan conceptos y sus relaciones."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Reglas: R1: A ∧ B → C · R2: C → D · R3: D ∧ E → F. Hechos iniciales: A, B, E. (a) Aplica encadenamiento hacia adelante. (b) Verifica la meta F con encadenamiento hacia atrás.",
+   "narracion_enunciado": "Reglas: R uno, A y B implican C. R dos, C implica D. R tres, D y E implican F. Hechos iniciales: A, B y E. Aplica encadenamiento hacia adelante, y verifica la meta F con encadenamiento hacia atrás.",
+   "solucion": [
+    "**Adelante**: R1 se dispara (A, B) → **C**",
+    "R2 se dispara (C) → **D** · R3 se dispara (D, E) → **F**",
+    "Hechos finales: **A, B, E, C, D, F**",
+    "**Atrás**: meta F ← R3 necesita **D** y **E**",
+    "E es hecho ✓ · D ← R2 necesita **C** ← R1 necesita **A, B** (hechos ✓) → **F verificada**"
+   ],
+   "narracion_solucion": [
+    "Hacia adelante: la regla uno se dispara con A y B, y se obtiene C. La regla dos se dispara con C y da D. La regla tres se dispara con D y E y da F. Los hechos finales son A, B, E, C, D y F. Hacia atrás: la meta F necesita, por la regla tres, D y E. E es un hecho. D, por la regla dos, necesita C, y C, por la regla uno, necesita A y B, que son hechos. Entonces F queda verificada."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Sistema inteligente: **aprende, razona, se adapta**",
+    "Tipos: **simbólicos, conexionistas, evolutivos, difusos, híbridos**",
+    "Representación: **reglas, lógica, redes semánticas, marcos, ontologías**",
+    "SBR = **base de conocimiento + motor de inferencia**",
+    "**Adelante** (datos) vs **atrás** (meta)"
+   ],
+   "narracion": [
+    "Para llevar al examen: un sistema inteligente aprende, razona y se adapta. Se clasifican en simbólicos, conexionistas, evolutivos, difusos e híbridos. El conocimiento se representa con reglas, lógica, redes semánticas, marcos y ontologías. Un sistema basado en reglas tiene base de conocimiento y motor de inferencia. Y el encadenamiento puede ser hacia adelante, guiado por los datos, o hacia atrás, guiado por la meta."
+   ]
+  }
+ ]
+}

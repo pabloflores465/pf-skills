@@ -1,0 +1,203 @@
+{
+ "curso": "Sistemas Inalámbricos",
+ "tema": "Propagación guiada: reflexión y transmisión en interfaces",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas Inalámbricos",
+   "titulo": "Propagación ==guiada==: reflexión y transmisión",
+   "subtitulo": "Conductor perfecto · dieléctricos · Snell · reflexión interna total",
+   "narracion": [
+    "Repaso de sistemas inalámbricos. Tema seis: propagación guiada, reflexión y transmisión en interfaces. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Incidencia normal en un conductor perfecto",
+   "items": [
+    "La onda **no penetra** en el conductor perfecto",
+    "**Reflexión total:** coeficiente de reflexión **Γ = −1**",
+    "**Transmisión nula:** τ = 0",
+    "Onda incidente + reflejada forman una **onda estacionaria** (nodos de campo eléctrico en la superficie)"
+   ],
+   "narracion": [
+    "En un conductor perfecto, la onda no penetra. Hay reflexión total: el coeficiente de reflexión es menos uno. La transmisión es nula. Y la onda incidente más la reflejada forman una onda estacionaria, con nodos de campo eléctrico en la superficie."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Incidencia normal en un dieléctrico sin pérdidas",
+   "formulas": [
+    {
+     "nombre": "Impedancia intrínseca",
+     "expr": "η = √(μ / ε)",
+     "nota": "En el aire: η0 ≈ 377 Ω · en un dieléctrico: η = η0 / √εr"
+    },
+    {
+     "nombre": "Coeficiente de reflexión",
+     "expr": "Γ = (η2 − η1) / (η2 + η1)"
+    },
+    {
+     "nombre": "Coeficiente de transmisión",
+     "expr": "τ = 1 + Γ = 2η2 / (η2 + η1)",
+     "nota": "Potencia reflejada = |Γ|²"
+    }
+   ],
+   "narracion": [
+    "La impedancia intrínseca es eta igual a raíz de mu entre épsilon. En el aire vale unos trescientos setenta y siete ohmios; en un dieléctrico, eta cero entre raíz de épsilon r. El coeficiente de reflexión es gamma igual a eta dos menos eta uno, entre eta dos más eta uno. El de transmisión es tau igual a uno más gamma, o dos eta dos entre eta dos más eta uno. Y la potencia reflejada es gamma al cuadrado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Casos particulares de Γ",
+   "columnas": [
+    "Situación",
+    "Γ",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "**η2 = η1** (mismo medio)",
+     "**0**",
+     "Sin reflexión: **adaptación**"
+    ],
+    [
+     "**η2 → 0** (conductor perfecto)",
+     "**−1**",
+     "**Reflexión total**, con inversión de fase"
+    ],
+    [
+     "**η2 > η1**",
+     "**positivo**",
+     "Reflexión **sin** inversión de fase"
+    ],
+    [
+     "**η2 < η1** (p. ej. aire → vidrio)",
+     "**negativo**",
+     "Reflexión **con** inversión de fase"
+    ]
+   ],
+   "nota": "Siempre se cumple τ = 1 + Γ para el campo eléctrico",
+   "narracion": [
+    "Si eta dos es igual a eta uno, es el mismo medio: gamma es cero, no hay reflexión, hay adaptación. Si eta dos tiende a cero, es un conductor perfecto: gamma es menos uno, reflexión total con inversión de fase. Si eta dos es mayor que eta uno, gamma es positivo y no hay inversión de fase. Y si eta dos es menor que eta uno, por ejemplo de aire a vidrio, gamma es negativo, con inversión de fase. Siempre se cumple tau igual a uno más gamma."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ley de Snell y reflexión interna total",
+   "formulas": [
+    {
+     "nombre": "Ley de Snell",
+     "expr": "n1 · sen θ1 = n2 · sen θ2",
+     "nota": "n = √εr = índice de refracción · ángulos medidos respecto a la normal"
+    },
+    {
+     "nombre": "Ángulo crítico (solo si n1 > n2)",
+     "expr": "θc = arcsen( n2 / n1 )"
+    },
+    {
+     "nombre": "Reflexión interna total",
+     "expr": "θ1 > θc → toda la energía se refleja",
+     "nota": "Principio de la fibra óptica (núcleo n1 > envoltura n2)"
+    }
+   ],
+   "narracion": [
+    "La ley de Snell dice n uno por seno de theta uno es igual a n dos por seno de theta dos, con n igual a raíz de épsilon r, y los ángulos medidos respecto a la normal. El ángulo crítico, solo si n uno es mayor que n dos, es theta c igual a arcoseno de n dos entre n uno. Y si theta uno supera theta c hay reflexión interna total: toda la energía se refleja. Es el principio de la fibra óptica, con núcleo de índice n uno mayor que la envoltura n dos."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Múltiples interfaces dieléctricas",
+   "nodos": [
+    {
+     "titulo": "Medio 1",
+     "texto": "Onda incidente"
+    },
+    {
+     "titulo": "Interfaz 1–2",
+     "texto": "Parte se refleja, parte se transmite"
+    },
+    {
+     "titulo": "Medio 2",
+     "texto": "Capa intermedia"
+    },
+    {
+     "titulo": "Interfaz 2–3",
+     "texto": "Nueva reflexión y transmisión"
+    },
+    {
+     "titulo": "Medio 3",
+     "texto": "Onda transmitida"
+    }
+   ],
+   "pie": "Las reflexiones múltiples se combinan; con capas de λ/4 se puede lograr adaptación",
+   "narracion": [
+    "Con múltiples interfaces dieléctricas, la onda incidente en el medio uno llega a la primera interfaz: parte se refleja y parte se transmite. En la capa intermedia, la onda llega a la segunda interfaz, con nueva reflexión y transmisión, y llega al medio tres. Las reflexiones múltiples se combinan; con capas de un cuarto de longitud de onda se puede lograr adaptación."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En incidencia normal sobre un conductor perfecto, el coeficiente de reflexión es:",
+   "opciones": [
+    "0",
+    "+1",
+    "−1",
+    "0,5"
+   ],
+   "correcta": "c",
+   "explicacion": "Reflexión total con inversión de fase: Γ = −1.",
+   "explicacion_voz": "Reflexión total con inversión de fase: gamma igual a menos uno."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La reflexión interna total ocurre cuando:",
+   "opciones": [
+    "n1 < n2 y cualquier ángulo",
+    "n1 > n2 y θ1 > θc",
+    "n1 = n2",
+    "θ1 = 0°"
+   ],
+   "correcta": "b",
+   "explicacion": "Se requiere pasar de un medio más denso a uno menos denso y superar el ángulo crítico.",
+   "explicacion_voz": "Se requiere pasar de un medio más denso a uno menos denso y superar el ángulo crítico."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si η1 = η2, el coeficiente de reflexión Γ vale:",
+   "opciones": [
+    "0",
+    "−1",
+    "1",
+    "2"
+   ],
+   "correcta": "a",
+   "explicacion": "Mismo medio o impedancias iguales: no hay reflexión.",
+   "explicacion_voz": "Con impedancias iguales no hay reflexión."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una onda incide normalmente desde el aire (η1 = 377 Ω) sobre un dieléctrico con εr = 4. (1) ¿Cuánto vale η2? (2) Calcule Γ y τ. (3) ¿Qué porcentaje de la potencia se refleja? (4) Si la luz pasa de n1 = 1,48 (núcleo) a n2 = 1,46 (envoltura), ¿cuál es θc? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una onda incide normalmente desde el aire, con eta uno de trescientos setenta y siete ohmios, sobre un dieléctrico con épsilon r igual a cuatro. Uno: cuánto vale eta dos. Dos: calcula gamma y tau. Tres: qué porcentaje de la potencia se refleja. Cuatro: si la luz pasa de n uno igual a uno coma cuarenta y ocho, el núcleo, a n dos igual a uno coma cuarenta y seis, la envoltura, cuál es theta c. Resuelve.",
+   "solucion": [
+    "(1) **η2 = 377 / √4 = 188,5 Ω**",
+    "(2) **Γ = (188,5 − 377)/(188,5 + 377) = −0,333**; **τ = 1 + Γ = 0,667**",
+    "(3) **|Γ|² = 0,111 → 11,1 %** de la potencia",
+    "(4) **θc = arcsen(1,46/1,48) = arcsen(0,9865) ≈ 80,6°**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: trescientos setenta y siete entre raíz de cuatro, ciento ochenta y ocho coma cinco ohmios. Dos: gamma es ciento ochenta y ocho coma cinco menos trescientos setenta y siete, entre ciento ochenta y ocho coma cinco más trescientos setenta y siete: menos cero coma trescientos treinta y tres; y tau es uno más gamma, cero coma seiscientos sesenta y siete. Tres: gamma al cuadrado, cero coma ciento once: el once coma uno por ciento de la potencia. Y cuatro: arcoseno de uno coma cuarenta y seis entre uno coma cuarenta y ocho, o sea arcoseno de cero coma novecientos ochenta y seis: unos ochenta coma seis grados."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Conductor perfecto:** **Γ = −1**, τ = 0, onda estacionaria",
+    "**Dieléctrico:** **Γ = (η2 − η1)/(η2 + η1)**, **τ = 1 + Γ**, **η = √(μ/ε)**",
+    "**Snell:** n1·sen θ1 = n2·sen θ2",
+    "**Reflexión interna total:** **θc = arcsen(n2/n1)** con n1 > n2 → fibra óptica"
+   ],
+   "narracion": [
+    "Para llevar al examen. En el conductor perfecto, gamma es menos uno, tau es cero y hay onda estacionaria. En un dieléctrico, gamma es eta dos menos eta uno entre eta dos más eta uno, tau es uno más gamma, y eta es raíz de mu entre épsilon. Snell: n uno seno theta uno igual a n dos seno theta dos. Y la reflexión interna total ocurre con theta c igual a arcoseno de n dos entre n uno, con n uno mayor que n dos: es el principio de la fibra óptica."
+   ]
+  }
+ ]
+}

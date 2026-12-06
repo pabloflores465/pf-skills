@@ -1,0 +1,247 @@
+{
+ "curso": "Administración de empresas de tecnología",
+ "tema": "Caso integrador: CTO aplicando ITIL a una billetera digital",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Administración de Empresas de Tecnología · Tema 8",
+   "titulo": "Caso integrador: CTO aplicando ITIL a una billetera digital",
+   "subtitulo": "Estructura, fases de ITIL, gestión del cambio y artefactos",
+   "narracion": [
+    "En este video integramos todo el curso con el caso final: un C T O que debe aplicar ITIL a una billetera digital. Vemos las tareas, la estructura organizacional, cómo se aplica cada fase de ITIL, la gestión del cambio, y los artefactos de cada etapa."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "El caso: las 5 tareas del CTO (8 a 12 meses)",
+   "pasos": [
+    {
+     "titulo": "Establecer los servicios del proceso de desarrollo de software",
+     "texto": ""
+    },
+    {
+     "titulo": "Identificar cómo y por qué aplicar ITIL",
+     "texto": ""
+    },
+    {
+     "titulo": "Preparar el servicio para la demanda: disponibilidad y métricas",
+     "texto": ""
+    },
+    {
+     "titulo": "Gestionar el cambio y las configuraciones",
+     "texto": ""
+    },
+    {
+     "titulo": "Generar los artefactos de todas las etapas de ITIL",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Las cinco tareas del C T O, en ocho a doce meses.",
+    "Establecer los servicios del proceso de desarrollo de software.",
+    "Identificar cómo y por qué aplicar ITIL.",
+    "Preparar el servicio para la demanda, con disponibilidad y métricas.",
+    "Gestionar el cambio y las configuraciones.",
+    "Y generar los artefactos de todas las etapas de ITIL. Se debe considerar costos, ahorros, estructura, roles, procesos y servicios."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estructura organizacional y roles",
+   "columnas": [
+    "Área",
+    "Responsabilidad"
+   ],
+   "filas": [
+    [
+     "Junta Directiva y CTO",
+     "Aprobar procesos; el CTO lidera lo tecnológico y entrega productos"
+    ],
+    [
+     "Finanzas",
+     "PBA financieros, presupuesto, gastos, costos y beneficios"
+    ],
+    [
+     "Desarrollo (con QA)",
+     "Desarrollar el producto y gestionar cambios y mejoras"
+    ],
+    [
+     "Ventas y marketing",
+     "Gestionar la demanda con PBA y perfiles; obtener especificaciones"
+    ],
+    [
+     "Atención al cliente",
+     "Incidentes, problemas y mejora continua; solicitudes de cambio"
+    ]
+   ],
+   "nota": "Atención al cliente reporta fallas y cambios a Desarrollo mediante una solicitud de cambio",
+   "narracion": [
+    "La estructura y los roles. La Junta Directiva aprueba los procesos, y el C T O lidera lo tecnológico y entrega los productos. Finanzas maneja los P B A financieros y el presupuesto: gastos, costos y beneficios. Desarrollo, con ingenieros de Q A, construye el producto y gestiona los cambios y mejoras. Ventas y marketing gestionan la demanda con P B A y perfiles de usuario, y obtienen las especificaciones del cliente. Y atención al cliente cubre incidentes, problemas y mejora continua, y reporta fallas y cambios a desarrollo mediante una solicitud de cambio."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cómo se aplica cada fase de ITIL",
+   "columnas": [
+    "Fase",
+    "Aplicación en la billetera digital"
+   ],
+   "filas": [
+    [
+     "Strategy",
+     "Roles, necesidades que cubre el producto, estrategia de demanda"
+    ],
+    [
+     "Design",
+     "Diseño, disponibilidad, capacidad, continuidad y SLA"
+    ],
+    [
+     "Transition",
+     "Planear y gestionar el cambio; gestión de cambios y configuraciones"
+    ],
+    [
+     "Operation",
+     "Operar a diario con eficacia y eficiencia; incidentes"
+    ],
+    [
+     "CSI",
+     "Mejora continua con monitoreo y encuestas de retroalimentación"
+    ]
+   ],
+   "nota": "ITIL aporta mejores prácticas, eficiencia, calidad, escalabilidad y manejo de riesgos",
+   "narracion": [
+    "Cómo se aplica cada fase. En estrategia: los roles, las necesidades que cubre el producto y la estrategia de demanda. En diseño: el diseño del producto, la disponibilidad, la capacidad, la continuidad y los S L A. En transición: planear y gestionar el cambio, con gestión de cambios y configuraciones. En operación: operar a diario con eficacia y eficiencia, y atender incidentes. Y en mejora continua: monitoreo y encuestas de retroalimentación. ITIL aporta mejores prácticas, eficiencia, calidad, escalabilidad y manejo de riesgos."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Gestión de cambio",
+   "nodos": [
+    {
+     "titulo": "Solicitud",
+     "texto": "Ventas o atención al cliente"
+    },
+    {
+     "titulo": "Evaluar",
+     "texto": "Impacto del cambio"
+    },
+    {
+     "titulo": "Aprobar",
+     "texto": "Junta y CTO"
+    },
+    {
+     "titulo": "Riesgos",
+     "texto": "Cómo manejarlos"
+    },
+    {
+     "titulo": "Aplicar",
+     "texto": "Y registrar"
+    }
+   ],
+   "pie": "Se mantiene una base de datos de cambios y configuraciones",
+   "narracion": [
+    "La gestión de cambio es un proceso formal. Primero, la solicitud de cambio, desde ventas o atención al cliente. Se evalúa el impacto. La junta directiva y el C T O aprueban o descartan. Si se aprueba, se analizan los riesgos y cómo manejarlos. Y se implementa el cambio. Se mantiene una base de datos de los cambios y las configuraciones."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Artefactos por etapa",
+   "columnas": [
+    "Etapa",
+    "Artefactos"
+   ],
+   "filas": [
+    [
+     "Estrategia",
+     "Visión y misión, análisis de mercado, portafolio, documentos financieros, PBA"
+    ],
+    [
+     "Diseño",
+     "Especificaciones, herramientas, SLA, políticas de seguridad"
+    ],
+    [
+     "Transición",
+     "Planes de cambio, análisis de impacto, reportes de configuración"
+    ],
+    [
+     "Operación",
+     "Procedimientos e informes de incidentes; actividades proactivas y reactivas"
+    ],
+    [
+     "Mejora continua",
+     "Informes de desempeño, planes de mejora, registros de incidentes, monitoreo"
+    ]
+   ],
+   "nota": "Ejemplo de demanda: más movimiento de cuentas al inicio y al fin de cada mes",
+   "narracion": [
+    "Los artefactos por etapa. Estrategia: visión y misión, análisis de mercado, portafolio, documentos financieros y P B A. Diseño: especificaciones, herramientas, S L A y políticas de seguridad. Transición: planes de cambio, análisis de impacto y reportes de configuración. Operación: procedimientos e informes de incidentes, con actividades proactivas y reactivas. Y mejora continua: informes de desempeño, planes de mejora, registros de incidentes y monitoreo. Un ejemplo de demanda: más movimiento de cuentas al inicio y al final de cada mes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el caso, ¿quiénes aprueban o descartan una solicitud de cambio?",
+   "opciones": [
+    "El departamento de ventas",
+    "La Junta Directiva y el CTO",
+    "Atención al cliente",
+    "El cliente final"
+   ],
+   "correcta": "b",
+   "explicacion": "La junta directiva y el CTO aprueban o descartan los cambios.",
+   "explicacion_voz": "La junta directiva y el CTO aprueban o descartan los cambios."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué departamento gestiona la demanda mediante PBA y perfiles de usuario?",
+   "opciones": [
+    "Finanzas",
+    "Desarrollo",
+    "Atención al cliente",
+    "Ventas"
+   ],
+   "correcta": "d",
+   "explicacion": "Ventas gestiona la demanda con PBA y perfiles de usuario.",
+   "explicacion_voz": "Ventas gestiona la demanda con PBA y perfiles de usuario."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿En qué fase se definen los SLA y se gestionan disponibilidad, capacidad y continuidad?",
+   "opciones": [
+    "Estrategia",
+    "Operación",
+    "Diseño",
+    "Transición"
+   ],
+   "correcta": "c",
+   "explicacion": "Service Design define SLA, disponibilidad, capacidad y continuidad.",
+   "explicacion_voz": "Service Design define SLA, disponibilidad, capacidad y continuidad."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "La billetera ya fue entregada y un cliente pide agregar 'retiros programados'. (a) ¿Qué área recibe la solicitud y qué hace con ella? (b) Describe los pasos de la gestión del cambio. (c) ¿Qué fase de ITIL y qué artefactos intervienen?",
+   "narracion_enunciado": "La billetera ya fue entregada y un cliente pide agregar retiros programados. Qué área recibe la solicitud y qué hace con ella. Describe los pasos de la gestión del cambio. Y qué fase de ITIL y qué artefactos intervienen.",
+   "solucion": [
+    "**Atención al cliente** recibe el pedido y genera una **solicitud de cambio** hacia Desarrollo",
+    "**Pasos**: solicitud → evaluar impacto → aprobar (Junta y CTO) → analizar riesgos → implementar → registrar",
+    "Fase: **Service Transition** (gestión de cambios y configuraciones)",
+    "Artefactos: **plan de cambio, análisis de impacto, reporte de configuración**; luego **CSI** mide la satisfacción"
+   ],
+   "narracion_solucion": [
+    "Atención al cliente recibe el pedido y genera una solicitud de cambio hacia desarrollo. Los pasos: solicitud, evaluar el impacto, aprobar por la junta y el C T O, analizar los riesgos, implementar, y registrar el cambio. La fase es Service Transition, con gestión de cambios y configuraciones. Los artefactos son el plan de cambio, el análisis de impacto y el reporte de configuración. Y después, la mejora continua mide la satisfacción del cliente."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Roles claros: **Junta, CTO, Finanzas, Desarrollo, Ventas, Atención**",
+    "ITIL por fase: **estrategia, diseño, transición, operación, CSI**",
+    "**Cambio**: solicitud → evaluar → aprobar → riesgos → implementar",
+    "**Demanda**: PBA y perfiles; picos a inicio y fin de mes",
+    "**Artefactos** en cada etapa; base de datos de cambios"
+   ],
+   "narracion": [
+    "Para llevar al examen: roles claros, desde la junta y el C T O hasta ventas y atención. ITIL por fase: estrategia, diseño, transición, operación y mejora continua. El cambio sigue solicitud, evaluación, aprobación, riesgos e implementación. La demanda se estudia con P B A y perfiles. Y cada etapa genera sus artefactos, con una base de datos de cambios."
+   ]
+  }
+ ]
+}

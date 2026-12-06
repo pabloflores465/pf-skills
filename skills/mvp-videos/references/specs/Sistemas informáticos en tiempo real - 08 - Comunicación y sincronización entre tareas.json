@@ -1,0 +1,198 @@
+{
+ "curso": "Sistemas informáticos en tiempo real",
+ "tema": "Comunicación y sincronización entre tareas",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas informáticos en tiempo real",
+   "titulo": "==Comunicación== y sincronización entre tareas",
+   "subtitulo": "Colas · mailbox · event flags · productor-consumidor",
+   "narracion": [
+    "Repaso de sistemas informáticos en tiempo real. Tema ocho: comunicación y sincronización entre tareas. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Coordinación, sincronización y comunicación",
+   "columnas": [
+    "Concepto",
+    "Qué resuelve",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "**Comunicación**",
+     "**Pasar datos** de una tarea a otra",
+     "Sensor envía una lectura"
+    ],
+    [
+     "**Sincronización**",
+     "**Ordenar en el tiempo**: esperar un evento",
+     "La tarea espera a que llegue un dato"
+    ],
+    [
+     "**Coordinación**",
+     "**Organizar** quién hace qué y cuándo",
+     "Pasos de un proceso en orden"
+    ]
+   ],
+   "nota": "Las tareas rara vez trabajan solas: interactúan",
+   "narracion": [
+    "Comunicación es pasar datos de una tarea a otra, por ejemplo un sensor que envía una lectura. Sincronización es ordenar en el tiempo, esperando un evento. Y coordinación es organizar quién hace qué y cuándo. Las tareas rara vez trabajan solas: interactúan."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Mecanismos de comunicación",
+   "columnas": [
+    "Mecanismo",
+    "Qué transporta",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "**Cola de mensajes**",
+     "Varios mensajes",
+     "**FIFO**, con capacidad limitada"
+    ],
+    [
+     "**Mailbox (buzón)**",
+     "Un mensaje",
+     "Se **sobrescribe** o se espera"
+    ],
+    [
+     "**Pipe (tubería)**",
+     "Flujo de bytes",
+     "Lectura y escritura continuas"
+    ],
+    [
+     "**Event flags**",
+     "Banderas de bits",
+     "Señalan **eventos**, sin datos"
+    ],
+    [
+     "**Señal**",
+     "Notificación simple",
+     "Avisa que algo ocurrió"
+    ]
+   ],
+   "nota": "Datos → colas, mailbox, pipes · Solo avisar → event flags y señales",
+   "narracion": [
+    "La cola de mensajes transporta varios mensajes en orden FIFO, con capacidad limitada. El mailbox o buzón guarda un mensaje. El pipe transporta un flujo de bytes. Los event flags son banderas de bits que señalan eventos, sin datos. Y la señal es una notificación simple. Para datos se usan colas, mailbox y pipes; para solo avisar, event flags y señales."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Síncrona vs asíncrona",
+   "a": {
+    "tag": "Síncrona (rendezvous)",
+    "color": "verde",
+    "items": [
+     "Emisor y receptor **se esperan** mutuamente",
+     "**Sin buffer** intermedio",
+     "Garantiza que el dato **fue recibido**",
+     "Puede **bloquear** al emisor"
+    ]
+   },
+   "b": {
+    "tag": "Asíncrona (con buffer)",
+    "items": [
+     "El emisor **deja el mensaje** y sigue",
+     "Usa **cola o buffer**",
+     "**Desacopla** los ritmos de las tareas",
+     "Riesgo de **desbordamiento** si el buffer se llena"
+    ]
+   },
+   "narracion": [
+    "En la comunicación síncrona, o rendezvous, emisor y receptor se esperan mutuamente, sin buffer intermedio. Garantiza que el dato fue recibido, pero puede bloquear al emisor.",
+    "En la asíncrona, el emisor deja el mensaje y sigue, usando una cola o buffer. Desacopla los ritmos de las tareas, pero hay riesgo de desbordamiento si el buffer se llena."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Productor–consumidor con ISR",
+   "nodos": [
+    {
+     "titulo": "ISR (productor)",
+     "texto": "Recibe el dato y lo encola"
+    },
+    {
+     "titulo": "Cola",
+     "texto": "Buffer FIFO"
+    },
+    {
+     "titulo": "Tarea (consumidor)",
+     "texto": "Despierta y procesa"
+    }
+   ],
+   "pie": "La ISR no se bloquea: usa operaciones no bloqueantes y la tarea procesa con calma",
+   "narracion": [
+    "En productor consumidor, la I S R recibe el dato y lo encola. La cola es un buffer FIFO. Y la tarea consumidora despierta y procesa. La I S R no se bloquea: usa operaciones no bloqueantes, y la tarea procesa con calma."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué mecanismo sirve para señalar un evento sin transportar datos?",
+   "opciones": [
+    "Cola de mensajes",
+    "Pipe",
+    "Event flags",
+    "Mailbox"
+   ],
+   "correcta": "c",
+   "explicacion": "Los event flags son banderas que indican que algo ocurrió.",
+   "explicacion_voz": "Los event flags son banderas que indican que algo ocurrió."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el rendezvous (comunicación síncrona):",
+   "opciones": [
+    "Hay un buffer grande intermedio",
+    "El emisor nunca espera",
+    "Emisor y receptor se esperan mutuamente",
+    "Solo se usan interrupciones"
+   ],
+   "correcta": "c",
+   "explicacion": "Ambos deben encontrarse para intercambiar el dato.",
+   "explicacion_voz": "Ambos deben encontrarse para intercambiar el dato."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una cola de mensajes entrega los datos en orden:",
+   "opciones": [
+    "Aleatorio",
+    "LIFO",
+    "Por tamaño",
+    "FIFO"
+   ],
+   "correcta": "d",
+   "explicacion": "El primero que entra es el primero que sale.",
+   "explicacion_voz": "El primero que entra es el primero que sale."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una ISR recibe bytes de un sensor cada 2 ms; una tarea los procesa en 5 ms por mensaje. (1) ¿Qué mecanismo usaría entre ambas? (2) ¿Qué pasa con el buffer a largo plazo? (3) ¿Cómo evitar el desbordamiento? (4) ¿Qué event flag usaría para avisar «lote completo»? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una I S R recibe bytes de un sensor cada dos milisegundos; una tarea los procesa en cinco milisegundos por mensaje. Uno: qué mecanismo usarías entre ambas. Dos: qué pasa con el buffer a largo plazo. Tres: cómo evitar el desbordamiento. Cuatro: qué event flag usarías para avisar lote completo. Resuelve.",
+   "solucion": [
+    "(1) **Cola de mensajes** asíncrona (productor ISR → consumidor tarea)",
+    "(2) Llegan **cada 2 ms** pero se procesan **cada 5 ms** → la cola **se llena**",
+    "(3) **Acelerar** el consumidor, **agrupar** mensajes o **descartar/avisar** al llenarse",
+    "(4) Un **bit del event flag** que la tarea espera, activado al completar el lote"
+   ],
+   "narracion_solucion": "Propuesta. Uno: una cola de mensajes asíncrona, con la I S R como productor y la tarea como consumidor. Dos: llegan cada dos milisegundos pero se procesan cada cinco, así que la cola se llena. Tres: acelerar el consumidor, agrupar mensajes, o descartar y avisar cuando se llene. Y cuatro: un bit del event flag, que la tarea espera y que se activa al completar el lote."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Comunicación** = datos · **sincronización** = esperar eventos · **coordinación** = organizar",
+    "Mecanismos: **cola, mailbox, pipe, event flags, señales**",
+    "**Síncrona (rendezvous)** sin buffer · **asíncrona** con buffer",
+    "**Productor–consumidor:** ISR encola, tarea procesa"
+   ],
+   "narracion": [
+    "Para llevar al examen. Comunicación es pasar datos, sincronización es esperar eventos y coordinación es organizar. Los mecanismos son cola, mailbox, pipe, event flags y señales. La síncrona, o rendezvous, no usa buffer; la asíncrona sí. Y en productor consumidor, la I S R encola y la tarea procesa."
+   ]
+  }
+ ]
+}

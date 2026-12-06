@@ -1,0 +1,185 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "La tasa de interés: componentes y riesgos",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 2",
+   "titulo": "La tasa de interés: componentes y riesgos",
+   "subtitulo": "Cómo se determina y qué la afecta",
+   "narracion": [
+    "En este video vemos qué es la tasa de interés, cómo se determina a partir de sus componentes y riesgos, y qué factores la afectan, como la inflación y la política monetaria."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Definición de la tasa de interés",
+   "formulas": [
+    {
+     "nombre": "Tasa de interés",
+     "expr": "i = (Y − X) / X",
+     "nota": "X = dinero prestado hoy · Y = dinero recibido después"
+    },
+    {
+     "nombre": "Ejemplo",
+     "expr": "Q10,000 → Q10,700: i = 700 / 10,000 = 7 %",
+     "nota": "valor futuro mayor que el valor presente"
+    }
+   ],
+   "narracion": [
+    "La tasa de interés mide cuánto más se recibe respecto de lo prestado. Es igual a Y menos X, entre X, donde X es el dinero prestado hoy e Y el dinero recibido después. Por ejemplo, un préstamo de diez mil quetzales con pago de diez mil setecientos da una tasa de setecientos entre diez mil: siete por ciento. El valor futuro es mayor que el valor presente."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "¿Cómo se determina la tasa de interés?",
+   "formulas": [
+    {
+     "nombre": "Tasa de interés",
+     "expr": "r = k* + π + Ri + Rl + Rv",
+     "nota": "qué tanto sacrificamos hoy por el futuro"
+    },
+    {
+     "nombre": "Componentes",
+     "expr": "k* libre de riesgo · π inflación esperada",
+     "nota": "Ri incumplimiento · Rl liquidez · Rv vencimiento"
+    }
+   ],
+   "narracion": [
+    "La tasa de interés se determina como r igual a k asterisco, más la inflación esperada, más el riesgo de incumplimiento, más el riesgo de liquidez, más el riesgo de vencimiento. Refleja qué tanto estamos dispuestos a sacrificar hoy por el futuro."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Componentes de la tasa",
+   "columnas": [
+    "Componente",
+    "Qué es",
+    "Efecto en la tasa"
+   ],
+   "filas": [
+    [
+     "k* libre de riesgo",
+     "Tasa del deudor más seguro (EE. UU.)",
+     "Base de la tasa"
+    ],
+    [
+     "π inflación esperada",
+     "Pérdida de poder adquisitivo",
+     "Si sube, sube la tasa"
+    ],
+    [
+     "Ri incumplimiento",
+     "Riesgo de que no paguen",
+     "Más riesgo, más tasa"
+    ],
+    [
+     "Rl liquidez",
+     "Qué tan fácil recuperar lo prestado",
+     "Menos liquidez, más tasa"
+    ],
+    [
+     "Rv vencimiento",
+     "Riesgo por el plazo",
+     "Más plazo, más tasa"
+    ]
+   ],
+   "nota": "Ejemplo de clase: tasa ≈ 6 % e inflación ≈ 9 % en Guatemala",
+   "narracion": [
+    "Los componentes. La tasa libre de riesgo es la del deudor más seguro, Estados Unidos, y es la base. La inflación esperada: si sube, sube la tasa. El riesgo de incumplimiento: a más riesgo de que no paguen, más tasa. El riesgo de liquidez: cuanto menos fácil es recuperar lo prestado, más tasa. Y el riesgo de vencimiento: a más plazo, más tasa. En clase se usó como ejemplo una tasa de seis por ciento y una inflación de nueve por ciento en Guatemala."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Qué afecta la tasa de interés",
+   "a": {
+    "tag": "Política monetaria",
+    "color": "verde",
+    "items": [
+     "**Oferta monetaria**: menos liquidez, más tasa",
+     "**Tasa líder** del banco central",
+     "Quien **rige** la economía del país"
+    ]
+   },
+   "b": {
+    "tag": "Otros factores",
+    "color": "rojo",
+    "items": [
+     "**Inflación** esperada",
+     "**Riesgo** del deudor y del plazo",
+     "**Recesión** y condiciones globales"
+    ]
+   },
+   "narracion": [
+    "La política monetaria afecta la tasa: con menos liquidez en la economía, la tasa sube. La tasa líder de política monetaria la fija el banco central, que rige la economía del país.",
+    "También influyen la inflación esperada, el riesgo del deudor y del plazo, y la recesión con las condiciones globales."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En la fórmula r = k* + π + Ri + Rl + Rv, ¿qué representa π?",
+   "opciones": [
+    "Riesgo de liquidez",
+    "Inflación esperada",
+    "Tasa libre de riesgo",
+    "Riesgo de vencimiento"
+   ],
+   "correcta": "b",
+   "explicacion": "π es la inflación esperada.",
+   "explicacion_voz": "π es la inflación esperada."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si el plazo del préstamo es más largo, la tasa de interés tiende a:",
+   "opciones": [
+    "Bajar",
+    "Mantenerse siempre igual",
+    "Eliminarse",
+    "Subir, por el riesgo de vencimiento"
+   ],
+   "correcta": "d",
+   "explicacion": "A mayor plazo, mayor riesgo de vencimiento y mayor tasa.",
+   "explicacion_voz": "A mayor plazo, mayor riesgo de vencimiento y mayor tasa."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un préstamo de Q10,000 se paga con Q10,700. ¿Cuál es la tasa de interés?",
+   "opciones": [
+    "7 %",
+    "10 %",
+    "0.7 %",
+    "70 %"
+   ],
+   "correcta": "a",
+   "explicacion": "i = 700 / 10,000 = 7 %.",
+   "explicacion_voz": "i = 700 / 10,000 = 7 %."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un banco calcula la tasa para un préstamo con: k* = 2 %, inflación esperada = 4 %, riesgo de incumplimiento = 1 %, riesgo de liquidez = 0.5 % y riesgo de vencimiento = 1.5 %. (a) ¿Cuál es la tasa? (b) Si la inflación esperada sube a 6 %, ¿cuál es la nueva tasa? (c) Si el cliente ofrece una garantía fácil de vender, ¿qué riesgo baja?",
+   "narracion_enunciado": "Un banco calcula la tasa para un préstamo con: k asterisco de dos por ciento, inflación esperada de cuatro por ciento, riesgo de incumplimiento de uno por ciento, riesgo de liquidez de cero punto cinco por ciento, y riesgo de vencimiento de uno punto cinco por ciento. Cuál es la tasa. Si la inflación esperada sube a seis por ciento, cuál es la nueva tasa. Y si el cliente ofrece una garantía fácil de vender, qué riesgo baja.",
+   "solucion": [
+    "r = 2 + 4 + 1 + 0.5 + 1.5 = **9 %**",
+    "Con π = 6 %: r = 2 + 6 + 1 + 0.5 + 1.5 = **11 %** (+2 puntos)",
+    "Una garantía fácil de vender reduce el **riesgo de liquidez** (y el de incumplimiento)",
+    "La inflación se **traslada** a la tasa que cobra el banco"
+   ],
+   "narracion_solucion": [
+    "La tasa es dos más cuatro más uno más cero punto cinco más uno punto cinco: nueve por ciento. Con la inflación en seis por ciento, la tasa pasa a once por ciento, dos puntos más. Una garantía fácil de vender reduce el riesgo de liquidez, y también el de incumplimiento. Y la inflación se traslada a la tasa que cobra el banco."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**i = (Y − X) / X**: ganancia entre lo prestado",
+    "**r = k* + π + Ri + Rl + Rv**",
+    "k* libre de riesgo · π inflación · tres riesgos",
+    "Más **plazo**, **inflación** o **riesgo** → más tasa",
+    "La **política monetaria** y la tasa líder influyen"
+   ],
+   "narracion": [
+    "Para llevar al examen: la tasa es la ganancia entre lo prestado. Se determina con k asterisco más inflación más tres riesgos: incumplimiento, liquidez y vencimiento. Más plazo, más inflación o más riesgo significan más tasa. Y la política monetaria y la tasa líder también influyen."
+   ]
+  }
+ ]
+}

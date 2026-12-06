@@ -1,0 +1,154 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Diagramas UML",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "Diagramas ==UML==: modelar el sistema",
+      "subtitulo": "Casos de uso · clases · objetos · estados · componentes · implementación · secuencia · colaboración",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: diagramas U M L, el lenguaje unificado de modelado. Es un lenguaje gráfico para visualizar, construir y documentar un sistema. Veremos los diagramas de casos de uso, clases, objetos, estados, componentes, implementación, secuencia y colaboración. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Diagrama de casos de uso: los requisitos desde el usuario",
+      "a": {"tag": "Elementos", "titulo": "Actores y casos de uso", "items": ["**Actores:** usuarios u otros sistemas", "**Casos de uso:** el comportamiento ante un estímulo del actor; se nombran con una frase verbal", "Límite del sistema y asociaciones"]},
+      "b": {"tag": "Cada caso se documenta con", "color": "verde", "items": ["Nombre y descripción", "**Requisitos:** lo que debe proveer", "**Restricciones:** cómo NO debe comportarse", "Condiciones **pre y post**"]},
+      "pie": "Es el modelo más simple y efectivo para modelar los requisitos desde la perspectiva del usuario.",
+      "narracion": [
+        "El diagrama de casos de uso es el modelo más simple y efectivo para modelar los requisitos desde la perspectiva del usuario. Está compuesto por actores, que representan usuarios u otros sistemas, y casos de uso, que representan el comportamiento del sistema ante un estímulo de un actor. Cada caso se nombra con una frase verbal.",
+        "Cada caso de uso se documenta con nombre y descripción, requisitos, que son lo que debe proveer, restricciones, que son cómo no debe comportarse, y condiciones previas y posteriores."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Diagrama de clases: multiplicidad",
+      "columnas": ["Símbolo", "Significa"],
+      "filas": [
+        ["1", "Exactamente una instancia"],
+        ["0..1", "Cero o una"],
+        ["*", "Muchas"],
+        ["0..*", "De cero a muchas"],
+        ["1..*", "De una a muchas"]
+      ],
+      "nota": "Una clase tiene **nombre, atributos y métodos**; una **interfaz** necesita al menos una clase que la implemente. El diagrama de **objetos** muestra instancias de esas clases en un momento dado.",
+      "revelar_filas": true,
+      "narracion": [
+        "El diagrama de clases visualiza las relaciones entre las clases del sistema. Cada clase tiene un nombre, atributos y métodos. Una interfaz define métodos generales y debe tener al menos una clase que la implemente. Y los paquetes organizan las clases en espacios de nombres.",
+        "La multiplicidad indica cuántas instancias se vinculan: uno, cero o uno, muchas, de cero a muchas, y de una a muchas. Por ejemplo, una persona puede tener varios carros, pero un carro no puede tener varios dueños. El diagrama de objetos, por su parte, muestra instancias de las clases en un momento dado."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Tipos de relación en el diagrama de clases",
+      "columnas": ["Relación", "Cómo se dibuja", "Significado"],
+      "filas": [
+        ["Asociación bidireccional", "Línea continua", "Ambas clases saben que la relación existe"],
+        ["Asociación unidireccional", "Línea con flecha", "Solo una clase conoce la relación"],
+        ["Agregación", "Rombo vacío", "La parte puede sobrevivir sin el todo"],
+        ["Composición", "Rombo lleno", "El ciclo de vida de la parte depende del todo"],
+        ["Herencia", "Flecha con triángulo vacío", "La subclase hereda de la superclase"],
+        ["Tripartita", "Línea punteada a una clase de asociación", "Una asociación entre dos clases crea una instancia de una tercera"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Las asociaciones pueden ser bidireccionales, cuando ambas clases saben que la relación existe, o unidireccionales, cuando solo una la conoce y se dibuja con una flecha.",
+        "La agregación se dibuja con un rombo vacío: la parte puede sobrevivir sin el todo. La composición, con un rombo lleno, es más fuerte: el ciclo de vida de la parte depende del todo. La herencia relaciona una subclase con su superclase. Y la asociación tripartita crea una instancia de una tercera clase a partir de una asociación entre dos."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Diagrama de estados: el ciclo de vida de un objeto (ejemplo: pedido)",
+      "nodos": [
+        {"titulo": "Created", "texto": "estado tras crear el pedido"},
+        {"titulo": "Shipping", "texto": "tras la transición request shipment"},
+        {"titulo": "Delivered", "texto": "tras confirm arrival"},
+        {"titulo": "Closed", "texto": "estado final"}
+      ],
+      "pie": "Desde Created también se puede ir a **Cancelled** con cancel order. Cada transición tiene **disparador [guarda] / efecto**; puede volver al mismo estado (recursiva) y los estados pueden ser compuestos.",
+      "narracion": [
+        "El diagrama de estados muestra el comportamiento de un solo objeto: la secuencia de eventos que atraviesa durante su vida. Tiene un estado inicial, estados intermedios y un estado final.",
+        "En el ejemplo del pedido, pasa de created a shipping con request shipment, luego a delivered con confirm arrival, y termina en closed. Desde created también puede ir a cancelled con cancel order.",
+        "Las transiciones se dibujan con flechas y pueden tener un disparador, una guarda y un efecto. Una transición puede volver al mismo estado, y los estados compuestos incluyen diagramas dentro de un estado."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Componentes e implementación",
+      "a": {"tag": "Diagrama de componentes", "titulo": "Las partes del software", "items": ["Mayor abstracción que una clase: un componente se implementa con una o más clases", "**Interfaces requeridas** (conector de ensamble)", "Componentes con **puertos**"]},
+      "b": {"tag": "Diagrama de implementación", "color": "verde", "titulo": "Dónde corre cada parte", "items": ["La configuración en tiempo de ejecución", "**Nodos físicos** y asociaciones de comunicación", "Qué instancias de componentes se ejecutan en cada nodo"]},
+      "narracion": [
+        "El diagrama de componentes muestra todas las partes que integran el software. Tiene un nivel de abstracción más alto que el de clases, porque un componente se implementa con una o más clases. Incluye interfaces requeridas, con conectores de ensamble, y componentes con puertos.",
+        "El diagrama de implementación modela la configuración en tiempo de ejecución, con nodos físicos y las asociaciones de comunicación entre ellos. Es importante especificar qué instancias de componentes se ejecutan en cada nodo."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Diagrama de secuencia: los mensajes",
+      "columnas": ["Mensaje", "Qué es"],
+      "filas": [
+        ["Síncrono", "El emisor envía el mensaje y espera uno de retorno"],
+        ["Asíncrono", "El emisor envía y continúa de inmediato con el siguiente"],
+        ["Retorno", "La respuesta esperada tras una llamada síncrona"],
+        ["Reflexivo", "Un objeto se envía un mensaje a sí mismo"],
+        ["Perdido / encontrado", "Se desconoce el destino / se desconoce el origen (poco comunes)"]
+      ],
+      "nota": "Participan **actores** y **líneas de vida**. El diagrama de **colaboración** muestra los mismos mensajes como enlaces entre objetos.",
+      "revelar_filas": true,
+      "narracion": [
+        "El diagrama de secuencia modela la interacción entre objetos, en el orden en que ocurre. Participan actores, que son roles de usuarios u otros sistemas, y líneas de vida, que representan a cada participante.",
+        "Un mensaje síncrono espera un mensaje de retorno, y uno asíncrono continúa de inmediato. El retorno es la respuesta esperada. El mensaje reflexivo es cuando un objeto se escribe a sí mismo. Los perdidos y encontrados son poco comunes. Y el diagrama de colaboración muestra los mismos mensajes, pero como enlaces entre objetos."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un diagrama muestra Pedido y LíneaDePedido: si se elimina el pedido, sus líneas dejan de existir. ¿Qué relación UML corresponde?",
+      "opciones": ["Composición (rombo lleno)", "Agregación (rombo vacío)", "Asociación unidireccional", "Herencia"],
+      "correcta": "a",
+      "explicacion": "El ciclo de vida de la parte depende del todo: composición, rombo lleno.",
+      "explicacion_voz": "Como la línea de pedido deja de existir con el pedido, su ciclo de vida depende del todo. Eso es composición, con rombo lleno. En la agregación, la parte sobrevive."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una persona puede tener varios carros, pero cada carro tiene un solo dueño. ¿Qué multiplicidad corresponde?",
+      "opciones": ["Persona 0..* · Carro 0..*", "Persona 1 · Carro 1", "Persona 1 · Carro 0..*", "Persona 0..1 · Carro 1..*"],
+      "opciones_voz": "a: persona cero a muchas, carro cero a muchas. b: persona uno, carro uno. c: persona uno, carro cero a muchas. d: persona cero o uno, carro uno a muchas.",
+      "correcta": "c",
+      "explicacion": "Cada carro se relaciona con una persona (1); cada persona, con cero o muchos carros (0..*).",
+      "explicacion_voz": "Cada carro se relaciona con exactamente una persona, y cada persona se relaciona con cero o muchos carros."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se quiere mostrar, en orden, cómo viaja el mensaje de inicio de sesión entre el usuario, la app y el servidor, con la respuesta esperada. ¿Qué diagrama usa?",
+      "opciones": ["De clases", "De estados", "De componentes", "De secuencia"],
+      "correcta": "d",
+      "explicacion": "Mensajes entre participantes en el tiempo, con retorno: diagrama de secuencia.",
+      "explicacion_voz": "Los mensajes entre participantes a lo largo del tiempo, con su retorno, se modelan con un diagrama de secuencia."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Un hospital modela su módulo de citas: el paciente solicita una cita, la recepcionista la confirma y el sistema notifica. Una cita puede estar Solicitada, Confirmada, Atendida o Cancelada. Un paciente tiene muchas citas. ==Indique qué diagramas UML usaría y qué mostraría cada uno.==",
+      "narracion_enunciado": "Caso aplicado. Un hospital modela su módulo de citas. El paciente solicita una cita, la recepcionista la confirma, y el sistema notifica. Una cita puede estar solicitada, confirmada, atendida o cancelada. Un paciente tiene muchas citas. Indica qué diagramas U M L usarías y qué mostraría cada uno.",
+      "solucion": [
+        "**Casos de uso:** actores Paciente y Recepcionista; casos «Solicitar cita» y «Confirmar cita»",
+        "**Clases:** Paciente 1 — 0..* Cita, con atributos y métodos de cada clase",
+        "**Estados** de Cita: Solicitada → Confirmada → Atendida, o Cancelada",
+        "**Secuencia:** Paciente → App → Servidor → Recepcionista, con mensajes síncronos y retorno",
+        "**Implementación:** nodos servidor y celular, con los componentes que corren en cada uno"
+      ],
+      "narracion_solucion": "Propuesta. Un diagrama de casos de uso, con los actores paciente y recepcionista, y los casos solicitar cita y confirmar cita. Un diagrama de clases, con paciente uno y cita cero a muchas, con atributos y métodos. Un diagrama de estados de la cita: solicitada, confirmada, atendida, o cancelada. Un diagrama de secuencia, con los mensajes síncronos y su retorno entre paciente, aplicación, servidor y recepcionista. Y un diagrama de implementación, con los nodos servidor y celular, y los componentes que corren en cada uno."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**UML:** lenguaje gráfico para visualizar, construir y documentar sistemas",
+        "**Casos de uso:** actores y casos (frase verbal) · **clases:** nombre, atributos, métodos, multiplicidad",
+        "**Agregación** = rombo vacío (la parte sobrevive) · **composición** = rombo lleno (depende del todo)",
+        "**Estados:** un objeto y sus transiciones · **componentes / implementación:** partes y nodos físicos",
+        "**Secuencia:** mensajes en el tiempo (síncrono espera retorno) · **colaboración:** enlaces"
+      ],
+      "narracion": ["Para llevar al examen: U M L es un lenguaje gráfico para visualizar, construir y documentar sistemas. El caso de uso tiene actores y casos con frase verbal, y el diagrama de clases tiene nombre, atributos, métodos y multiplicidad. La agregación es un rombo vacío, y la composición un rombo lleno. El diagrama de estados sigue a un objeto; los de componentes e implementación muestran partes y nodos físicos. Y el de secuencia muestra mensajes en el tiempo, donde el síncrono espera retorno, y el de colaboración los muestra como enlaces. ¡Éxito en tu privado!"]
+    }
+  ]
+}

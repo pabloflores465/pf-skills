@@ -1,0 +1,229 @@
+{
+ "curso": "Análisis, Diseño y Fabricación de Sistemas",
+ "tema": "Patrones de arquitectura: capas, tuberías y filtros, cliente-servidor y MVC",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+   "titulo": "Patrones de ==arquitectura==",
+   "subtitulo": "Capas · tuberías y filtros · cliente-servidor · MVC · 3 preguntas y un caso aplicado",
+   "narracion": [
+    "Repaso de análisis, diseño y fabricación de sistemas. Tema: patrones de arquitectura. Veremos capas, tuberías y filtros, cliente servidor y M V C, además de maestro esclavo y orientada a servicios. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Patrón de arquitectura frente a patrón de diseño",
+   "items": [
+    "Un **patrón de arquitectura** organiza la **estructura global** del sistema",
+    "Define **componentes** y la forma en que **se comunican**",
+    "Un patrón de diseño GoF resuelve un problema **local** de clases y objetos",
+    "Elegirlo bien facilita **mantenimiento, escalabilidad y pruebas**"
+   ],
+   "pie": "Los patrones del programa: capas, tuberías y filtros, cliente-servidor, MVC, maestro-esclavo y orientada a servicios.",
+   "narracion": [
+    "Un patrón de arquitectura organiza la estructura global del sistema. Define sus componentes y cómo se comunican. En cambio, un patrón de diseño, como los de la pandilla de los cuatro, resuelve un problema local entre clases y objetos.",
+    "Elegir bien la arquitectura facilita el mantenimiento, la escalabilidad y las pruebas."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Arquitectura en capas",
+   "nodos": [
+    {
+     "titulo": "Presentación",
+     "texto": "interfaz con el usuario"
+    },
+    {
+     "titulo": "Negocio",
+     "texto": "reglas y lógica del dominio"
+    },
+    {
+     "titulo": "Datos",
+     "texto": "acceso y almacenamiento"
+    }
+   ],
+   "pie": "Cada capa es un **nivel de abstracción**: se entiende **sin las otras**, minimiza dependencias y estandariza servicios. Contra: separar mal las capas.",
+   "narracion": [
+    "En la arquitectura en capas, cada capa es un nivel de abstracción. Una capa solo usa los servicios de la capa inferior. El ejemplo clásico: presentación, negocio y datos.",
+    "Sus ventajas: cada capa se entiende sin las otras, se minimizan las dependencias y se estandarizan los servicios. El riesgo es separar mal las capas, mezclando responsabilidades."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Tuberías y filtros",
+   "nodos": [
+    {
+     "titulo": "Datos de entrada",
+     "texto": "fuente"
+    },
+    {
+     "titulo": "Filtro 1",
+     "texto": "transforma"
+    },
+    {
+     "titulo": "Filtro 2",
+     "texto": "transforma"
+    },
+    {
+     "titulo": "Salida",
+     "texto": "resultado final"
+    }
+   ],
+   "pie": "**Filtros** = componentes que transforman; **tuberías** = conexiones por donde viajan los datos. Ej.: compiladores, pipelines **E T L**, comandos Unix con `|`.",
+   "narracion": [
+    "En tuberías y filtros, los datos fluyen y se transforman sucesivamente. Los filtros son los componentes que transforman los datos, y las tuberías son las conexiones por donde viajan.",
+    "Es fácil detectar errores y dar mantenimiento, porque cada filtro hace una sola cosa. Ejemplos: compiladores, pipelines E T L y los comandos de Unix encadenados con la barra vertical."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cliente-servidor",
+   "nodos": [
+    {
+     "titulo": "Cliente",
+     "texto": "solicita un servicio"
+    },
+    {
+     "titulo": "Protocolo",
+     "texto": "reglas de comunicación definidas"
+    },
+    {
+     "titulo": "Servidor",
+     "texto": "provee el servicio"
+    }
+   ],
+   "pie": "Es la base de **Internet**. Evoluciona a arquitecturas de **N capas**.",
+   "narracion": [
+    "En cliente servidor hay un protocolo de comunicación definido. El servidor provee los servicios y el cliente los solicita. Es la base de Internet, y evoluciona hacia arquitecturas de N capas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "MVC: Modelo, Vista, Controlador",
+   "columnas": [
+    "Componente",
+    "Responsabilidad"
+   ],
+   "filas": [
+    [
+     "Modelo",
+     "Datos y reglas del dominio"
+    ],
+    [
+     "Vista",
+     "Lo que interactúa con el usuario"
+    ],
+    [
+     "Controlador",
+     "Recibe la entrada, decide y une modelo y vista: el cerebro"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Separa **interfaz**, **datos** y **lógica de control** para cambiar una sin afectar a las otras.",
+   "narracion": [
+    "M V C divide la aplicación en tres. El modelo contiene los datos y las reglas del dominio. La vista es lo que interactúa con el usuario. Y el controlador recibe la entrada, decide y une modelo y vista; es el cerebro.",
+    "Así se puede cambiar la interfaz sin tocar los datos ni la lógica."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Maestro-esclavo y orientada a servicios",
+   "a": {
+    "tag": "Maestro-esclavo",
+    "color": "verde",
+    "titulo": "Un maestro reparte el trabajo",
+    "items": [
+     "Los esclavos procesan partes en paralelo",
+     "El maestro **combina** los resultados",
+     "Ej.: réplicas de bases de datos"
+    ]
+   },
+   "b": {
+    "tag": "Orientada a servicios",
+    "titulo": "Servicios independientes",
+    "items": [
+     "Servicios reutilizables con interfaz definida",
+     "Se comunican por la red",
+     "Se amplía en Arquitectura de sistemas"
+    ]
+   },
+   "narracion": [
+    "En maestro esclavo, un maestro reparte el trabajo a varios esclavos y combina los resultados. Un ejemplo son las réplicas de bases de datos.",
+    "En la arquitectura orientada a servicios, el sistema se compone de servicios independientes y reutilizables, con interfaz definida, que se comunican por la red."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un compilador los datos pasan por análisis léxico, sintáctico y generación de código, cada etapa transformando la salida de la anterior. ¿Qué patrón es?",
+   "opciones": [
+    "Capas",
+    "Tuberías y filtros",
+    "Cliente-servidor",
+    "M V C"
+   ],
+   "opciones_voz": [
+    "Capas",
+    "Tuberías y filtros",
+    "Cliente servidor",
+    "M V C"
+   ],
+   "correcta": "b",
+   "explicacion": "Transformaciones sucesivas de un flujo de datos: tuberías y filtros.",
+   "explicacion_voz": "Transformaciones sucesivas de un flujo de datos son el patrón de tuberías y filtros."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En MVC, ¿qué componente recibe la entrada del usuario y une el modelo con la vista?",
+   "opciones": [
+    "Vista",
+    "Modelo",
+    "Servidor",
+    "Controlador"
+   ],
+   "correcta": "d",
+   "explicacion": "El controlador recibe la entrada, decide y une modelo y vista.",
+   "explicacion_voz": "El controlador recibe la entrada, decide y une el modelo con la vista."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un sistema se divide en presentación, lógica de negocio y acceso a datos, cada nivel usando solo al inferior. ¿Qué patrón es?",
+   "opciones": [
+    "Maestro-esclavo",
+    "Tuberías y filtros",
+    "Capas",
+    "Observador"
+   ],
+   "correcta": "c",
+   "explicacion": "Niveles de abstracción apilados: arquitectura en capas.",
+   "explicacion_voz": "Niveles de abstracción apilados es la arquitectura en capas."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una universidad construye un portal de matrícula: (1) navegador que pide páginas a un servidor central, (2) separar pantallas, reglas de matrícula y base de datos en tres niveles, (3) pantallas web que no deben alterar los datos directamente, (4) procesar cada noche el reporte de notas con pasos encadenados de limpieza y conversión. ==Asigne el patrón a cada necesidad.==",
+   "narracion_enunciado": "Caso aplicado. Una universidad construye un portal de matrícula. Uno: un navegador que pide páginas a un servidor central. Dos: separar pantallas, reglas de matrícula y base de datos en tres niveles. Tres: las pantallas web no deben alterar los datos directamente. Cuatro: procesar cada noche el reporte de notas con pasos encadenados de limpieza y conversión. Asigna el patrón a cada necesidad.",
+   "solucion": [
+    "(1) **Cliente-servidor**: el navegador solicita, el servidor provee",
+    "(2) **Capas**: presentación, negocio y datos",
+    "(3) **M V C**: el controlador media entre vista y modelo",
+    "(4) **Tuberías y filtros**: limpieza y conversión encadenadas, como un E T L",
+    "Una arquitectura real **combina** varios patrones"
+   ],
+   "narracion_solucion": "Propuesta. El navegador que pide páginas al servidor es cliente servidor. Separar pantallas, reglas y base de datos es arquitectura en capas. Que las pantallas no alteren los datos directamente es M V C, donde el controlador media entre la vista y el modelo. Y el reporte nocturno con pasos encadenados es tuberías y filtros, como un E T L. Una arquitectura real combina varios patrones."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Capas:** niveles de abstracción; presentación, negocio, datos",
+    "**Tuberías y filtros:** filtros transforman, tuberías conectan (E T L, compiladores)",
+    "**Cliente-servidor:** el servidor provee, el cliente solicita; base de Internet",
+    "**M V C:** modelo = datos, vista = usuario, controlador = cerebro",
+    "**Maestro-esclavo** y **orientada a servicios** completan el programa"
+   ],
+   "narracion": [
+    "Para llevar al examen. Capas: niveles de abstracción, como presentación, negocio y datos. Tuberías y filtros: los filtros transforman y las tuberías conectan. Cliente servidor: el servidor provee y el cliente solicita. M V C: modelo son los datos, vista es el usuario y controlador es el cerebro. Y maestro esclavo y orientada a servicios completan el programa."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "curso": "Tecnología IP",
+ "tema": "Voz sobre IP (VoIP)",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Tecnología IP",
+   "titulo": "Voz sobre IP (==VoIP==)",
+   "subtitulo": "RTP/UDP · SIP · códecs · QoS · PBX IP",
+   "narracion": [
+    "Repaso de tecnología I P. Tema diez, el último: voz sobre I P, o VoIP. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Principio de VoIP",
+   "nodos": [
+    {
+     "titulo": "Voz",
+     "texto": "Señal analógica del micrófono"
+    },
+    {
+     "titulo": "Códec",
+     "texto": "Digitaliza y comprime"
+    },
+    {
+     "titulo": "Paquetización",
+     "texto": "RTP / UDP / IP"
+    },
+    {
+     "titulo": "Red IP",
+     "texto": "Transporte de paquetes"
+    },
+    {
+     "titulo": "Receptor",
+     "texto": "Buffer, decodifica y reproduce"
+    }
+   ],
+   "pie": "La voz viaja en paquetes RTP sobre UDP; la señalización (SIP) establece la llamada",
+   "narracion": [
+    "El principio de VoIP. La voz es la señal analógica del micrófono. El códec la digitaliza y la comprime. Luego se paquetiza con R T P, U D P e I P. La red I P transporta los paquetes. Y el receptor usa un buffer, decodifica y reproduce. La voz viaja en paquetes R T P sobre U D P; la señalización, con S I P, establece la llamada."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Señalización y transporte de medios",
+   "a": {
+    "tag": "Señalización: SIP y H.323",
+    "color": "verde",
+    "items": [
+     "**SIP** (Session Initiation Protocol): **texto**, tipo HTTP; puerto **5060** (UDP/TCP), **5061** con TLS",
+     "Mensajes: **REGISTER**, **INVITE**, **ACK**, **BYE**",
+     "Respuestas: **100 Trying**, **180 Ringing**, **200 OK**",
+     "**H.323**: suite de la **ITU-T**, más antigua y compleja"
+    ]
+   },
+   "b": {
+    "tag": "Medios: RTP / RTCP",
+    "items": [
+     "**RTP** (Real-time Transport Protocol) lleva la **voz** sobre **UDP**",
+     "Añade **número de secuencia** y **marca de tiempo**",
+     "**RTCP** informa **calidad** (pérdida, jitter)",
+     "Puertos **dinámicos** (p. ej. 10000–20000)"
+    ]
+   },
+   "narracion": [
+    "S I P, Protocolo de Inicio de Sesión, es un protocolo de texto, parecido a H T T P, con puerto cinco mil sesenta, y cinco mil sesenta y uno con T L S. Sus mensajes son REGISTER, INVITE, ACK y BYE. Las respuestas: cien Trying, ciento ochenta Ringing y doscientos O K. H trescientos veintitrés es una suite de la I T U T, más antigua y compleja.",
+    "R T P lleva la voz sobre U D P. Añade número de secuencia y marca de tiempo. R T C P informa la calidad, con pérdida y jitter. Y usa puertos dinámicos, por ejemplo de diez mil a veinte mil."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Llamada SIP básica",
+   "pasos": [
+    {
+     "titulo": "1. REGISTER",
+     "texto": "El teléfono se registra en el servidor/PBX"
+    },
+    {
+     "titulo": "2. INVITE → 180 Ringing → 200 OK",
+     "texto": "Llamante invita; el destino suena y contesta"
+    },
+    {
+     "titulo": "3. ACK",
+     "texto": "Confirma; se abre el flujo RTP en ambos sentidos"
+    },
+    {
+     "titulo": "4. Conversación (RTP)",
+     "texto": "Paquetes de voz cada 20 ms"
+    },
+    {
+     "titulo": "5. BYE → 200 OK",
+     "texto": "Cualquiera termina la llamada"
+    }
+   ],
+   "narracion": [
+    "Una llamada S I P básica. Uno: R E G I S T E R; el teléfono se registra en el servidor o P B X. Dos: I N V I T E; el llamante invita, el destino suena, con ciento ochenta Ringing, y contesta, con doscientos O K. Tres: A C K, que confirma, y se abre el flujo R T P en ambos sentidos. Cuatro: la conversación, con paquetes de voz cada veinte milisegundos. Y cinco: B Y E, con doscientos O K, y cualquiera termina la llamada."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Códecs de voz",
+   "columnas": [
+    "Códec",
+    "Velocidad",
+    "Calidad",
+    "Payload cada 20 ms"
+   ],
+   "filas": [
+    [
+     "**G.711** (PCM, µ-law/A-law)",
+     "**64 kbps**",
+     "Alta (calidad telefónica)",
+     "**160 bytes**"
+    ],
+    [
+     "**G.729**",
+     "**8 kbps**",
+     "Buena, con compresión",
+     "**20 bytes**"
+    ],
+    [
+     "**G.722**",
+     "64 kbps",
+     "Banda ancha (HD voice)",
+     "160 bytes"
+    ],
+    [
+     "**Opus**",
+     "6–510 kbps (variable)",
+     "Muy alta, adaptable",
+     "Variable"
+    ]
+   ],
+   "nota": "G.711 = 8 000 muestras/s × 8 bits = 64 kbps (PCM)",
+   "narracion": [
+    "G punto setecientos once, P C M con ley mu o ley A: sesenta y cuatro kilobits, calidad alta, calidad telefónica, con ciento sesenta bytes cada veinte milisegundos. G punto setecientos veintinueve: ocho kilobits, buena calidad con compresión, con veinte bytes. G punto setecientos veintidós: sesenta y cuatro kilobits, banda ancha, voz H D. Y Opus: de seis a quinientos diez kilobits, variable, muy alta calidad y adaptable. G setecientos once es ocho mil muestras por segundo por ocho bits: sesenta y cuatro kilobits."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ancho de banda por llamada",
+   "formulas": [
+    {
+     "nombre": "Paquetes por segundo",
+     "expr": "pps = 1 000 ms ÷ intervalo de paquetización",
+     "nota": "20 ms → 50 paquetes por segundo"
+    },
+    {
+     "nombre": "Tamaño por paquete",
+     "expr": "payload + 12 (RTP) + 8 (UDP) + 20 (IP) = payload + 40 bytes",
+     "nota": "Ethernet suma 18 bytes más"
+    },
+    {
+     "nombre": "Ancho de banda (capa IP)",
+     "expr": "G.711: 200 B × 8 × 50 = 80 kbps · G.729: 60 B × 8 × 50 = 24 kbps"
+    }
+   ],
+   "narracion": [
+    "Los paquetes por segundo son mil milisegundos entre el intervalo de paquetización: con veinte milisegundos, cincuenta paquetes por segundo. El tamaño por paquete es el payload más doce de R T P, ocho de U D P y veinte de I P: payload más cuarenta bytes; Ethernet suma dieciocho más. Y el ancho de banda en la capa I P: con G setecientos once, doscientos bytes por ocho por cincuenta, ochenta kilobits; con G setecientos veintinueve, sesenta bytes por ocho por cincuenta, veinticuatro kilobits."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "QoS para voz y PBX IP",
+   "columnas": [
+    "Parámetro",
+    "Objetivo recomendado"
+   ],
+   "filas": [
+    [
+     "**Latencia (un sentido)**",
+     "**< 150 ms** (ITU-T G.114)"
+    ],
+    [
+     "**Jitter**",
+     "**< 30 ms** (se compensa con un *jitter buffer*)"
+    ],
+    [
+     "**Pérdida de paquetes**",
+     "**< 1 %**"
+    ],
+    [
+     "**Calidad percibida (MOS)**",
+     "**4,0 – 4,5** buena (escala de 1 a 5)"
+    ],
+    [
+     "**PBX IP**",
+     "**Asterisk / FreePBX**: centralita por software; extensiones, troncales SIP, IVR, colas"
+    ]
+   ],
+   "nota": "Se marca la voz con DSCP EF (46) y se prioriza en la red (QoS)",
+   "narracion": [
+    "Para la calidad de servicio de voz: latencia en un sentido menor de ciento cincuenta milisegundos, según la I T U T G punto ciento catorce. Jitter menor de treinta milisegundos, que se compensa con un jitter buffer. Pérdida de paquetes menor del uno por ciento. Calidad percibida, M O S, de cuatro a cuatro coma cinco, en una escala de uno a cinco. Y la P B X I P, como Asterisk o FreePBX, es una centralita por software, con extensiones, troncales S I P, I V R y colas. Se marca la voz con D S C P E F, cuarenta y seis, y se prioriza en la red."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué protocolo se usa para señalización (establecer y terminar llamadas) en VoIP?",
+   "opciones": [
+    "SIP",
+    "RTP",
+    "DNS",
+    "ICMP"
+   ],
+   "correcta": "a",
+   "explicacion": "SIP (INVITE, BYE…) establece y termina las sesiones; RTP lleva la voz.",
+   "explicacion_voz": "S I P establece y termina las sesiones; R T P lleva la voz."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El códec G.711 genera una velocidad de:",
+   "opciones": [
+    "8 kbps",
+    "16 kbps",
+    "32 kbps",
+    "64 kbps"
+   ],
+   "correcta": "d",
+   "explicacion": "8 000 muestras/s × 8 bits = 64 kbps.",
+   "explicacion_voz": "Ocho mil muestras por segundo por ocho bits son sesenta y cuatro kilobits."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La latencia máxima recomendada en un sentido para voz es:",
+   "opciones": [
+    "50 ms",
+    "150 ms",
+    "500 ms",
+    "1 s"
+   ],
+   "correcta": "b",
+   "explicacion": "ITU-T G.114: menos de 150 ms en un sentido.",
+   "explicacion_voz": "I T U T G punto ciento catorce: menos de ciento cincuenta milisegundos en un sentido."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una oficina tendrá 10 llamadas simultáneas con paquetización de 20 ms. (1) ¿Cuántos bytes mide un paquete G.711 en la capa IP? (2) ¿Ancho de banda por llamada? (3) ¿Total de 10 llamadas con G.711 y con G.729 (60 B por paquete)? (4) ¿Qué protocolos establecen la llamada y transportan la voz? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una oficina tendrá diez llamadas simultáneas con paquetización de veinte milisegundos. Uno: cuántos bytes mide un paquete G setecientos once en la capa I P. Dos: ancho de banda por llamada. Tres: total de diez llamadas con G setecientos once y con G setecientos veintinueve, de sesenta bytes por paquete. Cuatro: qué protocolos establecen la llamada y transportan la voz. Resuelve.",
+   "solucion": [
+    "(1) **160 + 40 = 200 bytes** por paquete (RTP 12 + UDP 8 + IP 20)",
+    "(2) **200 × 8 × 50 pps = 80 kbps** por llamada",
+    "(3) **G.711: 10 × 80 = 800 kbps** · **G.729: 10 × (60 × 8 × 50 = 24 kbps) = 240 kbps**",
+    "(4) **SIP** (INVITE, 200 OK, ACK, BYE) establece; **RTP sobre UDP** transporta la voz"
+   ],
+   "narracion_solucion": "Propuesta. Uno: ciento sesenta más cuarenta, doscientos bytes por paquete, con doce de R T P, ocho de U D P y veinte de I P. Dos: doscientos por ocho por cincuenta paquetes por segundo, ochenta kilobits por llamada. Tres: con G setecientos once, diez por ochenta, ochocientos kilobits; con G setecientos veintinueve, veinticuatro kilobits por llamada, doscientos cuarenta kilobits en total. Y cuatro: S I P establece la llamada, con INVITE, doscientos O K, ACK y BYE; y R T P sobre U D P transporta la voz."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**VoIP:** voz digitalizada → paquetes **RTP/UDP/IP**; señalización **SIP** (5060) o H.323",
+    "**G.711 = 64 kbps** (160 B/20 ms) · **G.729 = 8 kbps** (20 B/20 ms)",
+    "**Paquete** = payload + **40 B** (RTP+UDP+IP) · G.711 ≈ **80 kbps** por llamada",
+    "**QoS:** latencia **< 150 ms**, jitter **< 30 ms**, pérdida **< 1 %** · **PBX IP:** Asterisk/FreePBX"
+   ],
+   "narracion": [
+    "Para llevar al examen. VoIP digitaliza la voz y la envía en paquetes R T P, U D P e I P, con señalización S I P, puerto cinco mil sesenta, o H trescientos veintitrés. G setecientos once son sesenta y cuatro kilobits, y G setecientos veintinueve, ocho. Un paquete es el payload más cuarenta bytes; G setecientos once usa unos ochenta kilobits por llamada. Y la calidad de servicio pide latencia menor de ciento cincuenta milisegundos, jitter menor de treinta y pérdida menor del uno por ciento. La P B X I P puede ser Asterisk o FreePBX."
+   ]
+  }
+ ]
+}

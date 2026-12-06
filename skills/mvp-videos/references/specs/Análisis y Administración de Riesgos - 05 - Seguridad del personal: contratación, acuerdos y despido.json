@@ -1,0 +1,197 @@
+{
+ "curso": "Análisis y Administración de Riesgos",
+ "tema": "Seguridad del personal: contratación, acuerdos y despido",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Riesgos · Tema 5",
+   "titulo": "Seguridad del personal",
+   "subtitulo": "Contratación, acuerdos laborales y despido",
+   "narracion": [
+    "En este video vemos cómo la seguridad del personal reduce riesgos al contratar, al firmar acuerdos y al despedir a alguien."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Por qué importa",
+   "items": [
+    "En Guatemala hay **delincuencia y lavado de dinero**",
+    "Un chequeo de personal puede parecer normal, pero **reduce el riesgo**",
+    "Los **estándares internacionales** son un must",
+    "Incluso países de primer mundo a veces **no los aplican**",
+    "Un puesto de riesgos exige **más verificación**"
+   ],
+   "narracion": [
+    "La seguridad del personal importa porque en Guatemala hay delincuencia y lavado de dinero. Un chequeo de personal puede parecer normal, pero reduce el riesgo. Los estándares internacionales son un must, aunque incluso países de primer mundo a veces no los aplican, y un puesto de riesgos exige más verificación."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Verificaciones al contratar",
+   "columnas": [
+    "Verificación",
+    "Qué se revisa"
+   ],
+   "filas": [
+    [
+     "Referencias",
+     "Profesionales, laborales y personales"
+    ],
+    [
+     "Datos",
+     "CV, empleos pasados, DPI de la persona"
+    ],
+    [
+     "Otros registros",
+     "Banco, militares, servicio civil"
+    ],
+    [
+     "Pruebas",
+     "Drogas, polígrafo, psicométricas"
+    ]
+   ],
+   "nota": "Para un puesto de riesgos, los últimos trabajos deben tener relación con riesgos",
+   "narracion": [
+    "Al contratar se verifican referencias profesionales, laborales y personales. Se verifican los datos: el currículum, los empleos pasados y que el D P I pertenezca a la persona. También otros registros, como bancarios, militares o de servicio civil, y pruebas de drogas, polígrafo y psicométricas. Para un puesto de riesgos, los últimos trabajos deben tener relación con riesgos."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Acuerdos de trabajo",
+   "a": {
+    "tag": "Cuándo se firman",
+    "color": "verde",
+    "items": [
+     "Al **unirse** a la empresa",
+     "Al ser **promovido** a un puesto más sensible",
+     "Incluyen **NDA**",
+     "Detallan **consecuencias**"
+    ]
+   },
+   "b": {
+    "tag": "Qué especifican",
+    "color": "rojo",
+    "items": [
+     "Lo que **tú debes dar**",
+     "Lo que **la empresa te dará**: prestaciones",
+     "**NDA**: no irse a la competencia ni dentro de un radio",
+     "Posibilidad de cambiar de trabajo"
+    ]
+   },
+   "narracion": [
+    "Los acuerdos se firman al unirse a la empresa y cuando se promueve a un puesto más sensible. Incluyen el N D A y detallan las consecuencias.",
+    "Especifican lo que tú debes dar y lo que la empresa te dará, como prestaciones. El N D A puede prohibir irse a la competencia, incluso dentro de cierto radio."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Despido seguro",
+   "pasos": [
+    {
+     "titulo": "Entrevista de salida",
+     "texto": ""
+    },
+    {
+     "titulo": "Devolver llaves, badges y material",
+     "texto": ""
+    },
+    {
+     "titulo": "Seguridad lo acompaña a la salida",
+     "texto": ""
+    },
+    {
+     "titulo": "Cambiar contraseñas y quitar accesos",
+     "texto": ""
+    },
+    {
+     "titulo": "Notificar a los compañeros",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "En un despido seguro se hace una entrevista de salida, crucial para saber lo que aqueja al empleado. Devuelve llaves, badges, permisos de parqueo y todo el material. Alguien de seguridad lo acompaña para salir del perímetro. Se cambian contraseñas y se quitan los accesos a sistemas, correos y archivos por completo. Y se notifica a los compañeros quién ya no es colaborador y quién es nuevo."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Descripción de puesto",
+   "items": [
+    "Quita la **ambigüedad** y confusión de requisitos",
+    "Define **tecnologías**, tiempo y experiencia requerida",
+    "Incluye **bases legales**: qué acciones aplican si el trabajo está mal",
+    "Indica penalidades por **trabajo negligente**",
+    "Son guías: **evitan riesgos**"
+   ],
+   "narracion": [
+    "Una buena descripción de puesto quita la ambigüedad: define tecnologías, tiempo y experiencia requerida. Incluye bases legales, es decir, a qué acciones está sujeto el empleado si el trabajo está mal, y las penalidades por trabajo negligente. Son guías porque con ellas evitamos riesgos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál de estos NO es parte de un despido seguro?",
+   "opciones": [
+    "Devolver llaves y badges",
+    "Quitar accesos a sistemas",
+    "Dejarle sus contraseñas activas unos días",
+    "Acompañarlo fuera del perímetro"
+   ],
+   "correcta": "c",
+   "explicacion": "Las contraseñas deben deshabilitarse de inmediato.",
+   "explicacion_voz": "Las contraseñas deben deshabilitarse de inmediato."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un acuerdo que impide al empleado irse con la competencia es un:",
+   "opciones": [
+    "SLA",
+    "NDA",
+    "DPI",
+    "Baseline"
+   ],
+   "correcta": "b",
+   "explicacion": "El N D A, acuerdo de confidencialidad, puede limitar competir o irse a la competencia.",
+   "explicacion_voz": "El N D A, acuerdo de confidencialidad, puede limitar competir o irse a la competencia."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una descripción de puesto bien hecha sirve principalmente para:",
+   "opciones": [
+    "Eliminar la ambigüedad y los riesgos de requisitos",
+    "Aumentar el salario",
+    "Reemplazar la entrevista",
+    "Evitar el NDA"
+   ],
+   "correcta": "a",
+   "explicacion": "Quita la ambigüedad y confusión de los requisitos.",
+   "explicacion_voz": "Quita la ambigüedad y confusión de los requisitos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un administrador de sistemas es despedido por la tarde. Al día siguiente se detecta que aún entra a los servidores con su usuario, y se descubre que se llevó su laptop corporativa y un badge. Se había ido a trabajar con la competencia. ¿Qué falló y qué se debió hacer?",
+   "narracion_enunciado": "Un administrador de sistemas es despedido por la tarde. Al día siguiente se detecta que aún entra a los servidores con su usuario, y se descubre que se llevó su laptop corporativa y un badge. Además, se fue a trabajar con la competencia. ¿Qué falló y qué se debió hacer?",
+   "solucion": [
+    "Falló: **accesos sin revocar** el mismo día",
+    "Falló: no se recuperaron **laptop ni badge**",
+    "Debió: **deshabilitar usuario y contraseñas** al notificar",
+    "Debió: **devolver material** y escolta de seguridad",
+    "Debió: **NDA** firmado y entrevista de salida"
+   ],
+   "narracion_solucion": [
+    "Falló que los accesos no se revocaron el mismo día, y que no se recuperaron la laptop ni el badge. Se debió deshabilitar usuario y contraseñas al notificar, devolver el material con escolta de seguridad, y contar con un N D A firmado y una entrevista de salida."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Contratación**: referencias, datos, registros, pruebas",
+    "**Acuerdos** y **NDA** al ingresar y al ser promovido",
+    "**Despido**: devolver todo, quitar accesos, escolta",
+    "**Descripción de puesto** sin ambigüedad",
+    "Todo esto **evita riesgos**"
+   ],
+   "narracion": [
+    "Para llevar al examen: al contratar se verifican referencias, datos, registros y pruebas. Los acuerdos y el N D A se firman al ingresar y al ser promovido. En el despido se devuelve todo, se quitan accesos y se escolta a la persona. Y la descripción de puesto sin ambigüedad evita riesgos."
+   ]
+  }
+ ]
+}

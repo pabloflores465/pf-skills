@@ -1,0 +1,1387 @@
+{
+ "_parte": "seguridad-red",
+ "vlsm": {
+  "titulo": "Plan VLSM de la sede central + bodega (10.30.0.0/22)",
+  "base": "10.30.0.0/22",
+  "gateway": "primera",
+  "descripcion": "Cada subred toma el bloque más pequeño que alcanza sus hosts; la primera IP útil es la SVI del núcleo. Usa solo `10.30.0.0/24`: el resto del /22 (`10.30.1.0`–`10.30.3.255`) queda libre para crecer (otra bodega o la VLAN de vendedores por VPN).",
+  "subredes": [
+   {
+    "nombre": "Ventas y precios (oficinas)",
+    "zona": "Sede central",
+    "hosts": 120,
+    "vlan": 10
+   },
+   {
+    "nombre": "Bodega: handheld Wi-Fi y andenes",
+    "zona": "Bodega",
+    "hosts": 60,
+    "vlan": 20
+   },
+   {
+    "nombre": "Facturación y cobros",
+    "zona": "Sede central",
+    "hosts": 25,
+    "vlan": 30
+   },
+   {
+    "nombre": "Servidores (monolito, servicios nuevos, BD)",
+    "zona": "Centro de datos",
+    "hosts": 12,
+    "vlan": 40
+   },
+   {
+    "nombre": "Gestión de red",
+    "zona": "Centro de datos",
+    "hosts": 6,
+    "vlan": 50
+   },
+   {
+    "nombre": "Enlace P2P router–firewall",
+    "zona": "Borde",
+    "hosts": 2
+   }
+  ]
+ },
+ "acl": {
+  "tipo": "tabla",
+  "titulo": "Reglas entre zonas (ACL en el switch núcleo)",
+  "descripcion": "Se evalúan de arriba abajo; la última es el «denegar todo» implícito escrito explícitamente para que quede en el log.",
+  "columnas": [
+   "#",
+   "Origen",
+   "Destino",
+   "Puerto",
+   "Acción",
+   "Por qué"
+  ],
+  "filas": [
+   [
+    "10",
+    "VLAN 20 Bodega `10.30.0.128/26`",
+    "Host relevo `10.30.0.227`",
+    "TCP 443",
+    "[[permitir]]",
+    "Los handheld solo reportan despachos a la API"
+   ],
+   [
+    "20",
+    "VLAN 20 Bodega",
+    "Cualquier otra red",
+    "*",
+    "[[denegar]]",
+    "Un lector robado no alcanza oficinas, monolito ni BD"
+   ],
+   [
+    "30",
+    "VLAN 10 Ventas · VLAN 30 Facturación",
+    "Host relevo `10.30.0.227`",
+    "TCP 443",
+    "[[permitir]]",
+    "SPA de precios, tablero y cola de incidentes"
+   ],
+   [
+    "40",
+    "VLAN 10 · VLAN 30",
+    "Monolito `10.30.0.226`",
+    "TCP 8080",
+    "[[permitir]]",
+    "Los módulos no extraídos siguen en el legado (transición)"
+   ],
+   [
+    "50",
+    "VLAN 40 Servidores `10.30.0.224/28`",
+    "BD legada `10.30.0.228`",
+    "TCP 1521 (supuesto)",
+    "[[permitir]]",
+    "Solo el monolito escribe sus tablas"
+   ],
+   [
+    "60",
+    "Cualquier VLAN ≠ 40",
+    "BD legada · BD `relevo`",
+    "TCP 1521 · 5432",
+    "[[denegar]]",
+    "La BD solo desde la VLAN 40"
+   ],
+   [
+    "70",
+    "VLAN 50 Gestión `10.30.0.240/29`",
+    "Equipos de red",
+    "TCP 22 · UDP 161",
+    "[[permitir]]",
+    "Administración fuera de banda"
+   ],
+   [
+    "80",
+    "VLAN 10 · 20 · 30 · 40",
+    "VLAN 50 Gestión",
+    "TCP 22 · UDP 161",
+    "[[denegar]]",
+    "Nadie administra la red desde un puesto de usuario"
+   ],
+   [
+    "90",
+    "Host relevo",
+    "NAS respaldos `10.30.0.229`",
+    "TCP 22 (rsync)",
+    "[[permitir]]",
+    "Copia de los `.dump` cada 15 min"
+   ],
+   [
+    "100",
+    "Internet",
+    "Cualquier red interna",
+    "*",
+    "[[denegar]]",
+    "Nada interno se publica; acceso remoto solo por VPN (diseñado)"
+   ],
+   [
+    "999",
+    "any",
+    "any",
+    "*",
+    "[[denegar]]",
+    "Denegar todo lo demás (con log)"
+   ]
+  ],
+  "nota": "Wi-Fi de bodega: SSID `relevo-bodega` con **WPA2-Enterprise** (802.1X, RADIUS UDP 1812/1813), un certificado por lector; la VLAN 20 se asigna por RADIUS."
+ },
+ "redes_docker": {
+  "tipo": "tabla",
+  "titulo": "Redes del MVP en Docker · 172.28.10.0/24",
+  "descripcion": "Espacio aparte del plan físico: vive dentro del host Docker. Cuatro /28 (14 hosts cada uno); `internal: true` quita la salida a Internet.",
+  "columnas": [
+   "Red Docker",
+   "Subred",
+   "Gateway",
+   "internal",
+   "Contenedores (IP fija)",
+   "Equivale a"
+  ],
+  "filas": [
+   [
+    "`dmz`",
+    "`172.28.10.0/28`",
+    "`.1`",
+    "no",
+    "nginx `.2`",
+    "borde publicado (9102)"
+   ],
+   [
+    "`app`",
+    "`172.28.10.16/28`",
+    "`.17`",
+    "no",
+    "nginx `.18`, api `.19`",
+    "VLAN 40 · servicios"
+   ],
+   [
+    "`datos`",
+    "`172.28.10.32/28`",
+    "`.33`",
+    "**sí**",
+    "api `.34`, db `.35`",
+    "BD solo desde servidores"
+   ],
+   [
+    "`iot`",
+    "`172.28.10.48/28`",
+    "`.49`",
+    "**sí**",
+    "api `.50`, simulador `.51`, nginx `.52` (para `/sim/`)",
+    "VLAN 20 · bodega"
+   ],
+   [
+    "libre",
+    "`172.28.10.64`–`.255`",
+    "—",
+    "—",
+    "—",
+    "futuros servicios (facturación, fase 3)"
+   ]
+  ]
+ },
+ "enlaces_fisicos": [
+  {
+   "de": "f-inet",
+   "a": "f-rt",
+   "medio": "wan",
+   "puerto_a": "Gi0/0/0"
+  },
+  {
+   "de": "f-rt",
+   "a": "f-fw",
+   "medio": "cobre",
+   "etiqueta": ".249 ↔ .250",
+   "puerto_de": "Gi0/0/1",
+   "puerto_a": "eth1"
+  },
+  {
+   "de": "f-rt",
+   "a": "f-nube",
+   "medio": "vpn",
+   "etiqueta": "IPsec AES-256"
+  },
+  {
+   "de": "f-fw",
+   "a": "f-core",
+   "medio": "fibra",
+   "puerto_de": "eth2",
+   "puerto_a": "Te1/1/1"
+  },
+  {
+   "de": "f-core",
+   "a": "f-srv",
+   "medio": "fibra",
+   "etiqueta": "VLAN 40",
+   "puerto_de": "Te1/1/2",
+   "puerto_a": "eno1"
+  },
+  {
+   "de": "f-core",
+   "a": "f-mono",
+   "medio": "fibra",
+   "etiqueta": "VLAN 40",
+   "puerto_de": "Te1/1/3",
+   "puerto_a": "eno1"
+  },
+  {
+   "de": "f-mono",
+   "a": "f-bdl",
+   "medio": "cobre",
+   "etiqueta": "VLAN 40",
+   "puerto_de": "eno2",
+   "puerto_a": "eno1"
+  },
+  {
+   "de": "f-srv",
+   "a": "f-nas",
+   "medio": "cobre",
+   "etiqueta": "VLAN 40",
+   "puerto_de": "eno2",
+   "puerto_a": "eth0"
+  },
+  {
+   "de": "f-core",
+   "a": "f-swo",
+   "medio": "troncal",
+   "etiqueta": "VLAN 10,30",
+   "puerto_de": "Gi1/0/1",
+   "puerto_a": "Gi1/0/49"
+  },
+  {
+   "de": "f-core",
+   "a": "f-swb",
+   "medio": "troncal",
+   "etiqueta": "VLAN 20,50",
+   "puerto_de": "Gi1/0/2",
+   "puerto_a": "Gi1/0/49"
+  },
+  {
+   "de": "f-swo",
+   "a": "f-pc",
+   "medio": "cobre",
+   "puerto_de": "Gi1/0/5"
+  },
+  {
+   "de": "f-swo",
+   "a": "f-pcf",
+   "medio": "cobre",
+   "puerto_de": "Gi2/0/7"
+  },
+  {
+   "de": "f-swb",
+   "a": "f-ap",
+   "medio": "cobre",
+   "etiqueta": "PoE+",
+   "puerto_de": "Gi1/0/12"
+  },
+  {
+   "de": "f-ap",
+   "a": "f-hh",
+   "medio": "inalambrico",
+   "etiqueta": "WPA2-Ent"
+  }
+ ],
+ "flujos_fisicos": [
+  {
+   "nombre": "Cambio de precio (hilo conductor)",
+   "ruta": [
+    "f-pc",
+    "f-swo",
+    "f-core",
+    "f-srv"
+   ],
+   "protocolo": "HTTPS 443",
+   "descripcion": "el analista crea la lista v8 desde la VLAN 10; la ACL 30 lo permite y el núcleo lo enruta a la VLAN 40."
+  },
+  {
+   "nombre": "Caracterización contra el monolito",
+   "ruta": [
+    "f-srv",
+    "f-core",
+    "f-mono",
+    "f-bdl"
+   ],
+   "protocolo": "HTTP 8080 → SQL",
+   "descripcion": "el adapter del servicio nuevo cotiza los 12 casos en el legado (en el MVP, el mock `monolito-cotizar`)."
+  },
+  {
+   "nombre": "Despacho del andén 2",
+   "ruta": [
+    "f-hh",
+    "f-ap",
+    "f-swb",
+    "f-core",
+    "f-srv"
+   ],
+   "protocolo": "HTTPS 443 sobre Wi-Fi WPA2-Ent",
+   "descripcion": "el lector reporta despachos/min; la ACL 10 solo le deja llegar a `api:443`."
+  },
+  {
+   "nombre": "Respaldo fuera de sitio",
+   "ruta": [
+    "f-srv",
+    "f-core",
+    "f-fw",
+    "f-rt",
+    "f-nube"
+   ],
+   "protocolo": "copia cifrada por IPsec",
+   "descripcion": "la copia diaria sale por el firewall y el túnel (diseñado)."
+  }
+ ],
+ "nodos": [
+  {
+   "id": "nginx",
+   "contenedor": [
+    [
+     "Imagen",
+     "`nginx:1.27-alpine` · sirve `frontend/dist`"
+    ],
+    [
+     "Puerto",
+     "**9102** en tu máquina → `:80`"
+    ],
+    [
+     "Redes",
+     "dmz · app · iot (para `/sim/`)"
+    ],
+    [
+     "Config",
+     "`infra/nginx.conf`: `/api/stream` sin buffer (SSE), cabeceras de seguridad"
+    ]
+   ]
+  },
+  {
+   "id": "api",
+   "contenedor": [
+    [
+     "Imagen",
+     "propia, `python:3.12-slim` (FastAPI + uvicorn, un solo proceso)"
+    ],
+    [
+     "Puerto",
+     "`:8000`, solo interno"
+    ],
+    [
+     "Healthcheck",
+     "`curl -f http://localhost:8000/health` cada 10 s, 3 reintentos"
+    ],
+    [
+     "Redes",
+     "app · datos · iot (el puente entre todas)"
+    ],
+    [
+     "Al arrancar",
+     "aplica las migraciones de `db/`"
+    ]
+   ]
+  },
+  {
+   "id": "compuerta",
+   "simulacion": {
+    "titulo": "Prueba de la demo",
+    "fallas": [
+     {
+      "titulo": "Reversión automática",
+      "etiqueta": "Demo",
+      "diagrama": {
+       "cols": [
+        [
+         "Canary 10 %"
+        ],
+        [
+         "Coincidencia < 99.5 %"
+        ],
+        [
+         "Vuelve a 0 %"
+        ],
+        [
+         "Incidente P2"
+        ]
+       ],
+       "base": "Vuelve a 0 %"
+      },
+      "md": "Con una lista que cambia precios que no debía, la coincidencia cae en la ventana de 60 s: la compuerta **revierte sola** y abre un incidente P2. El tiempo para revertir se mide contra la meta de 5 min."
+     }
+    ]
+   }
+  },
+  {
+   "id": "flujo",
+   "contenedor": [
+    [
+     "Imagen",
+     "`python:3.12-slim`, sin dependencias (contenedor `simulador`)"
+    ],
+    [
+     "Puerto",
+     "`:8090`, solo interno; panel en `/sim/`"
+    ],
+    [
+     "Red",
+     "iot (internal): no sale a Internet ni ve la BD"
+    ],
+    [
+     "Envía a",
+     "`http://api:8000/api` con `SIM_TOKEN`"
+    ]
+   ],
+   "simulacion": {
+    "titulo": "Simulación",
+    "ficha": [
+     [
+      "Flujos",
+      "`flujo-pedidos-vendedores` y `flujo-pedidos-web` (2)"
+     ],
+     [
+      "Plantilla",
+      "`transacciones` del catálogo (llegadas Poisson); no es un equipo físico"
+     ],
+     [
+      "Mide",
+      "pedidos por minuto, λ ≈ 40"
+     ],
+     [
+      "Normal",
+      "20–60 pedidos/min (no abre incidentes)"
+     ],
+     [
+      "Lo usa",
+      "un proceso que cada 10 s convierte esos pedidos en consultas de precio a la fachada"
+     ]
+    ],
+    "diagrama": {
+     "titulo": "Cómo se vuelven consultas de precio",
+     "cols": [
+      [
+       "Vendedores",
+       "Web"
+      ],
+      [
+       "Simulador"
+      ],
+      [
+       "Proceso cada 10 s"
+      ],
+      [
+       "Fachada"
+      ],
+      [
+       "Servicio nuevo",
+       "Sistema actual"
+      ]
+     ],
+     "base": "Proceso cada 10 s"
+    },
+    "fallas": [
+     {
+      "titulo": "Pedidos en hora pico",
+      "etiqueta": "Simulado",
+      "diagrama": {
+       "cols": [
+        [
+         "λ = 60/min"
+        ],
+        [
+         "10 consultas por ciclo"
+        ],
+        [
+         "Compuerta junta 20 más rápido"
+        ]
+       ],
+       "base": "10 consultas por ciclo"
+      },
+      "md": "Se sube el flujo web a 60 pedidos/min para ver que la compuerta decide antes y que el tiempo de respuesta se mantiene **≤ 300 ms**."
+     }
+    ]
+   }
+  },
+  {
+   "id": "andenes",
+   "contenedor": [
+    [
+     "Imagen",
+     "`python:3.12-slim`, sin dependencias (contenedor `simulador`)"
+    ],
+    [
+     "Puerto",
+     "`:8090`, solo interno; panel en `/sim/`"
+    ],
+    [
+     "Red",
+     "iot (internal): no sale a Internet ni ve la BD"
+    ],
+    [
+     "Envía a",
+     "`http://api:8000/api` con `SIM_TOKEN`"
+    ]
+   ],
+   "simulacion": {
+    "titulo": "Simulación",
+    "ficha": [
+     [
+      "Dispositivos",
+      "`anden-despacho-1`, `-2`, `-3` (3 lectores, bodega central)"
+     ],
+     [
+      "Plantilla",
+      "`lector_codigos` del catálogo del simulador (llegadas Poisson)"
+     ],
+     [
+      "Mide",
+      "despachos por minuto, λ ≈ 6"
+     ],
+     [
+      "Normal",
+      "3–9 despachos/min"
+     ],
+     [
+      "Alarma",
+      "menos de 2/min o sin lecturas → incidente **P1**"
+     ],
+     [
+      "Telemetría",
+      "batería, señal (RSSI −67 dBm) y pérdida de paquetes (1 %)"
+     ],
+     [
+      "Enlace",
+      "Wi-Fi WPA2-Enterprise → HTTPS (VLAN 20)"
+     ],
+     [
+      "Lo usa",
+      "KPI «minutos de despacho detenido» y la pantalla en vivo"
+     ]
+    ],
+    "diagrama": {
+     "titulo": "Cómo llega una lectura",
+     "cols": [
+      [
+       "Andén 1",
+       "Andén 2",
+       "Andén 3"
+      ],
+      [
+       "Simulador"
+      ],
+      [
+       "POST /api/lecturas"
+      ],
+      [
+       "Bus de eventos"
+      ],
+      [
+       "Pantalla en vivo"
+      ]
+     ],
+     "base": "Simulador"
+    },
+    "fallas": [
+     {
+      "titulo": "Despacho detenido en andén 2",
+      "etiqueta": "Simulado",
+      "diagrama": {
+       "cols": [
+        [
+         "Desconexión"
+        ],
+        [
+         "2 ciclos sin datos"
+        ],
+        [
+         "Incidente P1"
+        ],
+        [
+         "Falla retirada"
+        ],
+        [
+         "Resuelto"
+        ]
+       ],
+       "base": "Incidente P1"
+      },
+      "md": "En `/sim/` se desconecta `anden-despacho-2`. El simulador abre el incidente **P1 «Despacho detenido en andén 2»** (SLA 2 h), que aparece en vivo; al retirar la falla se cierra solo."
+     }
+    ]
+   }
+  },
+  {
+   "id": "monolito",
+   "contenedor": [
+    [
+     "Imagen",
+     "`python:3.12-slim`, sin dependencias (contenedor `simulador`)"
+    ],
+    [
+     "Puerto",
+     "`:8090`, solo interno; panel en `/sim/`"
+    ],
+    [
+     "Red",
+     "iot (internal): no sale a Internet ni ve la BD"
+    ],
+    [
+     "Envía a",
+     "`http://api:8000/api` con `SIM_TOKEN`"
+    ]
+   ],
+   "simulacion": {
+    "titulo": "Mock",
+    "ficha": [
+     [
+      "Dónde",
+      "`simulador:8090/mock/…`, detrás de `MonolitoAdapter`"
+     ],
+     [
+      "Respuesta normal",
+      "≈ 180 ms"
+     ],
+     [
+      "Error simulado",
+      "502"
+     ]
+    ],
+    "tabla": {
+     "columnas": [
+      "Mock",
+      "Qué devuelve",
+      "Lo usa"
+     ],
+     "filas": [
+      [
+       "`monolito-cotizar`",
+       "el precio que daría el sistema actual para un caso (12 casos: SKU × cliente × cantidad), p. ej. `SKU-ACE-1L|MAY-001|240` → **Q41.40**",
+       "la comparación antes de aprobar y la comparación en sombra"
+      ],
+      [
+       "`monolito-accesos`",
+       "qué módulo lee y escribe cada tabla",
+       "el mapa de dependencias"
+      ],
+      [
+       "`repo-legado-commits`",
+       "cambios y paros de despacho por módulo",
+       "el orden de las fases"
+      ]
+     ]
+    },
+    "diagrama": {
+     "titulo": "Quién lo consulta",
+     "cols": [
+      [
+       "Comparación",
+       "Sombra de la fachada",
+       "Dependencias"
+      ],
+      [
+       "MonolitoAdapter"
+      ],
+      [
+       "Mock del sistema actual"
+      ]
+     ],
+     "base": "MonolitoAdapter"
+    },
+    "fallas": [
+     {
+      "titulo": "Sistema actual lento",
+      "etiqueta": "Mock",
+      "diagrama": {
+       "cols": [
+        [
+         "+800 ms"
+        ],
+        [
+         "Sombra sin respuesta"
+        ],
+        [
+         "Compuerta no avanza"
+        ]
+       ],
+       "base": "Compuerta no avanza"
+      },
+      "md": "Se agrega latencia al mock. Las consultas al servicio nuevo no dependen de él, así que **el despacho sigue**; la compuerta no avanza hasta tener 20 comparaciones válidas."
+     },
+     {
+      "titulo": "Sistema actual con error",
+      "etiqueta": "Mock",
+      "diagrama": {
+       "cols": [
+        [
+         "Error 502"
+        ],
+        [
+         "Adaptador"
+        ],
+        [
+         "Lista no avanza"
+        ]
+       ],
+       "base": "Lista no avanza"
+      },
+      "md": "El adaptador recibe 502: comparar una lista responde error y **la lista no queda lista para aprobar**; no se finge un resultado verde."
+     }
+    ]
+   }
+  },
+  {
+   "id": "db",
+   "contenedor": [
+    [
+     "Imagen",
+     "`postgres:16-alpine` · esquema `relevo`"
+    ],
+    [
+     "Puerto",
+     "`:5432`, solo interno"
+    ],
+    [
+     "Healthcheck",
+     "`pg_isready -U relevo` cada 5 s; la api espera a que esté sana (`depends_on`)"
+    ],
+    [
+     "Red",
+     "datos (internal)"
+    ],
+    [
+     "Volumen",
+     "`relevo_pgdata`: sobrevive a `docker compose down`"
+    ]
+   ],
+   "continuidad": {
+    "titulo": "Respaldo y continuidad",
+    "ficha": [
+     [
+      "Respaldo",
+      "`ops/backup.sh` cada **15 min** (`pg_dump -Fc`): 96 copias (24 h) + 1 diaria por 7 días"
+     ],
+     [
+      "Dónde",
+      "carpeta `respaldos/` del host; copia cifrada fuera de sitio **diseñada**"
+     ],
+     [
+      "Restaurar",
+      "`ops/restore.sh <archivo>` + prueba de humo; probado en CI en **≤ 30 min**"
+     ],
+     [
+      "Objetivos",
+      "RPO 15 min · RTO 1 h para la base de datos"
+     ]
+    ],
+    "diagrama": {
+     "titulo": "Cómo se respalda y se recupera",
+     "cols": [
+      [
+       "PostgreSQL"
+      ],
+      [
+       "backup.sh c/15 min"
+      ],
+      [
+       "respaldos/"
+      ],
+      [
+       "restore.sh"
+      ],
+      [
+       "Humo E2E"
+      ]
+     ],
+     "base": "respaldos/"
+    },
+    "tabla": {
+     "columnas": [
+      "Servicio / activo",
+      "RTO",
+      "RPO",
+      "Respaldo",
+      "Cómo se recupera"
+     ],
+     "filas": [
+      [
+       "**Cotización de precios** (fachada + servicio nuevo)",
+       "5 min",
+       "0 (sin estado propio)",
+       "El monolito sigue vivo detrás de la fachada",
+       "`POST /api/despliegues/{id}/revertir` o compuerta automática → 0 % al servicio nuevo; todo vuelve al monolito (OLA reversión ≤ 5 min)"
+      ],
+      [
+       "**BD `relevo`** (listas, reglas, auditoría, cambios, incidentes)",
+       "1 h",
+       "15 min",
+       "`ops/backup.sh`: `pg_dump -Fc` cada 15 min, 96 copias + 7 diarias",
+       "`ops/restore.sh` último `.dump` (≤ 30 min, probado en CI) → `docker compose up -d api` → `scripts/smoke.sh`"
+      ],
+      [
+       "**Monitoreo de despacho** (lecturas de andenes)",
+       "30 min",
+       "15 min (se acepta perder lecturas)",
+       "Mismo dump; las lecturas nuevas se regeneran",
+       "Recrear `simulador` y `api`; el SSE se reconecta solo (`EventSource`)"
+      ],
+      [
+       "**Host Docker completo** (VLAN 40)",
+       "4 h",
+       "15 min",
+       "Repo en git + `.env` en bóveda + copia cifrada fuera de sitio (**diseñado**)",
+       "Reinstalar Docker, `git clone`, restaurar `.env`, `docker compose up -d`, `ops/restore.sh`"
+      ],
+      [
+       "**Monolito legado y BD legada**",
+       "Según su DRP actual",
+       "Según su DRP actual",
+       "Fuera del MVP (en la demo es un **mock**)",
+       "Mientras exista, la fachada puede enrutar 100 % al servicio nuevo de precios (lectura) si el monolito cae"
+      ]
+     ]
+    },
+    "fallas": []
+   }
+  },
+  {
+   "id": "actions",
+   "simulacion": {
+    "titulo": "Pipeline de integración continua",
+    "ficha": [
+     [
+      "Archivo",
+      "`.github/workflows/ci.yml`"
+     ],
+     [
+      "Se dispara",
+      "con cada push y pull request a `main`"
+     ],
+     [
+      "Si falla",
+      "no se puede fusionar ni se construye imagen"
+     ]
+    ],
+    "diagrama": {
+     "titulo": "Etapas",
+     "cols": [
+      [
+       "push / PR"
+      ],
+      [
+       "Pruebas"
+      ],
+      [
+       "Build frontend"
+      ],
+      [
+       "Imágenes"
+      ],
+      [
+       "Humo E2E"
+      ],
+      [
+       "Liberación"
+      ]
+     ],
+     "base": "Humo E2E"
+    },
+    "fallas": []
+   }
+  },
+  {
+   "id": "cmdb",
+   "contenedor": [
+    [
+     "Dónde",
+     "mismo contenedor `db` (PostgreSQL 16), esquema `itsm`"
+    ],
+    [
+     "Tablas",
+     "`cambios`, `elementos_config`, `relaciones_ci`"
+    ],
+    [
+     "Escriben",
+     "la API al aprobar, avanzar o revertir; GitHub Actions registra cada imagen nueva como elemento de configuración"
+    ],
+    [
+     "Producción",
+     "sincronizar con una herramienta ITSM externa queda **diseñado**"
+    ]
+   ]
+  }
+ ],
+ "zonas": [
+  {
+   "titulo": "Usuarios",
+   "seguridad": [
+    {
+     "t": "Inicio de sesión seguro",
+     "ref": "OWASP A07",
+     "d": "Contraseñas guardadas con **bcrypt**; al entrar se recibe un token (JWT) que acompaña cada petición."
+    },
+    {
+     "t": "Freno a la fuerza bruta",
+     "ref": "OWASP A07",
+     "d": "Máximo **5 intentos por minuto** por IP; después responde 429."
+    },
+    {
+     "t": "Separación de funciones",
+     "ref": "control interno",
+     "d": "Quien crea una lista de precios **no puede aprobarla**: el sistema responde 403."
+    }
+   ],
+   "equipos": [
+    {
+     "tipo": "pc",
+     "titulo": "PC analista",
+     "sub": "10.30.0.25 · VLAN 10",
+     "id": "f-pc",
+     "d": "Equipo de Análisis de precios: desde aquí se crean, comparan y aprueban listas en el navegador."
+    },
+    {
+     "tipo": "pc",
+     "titulo": "PC facturación",
+     "sub": "10.30.0.201 · VLAN 30",
+     "id": "f-pcf",
+     "d": "Equipo del área de facturación; sigue trabajando contra el sistema actual."
+    },
+    {
+     "tipo": "switch",
+     "titulo": "Acceso oficinas",
+     "sub": "SW-OFI · C2960 · .243",
+     "id": "f-swo",
+     "d": "Conecta los equipos de oficina (VLAN 10 y 30) y los sube al switch núcleo."
+    }
+   ],
+   "subredes": [
+    "Ventas y precios (oficinas)",
+    "Facturación y cobros"
+   ]
+  },
+  {
+   "titulo": "DMZ",
+   "seguridad": [
+    {
+     "t": "Cabeceras de seguridad",
+     "ref": "OWASP A05",
+     "d": "Nginx agrega `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options` y `Referrer-Policy`, **solo aquí**."
+    },
+    {
+     "t": "Una sola puerta",
+     "ref": "defensa en profundidad",
+     "d": "Solo el puerto **9102** queda abierto; la API, la base de datos y el simulador no se publican."
+    },
+    {
+     "t": "Cifrado en tránsito",
+     "ref": "OWASP A02",
+     "estado": "Diseñado",
+     "d": "TLS en el borde para producción; la demo usa HTTP local en 9102."
+    }
+   ],
+   "equipos": [
+    {
+     "tipo": "internet",
+     "titulo": "Internet",
+     "sub": "ISP · 200 Mb/s",
+     "id": "f-inet",
+     "d": "Enlace del proveedor: la única conexión con el exterior."
+    },
+    {
+     "tipo": "router",
+     "titulo": "Router de borde",
+     "sub": "R1 · ISR 4321",
+     "id": "f-rt",
+     "d": "Une la red interna con Internet; es la primera barrera del perímetro."
+    },
+    {
+     "tipo": "firewall",
+     "titulo": "Firewall",
+     "sub": "FW1 · 10.30.0.250",
+     "id": "f-fw",
+     "d": "Separa Internet de la red interna: nada de adentro queda publicado."
+    }
+   ],
+   "subredes": [
+    "Enlace P2P router–firewall",
+    "Gestión de red"
+   ]
+  },
+  {
+   "titulo": "Aplicación",
+   "seguridad": [
+    {
+     "t": "Control de acceso por rol",
+     "ref": "OWASP A01",
+     "d": "4 roles; cada ruta exige el suyo (`requiere_rol`) y sin permiso responde **403**."
+    },
+    {
+     "t": "Publicar un precio es seguro por diseño",
+     "ref": "OWASP A04",
+     "d": "Solo llega a vigente tras **comparar** con el sistema actual (≥ 99.5 %), **aprobar** con otra persona y pasar la **compuerta**."
+    },
+    {
+     "t": "Cambio reversible",
+     "ref": "integridad",
+     "d": "Publicación por partes con **reversión automática en ≤ 5 min**."
+    },
+    {
+     "t": "Registro y monitoreo",
+     "ref": "OWASP A09",
+     "d": "Auditoría de quién hizo qué, `/metrics` e incidentes automáticos de la compuerta y los andenes."
+    },
+    {
+     "t": "Pruebas antes de cada imagen",
+     "ref": "OWASP A08",
+     "estado": "Diseñado",
+     "d": "La integración continua corre la comparación de precios antes de construir cada versión."
+    }
+   ],
+   "equipos": [
+    {
+     "tipo": "switch3",
+     "titulo": "Switch núcleo",
+     "sub": "SW-CORE · C9300 L3",
+     "id": "f-core",
+     "d": "Enruta entre VLAN y aplica las ACL que separan oficinas, bodega, servidores y gestión."
+    },
+    {
+     "tipo": "servidor",
+     "titulo": "Host Docker relevo",
+     "sub": "10.30.0.227",
+     "id": "f-srv",
+     "d": "Servidor donde corren los contenedores del sistema nuevo."
+    }
+   ],
+   "subredes": [
+    "Servidores (monolito, servicios nuevos, BD)"
+   ]
+  },
+  {
+   "titulo": "IoT · simulador",
+   "seguridad": [
+    {
+     "t": "Ingesta con token de servicio",
+     "ref": "OWASP A07",
+     "d": "Los dispositivos solo envían datos con `SIM_TOKEN`; sin él, **401**. Es distinto del token de los usuarios."
+    },
+    {
+     "t": "Red aislada",
+     "ref": "segmentación",
+     "d": "La red `iot` es interna: el simulador no se ve desde afuera. El panel `/sim/` es solo para la demo."
+    },
+    {
+     "t": "Wi-Fi de bodega",
+     "ref": "red",
+     "estado": "Diseñado",
+     "d": "WPA2-Enterprise; la VLAN de los lectores (20) solo llega a la API por 443."
+    }
+   ],
+   "equipos": [
+    {
+     "tipo": "switch",
+     "titulo": "Acceso bodega",
+     "sub": "SW-BOD · C2960 PoE · .244",
+     "id": "f-swb",
+     "d": "Conecta los equipos de bodega y alimenta por PoE al punto de acceso."
+    },
+    {
+     "tipo": "ap",
+     "titulo": "AP andenes",
+     "sub": "AP-BOD · Wi-Fi 6 · .245",
+     "id": "f-ap",
+     "d": "Da Wi-Fi a los lectores de los andenes: VLAN 20 con WPA2-Enterprise."
+    },
+    {
+     "tipo": "iot",
+     "titulo": "Lector andén 2",
+     "sub": "10.30.0.142 · handheld",
+     "simulado": true,
+     "id": "f-hh",
+     "d": "Lector de mano que registra los despachos; en la demo lo genera el simulador."
+    },
+    {
+     "tipo": "servidor",
+     "titulo": "Monolito legado",
+     "sub": "10.30.0.226 :8080",
+     "id": "f-mono",
+     "legacy": true,
+     "d": "Servidor de la aplicación única actual (pedidos, inventario, facturación y cobros); se retira por fases."
+    },
+    {
+     "tipo": "bd",
+     "titulo": "BD legada",
+     "sub": "10.30.0.228",
+     "id": "f-bdl",
+     "legacy": true,
+     "d": "Base de datos del sistema actual; el monolito la sigue usando mientras se migra."
+    }
+   ],
+   "subredes": [
+    "Bodega: handheld Wi-Fi y andenes",
+    "Servidores (monolito, servicios nuevos, BD)"
+   ]
+  },
+  {
+   "titulo": "Datos",
+   "seguridad": [
+    {
+     "t": "Sin inyección SQL",
+     "ref": "OWASP A03",
+     "d": "Todo el SQL es **parametrizado** y vive en los repositorios; probado con `' OR 1=1 --` → 401."
+    },
+    {
+     "t": "Reglas que la base hace cumplir",
+     "ref": "integridad",
+     "d": "`CHECK (aprobada_por <> creada_por)` y un solo canary o lista vigente a la vez."
+    },
+    {
+     "t": "Auditoría en la misma transacción",
+     "ref": "no repudio",
+     "d": "Aprobar, avanzar y revertir dejan su registro en `auditoria` o no ocurren."
+    },
+    {
+     "t": "Base de datos aislada",
+     "ref": "segmentación",
+     "d": "La red `datos` es interna: solo la API llega a PostgreSQL y no tiene puerto publicado."
+    }
+   ],
+   "equipos": [
+    {
+     "tipo": "nas",
+     "titulo": "NAS respaldos",
+     "sub": "10.30.0.229 · RAID 1",
+     "id": "f-nas",
+     "d": "Guarda las copias de respaldo locales en dos discos espejados (RAID 1)."
+    },
+    {
+     "tipo": "nube",
+     "titulo": "Respaldo fuera de sitio",
+     "sub": "copia cifrada (diseñado)",
+     "id": "f-nube",
+     "d": "Copia cifrada que sale por un túnel IPsec a un sitio externo."
+    }
+   ],
+   "subredes": [
+    "Servidores (monolito, servicios nuevos, BD)"
+   ],
+   "continuidad": {
+    "titulo": "Respaldo y continuidad",
+    "ficha": [
+     [
+      "Respaldo",
+      "`ops/backup.sh` cada **15 min** (`pg_dump -Fc`): 96 copias (24 h) + 1 diaria por 7 días"
+     ],
+     [
+      "Dónde",
+      "carpeta `respaldos/` del host; copia cifrada fuera de sitio **diseñada**"
+     ],
+     [
+      "Restaurar",
+      "`ops/restore.sh <archivo>` + prueba de humo; probado en CI en **≤ 30 min**"
+     ],
+     [
+      "Objetivos",
+      "RPO 15 min · RTO 1 h para la base de datos"
+     ]
+    ],
+    "diagrama": {
+     "titulo": "Cómo se respalda y se recupera",
+     "cols": [
+      [
+       "PostgreSQL"
+      ],
+      [
+       "backup.sh c/15 min"
+      ],
+      [
+       "respaldos/"
+      ],
+      [
+       "restore.sh"
+      ],
+      [
+       "Humo E2E"
+      ]
+     ],
+     "base": "respaldos/"
+    },
+    "tabla": {
+     "columnas": [
+      "Servicio / activo",
+      "RTO",
+      "RPO",
+      "Respaldo",
+      "Cómo se recupera"
+     ],
+     "filas": [
+      [
+       "**Cotización de precios** (fachada + servicio nuevo)",
+       "5 min",
+       "0 (sin estado propio)",
+       "El monolito sigue vivo detrás de la fachada",
+       "`POST /api/despliegues/{id}/revertir` o compuerta automática → 0 % al servicio nuevo; todo vuelve al monolito (OLA reversión ≤ 5 min)"
+      ],
+      [
+       "**BD `relevo`** (listas, reglas, auditoría, cambios, incidentes)",
+       "1 h",
+       "15 min",
+       "`ops/backup.sh`: `pg_dump -Fc` cada 15 min, 96 copias + 7 diarias",
+       "`ops/restore.sh` último `.dump` (≤ 30 min, probado en CI) → `docker compose up -d api` → `scripts/smoke.sh`"
+      ],
+      [
+       "**Monitoreo de despacho** (lecturas de andenes)",
+       "30 min",
+       "15 min (se acepta perder lecturas)",
+       "Mismo dump; las lecturas nuevas se regeneran",
+       "Recrear `simulador` y `api`; el SSE se reconecta solo (`EventSource`)"
+      ],
+      [
+       "**Host Docker completo** (VLAN 40)",
+       "4 h",
+       "15 min",
+       "Repo en git + `.env` en bóveda + copia cifrada fuera de sitio (**diseñado**)",
+       "Reinstalar Docker, `git clone`, restaurar `.env`, `docker compose up -d`, `ops/restore.sh`"
+      ],
+      [
+       "**Monolito legado y BD legada**",
+       "Según su DRP actual",
+       "Según su DRP actual",
+       "Fuera del MVP (en la demo es un **mock**)",
+       "Mientras exista, la fachada puede enrutar 100 % al servicio nuevo de precios (lectura) si el monolito cae"
+      ]
+     ]
+    },
+    "fallas": []
+   }
+  },
+  {
+   "titulo": "Desarrollo · GitHub",
+   "seguridad": [
+    {
+     "t": "Rama principal protegida",
+     "ref": "OWASP A08",
+     "d": "Nada entra a `main` sin pasar por un pull request con la integración continua en verde."
+    },
+    {
+     "t": "Secretos de GitHub",
+     "ref": "OWASP A02",
+     "d": "`JWT_SECRETO` y `SIM_TOKEN` de producción viven en los secretos del repositorio, nunca en el código."
+    },
+    {
+     "t": "Imágenes trazables",
+     "ref": "OWASP A08",
+     "estado": "Diseñado",
+     "d": "Cada imagen se etiqueta con el commit (`relevo-api:<sha>`): se sabe exactamente qué versión corre."
+    }
+   ],
+   "sin_equipos": "Servicio en la nube de GitHub: no hay equipos propios que mostrar."
+  },
+  {
+   "titulo": "Servicios extraídos",
+   "seguridad": [
+    {
+     "t": "Mismo modelo de acceso",
+     "ref": "OWASP A01",
+     "estado": "Diseñado",
+     "d": "Cada servicio nuevo reutiliza el login, los roles y la auditoría de la API."
+    }
+   ],
+   "sin_equipos": "Se despliegan en el mismo host Docker de la capa Aplicación."
+  },
+  {
+   "titulo": "Sistema actual · hoy",
+   "sin_equipos": "Es la foto de hoy (Start): sus equipos se ven al voltear la capa IoT · simulador, donde vive el monolito."
+  },
+  {
+   "titulo": "Servicios externos",
+   "sin_equipos": "Terceros: su red no la controlamos; se conectan por internet o túnel desde el borde."
+  }
+ ],
+ "fronteras": [
+  {
+   "titulo": "Frontera de todo el sistema",
+   "seguridad": [
+    {
+     "t": "Una sola entrada desde Internet",
+     "ref": "perímetro",
+     "d": "Todo pasa por el router de borde y el firewall; **nada interno se publica**."
+    },
+    {
+     "t": "Segmentación por VLAN",
+     "ref": "defensa en profundidad",
+     "d": "Oficinas, bodega, servidores y gestión en VLAN separadas; el switch núcleo aplica las ACL."
+    },
+    {
+     "t": "Denegar todo lo demás",
+     "ref": "ACL 999",
+     "d": "Cualquier tráfico no permitido explícitamente se bloquea y queda en el log."
+    },
+    {
+     "t": "Respaldo cifrado afuera",
+     "ref": "continuidad",
+     "estado": "Diseñado",
+     "d": "Copia diaria por túnel IPsec a un sitio externo."
+    }
+   ],
+   "extras": [
+    "flujos",
+    "vlsm",
+    "acl"
+   ],
+   "cruces": [
+    {
+     "desde": "Internet",
+     "sub": "ISP · 200 Mb/s",
+     "hacia": "DMZ",
+     "lado": "izq"
+    },
+    {
+     "desde": "GitHub Actions",
+     "sub": "despliega imágenes :sha",
+     "hacia": "DMZ",
+     "lado": "der"
+    },
+    {
+     "desde": "Respaldo fuera de sitio",
+     "sub": "IPsec AES-256 · diario",
+     "hacia": "Datos",
+     "lado": "der",
+     "sale": true
+    }
+   ]
+  },
+  {
+   "titulo": "Fuentes y sistemas externos",
+   "seguridad": [
+    {
+     "t": "Secretos en GitHub, no en el código",
+     "ref": "OWASP A02",
+     "d": "Los tokens de producción viven en los secretos del repositorio."
+    },
+    {
+     "t": "Copia cifrada",
+     "ref": "continuidad",
+     "estado": "Diseñado",
+     "d": "El respaldo sale por un túnel IPsec y se guarda cifrado."
+    }
+   ]
+  }
+ ]
+}

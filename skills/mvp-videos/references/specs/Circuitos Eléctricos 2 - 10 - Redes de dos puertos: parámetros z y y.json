@@ -1,0 +1,170 @@
+{
+ "curso": "Circuitos Eléctricos 2",
+ "tema": "Redes de dos puertos: parámetros z y y",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos 2 · Tema 10",
+   "titulo": "Redes de dos puertos: parámetros z y y",
+   "subtitulo": "Impedancia a circuito abierto, admitancia a cortocircuito",
+   "narracion": [
+    "En este video vemos las redes de dos puertos y dos de sus descripciones: los parámetros z, de impedancia, y los parámetros y, de admitancia."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es un dos puertos?",
+   "items": [
+    "Red con **dos pares de terminales**: puerto 1 (entrada) y puerto 2 (salida)",
+    "Variables: **V₁, I₁, V₂, I₂** (corrientes entrando al puerto)",
+    "Solo importa la relación **entre los puertos**, no el interior",
+    "Se describe con una **matriz de parámetros**",
+    "Hay parámetros **z, y, h y de transmisión (ABCD)**"
+   ],
+   "narracion": [
+    "Una red de dos puertos tiene dos pares de terminales: el puerto uno, de entrada, y el puerto dos, de salida. Las variables son los voltajes V uno y V dos, y las corrientes I uno e I dos, entrando a cada puerto. Solo importa la relación entre los puertos, no el interior, y se describe con una matriz de parámetros. Hay parámetros z, y, h y de transmisión."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Parámetros z (impedancia)",
+   "formulas": [
+    {
+     "nombre": "Ecuaciones",
+     "expr": "V₁ = z₁₁·I₁ + z₁₂·I₂   ·   V₂ = z₂₁·I₁ + z₂₂·I₂",
+     "nota": "Las corrientes son las variables independientes"
+    },
+    {
+     "nombre": "Cómo se miden (circuito abierto)",
+     "expr": "z₁₁ = V₁/I₁ |I₂=0  ·  z₂₁ = V₂/I₁ |I₂=0",
+     "nota": "z₂₂ = V₂/I₂ |I₁=0  ·  z₁₂ = V₁/I₂ |I₁=0"
+    },
+    {
+     "nombre": "Casos especiales",
+     "expr": "Recíproca: z₁₂ = z₂₁  ·  Simétrica: z₁₁ = z₂₂",
+     "nota": "Sin fuentes dependientes → recíproca"
+    }
+   ],
+   "narracion": [
+    "En los parámetros z, los voltajes dependen de las corrientes: V uno es z once I uno más z doce I dos, y V dos es z veintiuno I uno más z veintidós I dos. Se miden con un puerto en circuito abierto: z once es V uno entre I uno con I dos igual a cero. La red es recíproca si z doce es igual a z veintiuno, y simétrica si además z once es igual a z veintidós."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Parámetros y (admitancia)",
+   "formulas": [
+    {
+     "nombre": "Ecuaciones",
+     "expr": "I₁ = y₁₁·V₁ + y₁₂·V₂   ·   I₂ = y₂₁·V₁ + y₂₂·V₂",
+     "nota": "Los voltajes son las variables independientes"
+    },
+    {
+     "nombre": "Cómo se miden (cortocircuito)",
+     "expr": "y₁₁ = I₁/V₁ |V₂=0  ·  y₂₁ = I₂/V₁ |V₂=0",
+     "nota": "y₂₂ = I₂/V₂ |V₁=0  ·  y₁₂ = I₁/V₂ |V₁=0"
+    },
+    {
+     "nombre": "Relación con z",
+     "expr": "[y] = [z]⁻¹",
+     "nota": "Recíproca: y₁₂ = y₂₁ · Simétrica: y₁₁ = y₂₂"
+    }
+   ],
+   "narracion": [
+    "En los parámetros y, las corrientes dependen de los voltajes: I uno es y once V uno más y doce V dos, e I dos es y veintiuno V uno más y veintidós V dos. Se miden con un puerto en cortocircuito: y once es I uno entre V uno con V dos igual a cero. La matriz y es la inversa de la matriz z. La red es recíproca si y doce es igual a y veintiuno."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "z frente a y",
+   "columnas": [
+    "Parámetros",
+    "Ecuaciones",
+    "Condición de medición"
+   ],
+   "filas": [
+    [
+     "z (impedancia)",
+     "V = [z]·I",
+     "Puerto opuesto en circuito abierto (I = 0)"
+    ],
+    [
+     "y (admitancia)",
+     "I = [y]·V",
+     "Puerto opuesto en cortocircuito (V = 0)"
+    ]
+   ],
+   "nota": "No todos los dos puertos tienen z o y: pueden no existir",
+   "narracion": [
+    "Los parámetros z relacionan voltajes con corrientes y se miden con el otro puerto en circuito abierto. Los parámetros y relacionan corrientes con voltajes y se miden con el otro puerto en cortocircuito. No todos los dos puertos tienen parámetros z o y: pueden no existir."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para medir z₁₁ se debe dejar el puerto 2:",
+   "opciones": [
+    "En cortocircuito (V₂ = 0)",
+    "En circuito abierto (I₂ = 0)",
+    "Con I₁ = 0",
+    "Con V₁ = 0"
+   ],
+   "correcta": "b",
+   "explicacion": "z₁₁ = V₁/I₁ con I₂ = 0, es decir, el puerto 2 abierto.",
+   "explicacion_voz": "z₁₁ = V₁/I₁ con I₂ = 0, es decir, el puerto 2 abierto."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si z₁₂ = z₂₁, la red es:",
+   "opciones": [
+    "Simétrica",
+    "Activa",
+    "Sin pérdidas",
+    "Recíproca"
+   ],
+   "correcta": "d",
+   "explicacion": "Esa igualdad define una red recíproca.",
+   "explicacion_voz": "Esa igualdad define una red recíproca."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La relación entre las matrices de parámetros y y z es:",
+   "opciones": [
+    "[y] = [z]⁻¹",
+    "[y] = [z]ᵀ",
+    "[y] = −[z]",
+    "[y] = [z]"
+   ],
+   "correcta": "a",
+   "explicacion": "La matriz y es la inversa de la matriz z.",
+   "explicacion_voz": "La matriz y es la inversa de la matriz z."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una red en T tiene Z_a = 2 Ω en serie en el puerto 1, Z_b = 3 Ω en serie en el puerto 2 y Z_c = 4 Ω en derivación. Halla los parámetros z y los parámetros y.",
+   "narracion_enunciado": "Una red en T tiene Z a de dos ohms en serie en el puerto uno, Z b de tres ohms en serie en el puerto dos, y Z c de cuatro ohms en derivación. Halla los parámetros z y los parámetros y.",
+   "solucion": [
+    "**z₁₁** = Z_a + Z_c = **6 Ω** · **z₂₂** = Z_b + Z_c = **7 Ω**",
+    "**z₁₂ = z₂₁ = Z_c = 4 Ω** → red recíproca",
+    "det[z] = 6·7 − 4·4 = **26**",
+    "**y₁₁** = z₂₂/det = **0.269 S** · **y₂₂** = z₁₁/det = **0.231 S**",
+    "**y₁₂ = y₂₁** = −z₁₂/det = **−0.154 S**"
+   ],
+   "narracion_solucion": [
+    "Z once es Z a más Z c, seis ohms, y Z veintidós es Z b más Z c, siete ohms. Z doce es igual a Z veintiuno, e igual a Z c, cuatro ohms: es recíproca. El determinante es seis por siete menos cuatro por cuatro, veintiséis. Entonces y once es siete entre veintiséis, cero punto doscientos sesenta y nueve siemens, y veintidós es seis entre veintiséis, cero punto doscientos treinta y uno, y y doce es menos cuatro entre veintiséis, menos cero punto ciento cincuenta y cuatro."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Dos puertos: **V₁, I₁, V₂, I₂**",
+    "**z**: V = [z]I, medición con puerto **abierto**",
+    "**y**: I = [y]V, medición con puerto en **corto**",
+    "**[y] = [z]⁻¹**",
+    "**Recíproca**: z₁₂ = z₂₁; **simétrica**: z₁₁ = z₂₂"
+   ],
+   "narracion": [
+    "Para llevar al examen: un dos puertos se describe con V uno, I uno, V dos e I dos. Los parámetros z se miden con el puerto opuesto abierto y los parámetros y con el puerto opuesto en cortocircuito. La matriz y es la inversa de la z. Y la red es recíproca si z doce es igual a z veintiuno, y simétrica si z once es igual a z veintidós."
+   ]
+  }
+ ]
+}

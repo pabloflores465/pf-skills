@@ -1,0 +1,1404 @@
+{
+ "_parte": "datos",
+ "modelos": {
+  "modelo": {
+   "titulo": "Tablas y relaciones",
+   "columnas": 5,
+   "tablas": [
+    {
+     "id": "tablas_legado",
+     "col": 0,
+     "fila": 0,
+     "desc": "Tablas del monolito (precios, stock, pedidos, facturas, pagos…)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(40)",
+       "k": "UK"
+      }
+     ]
+    },
+    {
+     "id": "accesos",
+     "col": 1,
+     "fila": 0,
+     "desc": "Matriz módulo↔tabla (mock `monolito-accesos`)",
+     "campos": [
+      {
+       "n": "modulo_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "modulos.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "tabla_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "tablas_legado.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "operacion",
+       "t": "char(1)",
+       "k": "PK",
+       "nota": "CHECK R · W",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "llamadas_dia",
+       "t": "int",
+       "nota": "CHECK ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "modulos",
+     "col": 2,
+     "fila": 0,
+     "desc": "Los 5 módulos del monolito y su puntaje de fase",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "codigo",
+       "t": "varchar(20)",
+       "k": "UK",
+       "nota": "CHECK pedidos · inventario · facturacion · cobros · precios"
+      },
+      {
+       "n": "criticidad",
+       "t": "smallint",
+       "nota": "CHECK 1–5"
+      },
+      {
+       "n": "cambios_6m",
+       "t": "int",
+       "nota": "CHECK ≥ 0 · DEFAULT 0"
+      },
+      {
+       "n": "despliegues_con_paro",
+       "t": "int",
+       "nota": "DEFAULT 0"
+      },
+      {
+       "n": "fase",
+       "t": "smallint",
+       "nota": "CHECK 0–9"
+      },
+      {
+       "n": "puntaje",
+       "t": "numeric(5,1)",
+       "nota": "0–100 (precios 90.0)"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(15)",
+       "nota": "monolito · en_extraccion · extraido"
+      }
+     ]
+    },
+    {
+     "id": "dependencias",
+     "col": 3,
+     "fila": 0,
+     "desc": "A depende de B si A lee lo que B escribe",
+     "campos": [
+      {
+       "n": "origen_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "modulos.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "destino_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "modulos.id",
+       "nota": "ON DELETE CASCADE · CHECK ≠ origen_id"
+      },
+      {
+       "n": "tabla_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "tablas_legado.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(12)",
+       "nota": "lectura · escritura_compartida"
+      }
+     ]
+    },
+    {
+     "id": "lecturas",
+     "col": 4,
+     "fila": 0,
+     "desc": "Serie de tiempo del simulador (andenes y flujo de pedidos) (simulado)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "bigserial",
+       "k": "PK"
+      },
+      {
+       "n": "dispositivo",
+       "t": "varchar(40)",
+       "nota": "anden-despacho-2, flujo-pedidos-1…",
+       "i": "lect_disp_ts"
+      },
+      {
+       "n": "magnitud",
+       "t": "varchar(30)",
+       "nota": "despachos_min · pedidos_min · bateria · rssi"
+      },
+      {
+       "n": "valor",
+       "t": "numeric(12,3)"
+      },
+      {
+       "n": "unidad",
+       "t": "varchar(15)"
+      },
+      {
+       "n": "etiquetas",
+       "t": "jsonb",
+       "nota": "DEFAULT '{}' · {anden: 2, bodega: central}"
+      },
+      {
+       "n": "ts",
+       "t": "timestamptz",
+       "i": "lect_disp_ts"
+      }
+     ]
+    },
+    {
+     "id": "auditoria",
+     "col": 0,
+     "fila": 1,
+     "desc": "Quién hizo qué (aprobar, revertir, login)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "bigserial",
+       "k": "PK"
+      },
+      {
+       "n": "usuario_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE SET NULL"
+      },
+      {
+       "n": "accion",
+       "t": "varchar(40)",
+       "nota": "lista.aprobar · despliegue.revertir…"
+      },
+      {
+       "n": "recurso",
+       "t": "varchar(60)",
+       "nota": "listas_precio/8"
+      },
+      {
+       "n": "detalle",
+       "t": "jsonb"
+      },
+      {
+       "n": "ts",
+       "t": "timestamptz",
+       "nota": "DEFAULT now()"
+      }
+     ]
+    },
+    {
+     "id": "usuarios",
+     "col": 1,
+     "fila": 1,
+     "desc": "4 roles de la demo (clave bcrypt)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "usuario",
+       "t": "varchar(40)",
+       "k": "UK"
+      },
+      {
+       "n": "hash",
+       "t": "text",
+       "nota": "bcrypt de 123456"
+      },
+      {
+       "n": "rol",
+       "t": "varchar(20)",
+       "nota": "CHECK analista_precios · gerente_comercial · arquitecto · operaciones"
+      },
+      {
+       "n": "activo",
+       "t": "boolean",
+       "nota": "DEFAULT TRUE"
+      }
+     ]
+    },
+    {
+     "id": "listas_precio",
+     "col": 2,
+     "fila": 1,
+     "desc": "Versión de lista: v7 vigente, v8 en canary. Tabla eje",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "version",
+       "t": "int",
+       "k": "UK",
+       "nota": "7, 8…"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(80)"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(20)",
+       "nota": "borrador · lista_para_aprobar · en_canary · vigente · revertida · retirada",
+       "i": "una_vigente"
+      },
+      {
+       "n": "base_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE RESTRICT · v8 nace de v7"
+      },
+      {
+       "n": "creada_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "aprobada_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT · CHECK ≠ creada_por"
+      },
+      {
+       "n": "creada_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "vigente_desde",
+       "t": "timestamptz"
+      },
+      {
+       "n": "(una_vigente)",
+       "t": "índice",
+       "k": "UK",
+       "nota": "UNIQUE parcial WHERE estado = 'vigente'"
+      }
+     ]
+    },
+    {
+     "id": "precios_lista",
+     "col": 3,
+     "fila": 1,
+     "desc": "Precio base de cada SKU en cada versión",
+     "campos": [
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "sku",
+       "t": "varchar(20)",
+       "k": "PK·FK",
+       "ref": "productos.sku",
+       "nota": "ON DELETE RESTRICT",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "precio_base",
+       "t": "numeric(12,2)",
+       "nota": "CHECK > 0 · Q46.00"
+      },
+      {
+       "n": "modificado",
+       "t": "boolean",
+       "nota": "TRUE en los 3 SKU que sube v8"
+      }
+     ]
+    },
+    {
+     "id": "productos",
+     "col": 4,
+     "fila": 1,
+     "desc": "6 SKU (aceite, arroz, azúcar, frijol, harina, jabón)",
+     "campos": [
+      {
+       "n": "sku",
+       "t": "varchar(20)",
+       "k": "PK",
+       "nota": "SKU-ACE-1L"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(80)"
+      },
+      {
+       "n": "unidad",
+       "t": "varchar(10)"
+      }
+     ]
+    },
+    {
+     "id": "cambios",
+     "col": 0,
+     "fila": 2,
+     "desc": "Registro de cambios ITIL (estándar)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(10)",
+       "nota": "estandar · normal · emergencia"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE SET NULL"
+      },
+      {
+       "n": "solicitado_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "aprobado_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "resultado",
+       "t": "varchar(12)",
+       "nota": "en_curso · exitoso · revertido"
+      },
+      {
+       "n": "detiene_despacho",
+       "t": "boolean",
+       "nota": "DEFAULT FALSE · KPI meta 0"
+      },
+      {
+       "n": "iniciado_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "terminado_en",
+       "t": "timestamptz"
+      }
+     ]
+    },
+    {
+     "id": "caracterizaciones",
+     "col": 1,
+     "fila": 2,
+     "desc": "Golden master: 12 casos contra el monolito (mock)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "casos",
+       "t": "int",
+       "nota": "CHECK > 0 · 12"
+      },
+      {
+       "n": "coincidencias",
+       "t": "int"
+      },
+      {
+       "n": "paridad",
+       "t": "numeric(5,2)",
+       "nota": "≥ 99.50 → lista_para_aprobar"
+      },
+      {
+       "n": "diferencias",
+       "t": "jsonb",
+       "nota": "[{caso, legado, nuevo, sku_modificado}]"
+      },
+      {
+       "n": "ejecutada_en",
+       "t": "timestamptz"
+      }
+     ]
+    },
+    {
+     "id": "reglas_precio",
+     "col": 2,
+     "fila": 2,
+     "desc": "Reglas declarativas que interpreta el motor",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "reglas_precio_lista_id_orden_key"
+      },
+      {
+       "n": "orden",
+       "t": "smallint",
+       "k": "UK",
+       "nota": "UNIQUE (lista_id, orden)",
+       "i": "reglas_precio_lista_id_orden_key"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(20)",
+       "nota": "descuento_volumen · descuento_segmento · tope_descuento · redondeo"
+      },
+      {
+       "n": "parametros",
+       "t": "jsonb",
+       "nota": "{\"umbral\":200,\"pct\":9}"
+      },
+      {
+       "n": "origen_codigo",
+       "t": "varchar(120)",
+       "nota": "legado/ventas/PrecioCalc.java:212"
+      }
+     ]
+    },
+    {
+     "id": "despliegues",
+     "col": 3,
+     "fila": 2,
+     "desc": "Canary de una lista: 10 → 50 → 100 %",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "porcentaje",
+       "t": "smallint",
+       "nota": "CHECK 0 · 10 · 50 · 100"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(12)",
+       "nota": "activo · completado · revertido",
+       "i": "un_despliegue_activo"
+      },
+      {
+       "n": "motivo",
+       "t": "text",
+       "nota": "p. ej. paridad 98.7 % < 99.5 %"
+      },
+      {
+       "n": "iniciado_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "terminado_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "(un_despliegue_activo)",
+       "t": "índice",
+       "k": "UK",
+       "nota": "UNIQUE parcial WHERE estado = 'activo'"
+      }
+     ]
+    },
+    {
+     "id": "cotizaciones",
+     "col": 4,
+     "fila": 2,
+     "desc": "Cada cotización que pasa por la fachada, con su sombra",
+     "campos": [
+      {
+       "n": "id",
+       "t": "bigserial",
+       "k": "PK"
+      },
+      {
+       "n": "pedido_ref",
+       "t": "varchar(30)",
+       "nota": "hash % 100 decide la ruta"
+      },
+      {
+       "n": "cliente_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "clientes.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "sku",
+       "t": "varchar(20)",
+       "k": "FK",
+       "ref": "productos.sku",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "cantidad",
+       "t": "int",
+       "nota": "CHECK > 0"
+      },
+      {
+       "n": "ruta",
+       "t": "varchar(8)",
+       "nota": "monolito · nuevo",
+       "i": "cot_ventana"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE SET NULL"
+      },
+      {
+       "n": "precio_nuevo",
+       "t": "numeric(12,2)"
+      },
+      {
+       "n": "precio_legado",
+       "t": "numeric(12,2)",
+       "nota": "respuesta en sombra (mock)"
+      },
+      {
+       "n": "coincide",
+       "t": "boolean"
+      },
+      {
+       "n": "error",
+       "t": "boolean",
+       "nota": "DEFAULT FALSE"
+      },
+      {
+       "n": "latencia_ms",
+       "t": "int",
+       "nota": "CHECK ≥ 0 · base del p95"
+      },
+      {
+       "n": "creada_en",
+       "t": "timestamptz",
+       "i": "cot_ventana"
+      }
+     ]
+    },
+    {
+     "id": "incidentes",
+     "col": 1,
+     "fila": 3,
+     "desc": "Tickets ITIL del simulador o de la compuerta",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "evento_ext_id",
+       "t": "varchar(60)",
+       "k": "UK",
+       "nota": "idempotencia del simulador",
+       "i": "incidentes_evento_ext_id_key"
+      },
+      {
+       "n": "origen",
+       "t": "varchar(10)",
+       "nota": "simulador · canary"
+      },
+      {
+       "n": "objeto",
+       "t": "varchar(60)",
+       "nota": "anden-despacho-2 · despliegue/3"
+      },
+      {
+       "n": "titulo",
+       "t": "varchar(160)"
+      },
+      {
+       "n": "prioridad",
+       "t": "char(2)",
+       "nota": "P1 2 h · P2 8 h · P3 48 h",
+       "i": "inc_pend"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(10)",
+       "nota": "abierto · en_curso · resuelto",
+       "i": "inc_pend"
+      },
+      {
+       "n": "abierto_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "resuelto_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "sla_min",
+       "t": "int",
+       "nota": "120 · 480 · 2880"
+      }
+     ]
+    },
+    {
+     "id": "clientes",
+     "col": 4,
+     "fila": 3,
+     "desc": "MAY-001, MIN-014, RUT-007",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "codigo",
+       "t": "varchar(20)",
+       "k": "UK"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(80)"
+      },
+      {
+       "n": "segmento",
+       "t": "varchar(10)",
+       "nota": "CHECK mayorista · minorista · ruta"
+      }
+     ]
+    },
+    {
+     "id": "elementos_config",
+     "desc": "Elementos de configuración (CI) de la CMDB",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(60)",
+       "k": "UK",
+       "nota": "api, servicio-precios, relevo-api:<sha>…"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(15)",
+       "nota": "servicio · contenedor · imagen · base_datos"
+      },
+      {
+       "n": "version",
+       "t": "varchar(40)",
+       "nota": "commit o etiqueta"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(12)",
+       "nota": "activo · retirado"
+      },
+      {
+       "n": "cambio_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "cambios.id",
+       "nota": "cambio que lo introdujo · ON DELETE SET NULL"
+      }
+     ]
+    },
+    {
+     "id": "relaciones_ci",
+     "desc": "Dependencias entre elementos de configuración",
+     "campos": [
+      {
+       "n": "origen_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "elementos_config.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "destino_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "elementos_config.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(15)",
+       "nota": "depende_de · corre_en · usa"
+      }
+     ]
+    }
+   ],
+   "relaciones": [
+    {
+     "de": "accesos",
+     "a": "modulos",
+     "card": "N:1",
+     "etiqueta": "lo hace"
+    },
+    {
+     "de": "accesos",
+     "a": "tablas_legado",
+     "card": "N:1",
+     "etiqueta": "sobre"
+    },
+    {
+     "de": "dependencias",
+     "a": "modulos",
+     "card": "N:1",
+     "etiqueta": "origen / destino"
+    },
+    {
+     "de": "dependencias",
+     "a": "tablas_legado",
+     "card": "N:1",
+     "etiqueta": "por la tabla"
+    },
+    {
+     "de": "listas_precio",
+     "a": "listas_precio",
+     "card": "N:0..1",
+     "etiqueta": "base"
+    },
+    {
+     "de": "listas_precio",
+     "a": "usuarios",
+     "card": "N:1",
+     "etiqueta": "creada / aprobada por"
+    },
+    {
+     "de": "precios_lista",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "pertenece"
+    },
+    {
+     "de": "precios_lista",
+     "a": "productos",
+     "card": "N:1"
+    },
+    {
+     "de": "reglas_precio",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "define"
+    },
+    {
+     "de": "caracterizaciones",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "prueba"
+    },
+    {
+     "de": "despliegues",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "publica"
+    },
+    {
+     "de": "cotizaciones",
+     "a": "listas_precio",
+     "card": "N:0..1",
+     "etiqueta": "cotizada con"
+    },
+    {
+     "de": "cotizaciones",
+     "a": "clientes",
+     "card": "N:1"
+    },
+    {
+     "de": "cotizaciones",
+     "a": "productos",
+     "card": "N:1"
+    },
+    {
+     "de": "cambios",
+     "a": "listas_precio",
+     "card": "N:0..1",
+     "etiqueta": "cambio ITIL"
+    },
+    {
+     "de": "cambios",
+     "a": "usuarios",
+     "card": "N:1",
+     "etiqueta": "solicita / aprueba"
+    },
+    {
+     "de": "auditoria",
+     "a": "usuarios",
+     "card": "N:0..1",
+     "etiqueta": "lo hizo"
+    },
+    {
+     "de": "elementos_config",
+     "a": "cambios",
+     "card": "N:0..1",
+     "etiqueta": "introducido por"
+    },
+    {
+     "de": "relaciones_ci",
+     "a": "elementos_config",
+     "card": "N:1",
+     "etiqueta": "origen / destino"
+    }
+   ],
+   "lienzo": true,
+   "grupos": [
+    {
+     "id": "analisis",
+     "titulo": "Análisis del sistema actual",
+     "color": "azul",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "tablas_legado",
+      "accesos",
+      "modulos",
+      "dependencias"
+     ]
+    },
+    {
+     "id": "acceso",
+     "titulo": "Acceso y auditoría",
+     "color": "verde",
+     "fila": 0,
+     "cols": 1,
+     "tablas": [
+      "usuarios",
+      "auditoria"
+     ]
+    },
+    {
+     "id": "operacion",
+     "titulo": "Operación",
+     "color": "amarillo",
+     "fila": 0,
+     "cols": 3,
+     "tablas": [
+      "lecturas",
+      "incidentes"
+     ]
+    },
+    {
+     "id": "precios",
+     "titulo": "Precios y publicación",
+     "color": "morado",
+     "fila": 1,
+     "cols": 8,
+     "tablas": [
+      "listas_precio",
+      "precios_lista",
+      "productos",
+      "clientes",
+      "reglas_precio",
+      "caracterizaciones",
+      "despliegues",
+      "cotizaciones"
+     ]
+    },
+    {
+     "id": "cmdb",
+     "titulo": "Gestión de cambios · CMDB (esquema itsm)",
+     "color": "gris",
+     "fila": 2,
+     "cols": 3,
+     "tablas": [
+      "cambios",
+      "elementos_config",
+      "relaciones_ci"
+     ]
+    }
+   ],
+   "forma_normal": "3FN",
+   "indices": [
+    {
+     "id": "cot_ventana",
+     "nombre": "cot_ventana",
+     "columnas": "`cotizaciones (ruta, creada_en DESC)`",
+     "tipo": "B-Tree",
+     "para": "La compuerta cada 10 s: `WHERE ruta='nuevo' AND creada_en > now() - interval '60 s'` → error %, p95 y paridad de la ventana",
+     "mejora": "Seq Scan sobre miles de filas → Index Range Scan"
+    },
+    {
+     "id": "lect_disp_ts",
+     "nombre": "lect_disp_ts",
+     "columnas": "`lecturas (dispositivo, ts DESC)`",
+     "tipo": "B-Tree",
+     "para": "Despachos/min del andén en `/en-vivo` y el KPI «min de despacho detenido» (`WHERE dispositivo='anden-despacho-2' ORDER BY ts DESC LIMIT 60`)",
+     "mejora": "Sort en memoria → orden por índice"
+    },
+    {
+     "id": "inc_pend",
+     "nombre": "inc_pend",
+     "columnas": "`incidentes (estado, prioridad) WHERE estado <> 'resuelto'`",
+     "tipo": "B-Tree parcial",
+     "para": "Cola ITIL **Pendientes** de `/incidentes`, ordenada P1 → P3; el índice solo crece con lo abierto",
+     "mejora": "Seq Scan → Index Scan (índice pequeño)"
+    },
+    {
+     "id": "una_vigente",
+     "nombre": "una_vigente",
+     "columnas": "`listas_precio ((true)) WHERE estado='vigente'`",
+     "tipo": "Único parcial",
+     "para": "**Una sola lista vigente**: si dos transacciones intentan promover, la segunda falla con 23505",
+     "mejora": "Regla de negocio en la BD, sin carreras"
+    },
+    {
+     "id": "un_despliegue_activo",
+     "nombre": "un_despliegue_activo",
+     "columnas": "`despliegues ((true)) WHERE estado='activo'`",
+     "tipo": "Único parcial",
+     "para": "**Un solo canary a la vez**: aprobar v9 mientras v8 está en canary → 409",
+     "mejora": "Evita dos fachadas con porcentajes distintos"
+    },
+    {
+     "id": "reglas_precio_lista_id_orden_key",
+     "nombre": "reglas_precio_lista_id_orden_key",
+     "columnas": "`(lista_id, orden)`",
+     "tipo": "Único",
+     "para": "Cargar las reglas en orden para el Intérprete (`ORDER BY orden`)",
+     "mejora": "Garantiza orden determinista"
+    },
+    {
+     "id": "incidentes_evento_ext_id_key",
+     "nombre": "incidentes_evento_ext_id_key",
+     "columnas": "`evento_ext_id`",
+     "tipo": "Único",
+     "para": "Idempotencia de `POST /api/incidentes`: el reenvío del simulador no duplica el ticket",
+     "mejora": "INSERT … ON CONFLICT DO UPDATE"
+    },
+    {
+     "id": "pk_compuestas",
+     "nombre": "PK compuestas",
+     "columnas": "`accesos (modulo_id, tabla_id, operacion)` · `precios_lista (lista_id, sku)`",
+     "tipo": "B-Tree",
+     "para": "Matriz módulo↔tabla de `/dependencias` y precio de un SKU en la lista al cotizar",
+     "mejora": "Lookup por clave en < 1 ms"
+    }
+   ],
+   "titulo_corto": "global (todas las bases)"
+  },
+  "legado": {
+   "titulo": "BD compartida del sistema actual",
+   "columnas": 3,
+   "lienzo": true,
+   "tablas": [
+    {
+     "id": "precios",
+     "col": 0,
+     "fila": 0,
+     "desc": "Escribe: precios (dentro de pedidos) · Leen: pedidos y facturación",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    },
+    {
+     "id": "reglas_desc",
+     "col": 1,
+     "fila": 0,
+     "desc": "Escribe: precios · descuento por volumen, tope y redondeo; otras reglas solo viven en el código",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    },
+    {
+     "id": "pedidos",
+     "col": 0,
+     "fila": 1,
+     "desc": "Escribe: pedidos · Leen: inventario y facturación",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "cliente_id",
+       "k": "FK",
+       "ref": "clientes.id"
+      }
+     ]
+    },
+    {
+     "id": "pedido_lineas",
+     "col": 1,
+     "fila": 1,
+     "desc": "Escribe: pedidos",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "pedido_id",
+       "k": "FK",
+       "ref": "pedidos.id"
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "col": 0,
+     "fila": 2,
+     "desc": "Escriben: **pedidos e inventario** (escritura compartida) · Lee: pedidos",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    },
+    {
+     "id": "movimientos",
+     "col": 1,
+     "fila": 2,
+     "desc": "Escribe: inventario",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "stock_id",
+       "k": "FK",
+       "ref": "stock.id"
+      }
+     ]
+    },
+    {
+     "id": "facturas",
+     "col": 0,
+     "fila": 3,
+     "desc": "Escribe: facturación · Lee: cobros",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "pedido_id",
+       "k": "FK",
+       "ref": "pedidos.id"
+      },
+      {
+       "n": "cliente_id",
+       "k": "FK",
+       "ref": "clientes.id"
+      }
+     ]
+    },
+    {
+     "id": "pagos",
+     "col": 1,
+     "fila": 3,
+     "desc": "Escribe: cobros",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "factura_id",
+       "k": "FK",
+       "ref": "facturas.id"
+      }
+     ]
+    },
+    {
+     "id": "clientes",
+     "col": 2,
+     "fila": 3,
+     "desc": "Leen: pedidos, facturación y cobros",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    }
+   ],
+   "relaciones": [
+    {
+     "de": "pedidos",
+     "a": "clientes",
+     "card": "N:1",
+     "etiqueta": "de"
+    },
+    {
+     "de": "pedido_lineas",
+     "a": "pedidos",
+     "card": "N:1",
+     "etiqueta": "detalle de"
+    },
+    {
+     "de": "movimientos",
+     "a": "stock",
+     "card": "N:1",
+     "etiqueta": "mueve"
+    },
+    {
+     "de": "facturas",
+     "a": "pedidos",
+     "card": "N:1",
+     "etiqueta": "factura"
+    },
+    {
+     "de": "facturas",
+     "a": "clientes",
+     "card": "N:1",
+     "etiqueta": "a nombre de"
+    },
+    {
+     "de": "pagos",
+     "a": "facturas",
+     "card": "N:1",
+     "etiqueta": "paga"
+    }
+   ],
+   "grupos": [
+    {
+     "id": "l-pedidos",
+     "titulo": "Pedidos",
+     "color": "azul",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "pedidos",
+      "pedido_lineas"
+     ]
+    },
+    {
+     "id": "l-precios",
+     "titulo": "Precios · dentro de pedidos",
+     "color": "amarillo",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "precios",
+      "reglas_desc"
+     ]
+    },
+    {
+     "id": "l-inventario",
+     "titulo": "Inventario · stock compartido con pedidos",
+     "color": "morado",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "stock",
+      "movimientos"
+     ]
+    },
+    {
+     "id": "l-maestros",
+     "titulo": "Datos maestros",
+     "color": "gris",
+     "fila": 1,
+     "cols": 1,
+     "tablas": [
+      "clientes"
+     ]
+    },
+    {
+     "id": "l-facturacion",
+     "titulo": "Facturación",
+     "color": "verde",
+     "fila": 1,
+     "cols": 1,
+     "tablas": [
+      "facturas"
+     ]
+    },
+    {
+     "id": "l-cobros",
+     "titulo": "Cobros",
+     "color": "gris",
+     "fila": 1,
+     "cols": 1,
+     "tablas": [
+      "pagos"
+     ]
+    }
+   ],
+   "titulo_corto": "BD compartida del sistema actual",
+   "forma_normal": "sin verificar",
+   "forma_normal_nota": "Solo se conocen las tablas y quién las lee o escribe. Lo que sí se ve: `stock` tiene **dos escritores** (pedidos e inventario) y parte de las reglas de precio vive en el código, no en `reglas_desc`."
+  }
+ },
+ "nodos": [
+  {
+   "id": "monolito",
+   "modelo": "legado",
+   "modelo_fases": {
+    "F2": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros",
+      "l-facturacion",
+      "l-cobros"
+     ],
+     "titulo": "BD compartida · sin precios",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`precios` y `reglas_desc` salieron: su único dueño es el servicio de precios. Lo que queda sigue sin documentar y con `stock` escrito por dos módulos."
+    },
+    "F3": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros",
+      "l-cobros"
+     ],
+     "titulo": "BD compartida · sin facturas",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`facturas` pasó al servicio de facturación; la relación con `pedidos` queda hacia afuera (pie de la tabla) y se alimenta por eventos."
+    },
+    "F4": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros"
+     ],
+     "titulo": "BD compartida · sin pagos",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`pagos` pasó al servicio de cobros, que escucha `factura_emitida` en lugar de leer tablas."
+    },
+    "F5": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros"
+     ],
+     "titulo": "BD compartida · stock en migración",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`stock` todavía vive aquí y lo escriben dos módulos: el inventario nuevo lo recibe por eventos (outbox) mientras se migra."
+    },
+    "End": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-maestros"
+     ],
+     "titulo": "núcleo de pedidos",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "Solo quedan `pedidos`, `pedido_lineas` y `clientes`: ya no hay tablas con dos escritores."
+    }
+   }
+  },
+  {
+   "id": "db",
+   "modelo": {
+    "de": "modelo",
+    "grupos": [
+     "analisis",
+     "acceso",
+     "operacion",
+     "precios"
+    ],
+    "titulo": "Esquema relevo",
+    "forma_normal_nota": "Cada dato se guarda una sola vez: las reglas de precio son filas de `reglas_precio` y cada precio vive en `precios_lista`, ligado a su versión de lista.",
+    "forma_normal": "3FN"
+   }
+  },
+  {
+   "id": "legado-bd",
+   "modelo": "legado"
+  },
+  {
+   "id": "cmdb",
+   "modelo": {
+    "de": "modelo",
+    "grupos": [
+     "cmdb"
+    ],
+    "titulo": "Esquema itsm · CMDB",
+    "forma_normal_nota": "Las dependencias entre elementos van en su propia tabla (`relaciones_ci`, clave compuesta), no repetidas dentro de cada elemento.",
+    "forma_normal": "3FN"
+   }
+  }
+ ],
+ "zonas": [
+  {
+   "titulo": "Datos",
+   "modelo": "modelo"
+  }
+ ]
+}

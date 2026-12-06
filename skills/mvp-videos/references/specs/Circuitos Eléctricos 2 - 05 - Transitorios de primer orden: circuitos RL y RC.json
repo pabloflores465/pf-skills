@@ -1,0 +1,219 @@
+{
+ "curso": "Circuitos Eléctricos 2",
+ "tema": "Transitorios de primer orden: circuitos RL y RC",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos 2 · Tema 5",
+   "titulo": "Transitorios de primer orden: circuitos RL y RC",
+   "subtitulo": "Constante de tiempo, respuesta natural y forzada",
+   "narracion": [
+    "En este video vemos los transitorios de primer orden en circuitos R L y R C: el almacenamiento de energía, la constante de tiempo y la respuesta completa."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Capacitor e inductor",
+   "a": {
+    "tag": "Capacitor",
+    "color": "verde",
+    "items": [
+     "Energía: **w_C = ½ C v²**",
+     "**v_C no cambia** instantáneamente",
+     "**i_C = C · dv/dt**",
+     "En DC estable: **circuito abierto**"
+    ]
+   },
+   "b": {
+    "tag": "Inductor",
+    "color": "rojo",
+    "items": [
+     "Energía: **w_L = ½ L i²**",
+     "**i_L no cambia** instantáneamente",
+     "**v_L = L · di/dt**",
+     "En DC estable: **cortocircuito**"
+    ]
+   },
+   "narracion": [
+    "El capacitor almacena energía en un campo eléctrico: un medio C V cuadrado. Su voltaje no puede cambiar instantáneamente, y la corriente es C por la derivada del voltaje. En corriente directa estable se comporta como circuito abierto.",
+    "El inductor almacena energía en un campo magnético: un medio L I cuadrado. Su corriente no puede cambiar instantáneamente, y el voltaje es L por la derivada de la corriente. En corriente directa estable se comporta como cortocircuito."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Constante de tiempo τ",
+   "columnas": [
+    "Circuito",
+    "Constante de tiempo",
+    "Variable continua"
+   ],
+   "filas": [
+    [
+     "RC",
+     "τ = R · C",
+     "v_C(t)"
+    ],
+    [
+     "RL",
+     "τ = L / R",
+     "i_L(t)"
+    ]
+   ],
+   "nota": "Tras ≈ 5τ el circuito llega al régimen estable (≈ 99.3 %)",
+   "narracion": [
+    "La constante de tiempo de un circuito R C es R por C, y la de un circuito R L es L entre R. La variable que no puede saltar es el voltaje del capacitor o la corriente del inductor. Después de unas cinco constantes de tiempo el circuito llega al régimen estable, cerca del noventa y nueve por ciento."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Respuesta completa",
+   "formulas": [
+    {
+     "nombre": "Forma general",
+     "expr": "x(t) = x(∞) + [x(0^{+}) − x(∞)] · e^{−t/τ}",
+     "nota": "x(∞) = valor final · x(0⁺) = valor inicial justo tras conmutar"
+    },
+    {
+     "nombre": "Descomposición",
+     "expr": "x(t) = respuesta forzada + respuesta natural",
+     "nota": "Forzada: la fuente · Natural: decae con e^(−t/τ)"
+    },
+    {
+     "nombre": "Tras t = τ",
+     "expr": "63.2 % del cambio total",
+     "nota": "A los 5τ: 99.3 %"
+    }
+   ],
+   "narracion": [
+    "La respuesta completa es el valor final más la diferencia entre el valor inicial y el final, multiplicada por e a la menos t entre tau. Se puede ver como la suma de la respuesta forzada, que depende de la fuente, y la respuesta natural, que decae exponencialmente. Después de una constante de tiempo se ha recorrido el sesenta y tres por ciento del cambio, y a las cinco, el noventa y nueve por ciento."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Método para resolver un transitorio",
+   "pasos": [
+    {
+     "titulo": "Hallar la condición inicial v_C(0⁺) o i_L(0⁺)",
+     "texto": ""
+    },
+    {
+     "titulo": "Hallar el valor final x(∞) con el estado estable",
+     "texto": ""
+    },
+    {
+     "titulo": "Calcular τ con la resistencia equivalente",
+     "texto": ""
+    },
+    {
+     "titulo": "Escribir x(t) = x(∞) + [x(0⁺) − x(∞)]e^(−t/τ)",
+     "texto": ""
+    },
+    {
+     "titulo": "Obtener las demás variables con v=L·di/dt o i=C·dv/dt",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Primero se halla la condición inicial, el voltaje del capacitor o la corriente del inductor justo antes de conmutar, porque se conserva. Segundo, el valor final con el estado estable. Tercero, la constante de tiempo con la resistencia equivalente vista por el elemento. Cuarto se escribe la respuesta general. Y por último se obtienen las demás variables con las relaciones de derivada."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo RC: 12 V, 2 kΩ y 100 microfaradios",
+   "columnas": [
+    "Tiempo",
+    "v_C(t) = 12(1 − e^(−t/0.2))"
+   ],
+   "filas": [
+    [
+     "τ = RC = 0.2 s",
+     "—"
+    ],
+    [
+     "t = 0.2 s (1τ)",
+     "7.58 V"
+    ],
+    [
+     "t = 0.6 s (3τ)",
+     "11.40 V"
+    ],
+    [
+     "t = 1 s (5τ)",
+     "11.92 V"
+    ]
+   ],
+   "nota": "Carga: v_C(0⁺) = 0, v_C(∞) = 12 V",
+   "narracion": [
+    "Si cargamos un capacitor de cien microfarads con doce volts a través de dos kiloohms, tau es cero punto dos segundos. El voltaje es doce por uno menos e a la menos t entre cero punto dos. A una constante de tiempo vale siete punto cincuenta y ocho volts, a tres, once punto cuatro, y a cinco, once punto noventa y dos volts."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La constante de tiempo de un circuito RC es:",
+   "opciones": [
+    "L / R",
+    "R · C",
+    "R / C",
+    "1 / (R · C)"
+   ],
+   "correcta": "b",
+   "explicacion": "Para un circuito R C, τ = R · C.",
+   "explicacion_voz": "Para un circuito R C, τ = R · C."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué variable no puede cambiar instantáneamente en un inductor?",
+   "opciones": [
+    "Su voltaje",
+    "La resistencia",
+    "La potencia",
+    "Su corriente"
+   ],
+   "correcta": "d",
+   "explicacion": "La corriente del inductor es continua; el voltaje sí puede saltar.",
+   "explicacion_voz": "La corriente del inductor es continua; el voltaje sí puede saltar."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Tras t = 5τ, la respuesta alcanza aproximadamente:",
+   "opciones": [
+    "99.3 % del valor final",
+    "63.2 % del valor final",
+    "50 %",
+    "100 % exacto"
+   ],
+   "correcta": "a",
+   "explicacion": "Con e^(−5) ≈ 0.0067, queda cerca de 99.3 %.",
+   "explicacion_voz": "Con e^(−5) ≈ 0.0067, queda cerca de 99.3 %."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "En un circuito RL serie, V = 20 V, R = 10 Ω y L = 0.5 H. El interruptor se cierra en t = 0 con corriente inicial cero. Halla τ, i(t) y la corriente a t = τ.",
+   "narracion_enunciado": "En un circuito R L serie, V es veinte volts, R diez ohms y L cero punto cinco henrios. El interruptor se cierra en t igual a cero con corriente inicial cero. Halla tau, la corriente en función del tiempo, y la corriente a una constante de tiempo.",
+   "solucion": [
+    "**τ = L/R = 0.5 / 10 = 0.05 s**",
+    "**i(0⁺) = 0** (el inductor conserva su corriente)",
+    "**i(∞) = V/R = 20 / 10 = 2 A**",
+    "**i(t) = 2(1 − e^(−20t)) A**",
+    "A t = τ: **i = 2(1 − 0.368) ≈ 1.26 A**; régimen estable a ≈ **0.25 s**"
+   ],
+   "narracion_solucion": [
+    "Tau es cero punto cinco entre diez, cincuenta milisegundos. La corriente inicial es cero porque el inductor la conserva. La final es veinte entre diez, dos amperes. Entonces i de t es dos por uno menos e a la menos veinte t. A una constante de tiempo, la corriente es dos por uno menos cero punto trescientos sesenta y ocho, unos uno punto veintiséis amperes, y el régimen estable llega alrededor de doscientos cincuenta milisegundos."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**w_C = ½Cv²**, **w_L = ½Li²**",
+    "**v_C** e **i_L** no saltan",
+    "**τ_RC = RC** · **τ_RL = L/R**",
+    "**x(t) = x(∞) + [x(0⁺) − x(∞)]e^(−t/τ)**",
+    "Estable a ≈ **5τ**"
+   ],
+   "narracion": [
+    "Para llevar al examen: la energía del capacitor es un medio C V cuadrado, y la del inductor un medio L I cuadrado. El voltaje del capacitor y la corriente del inductor no saltan. Tau es R C en un circuito R C, y L entre R en un R L. La respuesta completa es el valor final más la diferencia inicial por la exponencial, y el régimen estable llega a unas cinco constantes de tiempo."
+   ]
+  }
+ ]
+}

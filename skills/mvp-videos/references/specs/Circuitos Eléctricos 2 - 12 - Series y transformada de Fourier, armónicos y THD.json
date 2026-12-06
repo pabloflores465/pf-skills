@@ -1,0 +1,224 @@
+{
+ "curso": "Circuitos Eléctricos 2",
+ "tema": "Series y transformada de Fourier, armónicos y THD",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos 2 · Tema 12",
+   "titulo": "Series y transformada de Fourier, armónicos y THD",
+   "subtitulo": "Formas de onda no senoidales y su espectro",
+   "narracion": [
+    "En este video vemos la serie de Fourier, que descompone una señal periódica en armónicos, la transformada de Fourier para señales no periódicas, y la distorsión armónica total, T H D."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Serie de Fourier",
+   "formulas": [
+    {
+     "nombre": "Forma trigonométrica",
+     "expr": "f(t) = a₀ + Σ [ aₙ cos(nω₀t) + bₙ sen(nω₀t) ]",
+     "nota": "ω₀ = 2π/T · a₀ = valor promedio (componente DC)"
+    },
+    {
+     "nombre": "Forma amplitud–fase",
+     "expr": "f(t) = a₀ + Σ cₙ cos(nω₀t + φₙ)",
+     "nota": "cₙ = √(aₙ² + bₙ²) · φₙ = −arctan(bₙ/aₙ)"
+    },
+    {
+     "nombre": "Coeficientes",
+     "expr": "aₙ = (2/T)∫ f cos(nω₀t) dt  ·  bₙ = (2/T)∫ f sen(nω₀t) dt",
+     "nota": "Integración sobre un período"
+    }
+   ],
+   "narracion": [
+    "Toda señal periódica se descompone en una constante, el valor promedio, más una suma de cosenos y senos de frecuencias múltiplos de la fundamental omega cero. También se escribe como una suma de cosenos con amplitud c n y fase phi n. Los coeficientes se obtienen integrando la señal por el coseno o el seno sobre un período."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Simetrías que simplifican",
+   "columnas": [
+    "Simetría",
+    "Condición",
+    "Qué contiene la serie"
+   ],
+   "filas": [
+    [
+     "Par",
+     "f(−t) = f(t)",
+     "Solo cosenos (bₙ = 0) y a₀"
+    ],
+    [
+     "Impar",
+     "f(−t) = −f(t)",
+     "Solo senos (aₙ = 0, a₀ = 0)"
+    ],
+    [
+     "Media onda",
+     "f(t + T/2) = −f(t)",
+     "Solo armónicos impares"
+    ]
+   ],
+   "nota": "Detectar la simetría ahorra calcular coeficientes",
+   "narracion": [
+    "Si la señal es par, solo tiene cosenos y la constante. Si es impar, solo tiene senos y no tiene constante. Y si tiene simetría de media onda, solo contiene armónicos impares. Detectar la simetría ahorra calcular muchos coeficientes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: onda cuadrada de amplitud A (impar, media onda)",
+   "columnas": [
+    "Armónico",
+    "Amplitud",
+    "Con A = 10 V"
+   ],
+   "filas": [
+    [
+     "1 (fundamental)",
+     "4A/π",
+     "12.73 V"
+    ],
+    [
+     "3",
+     "4A/(3π)",
+     "4.24 V"
+    ],
+    [
+     "5",
+     "4A/(5π)",
+     "2.55 V"
+    ],
+    [
+     "7",
+     "4A/(7π)",
+     "1.82 V"
+    ]
+   ],
+   "nota": "Solo armónicos impares: la amplitud baja como 1/n",
+   "narracion": [
+    "Una onda cuadrada de amplitud A es impar y de media onda, así que solo tiene senos de armónicos impares. La amplitud de cada uno es cuatro A entre n pi. Con A de diez volts, la fundamental es doce punto setenta y tres, el tercero cuatro punto veinticuatro, el quinto dos punto cincuenta y cinco, y el séptimo uno punto ochenta y dos volts. La amplitud baja como uno entre n."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Valor RMS, THD y respuesta de un circuito",
+   "formulas": [
+    {
+     "nombre": "Valor RMS",
+     "expr": "V_rms = √( a₀² + Σ cₙ²/2 )",
+     "nota": "Con cₙ como amplitudes pico"
+    },
+    {
+     "nombre": "Distorsión armónica total",
+     "expr": "THD = √( V₂² + V₃² + … ) / V₁",
+     "nota": "V₁ = fundamental · Senoidal pura: THD = 0 %"
+    },
+    {
+     "nombre": "Respuesta de un circuito",
+     "expr": "Superposición: se resuelve cada armónico con Z(jnω₀)",
+     "nota": "Salida = suma de las respuestas en el tiempo"
+    }
+   ],
+   "narracion": [
+    "El valor R M S es la raíz de la constante al cuadrado más la suma de los c n cuadrado entre dos. La distorsión armónica total es la raíz de la suma de los cuadrados de los armónicos superiores, entre la fundamental; una senoide pura tiene cero por ciento. Y para hallar la respuesta de un circuito se usa superposición: se resuelve cada armónico con la impedancia a n omega cero, y se suman las respuestas en el tiempo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Serie vs transformada",
+   "a": {
+    "tag": "Serie de Fourier",
+    "color": "verde",
+    "items": [
+     "Para señales **periódicas**",
+     "Espectro **discreto**: líneas en nω₀",
+     "Coeficientes aₙ, bₙ o cₙ",
+     "Suma de armónicos"
+    ]
+   },
+   "b": {
+    "tag": "Transformada de Fourier",
+    "color": "rojo",
+    "items": [
+     "Para señales **no periódicas**",
+     "Espectro **continuo**",
+     "**F(ω) = ∫ f(t)·e^(−jωt) dt**",
+     "Se obtiene como límite con T → ∞"
+    ]
+   },
+   "narracion": [
+    "La serie de Fourier sirve para señales periódicas, tiene espectro discreto, con líneas en los múltiplos de omega cero, y es una suma de armónicos.",
+    "La transformada de Fourier sirve para señales no periódicas, tiene espectro continuo, y es la integral de f de t por e a la menos j omega t. Se obtiene como el límite cuando el período tiende a infinito."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una función par contiene en su serie de Fourier:",
+   "opciones": [
+    "Solo senos",
+    "Solo cosenos y la constante",
+    "Solo armónicos impares",
+    "Solo fase"
+   ],
+   "correcta": "b",
+   "explicacion": "Para f(−t) = f(t), bₙ = 0: quedan a₀ y los cosenos.",
+   "explicacion_voz": "Para f(−t) = f(t), bₙ = 0: quedan a₀ y los cosenos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una señal con simetría de media onda contiene:",
+   "opciones": [
+    "Armónicos pares",
+    "Todos los armónicos",
+    "Ninguno",
+    "Solo armónicos impares"
+   ],
+   "correcta": "d",
+   "explicacion": "La simetría de media onda elimina los armónicos pares.",
+   "explicacion_voz": "La simetría de media onda elimina los armónicos pares."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La THD de una señal senoidal pura es:",
+   "opciones": [
+    "0 %",
+    "100 %",
+    "50 %",
+    "Infinita"
+   ],
+   "correcta": "a",
+   "explicacion": "No tiene armónicos superiores, así que THD = 0 %.",
+   "explicacion_voz": "No tiene armónicos superiores, así que THD = 0 %."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una onda cuadrada de 10 V de amplitud se aproxima con sus primeros cuatro armónicos (1, 3, 5 y 7). Calcula su THD con esos términos.",
+   "narracion_enunciado": "Una onda cuadrada de diez volts de amplitud se aproxima con sus primeros cuatro armónicos: el uno, el tres, el cinco y el siete. Calcula su T H D con esos términos.",
+   "solucion": [
+    "V₁ = 4·10/π ≈ **12.73 V**",
+    "V₃ ≈ **4.24 V** · V₅ ≈ **2.55 V** · V₇ ≈ **1.82 V**",
+    "Suma de cuadrados: 4.24² + 2.55² + 1.82² ≈ 18.0 + 6.5 + 3.3 = **27.8**",
+    "√27.8 ≈ **5.27 V**",
+    "**THD ≈ 5.27 / 12.73 ≈ 41 %** (con infinitos armónicos: ≈ 48 %)"
+   ],
+   "narracion_solucion": [
+    "La fundamental es doce punto setenta y tres volts. Los armónicos tres, cinco y siete son cuatro punto veinticuatro, dos punto cincuenta y cinco y uno punto ochenta y dos. La suma de sus cuadrados es dieciocho más seis punto cinco más tres punto tres, veintisiete punto ocho, y su raíz es cinco punto veintisiete. El T H D es cinco punto veintisiete entre doce punto setenta y tres, cerca de cuarenta y uno por ciento. Con infinitos armónicos, llegaría a cerca de cuarenta y ocho por ciento."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Serie de Fourier**: a₀ + Σ(aₙ cos + bₙ sen) para señales periódicas",
+    "**Par** → cosenos · **impar** → senos · **media onda** → impares",
+    "**V_rms = √(a₀² + Σcₙ²/2)**",
+    "**THD = √(ΣVₙ²)/V₁** (n ≥ 2)",
+    "**Transformada**: para señales no periódicas, espectro continuo"
+   ],
+   "narracion": [
+    "Para llevar al examen: la serie de Fourier descompone una señal periódica en constante, cosenos y senos. Par significa cosenos, impar senos, y media onda solo armónicos impares. El valor R M S es la raíz de a cero cuadrado más la suma de c n cuadrado entre dos. El T H D es la raíz de la suma de los armónicos superiores al cuadrado entre la fundamental. Y la transformada de Fourier sirve para señales no periódicas, con espectro continuo."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "curso": "Elaboración de Proyectos 1",
+ "tema": "Riesgos: análisis cualitativo/cuantitativo y respuestas",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 1 · Tema 9",
+   "titulo": "Riesgos: análisis y respuestas",
+   "subtitulo": "Cómo se identifican, califican y responden los riesgos del proyecto",
+   "narracion": [
+    "En este video vemos qué es un riesgo, cómo se redacta, cómo se analiza de forma cualitativa y cuantitativa, cómo se calcula la calificación y el risk score, y las estrategias de respuesta."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Qué es un riesgo",
+   "a": {
+    "tag": "Amenaza (efecto negativo)",
+    "color": "rojo",
+    "items": [
+     "Evento o condición **incierta**",
+     "Afecta al menos un objetivo: tiempo, costo, alcance o calidad",
+     "Si ocurre, se vuelve un **problema**"
+    ]
+   },
+   "b": {
+    "tag": "Oportunidad (efecto positivo)",
+    "color": "verde",
+    "items": [
+     "Evento o condición **incierta**",
+     "Mismo alcance: tiempo, costo, alcance o calidad",
+     "Si ocurre, se vuelve un **beneficio**",
+     "Si el riesgo ya ocurrió, es un **issue** (hecho)"
+    ]
+   },
+   "narracion": [
+    "Un riesgo es un evento o condición incierta que, si ocurre, afecta al menos un objetivo: tiempo, costo, alcance o calidad. Si el efecto es negativo es una amenaza, y si ocurre se vuelve un problema.",
+    "Si el efecto es positivo es una oportunidad, y si ocurre se vuelve un beneficio. Y cuando el riesgo ya ocurrió, deja de ser riesgo y pasa a ser un asunto o hecho, un issue."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Cómo redactar un riesgo",
+   "a": {
+    "tag": "Correcto",
+    "color": "verde",
+    "items": [
+     "**Si** <evento incierto> ocurre, **la tarea puede** <impacto>",
+     "Ej.: Si el proveedor entrega tarde, la tarea puede terminar tarde",
+     "Indica **cuál** es el riesgo y su efecto"
+    ]
+   },
+   "b": {
+    "tag": "Incorrecto",
+    "color": "rojo",
+    "items": [
+     "“Existe el riesgo de terminar tarde”",
+     "“Existe el riesgo de que sea más caro”",
+     "Solo menciona el **impacto**, no la causa"
+    ]
+   },
+   "narracion": [
+    "La redacción correcta es: si ocurre tal evento incierto, la tarea puede tener tal impacto. Por ejemplo, si el proveedor entrega tarde, la tarea puede terminar tarde. Indica cuál es el riesgo y su efecto.",
+    "Es incorrecto decir existe el riesgo de terminar tarde, o de que sea más caro: solo mencionan el impacto, no la causa."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Análisis cualitativo vs cuantitativo",
+   "a": {
+    "tag": "Cualitativo",
+    "color": "verde",
+    "items": [
+     "**Probabilidad** (no puede ser 0)",
+     "**Impacto** en escala acordada (alto/medio/bajo, 1–5…)",
+     "Sirve para crear categorías"
+    ]
+   },
+   "b": {
+    "tag": "Cuantitativo",
+    "color": "rojo",
+    "items": [
+     "Impacto en **días** del cronograma",
+     "Impacto en **dinero** del presupuesto",
+     "Debe ser **coherente** con el cualitativo",
+     "Impacto alto → retraso o costo significativo"
+    ]
+   },
+   "narracion": [
+    "El análisis cualitativo asigna probabilidad, que no puede ser cero, e impacto, en una escala acordada por el equipo. Sirve para crear categorías.",
+    "El análisis cuantitativo mide el impacto en días del cronograma y en dinero del presupuesto, y debe ser coherente con el cualitativo: un impacto alto implica un retraso o costo significativo, o afectar la ruta crítica."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Calificación P × I (escala 1–5 de ejemplo)",
+   "columnas": [
+    "Riesgo",
+    "P",
+    "I",
+    "P × I",
+    "Categoría"
+   ],
+   "filas": [
+    [
+     "R1 amenaza",
+     "4",
+     "5",
+     "20",
+     "Extremo"
+    ],
+    [
+     "R2 amenaza",
+     "3",
+     "3",
+     "9",
+     "Alto"
+    ],
+    [
+     "R3 amenaza",
+     "2",
+     "2",
+     "4",
+     "Moderado"
+    ],
+    [
+     "R4 oportunidad",
+     "3",
+     "2",
+     "−6",
+     "Moderado"
+    ]
+   ],
+   "nota": "Categorías de ejemplo: bajo 1–3 · moderado 4–6 · alto 8–12 · extremo 15–25 · risk score = 20 + 9 + 4 − 6 = 27",
+   "narracion": [
+    "La calificación es probabilidad por impacto. En este ejemplo con escala de uno a cinco: R1, cuatro por cinco, veinte, extremo. R2, tres por tres, nueve, alto. R3, dos por dos, cuatro, moderado. Y R4 es una oportunidad: tres por dos, seis, con signo negativo; para clasificar se usa el valor absoluto, moderado. El risk score del proyecto suma las amenazas y resta las oportunidades: veinte más nueve más cuatro menos seis, veintisiete."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estrategias de respuesta",
+   "columnas": [
+    "Respuesta",
+    "Qué hace"
+   ],
+   "filas": [
+    [
+     "**Escalar**",
+     "Pasa el riesgo a un nivel superior (programa u organización)"
+    ],
+    [
+     "**Evitar**",
+     "Cambia el proceso o entregable para eliminar el riesgo"
+    ],
+    [
+     "**Transferir**",
+     "Lo pasa a otro: seguro o proveedor"
+    ],
+    [
+     "**Mitigar**",
+     "Agrega acciones que reducen probabilidad, impacto o ambos"
+    ],
+    [
+     "**Aceptar**",
+     "Activa (reserva de contingencia) o pasiva (sin acción)"
+    ]
+   ],
+   "nota": "Oportunidades: explotar · mejorar · compartir · escalar · aceptar",
+   "narracion": [
+    "Las respuestas a una amenaza. Escalar: pasar el riesgo a un nivel superior, como el programa o la organización. Evitar: cambiar el proceso o el entregable para eliminar el riesgo. Transferir: pasarlo a otra entidad, como una aseguradora o un proveedor. Mitigar: agregar acciones que reducen la probabilidad, el impacto o ambos. Y aceptar: de forma activa, con reserva de contingencia, o pasiva, sin ninguna acción. Para oportunidades se explota, se mejora, se comparte, se escala o se acepta."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Después de responder",
+   "a": {
+    "tag": "Riesgos derivados",
+    "color": "rojo",
+    "items": [
+     "**Residual**: lo que queda después de mitigar",
+     "**Secundario**: nuevo riesgo causado por la mitigación",
+     "Se registran y se monitorean"
+    ]
+   },
+   "b": {
+    "tag": "No todo se responde",
+    "color": "verde",
+    "items": [
+     "Responder agrega **tareas y costos**",
+     "Puede faltar tiempo o recursos",
+     "A veces responder cuesta **más** que el impacto",
+     "Un **dueño** monitorea y actualiza el registro"
+    ]
+   },
+   "narracion": [
+    "El riesgo residual es el que queda después de mitigar. El riesgo secundario es un nuevo riesgo que nace de implementar la mitigación. Ambos se registran y se monitorean.",
+    "Tampoco se responde a todos los riesgos: responder agrega tareas y costos, puede faltar tiempo o recursos, y a veces responder cuesta más que el impacto. Cada riesgo tiene un dueño que lo monitorea y actualiza el registro."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es una redacción correcta de un riesgo?",
+   "opciones": [
+    "Existe el riesgo de terminar tarde",
+    "El proyecto será más caro",
+    "Habrá retrasos",
+    "Si el proveedor entrega tarde, la tarea puede terminar tarde"
+   ],
+   "correcta": "d",
+   "explicacion": "Incluye el evento incierto y su impacto en la tarea.",
+   "explicacion_voz": "Incluye el evento incierto y su impacto en la tarea."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Contratar un seguro para un riesgo es una respuesta de:",
+   "opciones": [
+    "Evitar",
+    "Transferir",
+    "Mitigar",
+    "Aceptar pasivamente"
+   ],
+   "correcta": "b",
+   "explicacion": "Transferir pasa el riesgo a otra entidad, como una aseguradora.",
+   "explicacion_voz": "Transferir pasa el riesgo a otra entidad, como una aseguradora."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Amenazas con calificación 20 y 9, y una oportunidad con 4. El risk score es:",
+   "opciones": [
+    "25",
+    "33",
+    "17",
+    "29"
+   ],
+   "correcta": "a",
+   "explicacion": "Las oportunidades restan: 20 + 9 − 4 = 25.",
+   "explicacion_voz": "Las oportunidades restan: 20 + 9 − 4 = 25."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Escala 1–5. R1 amenaza: P = 3, I = 4. R2 amenaza: P = 2, I = 5. R3 oportunidad: P = 4, I = 2. (a) Calificación de cada riesgo. (b) Risk score. (c) Se mitiga R1 y su probabilidad baja a 1: ¿nuevo risk score?",
+   "narracion_enunciado": "Escala de uno a cinco. R1 es una amenaza con probabilidad tres e impacto cuatro. R2 es una amenaza con probabilidad dos e impacto cinco. R3 es una oportunidad con probabilidad cuatro e impacto dos. Calcula la calificación de cada riesgo, el risk score, y el nuevo risk score si se mitiga R1 y su probabilidad baja a uno.",
+   "solucion": [
+    "R1 = 3 × 4 = **12** · R2 = 2 × 5 = **10** · R3 = 4 × 2 = 8, con signo negativo = **−8**",
+    "Risk score = 12 + 10 − 8 = **14**",
+    "Mitigando R1: 1 × 4 = **4**",
+    "Nuevo risk score = 4 + 10 − 8 = **6**",
+    "Revisar si la mitigación crea un **riesgo secundario** y qué queda como **residual**"
+   ],
+   "narracion_solucion": [
+    "R1 es tres por cuatro: doce. R2 es dos por cinco: diez. R3 es cuatro por dos: ocho, pero como es oportunidad cuenta negativo. El risk score es doce más diez menos ocho: catorce. Al mitigar R1, la probabilidad baja a uno y la calificación es uno por cuatro: cuatro. El nuevo risk score es cuatro más diez menos ocho: seis. Además hay que revisar si la mitigación crea un riesgo secundario y qué riesgo residual queda."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Riesgo = evento **incierto**; si ocurre es un **issue**",
+    "Redacción: **Si** <evento> **la tarea puede** <impacto>",
+    "Calificación = **P × I** · oportunidades restan al **risk score**",
+    "Respuestas: **escalar, evitar, transferir, mitigar, aceptar**",
+    "**Residual** (queda) · **secundario** (nuevo) · no se responde a todo"
+   ],
+   "narracion": [
+    "Para llevar al examen: un riesgo es un evento incierto, y si ocurre es un issue. Se redacta: si ocurre tal evento, la tarea puede tener tal impacto. La calificación es probabilidad por impacto, y las oportunidades restan al risk score. Las respuestas son escalar, evitar, transferir, mitigar y aceptar. El riesgo residual es el que queda, el secundario es nuevo, y no se responde a todos los riesgos."
+   ]
+  }
+ ]
+}

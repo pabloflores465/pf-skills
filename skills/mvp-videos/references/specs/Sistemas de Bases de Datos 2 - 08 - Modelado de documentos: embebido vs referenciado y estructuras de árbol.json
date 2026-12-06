@@ -1,0 +1,220 @@
+{
+ "curso": "Sistemas de Bases de Datos 2",
+ "tema": "Modelado de documentos: embebido vs referenciado y estructuras de árbol",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas de Bases de Datos 2",
+   "titulo": "Modelado de documentos: ==embebido== o ==referenciado==",
+   "subtitulo": "Y cinco modelos de árbol · 3 preguntas y un caso aplicado",
+   "narracion": [
+    "Repaso de bases de datos dos. Tema: modelado de documentos. Veremos cuándo embeber y cuándo referenciar, y los cinco modelos de árbol de Mongo D B. Después, tres preguntas y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Dos formas de vincular información",
+   "a": {
+    "tag": "Embebido",
+    "color": "verde",
+    "titulo": "Desnormalizado",
+    "items": [
+     "Subdocumentos o arreglos dentro del documento",
+     "Una sola consulta: rápida",
+     "Escritura atómica (un documento)",
+     "Duplica datos compartidos"
+    ]
+   },
+   "b": {
+    "tag": "Referenciado",
+    "titulo": "Normalizado",
+    "items": [
+     "Se guarda el _id de otro documento",
+     "Varias consultas o $lookup",
+     "Varias escrituras: transacción para atomicidad",
+     "No duplica"
+    ]
+   },
+   "pie": "Decisión: **duplicidad contra velocidad**, según los patrones de acceso, no según el diagrama E-R.",
+   "narracion": [
+    "Hay dos formas de vincular información. Embebido: subdocumentos o arreglos dentro del documento. Se lee con una sola consulta, la escritura es atómica porque es un solo documento, pero duplica los datos compartidos.",
+    "Referenciado: se guarda el identificador de otro documento. Requiere varias consultas o lookup, varias escrituras que necesitan una transacción para ser atómicas, pero no duplica.",
+    "La decisión es duplicidad contra velocidad, y se toma según cómo la aplicación consulta, no según el diagrama entidad relación."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "¿Cuál elijo?",
+   "columnas": [
+    "Situación",
+    "Modelo"
+   ],
+   "filas": [
+    [
+     "1 a 1, o 1 a pocos",
+     "Embebido"
+    ],
+    [
+     "Datos que se leen siempre juntos",
+     "Embebido"
+    ],
+    [
+     "Relación \"contiene\"",
+     "Embebido"
+    ],
+    [
+     "1 a muchos grande o N a M",
+     "Referenciado"
+    ],
+    [
+     "Datos compartidos o que cambian mucho",
+     "Referenciado"
+    ],
+    [
+     "Documento que crecería sin límite (16 MB)",
+     "Referenciado"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Embebe cuando la relación es uno a uno o uno a pocos, cuando los datos se leen siempre juntos, o cuando es una relación de contiene.",
+    "Referencia cuando es uno a muchos grande o muchos a muchos, cuando los datos son compartidos o cambian mucho, o cuando el documento crecería sin límite, recordando que el máximo es dieciséis megabytes."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Ejemplo: alumnos de la universidad",
+   "codigo": "// Embebido: el carnet y la dirección van dentro\n{ _id: 1, nombre: \"Ana\",\n  direccion: { zona: 10, ciudad: \"Guatemala\" },\n  telefonos: [\"5555-1111\", \"5555-2222\"] }\n\n// Referenciado: el alumno apunta a sus cursos\n{ _id: 1, nombre: \"Ana\", cursos: [101, 102, 103] }\n{ _id: 101, nombre: \"Bases de Datos 2\" }",
+   "nota": "Dirección y teléfonos: **1 a pocos**, se leen con el alumno. Cursos: **compartidos** por muchos alumnos.",
+   "narracion": [
+    "Un ejemplo con alumnos. La dirección y los teléfonos se embeben: son uno a pocos y se leen junto con el alumno.",
+    "Los cursos se referencian: son compartidos por muchos alumnos, y si cambia el nombre de un curso, se cambia en un solo lugar."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cinco modelos de árbol",
+   "columnas": [
+    "Modelo",
+    "Ejemplo",
+    "Ideal para"
+   ],
+   "filas": [
+    [
+     "Referencia al padre",
+     "parent: \"Databases\"",
+     "Mover nodos fácil"
+    ],
+    [
+     "Referencia a los hijos",
+     "children: [\"MongoDB\"]",
+     "Obtener hijos"
+    ],
+    [
+     "Arreglo de ancestros",
+     "ancestors: [\"Books\", ...]",
+     "Ancestros y descendientes rápido"
+    ],
+    [
+     "Path materializado",
+     "path: \",Books,Databases,\"",
+     "Búsqueda por prefijo (regex)"
+    ],
+    [
+     "Nested sets",
+     "left y right",
+     "Subárbol rápido; árbol estático"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Para árboles, Mongo documenta cinco modelos. Referencia al padre: es fácil mover nodos, pero buscar un subárbol requiere recursión. Referencia a los hijos: fácil obtener los hijos, bueno si el subárbol casi no cambia.",
+    "Arreglo de ancestros: encontrar ancestros y descendientes es muy rápido, con un índice en ancestors. Path materializado: se guarda la ruta como texto y se busca con una expresión regular de prefijo.",
+    "Nested sets, con valores izquierdo y derecho: el subárbol sale rapidísimo con un rango, pero modificar es muy caro porque hay que renumerar, así que sirve para árboles estáticos."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Buenas prácticas",
+   "items": [
+    "Modela según **cómo consulta** la aplicación (patrones de acceso)",
+    "Embebe lo que debe **cambiar junto** (atomicidad por documento)",
+    "Referencia lo que crece sin límite o se comparte",
+    "Puedes hacer modelos **a la medida** de la aplicación",
+    "**Documenta** el modelo: colecciones, campos y por qué embebido o referencia"
+   ],
+   "pie": "La práctica más importante: dejar el modelo documentado para la siguiente persona.",
+   "narracion": [
+    "Buenas prácticas: modela según cómo consulta la aplicación. Embebe lo que debe cambiar junto, por la atomicidad por documento. Referencia lo que crece sin límite o se comparte. Y puedes crear modelos a la medida.",
+    "Y la práctica más importante: documentar el modelo, las colecciones, los campos y por qué se eligió embebido o referencia, para la siguiente persona."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un blog guarda posts y miles de comentarios por post, que crecen sin parar. ¿Qué modelo conviene para los comentarios?",
+   "opciones": [
+    "Embebidos todos en el post",
+    "Referenciados: documentos aparte con el _id del post",
+    "Una sola colección sin _id",
+    "Un campo de texto gigante"
+   ],
+   "correcta": "b",
+   "explicacion": "Crecimiento sin límite: referenciar evita pasar los 16 MB y el documento enorme.",
+   "explicacion_voz": "Con crecimiento sin límite, referenciar evita superar los dieciséis megabytes y documentos enormes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un pedido siempre se lee junto con sus 3 o 4 líneas de detalle, y debe guardarse todo o nada. ¿Qué modelo usa?",
+   "opciones": [
+    "Referenciado con transacción",
+    "Una colección por campo",
+    "Nested sets",
+    "Embebido: líneas como arreglo dentro del pedido"
+   ],
+   "opciones_voz": "a: referenciado con transacción. b: una colección por campo. c: nested sets. d: embebido, con las líneas como arreglo dentro del pedido.",
+   "correcta": "d",
+   "explicacion": "1 a pocos, se leen juntos y la escritura es atómica en un solo documento.",
+   "explicacion_voz": "Es uno a pocos, se leen juntos, y la escritura es atómica en un solo documento."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un catálogo de categorías casi no cambia y se necesita obtener muy rápido todos los ancestros de una categoría. ¿Qué modelo?",
+   "opciones": [
+    "Referencia al padre con recursión",
+    "Referencia a los hijos",
+    "Arreglo de ancestros con índice",
+    "Embebido total"
+   ],
+   "correcta": "c",
+   "explicacion": "El arreglo de ancestros, indexado, encuentra ancestros y descendientes muy rápido.",
+   "explicacion_voz": "El arreglo de ancestros, con índice, encuentra ancestros y descendientes muy rápido."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una universidad modela **Alumno**, **Curso** y **Facultad**. Cada alumno tiene dirección y 2 teléfonos; cursa unos 6 cursos compartidos por cientos de alumnos; las facultades forman un árbol de carreras. ==¿Cómo modela?==",
+   "narracion_enunciado": "Caso aplicado. Una universidad modela alumno, curso y facultad. Cada alumno tiene dirección y dos teléfonos; cursa unos seis cursos compartidos por cientos de alumnos; y las facultades forman un árbol de carreras. ¿Cómo modelas?",
+   "solucion": [
+    "**Dirección y teléfonos:** embebidos en el alumno (1 a pocos)",
+    "**Cursos:** colección aparte; el alumno guarda un arreglo de `_id` (referenciado)",
+    "**Facultades:** modelo de árbol con **arreglo de ancestros** o path materializado",
+    "Índice en `ancestors` y consultas rápidas por rama",
+    "**Documentar** el modelo y por qué cada decisión"
+   ],
+   "narracion_solucion": "Propuesta. Dirección y teléfonos se embeben en el alumno, porque son uno a pocos. Los cursos van en una colección aparte, y el alumno guarda un arreglo de identificadores, porque son compartidos. Las facultades usan un modelo de árbol, con arreglo de ancestros o path materializado, con un índice sobre ancestors para consultar por rama. Y se documenta el modelo y el porqué de cada decisión."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Embebido:** una lectura, atómico, duplica · **Referenciado:** no duplica, más consultas",
+    "Embebe **1 a pocos** y lo que se lee junto; referencia **N a M**, compartido o ilimitado",
+    "Se modela por **patrones de acceso**, no por el diagrama E-R",
+    "Árbol: padre, hijos, **ancestros**, path materializado, nested sets",
+    "**Documenta** el modelo"
+   ],
+   "narracion": [
+    "Para llevar al examen: embebido da una lectura y atomicidad pero duplica, referenciado no duplica pero requiere más consultas. Embebe uno a pocos y lo que se lee junto, y referencia muchos a muchos, lo compartido y lo ilimitado. Se modela por patrones de acceso. Los árboles pueden usar padre, hijos, ancestros, path materializado o nested sets. Y siempre documenta el modelo. ¡Éxito en tu privado!"
+   ]
+  }
+ ]
+}

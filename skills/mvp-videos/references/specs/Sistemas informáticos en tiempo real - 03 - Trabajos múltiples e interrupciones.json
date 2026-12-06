@@ -1,0 +1,202 @@
+{
+ "curso": "Sistemas informáticos en tiempo real",
+ "tema": "Trabajos múltiples e interrupciones",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas informáticos en tiempo real",
+   "titulo": "Trabajos múltiples e ==interrupciones==",
+   "subtitulo": "Concurrencia · ISR · latencia · polling",
+   "narracion": [
+    "Repaso de sistemas informáticos en tiempo real. Tema tres: trabajos múltiples e interrupciones. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de trabajo",
+   "columnas": [
+    "Tipo",
+    "Descripción",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "**Simple**",
+     "Una sola tarea en **bucle**",
+     "Parpadear un LED"
+    ],
+    [
+     "**Múltiple**",
+     "**Varias tareas** con plazos distintos",
+     "Leer sensor y mostrar en pantalla"
+    ],
+    [
+     "**Complejo**",
+     "Tareas que **dependen** unas de otras y comparten recursos",
+     "Control de un robot"
+    ]
+   ],
+   "nota": "Más tareas con plazos propios → se necesita concurrencia",
+   "narracion": [
+    "Un trabajo simple es una sola tarea en un bucle, como parpadear un LED. Un trabajo múltiple tiene varias tareas con plazos distintos, como leer un sensor y mostrar el valor en pantalla. Y un trabajo complejo tiene tareas que dependen unas de otras y comparten recursos, como el control de un robot. A más tareas con plazos propios, se necesita concurrencia."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es una interrupción?",
+   "items": [
+    "Una **señal de hardware** que **detiene** lo que hace el CPU",
+    "El CPU ejecuta una **rutina de servicio**, la **ISR**",
+    "El **vector de interrupciones** guarda la **dirección** de cada ISR",
+    "Cada interrupción tiene una **prioridad**"
+   ],
+   "narracion": [
+    "Una interrupción es una señal de hardware que detiene lo que está haciendo el procesador. El procesador ejecuta entonces una rutina de servicio, la I S R. El vector de interrupciones guarda la dirección de cada I S R, y cada interrupción tiene una prioridad."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Qué pasa cuando llega una interrupción",
+   "nodos": [
+    {
+     "titulo": "Evento",
+     "texto": "Llega la señal"
+    },
+    {
+     "titulo": "Guarda contexto",
+     "texto": "Registros y PC"
+    },
+    {
+     "titulo": "ISR",
+     "texto": "Atiende el evento"
+    },
+    {
+     "titulo": "Restaura",
+     "texto": "Recupera el contexto"
+    },
+    {
+     "titulo": "Continúa",
+     "texto": "Sigue la tarea"
+    }
+   ],
+   "pie": "Regla de oro: la ISR debe ser corta y diferir el trabajo largo a una tarea",
+   "narracion": [
+    "Cuando llega una interrupción: se recibe la señal, se guarda el contexto, se ejecuta la I S R, se restaura el contexto y continúa la tarea. La regla de oro es que la I S R sea corta y difiera el trabajo largo a una tarea."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Latencia de interrupción",
+   "formulas": [
+    {
+     "nombre": "Latencia de interrupción",
+     "expr": "tiempo entre el evento y la primera instrucción de la ISR",
+     "nota": "Incluye el tiempo con interrupciones deshabilitadas"
+    },
+    {
+     "nombre": "Efecto en la respuesta",
+     "expr": "R = latencia + ISR + tarea diferida"
+    },
+    {
+     "nombre": "Para reducirla",
+     "expr": "ISR corta · secciones críticas breves · prioridades bien asignadas"
+    }
+   ],
+   "narracion": [
+    "La latencia de interrupción es el tiempo entre el evento y la primera instrucción de la I S R. Incluye el tiempo con interrupciones deshabilitadas. Afecta la respuesta total: latencia, más la I S R, más la tarea diferida. Se reduce con I S R cortas, secciones críticas breves y prioridades bien asignadas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Polling vs interrupciones",
+   "a": {
+    "tag": "Polling",
+    "color": "verde",
+    "items": [
+     "El CPU **pregunta** una y otra vez",
+     "**Simple** de programar",
+     "**Desperdicia** CPU",
+     "Respuesta **lenta** si hay muchos dispositivos"
+    ]
+   },
+   "b": {
+    "tag": "Interrupciones",
+    "items": [
+     "El dispositivo **avisa** cuando hay evento",
+     "**Respuesta rápida**",
+     "CPU libre para otras tareas",
+     "Más **complejo**: contexto, prioridades"
+    ]
+   },
+   "narracion": [
+    "En el polling, el procesador pregunta una y otra vez. Es simple de programar, pero desperdicia procesador y responde lento si hay muchos dispositivos.",
+    "Con interrupciones, el dispositivo avisa cuando hay un evento. La respuesta es rápida y el procesador queda libre, pero es más complejo, por el contexto y las prioridades."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué debe hacer una buena ISR?",
+   "opciones": [
+    "Ejecutar todo el procesamiento largo",
+    "Ser corta y diferir el trabajo a una tarea",
+    "Deshabilitar siempre las interrupciones",
+    "Esperar con un bucle"
+   ],
+   "correcta": "b",
+   "explicacion": "ISR corta: atiende lo urgente y deja el resto a una tarea.",
+   "explicacion_voz": "La I S R debe ser corta: atiende lo urgente y deja el resto a una tarea."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La latencia de interrupción es el tiempo entre:",
+   "opciones": [
+    "Dos interrupciones consecutivas",
+    "El inicio y el fin de la ISR",
+    "El evento y la primera instrucción de la ISR",
+    "El reinicio y el arranque del CPU"
+   ],
+   "correcta": "c",
+   "explicacion": "Mide cuánto tarda en comenzar la atención del evento.",
+   "explicacion_voz": "Mide cuánto tarda en comenzar la atención del evento."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una desventaja del polling es que:",
+   "opciones": [
+    "Desperdicia tiempo de CPU",
+    "Necesita vector de interrupciones",
+    "No funciona con sensores",
+    "Requiere prioridades de hardware"
+   ],
+   "correcta": "a",
+   "explicacion": "El CPU consulta constantemente aunque no haya eventos.",
+   "explicacion_voz": "El procesador consulta constantemente aunque no haya eventos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un sistema recibe un pulso de un sensor cada 10 ms. La latencia de interrupción es 20 µs, la ISR dura 30 µs y la tarea diferida 2 ms. (1) ¿Cuál es la respuesta total? (2) ¿Cumple un deadline de 5 ms? (3) ¿Qué hacer si la ISR procesara 4 ms de cálculo? (4) ¿Polling o interrupciones? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un sistema recibe un pulso de un sensor cada diez milisegundos. La latencia de interrupción es veinte microsegundos, la I S R dura treinta microsegundos y la tarea diferida dos milisegundos. Uno: cuál es la respuesta total. Dos: cumple un deadline de cinco milisegundos. Tres: qué hacer si la I S R hiciera cuatro milisegundos de cálculo. Cuatro: polling o interrupciones. Resuelve.",
+   "solucion": [
+    "(1) **20 µs + 30 µs + 2 ms = 2,05 ms**",
+    "(2) **Sí**: 2,05 ms ≤ 5 ms",
+    "(3) **Mover el cálculo** a una tarea; la ISR queda corta",
+    "(4) **Interrupciones**: respuesta rápida y CPU libre"
+   ],
+   "narracion_solucion": "Propuesta. Uno: veinte microsegundos, más treinta microsegundos, más dos milisegundos, da dos coma cero cinco milisegundos. Dos: sí cumple, porque dos coma cero cinco es menor que cinco. Tres: mover el cálculo a una tarea, para que la I S R quede corta. Y cuatro: interrupciones, por su respuesta rápida y porque dejan libre el procesador."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Trabajo **simple, múltiple, complejo**: más tareas → **concurrencia**",
+    "**Interrupción** → ISR vía **vector**, con prioridad",
+    "**ISR corta**; el trabajo largo, a una **tarea**",
+    "**Latencia** = evento → primera instrucción de la ISR",
+    "**Polling** desperdicia CPU; **interrupciones** responden rápido"
+   ],
+   "narracion": [
+    "Para llevar al examen. Los trabajos pueden ser simples, múltiples o complejos, y más tareas piden concurrencia. Una interrupción ejecuta una I S R a través del vector, con prioridad. La I S R debe ser corta y diferir el trabajo largo a una tarea. La latencia va del evento a la primera instrucción de la I S R. Y el polling desperdicia procesador, mientras que las interrupciones responden rápido."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "curso": "Emprendimiento y Realidad Guatemalteca",
+ "tema": "Sistemas económicos y desarrollo de los pueblos",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Emprendimiento y Realidad Guatemalteca · Tema 2",
+   "titulo": "Sistemas económicos y desarrollo de los pueblos",
+   "subtitulo": "Capitalismo, socialismo, mercantilismo y por qué salen los países de la pobreza",
+   "narracion": [
+    "En este video comparamos tres corrientes de pensamiento económico: capitalismo, socialismo y mercantilismo. Luego vemos por qué muchos países lograron salir de la pobreza."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tres corrientes de pensamiento",
+   "columnas": [
+    "Rasgo",
+    "Capitalismo",
+    "Socialismo",
+    "Mercantilismo"
+   ],
+   "filas": [
+    [
+     "Propiedad",
+     "Privada",
+     "Colectiva o estatal",
+     "Privada con control del Estado"
+    ],
+    [
+     "Asigna recursos",
+     "Mercado y precios",
+     "Planificación central",
+     "Estado, para acumular riqueza"
+    ],
+    [
+     "Meta",
+     "Ganancia y eficiencia",
+     "Igualdad",
+     "Acumular metales; exportar más que importar"
+    ],
+    [
+     "Comercio",
+     "Libre",
+     "Dirigido por el Estado",
+     "Proteccionismo"
+    ]
+   ],
+   "nota": "Ninguno existe en forma pura: los países combinan elementos",
+   "narracion": [
+    "Comparemos las tres corrientes. En el capitalismo, la propiedad es privada, el mercado y los precios asignan los recursos, la meta es la ganancia y la eficiencia, y el comercio es libre.",
+    "En el socialismo, la propiedad es colectiva o estatal, hay planificación central, la meta es la igualdad, y el comercio lo dirige el Estado.",
+    "En el mercantilismo, la propiedad es privada pero con control del Estado, la meta es acumular metales y exportar más de lo que se importa, y se aplica proteccionismo. Ninguno existe en forma pura: los países combinan elementos."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Ventajas y riesgos de cada sistema",
+   "a": {
+    "tag": "Capitalismo",
+    "color": "verde",
+    "items": [
+     "**Incentivos** a innovar y producir",
+     "**Eficiencia** por competencia",
+     "Riesgo: **desigualdad** y fallas de mercado"
+    ]
+   },
+   "b": {
+    "tag": "Socialismo",
+    "color": "rojo",
+    "items": [
+     "**Redistribución** e igualdad social",
+     "**Cobertura** universal de servicios",
+     "Riesgo: **bajos incentivos** y escasez"
+    ]
+   },
+   "narracion": [
+    "El capitalismo da incentivos a innovar y producir, y eficiencia por competencia. Su riesgo es la desigualdad y las fallas de mercado.",
+    "El socialismo busca redistribución e igualdad, y cobertura universal de servicios. Su riesgo son los bajos incentivos y la escasez."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Aplicar los tres sistemas a una misma situación",
+   "pasos": [
+    {
+     "titulo": "Situación: escasez de empleo formal",
+     "texto": ""
+    },
+    {
+     "titulo": "Capitalismo: atraer inversión y crear empresas",
+     "texto": ""
+    },
+    {
+     "titulo": "Socialismo: empleo público y planificación",
+     "texto": ""
+    },
+    {
+     "titulo": "Mercantilismo: proteger industria y exportar",
+     "texto": ""
+    },
+    {
+     "titulo": "Conclusión: evaluar consecuencias y combinar",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Tomemos una situación del país: la escasez de empleo formal.",
+    "El capitalismo propone atraer inversión y crear empresas.",
+    "El socialismo propone empleo público y planificación.",
+    "El mercantilismo propone proteger la industria nacional y exportar.",
+    "La conclusión es evaluar las consecuencias de cada enfoque y combinar lo mejor de cada uno."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "¿Por qué muchos países salieron de la pobreza?",
+   "columnas": [
+    "Factor",
+    "Cómo ayuda"
+   ],
+   "filas": [
+    [
+     "Instituciones sólidas",
+     "Reglas claras y confianza para invertir"
+    ],
+    [
+     "Apertura comercial",
+     "Mercados más grandes y tecnología"
+    ],
+    [
+     "Educación",
+     "Mano de obra productiva e innovación"
+    ],
+    [
+     "Estado de derecho",
+     "Contratos y propiedad protegidos"
+    ],
+    [
+     "Inversión y ahorro",
+     "Capital para crecer"
+    ]
+   ],
+   "nota": "Ejemplos citados: Corea del Sur, Singapur, Chile",
+   "narracion": [
+    "¿Por qué muchos países salieron de la pobreza? Primero, instituciones sólidas, que dan reglas claras y confianza para invertir. Segundo, apertura comercial, que da acceso a mercados más grandes y tecnología. Tercero, educación, que forma mano de obra productiva e innovación. Cuarto, Estado de derecho, que protege contratos y propiedad. Y quinto, inversión y ahorro, que aportan capital para crecer. Ejemplos citados son Corea del Sur, Singapur y Chile."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es la meta central del mercantilismo?",
+   "opciones": [
+    "Igualdad total",
+    "Libre comercio sin reglas",
+    "Acumular riqueza exportando más de lo que se importa",
+    "Propiedad colectiva"
+   ],
+   "correcta": "c",
+   "explicacion": "Mercantilismo = acumular riqueza (metales) con un saldo comercial favorable y proteccionismo.",
+   "explicacion_voz": "Mercantilismo = acumular riqueza (metales) con un saldo comercial favorable y proteccionismo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el socialismo, los recursos se asignan principalmente por:",
+   "opciones": [
+    "Planificación central",
+    "Precios del mercado",
+    "Competencia libre",
+    "Aranceles"
+   ],
+   "correcta": "a",
+   "explicacion": "En el socialismo la asignación es por planificación central.",
+   "explicacion_voz": "En el socialismo la asignación es por planificación central."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál NO es un factor que ayudó a países a salir de la pobreza?",
+   "opciones": [
+    "Educación",
+    "Estado de derecho",
+    "Apertura comercial",
+    "Debilitar las instituciones"
+   ],
+   "correcta": "d",
+   "explicacion": "Instituciones sólidas, educación, apertura y Estado de derecho ayudan; debilitarlas no.",
+   "explicacion_voz": "Instituciones sólidas, educación, apertura y Estado de derecho ayudan; debilitarlas no."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un país pequeño tiene baja productividad, pocas exportaciones y desconfianza en sus instituciones. (a) ¿Qué sistema pone el mercado y los precios al centro? (b) Menciona dos medidas basadas en los factores que sacaron a otros países de la pobreza. (c) ¿Qué riesgo debe vigilar si aplica solo capitalismo?",
+   "narracion_enunciado": "Un país pequeño tiene baja productividad, pocas exportaciones y desconfianza en sus instituciones. Qué sistema pone el mercado y los precios al centro. Menciona dos medidas basadas en los factores que sacaron a otros países de la pobreza. Y qué riesgo debe vigilar si aplica solo capitalismo.",
+   "solucion": [
+    "**Capitalismo**: el mercado y los precios asignan los recursos",
+    "Medida 1: **fortalecer instituciones** y el Estado de derecho para dar confianza",
+    "Medida 2: **invertir en educación** y abrir el comercio para exportar más",
+    "Riesgo: **desigualdad** y fallas de mercado; conviene políticas sociales complementarias"
+   ],
+   "narracion_solucion": [
+    "El sistema que pone el mercado y los precios al centro es el capitalismo. Como medidas: fortalecer las instituciones y el Estado de derecho para dar confianza, e invertir en educación y abrir el comercio para exportar más. El riesgo de aplicar solo capitalismo es la desigualdad y las fallas de mercado, por lo que conviene complementarlo con políticas sociales."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Capitalismo**: propiedad privada, mercado y precios",
+    "**Socialismo**: propiedad colectiva, planificación central",
+    "**Mercantilismo**: acumular riqueza, proteccionismo",
+    "Salir de la pobreza: **instituciones, apertura, educación, Estado de derecho**",
+    "Los países reales combinan elementos"
+   ],
+   "narracion": [
+    "Para llevar al examen: el capitalismo se basa en propiedad privada, mercado y precios. El socialismo, en propiedad colectiva y planificación central. El mercantilismo busca acumular riqueza con proteccionismo. Para salir de la pobreza ayudaron las instituciones, la apertura comercial, la educación y el Estado de derecho. Y los países reales combinan elementos de los distintos sistemas."
+   ]
+  }
+ ]
+}

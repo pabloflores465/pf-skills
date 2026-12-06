@@ -1,0 +1,153 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Tablas in-memory, homologación y troubleshooting",
+  "aviso": "Basado en el programa del curso (sin diapositivas de clase)",
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "Tablas ==in-memory==, homologación y troubleshooting",
+      "subtitulo": "Velocidad en memoria, ambientes iguales y cómo diagnosticar fallos · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Último tema del curso: tablas en memoria, homologación entre ambientes y troubleshooting. Este video se basa en el programa del curso. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Tablas in-memory: el motor MEMORY",
+      "a": {"tag": "MEMORY · RAM", "titulo": "Rápido pero volátil", "items": ["Datos en RAM: lecturas y escrituras muy rápidas", "Índices hash por defecto", "Se pierden al reiniciar el servidor", "Sin transacciones ni llaves foráneas"]},
+      "b": {"tag": "InnoDB · disco", "color": "verde", "titulo": "Persistente y transaccional", "items": ["Los datos sobreviven a un reinicio", "Más lento que la memoria", "Soporta FK, ACID y bloqueo por fila"]},
+      "pie": "Uso típico de MEMORY: caché, sesiones y tablas temporales.",
+      "narracion": [
+        "En MySQL, el motor MEMORY guarda los datos en la memoria RAM. Las lecturas y escrituras son muy rápidas, y los índices son hash por defecto.",
+        "Pero es volátil: los datos se pierden al reiniciar el servidor, y no tiene transacciones ni llaves foráneas.",
+        "InnoDB, en cambio, guarda en disco: es más lento, pero persistente, con A C I D y bloqueo por fila. El motor MEMORY se usa para caché, sesiones y tablas temporales."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Crear una tabla en memoria y una temporal",
+      "codigo": "CREATE TABLE sesiones_activas (\n  token      CHAR(32) PRIMARY KEY,\n  id_usuario INT,\n  expira     DATETIME\n) ENGINE = MEMORY;\n\nCREATE TEMPORARY TABLE resultados_tmp\n  ENGINE = MEMORY\n  SELECT emp_no, salary FROM salaries\n  WHERE to_date = '9999-01-01';",
+      "nota": "Tras un reinicio, la tabla MEMORY queda **vacía**: la estructura se conserva, los datos no. La tabla **TEMPORARY** vive solo durante la sesión.",
+      "narracion": [
+        "Para crear una tabla en memoria basta con indicar engine igual a memory. Aquí, una tabla de sesiones activas.",
+        "También se pueden crear tablas temporales, que viven solo durante la sesión. Y recuerda: tras un reinicio, la tabla memory queda vacía; la estructura se conserva, pero los datos no."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "¿Cuándo usar una tabla en memoria?",
+      "columnas": ["Caso", "¿En memoria?", "Por qué"],
+      "filas": [
+        ["Sesiones de usuarios", "Sí", "Dato efímero y muy consultado"],
+        ["Caché de resultados", "Sí", "Se puede reconstruir si se pierde"],
+        ["Cálculo intermedio de un procedimiento", "Sí", "Tabla temporal de la sesión"],
+        ["Historial de salarios", "No", "Debe ser durable y es voluminoso"],
+        ["Pagos y facturas", "No", "Requiere transacciones y durabilidad"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Se usa memoria para lo efímero y lo muy consultado: sesiones de usuarios, cachés de resultados que se pueden reconstruir, y cálculos intermedios dentro de un procedimiento.",
+        "No se usa para datos que deben ser durables, como el historial de salarios, ni para datos que requieren transacciones, como pagos y facturas."
+      ]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Homologación: alinear ambientes y sistemas",
+      "pasos": [
+        {"titulo": "Inventariar", "texto": "diferencias de tablas, columnas, tipos, índices y nombres entre ambientes"},
+        {"titulo": "Definir el estándar", "texto": "nomenclatura y tipos comunes (por ejemplo DECIMAL para dinero)"},
+        {"titulo": "Scripts versionados", "texto": "ALTER e INSERT de migración, revisados y guardados en el control de versiones"},
+        {"titulo": "Aplicar por etapas", "texto": "primero desarrollo y QA, y al final producción"},
+        {"titulo": "Validar", "texto": "conteos, llaves y datos coinciden entre ambientes"}
+      ],
+      "narracion": [
+        "Homologar es alinear estructuras, tipos de datos, nomenclatura y datos entre ambientes, como desarrollo, QA y producción, o entre sistemas distintos.",
+        "Se empieza inventariando las diferencias, y definiendo un estándar común, por ejemplo, decimal para dinero.",
+        "Luego se escriben scripts de migración versionados, se aplican primero en desarrollo y QA, y al final en producción. Y se valida que los conteos, las llaves y los datos coincidan."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Troubleshooting: ¿qué herramienta uso?",
+      "columnas": ["Síntoma", "Herramienta o comando"],
+      "filas": [
+        ["Consulta lenta", "Slow query log y EXPLAIN"],
+        ["Consultas largas o conexiones colgadas", "SHOW PROCESSLIST"],
+        ["Bloqueos y deadlocks", "SHOW ENGINE INNODB STATUS"],
+        ["Caídas o fallos al iniciar", "El error log del servidor"],
+        ["Errores de integridad", "Revisar FK, UNIQUE y los códigos de error (1062, 1213)"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Para diagnosticar una consulta lenta, usa el slow query log y explain. Para ver consultas largas o conexiones colgadas, usa show processlist.",
+        "Para bloqueos y deadlocks, show engine innodb status muestra el último deadlock detectado. Las caídas se revisan en el error log, y los errores de integridad se resuelven revisando las llaves foráneas, las restricciones únicas y los códigos de error, como mil sesenta y dos y mil doscientos trece."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Metodología de troubleshooting",
+      "nodos": [
+        {"titulo": "Reproducir", "texto": "con los mismos datos y la misma carga"},
+        {"titulo": "Medir", "texto": "slow log, EXPLAIN, PROCESSLIST"},
+        {"titulo": "Aislar la causa", "texto": "¿red, aplicación o base de datos?"},
+        {"titulo": "Corregir", "texto": "índice, reescritura o configuración"}
+      ],
+      "pie": "Y siempre **verificar** que el problema desapareció y no apareció otro.",
+      "narracion": [
+        "La metodología es siempre la misma. Primero reproducir el problema, con los mismos datos y la misma carga. Luego medir, con el slow log, explain y processlist.",
+        "Después aislar la causa: ¿es la red, la aplicación o la base de datos? Luego corregir, con un índice, una reescritura o un cambio de configuración. Y al final, verificar que el problema desapareció."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una web guarda sesiones de usuarios con lecturas constantes, y puede perderlas al reiniciar. ¿Qué conviene?",
+      "opciones": ["InnoDB con llaves foráneas", "Una tabla con motor MEMORY", "Una columna LONGBLOB", "Una vista materializada"],
+      "opciones_voz": "a: InnoDB con llaves foráneas. b: una tabla con motor memory. c: una columna long blob. d: una vista materializada.",
+      "correcta": "b",
+      "explicacion": "Dato efímero y muy leído: MEMORY da velocidad; si se pierde, el usuario inicia sesión de nuevo.",
+      "explicacion_voz": "Es un dato efímero y muy leído, así que memory da velocidad. Si se pierde al reiniciar, el usuario solo vuelve a iniciar sesión."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Se sospecha de un deadlock. ¿Qué comando muestra el último deadlock detectado por InnoDB?",
+      "opciones": ["SHOW TABLES", "EXPLAIN", "SHOW ENGINE INNODB STATUS", "SHOW INDEX"],
+      "opciones_voz": "a: show tables. b: explain. c: show engine innodb status. d: show index.",
+      "correcta": "c",
+      "explicacion": "SHOW ENGINE INNODB STATUS incluye la sección del último deadlock.",
+      "explicacion_voz": "Show engine innodb status incluye una sección con el último deadlock detectado. Explain muestra el plan de una consulta, y show index lista los índices."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Desarrollo usa DOUBLE para precios y producción DECIMAL(10,2). ¿Qué proceso corrige la diferencia?",
+      "pregunta_voz": "Desarrollo usa double para los precios y producción usa decimal de diez coma dos. ¿Qué proceso corrige la diferencia entre ambientes?",
+      "opciones": ["Homologación con scripts de migración versionados", "Truncar la tabla en producción", "Cambiar solo desarrollo, sin script", "Crear una vista con CAST"],
+      "opciones_voz": "a: homologación con scripts de migración versionados. b: truncar la tabla en producción. c: cambiar solo desarrollo, sin script. d: crear una vista con cast.",
+      "correcta": "a",
+      "explicacion": "Homologar = alinear ambientes con scripts versionados, probados antes de producción.",
+      "explicacion_voz": "Homologar es alinear los ambientes con scripts de migración versionados, probados antes de llegar a producción. Truncar borraría datos."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "En una aseguradora, QA guarda 'monto' como DOUBLE y producción como DECIMAL(10,2). Un reporte semanal tarda 40 s solo en producción, y la tabla de sesiones del portal, en InnoDB, lo vuelve lento. ==Proponga el plan.==",
+      "narracion_enunciado": "Caso aplicado. En una aseguradora, QA guarda el monto como double, y producción como decimal de diez coma dos. Un reporte semanal tarda cuarenta segundos solo en producción, y la tabla de sesiones del portal, que está en InnoDB, lo vuelve lento. Propón el plan.",
+      "solucion": [
+        "Homologar a **DECIMAL(10,2)** con un script de migración **versionado**, probado primero en QA",
+        "Reporte lento: **slow query log** y **EXPLAIN** para buscar `type: ALL` y falta de índice",
+        "Corregir con un **índice** o reescritura y volver a medir con EXPLAIN",
+        "Sesiones: tabla **MEMORY** (o caché); se acepta perderlas al reiniciar",
+        "Verificar en producción: tiempos, conteos de filas y errores"
+      ],
+      "narracion_solucion": "Propuesta. Primero se homologa el monto a decimal de diez coma dos en ambos ambientes, con un script de migración versionado, probado antes en QA. Para el reporte lento, se revisa el slow query log y se usa explain para buscar un tipo all, es decir, un full scan por falta de índice. Se corrige con un índice o reescribiendo la consulta, y se vuelve a medir con explain. Las sesiones del portal pasan a una tabla memory, o a una caché, porque son un dato efímero y muy leído, aceptando que se pierdan al reiniciar. Y al final se verifican los tiempos, los conteos de filas y los errores en producción."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**MEMORY:** datos en RAM, índices hash, **volátil**; sin transacciones ni FK",
+        "Úsala para **sesiones, caché y tablas temporales**; no para pagos ni historiales",
+        "**Homologación:** inventariar → estándar → **scripts versionados** → QA → producción",
+        "Herramientas: **slow log, EXPLAIN, PROCESSLIST, INNODB STATUS, error log**",
+        "Método: **reproducir → medir → aislar → corregir → verificar**"
+      ],
+      "narracion": ["Para llevar al examen: el motor memory guarda en RAM, usa índices hash y es volátil. Sirve para sesiones, caché y tablas temporales, pero no para pagos ni historiales. La homologación alinea ambientes con scripts de migración versionados, primero en QA y al final en producción. Para diagnosticar, usa el slow log, explain, processlist, innodb status y el error log. Y sigue siempre el método: reproducir, medir, aislar, corregir y verificar. Con esto terminas bases de datos uno. ¡Éxito en tu privado!"]
+    }
+  ]
+}

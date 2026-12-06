@@ -1,0 +1,206 @@
+{
+ "curso": "Teoría General de Sistemas",
+ "tema": "Administración de proyectos de software: las 4 P y métricas de proceso y proyecto",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Teoría General de Sistemas",
+   "titulo": "Administración de proyectos: las ==4 P== y las métricas",
+   "subtitulo": "Personal · producto · proceso · proyecto · métricas de proceso y proyecto",
+   "narracion": [
+    "Repaso de teoría general de sistemas. Tema trece: administración de proyectos de software, las cuatro P y las métricas de proceso y proyecto. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Las 4 P de la administración de proyectos",
+   "columnas": [
+    "P",
+    "Qué abarca"
+   ],
+   "filas": [
+    [
+     "**Personal**",
+     "El **factor más importante**: personas, equipos y comunicación"
+    ],
+    [
+     "**Producto**",
+     "Alcance y objetivos: **qué** se va a construir"
+    ],
+    [
+     "**Proceso**",
+     "Actividades marco y modelo de proceso a seguir"
+    ],
+    [
+     "**Proyecto**",
+     "Planeación, seguimiento y control: **tiempo, costo y riesgos**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Las cuatro P: personal, el factor más importante, con personas, equipos y comunicación. Producto, que define alcance y objetivos. Proceso, que define las actividades marco y el modelo a seguir. Y proyecto, que abarca planeación, seguimiento y control de tiempo, costo y riesgos."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Administrar el proyecto",
+   "items": [
+    "Se **planea** el alcance, el calendario y los **recursos**",
+    "Se **monitorea** el avance frente al plan y se aplican **correctivos**",
+    "Se gestionan **riesgos** y **cambios**",
+    "Buen proyecto: **objetivos claros**, equipo motivado, comunicación y **mediciones** para decidir con datos"
+   ],
+   "narracion": [
+    "Administrar un proyecto es planear el alcance, el calendario y los recursos; monitorear el avance frente al plan y aplicar correctivos; y gestionar riesgos y cambios. Un buen proyecto tiene objetivos claros, equipo motivado, comunicación y mediciones para decidir con datos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Medidas, métricas e indicadores",
+   "columnas": [
+    "Concepto",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "**Medida**",
+     "Valor **puntual** de un atributo (p. ej. 120 errores)"
+    ],
+    [
+     "**Métrica**",
+     "Medida **cuantitativa** del grado en que un sistema, componente o proceso tiene un atributo"
+    ],
+    [
+     "**Indicador**",
+     "Métrica o combinación que da una **visión** del proceso, proyecto o producto"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Las métricas permiten **mejorar el proceso** y **controlar el proyecto**.",
+   "narracion": [
+    "Una medida es un valor puntual de un atributo, como ciento veinte errores. Una métrica es una medida cuantitativa del grado en que un sistema, componente o proceso tiene un atributo. Y un indicador es una métrica o combinación que da una visión del proceso, el proyecto o el producto. Las métricas permiten mejorar el proceso y controlar el proyecto."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Métricas de proceso y de proyecto",
+   "a": {
+    "tag": "De proceso",
+    "color": "verde",
+    "items": [
+     "Son **estratégicas**: se recopilan de **muchos proyectos** a lo largo del tiempo",
+     "Buscan **mejorar el proceso** de la organización",
+     "Ejemplo: errores hallados antes de entregar, **defectos entregados**, esfuerzo, calendario"
+    ]
+   },
+   "b": {
+    "tag": "De proyecto",
+    "items": [
+     "Son **tácticas**: ayudan al gerente a **adaptar** el flujo y las tareas",
+     "Estiman **esfuerzo y costo**, siguen el avance y **evalúan la calidad**",
+     "Ejemplo: **puntos de función** y **líneas de código**"
+    ]
+   },
+   "narracion": [
+    "Las métricas de proceso son estratégicas: se recopilan de muchos proyectos a lo largo del tiempo para mejorar el proceso de la organización, como los errores hallados antes de entregar y los defectos entregados.",
+    "Las métricas de proyecto son tácticas: ayudan al gerente a adaptar el flujo y las tareas, estiman esfuerzo y costo, siguen el avance y evalúan la calidad. Por ejemplo, los puntos de función y las líneas de código."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Métricas de tamaño y de calidad",
+   "columnas": [
+    "Métrica",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Líneas de código (LOC)",
+     "Mide el **tamaño** por líneas; fácil, pero depende del lenguaje"
+    ],
+    [
+     "Puntos de función (PF)",
+     "Mide la **funcionalidad** entregada al usuario; **independiente del lenguaje**"
+    ],
+    [
+     "Errores y defectos",
+     "**Error:** hallado antes de entregar; **defecto:** hallado **después** de entregar"
+    ],
+    [
+     "DRE",
+     "**Eficiencia de eliminación de defectos** = E / (E + D); cercana a 1 es mejor"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Las líneas de código miden el tamaño; son fáciles de obtener, pero dependen del lenguaje. Los puntos de función miden la funcionalidad entregada al usuario y son independientes del lenguaje.",
+    "Un error se halla antes de entregar el software, y un defecto, después de entregarlo. La eficiencia de eliminación de defectos, D R E, es errores sobre errores más defectos; mientras más cercana a uno, mejor."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es, según la administración de proyectos de software, el factor más importante de las 4 P?",
+   "opciones": [
+    "Producto",
+    "Proceso",
+    "Personal",
+    "Proyecto"
+   ],
+   "correcta": "c",
+   "explicacion": "El personal es el factor más importante.",
+   "explicacion_voz": "El personal es el factor más importante de las cuatro P."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una métrica recopilada de muchos proyectos para mejorar el proceso de la organización es una métrica:",
+   "opciones": [
+    "De proyecto",
+    "De proceso",
+    "De línea de código",
+    "Táctica"
+   ],
+   "correcta": "b",
+   "explicacion": "Métrica de proceso: estratégica, de muchos proyectos, para mejorar el proceso.",
+   "explicacion_voz": "Una métrica de proceso es estratégica, y se recopila de muchos proyectos para mejorar el proceso."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si se hallan 90 errores antes de entregar y 10 defectos después, la DRE es:",
+   "opciones": [
+    "0,10",
+    "0,90",
+    "1,00",
+    "9,00"
+   ],
+   "correcta": "b",
+   "explicacion": "DRE = E / (E + D) = 90 / 100 = 0,90.",
+   "explicacion_voz": "La D R E es errores sobre errores más defectos: noventa entre cien, es decir, cero coma noventa."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un equipo entrega un sistema: hallaron 180 errores en pruebas y, ya en producción, los usuarios reportan 20 defectos. (1) Calcule la DRE. (2) ¿Cuál de las 4 P cuida calendario y costo? (3) Para estimar esfuerzo sin depender del lenguaje, ¿qué métrica de tamaño usaría? (4) ¿Es métrica de proceso o de proyecto el seguimiento del avance semanal? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un equipo entrega un sistema: hallaron ciento ochenta errores en pruebas y, ya en producción, los usuarios reportan veinte defectos. Uno: calcula la D R E. Dos: cuál de las cuatro P cuida calendario y costo. Tres: para estimar esfuerzo sin depender del lenguaje, qué métrica de tamaño usarías. Cuatro: es métrica de proceso o de proyecto el seguimiento del avance semanal. Resuelve.",
+   "solucion": [
+    "(1) **DRE = 180 / (180 + 20) = 0,90**",
+    "(2) **Proyecto**: planeación, seguimiento y control de tiempo, costo y riesgos",
+    "(3) **Puntos de función**: independientes del lenguaje",
+    "(4) **De proyecto** (táctica): sigue el avance y permite correctivos"
+   ],
+   "narracion_solucion": "Propuesta. Uno: D R E es ciento ochenta entre ciento ochenta más veinte, igual a cero coma noventa. Dos: la P de proyecto, que cuida planeación, seguimiento y control de tiempo, costo y riesgos. Tres: puntos de función, que son independientes del lenguaje. Y cuatro: es una métrica de proyecto, táctica, porque sigue el avance y permite correctivos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 P:** personal (el más importante), producto, proceso, proyecto",
+    "**Medida, métrica, indicador**",
+    "**Proceso:** estratégicas, varios proyectos; **proyecto:** tácticas, esfuerzo y avance",
+    "**LOC** (tamaño) y **puntos de función** (funcionalidad)",
+    "**DRE = E / (E + D)**"
+   ],
+   "narracion": [
+    "Para llevar al examen. Las cuatro P: personal, que es el más importante, producto, proceso y proyecto. Medida, métrica e indicador. Las métricas de proceso son estratégicas y de varios proyectos; las de proyecto son tácticas y de esfuerzo y avance. Líneas de código miden tamaño, y puntos de función miden funcionalidad. Y D R E es errores sobre errores más defectos."
+   ]
+  }
+ ]
+}

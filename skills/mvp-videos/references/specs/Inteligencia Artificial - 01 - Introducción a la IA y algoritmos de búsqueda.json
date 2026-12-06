@@ -1,0 +1,276 @@
+{
+ "curso": "Inteligencia Artificial",
+ "tema": "Introducción a la IA y algoritmos de búsqueda",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Inteligencia Artificial · Tema 1",
+   "titulo": "Introducción a la IA y algoritmos de búsqueda",
+   "subtitulo": "Agentes racionales, BFS, DFS, costo uniforme y A*",
+   "narracion": [
+    "En este video vemos qué es la inteligencia artificial según Russell y Norvig, el concepto de agente racional, y los algoritmos de búsqueda: no informados e informados, con A estrella."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cuatro enfoques de la IA (Russell & Norvig)",
+   "columnas": [
+    "",
+    "Como humano",
+    "Racionalmente"
+   ],
+   "filas": [
+    [
+     "Pensar",
+     "Modelado cognitivo",
+     "Leyes del pensamiento (lógica)"
+    ],
+    [
+     "Actuar",
+     "Prueba de Turing",
+     "Agente racional"
+    ]
+   ],
+   "nota": "El enfoque dominante hoy: el agente racional, que actúa para maximizar su resultado esperado",
+   "narracion": [
+    "Russell y Norvig describen cuatro enfoques de la inteligencia artificial: pensar como humano, con el modelado cognitivo; actuar como humano, con la prueba de Turing; pensar racionalmente, con las leyes del pensamiento y la lógica; y actuar racionalmente, con el agente racional. Este último es el enfoque dominante hoy: un agente que actúa para maximizar su resultado esperado."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Agente y entorno",
+   "nodos": [
+    {
+     "titulo": "Entorno",
+     "texto": "Mundo del agente"
+    },
+    {
+     "titulo": "Sensores",
+     "texto": "Percepciones"
+    },
+    {
+     "titulo": "Agente",
+     "texto": "Decide"
+    },
+    {
+     "titulo": "Actuadores",
+     "texto": "Acciones"
+    }
+   ],
+   "pie": "Agente: función de las percepciones a las acciones · Medida de rendimiento + PEAS",
+   "narracion": [
+    "Un agente percibe el entorno con sensores, decide, y actúa sobre él con actuadores. Es una función de las percepciones a las acciones. Se describe con la medida de rendimiento, el entorno, los actuadores y los sensores, el esquema P E A S."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Propiedades del entorno",
+   "columnas": [
+    "Propiedad",
+    "Fácil",
+    "Difícil"
+   ],
+   "filas": [
+    [
+     "Observabilidad",
+     "Totalmente observable",
+     "Parcialmente observable"
+    ],
+    [
+     "Determinismo",
+     "Determinista",
+     "Estocástico"
+    ],
+    [
+     "Episodios",
+     "Episódico",
+     "Secuencial"
+    ],
+    [
+     "Dinamismo",
+     "Estático",
+     "Dinámico"
+    ],
+    [
+     "Estados",
+     "Discreto",
+     "Continuo"
+    ]
+   ],
+   "nota": "Ej.: el ajedrez es observable, determinista, secuencial, estático y discreto",
+   "narracion": [
+    "El entorno se clasifica según su observabilidad, si es totalmente o parcialmente observable; su determinismo, determinista o estocástico; si es episódico o secuencial; estático o dinámico; y discreto o continuo. El ajedrez es totalmente observable, determinista, secuencial, estático y discreto."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Búsqueda no informada",
+   "columnas": [
+    "Algoritmo",
+    "Completo",
+    "Óptimo",
+    "Tiempo",
+    "Espacio"
+   ],
+   "filas": [
+    [
+     "BFS (anchura)",
+     "Sí",
+     "Si costos iguales",
+     "O(b^d)",
+     "O(b^d)"
+    ],
+    [
+     "DFS (profundidad)",
+     "No (ciclos o infinito)",
+     "No",
+     "O(b^m)",
+     "O(b·m)"
+    ],
+    [
+     "Costo uniforme",
+     "Sí",
+     "Sí",
+     "≈ O(b^d)",
+     "≈ O(b^d)"
+    ]
+   ],
+   "nota": "b: factor de ramificación · d: profundidad de la meta · m: profundidad máxima",
+   "narracion": [
+    "En la búsqueda no informada, la anchura, o B F S, es completa y óptima si los costos son iguales, pero usa tiempo y memoria de b a la d. La profundidad, o D F S, no es completa ni óptima, pero usa poca memoria: b por m. Y el costo uniforme expande siempre el nodo de menor costo acumulado, y es completo y óptimo. Con b de diez y d de cinco, B F S ya explora cerca de cien mil nodos."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Búsqueda informada: A*",
+   "formulas": [
+    {
+     "nombre": "Función de evaluación",
+     "expr": "f(n) = g(n) + h(n)",
+     "nota": "g: costo desde el inicio hasta n · h: estimación de n a la meta"
+    },
+    {
+     "nombre": "Heurística admisible",
+     "expr": "h(n) ≤ h*(n)  (nunca sobreestima)",
+     "nota": "Con h admisible, A* es óptimo (en grafos: h consistente)"
+    },
+    {
+     "nombre": "Casos extremos",
+     "expr": "h = 0 → costo uniforme  ·  g = 0 → voraz",
+     "nota": "A* combina costo recorrido y costo estimado"
+    }
+   ],
+   "narracion": [
+    "A estrella expande el nodo con menor f de n, que es g de n más h de n: el costo desde el inicio más la estimación hasta la meta. Si la heurística es admisible, es decir, nunca sobreestima el costo real, A estrella es óptimo. Con h igual a cero se reduce a costo uniforme, y con g igual a cero, a búsqueda voraz."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: grafo S → A, B → G",
+   "columnas": [
+    "Arista",
+    "Costo",
+    "Heurística h",
+    "Nodo"
+   ],
+   "filas": [
+    [
+     "S → A",
+     "2",
+     "h(A) = 4",
+     "f(A) = 2 + 4 = 6"
+    ],
+    [
+     "S → B",
+     "3",
+     "h(B) = 2",
+     "f(B) = 3 + 2 = 5"
+    ],
+    [
+     "A → G",
+     "5",
+     "—",
+     "Ruta S-A-G = 7"
+    ],
+    [
+     "B → G",
+     "2",
+     "—",
+     "Ruta S-B-G = 5 (óptima)"
+    ]
+   ],
+   "nota": "A* expande B primero (f = 5) y llega a G con costo 5; BFS podría devolver S-A-G (7)",
+   "narracion": [
+    "En el grafo del ejemplo, de S a A cuesta dos y de S a B cuesta tres. De A a G, cinco, y de B a G, dos. Con las heurísticas h de A igual a cuatro y h de B igual a dos, f de A es seis y f de B es cinco. A estrella expande B primero y llega a G con costo cinco, la ruta óptima. B F S, que ignora los costos, podría devolver S A G, de costo siete."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una heurística admisible es la que:",
+   "opciones": [
+    "Nunca subestima el costo",
+    "Nunca sobreestima el costo real",
+    "Siempre es cero",
+    "Siempre es mayor que g"
+   ],
+   "correcta": "b",
+   "explicacion": "Admisible: h(n) ≤ costo real hasta la meta.",
+   "explicacion_voz": "Admisible: h(n) ≤ costo real hasta la meta."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La función de evaluación de A* es:",
+   "opciones": [
+    "f(n) = g(n) + h(n)",
+    "f(n) = h(n)",
+    "f(n) = g(n) − h(n)",
+    "f(n) = g(n) · h(n)"
+   ],
+   "correcta": "a",
+   "explicacion": "A* suma el costo recorrido y el estimado.",
+   "explicacion_voz": "A* suma el costo recorrido y el estimado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué algoritmo usa menos memoria?",
+   "opciones": [
+    "BFS",
+    "Costo uniforme",
+    "A*",
+    "DFS"
+   ],
+   "correcta": "d",
+   "explicacion": "DFS usa O(b·m): solo guarda un camino.",
+   "explicacion_voz": "DFS usa O(b·m): solo guarda un camino."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Con el grafo del ejemplo (S→A = 2, S→B = 3, A→G = 5, B→G = 2; h(A) = 4, h(B) = 2), indica el orden de expansión de A* y la ruta final. Luego calcula cuántos nodos explora BFS en el peor caso con b = 10 y d = 5.",
+   "narracion_enunciado": "Con el grafo del ejemplo, de S a A dos, de S a B tres, de A a G cinco y de B a G dos, con h de A igual a cuatro y h de B igual a dos, indica el orden de expansión de A estrella y la ruta final. Luego calcula cuántos nodos explora B F S en el peor caso con b de diez y d de cinco.",
+   "solucion": [
+    "Expande **S** → f(A) = 2 + 4 = **6**, f(B) = 3 + 2 = **5**",
+    "Expande **B** (menor f) → G con g = 3 + 2 = **5**, f = 5",
+    "G (f = 5) sale antes que A (f = 6): **ruta S-B-G, costo 5**",
+    "**Óptima** porque h es admisible (h(A) = 4 ≤ 5; h(B) = 2 ≤ 2)",
+    "BFS: 1 + b + … + b^d ≈ **10⁵ ≈ 111 111 nodos** (b = 10, d = 5)"
+   ],
+   "narracion_solucion": [
+    "A estrella expande S: f de A es seis y f de B es cinco. Expande B, el de menor f, y alcanza G con costo cinco. G, con f de cinco, sale antes que A, con seis: la ruta es S B G con costo cinco, óptima porque la heurística es admisible. En el peor caso, B F S explora uno más diez, más cien, y así hasta diez a la cinco: unos ciento once mil nodos."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 enfoques** de IA; hoy: **agente racional**",
+    "Entorno: observable, determinista, episódico, estático, discreto",
+    "**BFS** completo · **DFS** poca memoria · **UCS** óptimo",
+    "**A***: f = g + h, óptimo con **h admisible**",
+    "Complejidad típica: **O(b^d)**"
+   ],
+   "narracion": [
+    "Para llevar al examen: hay cuatro enfoques de la inteligencia artificial, y hoy domina el agente racional. El entorno se describe con observabilidad, determinismo, episodios, dinamismo y estados. B F S es completo, D F S usa poca memoria y el costo uniforme es óptimo. A estrella usa f igual a g más h y es óptimo con heurística admisible. La complejidad típica es b a la d."
+   ]
+  }
+ ]
+}

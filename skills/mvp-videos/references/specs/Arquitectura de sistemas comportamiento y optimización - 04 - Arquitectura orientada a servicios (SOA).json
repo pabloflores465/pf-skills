@@ -1,0 +1,226 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Arquitectura orientada a servicios (SOA)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Arquitectura orientada a ==servicios==",
+   "subtitulo": "SOA · conceptos · roles · principios · ventajas y desventajas",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema cuatro: arquitectura orientada a servicios, o S O A. Veremos conceptos, roles, principios, ventajas y desventajas. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es SOA?",
+   "items": [
+    "Las aplicaciones **usan servicios disponibles en la red**, llamados por comunicación a través de Internet",
+    "Permite **combinar servicios existentes** para formar aplicaciones",
+    "Principios de diseño para integrar componentes en un sistema **coherente y descentralizado**",
+    "**Alinea los procesos de negocio con los sistemas de T I**"
+   ],
+   "narracion": [
+    "S O A es un enfoque en el que las aplicaciones hacen uso de servicios disponibles en la red, llamados mediante comunicación por Internet. Permite combinar servicios existentes para formar aplicaciones, integra componentes en un sistema coherente y descentralizado, y alinea los procesos de negocio con los sistemas de T I."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Conceptos clave",
+   "columnas": [
+    "Concepto",
+    "Significado"
+   ],
+   "filas": [
+    [
+     "Servicio",
+     "Unidad de lógica que corre en una red; maneja un proceso de negocio o tarea técnica; **relativamente independiente**"
+    ],
+    [
+     "Orquestación",
+     "Un servicio **agrega datos de otros** o crea flujos de trabajo para atender al consumidor"
+    ],
+    [
+     "Coreografía",
+     "Interacción coordinada de servicios **sin un único punto de control**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Un servicio es una unidad de lógica que corre en una red, maneja un proceso de negocio o una tarea técnica, y es relativamente independiente de otro software.",
+    "La orquestación ocurre cuando un servicio agrega datos de otros o crea flujos de trabajo para atender al consumidor. La coreografía es la interacción coordinada de servicios sin un único punto de control."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Roles en SOA",
+   "nodos": [
+    {
+     "titulo": "Proveedor",
+     "texto": "publica servicios y su contrato en un registro"
+    },
+    {
+     "titulo": "Registro",
+     "texto": "metadatos y contrato: uso, requisitos, tarifas"
+    },
+    {
+     "titulo": "Consumidor",
+     "texto": "localiza el servicio y lo vincula y usa"
+    }
+   ],
+   "narracion": [
+    "Hay dos roles. El proveedor del servicio lo pone a disposición y puede publicarlo en un registro, con un contrato que especifica su naturaleza, su uso, los requisitos y las tarifas. El consumidor localiza los metadatos en el registro y desarrolla el cliente para vincular y usar el servicio."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Principios de SOA (1 de 2)",
+   "columnas": [
+    "Principio",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Contrato estandarizado",
+     "Descrito en documentos de descripción del servicio"
+    ],
+    [
+     "Acoplamiento flexible",
+     "Componentes autónomos con pocas dependencias"
+    ],
+    [
+     "Abstracción",
+     "El servicio se define por su contrato; **oculta su lógica**"
+    ],
+    [
+     "Reutilización",
+     "Componentes reutilizables: menos tiempo y costo"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Los principios son siete. Primero, contrato de servicio estandarizado. Segundo, acoplamiento flexible, con servicios autónomos y pocas dependencias. Tercero, abstracción: el servicio se define por su contrato y oculta su lógica. Y cuarto, reutilización, que reduce tiempo y costos de desarrollo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Principios de SOA (2 de 2)",
+   "columnas": [
+    "Principio",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Autonomía",
+     "Control sobre la lógica que encapsula"
+    ],
+    [
+     "Descubrimiento",
+     "Descritos con metadatos para poder encontrarlos"
+    ],
+    [
+     "Compatibilidad (composición)",
+     "Se combinan por orquestación y coreografía"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Quinto, autonomía: el servicio controla la lógica que encapsula. Sexto, descubrimiento: se describen con metadatos para poder encontrarlos. Y séptimo, composición: los servicios son bloques de construcción que se combinan con orquestación y coreografía."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Ventajas y desventajas de SOA",
+   "a": {
+    "tag": "Ventajas",
+    "color": "verde",
+    "items": [
+     "**Reutilización** de servicios",
+     "**Fácil mantenimiento**: servicios independientes",
+     "**Independiente de la plataforma**",
+     "Más **fiable**: es fácil depurar servicios pequeños",
+     "**Escalable**: servicios en distintos servidores"
+    ]
+   },
+   "b": {
+    "tag": "Desventajas",
+    "color": "rojo",
+    "items": [
+     "**Alta sobrecarga**: se validan parámetros en cada interacción",
+     "**Alta inversión** inicial",
+     "**Gestión compleja**: millones de mensajes"
+    ]
+   },
+   "narracion": [
+    "Las ventajas son: reutilización, fácil mantenimiento, independencia de la plataforma, mayor fiabilidad porque es fácil depurar servicios pequeños, y escalabilidad al ejecutarse en distintos servidores.",
+    "Las desventajas son: alta sobrecarga, porque se validan los parámetros en cada interacción, alta inversión inicial, y la gestión compleja de una cantidad enorme de mensajes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En SOA, ¿cómo se llama la interacción coordinada de servicios sin un único punto de control?",
+   "opciones": [
+    "Orquestación",
+    "Coreografía",
+    "Descubrimiento",
+    "Abstracción"
+   ],
+   "correcta": "b",
+   "explicacion": "Coreografía: interacción coordinada sin punto único de control. La orquestación sí tiene un control central.",
+   "explicacion_voz": "Coreografía es la interacción coordinada sin punto único de control. La orquestación, en cambio, sí tiene un control central."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué principio de SOA indica que el servicio oculta su lógica y se define solo por su contrato?",
+   "opciones": [
+    "Reutilización",
+    "Descubrimiento",
+    "Acoplamiento flexible",
+    "Abstracción"
+   ],
+   "correcta": "d",
+   "explicacion": "Abstracción: el servicio se define por su contrato y encapsula su lógica.",
+   "explicacion_voz": "Abstracción: el servicio se define por su contrato y encapsula su lógica."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es una desventaja de SOA?",
+   "opciones": [
+    "Dependencia de la plataforma",
+    "Alta sobrecarga por validar parámetros en cada interacción",
+    "Imposibilidad de reutilizar servicios",
+    "Baja escalabilidad"
+   ],
+   "correcta": "b",
+   "explicacion": "La validación constante de parámetros genera alta sobrecarga; además requiere gran inversión.",
+   "explicacion_voz": "La validación constante de parámetros genera alta sobrecarga, y además SOA requiere una gran inversión inicial."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un banco quiere armar la app de préstamos con servicios ya existentes de clientes, scoring y pagos, publicados en un registro. (1) ¿Quiénes son proveedor y consumidor? (2) ¿Qué documento describe cómo usar cada servicio? (3) ¿Orquestación o coreografía si un servicio coordina a los demás? (4) Un riesgo. ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un banco quiere armar la aplicación de préstamos con servicios ya existentes de clientes, scoring y pagos, publicados en un registro. Uno: quiénes son proveedor y consumidor. Dos: qué documento describe cómo usar cada servicio. Tres: orquestación o coreografía si un servicio coordina a los demás. Y cuatro: un riesgo. Resuelve.",
+   "solucion": [
+    "(1) **Proveedores**: equipos de clientes, scoring y pagos; **consumidor**: la app de préstamos",
+    "(2) El **contrato de servicio** publicado en el registro (uso, requisitos, tarifas)",
+    "(3) **Orquestación**: un servicio coordina el flujo de los demás",
+    "(4) Riesgo: **sobrecarga** y gestión de muchos mensajes; requiere gran inversión",
+    "Beneficio: **reutilización** y mantenimiento independiente"
+   ],
+   "narracion_solucion": "Propuesta. Los proveedores son los equipos de clientes, scoring y pagos, y el consumidor es la aplicación de préstamos. El contrato de servicio, publicado en el registro, describe uso, requisitos y tarifas. Si un servicio coordina el flujo de los demás, es orquestación. Un riesgo es la sobrecarga y la gestión de muchos mensajes, además de la alta inversión. El beneficio es la reutilización y el mantenimiento independiente."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SOA:** aplicaciones que consumen servicios de la red",
+    "**Roles:** proveedor y consumidor, con **registro y contrato**",
+    "**Orquestación** con control; **coreografía** sin punto único de control",
+    "**7 principios:** contrato, acoplamiento flexible, abstracción, reutilización, autonomía, descubrimiento, composición",
+    "**Contra:** sobrecarga, inversión alta y gestión compleja"
+   ],
+   "narracion": [
+    "Para llevar al examen. S O A: aplicaciones que consumen servicios de la red. Roles: proveedor y consumidor, con registro y contrato. Orquestación tiene control; coreografía no tiene punto único de control. Siete principios: contrato, acoplamiento flexible, abstracción, reutilización, autonomía, descubrimiento y composición. Y sus contras: sobrecarga, inversión alta y gestión compleja."
+   ]
+  }
+ ]
+}

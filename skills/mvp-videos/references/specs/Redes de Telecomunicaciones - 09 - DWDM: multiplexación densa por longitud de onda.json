@@ -1,0 +1,235 @@
+{
+ "curso": "Redes de Telecomunicaciones",
+ "tema": "DWDM: multiplexación densa por longitud de onda",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Redes de Telecomunicaciones",
+   "titulo": "==DWDM==: multiplexación densa por longitud de onda",
+   "subtitulo": "Lambdas · canales · EDFA · OTN",
+   "narracion": [
+    "Repaso de redes de telecomunicaciones. Tema nueve: D W D M, multiplexación densa por longitud de onda. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "¿Por qué DWDM?",
+   "a": {
+    "tag": "El problema",
+    "color": "verde",
+    "items": [
+     "En **STM-64 (10 Gbps)** el ancho de bit es de **picosegundos**",
+     "Sobre esa velocidad la fibra **altera sus parámetros** de transmisión",
+     "Aparecen **disturbios**: disminución de amplitud y **distorsión** de pulsos"
+    ]
+   },
+   "b": {
+    "tag": "La solución",
+    "items": [
+     "En vez de acelerar un solo canal, **enviar varias longitudes de onda** por la misma fibra",
+     "Cada longitud de onda (**lambda**, un «color») lleva un **canal independiente**",
+     "Se multiplica la **capacidad** sin tender más fibra"
+    ]
+   },
+   "narracion": [
+    "El problema: en S T M sesenta y cuatro, a diez gigabits, el ancho de bit es de picosegundos. Sobre esa velocidad la fibra altera sus parámetros y aparecen disturbios: menor amplitud y distorsión de pulsos.",
+    "La solución: en vez de acelerar un solo canal, enviar varias longitudes de onda por la misma fibra. Cada lambda, un color, lleva un canal independiente, y se multiplica la capacidad sin tender más fibra."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es DWDM?",
+   "items": [
+    "**Dense Wavelength Division Multiplexing**: forma de **WDM** muy densa",
+    "Transmite **simultáneamente** muchas señales de **distintas longitudes de onda** por **una sola fibra**",
+    "Cada canal usa una lambda distinta, así que **no interfieren entre sí**",
+    "El receptor usa un **demultiplexor** que separa las lambdas"
+   ],
+   "narracion": [
+    "D W D M significa multiplexación densa por división de longitud de onda. Es una forma muy densa de W D M. Transmite simultáneamente muchas señales de distintas longitudes de onda por una sola fibra. Cada canal usa una lambda distinta, así que no interfieren entre sí. Y el receptor usa un demultiplexor que separa las lambdas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Especificaciones técnicas",
+   "columnas": [
+    "Parámetro",
+    "Valor"
+   ],
+   "filas": [
+    [
+     "**Rango de longitudes de onda**",
+     "**1530 – 1625 nm**"
+    ],
+    [
+     "**Número de canales**",
+     "Hasta **80 – 96**"
+    ],
+    [
+     "**Espaciado entre canales**",
+     "**0,8 a 0,4 nm**"
+    ],
+    [
+     "**Velocidad por canal**",
+     "Hasta **100 Gbps**"
+    ]
+   ],
+   "nota": "Capacidad total = número de canales × velocidad por canal",
+   "narracion": [
+    "El rango de longitudes de onda es de mil quinientos treinta a mil seiscientos veinticinco nanómetros. Admite hasta ochenta a noventa y seis canales. El espaciado entre canales es de cero coma ocho a cero coma cuatro nanómetros. Y la velocidad llega hasta cien gigabits por canal. La capacidad total es el número de canales por la velocidad por canal."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cómo funciona un enlace DWDM",
+   "nodos": [
+    {
+     "titulo": "Láseres",
+     "texto": "Una lambda por canal"
+    },
+    {
+     "titulo": "Multiplexor",
+     "texto": "Combina en una fibra"
+    },
+    {
+     "titulo": "Amplificador",
+     "texto": "Refuerza todos los canales"
+    },
+    {
+     "titulo": "Demultiplexor",
+     "texto": "Separa las lambdas"
+    },
+    {
+     "titulo": "Receptor",
+     "texto": "Convierte a datos"
+    }
+   ],
+   "pie": "La amplificación es óptica: no se convierte la señal a eléctrica",
+   "narracion": [
+    "Cómo funciona un enlace: un láser por canal, cada uno con su lambda; el multiplexor combina todo en una fibra; los amplificadores refuerzan todos los canales a la vez; el demultiplexor separa las lambdas; y el receptor convierte cada una en datos. La amplificación es óptica: no se convierte la señal a eléctrica."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Amplificación y gestión",
+   "columnas": [
+    "Elemento",
+    "Función"
+   ],
+   "filas": [
+    [
+     "**EDFA**",
+     "Amplificador de **fibra dopada con erbio**"
+    ],
+    [
+     "**SOA**",
+     "Amplificador óptico de **semiconductor**"
+    ],
+    [
+     "**Raman**",
+     "Amplifica **en la propia fibra**"
+    ],
+    [
+     "**Filtros y redes de difracción**",
+     "**Multiplexan y demultiplexan** longitudes de onda"
+    ],
+    [
+     "**Gestión de red**",
+     "Mide **calidad y potencia por canal** y ajusta lambda y potencia"
+    ]
+   ],
+   "nota": "DWDM-OTN: transporte óptico en redes de gran capacidad",
+   "narracion": [
+    "E D F A es el amplificador de fibra dopada con erbio. S O A es el amplificador óptico de semiconductor. Raman amplifica en la propia fibra. Los filtros de interferencia y las redes de difracción multiplexan y demultiplexan las longitudes de onda. Y la gestión de red mide la calidad y la potencia de cada canal, y ajusta lambda y potencia. D W D M con O T N es el transporte óptico en redes de gran capacidad."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Aplicaciones de DWDM",
+   "a": {
+    "tag": "Redes y centros de datos",
+    "color": "verde",
+    "items": [
+     "**Troncales de larga distancia** de telecomunicaciones",
+     "**Interconexión de data centers** y edificios",
+     "Más **velocidad y fiabilidad** entre servidores"
+    ]
+   },
+   "b": {
+    "tag": "Medios y ciencia",
+    "items": [
+     "**Video** HD y UHD sin pérdida de calidad",
+     "**Televisión** por cable y satélite",
+     "**Ciencia:** señales ópticas, por ejemplo en **LIGO**"
+    ]
+   },
+   "narracion": [
+    "En redes y centros de datos: troncales de larga distancia, interconexión de data centers y edificios, con más velocidad y fiabilidad entre servidores.",
+    "En medios y ciencia: video H D y U H D sin pérdida de calidad, televisión por cable y satélite, y señales ópticas en experimentos científicos, como L I G O."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué distingue a cada canal en DWDM?",
+   "opciones": [
+    "Su dirección IP",
+    "Su longitud de onda (lambda)",
+    "Su tamaño de celda",
+    "Su número de DLCI"
+   ],
+   "correcta": "b",
+   "explicacion": "Cada canal viaja en una lambda distinta por la misma fibra.",
+   "explicacion_voz": "Cada canal viaja en una lambda distinta por la misma fibra."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué amplificador usa fibra dopada con erbio?",
+   "opciones": [
+    "Raman",
+    "SOA",
+    "Regenerador eléctrico",
+    "EDFA"
+   ],
+   "correcta": "d",
+   "explicacion": "EDFA = Erbium-Doped Fiber Amplifier.",
+   "explicacion_voz": "E D F A significa amplificador de fibra dopada con erbio."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si un sistema DWDM tiene 40 canales de 100 Gbps, su capacidad total es:",
+   "opciones": [
+    "4 Tbps",
+    "400 Gbps",
+    "40 Gbps",
+    "10 Tbps"
+   ],
+   "correcta": "a",
+   "explicacion": "40 × 100 Gbps = 4 000 Gbps = 4 Tbps.",
+   "explicacion_voz": "Cuarenta por cien gigabits son cuatro mil gigabits, cuatro terabits."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un operador debe llevar 8 Tbps entre dos ciudades con una sola fibra. (1) ¿Cuántos canales de 100 Gbps necesita? (2) ¿Cabe en un sistema de 96 canales? (3) ¿Por qué se requieren amplificadores en un tramo largo? (4) ¿Qué ventaja da DWDM frente a tender más fibras? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un operador debe llevar ocho terabits entre dos ciudades con una sola fibra. Uno: cuántos canales de cien gigabits necesita. Dos: cabe en un sistema de noventa y seis canales. Tres: por qué se requieren amplificadores en un tramo largo. Cuatro: qué ventaja da D W D M frente a tender más fibras. Resuelve.",
+   "solucion": [
+    "(1) **8 000 Gbps ÷ 100 Gbps = 80 canales**",
+    "(2) **Sí**: 80 ≤ 96 canales",
+    "(3) La señal óptica **se atenúa con la distancia**: **EDFA** u otro amplificador la refuerza",
+    "(4) **Multiplica la capacidad** de la fibra existente: **menos costo y obra**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: ocho mil gigabits entre cien, ochenta canales. Dos: sí, porque ochenta es menor que noventa y seis. Tres: la señal óptica se atenúa con la distancia, y un E D F A u otro amplificador la refuerza. Y cuatro: multiplica la capacidad de la fibra existente, con menos costo y menos obra."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**DWDM:** muchas **lambdas** en **una sola fibra**, cada una un canal",
+    "**1530–1625 nm**, hasta **80–96 canales**, espaciado **0,8–0,4 nm**, hasta **100 Gbps** por canal",
+    "**Capacidad = canales × velocidad por canal**",
+    "**EDFA/SOA/Raman** amplifican sin pasar a eléctrico; usos: troncales y data centers"
+   ],
+   "narracion": [
+    "Para llevar al examen. D W D M pone muchas lambdas en una sola fibra, cada una como un canal. Opera entre mil quinientos treinta y mil seiscientos veinticinco nanómetros, con hasta ochenta a noventa y seis canales, espaciado de cero coma ocho a cero coma cuatro nanómetros, y hasta cien gigabits por canal. La capacidad es canales por velocidad por canal. Y E D F A, S O A y Raman amplifican sin pasar a eléctrico; se usa en troncales y data centers."
+   ]
+  }
+ ]
+}

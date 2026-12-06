@@ -1,0 +1,205 @@
+{
+ "curso": "Redes de Telecomunicaciones",
+ "tema": "PCM: muestreo, cuantización y codificación",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Redes de Telecomunicaciones",
+   "titulo": "==PCM==: muestreo, cuantización y codificación",
+   "subtitulo": "Nyquist · niveles · 64 kbps · DPCM · Delta · Sigma-Delta",
+   "narracion": [
+    "Repaso de redes de telecomunicaciones. Tema cuatro: P C M, modulación por código de pulso. Muestreo, cuantización y codificación. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es PCM?",
+   "items": [
+    "**Modulación por Código de Pulso**: transmite audio **de forma digital**",
+    "Convierte la señal **analógica** en una **secuencia de números digitales**",
+    "Es la forma **tradicional** de pasar audio analógico a digital",
+    "Usada en **telefonía, radiodifusión, TV digital, CD/DVD y medicina**"
+   ],
+   "narracion": [
+    "P C M significa modulación por código de pulso. Transmite audio de forma digital: convierte la señal analógica en una secuencia de números digitales. Es la forma tradicional de pasar audio analógico a digital, y se usa en telefonía, radiodifusión, televisión digital, C D y D V D, y medicina."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Etapas de PCM",
+   "nodos": [
+    {
+     "titulo": "Muestreo",
+     "texto": "Muestras regulares"
+    },
+    {
+     "titulo": "Cuantizar",
+     "texto": "Asigna un nivel"
+    },
+    {
+     "titulo": "Codificar",
+     "texto": "Palabra binaria"
+    },
+    {
+     "titulo": "Enviar",
+     "texto": "Canal o disco"
+    },
+    {
+     "titulo": "Recuperar",
+     "texto": "Decodifica"
+    }
+   ],
+   "pie": "Etapas: muestreo, cuantización, codificación, transmisión y reconstrucción. El receptor hace el proceso inverso",
+   "narracion": [
+    "Las etapas de P C M son: muestreo, que toma muestras a intervalos regulares; cuantización, que asigna un nivel de amplitud; codificación, que genera una palabra binaria de longitud fija; transmisión o almacenamiento; y reconstrucción, donde el receptor decodifica e interpola para volver a la señal analógica."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Muestreo y tasa de bits",
+   "formulas": [
+    {
+     "nombre": "Teorema de Nyquist-Shannon",
+     "expr": "fs ≥ 2 · fmax",
+     "nota": "La frecuencia de muestreo debe ser al menos el doble de la frecuencia máxima"
+    },
+    {
+     "nombre": "Niveles de cuantización",
+     "expr": "niveles = 2^n",
+     "nota": "n = bits por muestra; más bits = más resolución, más datos"
+    },
+    {
+     "nombre": "Tasa de bits",
+     "expr": "R = fs × n",
+     "nota": "Voz: 8 000 muestras/s × 8 bits = 64 kbps"
+    }
+   ],
+   "narracion": [
+    "Teorema de Nyquist-Shannon: la frecuencia de muestreo debe ser mayor o igual que dos veces la frecuencia máxima. Los niveles de cuantización son dos a la n, con n bits por muestra: más bits dan más resolución, pero más datos. Y la tasa de bits es fs por n. En voz: ocho mil muestras por segundo por ocho bits son sesenta y cuatro kilobits por segundo."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Variantes de PCM",
+   "columnas": [
+    "Variante",
+    "Qué transmite",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "**PCM**",
+     "El **valor completo** de cada muestra",
+     "Palabra fija, p. ej. 8 bits"
+    ],
+    [
+     "**DPCM**",
+     "La **diferencia** entre muestras sucesivas",
+     "**Menos información** y menos sensible al ruido"
+    ],
+    [
+     "**Modulación Delta (DM)**",
+     "Solo el **cambio** respecto a la muestra anterior (**1 bit**)",
+     "Puede sufrir **error de gran salto**"
+    ],
+    [
+     "**Sigma-Delta (Σ-Δ)**",
+     "**1 bit** a **alta frecuencia**, luego se filtra",
+     "Audio digital, TV digital, audio por Internet"
+    ]
+   ],
+   "nota": "Más compresión por muestra = menos bits que enviar",
+   "narracion": [
+    "P C M transmite el valor completo de cada muestra, en una palabra fija. D P C M transmite la diferencia entre muestras sucesivas: menos información y menos sensibilidad al ruido. La modulación delta transmite solo el cambio respecto a la muestra anterior, con un bit, y puede sufrir error de gran salto. Y Sigma Delta usa un bit a alta frecuencia y luego filtra; se usa en audio digital, televisión digital y audio por Internet."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Aplicaciones de PCM",
+   "a": {
+    "tag": "Comunicaciones",
+    "color": "verde",
+    "items": [
+     "**Telefonía:** digitaliza la voz (**64 kbps**)",
+     "**Radiodifusión:** señal digital por satélite o red terrestre",
+     "**Televisión digital:** audio **PCM** + video **MPEG**"
+    ]
+   },
+   "b": {
+    "tag": "Almacenamiento y salud",
+    "items": [
+     "**Grabación de audio:** CD, DVD, discos duros",
+     "**Cine y música:** audio analógico en medios digitales",
+     "**Medicina:** señales de actividad cardíaca y cerebral"
+    ]
+   },
+   "narracion": [
+    "En comunicaciones: telefonía, que digitaliza la voz a sesenta y cuatro kilobits; radiodifusión, por satélite o red terrestre; y televisión digital, con audio P C M y video M P E G.",
+    "En almacenamiento y salud: grabación en C D, D V D y discos duros; cine y música; y medicina, para señales de actividad cardíaca y cerebral."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Según Nyquist-Shannon, para una señal de 4 kHz la frecuencia mínima de muestreo es:",
+   "opciones": [
+    "2 kHz",
+    "4 kHz",
+    "8 kHz",
+    "16 kHz"
+   ],
+   "correcta": "c",
+   "explicacion": "fs ≥ 2 × fmax = 2 × 4 kHz = 8 kHz.",
+   "explicacion_voz": "fs mayor o igual que dos por fmax: dos por cuatro kilohertz, ocho kilohertz."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué variante de PCM transmite la diferencia entre muestras sucesivas?",
+   "opciones": [
+    "DPCM",
+    "PCM convencional",
+    "Sigma-Delta",
+    "Ninguna"
+   ],
+   "correcta": "a",
+   "explicacion": "DPCM envía diferencias, reduciendo la información transmitida.",
+   "explicacion_voz": "D P C M envía diferencias, reduciendo la información transmitida."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Con n = 8 bits por muestra, ¿cuántos niveles de cuantización hay?",
+   "opciones": [
+    "64",
+    "128",
+    "512",
+    "256"
+   ],
+   "correcta": "d",
+   "explicacion": "2^8 = 256 niveles.",
+   "explicacion_voz": "Dos a la ocho son doscientos cincuenta y seis niveles."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Se digitaliza voz telefónica con fmax = 4 kHz y 8 bits por muestra. (1) ¿Frecuencia de muestreo mínima? (2) ¿Cuántos niveles de cuantización? (3) ¿Tasa de bits? (4) Si se pasa a 12 bits, ¿qué cambia? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Se digitaliza voz telefónica con frecuencia máxima de cuatro kilohertz y ocho bits por muestra. Uno: frecuencia de muestreo mínima. Dos: cuántos niveles de cuantización. Tres: tasa de bits. Cuatro: si se pasa a doce bits, qué cambia. Resuelve.",
+   "solucion": [
+    "(1) **fs ≥ 2 × 4 kHz = 8 kHz** (8 000 muestras/s)",
+    "(2) **2^8 = 256 niveles**",
+    "(3) **8 000 × 8 = 64 000 bps = 64 kbps**",
+    "(4) **2^12 = 4 096 niveles**: más resolución, pero **8 000 × 12 = 96 kbps** (más datos)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: dos por cuatro kilohertz, ocho kilohertz, o sea ocho mil muestras por segundo. Dos: dos a la ocho, doscientos cincuenta y seis niveles. Tres: ocho mil por ocho, sesenta y cuatro mil bits por segundo, sesenta y cuatro kilobits. Y cuatro: con doce bits hay cuatro mil noventa y seis niveles, más resolución, pero la tasa sube a noventa y seis kilobits por segundo: más datos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PCM:** muestreo → cuantización → codificación → transmisión → reconstrucción",
+    "**Nyquist:** fs ≥ 2·fmax · **niveles = 2^n** · **R = fs × n**",
+    "**Voz:** 8 kHz × 8 bits = **64 kbps**",
+    "**Variantes:** DPCM (diferencias), Delta (1 bit), Sigma-Delta (1 bit a alta frecuencia)"
+   ],
+   "narracion": [
+    "Para llevar al examen. P C M es muestreo, cuantización, codificación, transmisión y reconstrucción. Nyquist: fs mayor o igual que dos por fmax; los niveles son dos a la n; y la tasa es fs por n. En voz: ocho kilohertz por ocho bits, sesenta y cuatro kilobits. Y las variantes son D P C M, con diferencias; delta, con un bit; y Sigma Delta, con un bit a alta frecuencia."
+   ]
+  }
+ ]
+}

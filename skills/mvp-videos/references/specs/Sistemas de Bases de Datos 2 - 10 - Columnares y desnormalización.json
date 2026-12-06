@@ -1,0 +1,137 @@
+{
+  "curso": "Sistemas de Bases de Datos 2",
+  "tema": "Columnares y desnormalización",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 2",
+      "titulo": "Bases de datos ==columnares== y desnormalización",
+      "subtitulo": "Clases DB2-14 y DB2-15 · explicación, 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos dos. Hoy: bases de datos columnares y desnormalización. Primero la idea, luego tres preguntas tipo examen y al final un caso aplicado."]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "¿Qué necesidad resuelve?",
+      "a": {"tag": "Relacional por fila · OLTP", "titulo": "¿Cuántos panes compró ==Gio==?", "texto": "Interesa **un individuo**: traer su registro completo."},
+      "b": {"tag": "Columnar · OLAP", "color": "verde", "titulo": "¿Cuántos panes se vendieron ==en el mes==?", "texto": "Interesa **el dato en sí**, sumado sobre millones de filas."},
+      "pie": "Aplicaciones: big data · inteligencia de negocios (BI) · ETL · cubos",
+      "narracion": [
+        "¿Qué necesidad resuelve una base columnar? El ejemplo de clase: ¿cuántos panes compró Gio? Esa pregunta es sobre un individuo, y una base relacional por fila la responde muy bien.",
+        "Pero si la pregunta es ¿cuántos panes se vendieron en el mes?, ya no importa de quién es el dato, sino el dato en sí, sumado sobre millones de filas.",
+        "Por eso las columnares se usan en big data, inteligencia de negocios, procesos E T L y cubos."
+      ]
+    },
+    {
+      "tipo": "code",
+      "kicker": "Misma tabla, dos formas de guardarla",
+      "codigo": "Por fila (relacional):\n001:10,Smith,Joe,40000; 002:12,Jones,Mary,50000;\n003:11,Johnson,Cathy,44000; 004:22,Jones,Bob,55000;\n\nPor columna (columnar):\nEmpId:     10:001, 12:002, 11:003, 22:004\nLastname:  Smith:001, Jones:002, Johnson:003, Jones:004\nFirstname: Joe:001, Mary:002, Cathy:003, Bob:004\nSalary:    40000:001, 50000:002, 44000:003, 55000:004",
+      "nota": "El **RowId** (001…004) es el mapa que permite reconstruir cada tupla.",
+      "narracion": [
+        "Tomemos la tabla de empleados de la clase. En una base relacional se guarda por fila: cada tupla completa queda junta, ideal para leer o actualizar un registro.",
+        "En una columnar se guarda cada columna de forma continua: todos los EmpId juntos, luego los apellidos, los nombres y al final los salarios. Cada valor lleva su RowId, que es el mapa para volver a armar la tupla."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "¿Quién ganó más? — recorrido por fila",
+      "columnas": ["RowId", "EmpId", "Lastname", "Firstname", "Salary"],
+      "filas": [["001", "10", "Smith", "Joe", "40000"], ["002", "12", "Jones", "Mary", "50000"],
+                ["003", "11", "Johnson", "Cathy", "44000"], ["004", "22", "Jones", "Bob", "55000"]],
+      "resaltar": [
+        {"segmento": 0, "offset": 1.0, "celdas": [[0,1],[0,2],[0,3],[0,4],[1,1],[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[3,4]]}
+      ],
+      "nota": "Por fila: lee **16 valores** y descarta 12. Columnar: lee **solo Salary** (4 valores) → 55000:004 → Bob Jones.",
+      "narracion": [
+        "Ahora recorramos como lo haría el gestor. Pregunta: ¿quién ganó más? Por fila, leo la fila uno completa, guardo cuarenta mil como máximo, leo la fila dos completa, y así. Al final leí dieciséis valores y descarté doce.",
+        "En columnar leo solo el bloque de salarios: cuatro valores. El máximo es cincuenta y cinco mil, con RowId cero cero cuatro, y con ese RowId busco el nombre: Bob Jones. Con millones de filas y decenas de columnas, la diferencia es enorme."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Ventajas y desventajas",
+      "a": {"tag": "Ventajas", "color": "verde", "items": ["Lee solo las columnas necesarias", "Mayor compresión (valores repetidos juntos)", "SUM, AVG, MAX por columna muy rápidos"]},
+      "b": {"tag": "Desventajas", "color": "rojo", "items": ["Insertar o actualizar **una fila** es lento", "Traer un registro completo cuesta más", "Se nota en **grandes** volúmenes"]},
+      "pie": "Productos vistos en clase: **Cassandra** (Apache) y **Redshift** (Amazon)",
+      "narracion": [
+        "Ventajas: lee solo las columnas que necesita, comprime mejor porque los valores del mismo tipo quedan juntos, y las operaciones por columna son muy rápidas.",
+        "Desventajas: insertar o actualizar una sola fila es lento, y la ganancia se nota en grandes volúmenes, no en escalas pequeñas.",
+        "Los productos vistos en clase son Cassandra, de Apache, y Redshift, de Amazon."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Desnormalización con ETL",
+      "nodos": [
+        {"titulo": "7 tablas en 3FN", "texto": "venta, detalle, producto, categoría…"},
+        {"titulo": "ETL nocturno", "texto": "los joins se ejecutan una vez"},
+        {"titulo": "ventas_bi", "texto": "tabla maestra con monto precalculado"}
+      ],
+      "pie": "Tiene sentido con datos **históricos, poco cambiantes, de gran volumen** y consultas repetidas. Costo: más espacio y tolerancia a no tener integridad al 100%.",
+      "narracion": [
+        "Desnormalizar es agregar redundancia a propósito para consultar más rápido. El join es caro: ¿para qué ejecutarlo una y otra vez sobre millones de tuplas si el resultado es el mismo?",
+        "Lo generamos una vez, en un proceso E T L, y guardamos el resultado en una tabla maestra, como hace inteligencia de negocios. Tiene sentido con datos históricos, que casi no cambian. El costo es más espacio, aunque la compresión columnar lo mitiga."
+      ]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Operaciones de cubo OLAP",
+      "pasos": [
+        {"titulo": "Drill-down", "texto": "bajar al detalle: año → mes → día"},
+        {"titulo": "Roll-up", "texto": "subir / agregar: municipio → departamento"},
+        {"titulo": "Slice y dice", "texto": "fijar una dimensión, o tomar un subcubo con varios filtros"},
+        {"titulo": "Pivot", "texto": "rotar los ejes"}
+      ],
+      "narracion": [
+        "Los cubos organizan los datos por dimensiones, como tiempo, región y producto. Drill down es bajar al detalle, y roll up es subir y agregar.",
+        "Slice fija una dimensión, dice toma un subcubo con varios filtros, y pivot rota los ejes. El drill down es más fácil desnormalizado, porque toda la jerarquía está en la misma fila."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Para qué NO es buena una base de datos columnar?",
+      "opciones": ["Sumar una columna de millones de filas", "Reportes de BI y cubos", "Insertar y actualizar registros individuales con alta frecuencia", "Comprimir datos repetidos"],
+      "correcta": "c",
+      "explicacion": "Insertar/actualizar una fila toca todas las columnas: eso es OLTP, mejor por fila.",
+      "explicacion_voz": "Insertar o actualizar una fila obliga a tocar todas las columnas. Eso es trabajo de una base relacional por fila."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Por qué las bases columnares comprimen mejor?",
+      "opciones": ["Porque usan XML", "Valores del mismo tipo y repetidos se guardan juntos", "Porque no guardan los datos", "Porque eliminan las filas duplicadas"],
+      "correcta": "b",
+      "explicacion": "Valores homogéneos y repetidos juntos → diccionario, RLE.",
+      "explicacion_voz": "Al guardar juntos valores del mismo tipo, y muchas veces repetidos, se aplican técnicas como diccionario o run length encoding."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Desnormalizar tiene más sentido cuando…",
+      "opciones": ["Los datos cambian constantemente y la integridad es crítica", "Hay pocas filas", "Se necesita ahorrar espacio", "Datos históricos, poco cambiantes, de gran volumen y consultados repetidamente"],
+      "correcta": "d",
+      "explicacion": "Histórico + estable + gran volumen + consultas repetidas (BI).",
+      "explicacion_voz": "Con datos históricos y estables, la redundancia casi no genera anomalías y evita repetir joins caros."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una empresa tiene ventas en 3FN en 7 tablas. Gerencia quiere un tablero por **departamento, mes y categoría**, con drill-down a municipio y día. Cada consulta tarda minutos por 6 joins sobre 300 millones de filas. ==¿Qué propones?==",
+      "narracion_enunciado": "Caso aplicado. Una empresa tiene sus ventas normalizadas en siete tablas. Gerencia quiere un tablero de ventas por departamento, mes y categoría, con drill down, pero cada consulta tarda minutos por seis joins sobre trescientos millones de filas. ¿Qué propones?",
+      "solucion": [
+        "Tabla maestra **ventas_bi** desnormalizada, cargada por **ETL** nocturno",
+        "Joins ejecutados **una vez**; **monto** precalculado",
+        "En una base **columnar** (Redshift): lee 3 columnas y comprime textos repetidos",
+        "Ordenada por fecha; drill-down fácil: toda la jerarquía en la misma fila"
+      ],
+      "narracion_solucion": "Propuesta: una tabla maestra desnormalizada, cargada con un proceso E T L nocturno. Los joins se ejecutan una sola vez y el monto se guarda ya calculado. Esa tabla va en una base columnar, como Redshift, que lee solo las columnas necesarias y comprime muy bien. Y el drill down es sencillo porque toda la jerarquía está en la misma fila."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "Columnar = almacenamiento continuo **por columna**; el RowId es el mapa",
+        "Gana en **agregados** sobre grandes volúmenes; pierde en updates de una fila",
+        "Desnormalizar = redundancia a propósito para leer rápido (ETL, BI, cubos)",
+        "Drill-down · roll-up · slice · dice · pivot"
+      ],
+      "narracion": ["Para llevar al examen: columnar es almacenamiento continuo por columna, y el RowId es el mapa. Gana en agregados sobre grandes volúmenes y pierde en actualizaciones de una fila. Desnormalizar es redundancia a propósito para leer rápido. Y recuerda las operaciones de cubo. ¡Éxito en tu privado!"]
+    }
+  ]
+}

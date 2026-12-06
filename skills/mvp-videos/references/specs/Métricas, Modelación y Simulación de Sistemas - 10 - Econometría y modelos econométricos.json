@@ -1,0 +1,171 @@
+{
+ "curso": "Métricas, Modelación y Simulación de Sistemas",
+ "tema": "Econometría y modelos econométricos",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Métricas, Modelación y Simulación de Sistemas",
+   "titulo": "==Econometría== y modelos econométricos",
+   "subtitulo": "Regresión lineal · mínimos cuadrados · R² · pronóstico",
+   "narracion": [
+    "Repaso de métricas, modelación y simulación de sistemas. Tema diez: econometría y modelos econométricos. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "¿Qué es la econometría?",
+   "items": [
+    "Combina **economía, matemática y estadística** para **estimar relaciones** entre variables",
+    "Aplica **modelos matemáticos** a datos reales",
+    "Sirve para **pronosticar** y **evaluar políticas**",
+    "Se relaciona con la **simulación**: ambos usan modelos para responder preguntas"
+   ],
+   "narracion": [
+    "La econometría combina economía, matemática y estadística para estimar relaciones entre variables. Aplica modelos matemáticos a datos reales, y sirve para pronosticar y evaluar políticas. Se relaciona con la simulación, porque ambas usan modelos para responder preguntas."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Modelo de regresión lineal simple",
+   "formulas": [
+    {
+     "nombre": "Modelo",
+     "expr": "Y = β0 + β1·X + ε",
+     "nota": "Y: variable dependiente · X: independiente · ε: error"
+    },
+    {
+     "nombre": "Interpretación",
+     "expr": "β1 = cambio esperado en Y por cada unidad de X"
+    },
+    {
+     "nombre": "Estimación por mínimos cuadrados",
+     "expr": "minimizar Σ (Yi − β0 − β1·Xi)²"
+    },
+    {
+     "nombre": "Bondad de ajuste",
+     "expr": "R² = proporción de la variación de Y explicada por X (0 a 1)"
+    }
+   ],
+   "narracion": [
+    "El modelo de regresión lineal simple es Y igual a beta cero más beta uno por X más un error epsilon. Y es la variable dependiente, X la independiente y epsilon el error. Beta uno es el cambio esperado en Y por cada unidad de X. Se estima por mínimos cuadrados, minimizando la suma de los errores al cuadrado. Y R cuadrado indica la proporción de la variación de Y explicada por X, entre cero y uno."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Variables y supuestos",
+   "a": {
+    "tag": "Variables",
+    "color": "verde",
+    "items": [
+     "**Dependiente (Y):** la que se **explica o pronostica**",
+     "**Independiente (X):** la que **explica**",
+     "En regresión múltiple hay **varias X**"
+    ]
+   },
+   "b": {
+    "tag": "Supuestos clásicos",
+    "items": [
+     "**Linealidad** de la relación",
+     "Errores con **media cero** y **varianza constante**",
+     "Errores **independientes** y normales",
+     "**Sin multicolinealidad** fuerte entre las X"
+    ]
+   },
+   "narracion": [
+    "La variable dependiente es la que se explica o pronostica, y la independiente es la que explica. En regresión múltiple hay varias variables independientes.",
+    "Los supuestos clásicos son: linealidad de la relación, errores con media cero y varianza constante, errores independientes y normales, y sin multicolinealidad fuerte entre las variables independientes."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ejemplo: ventas y publicidad",
+   "formulas": [
+    {
+     "nombre": "Modelo estimado",
+     "expr": "Ventas = 20 + 3·Publicidad  (miles de Q)"
+    },
+    {
+     "nombre": "Interpretación de β1 = 3",
+     "expr": "cada Q1.000 más en publicidad → +Q3.000 en ventas"
+    },
+    {
+     "nombre": "Pronóstico con Publicidad = 10",
+     "expr": "Ventas = 20 + 3·10 = 50  (miles de Q)"
+    },
+    {
+     "nombre": "Si R² = 0,85",
+     "expr": "la publicidad explica el 85 % de la variación de las ventas"
+    }
+   ],
+   "narracion": [
+    "Un ejemplo: ventas igual a veinte más tres por publicidad, en miles de quetzales. Beta uno es tres: cada mil quetzales más en publicidad aumentan las ventas en tres mil. Con publicidad de diez, el pronóstico de ventas es veinte más treinta, cincuenta mil. Y si R cuadrado es cero coma ochenta y cinco, la publicidad explica el ochenta y cinco por ciento de la variación de las ventas."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En Y = β0 + β1X + ε, la variable Y es la:",
+   "opciones": [
+    "Independiente",
+    "Dependiente",
+    "Error",
+    "Constante"
+   ],
+   "correcta": "b",
+   "explicacion": "Y es la variable dependiente; X, la independiente.",
+   "explicacion_voz": "Y es la variable dependiente; X es la independiente."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El método más usado para estimar los coeficientes de una regresión lineal es:",
+   "opciones": [
+    "Mínimos cuadrados",
+    "Transformada inversa",
+    "Congruencial lineal",
+    "Histograma"
+   ],
+   "correcta": "a",
+   "explicacion": "Mínimos cuadrados: minimiza la suma de errores al cuadrado.",
+   "explicacion_voz": "Mínimos cuadrados: minimiza la suma de los errores al cuadrado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un R² de 0,90 significa que:",
+   "opciones": [
+    "El modelo se equivoca el 90 %",
+    "X explica el 90 % de la variación de Y",
+    "El error es 0,90",
+    "β1 vale 0,90"
+   ],
+   "correcta": "b",
+   "explicacion": "R² es la proporción de la variación de Y explicada por el modelo.",
+   "explicacion_voz": "R cuadrado es la proporción de la variación de Y explicada por el modelo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una tienda estima: Ventas = 40 + 2·Visitas (ventas en miles de Q, visitas en cientos). (1) ¿Cuál es la variable dependiente? (2) Interprete β1 = 2. (3) Pronostique con 15 cientos de visitas. (4) Con R² = 0,60, ¿qué concluye? (5) ¿Cómo se relaciona con la simulación? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una tienda estima: ventas igual a cuarenta más dos por visitas, con ventas en miles de quetzales y visitas en cientos. Uno: cuál es la variable dependiente. Dos: interpreta beta uno igual a dos. Tres: pronostica con quince cientos de visitas. Cuatro: con R cuadrado de cero coma sesenta, qué concluyes. Cinco: cómo se relaciona con la simulación. Resuelve.",
+   "solucion": [
+    "(1) **Ventas** (dependiente); **visitas** es independiente",
+    "(2) Cada **100 visitas más** → **+Q2.000** en ventas",
+    "(3) **40 + 2·15 = 70** → Q70.000",
+    "(4) Las visitas explican el **60 %** de la variación; el 40 % depende de **otros factores**",
+    "(5) El modelo estimado puede ser **entrada de una simulación** para evaluar escenarios"
+   ],
+   "narracion_solucion": "Propuesta. Uno: ventas es la dependiente; visitas, la independiente. Dos: cada cien visitas más aumentan las ventas en dos mil quetzales. Tres: cuarenta más dos por quince, setenta, o sea, setenta mil quetzales. Cuatro: las visitas explican el sesenta por ciento de la variación; el cuarenta por ciento depende de otros factores. Y cinco: el modelo estimado puede ser entrada de una simulación para evaluar escenarios."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Econometría:** economía + matemática + estadística",
+    "**Y = β0 + β1X + ε** (dependiente e independiente)",
+    "**Mínimos cuadrados** estima los coeficientes",
+    "**R²:** proporción de variación explicada",
+    "Sirve para **pronosticar** y **evaluar políticas**"
+   ],
+   "narracion": [
+    "Para llevar al examen. La econometría combina economía, matemática y estadística. El modelo es Y igual a beta cero más beta uno X más error, con variable dependiente e independiente. Mínimos cuadrados estima los coeficientes. R cuadrado es la proporción de variación explicada. Y sirve para pronosticar y evaluar políticas."
+   ]
+  }
+ ]
+}

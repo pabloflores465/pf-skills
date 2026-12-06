@@ -1,0 +1,216 @@
+{
+ "curso": "Inteligencia Artificial",
+ "tema": "Redes bayesianas e inferencia probabilística",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Inteligencia Artificial · Tema 6",
+   "titulo": "Redes bayesianas e inferencia probabilística",
+   "subtitulo": "Razonar bajo incertidumbre con grafos y probabilidades",
+   "narracion": [
+    "En este video vemos las redes bayesianas: el teorema de Bayes, la estructura de grafo y tablas de probabilidad condicional, la independencia condicional, y la inferencia por enumeración con un ejemplo numérico."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Bases de probabilidad",
+   "formulas": [
+    {
+     "nombre": "Teorema de Bayes",
+     "expr": "P(A | B) = P(B | A) · P(A) / P(B)",
+     "nota": "posterior = verosimilitud × a priori / evidencia"
+    },
+    {
+     "nombre": "Probabilidad total",
+     "expr": "P(B) = Σ P(B | Aᵢ) · P(Aᵢ)",
+     "nota": "Aᵢ: eventos mutuamente excluyentes y exhaustivos"
+    },
+    {
+     "nombre": "Regla de la cadena",
+     "expr": "P(x₁, …, xₙ) = Π P(xᵢ | x₁, …, xᵢ₋₁)",
+     "nota": "Siempre válida; las redes bayesianas la simplifican"
+    }
+   ],
+   "narracion": [
+    "El teorema de Bayes dice que la probabilidad de A dado B es la probabilidad de B dado A, por la de A, entre la de B: el posterior es la verosimilitud por el a priori, entre la evidencia. La probabilidad total suma sobre eventos excluyentes y exhaustivos. Y la regla de la cadena factoriza una conjunta como el producto de probabilidades condicionales. Las redes bayesianas simplifican esa factorización."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Red bayesiana",
+   "items": [
+    "**Grafo dirigido acíclico (DAG)**: nodos = variables, flechas = influencia directa",
+    "Cada nodo tiene una **tabla de probabilidad condicional (CPT)** dado sus padres",
+    "**Factorización**: P(x₁,…,xₙ) = Π P(xᵢ | padres(xᵢ))",
+    "Cada variable es **independiente de sus no descendientes** dados sus padres",
+    "Ahorra parámetros: **O(n·2^k)** en lugar de **2ⁿ**"
+   ],
+   "narracion": [
+    "Una red bayesiana es un grafo dirigido acíclico, donde los nodos son variables y las flechas indican influencia directa. Cada nodo tiene una tabla de probabilidad condicional dados sus padres. La conjunta se factoriza como el producto de la probabilidad de cada variable dados sus padres. Cada variable es independiente de sus no descendientes dados sus padres, y eso ahorra parámetros: n por dos a la k, con k padres, en lugar de dos a la n."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tres estructuras básicas",
+   "columnas": [
+    "Estructura",
+    "Forma",
+    "Independencia"
+   ],
+   "filas": [
+    [
+     "Cadena",
+     "X → Y → Z",
+     "X ⊥ Z | Y (observar Y bloquea el camino)"
+    ],
+    [
+     "Bifurcación (causa común)",
+     "X ← Y → Z",
+     "X ⊥ Z | Y"
+    ],
+    [
+     "Colisionador (efecto común)",
+     "X → Y ← Z",
+     "X ⊥ Z, pero observar Y las hace dependientes"
+    ]
+   ],
+   "nota": "Colisionador: 'explaining away' (explicar el efecto con una causa descarta la otra)",
+   "narracion": [
+    "Hay tres estructuras básicas. En la cadena, X a Y a Z, observar Y bloquea el camino. En la bifurcación, con causa común, también. En el colisionador, X a Y y Z a Y, X y Z son independientes, pero si se observa Y, o un descendiente, se vuelven dependientes. Es el efecto de explicar: explicar el efecto con una causa descarta la otra."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: robo (B) → alarma (A) ← sismo (E)",
+   "columnas": [
+    "Variable",
+    "Probabilidad"
+   ],
+   "filas": [
+    [
+     "P(B) · P(E)",
+     "0.01 · 0.02"
+    ],
+    [
+     "P(A | B, E) · P(A | B, ¬E)",
+     "0.95 · 0.94"
+    ],
+    [
+     "P(A | ¬B, E) · P(A | ¬B, ¬E)",
+     "0.29 · 0.001"
+    ],
+    [
+     "Conjunta",
+     "P(B,E,A) = P(B)·P(E)·P(A | B,E)"
+    ]
+   ],
+   "nota": "Pregunta: si suena la alarma, ¿cuál es P(B | A)?",
+   "narracion": [
+    "En el ejemplo, un robo B y un sismo E causan la alarma A. La probabilidad de robo es cero punto cero uno, y la de sismo, cero punto cero dos. La alarma suena con probabilidad cero punto noventa y cinco si hay robo y sismo, cero punto noventa y cuatro con robo sin sismo, cero punto veintinueve con sismo sin robo, y cero punto cero cero uno sin ninguno. La conjunta es el producto de P de B, P de E y P de A dados B y E. La pregunta es: si suena la alarma, ¿cuál es la probabilidad de robo?"
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Inferencia por enumeración",
+   "columnas": [
+    "Término",
+    "Cálculo",
+    "Valor"
+   ],
+   "filas": [
+    [
+     "P(A, B)",
+     "0.01·[0.02·0.95 + 0.98·0.94]",
+     "0.009402"
+    ],
+    [
+     "P(A, ¬B)",
+     "0.99·[0.02·0.29 + 0.98·0.001]",
+     "0.006712"
+    ],
+    [
+     "P(A)",
+     "0.009402 + 0.006712",
+     "0.016114"
+    ],
+    [
+     "P(B | A)",
+     "0.009402 / 0.016114",
+     "≈ 0.583"
+    ]
+   ],
+   "nota": "Normalizar: P(B | A) = P(A, B) / [P(A, B) + P(A, ¬B)]",
+   "narracion": [
+    "Por enumeración, se suma sobre las variables ocultas. P de A y B es cero punto cero uno por la suma sobre sismo: cero punto cero dos por cero punto noventa y cinco más cero punto noventa y ocho por cero punto noventa y cuatro, que da cero punto cero cero nueve cuatro cero dos. P de A y no B es cero punto noventa y nueve por cero punto cero dos por cero punto veintinueve, más cero punto noventa y ocho por cero punto cero cero uno, cero punto cero cero seis siete uno dos. La suma es cero punto cero uno seis uno uno cuatro, y la probabilidad de robo dada la alarma es cero punto cero cero nueve cuatro cero dos entre eso, cerca de cero punto cinco ochenta y tres."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La factorización de una red bayesiana es:",
+   "opciones": [
+    "P(x₁,…,xₙ) = Σ P(xᵢ)",
+    "P(x₁,…,xₙ) = P(x₁)",
+    "P(x₁,…,xₙ) = Π P(xᵢ | padres(xᵢ))",
+    "P(x₁,…,xₙ) = Π P(xᵢ)² "
+   ],
+   "correcta": "c",
+   "explicacion": "La conjunta es el producto de cada variable dados sus padres.",
+   "explicacion_voz": "La conjunta es el producto de cada variable dados sus padres."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El grafo de una red bayesiana es:",
+   "opciones": [
+    "Dirigido y acíclico (DAG)",
+    "No dirigido y cíclico",
+    "Siempre un árbol",
+    "Completo y bidireccional"
+   ],
+   "correcta": "a",
+   "explicacion": "Nodos = variables; flechas = influencia directa, sin ciclos.",
+   "explicacion_voz": "Nodos = variables; flechas = influencia directa, sin ciclos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un colisionador X → Y ← Z, si se observa Y, entonces X y Z:",
+   "opciones": [
+    "Quedan independientes",
+    "Se vuelven dependientes",
+    "Desaparecen",
+    "Se vuelven iguales"
+   ],
+   "correcta": "b",
+   "explicacion": "Observar el efecto común hace dependientes a las causas.",
+   "explicacion_voz": "Observar el efecto común hace dependientes a las causas."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Con la red del ejemplo, ya sabemos que P(B | A) ≈ 0.583. Si además se sabe que hubo un sismo (E = verdadero), calcula P(B | A, E) y explica el resultado.",
+   "narracion_enunciado": "Con la red del ejemplo, ya sabemos que la probabilidad de robo dada la alarma es cerca de cero punto cinco ochenta y tres. Si además se sabe que hubo un sismo, calcula la probabilidad de robo dada la alarma y el sismo, y explica el resultado.",
+   "solucion": [
+    "P(A, B, E) = 0.01 · 0.02 · 0.95 = **0.00019**",
+    "P(A, ¬B, E) = 0.99 · 0.02 · 0.29 = **0.005742**",
+    "**P(B | A, E)** = 0.00019 / (0.00019 + 0.005742) ≈ **0.032**",
+    "La probabilidad de robo **baja de 0.58 a 0.03**",
+    "**Explaining away**: el sismo explica la alarma, descarta el robo"
+   ],
+   "narracion_solucion": [
+    "P de A, B y E es cero punto cero uno por cero punto cero dos por cero punto noventa y cinco, cero punto cero cero cero uno nueve. P de A, no B y E es cero punto noventa y nueve por cero punto cero dos por cero punto veintinueve, cero punto cero cero cinco siete cuatro dos. Entonces la probabilidad de robo dada la alarma y el sismo es cero punto cero cero cero uno nueve entre la suma, cerca de cero punto cero tres dos. La probabilidad de robo baja de cero punto cincuenta y ocho a cero punto cero tres: es el efecto de explicar, porque el sismo explica la alarma y descarta el robo."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Bayes**: posterior = verosimilitud × a priori / evidencia",
+    "Red bayesiana = **DAG + CPT**",
+    "**P(x₁,…,xₙ) = Π P(xᵢ | padres)**",
+    "Cadena, bifurcación y **colisionador (explaining away)**",
+    "Inferencia: **enumeración** y normalización"
+   ],
+   "narracion": [
+    "Para llevar al examen: el teorema de Bayes da el posterior como verosimilitud por a priori entre evidencia. Una red bayesiana es un grafo dirigido acíclico con tablas de probabilidad condicional, y la conjunta es el producto de cada variable dados sus padres. Hay tres estructuras, cadena, bifurcación y colisionador, con el efecto de explicar. Y la inferencia se hace por enumeración y normalización."
+   ]
+  }
+ ]
+}

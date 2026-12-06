@@ -1,0 +1,210 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "Proyecto: presupuesto y viabilidad de un negocio",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 12",
+   "titulo": "Proyecto: presupuesto y viabilidad de un negocio",
+   "subtitulo": "Del modelo de negocio a la decisión con las herramientas del curso",
+   "narracion": [
+    "En este video vemos cómo estructurar el proyecto del curso: las cuatro secciones, cómo armar el presupuesto de costos y la estimación de ingresos, y cómo decidir la viabilidad con las herramientas de ingeniería económica, usando como ejemplo un parque temático de realidad virtual."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Estructura del proyecto y evaluación",
+   "columnas": [
+    "Sección / criterio",
+    "Contenido o puntos"
+   ],
+   "filas": [
+    [
+     "1. Modelo de negocio",
+     "Propuesta de valor, mercado, canales, relaciones"
+    ],
+    [
+     "2. Estimación de costos",
+     "Inversión, gastos variables y fijos"
+    ],
+    [
+     "3. Demanda y precio",
+     "Clientes pronosticados × tarifa"
+    ],
+    [
+     "4. Decisión de viabilidad",
+     "VP, TIR, recuperación con la TMAR"
+    ],
+    [
+     "Evaluación (20 puntos)",
+     "Presentación 5 · Realismo 5 · Excel 5 · Relación con propuesta de valor 5"
+    ]
+   ],
+   "nota": "Trabajo en grupos de 3 a 4 personas · escrito (impreso y digital) más presentación",
+   "narracion": [
+    "El proyecto tiene cuatro secciones: modelo de negocio, con propuesta de valor, mercado, canales y relaciones; estimación de costos, con inversión, gastos variables y fijos; estimación de demanda y precio, con clientes pronosticados por tarifa; y decisión de viabilidad, con valor presente, TIR y recuperación frente a la TMAR. Se evalúa sobre veinte puntos: presentación, realismo en los ingresos y costos, orden de la hoja de Excel, y relación con la propuesta de valor, cinco puntos cada uno. Se trabaja en grupos de tres a cuatro personas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Presupuesto: tipos de gastos",
+   "a": {
+    "tag": "Inversión y fijos",
+    "color": "verde",
+    "items": [
+     "**Inversión**: máquinas, instalación, mobiliario (al inicio)",
+     "**Fijos**: no cambian con la demanda (personal, alquiler)",
+     "Indicar **frecuencia, monto y modalidad** de pago"
+    ]
+   },
+   "b": {
+    "tag": "Variables",
+    "color": "rojo",
+    "items": [
+     "**Variables**: cambian con el número de clientes (energía, insumos)",
+     "Identificar **de qué variable depende** cada gasto",
+     "Un **costo hundido** no entra en la decisión"
+    ]
+   },
+   "narracion": [
+    "En el presupuesto, la inversión incluye máquinas, instalación y mobiliario, al inicio. Los gastos fijos no cambian con la demanda, como personal y alquiler. Hay que indicar frecuencia, monto y modalidad de pago.",
+    "Los gastos variables cambian con el número de clientes, como energía e insumos. Hay que identificar de qué variable depende cada gasto, y un costo hundido no entra en la decisión."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: parque temático de realidad virtual",
+   "columnas": [
+    "Concepto",
+    "Monto (Q)"
+   ],
+   "filas": [
+    [
+     "Inversión",
+     "760,040.00"
+    ],
+    [
+     "Gastos variables",
+     "65,000.00"
+    ],
+    [
+     "Gastos fijos",
+     "241,390.26"
+    ],
+    [
+     "Total del resumen de costos",
+     "1,066,430.26"
+    ],
+    [
+     "Tarifas: adulto / niño",
+     "170 / 140"
+    ]
+   ],
+   "nota": "Ingresos: 25 adultos y 75 niños por día → Q4,250 + Q10,500 = Q14,750 por día = Q442,500 por mes",
+   "narracion": [
+    "Ejemplo de proyecto: un parque temático de realidad virtual. La inversión es setecientos sesenta mil cuarenta quetzales, los gastos variables sesenta y cinco mil, y los fijos doscientos cuarenta y un mil trescientos noventa con veintiséis, para un total de un millón sesenta y seis mil cuatrocientos treinta con veintiséis. Las tarifas son ciento setenta por adulto y ciento cuarenta por niño. Con veinticinco adultos y setenta y cinco niños por día, los ingresos son cuatro mil doscientos cincuenta más diez mil quinientos: catorce mil setecientos cincuenta por día, o cuatrocientos cuarenta y dos mil quinientos por mes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Decisión de viabilidad (supuestos de ilustración)",
+   "columnas": [
+    "Indicador",
+    "Cálculo",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Utilidad operativa mensual",
+     "442,500 − 65,000 − 241,390.26",
+     "Q136,109.74"
+    ],
+    [
+     "Periodo de recuperación",
+     "760,040 / 136,109.74",
+     "5.6 meses"
+    ],
+    [
+     "VP a 36 meses (i = 1 %)",
+     "−760,040 + 136,109.74 × 30.1075",
+     "Q3,337,885"
+    ],
+    [
+     "Punto de equilibrio",
+     "241,390.26 / (147.50 − 21.67)",
+     "≈ 1,918 clientes/mes"
+    ]
+   ],
+   "nota": "Supuesto: gastos variables y fijos mensuales · VP > 0 → el negocio es viable con estos supuestos",
+   "narracion": [
+    "Para decidir la viabilidad, con el supuesto de que los gastos variables y fijos son mensuales. La utilidad operativa mensual es cuatrocientos cuarenta y dos mil quinientos, menos sesenta y cinco mil, menos doscientos cuarenta y un mil trescientos noventa: ciento treinta y seis mil ciento nueve con setenta y cuatro. El periodo de recuperación es de cinco punto seis meses. El valor presente a treinta y seis meses con uno por ciento mensual es tres millones trescientos treinta y siete mil ochocientos ochenta y cinco. Y el punto de equilibrio es de unos mil novecientos dieciocho clientes al mes. Con valor presente mayor que cero, el negocio es viable con estos supuestos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál NO es una de las cuatro secciones del proyecto?",
+   "opciones": [
+    "Modelo de negocio",
+    "Estimación de costos",
+    "Diseño del logotipo",
+    "Decisión de viabilidad"
+   ],
+   "correcta": "c",
+   "explicacion": "Las secciones son modelo de negocio, costos, demanda y precio, y decisión de viabilidad.",
+   "explicacion_voz": "Las secciones son modelo de negocio, costos, demanda y precio, y decisión de viabilidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "25 adultos a Q170 y 75 niños a Q140 por día generan:",
+   "opciones": [
+    "Q10,500",
+    "Q4,250",
+    "Q12,000",
+    "Q14,750"
+   ],
+   "correcta": "d",
+   "explicacion": "4,250 + 10,500 = Q14,750 por día.",
+   "explicacion_voz": "4,250 + 10,500 = Q14,750 por día."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un gasto cuyo monto depende del número de clientes es:",
+   "opciones": [
+    "Fijo",
+    "Variable",
+    "De inversión",
+    "Hundido"
+   ],
+   "correcta": "b",
+   "explicacion": "Los gastos variables cambian con el volumen de clientes.",
+   "explicacion_voz": "Los gastos variables cambian con el volumen de clientes."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una cafetería de estudio requiere inversión de Q120,000. Espera 30 clientes por día con consumo promedio de Q35, 30 días al mes. Gastos variables: 40 % de las ventas. Gastos fijos: Q9,000 al mes. TMAR: 1 % mensual, horizonte 24 meses. (a) Calcula la utilidad operativa mensual. (b) Calcula el periodo de recuperación. (c) Calcula el VP y decide.",
+   "narracion_enunciado": "Una cafetería de estudio requiere una inversión de ciento veinte mil quetzales. Espera treinta clientes por día con consumo promedio de treinta y cinco, treinta días al mes. Gastos variables: cuarenta por ciento de las ventas. Gastos fijos: nueve mil al mes. La TMAR es uno por ciento mensual, con horizonte de veinticuatro meses. Calcula la utilidad operativa mensual, el periodo de recuperación, y el valor presente, y decide.",
+   "solucion": [
+    "Ingresos = 30 × 35 × 30 = **Q31,500/mes** · variables = 40 % = **Q12,600**",
+    "Utilidad operativa = 31,500 − 12,600 − 9,000 = **Q9,900/mes**",
+    "Recuperación = 120,000 / 9,900 = **12.1 meses**",
+    "VP = −120,000 + 9,900 × (P/A, 1 %, 24) = −120,000 + 9,900 × 21.2434 = **Q90,310 > 0 → viable**"
+   ],
+   "narracion_solucion": [
+    "Los ingresos son treinta por treinta y cinco por treinta: treinta y un mil quinientos al mes, y los variables son cuarenta por ciento: doce mil seiscientos. La utilidad operativa es treinta y un mil quinientos, menos doce mil seiscientos, menos nueve mil: nueve mil novecientos al mes. La recuperación es ciento veinte mil entre nueve mil novecientos: doce punto uno meses. El valor presente es menos ciento veinte mil, más nueve mil novecientos por veintiuno punto dos cuatro tres cuatro: noventa mil trescientos diez, mayor que cero. El proyecto es viable."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 secciones**: modelo, costos, demanda y precio, viabilidad",
+    "Gastos: **inversión, fijos, variables** (con su dependencia)",
+    "Ingresos = **clientes × tarifa**",
+    "Viabilidad: **VP ≥ 0**, TIR ≥ TMAR; payback solo como guía",
+    "Mostrar **supuestos** y ordenar el Excel"
+   ],
+   "narracion": [
+    "Para llevar al examen: el proyecto tiene cuatro secciones: modelo de negocio, costos, demanda y precio, y viabilidad. Los gastos son inversión, fijos y variables, indicando de qué dependen. Los ingresos son clientes por tarifa. La viabilidad se decide con valor presente mayor o igual a cero, o TIR mayor o igual a la TMAR, y el periodo de recuperación solo como guía. Y hay que mostrar los supuestos y ordenar la hoja de Excel."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Patrones clásicos: capas, tuberías y filtros, cliente-servidor, maestro-esclavo y broker",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "Patrones ==clásicos== de arquitectura",
+   "subtitulo": "Capas · tuberías y filtros · cliente-servidor · maestro-esclavo · broker",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema dos: patrones clásicos de arquitectura. Veremos capas, tuberías y filtros, cliente servidor, maestro esclavo y broker. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Capas",
+   "nodos": [
+    {
+     "titulo": "Presentación",
+     "texto": "interfaz de usuario"
+    },
+    {
+     "titulo": "Negocio",
+     "texto": "reglas y lógica"
+    },
+    {
+     "titulo": "Datos",
+     "texto": "persistencia"
+    }
+   ],
+   "pie": "Niveles de abstracción **apilados**; cada capa **solo usa la inferior**. Facilita **mantenimiento y reemplazo**. Riesgo: **sobrecarga** por atravesar capas.",
+   "narracion": [
+    "En capas, los niveles de abstracción se apilan: presentación, negocio y datos. Cada capa solo usa a la capa inferior. Esto facilita el mantenimiento y el reemplazo de una capa. El riesgo es la sobrecarga por tener que atravesar todas las capas."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Tuberías y filtros",
+   "nodos": [
+    {
+     "titulo": "Entrada",
+     "texto": "datos de origen"
+    },
+    {
+     "titulo": "Filtro",
+     "texto": "transforma"
+    },
+    {
+     "titulo": "Filtro",
+     "texto": "transforma"
+    },
+    {
+     "titulo": "Salida",
+     "texto": "resultado"
+    }
+   ],
+   "pie": "**Filtros** transforman, **tuberías** conectan. Ejemplos: compiladores, **E T L**, pipes de Unix. Filtros **reutilizables e independientes**.",
+   "narracion": [
+    "En tuberías y filtros, los datos fluyen por filtros que los transforman, unidos por tuberías que los conectan. Ejemplos: compiladores, procesos E T L y los pipes de Unix. Los filtros son reutilizables e independientes entre sí."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cliente-servidor",
+   "nodos": [
+    {
+     "titulo": "Clientes",
+     "texto": "muchos, piden servicios"
+    },
+    {
+     "titulo": "Protocolo",
+     "texto": "HTTP, SQL"
+    },
+    {
+     "titulo": "Servidor",
+     "texto": "ofrece los servicios"
+    }
+   ],
+   "pie": "Un servidor atiende a **muchos clientes**. Evoluciona a **N capas**.",
+   "narracion": [
+    "En cliente servidor, un servidor ofrece servicios a muchos clientes mediante un protocolo, como H T T P o S Q L. Esta arquitectura evoluciona hacia N capas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Maestro-esclavo",
+   "a": {
+    "tag": "Funcionamiento",
+    "color": "verde",
+    "items": [
+     "El **maestro** reparte el trabajo entre **esclavos idénticos**",
+     "El maestro **combina** los resultados",
+     "Útil en **computación paralela**"
+    ]
+   },
+   "b": {
+    "tag": "Réplicas de BD",
+    "items": [
+     "**Escritura** en el maestro",
+     "**Lectura** en los esclavos",
+     "Reparte la carga de consultas"
+    ]
+   },
+   "narracion": [
+    "En maestro esclavo, el maestro reparte el trabajo entre esclavos idénticos y combina los resultados. Se usa en computación paralela.",
+    "En réplicas de bases de datos, la escritura va al maestro y la lectura se reparte entre los esclavos."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Broker (corredor)",
+   "nodos": [
+    {
+     "titulo": "Cliente",
+     "texto": "envía una petición"
+    },
+    {
+     "titulo": "Broker",
+     "texto": "recibe y enruta"
+    },
+    {
+     "titulo": "Servidores / dispositivos",
+     "texto": "registrados en el broker"
+    }
+   ],
+   "pie": "Middleware de mensajería. Ejemplo ADD: la **lámpara inteligente** reenvía órdenes a **N bombillas**.",
+   "narracion": [
+    "El broker es un componente intermedio que recibe las peticiones y las enruta a los servidores o dispositivos registrados. Es un middleware de mensajería. Por ejemplo, en la lámpara inteligente, el broker reenvía las órdenes a muchas bombillas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Resumen comparativo",
+   "columnas": [
+    "Patrón",
+    "Idea clave"
+   ],
+   "filas": [
+    [
+     "Capas",
+     "Niveles apilados; cada una usa la inferior"
+    ],
+    [
+     "Tuberías y filtros",
+     "Datos transformados paso a paso"
+    ],
+    [
+     "Cliente-servidor",
+     "Un servidor, muchos clientes"
+    ],
+    [
+     "Maestro-esclavo",
+     "Reparto de trabajo y réplicas"
+    ],
+    [
+     "Broker",
+     "Intermediario que enruta peticiones"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Resumiendo: capas son niveles apilados. Tuberías y filtros transforman datos paso a paso. Cliente servidor tiene un servidor y muchos clientes. Maestro esclavo reparte trabajo y réplicas. Y el broker es un intermediario que enruta peticiones."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una base de datos recibe todas las escrituras en un nodo y reparte las lecturas entre varias réplicas. ¿Qué patrón es?",
+   "opciones": [
+    "Broker",
+    "Capas",
+    "Tuberías y filtros",
+    "Maestro-esclavo"
+   ],
+   "correcta": "d",
+   "explicacion": "Escritura en el maestro y lectura en los esclavos: maestro-esclavo.",
+   "explicacion_voz": "Escritura en el maestro y lectura en los esclavos es el patrón maestro esclavo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un componente intermedio recibe peticiones y las enruta a los dispositivos registrados. ¿Qué patrón es?",
+   "opciones": [
+    "Broker",
+    "Cliente-servidor",
+    "Capas",
+    "Maestro-esclavo"
+   ],
+   "correcta": "a",
+   "explicacion": "El broker recibe y enruta peticiones a los servidores o dispositivos registrados.",
+   "explicacion_voz": "El broker recibe y enruta peticiones a los servidores o dispositivos registrados."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es el principal riesgo de la arquitectura en capas?",
+   "opciones": [
+    "Los filtros no son reutilizables",
+    "Un único servidor atiende a todos",
+    "Sobrecarga por atravesar varias capas",
+    "No permite reemplazar una capa"
+   ],
+   "correcta": "c",
+   "explicacion": "Cada petición debe atravesar capas: puede haber sobrecarga.",
+   "explicacion_voz": "Cada petición debe atravesar varias capas, lo que puede causar sobrecarga."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un sistema de ventas: (1) un navegador pide páginas a un servidor central, (2) el reporte nocturno limpia, convierte y carga datos en pasos encadenados, (3) las consultas pesadas se reparten entre réplicas de solo lectura, (4) las órdenes a miles de sensores pasan por un intermediario. ==Asigne el patrón a cada punto.==",
+   "narracion_enunciado": "Caso aplicado. Un sistema de ventas: uno, un navegador pide páginas a un servidor central. Dos, el reporte nocturno limpia, convierte y carga datos en pasos encadenados. Tres, las consultas pesadas se reparten entre réplicas de solo lectura. Cuatro, las órdenes a miles de sensores pasan por un intermediario. Asigna el patrón a cada punto.",
+   "solucion": [
+    "(1) **Cliente-servidor**: el servidor ofrece servicios a muchos clientes",
+    "(2) **Tuberías y filtros**: pasos encadenados, estilo E T L",
+    "(3) **Maestro-esclavo**: escritura en el maestro, lectura en réplicas",
+    "(4) **Broker**: enruta las órdenes a los dispositivos registrados",
+    "El sistema completo puede además usar **capas** internamente"
+   ],
+   "narracion_solucion": "Propuesta. Uno: cliente servidor. Dos: tuberías y filtros, al estilo E T L. Tres: maestro esclavo, con escritura en el maestro y lectura en réplicas. Cuatro: broker, que enruta las órdenes a los dispositivos registrados. Y el sistema completo puede usar además capas internamente."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Capas:** apiladas; riesgo de sobrecarga",
+    "**Tuberías y filtros:** filtros transforman, tuberías conectan",
+    "**Cliente-servidor:** un servidor, muchos clientes; evoluciona a N capas",
+    "**Maestro-esclavo:** reparte trabajo; escritura maestro, lectura esclavos",
+    "**Broker:** intermediario que enruta peticiones"
+   ],
+   "narracion": [
+    "Para llevar al examen. Capas: apiladas, con riesgo de sobrecarga. Tuberías y filtros: los filtros transforman y las tuberías conectan. Cliente servidor: un servidor y muchos clientes, evoluciona a N capas. Maestro esclavo: reparte el trabajo, escritura en el maestro y lectura en los esclavos. Y broker: un intermediario que enruta peticiones."
+   ]
+  }
+ ]
+}

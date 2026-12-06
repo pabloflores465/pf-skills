@@ -1,0 +1,168 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Gestión de riesgos: análisis, matrices y estrategias de respuesta",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "Gestión de ==riesgos==: analizar y responder",
+      "subtitulo": "Identificación · matrices · estrategias · transferencia · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: gestión de riesgos. Veremos qué es un riesgo, cómo se identifican y se analizan, las matrices de riesgo, las estrategias de respuesta y las formas de transferencia. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "¿Qué es un riesgo?",
+      "items": [
+        "La **probabilidad** de que ocurra un evento o condición con potencial de perjudicar",
+        "**Riesgo = P(x) × Severidad**: magnitud de los daños ante una situación peligrosa",
+        "**Peligro:** evento o condición que puede perjudicar · **Probabilidad:** posibilidad de que se concrete",
+        "**Registro de riesgos:** documento que acredita que los peligros fueron identificados"
+      ],
+      "pie": "Fiabilidad: probabilidad de que un proyecto se desarrolle de acuerdo con lo planificado.",
+      "narracion": [
+        "Un riesgo es la probabilidad de que ocurra un evento o condición con el potencial de perjudicar. Se mide con la fórmula: riesgo es igual a la probabilidad por la severidad, que es la magnitud de los daños frente a una situación peligrosa.",
+        "El peligro es cualquier evento o condición que pueda perjudicar un proyecto. La probabilidad mide la posibilidad de que se concrete. El registro de riesgos es el documento que acredita que los peligros fueron identificados. Y la fiabilidad es la probabilidad de que un proyecto se desarrolle de acuerdo con lo planificado."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Categorías y aspectos de los riesgos",
+      "a": {"tag": "Categorías", "titulo": "Qué tan anticipables son", "items": ["**Conocidos:** se identifican analizando con cuidado el plan y el proyecto", "**Predecibles:** se deducen del histórico de proyectos anteriores", "**Impredecibles:** difíciles de anticipar"]},
+      "b": {"tag": "Aspectos", "color": "verde", "titulo": "Un mismo riesgo puede tocar varios", "items": ["Operacionales", "Financieros", "De seguridad", "De reputación"]},
+      "narracion": [
+        "Los riesgos se clasifican en tres categorías. Los conocidos se identifican analizando cuidadosamente el plan del proyecto y el proyecto. Los predecibles se identifican por el histórico de proyectos anteriores. Y los impredecibles son difíciles de anticipar.",
+        "Además, un único riesgo puede involucrar distintos aspectos: operacionales, financieros, de seguridad, de reputación, y otros."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Administración de riesgos: un proceso iterativo",
+      "nodos": [
+        {"titulo": "Identificar", "texto": "¿qué podría poner en peligro el proyecto?"},
+        {"titulo": "Analizar", "texto": "probabilidad, severidad y perfil de riesgo"},
+        {"titulo": "Priorizar", "texto": "matriz de impacto / severidad"},
+        {"titulo": "Responder", "texto": "estrategia y plan de contingencia"}
+      ],
+      "pie": "Se aplica **durante todo el proyecto**: cada vez que haya información de un riesgo se analiza y se prioriza. Queda documentado en el **plan de administración de riesgos**.",
+      "narracion": [
+        "La administración de riesgos es un proceso iterativo que se aplica a lo largo de todo el proyecto. Cada vez que se tenga información de un riesgo, se debe analizar y establecer prioridades.",
+        "Se identifica qué podría poner en peligro el proyecto, se analiza la probabilidad y la severidad, se prioriza con la matriz de impacto y severidad, y se define la respuesta con su plan de contingencia. Todo queda documentado en el plan de administración de riesgos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Identificación de riesgos: los métodos más usados",
+      "columnas": ["Método", "En qué consiste"],
+      "filas": [
+        ["Histórico de proyectos similares", "Se revisan los riesgos que ya ocurrieron en proyectos anteriores"],
+        ["Lluvia de ideas y juicio de expertos", "El equipo y los expertos proponen los peligros posibles"],
+        ["Análisis por fase", "Se revisan los riesgos durante la ejecución, fase por fase"]
+      ],
+      "nota": "Los riesgos se listan en una **matriz de riesgos** con su probabilidad de ocurrencia.",
+      "revelar_filas": true,
+      "narracion": [
+        "La identificación de riesgos responde a la pregunta: ¿qué podría poner en peligro el proyecto? Los métodos más utilizados son el histórico de proyectos similares, la lluvia de ideas y el juicio de expertos, y el análisis por fase durante la ejecución del proyecto.",
+        "Los riesgos se van listando en una matriz de riesgos, y se establece su probabilidad de ocurrencia."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Análisis de riesgos",
+      "columnas": ["Herramienta", "Para qué sirve"],
+      "filas": [
+        ["Perfil de riesgo", "Muestra, para cada alternativa de decisión, los resultados posibles con sus probabilidades"],
+        ["Severidad", "Magnitud de las consecuencias: ¿qué tan graves son los posibles daños?"],
+        ["Matriz de impacto / severidad", "Cruza probabilidad e impacto para priorizar los riesgos"]
+      ],
+      "nota": "El perfil de riesgo ayuda a **identificar peligros relevantes, establecer prioridades, fijar políticas, elegir normas de seguridad** y definir la estrategia.",
+      "revelar_filas": true,
+      "narracion": [
+        "El análisis de riesgos ayuda a reconocer la diferencia entre el valor esperado de una alternativa de decisión y el resultado real. El perfil de riesgo muestra, para cada alternativa, los resultados posibles junto con sus probabilidades.",
+        "La severidad es la magnitud de las consecuencias de una situación de peligro: ¿qué tan graves son los posibles daños? Y la matriz de impacto y severidad cruza la probabilidad con el impacto para priorizar los riesgos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Estrategias de respuesta al riesgo",
+      "columnas": ["Estrategia", "Qué hace", "Ejemplo"],
+      "filas": [
+        ["Aceptar", "Se asume el riesgo porque es muy pequeño", "Un retraso de un día en una tarea sin impacto"],
+        ["Transferir", "Se busca otro responsable", "Contratar un seguro o un proveedor responsable"],
+        ["Anular", "Reduce la probabilidad de que el riesgo surja", "Elegir una tecnología que el equipo ya domina"],
+        ["Disminuir", "Aminora el impacto si ocurre", "Respaldos diarios de la base de datos"]
+      ],
+      "nota": "Según la estrategia, se prepara un **plan de contingencia** por si el riesgo ocurre.",
+      "revelar_filas": true,
+      "narracion": [
+        "Las estrategias de respuesta son cuatro. Aceptar el riesgo, si es muy pequeño. Transferirlo, buscando otro responsable. Anularlo, reduciendo la probabilidad de que surja. Y disminuirlo, aminorando su impacto.",
+        "Por ejemplo, contratar un seguro es transferir, elegir una tecnología que el equipo domina es anular, y hacer respaldos diarios es disminuir. Dependiendo de la estrategia, se debe preparar una contingencia en caso de que el riesgo ocurra."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Formas de transferir un riesgo",
+      "columnas": ["Forma", "Qué implica"],
+      "filas": [
+        ["Cobertura", "Reduce la exposición al riesgo a cambio de ceder potencial de ganancia"],
+        ["Aseguramiento", "Se paga una prima para reducir la pérdida potencial; se mantiene el potencial de ganancia"],
+        ["Diversificación", "Invertir en un conjunto de inversiones para reducir la exposición al riesgo"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Hay tres formas de transferir un riesgo. La cobertura reduce la exposición al riesgo, a cambio de ceder un potencial de ganancia. El aseguramiento implica el pago de una prima para reducir el potencial de pérdida, y a diferencia de la cobertura, se mantiene el potencial de ganancia.",
+        "Y la diversificación es la inversión en un conjunto de inversiones para reducir la exposición al riesgo."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un riesgo de falla del servidor tiene probabilidad 0.3 y severidad 8. ¿Cuál es el riesgo según la fórmula de clase?",
+      "pregunta_voz": "Un riesgo de falla del servidor tiene probabilidad cero punto tres y severidad ocho. ¿Cuál es el riesgo según la fórmula de clase?",
+      "opciones": ["8.3", "2.4", "0.38", "24"],
+      "opciones_voz": "a: ocho punto tres. b: dos punto cuatro. c: cero punto treinta y ocho. d: veinticuatro.",
+      "correcta": "b",
+      "explicacion": "Riesgo = probabilidad × severidad = 0.3 × 8 = 2.4.",
+      "explicacion_voz": "El riesgo es la probabilidad por la severidad: cero punto tres por ocho, dos punto cuatro."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una empresa paga una prima por un seguro que cubre pérdidas si cae su sitio, y mantiene su potencial de ganancia. ¿Qué forma de transferencia es?",
+      "opciones": ["Cobertura", "Diversificación", "Aceptación", "Aseguramiento"],
+      "correcta": "d",
+      "explicacion": "Pagar una prima para reducir la pérdida y conservar la ganancia: aseguramiento.",
+      "explicacion_voz": "Pagar una prima para reducir la pérdida potencial, sin renunciar a la ganancia, es aseguramiento. La cobertura sí cede potencial de ganancia."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "El equipo hará respaldos diarios para que, si el servidor falla, la pérdida de datos sea mínima. ¿Qué estrategia de respuesta es?",
+      "opciones": ["Disminuir el impacto", "Anular la probabilidad", "Aceptar el riesgo", "Transferir el riesgo"],
+      "correcta": "a",
+      "explicacion": "El respaldo no evita la falla, pero reduce su impacto: disminuir.",
+      "explicacion_voz": "El respaldo no evita que el servidor falle, pero reduce el daño si falla. Eso es disminuir el impacto."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una empresa desarrolla el sistema de citas de un hospital en 6 meses. El líder puede renunciar, el servidor de pruebas es compartido y a veces falla, y el hospital puede cambiar el alcance. ==Arme una matriz con 3 riesgos (probabilidad, severidad, estrategia) y un plan de contingencia.==",
+      "narracion_enunciado": "Caso aplicado. Una empresa desarrolla el sistema de citas de un hospital en seis meses. El líder puede renunciar, el servidor de pruebas es compartido y a veces falla, y el hospital puede cambiar el alcance. Arma una matriz con tres riesgos, con su probabilidad, su severidad y su estrategia, y un plan de contingencia.",
+      "solucion": [
+        "**Renuncia del líder:** 0.3 × 8 = **2.4** → **disminuir** (documentar y preparar un suplente)",
+        "**Falla del servidor compartido:** 0.5 × 5 = **2.5** → **anular** (servidor propio) o **transferir** (proveedor en la nube)",
+        "**Cambio de alcance:** 0.6 × 7 = **4.2** → **disminuir** con control de cambios y entregas ágiles",
+        "Prioridad: primero el **cambio de alcance (4.2)**, luego el servidor y el líder",
+        "**Contingencia** del cambio de alcance: reserva de tiempo y presupuesto y renegociar el alcance"
+      ],
+      "narracion_solucion": "Propuesta. Primero, se identifican los riesgos y se registran. La renuncia del líder tiene probabilidad cero punto tres y severidad ocho, así que el riesgo es dos punto cuatro, y se disminuye documentando y preparando un suplente. La falla del servidor compartido tiene cero punto cinco por cinco, dos punto cinco, y se anula con un servidor propio, o se transfiere con un proveedor en la nube. El cambio de alcance tiene cero punto seis por siete, cuatro punto dos, y se disminuye con control de cambios y entregas ágiles. Ese es el de mayor prioridad. Y su plan de contingencia es tener una reserva de tiempo y presupuesto, y renegociar el alcance."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Riesgo = probabilidad × severidad** · peligro, registro de riesgos y fiabilidad",
+        "Categorías: **conocidos, predecibles, impredecibles** · aspectos: operacionales, financieros, seguridad, reputación",
+        "Identificar: **histórico, lluvia de ideas/expertos, análisis por fase** → matriz de riesgos",
+        "Estrategias: **aceptar, transferir, anular, disminuir** + plan de contingencia",
+        "Transferir: **cobertura**, **aseguramiento** (prima), **diversificación**"
+      ],
+      "narracion": ["Para llevar al examen: el riesgo es la probabilidad por la severidad. Los riesgos pueden ser conocidos, predecibles o impredecibles. Se identifican con el histórico, la lluvia de ideas y el juicio de expertos, y el análisis por fase, y se listan en una matriz. Las estrategias son aceptar, transferir, anular y disminuir, con un plan de contingencia. Y se transfiere con cobertura, aseguramiento o diversificación. ¡Éxito en tu privado!"]
+    }
+  ]
+}

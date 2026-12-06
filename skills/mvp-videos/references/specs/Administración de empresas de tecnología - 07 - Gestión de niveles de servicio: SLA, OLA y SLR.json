@@ -1,0 +1,238 @@
+{
+ "curso": "Administración de empresas de tecnología",
+ "tema": "Gestión de niveles de servicio: SLA, OLA y SLR",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Administración de Empresas de Tecnología · Tema 7",
+   "titulo": "Gestión de niveles de servicio: SLA, OLA y SLR",
+   "subtitulo": "Acordar, medir y mejorar los niveles de servicio",
+   "narracion": [
+    "En este video vemos la gestión de niveles de servicio: qué son el S L A, el O L A y el S L R, qué contiene un S L A de ejemplo, los marcos de S L A, y cómo se monitorea con reportes."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Gestión de niveles de servicio",
+   "a": {
+    "tag": "Propósito",
+    "color": "verde",
+    "items": [
+     "Asegurar que **todos los servicios** actuales y planificados se entreguen",
+     "A **metas acordadas y alcanzables**",
+     "**Definir, acordar y documentar** los niveles"
+    ]
+   },
+   "b": {
+    "tag": "Qué hace",
+    "color": "rojo",
+    "items": [
+     "**Monitorear, reportar y revisar** los niveles",
+     "**Mejorar** los niveles de servicio",
+     "Identificar la **capacidad** que se puede entregar con lo planificado"
+    ]
+   },
+   "narracion": [
+    "El propósito de la gestión de niveles de servicio es asegurar que todos los servicios actuales y planificados se entreguen a metas acordadas y alcanzables. Define, acuerda y documenta los niveles.",
+    "También monitorea, reporta y revisa los niveles, los mejora, e identifica la capacidad que realmente se puede entregar con lo planificado."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SLA, OLA, SLR y contratos de soporte",
+   "columnas": [
+    "Término",
+    "Qué es",
+    "Entre quiénes"
+   ],
+   "filas": [
+    [
+     "SLA (Service Level Agreement)",
+     "Describe el servicio, las metas y las responsabilidades",
+     "Proveedor de TI y cliente"
+    ],
+    [
+     "OLA (Operational Level Agreement)",
+     "Acuerdo con otra parte de la misma organización",
+     "Proveedor de TI y área interna"
+    ],
+    [
+     "SLR (Service Level Requirements)",
+     "Requisitos del cliente para un servicio nuevo",
+     "Cliente y gestor de niveles"
+    ],
+    [
+     "Contrato de soporte (underpinning)",
+     "Respalda el SLA con proveedores externos",
+     "Proveedor de TI y tercero"
+    ]
+   ],
+   "nota": "SLA = acuerdo principal · mide el desempeño y establece la garantía del servicio",
+   "narracion": [
+    "Los términos. El S L A, acuerdo de nivel de servicio: describe el servicio, documenta las metas y especifica las responsabilidades, entre el proveedor de TI y el cliente. El O L A, acuerdo de nivel operativo: un acuerdo con otra parte de la misma organización. El S L R, requisitos de nivel de servicio: lo que el cliente necesita de un servicio nuevo. Y los contratos de soporte respaldan el S L A con proveedores externos. El S L A es el acuerdo principal, mide el desempeño y establece la garantía del servicio."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo de SLA: sistema de planificación de producción",
+   "columnas": [
+    "Sección",
+    "Meta acordada"
+   ],
+   "filas": [
+    [
+     "Horario de servicio",
+     "24/7; mantenimiento 2–5 a.m. entre semana, máx. 5 h por semana"
+    ],
+    [
+     "Disponibilidad",
+     "Restaurar en 2 h; máx. 3 caídas no planificadas por semana"
+    ],
+    [
+     "Incidentes",
+     "P1: 2 h · P2: 8 h · P3: 48 h · P4: trabajo planificado"
+    ],
+    [
+     "Capacidad",
+     "Máx. 100 usuarios concurrentes; respuesta ≤ 2 s"
+    ],
+    [
+     "Continuidad y soporte",
+     "Desastre: restaurar en 2 h · mesa de servicio 8 a.m.–6 p.m."
+    ]
+   ],
+   "nota": "Reportes: informe mensual de niveles vs metas; revisión el segundo lunes",
+   "narracion": [
+    "Ejemplo de S L A para el sistema de planificación de producción. Horario: veinticuatro siete, con mantenimiento planificado de dos a cinco de la mañana entre semana, hasta cinco horas por semana. Disponibilidad: restaurar en dos horas, con máximo tres caídas no planificadas por semana. Incidentes: P uno en dos horas, P dos en ocho horas, P tres en cuarenta y ocho horas, y P cuatro es trabajo planificado. Capacidad: hasta cien usuarios concurrentes y respuesta de máximo dos segundos. Continuidad: en un desastre, restaurar en dos horas, y la mesa de servicio atiende de ocho de la mañana a seis de la tarde. Los reportes son mensuales, comparando niveles contra metas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Marcos de SLA (SLA frameworks)",
+   "columnas": [
+    "Tipo",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "Basado en servicio",
+     "Un servicio fijo para todos: el cliente lo toma o lo deja"
+    ],
+    [
+     "Basado en cliente",
+     "El SLA se arma según lo que cada cliente pide"
+    ],
+    [
+     "Nivel corporativo",
+     "Aplica a toda la organización"
+    ],
+    [
+     "Nivel de cliente",
+     "Se ajusta a cada cliente o nivel de cliente"
+    ],
+    [
+     "Nivel de servicio",
+     "El mismo servicio en distintos tamaños según demanda y patrones"
+    ]
+   ],
+   "nota": "Otros términos: contratos de soporte, SLR, satisfacción del cliente, plan de mejora del servicio",
+   "narracion": [
+    "Los marcos de S L A. Basado en servicio: un servicio fijo para todos, el cliente lo toma o lo deja. Basado en cliente: el S L A se arma según lo que cada cliente pide. Nivel corporativo: aplica a toda la organización. Nivel de cliente: se ajusta a cada cliente. Y nivel de servicio: el mismo servicio en distintos tamaños, según la demanda y los patrones."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Actividad de SLR (Service Level Requirements)",
+   "pasos": [
+    {
+     "titulo": "El gestor entiende las actividades del cliente",
+     "texto": ""
+    },
+    {
+     "titulo": "Verifica con el proveedor de TI si los requisitos son alcanzables",
+     "texto": ""
+    },
+    {
+     "titulo": "Negocia con el cliente un nivel alcanzable y asequible",
+     "texto": ""
+    },
+    {
+     "titulo": "Documenta el SLA y monitorea con semáforo",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "La actividad de S L R. El gestor de niveles entiende las actividades de negocio del cliente.",
+    "Vuelve con el proveedor de TI para establecer si los requisitos son alcanzables.",
+    "Negocia con el cliente el nivel que es alcanzable y asequible.",
+    "Y se documenta el S L A, y se monitorea con un semáforo de medidas, que facilita ver la ejecución del servicio y puede medir la satisfacción del cliente."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un OLA es un acuerdo entre el proveedor de TI y:",
+   "opciones": [
+    "El cliente externo",
+    "Un proveedor externo",
+    "Otra parte de la misma organización",
+    "El banco"
+   ],
+   "correcta": "c",
+   "explicacion": "El OLA es interno: con otra parte de la misma organización.",
+   "explicacion_voz": "El OLA es interno: con otra parte de la misma organización."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué es un SLR?",
+   "opciones": [
+    "Los requisitos de nivel de servicio del cliente",
+    "Un contrato con un proveedor externo",
+    "Un reporte financiero",
+    "Un tipo de incidente"
+   ],
+   "correcta": "a",
+   "explicacion": "SLR = Service Level Requirements: lo que el cliente necesita.",
+   "explicacion_voz": "SLR = Service Level Requirements: lo que el cliente necesita."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el SLA de ejemplo, un incidente P1 (interrupción de servicio crítico) debe restaurarse en:",
+   "opciones": [
+    "48 horas",
+    "8 horas",
+    "24 horas",
+    "2 horas"
+   ],
+   "correcta": "d",
+   "explicacion": "P1 = 2 horas; P2 = 8 horas; P3 = 48 horas.",
+   "explicacion_voz": "P1 = 2 horas; P2 = 8 horas; P3 = 48 horas."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un SLA de 24/7 permite mantenimiento planificado de 5 horas por semana. Una semana hubo una caída no planificada de 2 horas. (a) ¿Cuántas horas de servicio hay en la semana? (b) Calcula la disponibilidad de esa semana. (c) ¿Qué acuerdo usarías con el área interna de redes y cuál con un proveedor de nube?",
+   "narracion_enunciado": "Un S L A de veinticuatro siete permite mantenimiento planificado de cinco horas por semana. Una semana hubo una caída no planificada de dos horas. Cuántas horas de servicio hay en la semana. Calcula la disponibilidad de esa semana. Y qué acuerdo usarías con el área interna de redes y cuál con un proveedor de nube.",
+   "solucion": [
+    "Semana = 24 × 7 = 168 h · menos 5 h planificadas → **163 h de servicio**",
+    "Disponibilidad = (163 − 2) / 163 = **98.77 %**",
+    "Con el área interna de redes → **OLA**",
+    "Con el proveedor de nube → **contrato de soporte (underpinning)**"
+   ],
+   "narracion_solucion": [
+    "La semana tiene veinticuatro por siete: ciento sesenta y ocho horas, menos cinco planificadas: ciento sesenta y tres horas de servicio. La disponibilidad es ciento sesenta y tres menos dos, entre ciento sesenta y tres: noventa y ocho punto setenta y siete por ciento. Con el área interna de redes se usa un O L A, y con el proveedor de nube, un contrato de soporte, o underpinning contract."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SLA**: acuerdo proveedor–cliente, metas y responsabilidades",
+    "**OLA**: acuerdo con otra área **interna**",
+    "**SLR**: requisitos del cliente para un servicio nuevo",
+    "Marcos: **servicio, cliente, corporativo, nivel**",
+    "Monitoreo con **semáforo** y reportes mensuales"
+   ],
+   "narracion": [
+    "Para llevar al examen: el S L A es el acuerdo entre proveedor y cliente, con metas y responsabilidades. El O L A es un acuerdo con otra área interna. El S L R son los requisitos del cliente para un servicio nuevo. Los marcos son por servicio, por cliente, corporativo y por nivel. Y se monitorea con un semáforo y reportes mensuales."
+   ]
+  }
+ ]
+}

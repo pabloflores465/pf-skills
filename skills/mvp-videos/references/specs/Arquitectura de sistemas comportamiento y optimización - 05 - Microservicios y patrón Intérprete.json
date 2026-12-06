@@ -1,0 +1,206 @@
+{
+ "curso": "Arquitectura de Sistemas, Comportamiento y Optimización",
+ "tema": "Microservicios y patrón Intérprete",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Arquitectura de Sistemas, Comportamiento y Optimización",
+   "titulo": "==Microservicios== e Intérprete",
+   "subtitulo": "Topologías · retos · SOA vs microservicios · patrón Intérprete",
+   "narracion": [
+    "Repaso de arquitectura de sistemas. Tema cinco: microservicios y el patrón intérprete. Veremos sus topologías, sus retos, la diferencia con S O A y los componentes del intérprete. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Microservicios",
+   "items": [
+    "Cada componente es una **unidad separada y desplegada por separado**",
+    "Permite **entrega continua**: se despliega solo el componente que cambia",
+    "**Componentes de servicio** de granularidad variable, de **un solo propósito**",
+    "Arquitectura **distribuida** y muy desacoplada, con acceso remoto"
+   ],
+   "narracion": [
+    "En microservicios, cada componente es una unidad separada, desplegada por separado. Esto permite entrega continua, porque solo se pone en producción el componente que cambia. Los componentes de servicio tienen granularidad variable y un solo propósito. Es una arquitectura distribuida y muy desacoplada, con acceso remoto."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Qué problemas resuelve",
+   "a": {
+    "tag": "Aplicaciones monolíticas",
+    "color": "rojo",
+    "items": [
+     "Componentes **estrechamente acoplados**",
+     "Difícil cambiar, probar e implementar con entrega continua"
+    ]
+   },
+   "b": {
+    "tag": "SOA pesado",
+    "color": "verde",
+    "items": [
+     "Complejo, costoso y excesivo para la mayoría de aplicaciones",
+     "Microservicios **simplifican** orquestación, conectividad y servicios"
+    ]
+   },
+   "pie": "Evolucionó de aplicaciones **monolíticas en capas** y de aplicaciones distribuidas con **SOA**.",
+   "narracion": [
+    "Los microservicios resuelven dos problemas. Las aplicaciones monolíticas, con componentes muy acoplados, difíciles de cambiar, probar y desplegar. Y SOA pesado, que es complejo, costoso y excesivo para la mayoría de aplicaciones. Este estilo evolucionó de aplicaciones monolíticas en capas y de aplicaciones distribuidas con S O A."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tres topologías de microservicios",
+   "columnas": [
+    "Topología",
+    "Características"
+   ],
+   "filas": [
+    [
+     "API REST-based",
+     "Servicios muy granulares con uno o dos módulos, accedidos por una **API web REST**; ej. servicios cloud de Google y Amazon"
+    ],
+    [
+     "Application REST-based",
+     "Solicitudes por una **aplicación web o cliente pesado**; servicios **más grandes**; pymes de baja complejidad"
+    ],
+    [
+     "Mensajería centralizada",
+     "Usa un **agente de mensajes liviano** (ActiveMQ, HornetQ); colas, asíncrono, mejor balanceo; riesgo de **punto único de falla**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Hay tres topologías. API REST based: servicios muy granulares, accedidos por una API web REST, como los servicios de Google y Amazon.",
+    "Application REST based: las solicitudes llegan por una aplicación web o de cliente pesado, y los servicios son más grandes; es común en pymes de baja complejidad.",
+    "Mensajería centralizada: usa un agente de mensajes liviano, como ActiveMQ, con colas, mensajes asíncronos y mejor balanceo. Su riesgo de punto único de falla se maneja con agrupación y federación de intermediarios."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Retos y comparación con SOA",
+   "a": {
+    "tag": "Retos de microservicios",
+    "color": "rojo",
+    "items": [
+     "Definir la **granularidad**: muy gruesa pierde el beneficio; muy fina se parece a SOA pesado",
+     "La comunicación entre servicios puede forzar **acoplamientos**",
+     "**No usar** si no se evita la orquestación de servicios"
+    ]
+   },
+   "b": {
+    "tag": "SOA frente a microservicios",
+    "items": [
+     "**SOA:** orquestación, mensajería compleja, alta inversión",
+     "**Microservicios:** servicios simples, despliegue independiente, transporte ligero"
+    ]
+   },
+   "narracion": [
+    "El gran reto es definir la granularidad. Si es muy gruesa, se pierde el beneficio; si es muy fina, se parece a un S O A pesado y costoso. Además, la comunicación entre servicios puede forzar acoplamientos, y no conviene usar microservicios si no se puede evitar la orquestación.",
+    "Frente a S O A, los microservicios usan servicios más simples, despliegue independiente y un transporte ligero, sin orquestación compleja."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Patrón Intérprete: componentes",
+   "columnas": [
+    "Componente",
+    "Función"
+   ],
+   "filas": [
+    [
+     "Cliente",
+     "Desencadena la ejecución del intérprete"
+    ],
+    [
+     "Contexto",
+     "Lleva la **información global** que usa el intérprete"
+    ],
+    [
+     "AbstractExpression",
+     "Interfaz con la estructura básica de una expresión"
+    ],
+    [
+     "TerminalExpression",
+     "Expresión que **finaliza** una rama o subárbol"
+    ],
+    [
+     "NonTerminalExpression",
+     "Expresión **compuesta**; se interpreta por **recursividad** hasta llegar a una terminal"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Una clase por cada símbolo o regla del lenguaje. Se usa en lenguajes de BD (**SQL**) y protocolos. **Ventaja:** dinámico, sin compilar. **Desventaja:** gramáticas complejas difíciles de mantener.",
+   "narracion": [
+    "El patrón intérprete evalúa expresiones de un lenguaje, con una clase por cada símbolo o regla. Se usa en lenguajes de bases de datos, como S Q L, y en protocolos.",
+    "Sus componentes son: el cliente, que inicia la ejecución; el contexto, con información global; la expresión abstracta, que es la interfaz; la expresión terminal, que finaliza una rama; y la no terminal, compuesta, que se interpreta por recursividad hasta llegar a una terminal.",
+    "Su ventaja es el comportamiento dinámico, sin compilar tras los cambios. Su desventaja es que las gramáticas complejas son difíciles de mantener."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una topología de microservicios usa un agente de mensajes liviano como ActiveMQ para acceder a los servicios. ¿Cuál es?",
+   "opciones": [
+    "API REST-based",
+    "Application REST-based",
+    "Mensajería centralizada",
+    "Monolítica en capas"
+   ],
+   "correcta": "c",
+   "explicacion": "Mensajería centralizada: agente liviano con colas y mensajes asíncronos.",
+   "explicacion_voz": "Mensajería centralizada: usa un agente liviano con colas y mensajes asíncronos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es el principal reto de la arquitectura de microservicios?",
+   "opciones": [
+    "Determinar la granularidad de los componentes de servicio",
+    "Que no permite entrega continua",
+    "Que no se puede desplegar por separado",
+    "Que requiere un único servidor"
+   ],
+   "correcta": "a",
+   "explicacion": "La granularidad: muy gruesa pierde el beneficio; muy fina se parece a SOA pesado.",
+   "explicacion_voz": "El reto principal es la granularidad: muy gruesa pierde el beneficio y muy fina se parece a S O A pesado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En el patrón Intérprete, ¿qué componente es una expresión compuesta que se interpreta por recursividad?",
+   "opciones": [
+    "TerminalExpression",
+    "Contexto",
+    "NonTerminalExpression",
+    "Cliente"
+   ],
+   "correcta": "c",
+   "explicacion": "La expresión no terminal contiene otras expresiones y se evalúa recursivamente hasta una terminal.",
+   "explicacion_voz": "La expresión no terminal contiene otras expresiones y se evalúa recursivamente hasta llegar a una terminal."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una tienda tiene un monolito en capas difícil de desplegar. (1) Quieren desplegar solo el módulo de pagos cuando cambie, (2) exponer servicios pequeños por una API para sus socios, (3) interpretar reglas de descuento escritas por el negocio en un mini-lenguaje. ==Proponga arquitectura y patrón para cada punto.==",
+   "narracion_enunciado": "Caso aplicado. Una tienda tiene un monolito en capas difícil de desplegar. Uno: quieren desplegar solo el módulo de pagos cuando cambie. Dos: exponer servicios pequeños por una A P I para sus socios. Tres: interpretar reglas de descuento escritas por el negocio en un mini lenguaje. Propón arquitectura y patrón para cada punto.",
+   "solucion": [
+    "(1) **Microservicios**: unidades desplegadas por separado y entrega continua",
+    "(2) Topología **API REST-based**: servicios granulares tras una API web",
+    "(3) Patrón **Intérprete**: una clase por símbolo; expresiones terminales y no terminales",
+    "Cuidar la **granularidad** para no acabar en un SOA pesado"
+   ],
+   "narracion_solucion": "Propuesta. Uno: microservicios, con unidades desplegadas por separado y entrega continua. Dos: la topología A P I REST based, con servicios granulares detrás de una A P I web. Tres: el patrón intérprete, con una clase por símbolo, expresiones terminales y no terminales. Y hay que cuidar la granularidad para no terminar en un S O A pesado."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Microservicios:** unidades separadas, despliegue independiente, entrega continua",
+    "**Topologías:** API REST-based, Application REST-based, mensajería centralizada",
+    "**Reto:** la granularidad; no usar si no se evita la orquestación",
+    "**Intérprete:** cliente, contexto, expresión abstracta, terminal y no terminal",
+    "Ventaja: dinámico; desventaja: gramáticas complejas"
+   ],
+   "narracion": [
+    "Para llevar al examen. Microservicios: unidades separadas, despliegue independiente y entrega continua. Tres topologías: API REST based, Application REST based y mensajería centralizada. El reto es la granularidad. Y el intérprete tiene cliente, contexto, expresión abstracta, terminal y no terminal; es dinámico, pero las gramáticas complejas son difíciles de mantener."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "curso": "Elaboración de Proyectos 1",
+ "tema": "Cronograma I: estimación de duraciones y dependencias",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 1 · Tema 5",
+   "titulo": "Cronograma I: estimación de duraciones y dependencias",
+   "subtitulo": "De la lista de actividades a la duración de cada tarea",
+   "narracion": [
+    "En este video vemos la primera parte del cronograma: el proceso básico para construirlo, las relaciones de dependencia entre actividades, las técnicas para estimar duraciones incluida la estimación P E R T, y la diferencia entre duración y esfuerzo."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Proceso básico para construir el cronograma",
+   "nodos": [
+    {
+     "titulo": "Actividades",
+     "texto": "Verbos y acciones por entregable"
+    },
+    {
+     "titulo": "Secuencia",
+     "texto": "Dependencias lógicas"
+    },
+    {
+     "titulo": "Duración",
+     "texto": "Estimar cada actividad"
+    },
+    {
+     "titulo": "Construir",
+     "texto": "Conflictos de recursos y calendarios"
+    },
+    {
+     "titulo": "Optimizar",
+     "texto": "Ruta crítica"
+    }
+   ],
+   "pie": "Cada entregable de la EDT se descompone en actividades: solo verbos y acciones, con todos los pasos",
+   "narracion": [
+    "El proceso básico. Primero, la lista de actividades: para cada entregable de la E D T, solo verbos y acciones, con todos los pasos necesarios. Segundo, la secuencia, estableciendo dependencias lógicas. Tercero, estimar la duración de cada actividad. Cuarto, construir el cronograma, identificando conflictos de recursos y calendarios. Y quinto, optimizar, identificando la ruta crítica."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Relaciones de dependencia entre actividades",
+   "columnas": [
+    "Relación",
+    "Significado",
+    "Ejemplo"
+   ],
+   "filas": [
+    [
+     "Fin a comienzo (FS/FC)",
+     "A termina para que B inicie",
+     "Colar la losa, luego desencofrar"
+    ],
+    [
+     "Comienzo a comienzo (SS/CC)",
+     "Cuando A inicia, B inicia",
+     "Excavar y colocar tubería en paralelo"
+    ],
+    [
+     "Fin a fin (FF)",
+     "Cuando A termina, B termina",
+     "Programar y documentar"
+    ],
+    [
+     "Comienzo a fin (SF/CF)",
+     "B no termina hasta que A inicia",
+     "Turno saliente y entrante"
+    ]
+   ],
+   "nota": "La relación más común es FS · secuenciar de forma lógica, sin forzar por preferencia · todas las tareas con al menos un predecesor o sucesor",
+   "narracion": [
+    "Las relaciones de dependencia. Fin a comienzo: A termina para que B inicie; es la más común. Comienzo a comienzo: cuando A inicia, B inicia. Fin a fin: cuando A termina, B termina. Y comienzo a fin: B no termina hasta que A inicia. La secuencia debe ser lógica, sin forzar por preferencia, y todas las tareas deben tener al menos un predecesor o un sucesor."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Técnicas para estimar la duración",
+   "columnas": [
+    "Técnica",
+    "En qué consiste"
+   ],
+   "filas": [
+    [
+     "Juicio de expertos",
+     "Opinión de quienes conocen la actividad"
+    ],
+    [
+     "Estimación análoga",
+     "Datos históricos de un proyecto similar; valor bruto"
+    ],
+    [
+     "Estimación paramétrica",
+     "Fórmula con relación estadística entre datos históricos y variables"
+    ],
+    [
+     "Tres valores (triangular)",
+     "Optimista, más probable y pesimista: promedio simple"
+    ],
+    [
+     "PERT (beta)",
+     "Promedio ponderado: más peso al más probable"
+    ]
+   ],
+   "nota": "Los tres valores: más probable (M), optimista (O) y pesimista (P)",
+   "narracion": [
+    "Las técnicas para estimar la duración. El juicio de expertos: la opinión de quienes conocen la actividad. La estimación análoga: datos históricos de un proyecto similar, un valor bruto. La paramétrica: una fórmula con una relación estadística entre datos históricos y variables. Los tres valores, o triangular: optimista, más probable y pesimista, con promedio simple. Y la estimación P E R T, o beta: un promedio ponderado que da más peso al valor más probable."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Triangular vs PERT",
+   "formulas": [
+    {
+     "nombre": "Triangular",
+     "expr": "t_{e} = (O + M + P) / 3",
+     "nota": "promedio simple de los tres valores"
+    },
+    {
+     "nombre": "PERT (beta)",
+     "expr": "t_{e} = (O + 4M + P) / 6",
+     "nota": "el valor más probable pesa 4 veces"
+    },
+    {
+     "nombre": "Ejemplo: O = 4, M = 6, P = 14 días",
+     "expr": "Triangular = 8 · PERT = (4 + 24 + 14)/6 = 7",
+     "nota": "el pesimista aleja más al triangular"
+    }
+   ],
+   "narracion": [
+    "La estimación triangular es el promedio simple: optimista más más probable más pesimista, entre tres. La P E R T es optimista más cuatro veces el más probable más pesimista, entre seis: el más probable pesa cuatro veces. Por ejemplo, con optimista de cuatro días, más probable de seis y pesimista de catorce: la triangular da ocho días, y la P E R T da cuarenta y dos entre seis: siete días."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Duración vs esfuerzo",
+   "a": {
+    "tag": "Esfuerzo (trabajo)",
+    "color": "verde",
+    "items": [
+     "**Horas o días de trabajo**",
+     "= recursos × horas por día × días",
+     "Ej.: 2 recursos × 8 h × 5 días = **80 h**"
+    ]
+   },
+   "b": {
+    "tag": "Duración",
+    "color": "rojo",
+    "items": [
+     "**Tiempo calendario** (se traduce a fechas)",
+     "**Effort-driven**: más recursos reducen la duración (crashing)",
+     "**Duration-driven**: no se reduce (fraguado, aduana)"
+    ]
+   },
+   "narracion": [
+    "El esfuerzo son las horas o días de trabajo: recursos por horas por día por días. Por ejemplo, dos recursos, ocho horas, cinco días: ochenta horas.",
+    "La duración es el tiempo calendario, y se traduce a fechas. En una tarea effort driven, más recursos reducen la duración, lo que se llama crashing. En una duration driven, no se puede reducir, como el fraguado del cemento o la liberación en aduana. Los hitos tienen duración cero."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La estimación PERT (beta) del tiempo esperado es:",
+   "opciones": [
+    "(O + 4M + P) / 6",
+    "(O + M + P) / 3",
+    "(O + P) / 2",
+    "O × P"
+   ],
+   "correcta": "a",
+   "explicacion": "PERT pondera el valor más probable con peso 4.",
+   "explicacion_voz": "PERT pondera el valor más probable con peso 4."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La relación fin a comienzo (FS) significa:",
+   "opciones": [
+    "Cuando A inicia, B inicia",
+    "Cuando A termina, B termina",
+    "B no termina hasta que A inicie",
+    "A termina para que B inicie"
+   ],
+   "correcta": "d",
+   "explicacion": "En FS la sucesora no inicia hasta que la predecesora termina.",
+   "explicacion_voz": "En FS la sucesora no inicia hasta que la predecesora termina."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una tarea effort-driven de 80 horas con 2 recursos de 8 horas diarias dura:",
+   "opciones": [
+    "10 días",
+    "5 días",
+    "2.5 días",
+    "40 días"
+   ],
+   "correcta": "b",
+   "explicacion": "80 / (2 × 8) = 5 días.",
+   "explicacion_voz": "80 / (2 × 8) = 5 días."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Estimaciones de una actividad: O = 6 días, M = 9 días, P = 18 días. (a) Calcula la duración triangular y la PERT. (b) Una tarea effort-driven necesita 120 horas: ¿cuántos días dura con 3 recursos de 8 horas diarias? (c) El fraguado de cemento dura 7 días: ¿es effort-driven?",
+   "narracion_enunciado": "Estimaciones de una actividad: optimista de seis días, más probable de nueve y pesimista de dieciocho. Calcula la duración triangular y la P E R T. Una tarea effort driven necesita ciento veinte horas: cuántos días dura con tres recursos de ocho horas diarias. Y el fraguado de cemento dura siete días: es effort driven.",
+   "solucion": [
+    "Triangular = (6 + 9 + 18) / 3 = **11 días** · PERT = (6 + 4×9 + 18) / 6 = 60 / 6 = **10 días**",
+    "Duración = 120 / (3 × 8) = 120 / 24 = **5 días**",
+    "El fraguado es **duration-driven**: más recursos **no** lo acortan",
+    "La PERT pesa más el valor más probable, por eso es **menor** que la triangular aquí"
+   ],
+   "narracion_solucion": [
+    "La triangular es seis más nueve más dieciocho, entre tres: once días. La P E R T es seis más cuatro por nueve más dieciocho, entre seis: sesenta entre seis, diez días. La tarea de ciento veinte horas con tres recursos de ocho horas dura ciento veinte entre veinticuatro: cinco días. El fraguado es duration driven: más recursos no lo acortan. Y la P E R T es menor aquí porque pesa más el valor más probable."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Proceso: **actividades → secuencia → duración → construir → optimizar**",
+    "Relaciones: **FS, SS, FF, SF** (la más común: FS)",
+    "**Triangular** (O+M+P)/3 · **PERT** (O+4M+P)/6",
+    "**Esfuerzo** = recursos × horas × días · **duración** = calendario",
+    "**Effort-driven** (crashing) vs **duration-driven**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el proceso va de actividades a secuencia, duración, construcción y optimización. Las relaciones son fin a comienzo, comienzo a comienzo, fin a fin y comienzo a fin. La triangular es el promedio simple, y la P E R T pesa cuatro el más probable. El esfuerzo es recursos por horas por días, y la duración es calendario. Y las tareas pueden ser effort driven, con crashing, o duration driven."
+   ]
+  }
+ ]
+}

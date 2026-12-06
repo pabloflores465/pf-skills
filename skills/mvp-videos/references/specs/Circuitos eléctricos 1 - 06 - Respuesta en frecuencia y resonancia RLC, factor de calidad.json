@@ -1,0 +1,194 @@
+{
+ "curso": "Circuitos eléctricos 1",
+ "tema": "Respuesta en frecuencia y resonancia RLC: factor de calidad",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Circuitos eléctricos 1 · Tema 6",
+   "titulo": "Respuesta en frecuencia y resonancia RLC",
+   "subtitulo": "Frecuencia de resonancia, factor de calidad y ancho de banda",
+   "narracion": [
+    "En este video vemos la respuesta en frecuencia de un circuito resonante R L C: la frecuencia de resonancia, el factor de calidad, el ancho de banda y qué pasa con la corriente y los voltajes en resonancia."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Resonancia en serie",
+   "a": {
+    "tag": "Qué ocurre en resonancia",
+    "color": "verde",
+    "items": [
+     "**X_L = X_C**: las reactancias se cancelan",
+     "La impedancia es **mínima**: Z = R",
+     "La **corriente es máxima**: I = V / R",
+     "El **voltaje y la corriente** están en **fase** (fp = 1)"
+    ]
+   },
+   "b": {
+    "tag": "Frecuencia de resonancia",
+    "color": "rojo",
+    "items": [
+     "**ω₀ = 1 / √(L·C)**",
+     "**f₀ = ω₀ / 2π**",
+     "Depende solo de **L y C**, no de R",
+     "Por debajo de f₀ el circuito es **capacitivo**; por encima, **inductivo**"
+    ]
+   },
+   "narracion": [
+    "En resonancia serie, las reactancias inductiva y capacitiva son iguales y se cancelan. La impedancia es mínima, igual a R; la corriente es máxima, V entre R; y voltaje y corriente quedan en fase, con factor de potencia uno.",
+    "La frecuencia de resonancia es omega cero igual a uno entre la raíz de L por C, y f cero es omega cero entre dos pi. Depende solo de L y C, no de R. Por debajo de f cero el circuito es capacitivo, y por encima, inductivo."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Factor de calidad y ancho de banda",
+   "formulas": [
+    {
+     "nombre": "Factor de calidad (serie)",
+     "expr": "Q = ω₀·L / R = 1 / (ω₀·R·C)",
+     "nota": "qué tan selectivo es el circuito"
+    },
+    {
+     "nombre": "Ancho de banda",
+     "expr": "BW = ω₂ − ω₁ = ω₀ / Q = R / L",
+     "nota": "entre los puntos de media potencia"
+    },
+    {
+     "nombre": "Puntos de media potencia",
+     "expr": "ω₁,₂ ≈ ω₀ ∓ BW / 2 · corriente = 70.7 % de la máxima",
+     "nota": "a −3 dB"
+    }
+   ],
+   "narracion": [
+    "El factor de calidad de un circuito serie es omega cero L entre R, o uno entre omega cero R C; indica qué tan selectivo es el circuito. El ancho de banda es omega dos menos omega uno, igual a omega cero entre Q, o R entre L, medido entre los puntos de media potencia. En esos puntos la corriente es setenta punto siete por ciento de la máxima, a menos tres decibelios. Un Q alto significa un ancho de banda estrecho."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Circuito ideal vs circuito real",
+   "columnas": [
+    "Aspecto",
+    "Ideal",
+    "Real"
+   ],
+   "filas": [
+    [
+     "**Resistencia**",
+     "R = 0 → Q infinito",
+     "R pequeña pero no nula (bobina, cables)"
+    ],
+    [
+     "**Corriente en resonancia**",
+     "Infinita (teórica)",
+     "Limitada: I = V / R"
+    ],
+    [
+     "**Voltajes en L y C**",
+     "Infinitos (teórico)",
+     "V_L = V_C = Q · V (sobretensión)"
+    ],
+    [
+     "**Respuesta**",
+     "Pico infinitamente agudo",
+     "Curva con ancho de banda finito"
+    ]
+   ],
+   "nota": "El factor de calidad Q también indica cuántas veces aparece el voltaje de la fuente en L y en C",
+   "narracion": [
+    "Circuito ideal frente a real. En el ideal, R es cero y Q infinito; en el real, hay una resistencia pequeña de la bobina y los cables. En resonancia, la corriente teórica es infinita en el ideal, y en el real queda limitada a V entre R. Los voltajes en L y C son infinitos en el ideal; en el real son iguales a Q por V, una sobretensión. Y la respuesta pasa de un pico infinitamente agudo a una curva con ancho de banda finito. El factor de calidad indica cuántas veces aparece el voltaje de la fuente en L y en C."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ejemplo: R = 20 Ω, L = 0.1 H, C = 10 microfaradios",
+   "formulas": [
+    {
+     "nombre": "Resonancia",
+     "expr": "ω₀ = 1 / √(0.1 × 10×10⁻⁶) = 1000 rad/s",
+     "nota": "f₀ = 1000 / 2π = 159.2 Hz"
+    },
+    {
+     "nombre": "Q y ancho de banda",
+     "expr": "Q = ω₀·L / R = 100 / 20 = 5 · BW = R / L = 200 rad/s",
+     "nota": "≈ 31.8 Hz · ω₁ ≈ 905 y ω₂ ≈ 1105 rad/s"
+    },
+    {
+     "nombre": "Con V = 10 V en resonancia",
+     "expr": "I = V / R = 0.5 A · V_L = V_C = 100 × 0.5 = 50 V",
+     "nota": "= Q · V: sobretensión de 5 veces"
+    }
+   ],
+   "narracion": [
+    "Con R de veinte ohmios, L de cero punto uno henrios y C de diez microfaradios: omega cero es mil radianes por segundo, y f cero, ciento cincuenta y nueve punto dos hertz. Q es cien entre veinte: cinco, y el ancho de banda es R entre L: doscientos radianes por segundo, unos treinta y uno punto ocho hertz, con frecuencias de media potencia de novecientos cinco y mil ciento cinco. Con diez voltios en resonancia, la corriente es cero punto cinco amperios, y los voltajes en L y C son cincuenta voltios cada uno: Q por V, una sobretensión de cinco veces."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un circuito RLC serie en resonancia:",
+   "opciones": [
+    "La impedancia es máxima",
+    "La corriente es mínima",
+    "Las reactancias se cancelan (X_L = X_C)",
+    "El voltaje se adelanta 90°"
+   ],
+   "correcta": "c",
+   "explicacion": "La impedancia es mínima (Z = R) y la corriente máxima.",
+   "explicacion_voz": "La impedancia es mínima (Z = R) y la corriente máxima."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El ancho de banda de un RLC serie es:",
+   "opciones": [
+    "ω₀ · Q",
+    "R / L",
+    "L / R",
+    "1 / (R·C)"
+   ],
+   "correcta": "b",
+   "explicacion": "BW = ω₀ / Q = R / L.",
+   "explicacion_voz": "BW = ω₀ / Q = R / L."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si aumenta el factor de calidad Q, el ancho de banda:",
+   "opciones": [
+    "Disminuye (más selectivo)",
+    "Aumenta",
+    "No cambia",
+    "Se vuelve infinito"
+   ],
+   "correcta": "a",
+   "explicacion": "BW = ω₀ / Q.",
+   "explicacion_voz": "BW = ω₀ / Q."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "RLC serie con R = 20 Ω, L = 0.1 H y C = 10 µF, alimentado con 10 V. (a) Calcula ω₀ y f₀. (b) Calcula Q y el ancho de banda. (c) ¿Cuánto vale la corriente en resonancia? (d) ¿Cuál es el voltaje en el inductor en resonancia y qué significa?",
+   "narracion_enunciado": "R L C serie con R de veinte ohmios, L de cero punto uno henrios y C de diez microfaradios, alimentado con diez voltios. Calcula omega cero y f cero. Calcula Q y el ancho de banda. Cuánto vale la corriente en resonancia. Y cuál es el voltaje en el inductor en resonancia y qué significa.",
+   "solucion": [
+    "ω₀ = 1 / √(L·C) = **1000 rad/s** · f₀ = 1000 / 2π = **159.2 Hz**",
+    "Q = ω₀·L / R = 100 / 20 = **5** · BW = R / L = **200 rad/s** (≈ 31.8 Hz)",
+    "En resonancia Z = R → I = 10 / 20 = **0.5 A**, en fase con V",
+    "V_L = X_L · I = 100 × 0.5 = **50 V** = **Q · V**",
+    "Significa una **sobretensión de 5 veces**: el inductor y el condensador soportan más que la fuente"
+   ],
+   "narracion_solucion": [
+    "Omega cero es uno entre la raíz de cero punto uno por diez a la menos cinco: mil radianes por segundo, y f cero es ciento cincuenta y nueve punto dos hertz. Q es cien entre veinte: cinco, y el ancho de banda es R entre L: doscientos radianes por segundo. En resonancia, la impedancia es R, así que la corriente es diez entre veinte: cero punto cinco amperios, en fase con el voltaje. El voltaje en el inductor es cien por cero punto cinco: cincuenta voltios, igual a Q por V. Significa una sobretensión de cinco veces: el inductor y el condensador soportan más voltaje que la fuente."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Resonancia**: X_L = X_C · Z = R · I máxima · fp = 1",
+    "**ω₀ = 1 / √(LC)** · **f₀ = ω₀ / 2π**",
+    "**Q = ω₀L / R** · **BW = ω₀ / Q = R / L**",
+    "**V_L = V_C = Q · V** en resonancia",
+    "Q alto → **más selectivo**, ancho de banda **estrecho**"
+   ],
+   "narracion": [
+    "Para llevar al examen: en resonancia, X L igual a X C, la impedancia es R, la corriente es máxima y el factor de potencia es uno. Omega cero es uno entre la raíz de L C. El factor de calidad es omega cero L entre R, y el ancho de banda es omega cero entre Q, o R entre L. Los voltajes en L y C valen Q por V. Y un Q alto significa un circuito más selectivo, con ancho de banda estrecho."
+   ]
+  }
+ ]
+}

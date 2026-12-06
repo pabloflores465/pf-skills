@@ -1,0 +1,44 @@
+{
+  "_caso": "Cadena de supermercados internacional: inventario en tiempo real con IoT, cadena de frío, logística y servicios externos. 24 estantes + 8 cámaras de frío + 4 gateways + 4 contadores de clientes + 3 camiones.",
+  "dispositivos": [
+    {"id": "estante-{tienda}-{i}", "nombre": "Estante {categoria} · {tienda}", "cantidad": 24, "tipo": "sensor_peso", "modelo": "inventario",
+     "unidad": "uds", "rango": [10, null], "variacion": 0.3, "variar": ["capacidad", "ventas_por_hora", "reorden"],
+     "etiquetas": {"tienda": ["GT-01", "MX-02", "ES-03", "US-04"], "region": ["LATAM", "LATAM", "EU", "NA"],
+                   "categoria": ["lácteos", "panadería", "frutas", "abarrotes", "bebidas", "carnes"]},
+     "parametros": {"capacidad": 120, "ventas_por_hora": 18, "reorden": 30, "lead_time_s": 900, "pico": 0.6},
+     "iot": {"bateria": 100, "descarga_por_h": 0.5, "rssi": -72, "perdida": 0.02, "firmware": "2.1.0", "protocolo": "mqtt"},
+     "topico": "cadena/{region}/{tienda}/estante/{id}/telemetria"},
+    {"id": "frio-{tienda}-{i}", "nombre": "Cámara de frío {i} · {tienda}", "cantidad": 8, "tipo": "sensor_temperatura", "modelo": "cadena_frio",
+     "unidad": "°C", "rango": [0, 8], "variacion": 0.1,
+     "etiquetas": {"tienda": ["GT-01", "MX-02", "ES-03", "US-04"], "region": ["LATAM", "LATAM", "EU", "NA"]},
+     "parametros": {"inicial": 4, "setpoint": 4, "ambiente": 24, "tau": 300, "tau_abierta": 900, "aperturas_por_hora": 6, "apertura_max_s": 60, "ruido": 0.05},
+     "kalman": {"q": 0.005, "r": 0.05},
+     "iot": {"bateria": 100, "descarga_por_h": 0.3, "rssi": -68, "perdida": 0.01, "firmware": "1.4.2", "protocolo": "mqtt"},
+     "topico": "cadena/{region}/{tienda}/frio/{id}/telemetria"},
+    {"id": "gateway-{tienda}", "nombre": "Gateway LoRaWAN · {tienda}", "cantidad": 4, "tipo": "enlace", "modelo": "enlace_rf",
+     "unidad": "dBm", "etiquetas": {"tienda": ["GT-01", "MX-02", "ES-03", "US-04"], "region": ["LATAM", "LATAM", "EU", "NA"]},
+     "parametros": {"distancia_km": 1.5, "frecuencia_mhz": 915, "ptx_dbm": 14, "gtx_dbi": 2, "grx_dbi": 3, "sensibilidad_dbm": -120, "desvanecimiento_db": 4}},
+    {"id": "clientes-{tienda}", "nombre": "Entrada de clientes · {tienda}", "cantidad": 4, "tipo": "contador", "modelo": "poisson",
+     "unidad": "clientes/tick", "etiquetas": {"tienda": ["GT-01", "MX-02", "ES-03", "US-04"], "region": ["LATAM", "LATAM", "EU", "NA"]},
+     "parametros": {"lambda": 1.5}, "variacion": 0.4},
+    {"id": "camion-{i}", "nombre": "Camión {i} · ruta {ruta}", "cantidad": 3, "tipo": "vehiculo", "modelo": "aleatorio",
+     "unidad": "L/100km", "rango": [20, 45], "etiquetas": {"ruta": ["CD-GT→GT-01", "CD-MX→MX-02", "CD-EU→ES-03"]},
+     "parametros": {"media": 31, "sigma": 2.5},
+     "iot": {"bateria": 100, "descarga_por_h": 0, "rssi": -85, "perdida": 0.05, "firmware": "telematica-3.0", "protocolo": "4G/mqtt"}}
+  ],
+  "mocks": [
+    {"id": "erp-proveedor", "nombre": "ERP del proveedor (pedido de reposición)", "latencia_ms": 400, "tasa_error": 0.04,
+     "respuesta": {"ok": true, "estado": "PEDIDO_CONFIRMADO", "eta_horas": 6}},
+    {"id": "pasarela-pago", "nombre": "Pasarela de pago", "latencia_ms": 350, "tasa_error": 0.03,
+     "respuesta": {"ok": true, "estado": "APROBADO"}},
+    {"id": "redes-sociales", "nombre": "API de redes sociales (para análisis de sentimiento)", "latencia_ms": 250, "tasa_error": 0.02,
+     "respuesta": {"ok": true, "publicaciones": [
+       {"idioma": "es", "texto": "Excelente fruta fresca en la tienda de zona 10"},
+       {"idioma": "en", "texto": "Out of stock again, very disappointing"},
+       {"idioma": "es", "texto": "Precios altos en lácteos esta semana"}]}},
+    {"id": "nodo-blockchain", "nombre": "Nodo blockchain (trazabilidad de lote)", "latencia_ms": 800, "tasa_error": 0.01,
+     "respuesta": {"ok": true, "estado": "CONFIRMADO", "confirmaciones": 6}},
+    {"id": "tipo-cambio", "nombre": "Servicio de tipo de cambio", "latencia_ms": 120,
+     "respuesta": {"ok": true, "base": "USD", "tasas": {"GTQ": 7.75, "MXN": 17.1, "EUR": 0.92}}}
+  ]
+}

@@ -1,0 +1,203 @@
+{
+ "curso": "Software de colaboración y productividad",
+ "tema": "ERP: integración de finanzas y operaciones",
+ "aviso": "Basado en el programa del curso, el examen de casos y conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Software de colaboración y productividad · Tema 4",
+   "titulo": "ERP: integración de finanzas y operaciones",
+   "subtitulo": "Módulos, beneficios, riesgos y fases de implementación",
+   "narracion": [
+    "En este video vemos qué es un E R P, cómo integra áreas como inventario, compras y contabilidad sobre una base de datos única, sus beneficios, sus riesgos y las fases de implementación."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Sistemas separados vs ERP",
+   "a": {
+    "tag": "Sistemas separados",
+    "color": "rojo",
+    "items": [
+     "Datos **duplicados** en cada área",
+     "Errores en el **control de stock**",
+     "**Retrasos** en pagos a proveedores",
+     "Reportes que no coinciden"
+    ]
+   },
+   "b": {
+    "tag": "ERP",
+    "color": "verde",
+    "items": [
+     "**Una base de datos única**",
+     "Inventario actualizado en **tiempo real**",
+     "Compras y contabilidad **conectadas**",
+     "Reportes **consolidados**"
+    ]
+   },
+   "narracion": [
+    "Con sistemas separados, los datos se duplican en cada área, hay errores en el control de stock, retrasos en pagos a proveedores, y reportes que no coinciden.",
+    "Un E R P usa una base de datos única: el inventario se actualiza en tiempo real, compras y contabilidad quedan conectadas, y los reportes se consolidan."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Módulos de un ERP",
+   "columnas": [
+    "Módulo",
+    "Función"
+   ],
+   "filas": [
+    [
+     "**Inventario**",
+     "Existencias y almacenes"
+    ],
+    [
+     "**Compras**",
+     "Órdenes y proveedores"
+    ],
+    [
+     "**Contabilidad / finanzas**",
+     "Cuentas por pagar y cobrar"
+    ],
+    [
+     "**Ventas**",
+     "Pedidos y facturación"
+    ],
+    [
+     "**Producción**",
+     "Planificación de manufactura"
+    ]
+   ],
+   "nota": "Ejemplos: SAP, Oracle, Microsoft Dynamics, Odoo",
+   "narracion": [
+    "Los módulos típicos: inventario, para las existencias; compras, para órdenes y proveedores; contabilidad y finanzas, para cuentas por pagar y por cobrar; ventas, para pedidos y facturación; y producción, para planificar la manufactura. Ejemplos de E R P: SAP, Oracle, Microsoft Dynamics y Odoo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Beneficios y riesgos",
+   "a": {
+    "tag": "Beneficios medibles",
+    "color": "verde",
+    "items": [
+     "**Menos errores** de captura",
+     "**Pagos a tiempo** a proveedores",
+     "**Stock** confiable en tiempo real",
+     "**Ahorro de tiempo** en reportes"
+    ]
+   },
+   "b": {
+    "tag": "Riesgos y desafíos",
+    "color": "rojo",
+    "items": [
+     "**Costo** alto de licencias e implementación",
+     "**Resistencia al cambio** de los usuarios",
+     "**Migración de datos** con errores",
+     "Personalización excesiva y **dependencia** del proveedor"
+    ]
+   },
+   "narracion": [
+    "Los beneficios medibles: menos errores de captura, pagos a tiempo a proveedores, stock confiable en tiempo real, y ahorro de tiempo en reportes.",
+    "Los riesgos y desafíos: costo alto de licencias e implementación, resistencia al cambio de los usuarios, migración de datos con errores, y personalización excesiva que genera dependencia del proveedor."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Fases de implementación",
+   "nodos": [
+    {
+     "titulo": "Análisis",
+     "texto": "Procesos y requisitos"
+    },
+    {
+     "titulo": "Configurar",
+     "texto": "Módulos y reglas"
+    },
+    {
+     "titulo": "Migrar",
+     "texto": "Datos históricos"
+    },
+    {
+     "titulo": "Probar",
+     "texto": "Pruebas y ajustes"
+    },
+    {
+     "titulo": "Salida",
+     "texto": "Capacitar y arrancar"
+    }
+   ],
+   "pie": "La capacitación y la gestión del cambio determinan la adopción",
+   "narracion": [
+    "Las fases de implementación: análisis de procesos y requisitos, configuración de módulos y reglas, migración de datos históricos, pruebas y ajustes, y finalmente capacitación y salida en vivo. La capacitación y la gestión del cambio determinan la adopción."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La característica central de un ERP es:",
+   "opciones": [
+    "Una base de datos única para varios módulos",
+    "Enviar correos masivos",
+    "Gestionar solo ventas",
+    "Reemplazar al personal"
+   ],
+   "correcta": "a",
+   "explicacion": "Integra áreas sobre una misma base de datos.",
+   "explicacion_voz": "Integra áreas sobre una misma base de datos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un riesgo típico al implementar un ERP es:",
+   "opciones": [
+    "Reportes demasiado rápidos",
+    "Menos errores de captura",
+    "Resistencia al cambio de los usuarios",
+    "Stock en tiempo real"
+   ],
+   "correcta": "c",
+   "explicacion": "Los otros tres son beneficios, no riesgos.",
+   "explicacion_voz": "Los otros tres son beneficios, no riesgos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál de estos es un ERP?",
+   "opciones": [
+    "Zoom",
+    "Miro",
+    "Trello",
+    "SAP"
+   ],
+   "correcta": "d",
+   "explicacion": "SAP, Oracle, Dynamics y Odoo son ERP.",
+   "explicacion_voz": "SAP, Oracle, Dynamics y Odoo son E R P."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una pyme de manufactura tiene inventario, compras y contabilidad en sistemas separados, con errores de stock y pagos tardíos a proveedores. (a) Explica cómo un ERP integraría estas áreas y qué beneficios traería. (b) Menciona dos riesgos. (c) ¿Cómo mitigarías uno?",
+   "narracion_enunciado": "Una pyme de manufactura tiene inventario, compras y contabilidad en sistemas separados, con errores de stock y pagos tardíos a proveedores. Explica cómo un E R P integraría estas áreas y qué beneficios traería, menciona dos riesgos, y di cómo mitigarías uno.",
+   "solucion": [
+    "Una **base de datos única**: una compra actualiza **inventario** y genera la **cuenta por pagar**",
+    "Beneficios: **stock en tiempo real**, **menos errores**, **pagos a tiempo**, reportes consolidados",
+    "Riesgo 1: **resistencia al cambio** · riesgo 2: **migración de datos** (o costo alto)",
+    "Mitigación: **capacitación** y gestión del cambio, con un **piloto** previo",
+    "Medir: % de errores de stock y días de retraso en pagos"
+   ],
+   "narracion_solucion": [
+    "Con una base de datos única, una compra actualiza el inventario y genera la cuenta por pagar. Los beneficios: stock en tiempo real, menos errores, pagos a tiempo y reportes consolidados. Dos riesgos: la resistencia al cambio y la migración de datos, o el costo alto. Se mitiga con capacitación, gestión del cambio y un piloto previo. Y se mide con el porcentaje de errores de stock y los días de retraso en pagos."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "ERP = **base de datos única** que integra módulos",
+    "Módulos: **inventario, compras, contabilidad, ventas, producción**",
+    "Beneficios: **stock real, menos errores, pagos a tiempo**",
+    "Riesgos: **costo, resistencia al cambio, migración**",
+    "Fases: **análisis → configurar → migrar → probar → salida**"
+   ],
+   "narracion": [
+    "Para llevar al examen: el E R P integra módulos sobre una base de datos única. Los módulos son inventario, compras, contabilidad, ventas y producción. Los beneficios son stock real, menos errores y pagos a tiempo. Los riesgos son costo, resistencia al cambio y migración de datos. Y las fases van de análisis a configuración, migración, pruebas y salida en vivo."
+   ]
+  }
+ ]
+}

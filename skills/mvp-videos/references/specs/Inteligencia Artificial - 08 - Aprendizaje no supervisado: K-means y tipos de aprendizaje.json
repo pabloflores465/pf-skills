@@ -1,0 +1,220 @@
+{
+ "curso": "Inteligencia Artificial",
+ "tema": "Aprendizaje no supervisado: K-means y tipos de aprendizaje",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Inteligencia Artificial · Tema 8",
+   "titulo": "Aprendizaje no supervisado: K-means y tipos de aprendizaje",
+   "subtitulo": "Agrupamiento, centroides y cómo elegir k",
+   "narracion": [
+    "En este video vemos los tipos de aprendizaje automático y el algoritmo de agrupamiento K means: sus pasos, su función objetivo y cómo elegir el número de grupos."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tipos de aprendizaje automático",
+   "columnas": [
+    "Tipo",
+    "Datos",
+    "Objetivo",
+    "Ejemplos"
+   ],
+   "filas": [
+    [
+     "Supervisado",
+     "Con etiquetas (x, y)",
+     "Predecir y a partir de x",
+     "Regresión, clasificación, SVM"
+    ],
+    [
+     "No supervisado",
+     "Sin etiquetas (solo x)",
+     "Descubrir estructura",
+     "K-means, reducción de dimensión"
+    ],
+    [
+     "Semisupervisado",
+     "Pocas etiquetas + muchos datos sin etiqueta",
+     "Aprovechar ambos",
+     "Etiquetado parcial"
+    ],
+    [
+     "Por refuerzo",
+     "Interacción: recompensas",
+     "Maximizar recompensa acumulada",
+     "Q-learning, robots, juegos"
+    ]
+   ],
+   "nota": "Supervisado: aprende con un 'profesor' · No supervisado: no hay respuestas correctas",
+   "narracion": [
+    "El aprendizaje supervisado usa datos con etiquetas y busca predecir y a partir de x: regresión, clasificación, S V M. El no supervisado usa solo x y busca descubrir estructura: K means o reducción de dimensión. El semisupervisado combina pocas etiquetas con muchos datos sin etiqueta. Y el aprendizaje por refuerzo aprende de la interacción con un entorno, maximizando la recompensa acumulada, como Q learning."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Algoritmo K-means",
+   "pasos": [
+    {
+     "titulo": "Elegir k e inicializar k centroides",
+     "texto": ""
+    },
+    {
+     "titulo": "Asignar cada punto al centroide más cercano",
+     "texto": ""
+    },
+    {
+     "titulo": "Recalcular cada centroide como la media de sus puntos",
+     "texto": ""
+    },
+    {
+     "titulo": "Repetir 2 y 3 hasta que las asignaciones no cambien",
+     "texto": ""
+    },
+    {
+     "titulo": "Resultado: k grupos y sus centroides",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "K means tiene cinco pasos. Se elige k y se inicializan k centroides. Cada punto se asigna al centroide más cercano. Cada centroide se recalcula como la media de sus puntos. Se repiten la asignación y la actualización hasta que las asignaciones no cambien. El resultado son k grupos con sus centroides."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "K-means: función objetivo",
+   "formulas": [
+    {
+     "nombre": "Distancia euclidiana",
+     "expr": "d(x, μ) = ‖x − μ‖ = √( Σ (xⱼ − μⱼ)² )",
+     "nota": "Asignación: cᵢ = argmin_k ‖xᵢ − μ_k‖"
+    },
+    {
+     "nombre": "Actualización del centroide",
+     "expr": "μ_k = (1 / |C_k|) · Σ_{x ∈ C_k} x",
+     "nota": "La media minimiza la suma de cuadrados dentro del grupo"
+    },
+    {
+     "nombre": "Función objetivo (inercia)",
+     "expr": "J = Σ_k Σ_{x ∈ C_k} ‖x − μ_k‖²",
+     "nota": "Cada iteración no aumenta J: converge a un mínimo local"
+    }
+   ],
+   "narracion": [
+    "La distancia es la euclidiana, y cada punto se asigna al centroide que minimiza esa distancia. El centroide se actualiza como la media de los puntos de su grupo, que minimiza la suma de cuadrados. La función objetivo, o inercia, es la suma de las distancias al cuadrado de cada punto a su centroide. Cada iteración no la aumenta, así que converge a un mínimo local."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo 1D: puntos 1, 2, 3, 10, 11, 12  ·  k = 2  ·  inicio μ₁ = 1, μ₂ = 10",
+   "columnas": [
+    "Paso",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Asignación",
+     "Grupo 1: {1, 2, 3} · Grupo 2: {10, 11, 12}"
+    ],
+    [
+     "Actualización",
+     "μ₁ = (1+2+3)/3 = 2 · μ₂ = (10+11+12)/3 = 11"
+    ],
+    [
+     "Nueva asignación",
+     "Sin cambios → converge"
+    ],
+    [
+     "J",
+     "(1² + 0² + 1²) + (1² + 0² + 1²) = 4"
+    ]
+   ],
+   "nota": "Si el inicio fuera distinto, podría quedar en un mínimo local peor",
+   "narracion": [
+    "Con los puntos uno, dos, tres, diez, once y doce, y k igual a dos, con centroides iniciales uno y diez, la asignación forma el grupo uno con uno, dos y tres, y el grupo dos con diez, once y doce. Los centroides pasan a dos y once. La nueva asignación no cambia, así que converge. La inercia es dos más dos, igual a cuatro. Con otro inicio podría quedar en un mínimo local peor."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Elegir k y limitaciones",
+   "items": [
+    "**Método del codo**: graficar **J vs k** y buscar el punto donde la mejora se aplana",
+    "**Silueta**: mide qué tan bien separado está cada punto de otros grupos",
+    "**K-means++**: inicialización que **dispersa** los centroides y mejora el resultado",
+    "Sensible a **escala** (normalizar variables) y a **valores atípicos**",
+    "Supone **grupos esféricos** de tamaño similar; hay que **fijar k** de antemano"
+   ],
+   "narracion": [
+    "Para elegir k se usa el método del codo, que grafica la inercia contra k y busca donde la mejora se aplana, o el coeficiente de silueta, que mide qué tan bien separado está cada punto de otros grupos. K means plus plus inicializa los centroides dispersos y mejora el resultado. El algoritmo es sensible a la escala, por lo que se normalizan las variables, y a valores atípicos. Supone grupos esféricos de tamaño similar, y hay que fijar k de antemano."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "K-means es un algoritmo de aprendizaje:",
+   "opciones": [
+    "Supervisado",
+    "No supervisado",
+    "Por refuerzo",
+    "Semisupervisado con etiquetas"
+   ],
+   "correcta": "b",
+   "explicacion": "Agrupa datos sin etiquetas: aprendizaje no supervisado.",
+   "explicacion_voz": "Agrupa datos sin etiquetas: aprendizaje no supervisado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En K-means, el nuevo centroide de un grupo se calcula como:",
+   "opciones": [
+    "El punto más lejano",
+    "El primer punto del grupo",
+    "La mediana de k",
+    "La media de los puntos del grupo"
+   ],
+   "correcta": "d",
+   "explicacion": "μ_k = media de los puntos asignados al grupo k.",
+   "explicacion_voz": "μ_k = media de los puntos asignados al grupo k."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un método común para elegir el número de grupos k es:",
+   "opciones": [
+    "El método del codo",
+    "El teorema de Bayes",
+    "La regla de la cadena",
+    "El kernel RBF"
+   ],
+   "correcta": "a",
+   "explicacion": "Se busca el codo en la curva de inercia contra k.",
+   "explicacion_voz": "Se busca el codo en la curva de inercia contra k."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Puntos 2D: A(1, 1), B(2, 1), C(4, 3), D(5, 4). Con k = 2 y centroides iniciales μ₁ = (1, 1) y μ₂ = (5, 4), realiza una iteración de K-means: asigna, recalcula los centroides y calcula J.",
+   "narracion_enunciado": "Puntos en dos dimensiones: A uno, uno; B dos, uno; C cuatro, tres; y D cinco, cuatro. Con k igual a dos y centroides iniciales uno, uno y cinco, cuatro, realiza una iteración de K means: asigna, recalcula los centroides y calcula la inercia.",
+   "solucion": [
+    "A: d₁ = 0, d₂ = 5 → **grupo 1** · B: d₁ = 1, d₂ ≈ 4.24 → **grupo 1**",
+    "C: d₁ ≈ 3.61, d₂ ≈ 1.41 → **grupo 2** · D: d₂ = 0 → **grupo 2**",
+    "**μ₁** = ((1+2)/2, (1+1)/2) = **(1.5, 1)**",
+    "**μ₂** = ((4+5)/2, (3+4)/2) = **(4.5, 3.5)**",
+    "**J** = 0.25 + 0.25 + 0.5 + 0.5 = **1.5**"
+   ],
+   "narracion_solucion": [
+    "A está a distancia cero del centroide uno y a cinco del dos: grupo uno. B está a uno del primero y a cuatro punto veinticuatro del segundo: grupo uno. C está a tres punto sesenta y uno del primero y a uno punto cuarenta y uno del segundo: grupo dos. D está a cero del segundo: grupo dos. Los nuevos centroides son uno punto cinco, uno para el grupo uno, y cuatro punto cinco, tres punto cinco para el grupo dos. La inercia es cero punto veinticinco, más cero punto veinticinco, más cero punto cinco, más cero punto cinco: uno punto cinco."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Supervisado**, **no supervisado**, **semisupervisado**, **por refuerzo**",
+    "**K-means**: asignar al más cercano → **recalcular la media**",
+    "**J = ΣΣ ‖x − μ_k‖²** (inercia), converge a mínimo local",
+    "**Elegir k**: codo, silueta · **k-means++** para iniciar",
+    "Sensible a **escala**, **atípicos**, grupos **esféricos**"
+   ],
+   "narracion": [
+    "Para llevar al examen: hay aprendizaje supervisado, no supervisado, semisupervisado y por refuerzo. K means asigna cada punto al centroide más cercano y recalcula los centroides como la media. Minimiza la inercia, la suma de distancias al cuadrado, y converge a un mínimo local. Para elegir k se usan el codo y la silueta, y K means plus plus mejora la inicialización. Es sensible a la escala, a los atípicos y supone grupos esféricos."
+   ]
+  }
+ ]
+}

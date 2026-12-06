@@ -1,0 +1,12 @@
+{
+ "orden": -10,
+ "id": "caso",
+ "nav": "Enunciado",
+ "bloques": [
+  {
+   "tipo": "enunciado",
+   "titulo": "Enunciado",
+   "texto": "Una distribuidora usa una sola aplicación para pedidos, inventario, facturación y cobros. Un cambio pequeño en precios exige desplegar toda la aplicación y detener el despacho. Los módulos consultan las mismas tablas y varias reglas solo están documentadas en el código. Hay seis meses para mejorar la capacidad de hacer cambios sin suspender las ventas. Define qué partes conviene intervenir primero, qué dependencias condicionan el orden y cómo evaluarías la transición."
+  }
+ ]
+}

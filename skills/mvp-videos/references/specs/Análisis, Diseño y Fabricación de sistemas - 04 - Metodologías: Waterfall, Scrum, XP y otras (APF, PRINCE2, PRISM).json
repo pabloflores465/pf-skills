@@ -1,0 +1,161 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Metodologías: Waterfall, Scrum, XP y otras (APF, PRINCE2, PRISM)",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "==Metodologías== de proyectos: Scrum, XP y más",
+      "subtitulo": "Tradicional y ágiles · Manifiesto Ágil · roles y eventos · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: metodologías de proyectos. Veremos el enfoque tradicional, el Manifiesto Ágil, Scrum, Extreme Programming y otras como APF, PRINCE dos y PRISM. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "¿Qué es una metodología de proyectos?",
+      "items": [
+        "Modelos para **iniciar, planificar, ejecutar, controlar y cerrar** el trabajo de un equipo",
+        "Dan **estructura**, herramientas, técnicas y estándares, y mejoran la colaboración",
+        "**Tradicional (waterfall):** secuencial; la rige el **PMI** con su libro **PMBOK**"
+      ],
+      "pie": "Frente al tradicional están las metodologías ágiles, que se basan en el Manifiesto Ágil.",
+      "narracion": [
+        "Las metodologías de proyectos son modelos para iniciar, planificar, ejecutar, controlar y cerrar el trabajo de un equipo. Organizan el proyecto en una estructura, dan herramientas, técnicas y estándares, y mejoran la colaboración.",
+        "La metodología tradicional, o waterfall, es secuencial, y la rige el P M I mediante el libro P M B O K. Frente a ella están las metodologías ágiles, que se basan en el Manifiesto Ágil."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Manifiesto Ágil: se valora más…",
+      "columnas": ["Se valora más", "Que"],
+      "filas": [
+        ["Individuos e interacciones", "Procesos y herramientas"],
+        ["Software funcionando", "Documentación extensiva"],
+        ["Colaboración con el cliente", "Negociación contractual"],
+        ["Respuesta ante el cambio", "Seguir un plan"]
+      ],
+      "nota": "Se valoran también los elementos de la derecha, pero **más los de la izquierda**.",
+      "revelar_filas": true,
+      "narracion": [
+        "El Manifiesto Ágil valora más a los individuos y sus interacciones que a los procesos y herramientas. Valora más el software funcionando que la documentación extensiva.",
+        "Valora más la colaboración con el cliente que la negociación contractual, y la respuesta ante el cambio más que seguir un plan. Aunque se valoran los elementos de la derecha, se valoran más los de la izquierda."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Scrum: roles, artefactos y eventos",
+      "columnas": ["Elemento", "Contenido"],
+      "filas": [
+        ["Roles", "Product Owner · Scrum Master · Developers (autoorganizados y multifuncionales)"],
+        ["Artefactos", "Product Backlog · Sprint Backlog · Incremento · Definition of Done · historias de usuario"],
+        ["Eventos", "Sprint (1 a 4 semanas) · Planning · Daily · Refinement · Review · Retrospective"],
+        ["Pros y contras", "Se prueba y repara fácil · la salida de un integrante puede ser fatal y el alcance crece fácil"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Scrum es una metodología ágil cuya premisa es la productividad. Tiene tres roles: el Product Owner, el Scrum Master, y los Developers, que son autoorganizados y multifuncionales. Scrum no reconoce títulos: todos son desarrolladores.",
+        "Sus artefactos son el Product Backlog, el Sprint Backlog, el incremento, la definición de hecho, y las historias de usuario. Los eventos son el sprint, de una a cuatro semanas, y las reuniones de planning, daily, refinement, review y retrospective.",
+        "Como ventaja, lo nuevo se prueba y se repara fácil. Como desventaja, la salida de un integrante puede ser fatal, y es fácil expandir el alcance."
+      ]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Eventos de Scrum dentro de cada Sprint",
+      "pasos": [
+        {"titulo": "Sprint Planning", "texto": "el equipo elige las historias que se compromete a completar y genera el Sprint Backlog"},
+        {"titulo": "Daily", "texto": "15 minutos como máximo, mismo lugar y hora: inspeccionar el Sprint Backlog y quitar impedimentos"},
+        {"titulo": "Refinement", "texto": "el Product Owner aclara dudas y el equipo estima las historias"},
+        {"titulo": "Sprint Review", "texto": "se presentan las historias completadas y el Product Owner las aprueba"},
+        {"titulo": "Retrospective", "texto": "qué funcionó, qué mejorar, qué se aprendió: acciones de mejora"}
+      ],
+      "narracion": [
+        "En el sprint planning, el equipo toma la lista priorizada, elige las historias de usuario que se compromete a completar, y genera el sprint backlog y el objetivo del sprint.",
+        "La daily dura quince minutos como máximo, a la misma hora y en el mismo sitio: se inspecciona el sprint backlog, se adapta el plan y se eliminan impedimentos. En el refinement, el product owner aclara dudas y el equipo estima las historias.",
+        "En el sprint review, el equipo presenta lo completado y el product owner lo aprueba. Y en la retrospective se analiza qué funcionó, qué mejorar y qué se aprendió, para sacar acciones de mejora."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Extreme Programming (XP): Kent Beck, iteraciones de 1 a 3 semanas",
+      "columnas": ["Proceso XP", "Prácticas"],
+      "filas": [
+        ["Planificación", "Historias de usuario con story points; si pasan de 3 semanas se dividen; velocidad del proyecto"],
+        ["Diseño", "Simple (KIS), tarjetas CRC, spikes (prototipos para reducir riesgo) y refactorización"],
+        ["Codificación", "Pruebas unitarias antes del código, pair programming e integración continua"],
+        ["Pruebas", "Regresión diaria y automatizada; pruebas de aceptación derivadas de las historias"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Extreme Programming, o X P, fue propuesta por Kent Beck, con iteraciones de una a tres semanas. Tiene cuatro procesos. En planificación se crean historias de usuario con story points; si una pasa de tres semanas, se divide. Después de la primera entrega se calcula la velocidad del proyecto.",
+        "En diseño se sigue el principio de mantenerlo simple, K I S, con tarjetas C R C, spikes, que son prototipos para reducir riesgos, y refactorización. En codificación se escriben las pruebas unitarias antes del código, se programa en parejas y se integra de forma continua.",
+        "Y en pruebas, se ejecutan las pruebas de regresión a diario y de forma automatizada, y se hacen pruebas de aceptación derivadas de las historias."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Otras metodologías",
+      "columnas": ["Metodología", "Premisa", "Contra"],
+      "filas": [
+        ["APF · Adaptive Project Framework", "Aprender de la experiencia: se conoce la meta pero no el camino; el alcance cambia en cada etapa", "Retrasos y aumentos de presupuesto"],
+        ["PRINCE2", "Proyectos en ambientes controlados, con justificación de negocio; la junta es dueña del proyecto", "Mucha documentación; cuesta adaptarse a cambios"],
+        ["PRISM", "Aprender a ser verde: planeación con medidas ambientales sostenibles", "Falla si la sostenibilidad no es prioridad en todos los niveles"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "El A P F, Adaptive Project Framework, busca aprender de la experiencia. Es bueno cuando se conoce la meta pero no cómo llegar, y los interesados pueden cambiar el alcance al inicio de cada etapa. Su contra son los retrasos y los aumentos de presupuesto.",
+        "PRINCE dos es para proyectos en ambientes controlados: requiere justificación de negocio, y el proyecto pertenece a una junta responsable del éxito. Genera mucha documentación, pero cuesta adaptarse a cambios.",
+        "PRISM busca aprender a ser verde: incorpora medidas ambientales sostenibles a la planeación. Reduce costos y mejora la reputación, pero no funciona si la sostenibilidad no es prioridad en todos los niveles."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un equipo se reúne cada día 15 minutos, a la misma hora y lugar, para inspeccionar el Sprint Backlog y eliminar impedimentos. ¿Qué evento de Scrum es?",
+      "opciones": ["Sprint Review", "Daily Scrum", "Refinement", "Sprint Planning"],
+      "correcta": "b",
+      "explicacion": "La Daily dura máximo 15 minutos y revisa el Sprint Backlog y los impedimentos.",
+      "explicacion_voz": "La daily dura como máximo quince minutos y sirve para inspeccionar el sprint backlog y eliminar impedimentos. La review presenta lo completado, y la planning elige las historias."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un equipo quiere escribir primero las pruebas unitarias, programar en parejas e integrar el código de forma continua. ¿Qué metodología describe?",
+      "opciones": ["Scrum", "PRINCE2", "APF", "Extreme Programming (XP)"],
+      "opciones_voz": "a: Scrum. b: PRINCE dos. c: A P F. d: Extreme Programming, X P.",
+      "correcta": "d",
+      "explicacion": "Pruebas antes del código, pair programming e integración continua son prácticas de XP.",
+      "explicacion_voz": "Las pruebas antes del código, el pair programming y la integración continua son prácticas de Extreme Programming. Scrum define roles y eventos, no prácticas de codificación."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una entidad pública necesita un proyecto en ambiente controlado, con justificación de negocio y una junta responsable del éxito. ¿Qué metodología encaja?",
+      "opciones": ["Scrum", "XP", "PRINCE2", "PRISM"],
+      "opciones_voz": "a: Scrum. b: X P. c: PRINCE dos. d: PRISM.",
+      "correcta": "c",
+      "explicacion": "PRINCE2: ambientes controlados, caso de negocio y una junta dueña del proyecto.",
+      "explicacion_voz": "PRINCE dos es para proyectos en ambientes controlados, con justificación de negocio, y una junta responsable del éxito. PRISM se centra en la sostenibilidad ambiental."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una startup de reparto desarrolla una app: los requisitos cambian cada semana, el dueño del producto está disponible a diario y quieren entregar valor cada 2 semanas. Un cliente corporativo, en cambio, exige alcance, plazo y presupuesto fijos. ==Recomiende metodología para cada caso y defina roles y eventos para la startup.==",
+      "narracion_enunciado": "Caso aplicado. Una startup de reparto desarrolla una aplicación: los requisitos cambian cada semana, el dueño del producto está disponible a diario, y quieren entregar valor cada dos semanas. Un cliente corporativo, en cambio, exige alcance, plazo y presupuesto fijos. Recomienda metodología para cada caso, y define roles y eventos para la startup.",
+      "solucion": [
+        "Startup: **Scrum** (requisitos cambiantes y entregas cortas) · cliente corporativo de alcance fijo: **tradicional / PMBOK**",
+        "Roles: **Product Owner**, **Scrum Master** y **Developers** autoorganizados",
+        "Sprints de **2 semanas**: Planning → Daily de 15 min → Review → Retrospective",
+        "**Refinement** del Product Backlog: historias de usuario priorizadas y estimadas",
+        "**Definition of Done:** una historia termina solo si está probada y aprobada por el Product Owner"
+      ],
+      "narracion_solucion": "Propuesta. Para la startup conviene Scrum, porque los requisitos cambian y se busca entregar valor en ciclos cortos. Para el cliente corporativo con alcance, plazo y presupuesto fijos, conviene la metodología tradicional del P M B O K. En la startup, los roles son el product owner, que está disponible a diario, un scrum master, y los developers, autoorganizados. Se trabaja con sprints de dos semanas, con planning al inicio, una daily de quince minutos, review al final y retrospective. Se hace refinement del product backlog, con historias de usuario priorizadas y estimadas. Y se acuerda una definición de hecho: una historia solo termina si está probada y aprobada por el product owner."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Tradicional (waterfall):** secuencial, PMI y PMBOK · **ágil:** Manifiesto Ágil, responde al cambio",
+        "**Scrum:** Product Owner, Scrum Master, Developers · sprints de 1 a 4 semanas · Daily de 15 min",
+        "**XP:** historias y story points, KIS, CRC, spikes, pruebas antes del código, pair programming",
+        "**APF:** alcance cambiante · **PRINCE2:** ambiente controlado y documentado · **PRISM:** sostenible",
+        "Elegir según qué tan **estables** son los requisitos, el cliente y el contrato"
+      ],
+      "narracion": ["Para llevar al examen: la metodología tradicional es secuencial, y la rige el P M I con el P M B O K, mientras que las ágiles responden al cambio, según el Manifiesto Ágil. Scrum tiene tres roles, sprints de una a cuatro semanas y una daily de quince minutos. X P usa historias, story points, diseño simple, pruebas antes del código y pair programming. A P F admite alcance cambiante, PRINCE dos es para ambientes controlados y documentados, y PRISM es sostenible. Y se elige según qué tan estables sean los requisitos, el cliente y el contrato. ¡Éxito en tu privado!"]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+ "curso": "Métricas, Modelación y Simulación de Sistemas",
+ "tema": "Metodología de simulación y diseño experimental",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Métricas, Modelación y Simulación de Sistemas",
+   "titulo": "Metodología de ==simulación== y diseño experimental",
+   "subtitulo": "Formulación · modelo · programa · validación · diseño experimental · análisis",
+   "narracion": [
+    "Repaso de métricas, modelación y simulación de sistemas. Tema siete: metodología de simulación y diseño experimental. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Metodología de simulación: seis etapas",
+   "pasos": [
+    {
+     "titulo": "1. Formulación del problema",
+     "texto": "preguntas, hipótesis y resultados a evaluar"
+    },
+    {
+     "titulo": "2. Diseño del modelo matemático",
+     "texto": ""
+    },
+    {
+     "titulo": "3. Programa de ordenador",
+     "texto": "diagrama de flujo, datos de entrada y generación de datos"
+    },
+    {
+     "titulo": "4. Validación",
+     "texto": ""
+    },
+    {
+     "titulo": "5. Diseño experimental",
+     "texto": "factores y respuestas"
+    },
+    {
+     "titulo": "6. Análisis de datos",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "La metodología tiene seis etapas: formulación del problema, diseño del modelo matemático, programa de ordenador, validación, diseño experimental y análisis de datos."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Formulación del problema",
+   "items": [
+    "Incluye: **preguntas** a responder, **hipótesis** a comprobar y **resultados** a evaluar",
+    "Ejemplos: efecto de una **tasa de descuento** en precios y desempleo; efecto de una **regla de producción** en costos",
+    "Hay que saber qué variables **pueden modificarse** y sus **rangos**",
+    "El objetivo puede ser **comprobar varias hipótesis**"
+   ],
+   "narracion": [
+    "La formulación del problema incluye las preguntas a responder, las hipótesis a comprobar y los resultados a evaluar. Por ejemplo, el efecto de una tasa de descuento en los precios y el desempleo, o de una regla de producción en los costos. Hay que saber qué variables pueden modificarse y sus rangos, y el objetivo puede ser comprobar varias hipótesis."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Diseño del modelo y del programa",
+   "a": {
+    "tag": "Modelo matemático",
+    "color": "verde",
+    "items": [
+     "Relaciona variables **endógenas** (que podemos **controlar o estimar**) con **exógenas** (**escapan** al control; aleatorias o tendencias)",
+     "Debe ser **ni muy simple ni muy complejo**",
+     "Hay que **estimar parámetros y rangos**"
+    ]
+   },
+   "b": {
+    "tag": "Programa",
+    "items": [
+     "**Diagrama de flujo** de la secuencia lógica de sucesos",
+     "**Datos de entrada y condiciones iniciales** (prueba y error)",
+     "**Generación de datos**: proceso aleatorio para la distribución de las variables exógenas"
+    ]
+   },
+   "narracion": [
+    "El modelo matemático relaciona variables endógenas, que podemos controlar o estimar, con variables exógenas, que escapan a nuestro control y pueden ser aleatorias. Debe ser ni muy simple ni muy complejo, y hay que estimar parámetros y rangos.",
+    "El programa requiere un diagrama de flujo de la secuencia lógica de sucesos, datos de entrada y condiciones iniciales, y generación de datos, con un proceso aleatorio para la distribución de las variables exógenas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Validación del modelo",
+   "a": {
+    "tag": "Dos pruebas",
+    "color": "verde",
+    "items": [
+     "**Datos históricos:** buena comparación entre valores simulados y datos históricos",
+     "**Exactitud de proyección:** exactitud de las predicciones frente al sistema real"
+    ]
+   },
+   "b": {
+    "tag": "Criterios",
+    "items": [
+     "Se usa **prueba y error**",
+     "Se define una **proposición predictiva**: se conoce su **grado de verdad** (probabilidad)",
+     "Definir **criterios de tiempo significativos** para no atribuir resultados al **azar**"
+    ]
+   },
+   "narracion": [
+    "Hay dos pruebas de validación: con datos históricos, comparando los valores simulados con los históricos, y de exactitud de proyección, que evalúa las predicciones frente al sistema real.",
+    "Se usa prueba y error, con una proposición predictiva, de la cual se conoce su grado de verdad como probabilidad. Y se definen criterios de tiempo significativos para que los resultados no se atribuyan al azar."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Diseño experimental",
+   "columnas": [
+    "Concepto",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "**Factor** y **respuesta**",
+     "El **factor** es la variable que se manipula; la **respuesta**, la que se mide (p. ej. utilidad)"
+    ],
+    [
+     "Factor **controlado / observado**",
+     "Controlado: el investigador fija sus niveles; observado: solo se mide y registra"
+    ],
+    [
+     "Factor **cuantitativo / cualitativo**",
+     "Cuantitativo: niveles numéricos; cualitativo: p. ej. una política"
+    ],
+    [
+     "**Convergencia estocástica**",
+     "Más observaciones, promedios más cercanos a los de la población; puede ser **lenta** → técnicas tipo **Montecarlo**"
+    ],
+    [
+     "**Exceso de factores**",
+     "Muchas combinaciones (p. ej. 1.500): analizar **efectos principales**"
+    ],
+    [
+     "**Motivo** y **respuestas múltiples**",
+     "**Optimizar** la respuesta o **investigar** relaciones; varias respuestas → tratar como varios experimentos"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "En el diseño experimental, el factor es la variable que se manipula y la respuesta es la que se mide. El factor puede ser controlado, si el investigador fija sus niveles, u observado, si solo se mide. Puede ser cuantitativo o cualitativo.",
+    "La convergencia estocástica indica que con más observaciones los promedios se acercan a los de la población, aunque puede ser lenta; se usan técnicas tipo Montecarlo. Con exceso de factores, se analizan los efectos principales. El motivo puede ser optimizar la respuesta o investigar relaciones, y con respuestas múltiples se tratan como varios experimentos."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Las variables que escapan al control del modelador y pueden ser aleatorias son las:",
+   "opciones": [
+    "Endógenas",
+    "Exógenas",
+    "De control",
+    "Factores controlados"
+   ],
+   "correcta": "b",
+   "explicacion": "Las exógenas escapan al control; las endógenas se pueden controlar o estimar.",
+   "explicacion_voz": "Las variables exógenas escapan al control; las endógenas se pueden controlar o estimar."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un experimento, la variable que se mide como resultado (p. ej. la utilidad) es la:",
+   "opciones": [
+    "Factor",
+    "Respuesta",
+    "Convergencia",
+    "Hipótesis"
+   ],
+   "correcta": "b",
+   "explicacion": "Respuesta: lo que se mide; factor: lo que se manipula.",
+   "explicacion_voz": "La respuesta es lo que se mide; el factor es lo que se manipula."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Comparar los valores simulados con los datos históricos es una prueba de:",
+   "opciones": [
+    "Formulación",
+    "Validación",
+    "Programación",
+    "Optimización"
+   ],
+   "correcta": "b",
+   "explicacion": "Validación con datos históricos.",
+   "explicacion_voz": "Es una prueba de validación con datos históricos."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa simula el efecto de 4 políticas de inventario sobre sus costos. (1) ¿Qué es factor y qué es respuesta? (2) ¿El factor «política» es cuantitativo o cualitativo? (3) ¿Cómo validan el modelo? (4) ¿Por qué repetir las corridas? (5) Si hay 1.500 combinaciones de factores, ¿qué hacen? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una empresa simula el efecto de cuatro políticas de inventario sobre sus costos. Uno: qué es factor y qué es respuesta. Dos: el factor política es cuantitativo o cualitativo. Tres: cómo validan el modelo. Cuatro: por qué repetir las corridas. Cinco: si hay mil quinientas combinaciones de factores, qué hacen. Resuelve.",
+   "solucion": [
+    "(1) **Factor:** la política de inventario; **respuesta:** el costo",
+    "(2) **Cualitativo** (una política, no un número)",
+    "(3) Comparando con **datos históricos** y la **exactitud de proyección**",
+    "(4) Hay **variables aleatorias**: la **convergencia estocástica** exige más observaciones",
+    "(5) Un análisis **menos complejo**, solo con los **efectos principales**"
+   ],
+   "narracion_solucion": "Propuesta. Uno: el factor es la política de inventario y la respuesta es el costo. Dos: cualitativo, porque una política no es un número. Tres: comparando con datos históricos y con la exactitud de proyección. Cuatro: hay variables aleatorias, y la convergencia estocástica exige más observaciones. Y cinco: se hace un análisis menos complejo, solo con los efectos principales."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**6 etapas:** problema, modelo, programa, validación, diseño experimental, análisis",
+    "**Endógenas** (controlables) vs **exógenas** (no controlables)",
+    "**Validación:** datos históricos y exactitud de proyección",
+    "**Factor** (manipula) y **respuesta** (mide)",
+    "**Convergencia estocástica** y técnicas **Montecarlo**"
+   ],
+   "narracion": [
+    "Para llevar al examen. Seis etapas: problema, modelo, programa, validación, diseño experimental y análisis. Variables endógenas, controlables, y exógenas, no controlables. Validación con datos históricos y exactitud de proyección. El factor se manipula y la respuesta se mide. Y la convergencia estocástica se acelera con técnicas Montecarlo."
+   ]
+  }
+ ]
+}

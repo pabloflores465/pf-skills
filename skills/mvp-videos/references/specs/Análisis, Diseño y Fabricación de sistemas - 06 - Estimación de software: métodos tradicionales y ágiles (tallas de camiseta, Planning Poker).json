@@ -1,0 +1,157 @@
+{
+  "curso": "Análisis, Diseño y Fabricación de Sistemas",
+  "tema": "Estimación de software: métodos tradicionales y ágiles",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Análisis, Diseño y Fabricación de Sistemas",
+      "titulo": "==Estimación== de software: tradicional y ágil",
+      "subtitulo": "Histórico, consenso, expertos · tallas de camiseta · Planning Poker · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de análisis, diseño y fabricación de sistemas. Tema: estimación de software. Veremos qué es estimar, los métodos tradicionales, y los métodos ágiles de tallas de camiseta y Planning Poker. Después, tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "¿Qué es estimar?",
+      "items": [
+        "Establecer el valor de un **evento futuro**: no es necesariamente el valor real",
+        "Por eso se deja por escrito **lo que se asume** al estimar",
+        "Un proyecto de software requiere **experiencia** y **claridad en los requerimientos**"
+      ],
+      "pie": "Estimar sirve para planificar: sin una estimación razonable no se puede coordinar el trabajo.",
+      "narracion": [
+        "Estimar es establecer el valor de un evento futuro. Eso indica que no será precisamente el valor real, y por eso es importante dejar por escrito lo que se asume al momento de estimar.",
+        "La estimación de un proyecto de software requiere experiencia y claridad en los requerimientos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Métodos de estimación tradicionales",
+      "columnas": ["Método", "Cómo funciona"],
+      "filas": [
+        ["Histórico", "Se asume que el proyecto es similar a proyectos pasados y se toma la estimación real de aquellos"],
+        ["Consenso grupal", "Se consulta a un grupo; cada uno estima con la información conocida y se saca el promedio"],
+        ["Juicio de expertos", "Se consulta a quienes más conocen el tema: es la forma más utilizada"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Los métodos tradicionales más utilizados son tres. El histórico asume que el proyecto es similar a proyectos pasados, y toma la estimación real de aquellos.",
+        "El consenso grupal consulta a un grupo, donde cada persona estima con la información conocida, y se saca el promedio. Y el juicio de expertos consulta a las personas que más conocen del tema, y es la forma más utilizada."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Estimación tradicional contra estimación ágil",
+      "a": {"tag": "Tradicional", "titulo": "Se apoya en el pasado y en expertos", "items": ["Histórico, consenso y juicio de expertos", "Busca acercarse a un valor concreto", "Más precisión numérica"]},
+      "b": {"tag": "Ágil", "color": "verde", "titulo": "Tamaño relativo, en equipo", "items": ["Estima funciones completas, no tareas", "Rápida y de baja curva de aprendizaje", "Hay que convertir a puntos para la velocidad", "Puede perder precisión"]},
+      "narracion": [
+        "En la estimación ágil se estiman funciones o características completas, y no tareas. Es rápida y tiene una baja curva de aprendizaje.",
+        "A cambio, hay que convertir las estimaciones a puntos para calcular la velocidad del equipo, y en algunos equipos puede perder precisión."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Ágil: método de tallas de camiseta",
+      "columnas": ["Talla", "Story points"],
+      "filas": [
+        ["XS", "0 – 1"],
+        ["S", "2 – 3"],
+        ["M", "5 – 8"],
+        ["L", "13 – 20"],
+        ["XL", "40"],
+        ["XXL", "100 – ∞"]
+      ],
+      "nota": "Estima el **tamaño relativo** de funciones completas, sin asociar tiempo absoluto. Para trazar la **velocidad** del equipo hay que convertir las tallas a story points con esta tabla.",
+      "revelar_filas": true,
+      "narracion": [
+        "En el método de tallas de camiseta, el equipo estima funciones completas según su tamaño relativo: X S, S, M, L, X L y X X L, sin asociar un tiempo absoluto. Al eliminar la precisión numérica, el equipo piensa de forma más abstracta sobre el esfuerzo.",
+        "Pero requiere un esfuerzo adicional: hay que convertir las tallas a story points con una tabla de conversión, para poder trazar la velocidad estimada del equipo. X S vale de cero a uno, S de dos a tres, M de cinco a ocho, L de trece a veinte, X L cuarenta, y X X L de cien a infinito."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Ágil: Planning Poker, las cartas",
+      "columnas": ["Cartas", "Interpretación"],
+      "filas": [
+        ["1, 2, 3", "Tareas pequeñas"],
+        ["5, 8, 13", "Tareas medianas"],
+        ["20, 40", "Tareas largas o grandes"],
+        ["100", "Tarea muy larga"],
+        ["∞", "Tarea demasiado grande"],
+        ["?", "No se tiene idea de qué implica ni qué tan grande es"]
+      ],
+      "nota": "Usa la secuencia de **Fibonacci modificada**: a mayor tamaño, **mayor incertidumbre**.",
+      "revelar_filas": true,
+      "narracion": [
+        "En Planning Poker, todas las personas comprometidas con el desarrollo opinan para estimar el esfuerzo de cada historia de usuario de un sprint. Se usa la secuencia de Fibonacci modificada, porque a mayor tamaño hay mayor incertidumbre.",
+        "Las cartas uno, dos y tres son para tareas pequeñas. Cinco, ocho y trece, para medianas. Veinte y cuarenta, para tareas grandes. Cien, para una tarea muy larga. Infinito, para una demasiado grande. Y el signo de interrogación significa que no se tiene idea de qué implica la tarea."
+      ]
+    },
+    {
+      "tipo": "steps",
+      "kicker": "Planning Poker paso a paso",
+      "pasos": [
+        {"titulo": "Preparar", "texto": "reunir al equipo y establecer la unidad de medida"},
+        {"titulo": "Entender", "texto": "leer las historias de usuario y preguntar para aclarar requisitos, criterios de aceptación y escenarios"},
+        {"titulo": "Votar", "texto": "todos estiman la complejidad de cada historia con sus cartas"},
+        {"titulo": "Discutir", "texto": "se explican el mínimo y el máximo y se unifican criterios"},
+        {"titulo": "Votar de nuevo", "texto": "el equipo estima otra vez hasta converger"}
+      ],
+      "narracion": [
+        "Los pasos son: reunir al equipo y establecer la unidad de medida; leer las historias de usuario y hacer preguntas para aclarar requisitos, criterios de aceptación y escenarios.",
+        "Luego, todos estiman la complejidad de cada historia con sus cartas. Se discute en base al mínimo y al máximo, y se unifican criterios. Y el equipo estima de nuevo."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un equipo asume que su nueva app será parecida a tres que ya entregó y toma las estimaciones reales de aquellos proyectos. ¿Qué método usa?",
+      "opciones": ["Juicio de expertos", "Consenso grupal", "Histórico", "Planning Poker"],
+      "correcta": "c",
+      "explicacion": "Se apoya en proyectos pasados similares: método histórico.",
+      "explicacion_voz": "Se apoya en proyectos pasados similares y toma su estimación real, y eso es el método histórico."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un equipo estima funciones completas como «M» o «XL», sin asignar horas. ¿Qué método es y qué debe hacer para calcular su velocidad?",
+      "pregunta_voz": "Un equipo estima funciones completas como M o X L, sin asignar horas. ¿Qué método es y qué debe hacer para calcular su velocidad?",
+      "opciones": ["Planning Poker; convertir a horas", "Tallas de camiseta; convertir a story points con una tabla", "Histórico; promediar los proyectos", "Consenso; repetir la votación"],
+      "opciones_voz": "a: Planning Poker, y convertir a horas. b: tallas de camiseta, y convertir a story points con una tabla. c: histórico, y promediar los proyectos. d: consenso, y repetir la votación.",
+      "correcta": "b",
+      "explicacion": "Tallas de camiseta: tamaño relativo; se convierte a story points para trazar la velocidad.",
+      "explicacion_voz": "Es el método de tallas de camiseta, de tamaño relativo. Para trazar la velocidad del equipo se convierte a story points con una tabla."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En Planning Poker, la mayoría muestra 5 y 8, pero una persona muestra 40. ¿Qué se hace?",
+      "pregunta_voz": "En Planning Poker, la mayoría muestra cinco y ocho, pero una persona muestra cuarenta. ¿Qué se hace?",
+      "opciones": ["Discutir el mínimo y el máximo, unificar criterios y votar de nuevo", "Promediar los votos y seguir", "Descartar el voto de 40", "Pasar la historia al final sin discutirla"],
+      "correcta": "a",
+      "explicacion": "Se discuten los extremos, se unifican criterios y el equipo vota otra vez.",
+      "explicacion_voz": "Se discuten el mínimo y el máximo, se unifican criterios, y el equipo vota otra vez. Descartar el voto o promediarlo pierde información valiosa."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Un equipo de 5 personas debe estimar 4 historias para su sprint: login, reporte en PDF, integración con una pasarela de pago y cambio de color de un botón. Hay poco tiempo y un desarrollador nuevo. ==Proponga el método, los valores y qué hacer si los votos difieren mucho.==",
+      "narracion_enunciado": "Caso aplicado. Un equipo de cinco personas debe estimar cuatro historias para su sprint: login, reporte en P D F, integración con una pasarela de pago, y cambio de color de un botón. Hay poco tiempo y un desarrollador nuevo. Propón el método, los valores, y qué hacer si los votos difieren mucho.",
+      "solucion": [
+        "**Tallas de camiseta** para ordenar rápido: botón = XS, login = S, reporte PDF = M, pasarela de pago = L",
+        "Convertir a **story points** con la tabla: XS 1, S 3, M 8, L 20",
+        "Refinar con **Planning Poker**, leyendo cada historia y aclarando los criterios de aceptación",
+        "Votos muy distintos (por ejemplo 3 y 20): explican **mínimo y máximo**, aclaran dudas y **votan de nuevo**",
+        "Documentar los **supuestos** y calcular la **velocidad** con los puntos completados"
+      ],
+      "narracion_solucion": "Propuesta. Como hay poco tiempo, se empieza con tallas de camiseta para ordenar rápido: el botón es X S, el login es S, el reporte en P D F es M, y la pasarela de pago es L. Se convierten a story points con la tabla: uno, tres, ocho y veinte. Luego se refina con Planning Poker, leyendo cada historia y aclarando los criterios de aceptación, lo que ayuda al desarrollador nuevo. Si los votos son muy distintos, por ejemplo tres y veinte, quienes votaron los extremos explican su razonamiento, se aclaran las dudas, y se vota de nuevo. Se documentan los supuestos, y con los puntos completados en el sprint se calcula la velocidad del equipo."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**Estimar** = valor de un evento futuro; se documentan los **supuestos**",
+        "**Tradicionales:** histórico · consenso grupal · juicio de expertos (el más usado)",
+        "**Tallas de camiseta:** XS, S, M, L, XL, XXL → story points con tabla de conversión",
+        "**Planning Poker:** Fibonacci modificada (1, 2, 3, 5, 8, 13, 20, 40, 100, ∞, ?)",
+        "Votos distintos: **discutir mínimo y máximo** y votar de nuevo"
+      ],
+      "narracion": ["Para llevar al examen: estimar es establecer el valor de un evento futuro, y se documentan los supuestos. Los métodos tradicionales son el histórico, el consenso grupal y el juicio de expertos, que es el más usado. Las tallas de camiseta se convierten a story points con una tabla. Planning Poker usa la secuencia de Fibonacci modificada, y cuando los votos son distintos, se discuten el mínimo y el máximo y se vota de nuevo. ¡Éxito en tu privado!"]
+    }
+  ]
+}

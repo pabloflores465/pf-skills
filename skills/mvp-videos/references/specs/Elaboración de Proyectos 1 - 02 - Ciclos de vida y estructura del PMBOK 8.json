@@ -1,0 +1,240 @@
+{
+ "curso": "Elaboración de Proyectos 1",
+ "tema": "Ciclos de vida y estructura del PMBOK 8",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 1 · Tema 2",
+   "titulo": "Ciclos de vida y estructura del PMBOK 8",
+   "subtitulo": "Cómo elegir el ciclo de vida y cómo se organiza la guía",
+   "narracion": [
+    "En este video vemos los ciclos de vida de un proyecto, cómo elegir el adecuado según la claridad del alcance, y la estructura del PMBOK octava edición: áreas de enfoque, dominios de desempeño, procesos y principios."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ciclos de vida: según la claridad del alcance",
+   "columnas": [
+    "Ciclo de vida",
+    "Cuándo conviene",
+    "Característica"
+   ],
+   "filas": [
+    [
+     "Predictivo",
+     "Alcance detallado: sabemos exactamente qué queremos",
+     "Se planifica todo al inicio"
+    ],
+    [
+     "Iterativo",
+     "Alta complejidad, cambios frecuentes, interesados con distintos puntos de vista",
+     "Prototipos y timeboxing; aprende más que rápido"
+    ],
+    [
+     "Incremental",
+     "Se requiere entrega inmediata al negocio, aunque esté incompleto",
+     "Entregas frecuentes de entregables pequeños"
+    ],
+    [
+     "Ágil",
+     "Alcance ambiguo: el resultado indica el camino",
+     "Combina iteraciones e incrementos"
+    ]
+   ],
+   "nota": "Del alcance detallado (predictivo) al alcance ambiguo (ágil)",
+   "narracion": [
+    "Los ciclos de vida se eligen según qué tan claro está el alcance. El predictivo, cuando el alcance está detallado: se planifica todo al inicio. El iterativo, con alta complejidad, cambios frecuentes o interesados con distintos puntos de vista: usa prototipos y timeboxing, y está optimizado para aprender, no para la velocidad. El incremental, cuando se requiere entrega inmediata al negocio aunque esté incompleto: entregas frecuentes de entregables pequeños. Y el ágil, cuando el alcance es ambiguo y los resultados indican el camino. Va del alcance detallado, predictivo, al alcance ambiguo, ágil."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Estructura del PMBOK 8",
+   "nodos": [
+    {
+     "titulo": "5 áreas de enfoque",
+     "texto": "Cuándo en el proyecto"
+    },
+    {
+     "titulo": "7 dominios",
+     "texto": "Qué se gestiona"
+    },
+    {
+     "titulo": "40 procesos",
+     "texto": "Cómo se hace"
+    },
+    {
+     "titulo": "Principios",
+     "texto": "Mentalidad del PM"
+    }
+   ],
+   "pie": "Se puede estudiar por cuadrícula (áreas × dominios) o por orden de procesos y entradas/salidas",
+   "narracion": [
+    "La estructura del PMBOK octava edición tiene cinco áreas de enfoque, que indican cuándo estamos en el proyecto; siete dominios de desempeño, que indican qué se gestiona; cuarenta procesos, que indican cómo se hace; y los principios, que forman la mentalidad del director de proyecto. Se puede estudiar como una cuadrícula de áreas por dominios, o siguiendo el orden de los procesos y sus entradas y salidas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Cinco áreas de enfoque y siete dominios",
+   "a": {
+    "tag": "5 áreas de enfoque (cuándo)",
+    "color": "verde",
+    "items": [
+     "**Inicio**",
+     "**Planificación**",
+     "**Ejecución**",
+     "**Monitoreo y control**",
+     "**Cierre**"
+    ]
+   },
+   "b": {
+    "tag": "7 dominios de desempeño (qué)",
+    "color": "rojo",
+    "items": [
+     "**Gobernanza** · **Interesados**",
+     "**Alcance** · **Cronograma**",
+     "**Finanzas** · **Recursos**",
+     "**Riesgos**",
+     "Cada dominio aparece en varias áreas"
+    ]
+   },
+   "narracion": [
+    "Las cinco áreas de enfoque, que indican cuándo estamos en el proyecto: inicio, planificación, ejecución, monitoreo y control, y cierre.",
+    "Los siete dominios de desempeño, que indican qué se gestiona: gobernanza, interesados, alcance, cronograma, finanzas, recursos y riesgos. Cada dominio puede aparecer en varias áreas de enfoque."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Qué se produce en cada área de enfoque",
+   "columnas": [
+    "Área",
+    "Productos típicos"
+   ],
+   "filas": [
+    [
+     "Inicio",
+     "Acta de constitución, registro de supuestos, registro de interesados"
+    ],
+    [
+     "Planificación",
+     "Planes de gestión, requisitos, EDT/WBS, cronograma, presupuesto, registro de riesgos"
+    ],
+    [
+     "Ejecución",
+     "Entregables, reportes de calidad, lecciones aprendidas, registro de issues"
+    ],
+    [
+     "Monitoreo y control",
+     "Información de desempeño, pronósticos, solicitudes de cambio, entregables aceptados"
+    ],
+    [
+     "Cierre",
+     "Informe final"
+    ]
+   ],
+   "nota": "Narrativa del proyecto de principio a fin (E2E)",
+   "narracion": [
+    "Qué se produce en cada área. Inicio: el acta de constitución, el registro de supuestos y el registro de interesados. Planificación: los planes de gestión, los requisitos, la E D T, el cronograma, el presupuesto y el registro de riesgos. Ejecución: los entregables, los reportes de calidad, las lecciones aprendidas y el registro de issues. Monitoreo y control: la información de desempeño, los pronósticos, las solicitudes de cambio y los entregables aceptados. Y cierre: el informe final."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Principios del PMBOK 8 (mentalidad del proyecto)",
+   "columnas": [
+    "Principio",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Adoptar una visión holística",
+     "El todo es el resultado de cómo se relacionan las partes"
+    ],
+    [
+     "Enfocarse en el valor",
+     "Beneficio neto que los entregables generan a los interesados"
+    ],
+    [
+     "Incorporar calidad",
+     "En procesos y entregables, dentro de alcance, tiempo y costo"
+    ],
+    [
+     "Ser un líder responsable",
+     "Rinde cuentas, cumple lo que promete y vela por la ética"
+    ],
+    [
+     "Cultura empoderada · sostenibilidad",
+     "Confianza en el equipo e integrar sostenibilidad en todas las áreas"
+    ]
+   ],
+   "nota": "Seis principios en total",
+   "narracion": [
+    "Los principios, seis en total. Adoptar una visión holística: el todo es el resultado de cómo se relacionan las partes. Enfocarse en el valor: el beneficio neto que los entregables generan a los interesados. Incorporar la calidad en procesos y entregables. Ser un líder responsable, que rinde cuentas y cumple lo que promete. Y construir una cultura empoderada e integrar la sostenibilidad en todas las áreas del proyecto."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué ciclo de vida conviene cuando se requiere entrega inmediata al negocio, aunque esté incompleto?",
+   "opciones": [
+    "Incremental",
+    "Predictivo",
+    "Iterativo",
+    "Ninguno de los anteriores"
+   ],
+   "correcta": "a",
+   "explicacion": "El incremental optimiza la entrega frecuente de entregables pequeños.",
+   "explicacion_voz": "El incremental optimiza la entrega frecuente de entregables pequeños."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuántas áreas de enfoque tiene el PMBOK 8?",
+   "opciones": [
+    "3",
+    "4",
+    "7",
+    "5"
+   ],
+   "correcta": "d",
+   "explicacion": "Inicio, planificación, ejecución, monitoreo y control, y cierre.",
+   "explicacion_voz": "Inicio, planificación, ejecución, monitoreo y control, y cierre."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál de estos es un principio del PMBOK 8?",
+   "opciones": [
+    "Reducir siempre el alcance",
+    "Evitar la calidad",
+    "Enfocarse en el valor",
+    "Eliminar a los interesados"
+   ],
+   "correcta": "c",
+   "explicacion": "Enfocarse en el valor es uno de los principios.",
+   "explicacion_voz": "Enfocarse en el valor es uno de los principios."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Elige el ciclo de vida: (a) una constructora levantará un puente con planos y alcance totalmente detallados; (b) una startup desarrollará una app con alcance ambiguo y cambios frecuentes; (c) un banco necesita lanzar el módulo de pagos en 1 mes aunque falten los demás módulos. Luego, ¿en qué área de enfoque se emite el acta de constitución y en cuál se valida el alcance?",
+   "narracion_enunciado": "Elige el ciclo de vida: una constructora levantará un puente con planos y alcance totalmente detallados; una startup desarrollará una app con alcance ambiguo y cambios frecuentes; un banco necesita lanzar el módulo de pagos en un mes aunque falten los demás módulos. Luego, en qué área de enfoque se emite el acta de constitución y en cuál se valida el alcance.",
+   "solucion": [
+    "(a) Alcance detallado → **predictivo**",
+    "(b) Alcance ambiguo y cambios frecuentes → **ágil** (o iterativo)",
+    "(c) Entrega temprana aunque incompleta → **incremental**",
+    "Acta de constitución → **Inicio** · validar el alcance (entregables aceptados) → **Monitoreo y control**"
+   ],
+   "narracion_solucion": [
+    "Para el puente, con alcance detallado, el ciclo es predictivo. Para la app, con alcance ambiguo y cambios frecuentes, es ágil, o iterativo. Para el banco, con entrega temprana aunque incompleta, es incremental. El acta de constitución se emite en el área de inicio, y el alcance se valida, con los entregables aceptados, en monitoreo y control."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Ciclo según el **alcance**: **predictivo → iterativo → incremental → ágil**",
+    "PMBOK 8: **5 áreas**, **7 dominios**, **40 procesos**",
+    "Áreas: **inicio, planificación, ejecución, monitoreo y control, cierre**",
+    "**6 principios**: visión holística, valor, calidad, liderazgo…",
+    "Cada área **produce documentos** (acta, EDT, entregables, informe final)"
+   ],
+   "narracion": [
+    "Para llevar al examen: el ciclo de vida se elige según la claridad del alcance: predictivo, iterativo, incremental o ágil. El PMBOK octava edición tiene cinco áreas de enfoque, siete dominios y cuarenta procesos. Las áreas son inicio, planificación, ejecución, monitoreo y control, y cierre. Hay seis principios, como visión holística, valor, calidad y liderazgo responsable. Y cada área produce documentos, como el acta, la E D T, los entregables y el informe final."
+   ]
+  }
+ ]
+}

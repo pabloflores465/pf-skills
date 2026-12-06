@@ -1,0 +1,197 @@
+{
+ "curso": "Análisis y Administración de Riesgos",
+ "tema": "Conceptos de riesgo: amenaza, vulnerabilidad, activo y protección",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Riesgos · Tema 7",
+   "titulo": "Conceptos de riesgo",
+   "subtitulo": "Amenaza, vulnerabilidad, activo y protección",
+   "narracion": [
+    "En este video vemos los cuatro conceptos base del análisis de riesgos: activo, amenaza, vulnerabilidad y protección, y cómo se relacionan entre sí."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Los cuatro conceptos",
+   "columnas": [
+    "Concepto",
+    "Definición"
+   ],
+   "filas": [
+    [
+     "Activo",
+     "Recurso, proceso o sistema con valor"
+    ],
+    [
+     "Amenaza",
+     "Circunstancia natural o humana con impacto adverso"
+    ],
+    [
+     "Vulnerabilidad",
+     "Ausencia o debilidad de una protección"
+    ],
+    [
+     "Protección",
+     "Contramedida que reduce el riesgo"
+    ]
+   ],
+   "nota": "La protección reduce el riesgo, pero no lo lleva a cero",
+   "narracion": [
+    "Un activo es un recurso, proceso o sistema con valor para la organización. Una amenaza es cualquier circunstancia natural o hecha por el hombre que puede causar un impacto adverso. Una vulnerabilidad es la ausencia o debilidad de una protección. Y una protección es una contramedida que reduce el riesgo, pero no lo lleva a cero."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Tipos de activos",
+   "a": {
+    "tag": "Tangibles",
+    "color": "verde",
+    "items": [
+     "**Hardware**, RAM, CPU, servidores, UPS",
+     "Patentes y software comprado",
+     "Su valor se refleja en **costo y dinero**"
+    ]
+   },
+   "b": {
+    "tag": "Intangibles",
+    "color": "rojo",
+    "items": [
+     "**Código**, programas, imagen pública",
+     "Accesos y privacidad",
+     "Valor = **ventaja competitiva**"
+    ]
+   },
+   "narracion": [
+    "Los activos tangibles son hardware, memoria, procesadores, servidores y U P S, además de patentes y software. Su valor se refleja en el costo y el dinero.",
+    "Los intangibles son el código, los programas, la imagen pública, los accesos y la privacidad. Su valor es la ventaja competitiva."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Qué es un activo",
+   "nodos": [
+    {
+     "titulo": "Recurso",
+     "texto": "Hardware"
+    },
+    {
+     "titulo": "Proceso",
+     "texto": "Script o programa"
+    },
+    {
+     "titulo": "Producto",
+     "texto": "Conjunto de procesos"
+    },
+    {
+     "titulo": "Sistema",
+     "texto": "Todo lo engloba"
+    }
+   ],
+   "pie": "Cada uno es un activo distinto; si no tiene valor para la organización, no es activo",
+   "narracion": [
+    "Un recurso es algo como hardware. Un proceso es un programa o script con entrada y salida. Un producto es un conjunto de procesos, y depende del sistema, que lo engloba todo. Cada uno es un activo distinto, y si algo no tiene valor para la organización, no es un activo."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Amenazas",
+   "items": [
+    "**Naturales**: terremotos, huracanes, tormentas",
+    "**Hechas por el hombre**: acceso no autorizado, errores, inyección de datos",
+    "También: huelgas, disputas laborales, robos, **código malicioso**",
+    "Mayor impacto en el activo = **mayor prioridad**",
+    "Las amenazas **pueden mitigarse**"
+   ],
+   "narracion": [
+    "Las amenazas pueden ser naturales, como terremotos, huracanes y tormentas, o hechas por el hombre, como acceso no autorizado, errores, inyección de datos, huelgas, disputas laborales, robos y código malicioso. Mientras mayor el impacto en el activo, mayor la prioridad. Y las amenazas pueden mitigarse."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Vulnerabilidad y riesgo",
+   "formulas": [
+    {
+     "nombre": "Prioridad de una vulnerabilidad",
+     "expr": "costo del impacto · probabilidad · frecuencia",
+     "nota": "Con eso se obtiene un score alto o bajo"
+    },
+    {
+     "nombre": "Riesgo",
+     "expr": "Riesgo = Amenaza × Vulnerabilidad × Valor del activo",
+     "nota": "Sin protección, el riesgo se dispara"
+    }
+   ],
+   "narracion": [
+    "La prioridad de una vulnerabilidad depende del costo del impacto, la probabilidad y la frecuencia, y con eso se obtiene un score alto o bajo. El riesgo combina la amenaza, la vulnerabilidad y el valor del activo. Sin protección, el riesgo se dispara."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La ausencia o debilidad de una protección que permite que una amenaza se materialice es:",
+   "opciones": [
+    "Un activo",
+    "Una vulnerabilidad",
+    "Una contramedida",
+    "Una política"
+   ],
+   "correcta": "b",
+   "explicacion": "Esa es la definición de vulnerabilidad.",
+   "explicacion_voz": "Esa es la definición de vulnerabilidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuál es un ejemplo de activo intangible?",
+   "opciones": [
+    "Un servidor",
+    "Una UPS",
+    "La imagen pública de la empresa",
+    "Una laptop"
+   ],
+   "correcta": "c",
+   "explicacion": "La imagen pública es intangible: su valor es la ventaja competitiva.",
+   "explicacion_voz": "La imagen pública es intangible: su valor es la ventaja competitiva."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una contramedida que reduce el riesgo asociado a una amenaza es:",
+   "opciones": [
+    "Una protección",
+    "Un activo",
+    "Una vulnerabilidad",
+    "Un incidente"
+   ],
+   "correcta": "a",
+   "explicacion": "La protección reduce el riesgo, pero no lo elimina por completo.",
+   "explicacion_voz": "La protección reduce el riesgo, pero no lo elimina por completo."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una clínica guarda sus expedientes en un servidor sin respaldo en una zona sísmica. Tiene un antivirus actualizado. Identifica activo, amenazas, vulnerabilidad y protección.",
+   "narracion_enunciado": "Una clínica guarda sus expedientes en un servidor sin respaldo en una zona sísmica. Tiene un antivirus actualizado. Identifica activo, amenazas, vulnerabilidad y protección.",
+   "solucion": [
+    "**Activo**: servidor y expedientes (tangible e intangible)",
+    "**Amenazas**: terremoto (natural) y código malicioso (humana)",
+    "**Vulnerabilidad**: no hay respaldo",
+    "**Protección**: antivirus; cubre malware, no el terremoto",
+    "**Riesgo alto**: sin protección contra la amenaza sísmica"
+   ],
+   "narracion_solucion": [
+    "El activo es el servidor y los expedientes. Las amenazas son el terremoto, natural, y el código malicioso, humana. La vulnerabilidad es que no hay respaldo. La protección es el antivirus, que cubre el malware pero no el terremoto. El riesgo es alto, porque falta protección contra la amenaza sísmica."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Activo**: recurso, proceso o sistema con valor",
+    "**Amenaza**: natural o humana, impacto adverso",
+    "**Vulnerabilidad**: debilidad de protección",
+    "**Protección**: reduce el riesgo, no a cero",
+    "Tangible vs intangible"
+   ],
+   "narracion": [
+    "Para llevar al examen: el activo tiene valor, la amenaza es natural o humana, la vulnerabilidad es una debilidad de protección, y la protección reduce el riesgo sin llevarlo a cero. Los activos pueden ser tangibles o intangibles."
+   ]
+  }
+ ]
+}

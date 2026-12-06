@@ -1,0 +1,206 @@
+{
+ "curso": "Ingeniería Económica",
+ "tema": "Gradiente aritmético: P/G y A/G",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Ingeniería Económica · Tema 6",
+   "titulo": "Gradiente aritmético: P/G y A/G",
+   "subtitulo": "Flujos que cambian en una cantidad constante",
+   "narracion": [
+    "En este video vemos el gradiente aritmético: flujos que aumentan o disminuyen en una cantidad constante cada periodo, y cómo calcular su valor presente y su equivalente anual."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo de clase: ventas de un negocio nuevo",
+   "columnas": [
+    "Mes",
+    "Ventas (Q)",
+    "Descomposición"
+   ],
+   "filas": [
+    [
+     "1",
+     "10,000",
+     "b"
+    ],
+    [
+     "2",
+     "11,000",
+     "b + G"
+    ],
+    [
+     "3",
+     "12,000",
+     "b + 2G"
+    ],
+    [
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "12",
+     "21,000",
+     "b + 11G"
+    ]
+   ],
+   "nota": "b = 10,000 es la base · G = 1,000 es el gradiente (aumenta cada mes)",
+   "narracion": [
+    "Ejemplo de clase: un negocio nuevo espera vender diez mil quetzales el primer mes, y cada mes un mil más. El mes dos son once mil, el tres doce mil, y así hasta el mes doce, con veintiún mil. Cada flujo se descompone en una base b de diez mil, más un múltiplo del gradiente G, de mil: b, b más G, b más dos G, hasta b más once G."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Definición y descomposición",
+   "a": {
+    "tag": "Gradiente aritmético",
+    "color": "verde",
+    "items": [
+     "Flujo que **aumenta o disminuye** en una cantidad constante",
+     "Esa cantidad es el **gradiente G**",
+     "Aparece **desde el periodo 2**: G, 2G, … (n−1)G"
+    ]
+   },
+   "b": {
+    "tag": "Serie total",
+    "color": "rojo",
+    "items": [
+     "**Base b**: una anualidad (serie uniforme)",
+     "**Gradiente G**: lo que se suma o resta",
+     "**Siempre** considerar ambas partes"
+    ]
+   },
+   "narracion": [
+    "Un gradiente aritmético es un flujo que aumenta o disminuye en una cantidad constante, llamada gradiente G. Aparece desde el periodo dos: G, dos G, y así hasta n menos uno por G.",
+    "La serie total tiene una base b, que es una anualidad, y el gradiente G. Siempre hay que considerar ambas partes."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Factores del gradiente aritmético",
+   "formulas": [
+    {
+     "nombre": "(P/G, i, n)",
+     "expr": "P_{g} = G · [(1 + i)^{n} − i·n − 1] / [i^{2}(1 + i)^{n}]",
+     "nota": "valor presente del gradiente"
+    },
+    {
+     "nombre": "(A/G, i, n)",
+     "expr": "A_{g} = G · [1/i − n / ((1 + i)^{n} − 1)]",
+     "nota": "gradiente convertido en serie uniforme"
+    },
+    {
+     "nombre": "Serie total",
+     "expr": "P_{t} = P_{b} + P_{g}  (creciente) · P_{t} = P_{b} − P_{g}  (decreciente)",
+     "nota": "P_{b} = b(P/A, i, n)"
+    }
+   ],
+   "narracion": [
+    "El factor P sobre G da el valor presente del gradiente: G por uno más i a la n, menos i por n, menos uno, entre i al cuadrado por uno más i a la n. El factor A sobre G convierte el gradiente en una serie uniforme: G por uno entre i, menos n entre uno más i a la n, menos uno. Y la serie total es el valor presente de la base más el del gradiente si crece, o la base menos el gradiente si decrece. El valor presente de la base es b por el factor P sobre A."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Solución del ejemplo con i = 1 % mensual, n = 12",
+   "columnas": [
+    "Parte",
+    "Factor",
+    "Resultado"
+   ],
+   "filas": [
+    [
+     "Base: 10,000",
+     "(P/A, 1 %, 12) = 11.2551",
+     "P_{b} = Q112,551"
+    ],
+    [
+     "Gradiente: 1,000",
+     "(P/G, 1 %, 12) = 60.5667",
+     "P_{g} = Q60,567"
+    ],
+    [
+     "Total",
+     "P_{b} + P_{g}",
+     "P_{t} = Q173,117"
+    ],
+    [
+     "Equivalente anual",
+     "(A/G, 1 %, 12) = 5.3815",
+     "A = 10,000 + 5,382 = Q15,382"
+    ]
+   ],
+   "nota": "La tasa i = 1 % mensual es un supuesto para ilustrar el cálculo",
+   "narracion": [
+    "Resolvemos con una tasa supuesta de uno por ciento mensual y doce meses. La base de diez mil por once punto dos cinco cinco uno da ciento doce mil quinientos cincuenta y uno. El gradiente de mil por sesenta punto cinco seis seis siete da sesenta mil quinientos sesenta y siete. El valor presente total es ciento setenta y tres mil ciento diecisiete. Y el equivalente uniforme es diez mil más cinco mil trescientos ochenta y dos: quince mil trescientos ochenta y dos por mes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En un gradiente aritmético, G representa:",
+   "opciones": [
+    "El flujo del primer periodo",
+    "La tasa de interés",
+    "El valor presente total",
+    "La cantidad constante en que aumenta o disminuye el flujo"
+   ],
+   "correcta": "d",
+   "explicacion": "G es el cambio constante por periodo.",
+   "explicacion_voz": "G es el cambio constante por periodo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Para el flujo 10,000, 11,000, 12,000, …, ¿cuáles son b y G?",
+   "opciones": [
+    "b = 10,000 y G = 1,000",
+    "b = 1,000 y G = 10,000",
+    "b = 11,000 y G = 1,000",
+    "b = 10,000 y G = 11,000"
+   ],
+   "correcta": "a",
+   "explicacion": "La base es el primer flujo y el gradiente es el aumento constante.",
+   "explicacion_voz": "La base es el primer flujo y el gradiente es el aumento constante."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si el flujo decrece cada periodo, el valor presente total es:",
+   "opciones": [
+    "P_{b} + P_{g}",
+    "P_{b} × P_{g}",
+    "P_{b} − P_{g}",
+    "P_{g} − P_{b}"
+   ],
+   "correcta": "c",
+   "explicacion": "En un gradiente decreciente se resta el valor presente del gradiente.",
+   "explicacion_voz": "En un gradiente decreciente se resta el valor presente del gradiente."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una máquina tiene costo de mantenimiento de Q2,000 el año 1 que aumenta Q500 cada año durante 5 años. Con i = 10 %: (a) Identifica b y G. (b) Calcula P del mantenimiento. (c) ¿Qué factor usas para la parte del gradiente?",
+   "narracion_enunciado": "Una máquina tiene un costo de mantenimiento de dos mil quetzales el año uno, que aumenta quinientos cada año durante cinco años. Con una tasa de diez por ciento. Identifica b y G. Calcula el valor presente del mantenimiento. Y qué factor usas para la parte del gradiente.",
+   "solucion": [
+    "**b = 2,000** · **G = 500** · n = 5 · i = 10 %",
+    "P_{b} = 2,000 × (P/A, 10 %, 5) = 2,000 × 3.7908 = **Q7,581.57**",
+    "P_{g} = 500 × (P/G, 10 %, 5) = 500 × 6.8618 = **Q3,430.90**",
+    "**P_{t} = Q11,012.47** · factor del gradiente: **(P/G, i, n)**"
+   ],
+   "narracion_solucion": [
+    "La base es dos mil, el gradiente quinientos, con cinco años y diez por ciento. El valor presente de la base es dos mil por tres punto siete nueve cero ocho: siete mil quinientos ochenta y uno con cincuenta y siete. El del gradiente es quinientos por seis punto ocho seis uno ocho: tres mil cuatrocientos treinta con noventa. El total es once mil doce con cuarenta y siete. Y el factor del gradiente es P sobre G."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Gradiente**: cambio constante G por periodo (desde el periodo 2)",
+    "Serie total = **base b** + **gradiente G**",
+    "**P_{t} = b(P/A) ± G(P/G)** (creciente +, decreciente −)",
+    "**A/G** convierte el gradiente en serie uniforme",
+    "Ej.: b = 10,000, G = 1,000, n = 12"
+   ],
+   "narracion": [
+    "Para llevar al examen: el gradiente es un cambio constante G por periodo, desde el periodo dos. La serie total es la base más el gradiente. El valor presente total es b por P sobre A, más o menos G por P sobre G: más si crece y menos si decrece. El factor A sobre G convierte el gradiente en una serie uniforme. Y el ejemplo de clase tiene b de diez mil, G de mil y doce periodos."
+   ]
+  }
+ ]
+}

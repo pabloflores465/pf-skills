@@ -1,0 +1,223 @@
+{
+ "curso": "Redes de Telecomunicaciones",
+ "tema": "1G y 2G: GSM, GPRS y EDGE",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Redes de Telecomunicaciones",
+   "titulo": "==1G y 2G==: GSM, GPRS y EDGE",
+   "subtitulo": "Analógico a digital · TDMA · HLR y VLR · handoff",
+   "narracion": [
+    "Repaso de redes de telecomunicaciones. Tema diez: uno G y dos G, con G S M, G P R S y EDGE. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "De 1G a 2G",
+   "a": {
+    "tag": "1G (analógica)",
+    "color": "verde",
+    "items": [
+     "Tecnología **analógica**: solo **voz**, sin datos",
+     "**Ineficiente** en ancho de banda",
+     "**Pocas llamadas** simultáneas",
+     "**Sin seguridad**; propensa a interferencia"
+    ]
+   },
+   "b": {
+    "tag": "2G GSM (digital, desde 1990)",
+    "items": [
+     "**Voz, SMS y datos** (14,4 kbps)",
+     "**Cifrado** de la información",
+     "Permite **roaming** entre países",
+     "Más **eficiencia** y calidad"
+    ]
+   },
+   "narracion": [
+    "La primera generación era analógica: solo voz, sin datos. Era ineficiente en ancho de banda, soportaba pocas llamadas simultáneas, no tenía seguridad y era propensa a la interferencia.",
+    "La segunda generación, G S M, es digital y llegó desde mil novecientos noventa. Integra voz, mensajes de texto y datos a catorce coma cuatro kilobits, cifra la información y permite el roaming entre países."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Especificaciones técnicas de GSM",
+   "columnas": [
+    "Parámetro",
+    "Valor"
+   ],
+   "filas": [
+    [
+     "**Acceso múltiple**",
+     "**TDMA** (y **FDMA** por portadoras)"
+    ],
+    [
+     "**Ancho de banda por portadora**",
+     "**200 kHz**"
+    ],
+    [
+     "**Usuarios por portadora**",
+     "Hasta **8** (ranuras de tiempo)"
+    ],
+    [
+     "**Bandas**",
+     "**900 / 1800 MHz** (850 / 1900 en América)"
+    ],
+    [
+     "**Seguridad**",
+     "Cifrado de voz y mensajes; **SIM**"
+    ]
+   ],
+   "nota": "GSM = Global System for Mobile Communications. Modulación típica: GMSK",
+   "narracion": [
+    "Acceso múltiple: T D M A, y F D M A por portadoras. Ancho de banda por portadora: doscientos kilohertz. Usuarios por portadora: hasta ocho, en ranuras de tiempo. Bandas: novecientos y mil ochocientos megahertz, y ochocientos cincuenta y mil novecientos en América. Y seguridad: cifrado de voz y mensajes, con la tarjeta S I M. G S M significa sistema global para comunicaciones móviles; su modulación típica es G M S K."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Registros del subsistema de red",
+   "columnas": [
+    "Registro",
+    "Qué almacena"
+   ],
+   "filas": [
+    [
+     "**HLR** (Home Location Register)",
+     "Base de datos **principal** de abonados: identidad, servicios y localización parcial"
+    ],
+    [
+     "**VLR** (Visitor Location Register)",
+     "Información **temporal** de los móviles en el área de una **MSC**"
+    ],
+    [
+     "**EIR** (Equipment Identity Register)",
+     "Datos de **terminales**; impide el acceso de equipos **robados**"
+    ],
+    [
+     "**AuC** (Authentication Center)",
+     "Parámetros de **seguridad**; solo en el AuC y la **SIM**"
+    ]
+   ],
+   "nota": "Memoriza: HLR = casa · VLR = visitante · EIR = equipos · AuC = autenticación",
+   "narracion": [
+    "El H L R es la base de datos principal de abonados: identidad, servicios y localización parcial. El V L R guarda información temporal de los móviles en el área de una M S C. El E I R guarda datos de terminales e impide el acceso de equipos robados. Y el A u C guarda los parámetros de seguridad, que solo residen allí y en la S I M."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "GSM, GPRS y EDGE",
+   "columnas": [
+    "Tecnología",
+    "Qué aporta",
+    "Velocidad"
+   ],
+   "filas": [
+    [
+     "**GSM**",
+     "Voz y datos por **conmutación de circuitos**",
+     "**14,4 kbps**"
+    ],
+    [
+     "**GPRS (2.5G)**",
+     "Servicio general de **paquetes** vía radio; «siempre conectado», SMS, MMS y correo",
+     "**56 – 114 kbps**"
+    ],
+    [
+     "**EDGE (2.75G)**",
+     "Datos **mejorados** para la evolución de GSM; **puente a 3G**",
+     "Mayor que GPRS"
+    ]
+   ],
+   "nota": "GPRS envía unos 30 SMS por minuto; GSM, entre 6 y 10",
+   "narracion": [
+    "G S M ofrece voz y datos por conmutación de circuitos, a catorce coma cuatro kilobits. G P R S, dos coma cinco G, es el servicio general de paquetes vía radio: siempre conectado, con S M S, M M S y correo, de cincuenta y seis a ciento catorce kilobits. Y EDGE, dos coma setenta y cinco G, son datos mejorados para la evolución de G S M, un puente hacia tres G. G P R S envía unos treinta mensajes por minuto; G S M, entre seis y diez."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Handoff vs handover",
+   "a": {
+    "tag": "Handoff",
+    "color": "verde",
+    "items": [
+     "Transfiere una llamada o sesión **de una celda a otra** de la **misma red**",
+     "Sin interrupciones notables para el usuario"
+    ]
+   },
+   "b": {
+    "tag": "Handover",
+    "items": [
+     "Concepto **más amplio**",
+     "Entre **distintas tecnologías** (4G a 3G) o **redes de distintos operadores**",
+     "Incluye **decisiones** según señal, carga y QoS"
+    ]
+   },
+   "narracion": [
+    "Handoff es transferir una llamada o sesión de una celda a otra dentro de la misma red, sin interrupciones notables para el usuario.",
+    "Handover es un concepto más amplio: entre distintas tecnologías, por ejemplo de cuatro G a tres G, o entre redes de distintos operadores, e incluye decisiones según señal, carga y calidad de servicio."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Cuántos usuarios soporta una portadora GSM de 200 kHz?",
+   "opciones": [
+    "2",
+    "4",
+    "16",
+    "8"
+   ],
+   "correcta": "d",
+   "explicacion": "TDMA: 8 ranuras de tiempo por portadora.",
+   "explicacion_voz": "T D M A: ocho ranuras de tiempo por portadora."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué registro almacena la información principal de los abonados en GSM?",
+   "opciones": [
+    "HLR",
+    "VLR",
+    "EIR",
+    "AuC"
+   ],
+   "correcta": "a",
+   "explicacion": "El HLR es la base de datos principal de abonados.",
+   "explicacion_voz": "El H L R es la base de datos principal de abonados."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "GPRS se caracteriza por:",
+   "opciones": [
+    "Ser analógico",
+    "Conmutación de paquetes con 56–114 kbps",
+    "Solo voz",
+    "Usar ATM"
+   ],
+   "correcta": "b",
+   "explicacion": "GPRS es el servicio general de paquetes vía radio (2.5G).",
+   "explicacion_voz": "G P R S es el servicio general de paquetes vía radio, dos coma cinco G."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un operador tiene 10 portadoras GSM de 200 kHz. (1) ¿Cuántos usuarios simultáneos admite? (2) ¿Qué ancho de banda ocupa en total? (3) Un usuario cruza de una celda a otra de la misma red durante una llamada: ¿handoff o handover? (4) ¿Qué elemento impide el acceso de un celular robado? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un operador tiene diez portadoras G S M de doscientos kilohertz. Uno: cuántos usuarios simultáneos admite. Dos: qué ancho de banda ocupa en total. Tres: un usuario cruza de una celda a otra de la misma red durante una llamada, handoff o handover. Cuatro: qué elemento impide el acceso de un celular robado. Resuelve.",
+   "solucion": [
+    "(1) **10 × 8 = 80 usuarios** simultáneos",
+    "(2) **10 × 200 kHz = 2 MHz**",
+    "(3) **Handoff**: misma red, de celda a celda",
+    "(4) El **EIR** (registro de identidad de equipos)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: diez por ocho, ochenta usuarios simultáneos. Dos: diez por doscientos kilohertz, dos megahertz. Tres: handoff, porque es la misma red, de celda a celda. Y cuatro: el E I R, el registro de identidad de equipos."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**1G** analógica, sin seguridad · **2G GSM** digital, cifrado, roaming, SMS",
+    "**GSM:** TDMA, **200 kHz**, **8 usuarios**, 900/1800 MHz (850/1900 América)",
+    "**HLR · VLR · EIR · AuC** (registros del subsistema de red)",
+    "**GPRS 56–114 kbps** (2.5G) · **EDGE** (2.75G) · **Handoff** (misma red) vs **handover** (más amplio)"
+   ],
+   "narracion": [
+    "Para llevar al examen. Uno G es analógica y sin seguridad; dos G G S M es digital, con cifrado, roaming y S M S. G S M usa T D M A, doscientos kilohertz, ocho usuarios y bandas de novecientos y mil ochocientos, ochocientos cincuenta y mil novecientos en América. Los registros son H L R, V L R, E I R y A u C. G P R S llega de cincuenta y seis a ciento catorce kilobits y EDGE es dos coma setenta y cinco G. Y handoff es dentro de la misma red; handover es un concepto más amplio."
+   ]
+  }
+ ]
+}

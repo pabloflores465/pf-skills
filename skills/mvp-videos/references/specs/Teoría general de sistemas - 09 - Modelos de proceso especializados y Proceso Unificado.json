@@ -1,0 +1,176 @@
+{
+ "curso": "Teoría General de Sistemas",
+ "tema": "Modelos de proceso especializados y Proceso Unificado",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Teoría General de Sistemas",
+   "titulo": "Modelos ==especializados== y Proceso Unificado",
+   "subtitulo": "Prototipos · espiral · componentes · métodos formales · aspectos · Proceso Unificado",
+   "narracion": [
+    "Repaso de teoría general de sistemas. Tema nueve: modelos de proceso especializados y el Proceso Unificado. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Modelos evolutivos: prototipos y espiral",
+   "a": {
+    "tag": "Prototipos",
+    "color": "verde",
+    "items": [
+     "El cliente define **objetivos generales**, pero no requerimientos detallados",
+     "**Diseño rápido** de lo visible al usuario (interfaz, pantallas)",
+     "Se evalúa y se **refinan** los requerimientos",
+     "**Riesgo:** el prototipo se convierte en producto con baja calidad"
+    ]
+   },
+   "b": {
+    "tag": "Espiral (Boehm)",
+    "items": [
+     "Combina la **iteración de los prototipos** con lo **sistemático de la cascada**",
+     "Crecimiento **cíclico**: más definición y **menos riesgo**",
+     "**Puntos de referencia de anclaje** para asegurar el compromiso de los participantes",
+     "Entregas **evolutivas** cada vez más completas"
+    ]
+   },
+   "narracion": [
+    "En los prototipos, el cliente define objetivos generales pero no requerimientos detallados. Se hace un diseño rápido de lo que ve el usuario, se evalúa y se refinan los requerimientos. El riesgo es que el prototipo se convierta en el producto, con baja calidad.",
+    "El modelo espiral, de Boehm, combina la iteración de los prototipos con lo sistemático de la cascada. Tiene un enfoque cíclico que aumenta la definición y reduce el riesgo, con puntos de referencia de anclaje para asegurar el compromiso de los participantes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Modelos de proceso especializados",
+   "columnas": [
+    "Modelo",
+    "Idea clave"
+   ],
+   "filas": [
+    [
+     "Basado en componentes",
+     "Evolutivo e iterativo, como el espiral; construye con **fragmentos prefabricados**; busca la **reutilización** (menos tiempo y costo)"
+    ],
+    [
+     "Métodos formales",
+     "**Especificación matemática** rigurosa; elimina ambigüedad e inconsistencia; busca software **libre de defectos**; caro y requiere capacitación"
+    ],
+    [
+     "Orientado a aspectos",
+     "Define **preocupaciones globales** (seguridad, tolerancia a fallas, concurrencia) que atraviesan la arquitectura; mejor **separación de responsabilidades**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "El desarrollo basado en componentes es evolutivo e iterativo, como el espiral, pero construye con fragmentos prefabricados, buscando la reutilización, que reduce tiempo y costo.",
+    "Los métodos formales usan una especificación matemática rigurosa; eliminan ambigüedad e inconsistencia y buscan software libre de defectos, pero son caros y requieren capacitación. Y el desarrollo orientado a aspectos define preocupaciones globales, como seguridad o tolerancia a fallas, que atraviesan la arquitectura, para separar mejor las responsabilidades."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "El Proceso Unificado (Jacobson, Booch, Rumbaugh)",
+   "items": [
+    "Proceso **impulsado por casos de uso**, **centrado en la arquitectura**, **iterativo e incremental**",
+    "Toma lo mejor de los modelos tradicionales y de los **principios ágiles**",
+    "Destaca la comunicación con el cliente (**caso de uso**) y la importancia de la **arquitectura**"
+   ],
+   "narracion": [
+    "El Proceso Unificado, de Jacobson, Booch y Rumbaugh, es un proceso impulsado por casos de uso, centrado en la arquitectura, iterativo e incremental. Toma lo mejor de los modelos tradicionales y de los principios ágiles, y destaca la comunicación con el cliente mediante el caso de uso y la importancia de la arquitectura."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Las cinco fases del Proceso Unificado",
+   "pasos": [
+    {
+     "titulo": "1. Concepción",
+     "texto": "comunicación y planeación: casos de uso preliminares, arquitectura tentativa, recursos y riesgos"
+    },
+    {
+     "titulo": "2. Elaboración",
+     "texto": "planeación y modelado: refina casos de uso y la arquitectura (5 vistas); línea base de la arquitectura"
+    },
+    {
+     "titulo": "3. Construcción",
+     "texto": "se elaboran o adquieren los componentes; código, pruebas unitarias, integración y pruebas de aceptación"
+    },
+    {
+     "titulo": "4. Transición",
+     "texto": "usuarios finales prueban y reportan defectos; manuales y guías para el lanzamiento"
+    },
+    {
+     "titulo": "5. Producción",
+     "texto": "se vigila el uso, se da soporte a la operación y se evalúan defectos y cambios"
+    }
+   ],
+   "narracion": [
+    "Las cinco fases. Concepción: comunicación y planeación, con casos de uso preliminares, arquitectura tentativa, recursos y riesgos. Elaboración: planeación y modelado, que refina los casos de uso y la arquitectura con cinco vistas.",
+    "Construcción: se elaboran o adquieren los componentes, con código, pruebas unitarias, integración y pruebas de aceptación. Transición: los usuarios finales prueban y reportan defectos, y se preparan manuales para el lanzamiento. Y producción: se vigila el uso, se da soporte a la operación y se evalúan defectos y cambios."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "¿Qué modelo evolutivo, propuesto por Boehm, combina prototipos con lo sistemático de la cascada y reduce el riesgo en cada ciclo?",
+   "opciones": [
+    "Cascada",
+    "Incremental",
+    "Espiral",
+    "Métodos formales"
+   ],
+   "correcta": "c",
+   "explicacion": "El modelo espiral de Boehm: ciclos que crecen en definición y reducen el riesgo.",
+   "explicacion_voz": "El modelo espiral de Boehm crece en definición y reduce el riesgo en cada ciclo."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "El modelo que usa notación matemática rigurosa para especificar y verificar, buscando software libre de defectos, es:",
+   "opciones": [
+    "Basado en componentes",
+    "Orientado a aspectos",
+    "Prototipos",
+    "Métodos formales"
+   ],
+   "correcta": "d",
+   "explicacion": "Métodos formales: especificación matemática; caro y exige capacitación.",
+   "explicacion_voz": "Los métodos formales usan una especificación matemática rigurosa para buscar software libre de defectos."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una característica del Proceso Unificado es ser:",
+   "opciones": [
+    "Lineal y sin iteraciones",
+    "Impulsado por casos de uso y centrado en la arquitectura",
+    "Solo para software incrustado",
+    "Sin fase de transición"
+   ],
+   "correcta": "b",
+   "explicacion": "El Proceso Unificado es impulsado por casos de uso, centrado en la arquitectura, iterativo e incremental.",
+   "explicacion_voz": "El Proceso Unificado es impulsado por casos de uso, centrado en la arquitectura, iterativo e incremental."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Una empresa construye un sistema bancario donde los errores son muy costosos y la seguridad atraviesa todos los módulos. (1) ¿Qué modelo especializado conviene para garantizar corrección? (2) ¿Y para modularizar seguridad y registro? (3) Quieren reusar un módulo de autenticación ya hecho: ¿qué modelo? (4) En el Proceso Unificado, ¿en qué fase se establece la línea base de la arquitectura? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Una empresa construye un sistema bancario donde los errores son muy costosos y la seguridad atraviesa todos los módulos. Uno: qué modelo especializado conviene para garantizar corrección. Dos: y para modularizar seguridad y registro. Tres: quieren reusar un módulo de autenticación ya hecho, qué modelo. Y cuatro: en el Proceso Unificado, en qué fase se establece la línea base de la arquitectura. Resuelve.",
+   "solucion": [
+    "(1) **Métodos formales**: especificación matemática para software casi libre de defectos",
+    "(2) **Desarrollo orientado a aspectos**: la seguridad es una preocupación global",
+    "(3) **Basado en componentes**: reutiliza fragmentos prefabricados",
+    "(4) **Elaboración**: la línea base demuestra la viabilidad de la arquitectura"
+   ],
+   "narracion_solucion": "Propuesta. Uno: métodos formales, con especificación matemática. Dos: desarrollo orientado a aspectos, porque la seguridad es una preocupación global. Tres: desarrollo basado en componentes, que reutiliza fragmentos prefabricados. Y cuatro: la fase de elaboración, donde la línea base demuestra la viabilidad de la arquitectura."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Prototipos:** refinan requerimientos; riesgo de calidad",
+    "**Espiral:** ciclos que reducen el riesgo, con puntos de anclaje",
+    "**Especializados:** componentes (reutilización), formales (rigor), aspectos (preocupaciones globales)",
+    "**Proceso Unificado:** casos de uso, arquitectura, iterativo e incremental",
+    "**5 fases:** concepción, elaboración, construcción, transición, producción"
+   ],
+   "narracion": [
+    "Para llevar al examen. Prototipos refinan requerimientos, con riesgo de calidad. Espiral: ciclos que reducen el riesgo, con puntos de anclaje. Especializados: componentes, por reutilización; formales, por rigor; y aspectos, para preocupaciones globales. El Proceso Unificado es impulsado por casos de uso, centrado en la arquitectura, iterativo e incremental. Y sus cinco fases son concepción, elaboración, construcción, transición y producción."
+   ]
+  }
+ ]
+}

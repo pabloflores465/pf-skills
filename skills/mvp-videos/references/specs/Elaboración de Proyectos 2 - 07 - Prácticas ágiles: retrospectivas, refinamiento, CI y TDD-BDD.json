@@ -1,0 +1,204 @@
+{
+ "curso": "Elaboración de Proyectos 2",
+ "tema": "Prácticas ágiles: retrospectivas, refinamiento, CI y TDD/BDD",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Elaboración de Proyectos 2 · Tema 7",
+   "titulo": "Prácticas ágiles de ejecución",
+   "subtitulo": "Retrospectivas, refinamiento, integración continua, TDD, BDD, ATDD y spikes",
+   "narracion": [
+    "En este video vemos las prácticas ágiles que ayudan a entregar valor: retrospectivas, refinamiento del backlog, daily y demostraciones, integración continua, pruebas a todos los niveles, T D D, B D D, A T D D y spikes."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Retrospectivas",
+   "a": {
+    "tag": "Cuándo hacerlas",
+    "color": "verde",
+    "items": [
+     "Al completar una **entrega**, aunque sea pequeña",
+     "Si pasaron **unas pocas semanas** desde la anterior",
+     "Si el equipo parece **estancado**",
+     "Al alcanzar cualquier otro **hito**"
+    ]
+   },
+   "b": {
+    "tag": "Cómo hacerlas",
+    "color": "rojo",
+    "items": [
+     "Enfocarse en **pequeñas mejoras**",
+     "Datos **cualitativos y cuantitativos**",
+     "Causas raíz y **planes de acción** (pocas, Kaizen)",
+     "**Sin culpables**: la responsabilidad es compartida"
+    ]
+   },
+   "narracion": [
+    "Las retrospectivas no son necesariamente parte de las iteraciones. Conviene hacerlas al completar una entrega, aunque sea pequeña, cuando han pasado unas pocas semanas, cuando el equipo parece estancado, o al alcanzar otro hito.",
+    "Se enfocan en pequeñas mejoras, usan datos cualitativos y cuantitativos, identifican causas raíz, limitan las acciones, y evitan buscar culpables."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Refinamiento, daily y demostraciones",
+   "columnas": [
+    "Práctica",
+    "Idea clave"
+   ],
+   "filas": [
+    [
+     "**Backlog**",
+     "Lista ordenada de historias; solo el trabajo para la próxima entrega"
+    ],
+    [
+     "**Refinamiento**",
+     "Just-in-time (flujo) o con time-box (iteraciones)"
+    ],
+    [
+     "**Daily (flujo)**",
+     "¿Qué falta para avanzar? ¿Cuellos de botella o bloqueos?"
+    ],
+    [
+     "**Demostraciones**",
+     "Mostrar periódicamente el producto funcional"
+    ]
+   ],
+   "nota": "El backlog es similar a la EDT en gestión predictiva · el daily no es reunión de estado",
+   "narracion": [
+    "El backlog es una lista ordenada de todo el trabajo en forma de historias, similar a la E D T en gestión predictiva; solo debe tener el trabajo suficiente para la próxima entrega. El refinamiento puede ser justo a tiempo en agilidad basada en flujo, o con límite de tiempo en la basada en iteraciones. En el daily de flujo se pregunta qué falta para avanzar y si hay cuellos de botella. Y las demostraciones muestran periódicamente el producto funcional, lo que permite entregas frecuentes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Integración continua y pruebas a todos los niveles",
+   "columnas": [
+    "Práctica",
+    "Qué es"
+   ],
+   "filas": [
+    [
+     "**Integración continua**",
+     "Incorporar trabajo al producto con frecuencia"
+    ],
+    [
+     "**Pruebas unitarias**",
+     "Verifican bloques individuales"
+    ],
+    [
+     "**Smoke test**",
+     "Prueba de humo: ¿lo básico funciona?"
+    ],
+    [
+     "**Regresión**",
+     "Volver a probar todo tras cada integración"
+    ],
+    [
+     "**End to end**",
+     "A nivel de sistema, de punta a punta"
+    ]
+   ],
+   "nota": "Se entiende si se requieren pruebas de integración y dónde",
+   "narracion": [
+    "La integración continua es incorporar trabajo al producto con frecuencia. Después de cada integración hay que probar de nuevo las funciones. Las pruebas se hacen a todos los niveles: unitarias, para bloques individuales; smoke testing, o prueba de humo, para verificar lo básico; regresión, para volver a probar todo tras cada integración; y end to end, a nivel de sistema, de punta a punta."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Prácticas orientadas a pruebas",
+   "columnas": [
+    "Práctica",
+    "Orden de trabajo"
+   ],
+   "filas": [
+    [
+     "**TDD**",
+     "1. Escribir pruebas automatizadas · 2. Crear el producto"
+    ],
+    [
+     "**BDD**",
+     "Igual que TDD, descrito como comportamiento esperado"
+    ],
+    [
+     "**ATDD**",
+     "1. Criterio de aceptación · 2. Prueba · 3. Código justo"
+    ],
+    [
+     "**Spike**",
+     "Investigación o experimento con time-box"
+    ]
+   ],
+   "nota": "Los spikes sirven para estimar, definir criterios de aceptación y entender el flujo del usuario",
+   "narracion": [
+    "En T D D, primero se escriben las pruebas automatizadas y luego se crea el producto; ayuda a diseñar productos a prueba de errores. B D D es similar, pero describe el comportamiento esperado. En A T D D, primero está el criterio de aceptación, luego la prueba, y luego el código justo. Y un spike es una investigación o experimento limitado en tiempo, útil para estimar, definir criterios de aceptación y entender el flujo del usuario."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "En TDD, lo primero que se hace es:",
+   "opciones": [
+    "Escribir el producto completo",
+    "Desplegar a producción",
+    "Escribir las pruebas automatizadas",
+    "Hacer la retrospectiva"
+   ],
+   "correcta": "c",
+   "explicacion": "Primero las pruebas, después el producto.",
+   "explicacion_voz": "Primero las pruebas, después el producto."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Volver a probar todas las funciones después de cada integración es:",
+   "opciones": [
+    "Un spike",
+    "Una prueba de humo",
+    "TDD",
+    "Una prueba de regresión"
+   ],
+   "correcta": "d",
+   "explicacion": "La regresión verifica que lo anterior siga funcionando.",
+   "explicacion_voz": "La regresión verifica que lo anterior siga funcionando."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Un spike es:",
+   "opciones": [
+    "Una investigación o experimento con time-box",
+    "Un tipo de reunión diaria",
+    "Un reporte de burndown",
+    "Un rol de Scrum"
+   ],
+   "correcta": "a",
+   "explicacion": "Sirve para aprender: estimar, criterios de aceptación o flujo del usuario.",
+   "explicacion_voz": "Sirve para aprender: estimar, definir criterios de aceptación o entender el flujo del usuario."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un equipo ágil tiene un historial de errores que reaparecen al integrar código, y no sabe cómo estimar una historia que usa una API desconocida. (a) ¿Qué prácticas de pruebas reducen los errores al integrar? (b) ¿Qué práctica ayuda a estimar la historia desconocida? (c) ¿Cuándo conviene una retrospectiva?",
+   "narracion_enunciado": "Un equipo ágil tiene un historial de errores que reaparecen al integrar código, y no sabe cómo estimar una historia que usa una A P I desconocida. Qué prácticas de pruebas reducen los errores al integrar. Qué práctica ayuda a estimar la historia desconocida. Y cuándo conviene una retrospectiva.",
+   "solucion": [
+    "**Integración continua** con pruebas automatizadas y de **regresión** tras cada integración",
+    "Pruebas a todos los niveles: **unitarias, humo y end to end**",
+    "Historia desconocida: un **spike** con time-box para aprender y estimar",
+    "Retrospectiva: tras completar una **entrega** o si el equipo está **estancado**",
+    "Acciones: **pocas**, con datos, sin buscar culpables"
+   ],
+   "narracion_solucion": [
+    "Para reducir los errores al integrar: integración continua con pruebas automatizadas y de regresión tras cada integración, y pruebas a todos los niveles: unitarias, de humo y end to end. Para la historia desconocida: un spike con time-box, para aprender y estimar. La retrospectiva conviene tras completar una entrega o cuando el equipo está estancado, con pocas acciones, basadas en datos y sin buscar culpables."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Retrospectiva**: tras una entrega, tras semanas o si hay estancamiento · pocas acciones · sin culpables",
+    "**Backlog** refinado just-in-time o con time-box",
+    "**CI** + pruebas: unitarias, humo, regresión, end to end",
+    "**TDD / BDD**: pruebas primero · **ATDD**: criterio → prueba → código",
+    "**Spike**: experimento con time-box para aprender"
+   ],
+   "narracion": [
+    "Para llevar al examen: la retrospectiva se hace tras una entrega, tras varias semanas o ante estancamiento, con pocas acciones y sin culpables. El backlog se refina justo a tiempo o con time-box. La integración continua se apoya en pruebas unitarias, de humo, de regresión y end to end. T D D y B D D escriben las pruebas primero, y A T D D va de criterio de aceptación a prueba y a código. Y un spike es un experimento con time-box para aprender."
+   ]
+  }
+ ]
+}

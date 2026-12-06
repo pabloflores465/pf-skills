@@ -1,0 +1,198 @@
+{
+ "curso": "Sistemas Inalámbricos",
+ "tema": "Propagación libre y pérdida en el espacio libre",
+ "aviso": "Basado en el programa del curso y en conocimiento general (sin diapositivas de clase)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Repaso privados · Sistemas Inalámbricos",
+   "titulo": "Propagación ==libre== y pérdida en el espacio libre",
+   "subtitulo": "Densidad de potencia · Friis · FSPL · presupuesto de enlace",
+   "narracion": [
+    "Repaso de sistemas inalámbricos. Tema siete: propagación libre y pérdida en el espacio libre. Este video se basa en el programa del curso, sin diapositivas de clase. Después, tres preguntas tipo examen y un caso aplicado."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Propagación de ondas en el espacio libre",
+   "items": [
+    "Una **antena isotrópica** irradia **igual en todas direcciones**: frente de onda **esférico**",
+    "La potencia se reparte sobre una **esfera de área 4πd²**",
+    "**Densidad de potencia: S = Pt·Gt / (4π d²)**",
+    "Al **duplicar la distancia**, la densidad baja **4 veces (−6 dB)**"
+   ],
+   "narracion": [
+    "Una antena isotrópica irradia igual en todas direcciones: el frente de onda es esférico. La potencia se reparte sobre una esfera de área cuatro pi d cuadrada. La densidad de potencia es S igual a Pt por Gt entre cuatro pi d cuadrada. Y al duplicar la distancia, la densidad baja cuatro veces, es decir, seis decibelios."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ecuación de Friis",
+   "formulas": [
+    {
+     "nombre": "Potencia recibida",
+     "expr": "Pr = Pt · Gt · Gr · ( λ / 4πd )²",
+     "nota": "Pt = potencia transmitida · Gt, Gr = ganancias de antena (lineales) · λ = c/f"
+    },
+    {
+     "nombre": "Pérdida en espacio libre (lineal)",
+     "expr": "Lfs = ( 4πd / λ )²",
+     "nota": "Pr = Pt·Gt·Gr / Lfs"
+    },
+    {
+     "nombre": "Dependencia",
+     "expr": "Pr ∝ 1/d² y Pr ∝ 1/f²",
+     "nota": "A mayor frecuencia, mayor pérdida (a igual ganancia de antena)"
+    }
+   ],
+   "narracion": [
+    "La ecuación de Friis: Pr igual a Pt por Gt por Gr por lambda entre cuatro pi d, al cuadrado. Pt es la potencia transmitida, Gt y Gr las ganancias de antena en lineal, y lambda es c entre f. La pérdida en espacio libre, en lineal, es cuatro pi d entre lambda, al cuadrado, y Pr es Pt Gt Gr entre esa pérdida. Pr es proporcional a uno entre d cuadrada y a uno entre f cuadrada: a mayor frecuencia, mayor pérdida."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "FSPL en decibelios",
+   "formulas": [
+    {
+     "nombre": "Fórmula práctica",
+     "expr": "FSPL(dB) = 20·log10(d km) + 20·log10(f MHz) + 32,44",
+     "nota": "d en kilómetros · f en megahertz"
+    },
+    {
+     "nombre": "Regla de los 6 dB",
+     "expr": "duplicar d (o f) → +6 dB de pérdida",
+     "nota": "Multiplicar por 10 → +20 dB"
+    },
+    {
+     "nombre": "Ejemplo",
+     "expr": "f = 2 400 MHz, d = 1 km → 0 + 67,6 + 32,44 ≈ 100 dB"
+    }
+   ],
+   "narracion": [
+    "La pérdida en espacio libre en decibelios es veinte log diez de d en kilómetros, más veinte log diez de f en megahertz, más treinta y dos coma cuarenta y cuatro. Regla de los seis decibelios: duplicar la distancia o la frecuencia suma seis decibelios de pérdida; multiplicar por diez suma veinte. Ejemplo: dos mil cuatrocientos megahertz a un kilómetro dan cero, más sesenta y siete coma seis, más treinta y dos coma cuarenta y cuatro: unos cien decibelios."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ejemplo: FSPL a 2,4 GHz según la distancia",
+   "columnas": [
+    "Distancia",
+    "20·log10(d km)",
+    "FSPL total"
+   ],
+   "filas": [
+    [
+     "**0,1 km**",
+     "−20 dB",
+     "**80 dB**"
+    ],
+    [
+     "**1 km**",
+     "0 dB",
+     "**100 dB**"
+    ],
+    [
+     "**2 km**",
+     "+6 dB",
+     "**106 dB**"
+    ],
+    [
+     "**10 km**",
+     "+20 dB",
+     "**120 dB**"
+    ]
+   ],
+   "nota": "Cada vez que se duplica la distancia, se suman 6 dB",
+   "narracion": [
+    "Ejemplo a dos coma cuatro gigahertz. A cero coma uno kilómetros, la pérdida es de ochenta decibelios. A un kilómetro, cien. A dos kilómetros, ciento seis. Y a diez kilómetros, ciento veinte. Cada vez que se duplica la distancia, se suman seis decibelios."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Presupuesto de enlace",
+   "formulas": [
+    {
+     "nombre": "Potencia recibida",
+     "expr": "Pr(dBm) = Pt + Gt + Gr − Lfs − otras pérdidas",
+     "nota": "Pt en dBm; ganancias en dBi; pérdidas en dB"
+    },
+    {
+     "nombre": "Margen del enlace",
+     "expr": "Margen = Pr − sensibilidad del receptor",
+     "nota": "Debe ser positivo; se añade margen para desvanecimientos"
+    },
+    {
+     "nombre": "Conversión",
+     "expr": "P(dBm) = 10·log10( P en mW )",
+     "nota": "1 mW = 0 dBm · 100 mW = 20 dBm · 1 W = 30 dBm"
+    }
+   ],
+   "narracion": [
+    "El presupuesto de enlace: Pr en dBm es Pt, más Gt, más Gr, menos la pérdida en espacio libre, menos otras pérdidas. El margen del enlace es Pr menos la sensibilidad del receptor; debe ser positivo, y se añade margen para desvanecimientos. Y la conversión es P en dBm igual a diez log diez de la potencia en milivatios: un milivatio son cero dBm, cien milivatios son veinte y un vatio son treinta."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Si se duplica la distancia en espacio libre, la pérdida (FSPL):",
+   "opciones": [
+    "Aumenta 3 dB",
+    "Aumenta 6 dB",
+    "Aumenta 12 dB",
+    "No cambia"
+   ],
+   "correcta": "b",
+   "explicacion": "FSPL ∝ 20·log10(d): duplicar d suma 6 dB.",
+   "explicacion_voz": "La pérdida es proporcional a veinte log diez de d: duplicar d suma seis decibelios."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "La ecuación de Friis relaciona Pr con:",
+   "opciones": [
+    "Solo la distancia",
+    "Pt, ganancias de antena, λ y d",
+    "Solo la frecuencia",
+    "La modulación"
+   ],
+   "correcta": "b",
+   "explicacion": "Pr = Pt·Gt·Gr·(λ/4πd)².",
+   "explicacion_voz": "Pr es Pt por Gt por Gr por lambda entre cuatro pi d, al cuadrado."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Una potencia de 1 W equivale a:",
+   "opciones": [
+    "0 dBm",
+    "10 dBm",
+    "20 dBm",
+    "30 dBm"
+   ],
+   "correcta": "d",
+   "explicacion": "1 W = 1 000 mW → 10·log10(1000) = 30 dBm.",
+   "explicacion_voz": "Un vatio son mil milivatios: diez log diez de mil, treinta dBm."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Un radioenlace a 900 MHz y 10 km usa Pt = 30 dBm, Gt = 12 dBi, Gr = 3 dBi y sensibilidad de −90 dBm. (1) Calcule FSPL. (2) Pr. (3) Margen del enlace. (4) ¿Cuánto cambia la FSPL si la distancia sube a 20 km? ==Resuelva.==",
+   "narracion_enunciado": "Caso aplicado. Un radioenlace a novecientos megahertz y diez kilómetros usa Pt de treinta dBm, Gt de doce dBi, Gr de tres dBi y sensibilidad de menos noventa dBm. Uno: calcula la F S P L. Dos: Pr. Tres: margen del enlace. Cuatro: cuánto cambia la F S P L si la distancia sube a veinte kilómetros. Resuelve.",
+   "solucion": [
+    "(1) **FSPL = 20·log10(10) + 20·log10(900) + 32,44 = 20 + 59,08 + 32,44 ≈ 111,5 dB**",
+    "(2) **Pr = 30 + 12 + 3 − 111,5 = −66,5 dBm**",
+    "(3) **Margen = −66,5 − (−90) = 23,5 dB** (positivo: el enlace cierra)",
+    "(4) **+6 dB** → FSPL ≈ **117,5 dB** (el margen baja a 17,5 dB)"
+   ],
+   "narracion_solucion": "Propuesta. Uno: veinte log diez de diez es veinte; veinte log diez de novecientos es cincuenta y nueve coma cero ocho; más treinta y dos coma cuarenta y cuatro: unos ciento once coma cinco decibelios. Dos: treinta más doce más tres, menos ciento once coma cinco: menos sesenta y seis coma cinco dBm. Tres: menos sesenta y seis coma cinco menos menos noventa: veintitrés coma cinco decibelios, positivo: el enlace cierra. Y cuatro: suma seis decibelios, unos ciento diecisiete coma cinco, y el margen baja a diecisiete coma cinco."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Friis:** Pr = Pt·Gt·Gr·(λ/4πd)²",
+    "**FSPL(dB) = 20log10(d km) + 20log10(f MHz) + 32,44**",
+    "**Duplicar d o f → +6 dB**; ×10 → +20 dB",
+    "**Pr(dBm) = Pt + Gt + Gr − pérdidas**; margen = Pr − sensibilidad"
+   ],
+   "narracion": [
+    "Para llevar al examen. Friis: Pr es Pt Gt Gr por lambda entre cuatro pi d al cuadrado. La F S P L es veinte log diez de d en kilómetros más veinte log diez de f en megahertz más treinta y dos coma cuarenta y cuatro. Duplicar la distancia o la frecuencia suma seis decibelios. Y en el presupuesto de enlace, Pr es Pt más Gt más Gr menos pérdidas, con margen igual a Pr menos la sensibilidad."
+   ]
+  }
+ ]
+}

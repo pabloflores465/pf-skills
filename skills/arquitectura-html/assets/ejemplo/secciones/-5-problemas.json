@@ -1,0 +1,34 @@
+{
+ "orden": -5,
+ "id": "problemas",
+ "nav": "Problemas",
+ "titulo": "Problemas",
+ "lead": "Cinco cosas impiden hoy cambiar un precio sin detener la operación.",
+ "bloques": [
+  {
+   "tipo": "puntos",
+   "items": [
+    {
+     "titulo": "Todo está en una sola aplicación",
+     "md": "Pedidos, inventario, facturación y cobros se publican juntos. Para tocar uno hay que **publicar los cuatro**."
+    },
+    {
+     "titulo": "Cambiar un precio para la bodega",
+     "md": "Cada cambio de precio exige publicar la aplicación completa y **detener el despacho** mientras tanto."
+    },
+    {
+     "titulo": "Los módulos comparten tablas",
+     "md": "Todos leen y escriben las mismas tablas; el stock lo modifican **pedidos e inventario a la vez**. Separar un módulo sin cuidado rompe a otro."
+    },
+    {
+     "titulo": "Hay reglas que solo están en el código",
+     "md": "Descuentos por volumen, extra para mayoristas, tope de 10 % y redondeo a Q0.05 no están documentados. Si se reescriben sin descubrirlas, **los precios cambian sin que nadie lo note**."
+    },
+    {
+     "titulo": "Poco tiempo y sin poder parar",
+     "md": "Hay 6 meses y las ventas no se pueden suspender: **no se puede apagar el sistema para reescribirlo** de una vez."
+    }
+   ]
+  }
+ ]
+}

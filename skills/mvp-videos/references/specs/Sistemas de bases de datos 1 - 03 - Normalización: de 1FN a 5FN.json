@@ -1,0 +1,154 @@
+{
+  "curso": "Sistemas de Bases de Datos 1",
+  "tema": "Normalización: de 1FN a 5FN",
+  "aviso": null,
+  "escenas": [
+    {
+      "tipo": "title",
+      "kicker": "Repaso privados · Sistemas de Bases de Datos 1",
+      "titulo": "==Normalización==: de la primera a la quinta forma normal",
+      "subtitulo": "Del ejercicio de clase a un diseño sin anomalías · 3 preguntas y un caso aplicado",
+      "narracion": ["Repaso de bases de datos uno. Tema: normalización, de la primera a la quinta forma normal. Partiremos del ejercicio de clase, después tres preguntas tipo examen y un caso aplicado."]
+    },
+    {
+      "tipo": "bullets",
+      "kicker": "¿Para qué normalizar?",
+      "items": [
+        "Evitar la **redundancia** de datos",
+        "Mantener la **consistencia** de la información",
+        "Evitar **anomalías** al insertar, actualizar y borrar"
+      ],
+      "pie": "Cada forma normal incluye todas las reglas de la anterior.",
+      "narracion": [
+        "Normalizar sirve para evitar la redundancia de datos y mantener la consistencia, es decir, que un mismo dato no aparezca distinto en varios lugares.",
+        "También evita las anomalías al insertar, actualizar y borrar. Y recuerda: cada forma normal exige cumplir todas las anteriores."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Las formas normales",
+      "columnas": ["Forma", "Regla clave"],
+      "filas": [
+        ["Primera (1FN)", "Valores atómicos; llave primaria única y no nula"],
+        ["Segunda (2FN)", "1FN y sin dependencias parciales de la llave"],
+        ["Tercera (3FN)", "2FN y sin dependencias transitivas"],
+        ["Boyce-Codd (BCNF)", "Todo determinante es llave candidata: quien determina manda"],
+        ["Cuarta (4FN)", "Sin dependencias multivaluadas: no mezclar listas independientes"],
+        ["Quinta (5FN)", "Sin dependencias de unión complejas (casos muy avanzados)"]
+      ],
+      "revelar_filas": true,
+      "narracion": [
+        "Estas son las formas normales. La primera pide valores atómicos y una llave primaria única y no nula. La segunda, además, no permite dependencias parciales de la llave. La tercera elimina las dependencias transitivas.",
+        "La forma normal de Boyce Codd dice: quien determina manda, es decir, todo determinante debe ser llave candidata. La cuarta elimina las dependencias multivaluadas, y la quinta trata dependencias de unión complejas, solo en casos muy específicos."
+      ]
+    },
+    {
+      "tipo": "table",
+      "kicker": "Ejercicio de clase: tabla sin normalizar",
+      "columnas": ["IdAlumno", "Nombre", "Carrera", "Materias", "Teléfonos"],
+      "filas": [
+        ["101", "Ana Pérez", "Ingeniería", "Matemáticas, Física", "555-1234, 555-5678"],
+        ["102", "Luis Gómez", "Arquitectura", "Dibujo, Historia, Matemáticas", "555-8765"],
+        ["103", "María López", "Ingeniería", "Física", "555-1111, 555-2222"]
+      ],
+      "resaltar": [
+        {"segmento": 1, "offset": 0.6, "celdas": [[0, 3], [1, 3], [2, 3], [0, 4], [1, 4], [2, 4]]}
+      ],
+      "nota": "**Materias** y **Teléfonos** guardan varios valores en una celda: viola la 1FN.",
+      "narracion": [
+        "Este es el ejercicio de clase. Una tabla de alumnos con identificador, nombre, carrera, materias y teléfonos.",
+        "Fíjate en las columnas de materias y teléfonos: guardan varios valores dentro de una misma celda. Eso viola la primera forma normal, porque los valores deben ser atómicos."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Segunda y tercera forma normal",
+      "a": {"tag": "2FN · dependencia parcial", "titulo": "Depende de **parte** de una llave compuesta", "texto": "DetallePedido(id_pedido, id_producto, nombre_producto): el nombre depende solo de id_producto → pasarlo a Producto."},
+      "b": {"tag": "3FN · dependencia transitiva", "color": "verde", "titulo": "Depende de **otro campo que no es llave**", "texto": "Empleado(id, nombre, id_depto, nombre_depto): id → id_depto → nombre_depto → pasarlo a Departamento."},
+      "pie": "1FN → 2FN → 3FN: cada paso exige el anterior.",
+      "narracion": [
+        "En la segunda forma normal no puede haber dependencias parciales. Por ejemplo, en el detalle de un pedido con llave compuesta de pedido y producto, el nombre del producto depende solo del producto. Se mueve a la tabla producto.",
+        "En la tercera forma normal no puede haber dependencias transitivas. En empleado, el nombre del departamento depende del identificador del departamento, que no es llave. Se mueve a la tabla departamento."
+      ]
+    },
+    {
+      "tipo": "flow",
+      "kicker": "Resultado del ejercicio: tablas separadas",
+      "nodos": [
+        {"titulo": "Carrera", "texto": "IdCarrera, Nombre"},
+        {"titulo": "Alumno", "texto": "IdAlumno, Nombre, IdCarrera*"},
+        {"titulo": "AlumnoMateria", "texto": "IdAlumno*, Materia"},
+        {"titulo": "TelefonoAlumno", "texto": "IdAlumno*, Teléfono"}
+      ],
+      "pie": "Una fila por materia y una fila por teléfono: valores atómicos y sin redundancia.",
+      "narracion": [
+        "Aplicando todo al ejercicio, la carrera sale a su propia tabla, y alumno queda con su identificador, su nombre y una llave foránea hacia carrera.",
+        "Las materias van a una tabla alumno materia, con una fila por cada materia. Y los teléfonos van a una tabla teléfono alumno, con una fila por cada teléfono. Ahora los valores son atómicos y no hay redundancia."
+      ]
+    },
+    {
+      "tipo": "two_cards",
+      "kicker": "Boyce-Codd y cuarta forma normal",
+      "a": {"tag": "BCNF", "titulo": "Quien determina, manda", "texto": "Si un campo determina a otro, debe ser llave candidata. Cualquier determinante que no lo sea rompe la forma normal."},
+      "b": {"tag": "4FN", "color": "verde", "titulo": "No mezclar listas independientes", "texto": "Materias y teléfonos de un alumno no se relacionan entre sí: van en tablas distintas."},
+      "narracion": [
+        "En Boyce Codd, quien determina manda: si un campo determina a otro, ese campo debe ser llave candidata.",
+        "La cuarta forma normal evita mezclar listas independientes. Las materias de un alumno y sus teléfonos no tienen relación entre sí, así que van en tablas separadas."
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En DetallePedido(id_pedido, id_producto, cantidad, nombre_producto) la llave es (id_pedido, id_producto) y nombre_producto depende solo de id_producto. ¿Qué viola?",
+      "pregunta_voz": "En la tabla detalle pedido, la llave es identificador de pedido más identificador de producto, y el nombre del producto depende solo del identificador de producto. ¿Qué forma normal viola?",
+      "opciones": ["La 1FN: los valores no son atómicos", "La 3FN: dependencia transitiva", "Únicamente la BCNF", "La 2FN: dependencia parcial de la llave"],
+      "opciones_voz": "a: la primera forma normal, porque los valores no son atómicos. b: la tercera forma normal, por dependencia transitiva. c: únicamente la forma normal de Boyce Codd. d: la segunda forma normal, por dependencia parcial de la llave.",
+      "correcta": "d",
+      "explicacion": "Depende de parte de la llave compuesta: dependencia parcial → 2FN.",
+      "explicacion_voz": "Un campo que depende solo de una parte de la llave compuesta es una dependencia parcial, y viola la segunda forma normal. La solución es mover el nombre a la tabla producto."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En Empleado(id_empleado, nombre, id_depto, nombre_depto), con llave id_empleado, ¿cuál es el problema?",
+      "pregunta_voz": "En la tabla empleado, con llave identificador de empleado, están el nombre, el identificador del departamento y el nombre del departamento. ¿Cuál es el problema?",
+      "opciones": ["Viola 1FN: hay campos repetidos", "Viola 3FN: nombre_depto depende de id_depto, que no es llave", "Viola 2FN: la llave es compuesta", "Está en 3FN: no tiene problemas"],
+      "opciones_voz": "a: viola la primera forma normal, porque hay campos repetidos. b: viola la tercera forma normal, porque el nombre del departamento depende del identificador del departamento, que no es llave. c: viola la segunda forma normal, porque la llave es compuesta. d: está en tercera forma normal y no tiene problemas.",
+      "correcta": "b",
+      "explicacion": "id_empleado → id_depto → nombre_depto: dependencia transitiva → 3FN.",
+      "explicacion_voz": "El nombre del departamento depende del identificador del departamento, que no es llave. Es una dependencia transitiva y viola la tercera forma normal. La llave es simple, así que no hay dependencia parcial."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una tabla guarda las materias de cada alumno como \"Matemáticas, Física\" en una sola celda. ¿Qué forma normal viola y cómo se arregla?",
+      "pregunta_voz": "Una tabla guarda las materias de cada alumno, por ejemplo matemáticas y física, en una sola celda. ¿Qué forma normal viola y cómo se arregla?",
+      "opciones": ["Viola la 3FN; se separa el departamento", "Viola la 2FN; se agrega otra llave primaria", "Viola la 1FN; una fila por materia, en una tabla aparte", "Viola la 5FN; se unen las tablas"],
+      "opciones_voz": "a: viola la tercera forma normal, y se separa el departamento. b: viola la segunda forma normal, y se agrega otra llave primaria. c: viola la primera forma normal, y se usa una fila por materia en una tabla aparte. d: viola la quinta forma normal, y se unen las tablas.",
+      "correcta": "c",
+      "explicacion": "Varios valores en una celda no son atómicos: 1FN. Una fila por materia.",
+      "explicacion_voz": "Guardar varios valores en una celda rompe la atomicidad, o sea la primera forma normal. Se arregla con una tabla aparte que tenga una fila por cada materia."
+    },
+    {
+      "tipo": "case",
+      "enunciado": "Una academia de idiomas lleva una sola hoja con IdAlumno, Nombre, Teléfonos y Cursos (varios por celda) y el NombreProfesor de cada curso. ==Normalícela hasta 3FN y explique qué aporta la 4FN.==",
+      "narracion_enunciado": "Caso aplicado. Una academia de idiomas lleva una sola hoja con el identificador del alumno, su nombre, sus teléfonos y sus cursos, varios por celda, además del nombre del profesor de cada curso. Normalízala hasta tercera forma normal y explica qué aporta la cuarta.",
+      "solucion": [
+        "**1FN:** teléfonos y cursos con un valor por fila, en tablas aparte",
+        "**Alumno**(IdAlumno, Nombre) y **TelefonoAlumno**(IdAlumno*, Teléfono)",
+        "**Inscripcion**(IdAlumno*, IdCurso*) · **Curso**(IdCurso, Nombre, IdProfesor*)",
+        "**3FN:** el nombre del profesor sale a **Profesor**(IdProfesor, Nombre)",
+        "**4FN:** teléfonos y cursos son listas independientes: nunca en la misma tabla"
+      ],
+      "narracion_solucion": "Propuesta. Primera forma normal: teléfonos y cursos van con un valor por fila, en tablas aparte. Queda alumno con identificador y nombre, y teléfono alumno con una llave foránea. Los cursos se relacionan mediante inscripción, con llave compuesta de alumno y curso, y curso lleva una llave foránea hacia profesor. Tercera forma normal: el nombre del profesor depende del profesor, no del curso, así que va a su propia tabla. Y la cuarta forma normal aporta que teléfonos y cursos son listas independientes y nunca deben mezclarse en una misma tabla."
+    },
+    {
+      "tipo": "summary",
+      "items": [
+        "**1FN:** valores atómicos · PK única y no nula",
+        "**2FN:** sin dependencias **parciales** de la llave compuesta",
+        "**3FN:** sin dependencias **transitivas** · **BCNF:** quien determina manda",
+        "**4FN:** no mezclar listas independientes · 5FN: uniones avanzadas",
+        "Normalizar = menos redundancia y sin anomalías"
+      ],
+      "narracion": ["Para llevar al examen: primera forma normal, valores atómicos. Segunda, sin dependencias parciales. Tercera, sin dependencias transitivas, y en Boyce Codd, quien determina manda. Cuarta, no mezclar listas independientes. Normalizar reduce la redundancia y evita anomalías. ¡Éxito en tu privado!"]
+    }
+  ]
+}
