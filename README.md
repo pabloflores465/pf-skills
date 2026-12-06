@@ -9,13 +9,15 @@ or in none.
 
 ## Available skills
 
-| Skill | What it does | Public |
-|---|---|---|
-| `better-diffs` | Project summary, per-file review, `git apply`-compatible unified diff and a searchable HTML artifact. Runs only when a diff is requested. | yes |
-| `unslop` | Cuts AI tells from prose. Manual invocation only. | yes |
+| Skill | What it does |
+|---|---|
+| `better-diffs` | Project summary, per-file review, `git apply`-compatible unified diff and a searchable HTML artifact. Runs only when a diff is requested. |
+| `unslop` | Cuts AI tells from prose. Manual invocation only. |
+| `mvp-videos` | Builds a working MVP from an idea or a written case, starting with an animated HTML walkthrough and then parallel implementation. |
+| `implementacion-completa` | Extended version of `mvp-videos`: contract first, formal business case, then the complete system with tests, security, observability and deployment. |
+| `arquitectura-html` | Turns a problem or case into an interactive architecture HTML with layers, phases, data models, flows, security and SLA/OLA agreements. |
 
-Private skills stay out of this repository through `.gitignore` and a local
-manifest.
+`targets.json` decides which harness sees each one. Nothing is copied.
 
 ## How the linking works
 
@@ -72,8 +74,8 @@ it reports it and leaves it alone, so a harness's own copy is never destroyed.
 2. Add `<name>` to the harnesses that should see it.
 3. Run `python3 link.py`.
 
-For a skill that must stay private, put its directory and its manifest entry in
-`targets.local.json`, never in `targets.json`.
+For a skill that must stay private, put its directory in `.gitignore` and its
+manifest entry in `targets.local.json`, never in `targets.json`.
 
 ## Remove a skill from one harness
 
