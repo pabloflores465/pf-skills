@@ -79,7 +79,7 @@ Always pass **absolute** paths to the agents.
 | `SK/assets/simulator/` | Real-time IoT simulator and mocks, ready to copy (see below) | Simulator agent |
 | `SK/references/summaries/<course>.md` | Per video: concepts, rules and artifacts | The agents, according to their area |
 | `SK/references/courses/<course>.md` | **Literal** content of each video | Only for a detail: `grep -n -i "<concept>" SK/references/courses/*.md` |
-| `SK/references/courses/INDEX.md` | Courses → videos (`NN - Tema`) | For traceability |
+| `SK/references/courses/INDEX.md` | Courses → videos (`NN - Topic`) | For traceability |
 | `SK/references/content-format.md` | HTML format (blocks, expected sections and quality rules) | HTML agents |
 | `SK/assets/plano/example-vitalnet.json` | **Complete** HTML example for any case (hospitals): imitate its **level of detail**, never its domain, names, devices or figures | HTML agents |
 | `SK/assets/simulator/README.md` | How to adapt or create devices, models (including a custom formula or states) and mocks | Simulator agent |

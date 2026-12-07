@@ -88,7 +88,7 @@ def estatico(out: Path):
 
     for n in ("start.sh", "start.ps1", "start.cmd"):
         fila("OK" if (out / n).exists() else "FAIL", n, "" if (out / n).exists() else
-             "missing: copy the template (start.sh from MV/assets/plantillas; start.ps1 and start.cmd from SK/assets/plantillas)")
+             "missing: copy the template (start.sh from MV/assets/templates; start.ps1 and start.cmd from SK/assets/templates)")
     ps1 = out / "start.ps1"
     if ps1.exists():
         b = ps1.read_bytes()
