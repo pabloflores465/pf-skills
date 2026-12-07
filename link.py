@@ -44,7 +44,7 @@ def link(skill: str, dest_dir: Path, dry_run: bool) -> str:
     src = SKILLS / skill
     dst = dest_dir / skill
     if not (src / "SKILL.md").is_file():
-        return f"falta {skill}/SKILL.md (se omite)"
+        return f"missing {skill}/SKILL.md (skipped)"
     if dst.is_symlink():
         current = Path(os.path.realpath(dst))
         if current == src.resolve():
@@ -52,9 +52,9 @@ def link(skill: str, dest_dir: Path, dry_run: bool) -> str:
         if not dry_run:
             dst.unlink()
             dst.symlink_to(src, target_is_directory=True)
-        return f"~ {skill} (reapuntado)"
+        return f"~ {skill} (relinked)"
     if dst.exists():
-        return f"! {skill}: existe un directorio real, revisalo a mano"
+        return f"! {skill}: a real directory is already there, fix it by hand"
     if not dry_run:
         dst.symlink_to(src, target_is_directory=True)
     return f"+ {skill} -> {src}"
@@ -81,21 +81,21 @@ def prune(harness_dir: Path, keep: set, dry_run: bool) -> list:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Enlaza pf-skills en cada harness.")
-    parser.add_argument("--dry-run", action="store_true", help="muestra lo que haria sin tocar nada")
-    parser.add_argument("--prune", action="store_true", help="quita enlaces a skills que ya no estan en el manifiesto")
+    parser = argparse.ArgumentParser(description="Link pf-skills into every harness.")
+    parser.add_argument("--dry-run", action="store_true", help="show what would change without touching anything")
+    parser.add_argument("--prune", action="store_true", help="remove links to skills no longer in the manifest")
     args = parser.parse_args()
 
     harnesses = merged()
     if not harnesses:
-        print("No hay harnesses configurados.", file=sys.stderr)
+        print("No harnesses configured.", file=sys.stderr)
         return 1
 
     print(f"Repo: {ROOT}")
     for name, config in harnesses.items():
         subdir = config.get("dir")
         if not subdir:
-            print(f"\n[{name}] sin dir configurado, se omite")
+            print(f"\n[{name}] no dir configured, skipped")
             continue
         dest_dir = Path(os.path.expanduser(subdir))
         print(f"\n[{name}] {dest_dir}")
@@ -106,7 +106,7 @@ def main() -> int:
         if args.prune:
             removed = prune(dest_dir, set(config["skills"]), args.dry_run)
             for name_removed in removed:
-                print(f"  - {name_removed} (purgado)")
+                print(f"  - {name_removed} (pruned)")
     return 0
 
 

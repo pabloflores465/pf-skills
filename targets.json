@@ -2,15 +2,24 @@
   "harnesses": {
     "claude": {
       "dir": "~/.claude/skills",
-      "skills": ["mvp-videos", "implementacion-completa", "arquitectura-html"]
+      "skills": [
+        "mvp-videos",
+        "complete-implementation",
+        "architecture-html"
+      ]
     },
     "codex": {
       "dir": "~/.codex/skills",
-      "skills": ["better-diffs"]
+      "skills": [
+        "better-diffs"
+      ]
     },
     "opencode": {
       "dir": "~/.config/opencode/skills",
-      "skills": ["better-diffs", "unslop"]
+      "skills": [
+        "better-diffs",
+        "unslop"
+      ]
     }
   }
 }

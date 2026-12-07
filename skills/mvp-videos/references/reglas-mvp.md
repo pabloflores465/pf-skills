@@ -1,305 +1,305 @@
-# Reglas para el MVP: las 28 aplicaciones, una por curso
+# Rules for the MVP: the 28 applications, one per course
 
-Extraído de la sección «Aplicación al MVP» de cada `resumenes/<curso>.md`. Para ver el detalle
-de un video, ve a `resumenes/<curso>.md`. Para el contenido literal (tablas, fórmulas y
-código), ve a `cursos/<curso>.md`.
+Extracted from the “Aplicación al MVP” section of each `resumenes/<curso>.md`. To see a video's detail,
+go to `resumenes/<curso>.md`. For the literal content (tables, formulas and
+code), go to `cursos/<curso>.md`.
 
-## Administración de empresas de tecnología
-1. Definir un SLA medible: disponibilidad objetivo, ventana de mantenimiento declarada, tiempos por prioridad (P1 2 h, P2 8 h, P3 48 h) y tiempo de respuesta ≤ 2 s con usuarios concurrentes máximos.
-2. Especificar utility y warranty de cada funcionalidad principal; no lanzar sin cubrir disponibilidad, capacidad, continuidad y seguridad.
-3. Pasar todo cambio por solicitud → impacto → aprobación → riesgos → aplicar, y registrarlo en una base de datos de cambios y configuraciones.
-4. Probar y validar cada release antes de liberarla, y monitorear incidentes en operación.
-5. Documentar PBA y perfiles de usuario y dimensionar la capacidad para la carga pico por hora.
-6. Llevar un registro de riesgos con exposición = probabilidad × impacto y revisiones periódicas.
-7. Mantener un catálogo de servicios único y simple (KISS) con vista de negocio separada de la técnica.
-8. Justificar el MVP con un business case: costos de capital vs operativos, beneficio neto y razón B/C > 1.
-9. Recoger retroalimentación (encuestas) e incorporarla al plan de mejora continua.
+## Technology Business Administration
+1. Define a measurable SLA: target availability, declared maintenance window, times by priority (P1 2 h, P2 8 h, P3 48 h) and response time ≤ 2 s with maximum concurrent users.
+2. Specify utility and warranty for each main feature; do not launch without covering availability, capacity, continuity and security.
+3. Pass every change through request → impact → approval → risks → apply, and record it in a change and configuration database.
+4. Test and validate each release before shipping it, and monitor incidents in operation.
+5. Document the PBA and user profiles and size capacity for the peak hourly load.
+6. Keep a risk register with exposure = probability × impact and periodic reviews.
+7. Maintain a single, simple service catalog (KISS) with a business view separate from the technical one.
+8. Justify the MVP with a business case: capital vs operating costs, net benefit and B/C ratio > 1.
+9. Collect feedback (surveys) and incorporate it into the continuous improvement plan.
 
-## Análisis y Administración de Riesgos
-1. Aplicar control de acceso por rol y mostrar solo los datos necesarios (confidencialidad).
-2. Registrar en bitácora de auditoría toda modificación de datos críticos y proteger la integridad con hashes o firmas.
-3. Fijar un objetivo de disponibilidad (ej. 99.9 % ≈ 8.76 h/año) y respaldarlo con backups verificados y plan de recuperación.
-4. Separar funciones en operaciones críticas: quien inicia no puede aprobar.
-5. Revocar de inmediato todos los accesos y sesiones de un usuario dado de baja.
-6. Si se procesan tarjetas, enmascarar todo excepto los últimos 4 dígitos y cifrar en reposo y en tránsito (PCI DSS); si hay usuarios europeos, cumplir GDPR.
-7. Mantener un registro de riesgos (activo, amenaza, vulnerabilidad, protección) priorizado por severidad, frecuencia y probabilidad.
-8. Justificar cada control con ALE antes − ALE después − costo > 0 y asignar una respuesta (reducir, asignar, evitar, aceptar).
-9. Exigir SLA con métricas y penalización a los proveedores de hosting.
+## Risk Analysis and Management
+1. Apply role-based access control and show only the necessary data (confidentiality).
+2. Record every modification of critical data in an audit log and protect integrity with hashes or signatures.
+3. Set an availability target (e.g. 99.9 % ≈ 8.76 h/year) and back it with verified backups and a recovery plan.
+4. Separate duties in critical operations: whoever initiates cannot approve.
+5. Immediately revoke all access and sessions of a deactivated user.
+6. If cards are processed, mask everything except the last 4 digits and encrypt at rest and in transit (PCI DSS); if there are European users, comply with GDPR.
+7. Keep a risk register (asset, threat, vulnerability, protection) prioritized by severity, frequency and probability.
+8. Justify each control with before ALE − after ALE − cost > 0 and assign a response (reduce, transfer, avoid, accept).
+9. Require SLAs with metrics and penalties from hosting providers.
 
-## Análisis, Diseño y Fabricación de sistemas
-1. Documentar cada requerimiento con interesado, descripción, categoría, prioridad MoSCoW y criterios de aceptación verificables; construir primero los Must.
-2. Escribir los no funcionales con métricas (ej. respuesta < 2 s con N usuarios concurrentes) y no guardar números de tarjeta.
-3. Separar capas presentación / negocio / datos (MVC: la vista no toca datos) y envolver APIs de terceros con Adaptador.
-4. Modelar las entidades con multiplicidad, composición o agregación explícitas y una máquina de estados con solo las transiciones válidas.
-5. Pipeline con pruebas unitarias test-first, smoke por build, regresión automatizada e integración; bloquear el despliegue si fallan.
-6. Pruebas de seguridad por rol: cada rol ve solo sus menús, cada usuario solo sus datos, sin acceso sin autenticar; cifrado en BD y en tránsito; probar SQL injection y XSS.
-7. Trabajar en sprints fijos con Definition of Done (probada y aprobada por el PO) y retrospective al cierre.
-8. Mantener una matriz de riesgos (P × S) con estrategia y contingencia; respaldos diarios de la BD.
-9. Estimar con Planning Poker/tallas, registrar supuestos y calcular la velocidad.
-10. Registrar la deuda técnica, priorizarla con valor/esfuerzo y pagarla con refactorización.
+## Systems Analysis, Design and Manufacturing
+1. Document each requirement with stakeholder, description, category, MoSCoW priority and verifiable acceptance criteria; build the Musts first.
+2. Write non-functional requirements with metrics (e.g. response < 2 s with N concurrent users) and do not store card numbers.
+3. Separate presentation / business / data layers (MVC: the view does not touch data) and wrap third-party APIs with an Adapter.
+4. Model entities with explicit multiplicity, composition or aggregation and a state machine with only valid transitions.
+5. Pipeline with test-first unit tests, per-build smoke, automated regression and integration; block deployment if they fail.
+6. Security tests by role: each role sees only its menus, each user only their data, no unauthenticated access; encryption in the DB and in transit; test SQL injection and XSS.
+7. Work in fixed sprints with a Definition of Done (tested and approved by the PO) and a retrospective at close.
+8. Keep a risk matrix (P × S) with strategy and contingency; daily DB backups.
+9. Estimate with Planning Poker/sizes, record assumptions and calculate velocity.
+10. Record technical debt, prioritize it by value/effort and pay it down with refactoring.
 
-## Arquitectura de sistemas comportamiento y optimización
-1. Escribir menos de 10 controladores arquitectónicos como escenarios de calidad de 6 partes con medida numérica, y validarlos con una matriz escenario → módulo → estado.
-2. Mantener el nivel de arquitectura acorde al MVP (sin sobrediseño): monolito en capas presentación/negocio/datos, y microservicios solo si hay despliegue independiente justificado.
-3. API REST sin estado como contrato único: recursos en plural, POST→201, GET/PUT/DELETE, códigos 400/403/404/500 correctos, sesión en token del cliente.
-4. Aplicar el checklist de seguridad: consultas parametrizadas (SQLi), escape de salida (XSS), autorización por recurso (referencias directas), protección CSRF, sesión protegida y configuración mantenida.
-5. Pipeline CI/CD con GitHub/Jenkins o equivalente: cada commit compila y ejecuta pruebas; merge bloqueado si fallan revisión, unit tests o SonarQube; ambientes dev, UAT y producción.
-6. Empaquetar en Docker una imagen única promovida entre ambientes.
-7. Tareas lentas (correos, reportes) en cola de trabajos asíncrona; resultados costosos en caché; estáticos en CDN.
-8. Suite de pruebas unitarias, humo, funcionales, regresión (revisada cada sprint) e integración; prueba de estrés con JMeter y medición con PageSpeed Insights.
-9. Integraciones externas: eventos + API con colas y reintentos para tiempo real; ETL con validación de datos para lotes; documentar las API.
-10. Registrar un RCA de 5 pasos por incidente en producción.
+## Systems Architecture: Behavior and Optimization
+1. Write fewer than 10 architectural drivers as six-part quality scenarios with a numeric measure, and validate them with a scenario → module → state matrix.
+2. Keep the architecture level appropriate to the MVP (no overdesign): a monolith with presentation/business/data layers, and microservices only if there is justified independent deployment.
+3. Stateless REST API as a single contract: plural resources, POST→201, GET/PUT/DELETE, correct 400/403/404/500 codes, session in a client token.
+4. Apply the security checklist: parameterized queries (SQLi), output escaping (XSS), per-resource authorization (direct references), CSRF protection, protected session and maintained configuration.
+5. CI/CD pipeline with GitHub/Jenkins or equivalent: every commit builds and runs tests; merge blocked if review, unit tests or SonarQube fail; dev, UAT and production environments.
+6. Package a single Docker image promoted between environments.
+7. Slow tasks (emails, reports) in an asynchronous job queue; expensive results in cache; statics on a CDN.
+8. Suite of unit, smoke, functional, regression (reviewed each sprint) and integration tests; stress test with JMeter and measurement with PageSpeed Insights.
+9. External integrations: events + API with queues and retries for real time; ETL with data validation for batches; document the APIs.
+10. Record a 5-step RCA for each production incident.
 
-## Circuitos eléctricos 1
-- El curso no aplica a un producto de software genérico: trata análisis de circuitos eléctricos (Kirchhoff, transitorios, fasores, potencia, resonancia, cuadripolos, dB), sin contenido sobre arquitectura, datos, seguridad ni procesos de software. Además, todo el curso proviene del programa y de conocimiento general, no de diapositivas de clase.
-- Solo si el MVP es una herramienta de cálculo o simulación eléctrica, en orden de prioridad:
-  1. Validar cada resultado con invariantes físicos como pruebas automáticas: balance de potencia, KCL/KVL y S² = P² + Q².
-  2. Usar los casos resueltos del curso como casos de prueba con valores esperados (p. ej. I₁ = 2.73 A, τ = 1 s → 7.59 V, Z = 36.06∠33.69° Ω, P_max = 9 W).
-  3. Manejar números complejos con salida en forma rectangular y polar.
-  4. Clasificar respuestas RLC comparando α con ω₀ y declarar el estado estable a 5τ.
-  5. Aplicar las fórmulas de dB correctas (10·log potencia, 20·log voltaje; dBm referido a 1 mW).
+## Electrical Circuits 1
+- The course does not apply to a generic software product: it covers electrical circuit analysis (Kirchhoff, transients, phasors, power, resonance, two-port networks, dB), with no content on architecture, data, security or software processes. Also, the whole course comes from the program and general knowledge, not from class slides.
+- Only if the MVP is an electrical calculation or simulation tool, in priority order:
+  1. Validate each result with physical invariants as automated tests: power balance, KCL/KVL and S² = P² + Q².
+  2. Use the course's solved cases as test cases with expected values (e.g. I₁ = 2.73 A, τ = 1 s → 7.59 V, Z = 36.06∠33.69° Ω, P_max = 9 W).
+  3. Handle complex numbers with output in rectangular and polar form.
+  4. Classify RLC responses by comparing α with ω₀ and declare steady state at 5τ.
+  5. Apply the correct dB formulas (10·log power, 20·log voltage; dBm referenced to 1 mW).
 
-## Circuitos Eléctricos 2
-- El curso no aplica a un producto de software genérico: trata trifásica, transitorios, Laplace, estabilidad, filtros, cuadripolos, op-amps y Fourier, sin contenido de arquitectura, datos, seguridad ni procesos de software. La única parte transferible es la lógica booleana del video 01.
-- En orden de prioridad:
-  1. (Cualquier MVP) Para reglas de negocio con varias condiciones booleanas, escribir la tabla de verdad, simplificarla (SOP/Karnaugh) y cubrir todas las combinaciones con una prueba parametrizada.
-  2. (Cualquier MVP) Excluir y probar las combinaciones de entrada prohibidas o inválidas.
-  3. (Solo MVP de cálculo eléctrico) Usar los casos resueltos como pruebas con valores esperados (p. ej. 120 V → 208 V, Q_C ≈ 42.1 kVAR, V_on = 30 V, H(0) = 6, THD ≈ 41 %).
-  4. (Solo MVP de cálculo eléctrico) Verificar invariantes: suma de corrientes = 0 en 3 hilos, S² = P² + Q², estabilidad solo con todos los polos en Re < 0.
-  5. (Solo MVP de cálculo eléctrico) Modelar límites físicos: saturación del op-amp en ±V_cc y número de armónicos usado en el THD.
+## Electrical Circuits 2
+- The course does not apply to a generic software product: it covers three-phase systems, transients, Laplace, stability, filters, two-port networks, op-amps and Fourier, with no content on architecture, data, security or software processes. The only transferable part is the Boolean logic from video 01.
+- In priority order:
+  1. (Any MVP) For business rules with several Boolean conditions, write the truth table, simplify it (SOP/Karnaugh) and cover all combinations with a parameterized test.
+  2. (Any MVP) Exclude and test prohibited or invalid input combinations.
+  3. (Electrical calculation MVP only) Use the solved cases as tests with expected values (e.g. 120 V → 208 V, Q_C ≈ 42.1 kVAR, V_on = 30 V, H(0) = 6, THD ≈ 41 %).
+  4. (Electrical calculation MVP only) Verify invariants: sum of currents = 0 in 3 wires, S² = P² + Q², stability only with all poles in Re < 0.
+  5. (Electrical calculation MVP only) Model physical limits: op-amp saturation at ±V_cc and number of harmonics used in THD.
 
-## Curso Libre Configuración 2
-El curso es de estadística y ciencia de datos; aplica al MVP solo si el producto genera números aleatorios, mide rendimiento o incluye modelos predictivos. Por prioridad:
-1. Genera tokens, secretos de máquina y claves de producción con un CSPRNG (las claves de demo son `123456`); nunca uses Mersenne Twister ni LCG para seguridad.
-2. Define los objetivos de latencia como probabilidad de cola (P(latencia > umbral)) y modela la carga de peticiones como Poisson(λ).
-3. Reporta las métricas de rendimiento promediadas con su error estándar σ/√n y al menos 30 muestras.
-4. Fija y registra las semillas en pruebas, simulaciones y experimentos para que sean reproducibles.
-5. Si hay un clasificador: umbral elegido por costo de errores, con matriz de confusión, precisión, recall, F1 y AUC; nunca solo exactitud con clases desbalanceadas.
-6. Evita la fuga de datos: preprocesa dentro de cada bloque de CV, usa el conjunto de prueba una sola vez y valida con datos futuros en series temporales.
-7. Si hay regresión: estandariza, regulariza (λ por CV) y documenta el diagnóstico de supuestos (residuos, VIF).
-8. Si hay segmentación de usuarios: k-means con k elegido por codo y silueta; reduce la dimensión con PCA calculado por SVD.
+## Free Configuration Course 2
+The course is about statistics and data science; it applies to the MVP only if the product generates random numbers, measures performance or includes predictive models. By priority:
+1. Generate tokens, machine secrets and production keys with a CSPRNG (demo keys are `123456`); never use Mersenne Twister or LCG for security.
+2. Define latency targets as tail probability (P(latency > threshold)) and model request load as Poisson(λ).
+3. Report performance metrics averaged with their standard error σ/√n and at least 30 samples.
+4. Set and record seeds in tests, simulations and experiments so they are reproducible.
+5. If there is a classifier: threshold chosen by error cost, with confusion matrix, precision, recall, F1 and AUC; never accuracy alone with imbalanced classes.
+6. Avoid data leakage: preprocess inside each CV fold, use the test set once and validate with future data in time series.
+7. If there is regression: standardize, regularize (λ by CV) and document the assumption diagnostics (residuals, VIF).
+8. If there is user segmentation: k-means with k chosen by elbow and silhouette; reduce dimensionality with PCA computed via SVD.
 
-## Elaboración de Proyectos 1
-1. Define el alcance del MVP con un enunciado (entregables, criterios de aceptación medibles y exclusiones explícitas) y una EDT de entregables.
-2. Mantén una matriz de trazabilidad requisito ↔ entregable ↔ criterio de aceptación; ningún requisito sin entregable ni entregable sin requisito.
-3. Evalúa cada cambio de alcance con la triple restricción; rechaza más alcance sin más tiempo o más costo.
-4. Lleva un registro de riesgos con la redacción «Si… puede…», P × I, categoría, respuesta, dueño y risk score.
-5. Estima con PERT (O + 4M + P)/6, arma el diagrama de red y vigila la ruta crítica y las holguras.
-6. Asigna RACI con exactamente un A y al menos un R por entregable; no sobreasignes a nadie.
-7. Define métricas de calidad verificables (defectos, tasa de fallas, tiempo de inactividad) con su forma de medición.
-8. Presupuesta de abajo hacia arriba, con reserva de contingencia y reserva de gestión del 5–10 % separadas.
-9. Documenta el análisis hacer o comprar para cada servicio externo o componente de terceros.
+## Project Elaboration 1
+1. Define the MVP scope with a statement (deliverables, measurable acceptance criteria and explicit exclusions) and a deliverable WBS.
+2. Keep a traceability matrix requirement ↔ deliverable ↔ acceptance criterion; no requirement without a deliverable and no deliverable without a requirement.
+3. Evaluate each scope change with the triple constraint; reject more scope without more time or more cost.
+4. Keep a risk register with the wording “If… it may…”, P × I, category, response, owner and risk score.
+5. Estimate with PERT (O + 4M + P)/6, build the network diagram and watch the critical path and slack.
+6. Assign RACI with exactly one A and at least one R per deliverable; do not overload anyone.
+7. Define verifiable quality metrics (defects, failure rate, downtime) with their measurement method.
+8. Budget bottom-up, with contingency reserve and management reserve of 5–10 % kept separate.
+9. Document the make-or-buy analysis for each external service or third-party component.
 
-## Elaboración de Proyectos 2
-1. Elige el ciclo de vida con las 5 dimensiones y la matriz de Stacey; para un MVP con requisitos ambiguos usa ágil y, para desplegar, un procedimiento predictivo (híbrido).
-2. Configura integración continua con pruebas unitarias, smoke, de regresión y end to end, que se ejecuten en cada integración.
-3. Escribe las historias como «Como… quiero… para…» con criterios de aceptación verificables, y conviértelos en pruebas de aceptación (ATDD/BDD) antes de programar.
-4. Mantén un backlog priorizado por valor con un único Product Owner y una Definición de Terminado escrita.
-5. Entrega software funcionando cada 2 semanas a 2 meses y mide el progreso por funcionalidad terminada, no por horas.
-6. Limita el WIP por columna y mide el lead time y la tasa de entrega; usa el burndown diario para detectar atrasos.
-7. Haz un spike con time-box antes de estimar trabajo con APIs o tecnologías desconocidas.
-8. Integra a los proveedores externos con hitos definidos y documenta lo que exija la regulación del sector.
-9. Haz una retrospectiva tras cada entrega, con pocas acciones y sin culpables.
+## Project Elaboration 2
+1. Choose the lifecycle with the 5 dimensions and the Stacey matrix; for an MVP with ambiguous requirements use agile and, to deploy, a predictive procedure (hybrid).
+2. Set up continuous integration with unit, smoke, regression and end-to-end tests that run on every integration.
+3. Write stories as “As… I want… so that…” with verifiable acceptance criteria, and turn them into acceptance tests (ATDD/BDD) before programming.
+4. Keep a value-prioritized backlog with a single Product Owner and a written Definition of Done.
+5. Deliver working software every 2 weeks to 2 months and measure progress by finished functionality, not by hours.
+6. Limit WIP per column and measure lead time and throughput; use the daily burndown to detect delays.
+7. Do a time-boxed spike before estimating work with unknown APIs or technologies.
+8. Integrate external providers with defined milestones and document whatever the sector's regulation requires.
+9. Hold a retrospective after each delivery, with few actions and no blame.
 
-## Emprendimiento y Realidad Guatemalteca
-Los videos 01–03 (historia, sistemas económicos, indicadores del país) no aplican al software: son contexto socioeconómico que sirve para el caso de negocio, no para decisiones técnicas. Los videos 04–07 sí aplican:
-1. Formula la hipótesis del cliente y la métrica que la valida antes de construir; construye solo lo mínimo para probarla.
-2. Valida el problema con entrevistas al estilo The Mom Test (hechos pasados, no opiniones) antes de programar funcionalidades.
-3. Instrumenta el embudo AARRR desde el primer release, con eventos para adquisición, activación, retención, referencia e ingresos.
-4. Define criterios explícitos de persistir o pivotar basados en datos (p. ej., recompra semanal, disposición a pagar).
-5. Completa el Business Model Canvas y la matriz ERIC para decidir qué funcionalidades entran al MVP y cuáles se eliminan.
-6. Ataca primero la etapa del embudo con mayor caída mediante experimentos con métrica de éxito definida.
-7. Desarrolla en sprints de 1 a 4 semanas (o Kanban con WIP) con backlog priorizado por un Product Owner.
-8. Registra las métricas de tracción reales (clientes, ventas, crecimiento) para el pitch y prioriza una arquitectura cuyos costos no crezcan al ritmo de los usuarios.
+## Entrepreneurship and the Guatemalan Reality
+Videos 01–03 (history, economic systems, country indicators) do not apply to software: they are socioeconomic context that serves the business case, not technical decisions. Videos 04–07 do apply:
+1. Formulate the customer hypothesis and the metric that validates it before building; build only the minimum to test it.
+2. Validate the problem with interviews in The Mom Test style (past facts, not opinions) before programming features.
+3. Instrument the AARRR funnel from the first release, with events for acquisition, activation, retention, referral and revenue.
+4. Define explicit data-based persist-or-pivot criteria (e.g. weekly repurchase, willingness to pay).
+5. Complete the Business Model Canvas and the ERIC matrix to decide which features enter the MVP and which are eliminated.
+6. Attack first the funnel stage with the biggest drop through experiments with a defined success metric.
+7. Develop in 1-to-4-week sprints (or Kanban with WIP) with a backlog prioritized by a Product Owner.
+8. Record real traction metrics (customers, sales, growth) for the pitch and prioritize an architecture whose costs do not grow at the rate of users.
 
-## Factor Humano
-El curso trata gestión de personas, no ingeniería de software; aplica solo si el MVP gestiona personal o como norma del equipo. Prioridades:
-1. No liberar con defectos de seguridad conocidos; registrar la decisión y las alternativas evaluadas (video 08).
-2. Si hay nómina o RR. HH.: parametrizar tasas legales de Guatemala (IGSS 4.83 %/10.67 %, horas extra +50 %, 15 días de vacaciones) y verificarlas con la ley vigente (video 04).
-3. Calcular aguinaldo, bono 14 e indemnización con las reglas del curso y pruebas con el caso Q6,000 × 3 años = Q18,000 (video 04).
-4. Implementar KPIs de personas con las fórmulas exactas: rotación, ausentismo, tiempo de contratación (video 04).
-5. Modelar el flujo de contratación planeación → perfil → reclutamiento → selección → inducción, con hard/soft skills en el perfil (video 03).
-6. Aplicar reglas sin discriminación: mismo puesto, mismas condiciones salariales (video 01).
-7. Ofrecer encuestas de clima laboral y evaluación 360° si el alcance incluye desempeño (videos 02 y 06).
-8. Para el equipo del MVP: objetivo común, criterios de revisión explícitos y feedback privado (videos 05 y 07).
+## Human Factor
+The course is about people management, not software engineering; it applies only if the MVP manages personnel or as a team standard. Priorities:
+1. Do not release with known security defects; record the decision and the alternatives evaluated (video 08).
+2. If there is payroll or HR: parameterize Guatemala's legal rates (IGSS 4.83 %/10.67 %, overtime +50 %, 15 vacation days) and verify them against current law (video 04).
+3. Calculate Christmas bonus, bonus 14 and severance with the course rules and tests with the case Q6,000 × 3 years = Q18,000 (video 04).
+4. Implement people KPIs with the exact formulas: turnover, absenteeism, time to hire (video 04).
+5. Model the hiring flow planning → profile → recruiting → selection → onboarding, with hard/soft skills in the profile (video 03).
+6. Apply non-discrimination rules: same position, same salary conditions (video 01).
+7. Offer work-climate surveys and 360° evaluation if the scope includes performance (videos 02 and 06).
+8. For the MVP team: common goal, explicit review criteria and private feedback (videos 05 and 07).
 
-## Fundamentos de Orden Social
-El curso no aplica a un producto de software: es historia de las ideas y de las instituciones (Grecia, Roma, Edad Media), sin contenido técnico, de proceso ni de producto que se traduzca en requisitos, reglas o pruebas. A lo sumo deja analogías generales que no son verificables:
-- Equilibrio de poderes (contrapesos de Roma) como idea de fondo para separar responsabilidades; el curso no la aplica a sistemas, así que no es requisito del MVP.
-- No se derivan otras viñetas sin salir del contenido del archivo.
+## Fundamentals of Social Order
+The course does not apply to a software product: it is the history of ideas and institutions (Greece, Rome, Middle Ages), with no technical, process or product content that translates into requirements, rules or tests. At most it leaves general analogies that are not verifiable:
+- Balance of powers (Rome's counterweights) as a background idea for separating responsibilities; the course does not apply it to systems, so it is not an MVP requirement.
+- No other bullets are derived without leaving the content of the file.
 
-## Ingeniería Económica
-1. Elaborar el business case del MVP con las 4 secciones del proyecto y decidir viabilidad con VP ≥ 0 a la TMAR en un horizonte explícito (video 12).
-2. Clasificar costos del MVP (infraestructura, licencias, personal) en inversión, fijos y variables, indicando de qué depende cada variable (p. ej. usuarios activos) (video 12).
-3. Fijar la TMAR con el WACC y evaluar decisiones de construir/comprar con VP, incluida la opción de no hacer nada (video 08).
-4. Comparar servicios con contratos de distinta duración sobre el MCM o con valor anual; no usar payback como único criterio (video 09).
-5. Proyectar ingresos y costos con tasas de crecimiento separadas (gradiente geométrico), manejando el caso i = g (video 07).
-6. Elegir entre alternativas excluyentes con análisis incremental, no con la TIR individual más alta; verificar unicidad de la TIR (video 10).
-7. En decisiones de reemplazo de componentes, ignorar costos hundidos y comparar VA de costos actuales (video 11).
-8. Si el MVP incluye funciones financieras: implementar factores F/P, P/F, P/A, A/P, F/A, A/F, P/G, A/G y gradiente geométrico como funciones puras con pruebas sobre los valores del curso (videos 04-07).
-9. Si el MVP muestra tasas: mostrar la efectiva anual junto a la nominal, indicando simple/compuesto y m (video 03).
+## Engineering Economics
+1. Prepare the MVP business case with the project's 4 sections and decide viability with NPV ≥ 0 at the MARR over an explicit horizon (video 12).
+2. Classify MVP costs (infrastructure, licenses, personnel) into investment, fixed and variable, indicating what each variable depends on (e.g. active users) (video 12).
+3. Set the MARR with WACC and evaluate build/buy decisions with NPV, including the do-nothing option (video 08).
+4. Compare services with contracts of different durations over the LCM or with annual value; do not use payback as the only criterion (video 09).
+5. Project revenues and costs with separate growth rates (geometric gradient), handling the i = g case (video 07).
+6. Choose between mutually exclusive alternatives with incremental analysis, not with the highest individual IRR; verify IRR uniqueness (video 10).
+7. In component replacement decisions, ignore sunk costs and compare the PW of current costs (video 11).
+8. If the MVP includes financial functions: implement F/P, P/F, P/A, A/P, F/A, A/F, P/G, A/G factors and the geometric gradient as pure functions with tests on the course values (videos 04-07).
+9. If the MVP shows rates: show the effective annual rate next to the nominal one, indicating simple/compound and m (video 03).
 
-## Inteligencia Artificial
-Todo el curso proviene de conocimiento general (sin diapositivas); verificar con el catedrático. Aplica si el MVP incluye funciones de IA/ML o búsqueda.
-1. Evaluar todo clasificador con matriz de confusión, precisión, recall y F1, no solo exactitud (video 04).
-2. Separar datos de validación para elegir hiperparámetros (grado polinomial, λ, C, γ, k) y no seleccionar por ajuste en entrenamiento (videos 02, 03, 05, 08).
-3. Estandarizar/normalizar variables antes de regularizar o agrupar (videos 03 y 08).
-4. Aplicar defensas contra sobreajuste: regularización L2/L1, dropout o parada temprana (videos 03 y 07).
-5. Para rutas u optimización con costos, usar A* con heurística admisible o costo uniforme, no BFS (video 01).
-6. Hacer configurable el umbral de decisión de clasificadores (por defecto 0.5) (video 04).
-7. Elegir la función de salida y pérdida acorde al problema: sigmoide/entropía cruzada binaria, softmax/entropía cruzada multiclase (video 07).
-8. Incluir pruebas unitarias con los casos numéricos del curso (regresión R² = 0.98, métricas 0.85/0.80/0.67, P(B|A) ≈ 0.583, K-means J = 4) (videos 02, 04, 06, 08).
+## Artificial Intelligence
+The whole course comes from general knowledge (no slides); verify with the professor. It applies if the MVP includes AI/ML or search features.
+1. Evaluate every classifier with a confusion matrix, precision, recall and F1, not accuracy alone (video 04).
+2. Separate validation data to choose hyperparameters (polynomial degree, λ, C, γ, k) and do not select by training fit (videos 02, 03, 05, 08).
+3. Standardize/normalize variables before regularizing or clustering (videos 03 and 08).
+4. Apply defenses against overfitting: L2/L1 regularization, dropout or early stopping (videos 03 and 07).
+5. For routes or cost optimization, use A* with an admissible heuristic or uniform cost, not BFS (video 01).
+6. Make the classifier decision threshold configurable (default 0.5) (video 04).
+7. Choose the output and loss function according to the problem: sigmoid/binary cross-entropy, softmax/multiclass cross-entropy (video 07).
+8. Include unit tests with the course's numerical cases (regression R² = 0.98, metrics 0.85/0.80/0.67, P(B|A) ≈ 0.583, K-means J = 4) (videos 02, 04, 06, 08).
 
-## Métricas, Modelación y Simulación de Sistemas
-1. Dimensionar la capacidad del backend con teoría de colas: medir λ y μ y exigir ρ = λ/(s·μ) < 1 en el pico, con alerta antes de llegar a 1 (video 06).
-2. Estimar latencia de colas de trabajos con W y Wq de M/M/1 y validar con la ley de Little sobre métricas observadas (video 06).
-3. Diseñar pruebas de carga con llegadas Poisson/exponenciales, varias réplicas y estadísticas, no una corrida única (videos 03, 05).
-4. En experimentos A/B o de rendimiento, comparar variantes en el mismo periodo y carga para evitar variables ocultas; definir factor, respuesta y duración mínima (videos 02, 07).
-5. Modelar el dominio con entidades, atributos, estado y eventos que lo cambian antes del diseño de datos (videos 01, 02).
-6. Fijar y registrar semillas de generadores aleatorios en simulaciones y pruebas (video 09).
-7. Ajustar distribuciones de entrada a datos reales con bondad de ajuste (chi-cuadrado o K-S) antes de usarlas (video 09).
-8. Verificar y validar cualquier modelo o pronóstico contra datos históricos antes de decidir con él, y documentarlo (videos 04, 07, 10).
+## Metrics, Modeling and System Simulation
+1. Size backend capacity with queueing theory: measure λ and μ and require ρ = λ/(s·μ) < 1 at peak, with an alert before reaching 1 (video 06).
+2. Estimate job-queue latency with W and Wq from M/M/1 and validate with Little's law against observed metrics (video 06).
+3. Design load tests with Poisson/exponential arrivals, several replicas and statistics, not a single run (videos 03, 05).
+4. In A/B or performance experiments, compare variants in the same period and load to avoid hidden variables; define factor, response and minimum duration (videos 02, 07).
+5. Model the domain with entities, attributes, state and events that change it before data design (videos 01, 02).
+6. Set and record random-generator seeds in simulations and tests (video 09).
+7. Fit input distributions to real data with goodness of fit (chi-square or K-S) before using them (video 09).
+8. Verify and validate any model or forecast against historical data before deciding with it, and document it (videos 04, 07, 10).
 
-## Planeación Estratégica
-El curso es de gestión, no técnico; aplica al MVP como marco de producto y medición, no de implementación.
-1. Define 1 objetivo trimestral con 3–5 KR medibles (valor inicial → meta) e instrumenta su medición en el producto.
-2. Redacta la misión del producto con qué, para quién, dónde, cómo y para qué; puntúala ≥ 9/10.
-3. Completa Value Proposition Canvas y mapea cada funcionalidad del MVP a una frustración o alegría del cliente.
-4. Aplica ERIC al alcance: lista qué se elimina y reduce (costo) y qué se incrementa y crea (valor).
-5. Elige una estrategia genérica de Porter explícita para evitar quedar "atascado en el medio".
-6. Asigna un indicador por perspectiva del BSC (retención, tiempo de ciclo, ingresos, aprendizaje).
-7. Valida con prototipo y piloto antes de escalar (embudo de innovación).
-8. Incluye protección de datos como factor legal del PESTEL del producto.
-9. Registra iniciativas deliberadas y emergentes por ciclo para medir el % deliberado.
+## Strategic Planning
+The course is about management, not technical; it applies to the MVP as a product and measurement framework, not implementation.
+1. Define 1 quarterly objective with 3–5 measurable KRs (initial value → target) and instrument its measurement in the product.
+2. Write the product mission with what, for whom, where, how and why; score it ≥ 9/10.
+3. Complete the Value Proposition Canvas and map each MVP feature to a customer frustration or gain.
+4. Apply ERIC to scope: list what is eliminated and reduced (cost) and what is increased and created (value).
+5. Choose an explicit generic Porter strategy to avoid getting "stuck in the middle".
+6. Assign one indicator per BSC perspective (retention, cycle time, revenue, learning).
+7. Validate with a prototype and pilot before scaling (innovation funnel).
+8. Include data protection as a legal factor in the product's PESTEL.
+9. Record deliberate and emergent initiatives per cycle to measure the % deliberate.
 
-## Redes de Telecomunicaciones
-El curso es de infraestructura de telecomunicaciones; aplica al MVP en dimensionamiento, QoS y principios de arquitectura, no en implementación de protocolos de operador.
-1. Define QoS/SLA con métricas medibles y objetivo: latencia, jitter, pérdida, disponibilidad (video 03).
-2. Aplica AAA (autenticación, autorización, contabilización) en el punto de entrada (video 02).
-3. Cifra los datos en tránsito (capa de presentación, video 01).
-4. Dimensiona con `usuarios × ancho de banda por usuario` en peor caso y calcula la sobresuscripción (videos 02–03).
-5. Monitorea continuamente la intensidad de tráfico (req/s, bps) y úsala para dimensionar y facturar por uso (video 03).
-6. Separa plano de control y plano de datos; centraliza identidad en un servicio único (video 12).
-7. Diseña el núcleo redundante, sin lógica de negocio, y con gestión de fallas y supervisión en tiempo real (videos 02, 08).
-8. Modela sesiones como máquina de estados explícita y añade checksum a los mensajes (video 06).
-9. Mantén un registro de dispositivos con bloqueo de dispositivos robados (video 10).
-10. Prueba o simula la carga antes de desplegar (video 03).
+## Telecommunications Networks
+The course is about telecommunications infrastructure; it applies to the MVP in sizing, QoS and architecture principles, not in implementing carrier protocols.
+1. Define QoS/SLA with measurable metrics and a target: latency, jitter, loss, availability (video 03).
+2. Apply AAA (authentication, authorization, accounting) at the entry point (video 02).
+3. Encrypt data in transit (presentation layer, video 01).
+4. Size with `usuarios × ancho de banda por usuario` in the worst case and calculate oversubscription (videos 02–03).
+5. Continuously monitor traffic intensity (req/s, bps) and use it to size and bill by usage (video 03).
+6. Separate control plane and data plane; centralize identity in a single service (video 12).
+7. Design the core to be redundant, without business logic, and with fault management and real-time supervision (videos 02, 08).
+8. Model sessions as an explicit state machine and add a checksum to messages (video 06).
+9. Keep a device registry with stolen-device blocking (video 10).
+10. Test or simulate the load before deploying (video 03).
 
-## Robótica y Automatización de Procesos
-El curso es principalmente de hardware y control físico; aplica a un MVP de software solo si integra dispositivos, IoT, rutas o visión. Las reglas transferibles son:
-1. Segmenta la red y aplica control de acceso y parches a todo componente conectado (IEC 62443, DMZ) (video 08).
-2. Usa MQTT (publish/subscribe) u OPC UA para integrar dispositivos/IoT (video 08).
-3. Separa supervisión (alarmas, histórico, HMI) de la lógica de control en tiempo real (video 08).
-4. Para rutas: grafo precalculado + A*/Dijkstra en mapas estáticos; RRT en entornos cambiantes; verifica colisión por tramo (video 05).
-5. Fusiona fuentes de datos ruidosas ponderando por incertidumbre (Kalman) y guarda la incertidumbre con cada estimación (video 06).
-6. Estructura la visión por computadora como pipeline de etapas probables por separado, con umbrales configurables (video 07).
-7. Ejecuta bucles de control con periodo de muestreo fijo, ganancias configurables, anti-windup, y simula antes de desplegar (videos 03–04).
-8. Valida entradas geométricas (espacio de trabajo, singularidades) y devuelve "sin solución" explícitamente (video 02).
+## Robotics and Process Automation
+The course is mainly about hardware and physical control; it applies to a software MVP only if it integrates devices, IoT, routes or vision. The transferable rules are:
+1. Segment the network and apply access control and patches to every connected component (IEC 62443, DMZ) (video 08).
+2. Use MQTT (publish/subscribe) or OPC UA to integrate devices/IoT (video 08).
+3. Separate supervision (alarms, history, HMI) from real-time control logic (video 08).
+4. For routes: precomputed graph + A*/Dijkstra on static maps; RRT in changing environments; check collision per segment (video 05).
+5. Fuse noisy data sources weighted by uncertainty (Kalman) and store the uncertainty with each estimate (video 06).
+6. Structure computer vision as a pipeline of stages tested separately, with configurable thresholds (video 07).
+7. Run control loops with a fixed sampling period, configurable gains, anti-windup, and simulate before deploying (videos 03–04).
+8. Validate geometric inputs (workspace, singularities) and return "no solution" explicitly (video 02).
 
-## Seguridad
-1. Consultas SQL siempre parametrizadas, usuario de BD con mínimo privilegio y validación en servidor de todo dato del cliente (OWASP A03).
-2. Contraseñas con hash lento con sal (bcrypt), MFA para cuentas privilegiadas, bloqueo tras intentos fallidos y rate limiting en login.
-3. TLS en todo el tráfico con certificado válido + HSTS; datos sensibles cifrados en reposo.
-4. Autorización por roles (matriz RBAC) y bitácora de auditoría de acciones relevantes (OWASP A01, A09).
-5. Codificación de salida + CSP contra XSS; tokens anti-CSRF y cookies SameSite.
-6. Hardening del despliegue: sin credenciales por defecto en producción (en la demo las claves de personas son `123456` por decisión del usuario y se anotan como pendiente de producción), BD no expuesta, solo 80/443 públicos, app detrás de reverse proxy/WAF.
-7. RTO y RPO definidos, respaldos automáticos 3-2-1 con frecuencia ≤ RPO y prueba de restauración.
-8. Clasificación de datos y verificación de normativa aplicable (GDPR, PCI DSS) antes de manejar datos personales o pagos.
-9. Revisión de dependencias contra CVE y checklist OWASP Top 10 2021 antes de cada release.
+## Security
+1. SQL queries always parameterized, DB user with least privilege and server-side validation of all client data (OWASP A03).
+2. Passwords with slow salted hash (bcrypt), MFA for privileged accounts, lockout after failed attempts and rate limiting on login.
+3. TLS on all traffic with a valid certificate + HSTS; sensitive data encrypted at rest.
+4. Role-based authorization (RBAC matrix) and audit log of relevant actions (OWASP A01, A09).
+5. Output encoding + CSP against XSS; anti-CSRF tokens and SameSite cookies.
+6. Deployment hardening: no default credentials in production (in the demo people's keys are `123456` by user decision and are noted as pending for production), DB not exposed, only 80/443 public, app behind reverse proxy/WAF.
+7. RTO and RPO defined, automatic 3-2-1 backups with frequency ≤ RPO and restore test.
+8. Data classification and verification of applicable regulations (GDPR, PCI DSS) before handling personal data or payments.
+9. Dependency review against CVEs and the OWASP Top 10 2021 checklist before each release.
 
-## Sistemas de bases de datos 1
-1. Diagrama ER del dominio con PK en todas las tablas, FK declaradas y tablas intermedias para cada N:M; esquema en 3FN.
-2. Toda FK con ON DELETE/ON UPDATE explícito (RESTRICT para historial, CASCADE para detalle, SET NULL para opcionales) y motor InnoDB.
-3. Constraints de dominio en la BD: NOT NULL, UNIQUE (correo), CHECK (montos > 0, estados en lista cerrada), DEFAULT.
-4. Dinero en DECIMAL(10,2), nunca FLOAT/DOUBLE.
-5. Todo acceso a SQL con prepared statements; orden/columnas dinámicas por lista blanca; usuario de BD con mínimo privilegio.
-6. Operaciones multi-fila en transacciones cortas, con orden de bloqueo fijo y reintento ante error 1213.
-7. Índices para las consultas frecuentes (igualdad primero, rango después), verificados con EXPLAIN; sin funciones sobre columnas indexadas.
-8. Migraciones de esquema versionadas y aplicadas por etapas (dev → QA → producción).
-9. Archivos (imágenes, PDF) fuera de las tablas principales: almacenamiento externo con ruta + MIME type.
-10. Listados con ORDER BY + LIMIT/OFFSET y slow query log activo para diagnosticar.
+## Database Systems 1
+1. Domain ER diagram with PK in all tables, declared FKs and intermediate tables for each N:M; schema in 3NF.
+2. Every FK with explicit ON DELETE/ON UPDATE (RESTRICT for history, CASCADE for detail, SET NULL for optional) and InnoDB engine.
+3. Domain constraints in the DB: NOT NULL, UNIQUE (email), CHECK (amounts > 0, states in a closed list), DEFAULT.
+4. Money in DECIMAL(10,2), never FLOAT/DOUBLE.
+5. All SQL access with prepared statements; dynamic order/columns by allowlist; DB user with least privilege.
+6. Multi-row operations in short transactions, with a fixed lock order and retry on error 1213.
+7. Indexes for frequent queries (equality first, range after), verified with EXPLAIN; no functions on indexed columns.
+8. Versioned schema migrations applied in stages (dev → QA → production).
+9. Files (images, PDF) outside the main tables: external storage with path + MIME type.
+10. Listings with ORDER BY + LIMIT/OFFSET and slow query log active to diagnose.
 
-## Sistemas de Bases de Datos 2
-1. Datos de dinero, pedidos y facturación en base relacional ACID (InnoDB), con PK explícita y FK en todas las relaciones; prohibido MyISAM para datos de negocio.
-2. Operaciones multi-registro (pedido+detalle, transferencias) dentro de una transacción todo o nada; prueba automática que interrumpe a mitad y verifica que no quedan registros parciales.
-3. Backups + log archivado con recuperación a un punto en el tiempo, log multiplexado y alerta de espacio; restauración probada.
-4. Nunca usar ROWID/direcciones físicas como identificador; usar la PK.
-5. Consultas: filtrar antes de unir, proyectar solo columnas necesarias, índices sobre campos de filtro; revisar planes de las consultas críticas.
-6. Sesiones y carritos en llave-valor (p. ej. Redis) con TTL; catálogo variable en documentos si aplica (persistencia políglota documentada).
-7. Si se usa MongoDB: modelar por patrones de acceso, embeber lo que cambia junto, referenciar lo ilimitado, $set para updates parciales, y documentar el modelo.
-8. Reportes analíticos fuera de la base transaccional (tabla desnormalizada vía ETL).
-9. API REST con verbos HTTP semánticos y JSON.
-10. Separar borradores de contenido publicado y cachear en capas (CDN) si el producto publica contenido.
+## Database Systems 2
+1. Money, order and billing data in an ACID relational database (InnoDB), with explicit PK and FK in all relationships; MyISAM prohibited for business data.
+2. Multi-record operations (order+detail, transfers) inside an all-or-nothing transaction; automated test that interrupts halfway and verifies no partial records remain.
+3. Backups + archived log with point-in-time recovery, multiplexed log and space alert; tested restore.
+4. Never use ROWID/physical addresses as an identifier; use the PK.
+5. Queries: filter before joining, project only necessary columns, indexes on filter fields; review plans for critical queries.
+6. Sessions and carts in key-value (e.g. Redis) with TTL; variable catalog in documents if applicable (documented polyglot persistence).
+7. If MongoDB is used: model by access patterns, embed what changes together, reference the unbounded, $set for partial updates, and document the model.
+8. Analytical reports outside the transactional database (denormalized table via ETL).
+9. REST API with semantic HTTP verbs and JSON.
+10. Separate drafts from published content and cache in layers (CDN) if the product publishes content.
 
-## Sistemas Inalámbricos
-El curso es de capa física y propagación de radio; aplica poco a un MVP de software típico, porque esas funciones las resuelven el hardware y los estándares (Wi-Fi, LTE). Solo es relevante si el producto planifica enlaces, procesa señales o depende de conectividad inalámbrica. Reglas transferibles:
-1. Si el producto depende de un enlace inalámbrico, calcula el presupuesto de enlace y exige margen positivo con reserva para desvanecimiento (video 07).
-2. Adapta la calidad/tasa al estado de la conexión: con señal baja, baja el orden y prioriza robustez (video 04).
-3. Agrega detección y corrección de errores a los datos transmitidos por canales ruidosos (video 01).
-4. Haz explícitas y prueba las conversiones dB ↔ lineal y dBm ↔ mW (videos 01, 07).
-5. Verifica que la tasa requerida no supere la capacidad estimada del canal (Shannon, video 01).
-6. Calibra con mediciones reales cualquier modelo de cobertura y reserva un margen estadístico (1,28σ para 90 %) (video 08).
+## Wireless Systems
+The course is about the physical layer and radio propagation; it applies little to a typical software MVP, because those functions are solved by hardware and standards (Wi-Fi, LTE). It is only relevant if the product plans links, processes signals or depends on wireless connectivity. Transferable rules:
+1. If the product depends on a wireless link, calculate the link budget and require positive margin with fade reserve (video 07).
+2. Adapt quality/rate to the connection state: with low signal, lower the order and prioritize robustness (video 04).
+3. Add error detection and correction to data transmitted over noisy channels (video 01).
+4. Make dB ↔ linear and dBm ↔ mW conversions explicit and tested (videos 01, 07).
+5. Verify that the required rate does not exceed the estimated channel capacity (Shannon, video 01).
+6. Calibrate any coverage model with real measurements and reserve a statistical margin (1.28σ for 90 %) (video 08).
 
-## Sistemas informáticos en tiempo real
-El curso aplica sobre todo a sistemas embebidos con RTOS; para un producto de software general aplica parcialmente (concurrencia, colas, tiempos de respuesta). Viñetas priorizadas:
-1. Todo dato compartido entre hilos/tareas protegido con mutex u operación atómica; prueba de condición de carrera.
-2. Locks adquiridos en orden global fijo y con timeout para evitar deadlocks.
-3. Requisitos de tiempo de respuesta con deadline explícito, clasificados hard/firm/soft y medidos en peor caso (R ≤ D).
-4. Manejadores de eventos cortos que delegan el trabajo pesado a tareas/colas en segundo plano.
-5. Colas FIFO con capacidad limitada y política definida al llenarse; verificar tasa de consumo ≥ producción.
-6. Pools de recursos (conexiones, buffers) controlados con semáforo contador.
-7. Si el MVP incluye hardware/embebido: memoria estática o pools en rutas críticas y prueba de planificabilidad (RM/EDF).
+## Real-Time Computer Systems
+The course applies mainly to embedded systems with an RTOS; for a general software product it applies partially (concurrency, queues, response times). Prioritized bullets:
+1. All data shared between threads/tasks protected with a mutex or atomic operation; race-condition test.
+2. Locks acquired in a fixed global order and with a timeout to avoid deadlocks.
+3. Response-time requirements with an explicit deadline, classified hard/firm/soft and measured in the worst case (R ≤ D).
+4. Short event handlers that delegate heavy work to background tasks/queues.
+5. FIFO queues with limited capacity and a defined policy when full; verify consumption rate ≥ production.
+6. Resource pools (connections, buffers) controlled with a counting semaphore.
+7. If the MVP includes hardware/embedded: static memory or pools on critical paths and a schedulability test (RM/EDF).
 
-## Sistemas Inteligentes
-El curso es sobre fundamentos de IA (modelos, fórmulas y ejemplos numéricos), no sobre construir productos; aplica al MVP solo si este incluye funciones de IA o automatización de decisiones, y todo su contenido es de conocimiento general, no de diapositivas de clase. En ese caso:
-1. Para decisiones automáticas basadas en reglas, mantener una base de reglas declarativa separada del motor, con explicación de qué reglas se dispararon.
-2. Elegir el enfoque por tarea: reglas (simbólico) cuando el conocimiento es explícito; modelo aprendido (conexionista) cuando hay datos; encoder para clasificar/extraer, decoder para generar.
-3. Declarar objetivos medibles de latencia (ms) y throughput (consultas/s) para cada endpoint de inferencia.
-4. Comparar costo de cómputo por energía total y costo por tarea (E = P·t, costo = E·tarifa), y estimar con Amdahl antes de optimizar.
-5. Hiperparámetros por validación cruzada, con pérdida de entropía cruzada para clasificadores y medición de calibración.
-6. Exponer la temperatura de generación como parámetro configurable (baja = preciso, alta = creativo).
-7. Si hay aprendizaje por recompensa, exploración ε configurable y registro de recompensa acumulada.
+## Intelligent Systems
+The course is about AI fundamentals (models, formulas and numerical examples), not about building products; it applies to the MVP only if it includes AI features or decision automation, and all its content is general knowledge, not class slides. In that case:
+1. For automatic rule-based decisions, keep a declarative rule base separate from the engine, with an explanation of which rules fired.
+2. Choose the approach by task: rules (symbolic) when knowledge is explicit; learned model (connectionist) when there is data; encoder to classify/extract, decoder to generate.
+3. Declare measurable latency (ms) and throughput (queries/s) targets for each inference endpoint.
+4. Compare compute cost by total energy and cost per task (E = P·t, cost = E·rate), and estimate with Amdahl before optimizing.
+5. Hyperparameters by cross-validation, with cross-entropy loss for classifiers and calibration measurement.
+6. Expose generation temperature as a configurable parameter (low = precise, high = creative).
+7. If there is reward learning, configurable ε exploration and recording of accumulated reward.
 
-## Sistemas operativos
-El curso trata el funcionamiento interno del SO, no el desarrollo de aplicaciones, y todo su contenido es de conocimiento general; aun así varias ideas se traducen a reglas para la aplicación:
-1. Todo estado compartido bajo concurrencia (contadores, saldos, inventario) protegido con lock, transacción u operación atómica; prueba concurrente que verifica el resultado exacto.
-2. Evitar deadlocks: orden global fijo de adquisición de locks, reservar recursos de una vez y usar timeouts; ninguna espera indefinida.
-3. Trabajos en segundo plano con política de cola declarada, envejecimiento si hay prioridades y métricas de tiempo de espera y de retorno.
-4. Operaciones largas fuera del hilo de UI/peticiones; estimar con Amdahl antes de paralelizar.
-5. Cachés con expulsión LRU, tasa de aciertos medida y tiempo efectivo de acceso calculado (EAT).
-6. Preferir eventos/webhooks sobre sondeo continuo; transferir archivos grandes por streaming.
-7. Archivos de usuario con metadatos separados, permisos explícitos, límite de tamaño y liberación completa de espacio al borrar.
-8. Aislamiento entre usuarios: ningún usuario accede a datos de otro; la aplicación corre sin privilegios elevados.
+## Operating Systems
+The course covers the OS internals, not application development, and all its content is general knowledge; even so, several ideas translate into rules for the application:
+1. All shared state under concurrency (counters, balances, inventory) protected with a lock, transaction or atomic operation; concurrent test that verifies the exact result.
+2. Avoid deadlocks: fixed global lock-acquisition order, reserve resources at once and use timeouts; no indefinite waiting.
+3. Background jobs with a declared queue policy, aging if there are priorities, and wait-time and turnaround metrics.
+4. Long operations outside the UI/request thread; estimate with Amdahl before parallelizing.
+5. Caches with LRU eviction, measured hit rate and calculated effective access time (EAT).
+6. Prefer events/webhooks over continuous polling; transfer large files by streaming.
+7. User files with separate metadata, explicit permissions, size limit and full space release on delete.
+8. Isolation between users: no user accesses another's data; the application runs without elevated privileges.
 
-## Software de colaboración y productividad, integración de equipos
-El curso trata de seleccionar e integrar herramientas de colaboración y sistemas empresariales, no de construir software; aplica al MVP sobre todo en cómo se organiza el equipo y, si el producto es de tipo CRM/ERP/LMS/HRMS o tiene flujos de aprobación, en sus requisitos funcionales. Todo su contenido es de conocimiento general.
-1. Justificar cada herramienta o dependencia con la matriz de 5 criterios y al menos un beneficio medible.
-2. Trabajar con backlog priorizado y sprints; lanzar primero un piloto con pocos usuarios, con capacitación y una métrica de éxito.
-3. Una sola fuente de verdad por entidad (cliente, producto, inventario): sin duplicados y con propagación automática entre módulos.
-4. Flujos de aprobación como formulario → aprobación → notificación → registro, modelados antes en BPMN con carriles por rol.
-5. Instrumentar KPIs con fórmula y meta (churn = perdidos/iniciales, NPS = % promotores − % detractores, CSAT, tiempo de resolución).
-6. Documentos y entregables con control de versiones, permisos por grupo y registro de cambios con aprobación.
-7. Colaboración asíncrona por defecto (comentarios, estados, notificaciones) si los usuarios están en husos horarios distintos.
-8. Validar con pruebas cualquier migración de datos antes de la salida en vivo, y medir tiempo de proceso y errores antes y después.
+## Collaboration and Productivity Software, Team Integration
+The course is about selecting and integrating collaboration tools and enterprise systems, not about building software; it applies to the MVP mainly in how the team is organized and, if the product is CRM/ERP/LMS/HRMS-type or has approval flows, in its functional requirements. All its content is general knowledge.
+1. Justify each tool or dependency with the 5-criteria matrix and at least one measurable benefit.
+2. Work with a prioritized backlog and sprints; launch first a pilot with few users, with training and a success metric.
+3. A single source of truth per entity (customer, product, inventory): no duplicates and automatic propagation between modules.
+4. Approval flows as form → approval → notification → record, modeled earlier in BPMN with lanes per role.
+5. Instrument KPIs with formula and target (churn = lost/initial, NPS = % promoters − % detractors, CSAT, resolution time).
+6. Documents and deliverables with version control, group permissions and change log with approval.
+7. Asynchronous collaboration by default (comments, statuses, notifications) if users are in different time zones.
+8. Validate any data migration with tests before go-live, and measure process time and errors before and after.
 
-## Tecnología IP
-1. Exige HTTPS/TLS (443) con certificado válido en todo el tráfico externo y no permitas ningún canal en claro (HTTP, FTP, Telnet). La administración se hace solo por SSH o VPN. (05, 06)
-2. Usa SHA-256 o un algoritmo superior para integridad (HMAC cuando haya que autenticar) y AES para cifrar datos. MD5 y SHA-1 quedan prohibidos. (05)
-3. Las reglas de red del despliegue terminan en «denegar todo» y solo abren los puertos necesarios. La base de datos y los servicios internos quedan en una red privada (RFC 1918), sin acceso directo desde Internet. (03, 04, 05)
-4. Pon límites de tasa en los endpoints públicos y protección anti-DDoS delante del servicio. (06)
-5. Haz respaldos 3-2-1, cifrados y con verificación por hash. Define un RPO y un RTO numéricos y prueba la restauración. (07)
-6. Fija un objetivo de disponibilidad medible (p. ej. 99,9 % = 8,76 h de caída al año) y añade redundancia, balanceo y failover según ese objetivo. (09)
-7. Empaqueta los servicios en contenedores (Dockerfile versionado). Si el equipo es pequeño, despliega en PaaS. (09)
-8. Elige y documenta el transporte de cada canal: TCP para datos que necesitan entrega confiable, UDP solo para tiempo real tolerante a pérdidas. (01, 02)
-9. Solo si el MVP integra IoT o voz: MQTT sobre TLS (8883) con credenciales únicas y OTA para los dispositivos, y objetivos de QoS de voz (< 150 ms, jitter < 30 ms, pérdida < 1 %). (08, 10)
+## IP Technology
+1. Require HTTPS/TLS (443) with a valid certificate on all external traffic and do not allow any cleartext channel (HTTP, FTP, Telnet). Administration is done only over SSH or VPN. (05, 06)
+2. Use SHA-256 or a stronger algorithm for integrity (HMAC when authentication is needed) and AES to encrypt data. MD5 and SHA-1 are prohibited. (05)
+3. The deployment's network rules end in "deny all" and only open the necessary ports. The database and internal services stay on a private network (RFC 1918), with no direct access from the Internet. (03, 04, 05)
+4. Put rate limits on public endpoints and anti-DDoS protection in front of the service. (06)
+5. Make 3-2-1 backups, encrypted and with hash verification. Define numeric RPO and RTO and test the restore. (07)
+6. Set a measurable availability target (e.g. 99.9 % = 8.76 h of downtime per year) and add redundancy, balancing and failover according to that target. (09)
+7. Package services in containers (versioned Dockerfile). If the team is small, deploy on a PaaS. (09)
+8. Choose and document the transport for each channel: TCP for data that needs reliable delivery, UDP only for loss-tolerant real time. (01, 02)
+9. Only if the MVP integrates IoT or voice: MQTT over TLS (8883) with unique credentials and OTA for devices, and voice QoS targets (< 150 ms, jitter < 30 ms, loss < 1 %). (08, 10)
 
-## Teoría general de sistemas
-1. Formula los objetivos del MVP en forma SMART, con una métrica, una meta numérica y un plazo (p. ej. «el 90 % de los tickets en menos de 4 h este trimestre»). Rechaza objetivos vagos. (04)
-2. Desarrolla en incrementos que funcionen (incremental, evolutivo o Proceso Unificado), no en cascada, mientras los requerimientos sean volátiles. (08, 09)
-3. Clasifica los requerimientos según el DFC y convierte los esperados (disponibilidad en hora pico, usabilidad, instalación) en criterios verificables. Prioriza por negociación y valida con una revisión técnica. (10)
-4. Modela antes de diseñar: casos de uso, un DER con un identificador por entidad, y un diagrama de estados para cada entidad con ciclo de vida. (11)
-5. Usa una arquitectura en capas o MVC con módulos de alta cohesión y bajo acoplamiento. Trata la seguridad y el logging como aspectos transversales, y reutiliza componentes probados como la autenticación. (09, 12)
-6. Aplica en la interfaz las tres reglas de Mandel: control y deshacer, poca carga de memoria y consistencia visual. Pruébala con prototipos, que se rehacen con calidad antes de pasar a producción. (09, 12)
-7. Implementa un circuito de control para cada objetivo: métrica (sensibilidad) → alerta o reporte (canal) → corrección (motor). Mide la eficacia y la eficiencia por separado. (05)
-8. Mide la calidad con la DRE = E / (E + D) en cada versión, con una meta de al menos 0,90, y haz un seguimiento semanal del avance. (13)
-9. Define la frontera del sistema y su ambiente (actores y sistemas externos) en un diagrama de contexto, y clasifica cada módulo por tipo de SI (TPS, MIS, DSS) para orientar su diseño. (03, 07)
+## General Systems Theory
+1. Formulate the MVP objectives in SMART form, with a metric, a numeric target and a deadline (e.g. “90 % of tickets in under 4 h this quarter”). Reject vague objectives. (04)
+2. Develop in working increments (incremental, evolutionary or Unified Process), not waterfall, while requirements are volatile. (08, 09)
+3. Classify requirements according to the DFC and turn the expected ones (peak-hour availability, usability, installation) into verifiable criteria. Prioritize by negotiation and validate with a technical review. (10)
+4. Model before designing: use cases, an ERD with one identifier per entity, and a state diagram for each entity with a lifecycle. (11)
+5. Use a layered or MVC architecture with high-cohesion, low-coupling modules. Treat security and logging as cross-cutting aspects, and reuse tested components such as authentication. (09, 12)
+6. Apply Mandel's three rules to the interface: control and undo, low memory load and visual consistency. Test it with prototypes, which are redone with quality before going to production. (09, 12)
+7. Implement a control loop for each objective: metric (sensitivity) → alert or report (channel) → correction (engine). Measure effectiveness and efficiency separately. (05)
+8. Measure quality with DRE = E / (E + D) in each version, with a target of at least 0.90, and track progress weekly. (13)
+9. Define the system boundary and its environment (actors and external systems) in a context diagram, and classify each module by IS type (TPS, MIS, DSS) to guide its design. (03, 07)
