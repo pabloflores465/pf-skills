@@ -1,0 +1,176 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Bit-to-Wave Mapping and PAM",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 3",
+   "titulo": "Mapping bits to waves and ==PAM==",
+   "subtitulo": "Symbols · shaping pulse · ISI · constellations",
+   "narracion": [
+    "Review of wireless systems. Topic Three: Bit-to-Wave Mapping and Pulse Width Modulation, P A M. This video is based on the course syllabus, without lecture slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "From bits to waves",
+   "pasos": [
+    {
+     "titulo": "1. Bits",
+     "texto": "Binary information sequence"
+    },
+    {
+     "titulo": "2. Real numbers (symbols)",
+     "texto": "Example: 0 → −A, 1 → +A"
+    },
+    {
+     "titulo": "3. Press",
+     "texto": "Each symbol multiplies a pulse g(t)"
+    },
+    {
+     "titulo": "4. Sum of shifted pulses",
+     "texto": "One every T seconds: wave x(t)"
+    }
+   ],
+   "narracion": [
+    "From bits to waves. One: start from a binary sequence. Two: the bits are mapped to real numbers, the symbols; for example, zero to minus A and one to plus A. Three: each symbol multiplies a pulse g of t. And four: the displaced pulses are added, one every T seconds, and the wave x of t is obtained."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Press Amplitude Modulation (PAM)",
+   "formulas": [
+    {
+     "nombre": "PAM signal",
+     "expr": "x(t) = Σ an · g(t − nT)",
+     "nota": "an = symbols · g(t) = shaping pulse · T = symbol period"
+    },
+    {
+     "nombre": "Symbol rate",
+     "expr": "Rs = 1 / T baudios"
+    },
+    {
+     "nombre": "M-PAM",
+     "expr": "M levels → log2(M) bits per symbol",
+     "nota": "Ex.: 4-PAM with levels −3A, −A, +A, +3A → 2 bits"
+    }
+   ],
+   "narracion": [
+    "The signal P A M is x of t equals the sum of a n times g of t minus n T, where a n are the symbols, g of t is the shaping pulse, and T is the symbol period. The symbol rate is Rs equal to one over T, in baud. With M levels, logs are transmitted in base two of M bits per symbol; For example, four P A M, with levels minus three A, minus A, plus A, and plus three A, transmits two bits."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Conforming pulse and ISI",
+   "a": {
+    "tag": "Intersymbol interference (ISI)",
+    "color": "verde",
+    "items": [
+     "Pulses from **neighboring symbols overlap**",
+     "At the sampling instant there is **contribution from other symbols**",
+     "Causes **decision errors**"
+    ]
+   },
+   "b": {
+    "tag": "Nyquist criterion",
+    "items": [
+     "A pulse **without ISI** is worth **0 at the instants nT** of the other symbols",
+     "Example: **raised cosine** with decay factor **α**",
+     "Bandwidth of baseband: **(1 + α) / (2T)**"
+    ]
+   },
+   "narracion": [
+    "Interference between symbols, I S I, occurs when the pulses of neighboring symbols overlap: at the sampling instant there is a contribution from other symbols and decision errors occur.",
+    "The Nyquist criterion requires a pulse without I S I, which is zero at times n T of the other symbols. An example is raised cosine, with decay factor alpha, and baseband bandwidth one plus alpha between two T."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Constellation and energy",
+   "formulas": [
+    {
+     "nombre": "Constellation",
+     "expr": "points representing the symbols on the plane",
+     "nota": "PAM: points on a line (real axis)"
+    },
+    {
+     "nombre": "Energy per symbol",
+     "expr": "Es = average of |an|² · Eg",
+     "nota": "Eg = pulse energy"
+    },
+    {
+     "nombre": "Energy per bit",
+     "expr": "Eb = Es / log2(M)",
+     "nota": "Binary ±A: Es = Eb = A² · 4-PAM (±A, ±3A): Es = 5A², Eb = 2.5A²"
+    }
+   ],
+   "narracion": [
+    "The constellation is the points that represent the symbols on the plane; in P A M they are on a line, the real axis. The energy per symbol is the average of an n squared times the pulse energy. And the energy per bit is Es between log base two of M. In binary, with plus minus A, Es and Eb are worth A square. In four P A M, with levels plus minus A and plus minus three A, Es is five A squared and Eb is two point five A squared."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At x(t) = Σ an·g(t − nT), g(t) is:",
+   "opciones": [
+    "channel noise",
+    "The carrier",
+    "The shaping pulse",
+    "Sampling frequency"
+   ],
+   "correcta": "c",
+   "explicacion": "g(t) is the pulse that forms the wave of each symbol.",
+   "explicacion_voz": "g of t is the pulse that forms the wave of each symbol."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With 8-PAM, how many bits does each symbol carry?",
+   "opciones": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "correcta": "b",
+   "explicacion": "log2(8) = 3 bits per symbol.",
+   "explicacion_voz": "Log in base two of eight is three bits per symbol."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Intersymbol interference (ISI) occurs when:",
+   "opciones": [
+    "Pulses from neighboring symbols overlap",
+    "The carrier is very big",
+    "There is no noise",
+    "M = 2"
+   ],
+   "correcta": "a",
+   "explicacion": "The overlapping of pulses contaminates the instant sampling.",
+   "explicacion_voz": "The overlapping of pulses contaminates the instant sampling."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A 4-PAM system with levels ±A and ±3A transmits Rs = 1 Mbaud with raised cosine α = 0.25. (1) How many bits per symbol and what is Rb? (2) Is Is = 5A²? Calculate Eb. (3) Baseband bandwidth? (4) What does raised cosine prevent? ==Solve.==",
+   "narracion_enunciado": "Applied case. A four P A M system with plus minus A and plus minus three A levels transmits one megabaud with raised cosine, alpha equal to zero point twenty-five. One: how many bits per symbol and what is Rb. Two: is It is equal to five A squared; calculate Eb. Three: baseband bandwidth. Four: what the raised kitchen prevents. Solve.",
+   "solucion": [
+    "(1) **log2(4) = 2 bits** per symbol → **Rb = 2 Mbps**",
+    "(2) **Es = (A² + 9A² + A² + 9A²)/4 = 5A²**; **Eb = 5A²/2 = 2.5A²**",
+    "(3) **B = (1 + 0.25) / (2T) = 1.25 × 1 M / 2 = 0.625 MHz**",
+    "(4) **ISI** (intersymbol interference)"
+   ],
+   "narracion_solucion": "Proposal. One: log in base two of four, two bits per symbol, and Rb of two megabits per second. Two: yes, It is A squared plus nine A squared, plus A squared, plus nine A squared, between four: five A squared; and Eb is five A squared between two, two point five A squared. Three: one point twenty-five times one megahertz divided by two: zero point six hundred twenty-five megahertz. And four: avoid interference between symbols."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Bits → real symbols → pulses → x(t)**",
+    "**PAM: x(t) = Σ an·g(t − nT)**; **Rs = 1/T**; **log2(M)** bits per symbol",
+    "**ISI** due to overlap; **Nyquist / raised cosine** avoids it; **B = (1+α)/(2T)**",
+    "**Es** and **Eb = Es / log2(M)**; constellation in the plane"
+   ],
+   "narracion": [
+    "To take the exam. The bits are mapped to real symbols, then to pulses, and x is formed from t. P A M is x of t equal to the sum of a n times g of t minus n T; Rs is one over T and there are log base two of M bits per symbol. The I S I comes from overlap; the Nyquist criterion and the raised cosine avoid it, with bandwidth one plus alpha between two T. And Eb is Es between log base two of M."
+   ]
+  }
+ ]
+}

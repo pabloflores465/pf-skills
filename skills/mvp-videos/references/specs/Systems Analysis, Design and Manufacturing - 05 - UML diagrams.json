@@ -1,0 +1,283 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "UML diagrams",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 5",
+   "titulo": "==UML== diagrams: modeling the system",
+   "subtitulo": "Use cases · classes · objects · states · components · deployment · sequence · collaboration",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: U M L diagrams, the unified modeling language. It is a graphical language to visualize, construct and document a system. We will look at use case, class, object, state, component, deployment, sequence and collaboration diagrams. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Use case diagram: requirements from the user's perspective",
+   "a": {
+    "tag": "elements",
+    "titulo": "Actors and use cases",
+    "items": [
+     "**Actors:** users or other systems",
+     "**Use cases:** the behavior in response to an actor's stimulus; they are named with a verb phrase",
+     "System boundaries and associations"
+    ]
+   },
+   "b": {
+    "tag": "Each case is documented with",
+    "color": "verde",
+    "items": [
+     "Name and description",
+     "**Requirements:** what it must provide",
+     "**Constraints:** how it must NOT behave",
+     "**Pre- and post-**conditions"
+    ]
+   },
+   "pie": "It is the simplest and most effective model for modeling requirements from the user's perspective.",
+   "narracion": [
+    "The use case diagram is the simplest and most effective model for modeling requirements from the user's perspective. It is made up of actors, which represent users or other systems, and use cases, which represent the system's behavior in response to an actor's stimulus. Each case is named with a verb phrase.",
+    "Each use case is documented with name and description, requirements, which are what it must provide, constraints, which are how it must not behave, and pre- and post-conditions."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class diagram: multiplicity",
+   "columnas": [
+    "symbol",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "1",
+     "Exactly one instance"
+    ],
+    [
+     "0..1",
+     "Zero or one"
+    ],
+    [
+     "*",
+     "Many"
+    ],
+    [
+     "0..*",
+     "Zero to many"
+    ],
+    [
+     "1..*",
+     "One to many"
+    ]
+   ],
+   "nota": "A class has a **name, attributes and methods**; an **interface** needs at least one class that implements it. The **object** diagram shows instances of those classes at a given moment.",
+   "revelar_filas": true,
+   "narracion": [
+    "The class diagram visualizes the relationships between the system's classes. Each class has a name, attributes and methods. An interface defines general methods and must have at least one class that implements it. And packages organize classes into namespaces.",
+    "Multiplicity indicates how many instances are linked: one, zero or one, many, zero to many, and one to many. For example, a person can have several cars, but a car cannot have several owners. The object diagram, in turn, shows instances of the classes at a given moment."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of relationships in the class diagram",
+   "columnas": [
+    "Relationship",
+    "How it is drawn",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Bidirectional association",
+     "Continuous line",
+     "Both classes know the relationship exists"
+    ],
+    [
+     "Unidirectional association",
+     "Line with an arrow",
+     "Only one class knows the relationship"
+    ],
+    [
+     "Aggregation",
+     "empty diamond",
+     "The part can survive without the whole"
+    ],
+    [
+     "Composition",
+     "Filled diamond",
+     "The part's life cycle depends on the whole"
+    ],
+    [
+     "Inheritance",
+     "Arrow with an empty triangle",
+     "The subclass inherits from the superclass"
+    ],
+    [
+     "Tripartite",
+     "Dashed line to an association class",
+     "An association between two classes creates an instance of a third"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Associations can be bidirectional, when both classes know the relationship exists, or unidirectional, when only one knows it and it is drawn with an arrow.",
+    "Aggregation is drawn with an empty diamond: the part can survive without the whole. Composition, with a filled diamond, is stronger: the part's life cycle depends on the whole. Inheritance relates a subclass to its superclass. And the tripartite association creates an instance of a third class from an association between two."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "State diagram: the life cycle of an object (example: order)",
+   "nodos": [
+    {
+     "titulo": "Created",
+     "texto": "state after creating the order"
+    },
+    {
+     "titulo": "Shipping",
+     "texto": "after the request shipment transition"
+    },
+    {
+     "titulo": "Delivered",
+     "texto": "after confirm arrival"
+    },
+    {
+     "titulo": "Closed",
+     "texto": "final state"
+    }
+   ],
+   "pie": "From Created you can also go to **Cancelled** with canceled order. Each transition has a **trigger [guard] / effect**; it can return to the same state (recursive) and states can be composite.",
+   "narracion": [
+    "The state diagram shows the behavior of a single object: the sequence of events it goes through during its life. It has an initial state, intermediate states and a final state.",
+    "In the order example, it goes from created to shipping with request shipment, then to delivered with confirmed arrival, and ends in closed. From created it can also go to canceled with canceled order.",
+    "Transitions are drawn with arrows and can have a trigger, a guard and an effect. A transition can return to the same state, and composite states include diagrams inside a state."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Components and deployment",
+   "a": {
+    "tag": "component diagram",
+    "titulo": "The parts of the software",
+    "items": [
+     "A higher abstraction than a class: a component is implemented with one or more classes",
+     "**Required interfaces** (assembly connector)",
+     "Components with **ports**"
+    ]
+   },
+   "b": {
+    "tag": "Deployment diagram",
+    "color": "verde",
+    "titulo": "Where each part runs",
+    "items": [
+     "The runtime configuration",
+     "**Physical nodes** and communication associations",
+     "Which component instances run on each node"
+    ]
+   },
+   "narracion": [
+    "The component diagram shows all the parts that make up the software. It has a higher level of abstraction than the class diagram, because a component is implemented with one or more classes. It includes required interfaces, with assembly connectors, and components with ports.",
+    "The deployment diagram models the runtime configuration, with physical nodes and the communication associations between them. It is important to specify which component instances run on each node."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Sequence diagram: the messages",
+   "columnas": [
+    "Message",
+    "What it is"
+   ],
+   "filas": [
+    [
+     "Synchronous",
+     "The sender sends the message and waits for a return"
+    ],
+    [
+     "Asynchronous",
+     "The sender sends it and continues immediately with the next one"
+    ],
+    [
+     "return",
+     "The expected response after a synchronous call"
+    ],
+    [
+     "Reflective",
+     "An object sends a message to itself"
+    ],
+    [
+     "Lost / found",
+     "The destination is unknown / the origin is unknown (uncommon)"
+    ]
+   ],
+   "nota": "**Actors** and **lifelines** participate. The **collaboration** diagram shows the same messages as links between objects.",
+   "revelar_filas": true,
+   "narracion": [
+    "The sequence diagram models the interaction between objects, in the order in which it occurs. Actors, which are roles of users or other systems, and lifelines, which represent each participant, take part.",
+    "A synchronous message waits for a return message, and an asynchronous one continues immediately. The return is the expected response. A reflective message is when an object writes to itself. Lost and found messages are uncommon. And the collaboration diagram shows the same messages, but as links between objects."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A diagram shows Order and OrderLine: if the order is deleted, its lines cease to exist. Which UML relationship corresponds?",
+   "opciones": [
+    "Composition (filled diamond)",
+    "Aggregation (empty diamond)",
+    "Unidirectional association",
+    "Inheritance"
+   ],
+   "correcta": "a",
+   "explicacion": "The part's life cycle depends on the whole: composition, filled diamond.",
+   "explicacion_voz": "Since the order line ceases to exist with the order, its life cycle depends on the whole. That is composition, with a filled diamond. In aggregation, the part survives."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A person can have several cars, but each car has only one owner. Which multiplicity corresponds?",
+   "opciones": [
+    "Person 0..* · Car 0..*",
+    "Person 1 · Car 1",
+    "Person 1 · Car 0..*",
+    "Person 0..1 · Car 1..*"
+   ],
+   "opciones_voz": "a: person zero to many, car zero to many. b: person one, car one. c: person one, car zero to many. d: person zero or one, car one to many.",
+   "correcta": "c",
+   "explicacion": "Each car is related to one person (1); each person, to zero or many cars (0..*).",
+   "explicacion_voz": "Each car is related to exactly one person, and each person is related to zero or many cars."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You want to show, in order, how the login message travels between the user, the app and the server, with the expected response. Which diagram do you use?",
+   "opciones": [
+    "class",
+    "State",
+    "components",
+    "sequence"
+   ],
+   "correcta": "d",
+   "explicacion": "Messages between participants over time, with a return: sequence diagram.",
+   "explicacion_voz": "Messages between participants over time, with their return, are modeled with a sequence diagram."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A hospital models its appointments module: the patient requests an appointment, the receptionist confirms it and the system notifies. An appointment can be Requested, Confirmed, Attended or Cancelled. A patient has many appointments. ==Indicate which UML diagrams you would use and what each one would show.==",
+   "narracion_enunciado": "Applied case. A hospital models its appointments module. The patient requests an appointment, the receptionist confirms it, and the system notifies. An appointment can be requested, confirmed, attended or cancelled. A patient has many appointments. Indicate which U M L diagrams you would use and what each one would show.",
+   "solucion": [
+    "**Use cases:** actors Patient and Receptionist; cases “Request appointment” and “Confirm appointment”",
+    "**Classes:** Patient 1 — 0..* Appointment, with attributes and methods for each class",
+    "**States** of Appointment: Requested → Confirmed → Attended, or Canceled",
+    "**Sequence:** Patient → App → Server → Receptionist, with synchronous messages and return",
+    "**Deployment:** server and mobile nodes, with the components that run on each one"
+   ],
+   "narracion_solucion": "Proposal. A use case diagram, with the patient and receptionist actors, and the request appointment and confirm appointment cases. A class diagram, with patient one and appointment zero to many, with attributes and methods. A state diagram for the appointment: requested, confirmed, attended, or canceled. A sequence diagram, with the synchronous messages and their return between patient, application, server and receptionist. And a deployment diagram, with the server and mobile nodes, and the components that run on each one."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**UML:** graphical language to visualize, construct and document systems",
+    "**Use cases:** actors and cases (verb phrase) · **classes:** name, attributes, methods, multiplicity",
+    "**Aggregation** = empty diamond (the part survives) · **composition** = filled diamond (depends on the whole)",
+    "**States:** one object and its transitions · **components / deployment:** parts and physical nodes",
+    "**Sequence:** messages over time (synchronous waits for a return) · **collaboration:** links"
+   ],
+   "narracion": [
+    "For the exam: U M L is a graphical language to visualize, construct and document systems. The use case has actors and cases with a verb phrase, and the class diagram has name, attributes, methods and multiplicity. Aggregation is an empty diamond, and composition a filled diamond. The state diagram follows one object; the component and deployment diagrams show parts and physical nodes. And the sequence diagram shows messages over time, where the synchronous one waits for a return, and the collaboration diagram shows them as links."
+   ]
+  }
+ ]
+}

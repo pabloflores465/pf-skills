@@ -1,0 +1,205 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Quadrupoles: two-port networks and parameters h and F",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 7",
+   "titulo": "Quadrupoles: two-port networks",
+   "subtitulo": "Parameters z, y, h and ABCD (F), reciprocity and association",
+   "narracion": [
+    "In this video we see quadrupoles or two-port networks: the impedance, admittance, hybrid and cascade parameters, the reciprocity theorem and the series, parallel and cascade association."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What is a quadrupole",
+   "a": {
+    "tag": "Two port network",
+    "color": "verde",
+    "items": [
+     "Black box with **input (port 1)** and **output (port 2)**",
+     "Variables: **V₁, I₁, V₂, I₂** (incoming currents)",
+     "It is described by **parameters**, without knowing its interior",
+     "Condition: the current that **enters** through one terminal **leaves** through the other of the same port"
+    ]
+   },
+   "b": {
+    "tag": "Reciprocity and symmetry",
+    "color": "rojo",
+    "items": [
+     "**Bilateral**: behaves the same in both directions",
+     "**Reciprocal** (reciprocity theorem): **z₁₂ = z₂₁** · **y₁₂ = y₂₁** · **AD − BC = 1**",
+     "**Symmetric**: can be inverted without changing anything: **z₁₁ = z₂₂** · **A = D**",
+     "Networks with **dependent sources** may not be reciprocal"
+    ]
+   },
+   "narracion": [
+    "A quadrupole is a two-port network: one input, port one, and one output, port two. Its variables are V one, I one, V two and I two, with the currents entering. It is described with parameters, without knowing its interior.",
+    "It is bilateral if it behaves the same in both directions. It is reciprocal, by the reciprocity theorem, if z twelve is equal to z twenty-one, and A D minus B C is equal to one. It is symmetric if it can be reversed without changing anything, with z eleven equal to z twenty-two and A equal to D. Networks with dependent sources may not be reciprocal."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Parameter sets",
+   "columnas": [
+    "Parameters",
+    "Equations",
+    "They are obtained with"
+   ],
+   "filas": [
+    [
+     "**z (impedancia)**",
+     "V₁ = z₁₁I₁ + z₁₂I₂ · V₂ = z₂₁I₁ + z₂₂I₂",
+     "Open circuit ports"
+    ],
+    [
+     "**y (admitancia)**",
+     "I₁ = y₁₁V₁ + y₁₂V₂ · I₂ = y₂₁V₁ + y₂₂V₂",
+     "Shorted ports"
+    ],
+    [
+     "**h (hybrids)**",
+     "V₁ = h₁₁I₁ + h₁₂V₂ · I₂ = h₂₁I₁ + h₂₂V₂",
+     "Short entry, open exit (mixed)"
+    ],
+    [
+     "**F or ABCD (cascade)**",
+     "V₁ = A·V₂ − B·I₂ · I₁ = C·V₂ − D·I₂",
+     "Match the input with the output"
+    ]
+   ],
+   "nota": "h is widely used in transistors ABCD (F) is ideal for cascading networks",
+   "narracion": [
+    "The parameter sets. The z parameters, impedance: V one and V two as a function of I one and I two; are obtained with the ports in open circuit. The y, of admittance: I one and I two as a function of V one and V two; with ports shorted. The h, hybrids: V one and I two as a function of I one and V two; widely used in transistors. And the F or A B C D, cascade: relate the input to the output and are ideal for connecting cascade networks."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Quadrupole Association",
+   "columnas": [
+    "Connection",
+    "What is added or multiplied",
+    "Parameters to use"
+   ],
+   "filas": [
+    [
+     "**Serie**",
+     "The matrices are **added**",
+     "z"
+    ],
+    [
+     "**Paralelo**",
+     "The matrices are **added**",
+     "and"
+    ],
+    [
+     "**Cascada**",
+     "Matrices are **multiplied** in order",
+     "ABCD (F)"
+    ],
+    [
+     "**Serie-paralelo**",
+     "Se **suman**",
+     "h"
+    ]
+   ],
+   "nota": "For the waterfall, the order matters: from the entrance to the exit",
+   "narracion": [
+    "The association of quadrupoles. The z matrices are added in series. In parallel, the matrices and are added. In cascade, the matrices A B C D are multiplied, in order from the input to the output, and the order matters. And in parallel series the matrices h are added."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Cascade example: 20 Ω series resistor and 10 Ω parallel resistor",
+   "formulas": [
+    {
+     "nombre": "ABCD Matrices",
+     "expr": "[1 20; 0 1] (serie) y [1 0; 0.1 1] (paralelo)",
+     "nota": "parallel: C = 1/R = 0.1 S"
+    },
+    {
+     "nombre": "Product (cascade)",
+     "expr": "[1 20; 0 1] × [1 0; 0.1 1] = [3 20; 0.1 1]",
+     "nota": "A = 3 · B = 20 Ω · C = 0.1 S · D = 1"
+    },
+    {
+     "nombre": "Verification and conversion",
+     "expr": "AD − BC = 3 − 2 = 1 → reciprocal · z₁₁ = A/C = 30 Ω",
+     "nota": "z₂₁ = 1/C = 10 Ω · z₂₂ = D/C = 10 Ω"
+    }
+   ],
+   "narracion": [
+    "A series resistor of twenty ohms followed by a parallel resistor of ten. The matrices A B C D are one, twenty, zero, one for the series, and one, zero, zero point one, one for the parallel, where C is one over R. The cascade product is three, twenty, zero point one, one. We verify: A D minus B C is three minus two, one: it is reciprocal. And converting: z eleven is A between C, thirty ohms; z twenty-one is one over C, ten ohms; and z twenty-two is D between C, ten ohms."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To connect quadrupoles in cascade, it is convenient to use the parameters:",
+   "opciones": [
+    "z",
+    "and",
+    "ABCD (F)",
+    "Just h"
+   ],
+   "correcta": "c",
+   "explicacion": "The ABCD matrices are multiplied in order.",
+   "explicacion_voz": "The ABCD matrices are multiplied in order."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A reciprocal network fulfills:",
+   "opciones": [
+    "A = D",
+    "z₁₁ = z₂₂",
+    "AD + BC = 1",
+    "z₁₂ = z₂₁"
+   ],
+   "correcta": "d",
+   "explicacion": "Also y₁₂ = y₂₁ and AD − BC = 1.",
+   "explicacion_voz": "Also y₁₂ = y₂₁ and AD − BC = 1."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Two quadrupoles connected in parallel are solved by adding their matrices:",
+   "opciones": [
+    "z",
+    "and",
+    "h",
+    "ABCD"
+   ],
+   "correcta": "b",
+   "explicacion": "In parallel, the admittances (y) are added.",
+   "explicacion_voz": "In parallel, the admittances (y) are added."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A 20 Ω series resistor followed by a 10 Ω parallel resistor forms a quadrupole. (a) Write the ABCD matrix of each. (b) Calculate the waterfall matrix. (c) Is it reciprocal? (d) Calculate z₁₁, z₂₁, and z₂₂. (e) With a 20 Ω load, what is V₂/V₁?",
+   "narracion_enunciado": "A twenty ohm series resistor followed by a ten ohm parallel resistor forms a quadrupole. Write the matrix A B C D of each one. Calculate the waterfall matrix. Tell if it is reciprocal. Calculate z eleven, z twenty-one and z twenty-two. And with a load of twenty ohms, how much is V two divided by V one.",
+   "solucion": [
+    "Serie 20 Ω: **[1 20; 0 1]** · Paralelo 10 Ω: **[1 0; 0.1 1]**",
+    "Cascade: **[3 20; 0.1 1]** → A = 3, B = 20, C = 0.1, D = 1",
+    "AD − BC = 3 × 1 − 20 × 0.1 = **1** → **is reciprocal**",
+    "z₁₁ = A/C = **30 Ω** · z₂₁ = 1/C = **10 Ω** · z₂₂ = D/C = **10 Ω**",
+    "V₂/V₁ = 1 / (A + B/R_L) = 1 / (3 + 1) = **0.25**"
+   ],
+   "narracion_solucion": [
+    "Twenty ohm series: one, twenty, zero, one. Parallel of ten: one, zero, zero point one, one. The waterfall gives three, twenty, zero point one, one. A D minus B C is three times one minus twenty times zero point one: one, so it's reciprocal. z eleven is A between C: thirty ohms; z twenty-one is one among C: ten; and z twenty-two is D between C: ten. And with a twenty ohm load, V two over V one is one over A plus B over R load: one over three plus one, equal to zero point twenty-five."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Quadrupole**: entry and exit; V₁, I₁, V₂, I₂",
+    "**z, y, h, ABCD** describe the network",
+    "**Reciprocal**: z₁₂ = z₂₁ · AD − BC = 1 · **symmetric**: A = D",
+    "**Series** sum z · **parallel** sum y · **cascade** multiplies ABCD",
+    "Cascade: **order** matters"
+   ],
+   "narracion": [
+    "Takeaway for the exam: A quadrupole has an entrance and an exit, with V one, I one, V two, and I two. It is described with parameters z, y, h and A B C D. It is reciprocal if z twelve is equal to z twenty-one, or A D minus B C is one, and symmetrical if A is equal to D. In series the z are added, in parallel the y are added, and in cascade the A B C D are multiplied, where the order matters."
+   ]
+  }
+ ]
+}

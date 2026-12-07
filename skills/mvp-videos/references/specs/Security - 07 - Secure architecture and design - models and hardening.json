@@ -1,0 +1,226 @@
+{
+ "curso": "Security",
+ "tema": "Secure architecture and design - models and hardening",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 7",
+   "titulo": "Architecture and ==secure design==: models and hardening",
+   "subtitulo": "Cloud · private · hybrid · on-premise · air gap · rings · defense in depth",
+   "narracion": [
+    "Security review. Topic seven: secure architecture and design: models and hardening. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Deployment and security models",
+   "columnas": [
+    "model",
+    "Idea",
+    "Advantages / responsibility"
+   ],
+   "filas": [
+    [
+     "**Public cloud** (SaaS, PaaS)",
+     "Services from a provider",
+     "**Maintenance, patching, SLA**, easy to configure"
+    ],
+    [
+     "**Private cloud** (IaaS)",
+     "**Owned or dedicated infrastructure**: servers, CPU, VLAN",
+     "**Exclusive use**; every access **justified and authorized**"
+    ],
+    [
+     "**Hybrid**",
+     "**Public + private/on-premise** connected",
+     "**High availability**; responds with a local service"
+    ],
+    [
+     "**On-premise**",
+     "Everything in **your own facilities**",
+     "**I do not depend on anyone**, but I am **responsible for everything**"
+    ]
+   ],
+   "nota": "The decision depends on data, cost, compliance and the required control",
+   "narracion": [
+    "The public cloud, with S a a S and P a a S, offers services from a provider; Advantages: maintenance, patching and S L A, and it is easy to configure. The private cloud, with I a a S, is owned or dedicated infrastructure, with servers, C P U and V LAN; it has exclusive use, and every access must be justified and authorized. The hybrid one combines public and private or on-premise; it provides high availability and can respond with a local service. And the on-premise one has everything in its own facilities: I do not depend on anyone, but I am responsible for everything. The decision depends on data, cost, compliance and the required control."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Closed and open systems: air gap",
+   "a": {
+    "tag": "Closed vs open",
+    "color": "verde",
+    "items": [
+     "**Closed (0):** does not interact with the external environment",
+     "**Open (1):** can interact at a distance (network)",
+     "**Air-gapped:** **physically isolated** from any external network",
+     "It is **binary**: either there is a connection, or there is not"
+    ]
+   },
+   "b": {
+    "tag": "Where it is used",
+    "items": [
+     "**Critical** infrastructure worldwide",
+     "**Military**, **industrial (SCADA)** and energy systems",
+     "The **closer to ring 0**, the more **isolated**",
+     "Cost: **hard to update** and to operate"
+    ]
+   },
+   "narracion": [
+    "A closed system, zero, does not interact with the external environment; an open one, one, can interact at a distance, over the network. Air gapped means physically isolated from any external network. It is binary: either there is a connection, or there is not.",
+    "It is used in critical infrastructure worldwide: military, industrial, S C A D A and energy systems. The closer to ring zero, the more isolated. And its cost is that it is hard to update and to operate."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Protection rings and zones",
+   "nodos": [
+    {
+     "titulo": "Ring 0",
+     "texto": "Critical: isolated (air gap)"
+    },
+    {
+     "titulo": "Ring 1",
+     "texto": "Internal data and servers"
+    },
+    {
+     "titulo": "Ring 2",
+     "texto": "Applications and users"
+    },
+    {
+     "titulo": "DMZ",
+     "texto": "Exposed public services"
+    },
+    {
+     "titulo": "Internet",
+     "texto": "Untrusted"
+    }
+   ],
+   "pie": "The infrastructure is cataloged and assigned a ring according to its priority; the DMZ is the exposed intermediate zone",
+   "narracion": [
+    "Protection rings and zones. Ring zero: the critical, isolated with air gap. Ring one: internal data and servers. Ring two: applications and users. The D M Z: exposed public services. And the Internet: untrusted. The infrastructure and each resource are cataloged, and a ring is assigned according to their priority. The D M Z is the exposed intermediate zone."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Defense in depth",
+   "a": {
+    "tag": "principle",
+    "color": "verde",
+    "items": [
+     "**Several layers** of defense: if one fails, another protects",
+     "**Prioritize** the infrastructure **most exposed to attacks**",
+     "**The more defenseless, the more defenses** are put in place",
+     "**Combine at least two** controls"
+    ]
+   },
+   "b": {
+    "tag": "Typical layers",
+    "items": [
+     "**Perimeter:** firewall, WAF, IPS",
+     "**Network:** segmentation, VLAN, DMZ",
+     "**Data:** **cryptography**, **DBF**",
+     "**People and processes:** MFA, least privilege, auditing"
+    ]
+   },
+   "narracion": [
+    "Defense in depth uses several layers of defense: if one fails, another protects. The infrastructure most exposed to attacks is prioritized: the more defenseless, the more defenses are put in place. And at least two controls are combined.",
+    "The typical layers: perimeter, with firewall, W A F and I P S; network, with segmentation, V LAN and D M Z; data, with cryptography and D B F; and people and processes, with M F A, least privilege and auditing."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Hardening: strengthening a system",
+   "pasos": [
+    {
+     "titulo": "1. Audit the components",
+     "texto": "What software, services and ports exist"
+    },
+    {
+     "titulo": "2. Remove or stop what is unnecessary",
+     "texto": "Fewer components = smaller attack surface"
+    },
+    {
+     "titulo": "3. Close ports",
+     "texto": "Only the necessary ones (e.g. with iptables)"
+    },
+    {
+     "titulo": "4. Credentials and accounts",
+     "texto": "Change the factory ones; remove leftover accounts"
+    },
+    {
+     "titulo": "5. Permissions and patches",
+     "texto": "Groups with least privilege; updates up to date"
+    }
+   ],
+   "narracion": [
+    "Hardening, strengthening a system. One: audit the components: what software, services and ports exist. Two: remove or stop what is unnecessary; fewer components, smaller attack surface. Three: close ports, leaving only the necessary ones, for example with iptables. Four: change the factory credentials and remove leftover accounts. And five: assign permissions by groups with least privilege and keep patches up to date."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An “air-gapped” system is one that:",
+   "opciones": [
+    "It is in the public cloud",
+    "It is physically isolated from external networks",
+    "Use only Wi-Fi",
+    "Has many inline firewalls"
+   ],
+   "correcta": "b",
+   "explicacion": "It has no connection to external networks: it is a closed system.",
+   "explicacion_voz": "It has no connection to external networks: it is a closed system."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these actions is NOT part of hardening?",
+   "opciones": [
+    "Closing unnecessary ports",
+    "Applying security patches",
+    "Removing accounts that are not used",
+    "Keeping the default credentials"
+   ],
+   "correcta": "d",
+   "explicacion": "Factory credentials are a known vulnerability.",
+   "explicacion_voz": "Factory credentials are a known vulnerability."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Defense in depth consists of:",
+   "opciones": [
+    "Combining several layers of defense",
+    "Using a single very powerful firewall",
+    "Hiding the encryption algorithm",
+    "Shutting down the servers at night"
+   ],
+   "correcta": "a",
+   "explicacion": "If one layer fails, another keeps protecting.",
+   "explicacion_voz": "If one layer fails, another keeps protecting."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A clinic sets up a new server (admin/admin) with ports 23 (Telnet), 22 (SSH), 80, 443 and 3306 (database) open; it should only offer an appointment website and store medical records. (1) Which deployment model is suitable for medical records with high availability and control? (2) Which ports would you close or restrict? (3) What would you do with the admin/admin account? (4) Which layers would you combine? ==Solve.==",
+   "narracion_enunciado": "Applied case. A clinic sets up a new server with user admin and password admin, with ports twenty-three Telnet, twenty-two S S H, eighty, four hundred forty-three and three thousand three hundred six for the database open; it should only offer an appointment website and store medical records. One: which deployment model is suitable for medical records with high availability and control. Two: which ports would you close or restrict. Three: what would you do with the admin admin account. Four: which layers would you combine. Solve.",
+   "solucion": [
+    "(1) **Hybrid**: sensitive data in **private/on-premise** + public web with high availability",
+    "(2) **Close 23** (Telnet) and **3306** (DB); **restrict 22** to manage IPs; **leave 80/443** (with a redirect to HTTPS)",
+    "(3) **Change the credential** and **delete or rename** the default account; **MFA**",
+    "(4) **Firewall + WAF + encryption + DBF**, **segmentation** (DMZ for the web) and **patches**"
+   ],
+   "narracion_solucion": "Proposal. One: hybrid; sensitive data in the private or on-premise cloud and the public web with high availability. Two: close twenty-three, Telnet, and three thousand three hundred six, the database; restrict twenty-two to manage I P addresses; and leave eighty and four hundred forty-three, with a redirect to H T T P S. Three: change the credential, delete or rename the default account and use M F A. And four: firewall, W A F, encryption and D B F, with segmentation, a D M Z for the web, and patches."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Models:** public cloud (SaaS/PaaS) · private (IaaS) · hybrid · on-premise",
+    "**Air gap:** isolated from external networks (0 closed / 1 open) · **rings** + **DMZ**",
+    "**Defense in depth:** several combined layers (firewall, encryption, DBF)",
+    "**Hardening:** audit, remove what is unnecessary, close ports, change credentials, permissions and patches"
+   ],
+   "narracion": [
+    "For the exam. The models are public cloud, with S a a S and P a a S; private, with I a a S; hybrid; and on-premise. The air gap is isolation from external networks; zero is closed and one is open; and there are protection rings and D M Z. Defense in depth combines several layers, such as firewall, encryption and D B F. And hardening consists of auditing, removing what is unnecessary, closing ports, changing credentials, adjusting permissions and applying patches."
+   ]
+  }
+ ]
+}

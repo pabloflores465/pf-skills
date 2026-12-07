@@ -1,0 +1,197 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Personnel security: hiring, agreements and dismissal",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 5",
+   "titulo": "Staff Safety",
+   "subtitulo": "Hiring, employment agreements and dismissal",
+   "narracion": [
+    "In this video we see how personnel safety reduces risks when hiring, signing agreements and when firing someone."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Why it matters",
+   "items": [
+    "In Guatemala there is **crime and money laundering**",
+    "A personnel check may seem normal, but **reduces risk**",
+    "**international standards** are a must",
+    "Even first world countries sometimes **do not apply them**",
+    "A risk position requires **more verification**"
+   ],
+   "narracion": [
+    "Staff safety matters because there is crime and money laundering in Guatemala. To personnel check it may seem normal, but it reduces the risk. International standards are a must, although even first-world countries sometimes do not apply them, and a risk position requires more verification."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Verifications when hiring",
+   "columnas": [
+    "Verification",
+    "What is reviewed"
+   ],
+   "filas": [
+    [
+     "References",
+     "Professional, work and personal"
+    ],
+    [
+     "Data",
+     "CV, past jobs, IPR of the person"
+    ],
+    [
+     "Other records",
+     "Bank, military, civil service"
+    ],
+    [
+     "Evidence",
+     "Drugs, polygraph, psychometrics"
+    ]
+   ],
+   "nota": "For a risk position, the last jobs must be related to risks",
+   "narracion": [
+    "When hiring, professional, work and personal references are verified. The data is verified: the resume, past jobs and that the D P I belongs to the person. Also other records, such as banking, military or civil service, and drugs, polygraph and psychometric tests. For a risk position, the last jobs must be related to risks."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Work agreements",
+   "a": {
+    "tag": "When are they signed?",
+    "color": "verde",
+    "items": [
+     "By **joining** the company",
+     "Being **promoted** to a more sensitive position",
+     "Incluyen **NDA**",
+     "Detallan **consecuencias**"
+    ]
+   },
+   "b": {
+    "tag": "What do they specify?",
+    "color": "rojo",
+    "items": [
+     "What **you must give**",
+     "What **the company will give you**: benefits",
+     "**NDA**: do not go to the competition or within a radius",
+     "Possibility of changing jobs"
+    ]
+   },
+   "narracion": [
+    "Agreements are signed upon joining the company and when promoted to a more sensitive position. They include the N D A and detail the consequences.",
+    "They specify what you must give and what the company will give you, such as benefits. The N D A can prohibit going to the competition, even within a certain radius."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Safe dismissal",
+   "pasos": [
+    {
+     "titulo": "Exit interview",
+     "texto": ""
+    },
+    {
+     "titulo": "Return keys, badges and material",
+     "texto": ""
+    },
+    {
+     "titulo": "Security accompanies you to the exit",
+     "texto": ""
+    },
+    {
+     "titulo": "Change passwords and remove access",
+     "texto": ""
+    },
+    {
+     "titulo": "Notify colleagues",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "In a certain dismissal, an exit interview is carried out, crucial to find out what ails the employee. Return keys, badges, parking permits and all material. Someone from security accompanies him to leave the perimeter. Passwords are changed and access to systems, emails and files is completely removed. And colleagues are notified who is no longer a collaborator and who is new."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Job Description",
+   "items": [
+    "Eliminates **ambiguity** and confusion of requirements",
+    "Define **technologies**, time and experience required",
+    "Includes **legal bases**: what actions apply if the work is wrong",
+    "Indicates penalties for **negligent work**",
+    "They are guides: **they avoid risks**"
+   ],
+   "narracion": [
+    "A good job description removes ambiguity: it defines technologies, time and experience required. It includes legal bases, that is, what actions the employee is subject to if the work is bad, and the penalties for negligent work. They are guides because with them we avoid risks."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these is NOT part of a safe dismissal?",
+   "opciones": [
+    "Return keys and badges",
+    "Remove access to systems",
+    "Leave your passwords active for a few days",
+    "Accompany him outside the perimeter"
+   ],
+   "correcta": "c",
+   "explicacion": "Passwords should be disabled immediately.",
+   "explicacion_voz": "Passwords should be disabled immediately."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An agreement that prevents the employee from leaving with the competition is a:",
+   "opciones": [
+    "SLA",
+    "NDA",
+    "DPI",
+    "Baseline"
+   ],
+   "correcta": "b",
+   "explicacion": "The N D A, confidentiality agreement, can limit competing or going to the competition.",
+   "explicacion_voz": "The N D A, confidentiality agreement, can limit competing or going to the competition."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A well-crafted job description mainly serves to:",
+   "opciones": [
+    "Eliminate requirements ambiguity and risk",
+    "Increase salary",
+    "Replace the interview",
+    "Avoid the NDA"
+   ],
+   "correcta": "a",
+   "explicacion": "Removes ambiguity and confusion from requirements.",
+   "explicacion_voz": "Removes ambiguity and confusion from requirements."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A systems administrator is fired in the afternoon. The next day it is detected that he still enters the servers with his username, and it is discovered that he took his corporate laptop and a badge. He had gone to work with the competition. What went wrong and what should have been done?",
+   "narracion_enunciado": "A systems administrator is fired in the afternoon. The next day it is detected that he still enters the servers with his username, and it is discovered that he took his corporate laptop and a badge. In addition, he went to work with the competition. What went wrong and what should have been done?",
+   "solucion": [
+    "Failed: **unrevoked accesses** on the same day",
+    "Failed: **laptop and badge** were not recovered",
+    "Should have: **disable username and passwords** when notifying",
+    "Had to: **return material** and security escort",
+    "Should have: **NDA** signed and exit interview"
+   ],
+   "narracion_solucion": [
+    "It failed that the accesses were not revoked on the same day, and that the laptop and the badge were not recovered. Username and passwords should have been disabled upon notification, the material should be returned with a security escort, and a signed N D A and an exit interview should have been provided."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Recruitment**: references, data, records, tests",
+    "**Agreements** and **NDA** upon entry and promotion",
+    "**Dismissal**: return everything, remove access, escort",
+    "**Job Description** unambiguous",
+    "All this **avoids risks**"
+   ],
+   "narracion": [
+    "To take to the exam: when hiring, references, data, records and tests are verified. The agreements and N D A are signed upon entry and upon promotion. Upon dismissal, everything is returned, access is removed and the person is escorted. And the unambiguous job description avoids risks."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Microservices and Interpreter pattern",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 5",
+   "titulo": "==Microservices== and Interpreter",
+   "subtitulo": "Topologies · challenges · SOA vs microservices · Interpreter pattern",
+   "narracion": [
+    "Systems architecture review. Topic five: microservices and the interpreter pattern. We will see their topologies, their challenges, the difference with S O A and the components of the interpreter. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Microservices",
+   "items": [
+    "Each component is a **separate unit and deployed separately**",
+    "Allows **continuous delivery**: only the component that changes is deployed",
+    "**Variable-granularity, **single-purpose** service components**",
+    "**Distributed** and highly decoupled architecture, with remote access"
+   ],
+   "narracion": [
+    "In microservices, each component is a separate unit, deployed separately. This allows continuous delivery, because only the component that changes is put into production. Service components have variable granularity and a single purpose. It is a distributed and highly decoupled architecture, with remote access."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What problems does it solve?",
+   "a": {
+    "tag": "Monolithic applications",
+    "color": "rojo",
+    "items": [
+     "**Tightly coupled** components",
+     "Difficult to change, test and deploy with continuous delivery"
+    ]
+   },
+   "b": {
+    "tag": "Heavy SOA",
+    "color": "verde",
+    "items": [
+     "Complex, expensive and overkill for most applications",
+     "Microservices **simplify** orchestration, connectivity and services"
+    ]
+   },
+   "pie": "It evolved from **monolithic layered** applications and distributed applications with **SOA**.",
+   "narracion": [
+    "Microservices solve two problems. Monolithic applications, with closely coupled components, difficult to change, test and deploy. And heavy SOA, which is complex, expensive and overkill for most applications. This style evolved from monolithic layered applications and distributed applications with S O A."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Three microservices topologies",
+   "columnas": [
+    "Topology",
+    "Characteristics"
+   ],
+   "filas": [
+    [
+     "REST-based API",
+     "Very granular services with one or two modules, accessed by a **REST web API**; e.g. Google and Amazon cloud services"
+    ],
+    [
+     "REST-based application",
+     "Requests for a **web application or fat client**; **larger** services; low complexity SMEs"
+    ],
+    [
+     "Centralized messaging",
+     "Use a **lightweight message broker** (ActiveMQ, HornetQ); queuing, asynchronous, better balancing; risk of **single point of failure**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "There are three topologies. REST based API: Very granular services, accessed by a REST web API, such as Google and Amazon services.",
+    "Application REST based: requests come through a web or thick client application, and services are larger; It is common in low complexity SMEs.",
+    "Centralized messaging: Use a lightweight message broker, such as ActiveMQ, with queues, asynchronous messages, and better balancing. Your single point of failure risk is managed with broker pooling and federation."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Challenges and comparison with SOA",
+   "a": {
+    "tag": "Microservices challenges",
+    "color": "rojo",
+    "items": [
+     "Define **granularity**: too coarse loses the benefit; very thin looks like heavy SOA",
+     "Communication between services can force **couplings**",
+     "**Do not use** if service orchestration is not avoided"
+    ]
+   },
+   "b": {
+    "tag": "SOA vs. microservices",
+    "items": [
+     "**SOA:** orchestration, complex messaging, high investment",
+     "**Microservices:** simple services, independent deployment, light transport"
+    ]
+   },
+   "narracion": [
+    "The big challenge is defining the granularity. If it is too thick, the benefit is lost; If it is very thin, it looks like a heavy and expensive S O A. Additionally, communication between services can force couplings, and you should not use microservices if orchestration cannot be avoided.",
+    "Compared to S O A, microservices use simpler services, independent deployment and lightweight transport, without complex orchestration."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Pattern Performer: components",
+   "columnas": [
+    "components",
+    "function"
+   ],
+   "filas": [
+    [
+     "customer",
+     "Triggers execution of the interpreter"
+    ],
+    [
+     "Context",
+     "Carries the **global information** used by the interpreter"
+    ],
+    [
+     "AbstractExpression",
+     "Interface with the basic structure of an expression"
+    ],
+    [
+     "TerminalExpression",
+     "Expression that **ends** a branch or subtree"
+    ],
+    [
+     "NonTerminalExpression",
+     "**compound** expression; is interpreted by **recursion** until reaching a terminal"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "One class for each symbol or rule of the language. It is used in DB languages (**SQL**) and protocols. **Advantage:** dynamic, uncompiled. **Disadvantage:** complex grammars difficult to maintain.",
+   "narracion": [
+    "The interpreter pattern evaluates expressions of a language, with a class for each symbol or rule. It is used in database languages, such as S Q L, and in protocols.",
+    "Its components are: the client, which starts the execution; the context, with global information; the abstract expression, which is the interface; the terminal expression, which ends a branch; and the non-terminal, compound, which is interpreted by recursion until reaching a terminal.",
+    "Its advantage is dynamic behavior, without compiling after changes. Its disadvantage is that complex grammars are difficult to maintain."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A microservices topology uses a lightweight message broker such as ActiveMQ to access services. Which is it?",
+   "opciones": [
+    "REST-based API",
+    "REST-based application",
+    "Centralized messaging",
+    "Layered monolithic"
+   ],
+   "correcta": "c",
+   "explicacion": "Centralized Messaging: Lightweight agent with queues and asynchronous messages.",
+   "explicacion_voz": "Centralized Messaging: Uses a lightweight agent with queues and asynchronous messages."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the main challenge of microservices architecture?",
+   "opciones": [
+    "Determine the granularity of service components",
+    "That does not allow continuous delivery",
+    "Which cannot be deployed separately",
+    "Which requires a single server"
+   ],
+   "correcta": "a",
+   "explicacion": "Granularity: too coarse loses the benefit; Very thin looks like heavy SOA.",
+   "explicacion_voz": "The main challenge is granularity: too coarse loses the benefit and too fine looks like heavy S O A."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the Interpreter pattern, which component is a compound expression that is interpreted by recursion?",
+   "opciones": [
+    "TerminalExpression",
+    "Context",
+    "NonTerminalExpression",
+    "customer"
+   ],
+   "correcta": "c",
+   "explicacion": "The non-terminal expression contains other expressions and is evaluated recursively to a terminal.",
+   "explicacion_voz": "The non-terminal expression contains other expressions and is evaluated recursively until it reaches a terminal."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A store has a layered monolith that is difficult to deploy. (1) They want to deploy only the payments module when it changes, (2) expose small services through an API to their partners, (3) interpret discount rules written by the business in a mini-language. ==Propose architecture and pattern for each point.==",
+   "narracion_enunciado": "Applied case. A store has a layered monolith that is difficult to deploy. One: they want to deploy only the payments module when it changes. Two: expose small services for an A P I to your partners. Three: interpret discount rules written by the business in a mini language. Propose architecture and pattern for each point.",
+   "solucion": [
+    "(1) **Microservices**: separately deployed units and continuous delivery",
+    "(2) **REST-based API** topology: granular services behind a web API",
+    "(3) Pattern **Interpreter**: one class per symbol; terminal and non-terminal expressions",
+    "Take care of **granularity** so as not to end up in a heavy SOA"
+   ],
+   "narracion_solucion": "Proposal. One: microservices, with separately deployed units and continuous delivery. Two: the A P I REST based topology, with granular services behind a web A P I. Three: the interpreter pattern, with one class per symbol, terminal and non-terminal expressions. And you have to take care of the granularity so as not to end up in a heavy S O A."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Microservices:** separate units, independent deployment, continuous delivery",
+    "**Topologies:** REST-based API, REST-based Application, centralized messaging",
+    "**Challenge:** granularity; do not use if orchestration is not avoided",
+    "**Interpreter:** client, context, abstract expression, terminal and non-terminal",
+    "Advantage: dynamic; disadvantages: complex grammars"
+   ],
+   "narracion": [
+    "To take the exam. Microservices: separate units, independent deployment and continuous delivery. Three topologies: API REST based, Application REST based and centralized messaging. The challenge is granularity. And the interpreter has client, context, abstract expression, terminal and non-terminal; It is dynamic, but complex grammars are difficult to maintain."
+   ]
+  }
+ ]
+}

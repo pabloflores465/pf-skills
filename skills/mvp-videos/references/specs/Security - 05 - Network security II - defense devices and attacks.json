@@ -1,0 +1,220 @@
+{
+ "curso": "Security",
+ "tema": "Network security II - defense devices and attacks",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 5",
+   "titulo": "Network security II: ==defense== and attacks",
+   "subtitulo": "Firewall · proxy · WAF · SIEM · DoS/DDoS · spoofing · MITM · dictionary",
+   "narracion": [
+    "Security review. Topic five: network security, part two: defense devices and attacks. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Where the devices are located",
+   "nodos": [
+    {
+     "titulo": "Internet",
+     "texto": "Origin of the traffic"
+    },
+    {
+     "titulo": "Router",
+     "texto": "First border"
+    },
+    {
+     "titulo": "Firewall/WAF/IPS",
+     "texto": "Filtering and inspection"
+    },
+    {
+     "titulo": "Reverse proxy / load balancer",
+     "texto": "Hides and distributes"
+    },
+    {
+     "titulo": "Switch → servers",
+     "texto": "Web apps (+RASP), DB, PCs"
+    }
+   ],
+   "pie": "SIEM receives logs from all · defense in depth: several layers, not just one",
+   "narracion": [
+    "Where the devices are located. Traffic comes from the Internet and reaches the router, the first border. Then it passes through the firewall, the W A F and the I P S, which filter and inspect. After that, a reverse proxy or load balancer, which hides and distributes. And a switch leads to the servers: web applications, with R A S P, the database and the P C s. The S I E M receives logs from all of them. It is defense in depth: several layers, not just one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Network devices",
+   "columnas": [
+    "Device",
+    "function"
+   ],
+   "filas": [
+    [
+     "**Firewall** (iptables, Windows Firewall)",
+     "Analyzes **packet by packet** and decides **what passes and what does not**"
+    ],
+    [
+     "**NGFW** (next-generation firewall)",
+     "Firewall + **deep inspection**, **application** control and **IPS**"
+    ],
+    [
+     "**Forward proxy**",
+     "Represents the **client** toward the Internet: filters and **hides the user**"
+    ],
+    [
+     "**Reverse proxy**",
+     "Represents the **server**: **masks the technology**, the **IP** and the **DB version**"
+    ],
+    [
+     "**Load balancer**",
+     "Distributes traffic among servers: **high availability**"
+    ]
+   ],
+   "nota": "Forward proxy: protects the one going out · Reverse proxy: protects the server (the app developer sees it)",
+   "narracion": [
+    "The firewall, such as iptables or Windows Firewall, analyzes packet by packet and decides what passes and what does not. The N G F W, next-generation firewall, adds deep inspection, application control and I P S. The forward proxy represents the client toward the Internet: it filters and hides the user. The reverse proxy represents the server: it masks the technology, the I P and the database version. And the load balancer distributes traffic among servers, to provide high availability."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Application and monitoring devices",
+   "columnas": [
+    "Device",
+    "function"
+   ],
+   "filas": [
+    [
+     "**WAF** (Web Application Firewall)",
+     "Inspects **HTTP/HTTPS (layer 7)**: blocks **SQLi, XSS**…"
+    ],
+    [
+     "**DBF** (Database Firewall)",
+     "Monitors and blocks anomalous **SQL queries** to the DB"
+    ],
+    [
+     "**RASP**",
+     "Runs **inside the application**: analyzes its **execution** to detect attacks"
+    ],
+    [
+     "**IDS / IPS**",
+     "**IDS detects and alerts**; **IPS is inline and blocks**"
+    ],
+    [
+     "**SIEM**",
+     "**Centralizes and correlates logs** and alerts from all devices"
+    ],
+    [
+     "**Anti-DDoS** (e.g. Arbor)",
+     "**Absorbs or filters** traffic from volumetric attacks"
+    ]
+   ],
+   "nota": "Each one covers a different layer: none replaces the others",
+   "narracion": [
+    "The W A F inspects H T T P and H T T P S, layer seven, and blocks S Q L i, X S S and more. The D B F monitors and blocks anomalous S Q L queries to the database. The R A S P runs inside the application and analyzes its execution to detect attacks. The I D S detects and alerts; the I P S is inline and blocks. The S I E M centralizes and correlates the logs and alerts from all devices. And the anti D D o S, such as Arbor, absorbs or filters traffic from volumetric attacks. Each one covers a different layer: none replaces the others."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Network attacks and their countermeasure",
+   "columnas": [
+    "attack",
+    "How it works",
+    "Countermeasure"
+   ],
+   "filas": [
+    [
+     "**DoS / DDoS**",
+     "One source or **many (botnet)** saturate the service",
+     "**Anti-DDoS**, rate limits, balancing"
+    ],
+    [
+     "**IP spoofing**",
+     "**Falsifies the source IP**",
+     "**Ingress/egress filtering** (BCP 38)"
+    ],
+    [
+     "**MITM**",
+     "The attacker **places itself in the middle** and reads or alters",
+     "**Encryption** (TLS), DAI, VPN"
+    ],
+    [
+     "**Dictionary**",
+     "Tries **likely words** from a list",
+     "**Long keys**, lockout, MFA"
+    ],
+    [
+     "**Brute force**",
+     "Tries **all combinations**",
+     "**Length**, lockout, MFA"
+    ]
+   ],
+   "nota": "Dictionary: short, fast list · Brute force: exhaustive and slow",
+   "narracion": [
+    "In a D o S or D D o S, one source or many, a botnet, saturate the service; the countermeasure is anti D D or S, rate limits and balancing. In I P spoofing, the source I P is falsified; it is fought with ingress and egress filtering. In M I T M, the attacker places itself in the middle and reads or alters; it is fought with encryption, D A I and V P N. In the dictionary attack, likely words from a list are tried; it is fought with long keys, lockout and M F A. And in brute force, all combinations are tried; it is fought with length, lockout and M F A. The dictionary is a short, fast list; Brute force is exhaustive and slow."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which device inspects HTTP/HTTPS and blocks SQL Injection and XSS?",
+   "opciones": [
+    "switch",
+    "Router",
+    "WAF",
+    "load balancer"
+   ],
+   "correcta": "c",
+   "explicacion": "The WAF protects web applications at layer 7.",
+   "explicacion_voz": "The W A F protects web applications at layer seven."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A benefit of the reverse proxy is:",
+   "opciones": [
+    "It increases the user's bandwidth",
+    "It eliminates the need for a firewall",
+    "It encrypts the Wi-Fi password",
+    "Masking the server's technology, IP and DB version"
+   ],
+   "correcta": "d",
+   "explicacion": "The client only sees the proxy, not the backend.",
+   "explicacion_voz": "The client only sees the proxy, not the backend."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which tool centralizes and correlates the logs from several devices?",
+   "opciones": [
+    "SIEM",
+    "NAT",
+    "DHCP",
+    "RASP"
+   ],
+   "correcta": "a",
+   "explicacion": "The SIEM gathers and correlates security events.",
+   "explicacion_voz": "The S I E M gathers and correlates security events."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An online store wants to protect its website. (1) Which device hides the DB version and distributes the load? (2) Which one blocks SQLi over HTTP? (3) Which one correlates the logs from everything? (4) A 6-letter lowercase key: how many brute-force combinations (26⁶) versus a dictionary of 10,000 words? ==Solve.==",
+   "narracion_enunciado": "Applied case. An online store wants to protect its website. One: which device hides the database version and distributes the load. Two: which one blocks S Q L i over H T T P. Three: which one correlates the logs from everything. Four: a six-letter lowercase key; how many combinations are there by brute force, twenty-six to the sixth, versus a dictionary of ten thousand words. Solve.",
+   "solucion": [
+    "(1) **Reverse proxy** (with a **load balancer**)",
+    "(2) **WAF** (and **DBF** for SQL queries to the DB)",
+    "(3) **SIEM**",
+    "(4) **26⁶ = 308 915 776** vs **10 000**: the dictionary is ≈ **30 000 times** smaller → use **long** keys"
+   ],
+   "narracion_solucion": "Proposal. One: the reverse proxy, together with a load balancer. Two: the W A F, and the D B F for S Q L queries to the database. Three: the S I E M. And four: twenty-six to the sixth is three hundred eight million nine hundred fifteen thousand seven hundred seventy-six, against ten thousand: the dictionary is about thirty thousand times smaller, which is why long keys should be used."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Firewall/NGFW** (packets, apps) · **WAF** (HTTP, layer 7) · **DBF** (SQL) · **RASP** (inside the app)",
+    "**Forward proxy** protects the client · **Reverse proxy** protects the server · **Load balancer** distributes",
+    "**IDS** detects · **IPS** blocks · **SIEM** correlates logs",
+    "**DoS/DDoS, spoofing, MITM, dictionary, brute force** and their countermeasures"
+   ],
+   "narracion": [
+    "For the exam. The firewall and the N G F W filter packets and applications; the W A F, H T T P at layer seven; the D B F, S Q L; and the R A S P, inside the app. The forward proxy protects the client, the reverse proxy the server, and the load balancer distributes the load. The I D S detects, the I P S blocks and the S I E M correlates logs. And the attacks are D o S, D D o S, spoofing, M I T M, dictionary and brute force, each with its countermeasure."
+   ]
+  }
+ ]
+}

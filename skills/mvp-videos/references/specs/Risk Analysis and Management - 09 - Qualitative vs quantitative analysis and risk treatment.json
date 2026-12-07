@@ -1,0 +1,183 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Qualitative vs quantitative analysis and risk treatment",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 9",
+   "titulo": "Qualitative vs quantitative analysis and risk treatment",
+   "subtitulo": "SLE, ARO, ALE and the four responses to risk",
+   "narracion": [
+    "In this video we compare qualitative analysis with quantitative analysis, we calculate the expected annual loss, and we see the four ways to treat a risk."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Qualitative vs quantitative",
+   "a": {
+    "tag": "Qualitative",
+    "color": "verde",
+    "items": [
+     "Use **abstraction** and estimates",
+     "Scales: **high, medium, low**",
+     "Fast and cheap",
+     "Subjective"
+    ]
+   },
+   "b": {
+    "tag": "Quantitative",
+    "color": "rojo",
+    "items": [
+     "Use **numbers and probabilities**",
+     "Result in **money**",
+     "Requires more data and software",
+     "Allows **cost-benefit**"
+    ]
+   },
+   "narracion": [
+    "Qualitative analysis uses abstraction and estimates, with scales of high, medium, and low. It's fast and cheap, but subjective.",
+    "Quantitative uses numbers and probabilities, expresses the result in money, requires more data and software, and allows a cost-benefit analysis."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Quantitative analysis",
+   "formulas": [
+    {
+     "nombre": "Incident Loss (SLE)",
+     "expr": "SLE = Asset value × Exposure factor",
+     "nota": "Exposure factor: % of the asset that is lost"
+    },
+    {
+     "nombre": "Expected Annual Loss (ALE)",
+     "expr": "ALE = SLE × ARO",
+     "nota": "ARO = annual rate of occurrence"
+    },
+    {
+     "nombre": "Value of protection",
+     "expr": "ALE before − ALE after − annual cost",
+     "nota": "If it's positive, it's worth it"
+    }
+   ],
+   "narracion": [
+    "The incident loss, S L E, is the value of the asset times the exposure factor, the percentage that is lost. The expected annual loss, A L E, is the S L E times the annual rate of occurrence, A R O. And the value of a protection is the A L E before, minus the A L E after, minus the annual cost of the protection. If it's positive, it's worth it."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Risk treatment",
+   "columnas": [
+    "Answer",
+    "Idea",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Reduction",
+     "Apply controls to reduce risk",
+     "Encryption, antivirus"
+    ],
+    [
+     "Assignment",
+     "Transfer the loss to a third party",
+     "Sure"
+    ],
+    [
+     "Avoidance",
+     "Change the paradigm and don't expose yourself",
+     "Stop risky activity"
+    ],
+    [
+     "Acceptance",
+     "Take the risk if it is unlikely",
+     "Low risk"
+    ]
+   ],
+   "nota": "Residual risk never reaches zero",
+   "narracion": [
+    "Reduction applies controls to lower risk, such as encryption or antivirus. Assignment transfers the loss to a third party, such as an insurer, and allows us to focus on the risks we can defend. Avoidance changes the paradigm to avoid exposing yourself. And acceptance assumes the risk when the probability is low. Residual risk never reaches zero."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Costs and audits",
+   "items": [
+    "The cost is measured in **money**, linked to **KPIs**",
+    "**Internal audits** help discover ALE sooner",
+    "Other costs: **normal operations**, resource allocation",
+    "Resources wasted due to **changes**",
+    "Cost of **protection**, such as encryption"
+   ],
+   "narracion": [
+    "The cost is measured in money and is linked to key indicators, the K P I. Internal audits help to discover the A L E before applying protection. They also count the costs of normal operations, resource allocation, resources wasted by changes, and the cost of protection, such as encryption."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The formula ALE = SLE × ARO calculates:",
+   "opciones": [
+    "The probability",
+    "The expected annual loss",
+    "The cost of insurance",
+    "The exposure factor"
+   ],
+   "correcta": "b",
+   "explicacion": "The A L E is the expected annual loss.",
+   "explicacion_voz": "The A L E is the expected annual loss."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Taking out insurance to transfer the potential loss is:",
+   "opciones": [
+    "Reduction",
+    "Acceptance",
+    "Assignment",
+    "Avoidance"
+   ],
+   "correcta": "c",
+   "explicacion": "Transferring to a third party is assignment.",
+   "explicacion_voz": "Transferring to a third party is assignment."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The analysis using estimates with high, medium and low scales is:",
+   "opciones": [
+    "Quantitative",
+    "Probabilistic",
+    "Finance",
+    "Qualitative"
+   ],
+   "correcta": "d",
+   "explicacion": "It is qualitative analysis.",
+   "explicacion_voz": "It is qualitative analysis."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A server costs Q100,000. If it fails, 40% of its value is lost, and it fails on average once every two years. Protection costs Q8,000 a year and reduces the occurrence to eleven every ten years. Is protection appropriate?",
+   "narracion_enunciado": "A server is worth one hundred thousand quetzales. If it fails, forty percent of its value is lost, and it fails on average once every two years. Protection costs eight thousand quetzales a year and the occurrence drops to eleven every ten years. Is protection appropriate?",
+   "solucion": [
+    "**SLE** = 100,000 × 0.40 = **Q40,000**",
+    "**ALE before** = 40,000 × 0.5 = **Q20,000**",
+    "**ALE after** = 40,000 × 0.1 = **Q4,000**",
+    "Value = 20,000 − 4,000 − 8,000 = **Q8,000**",
+    "Positive: **protection is appropriate**"
+   ],
+   "narracion_solucion": [
+    "The S L E is one hundred thousand times zero point four, forty thousand quetzales. The A L E before is forty thousand times zero point five, twenty thousand. The A L E after is forty thousand times zero point one, four thousand. The value of the protection is twenty thousand, minus four thousand, minus eight thousand: eight thousand quetzales. It's positive, so it is appropriate."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Qualitative**: estimate; **quantitative**: money",
+    "**SLE** = value × exposure factor",
+    "**ALE** = SLE × ARO",
+    "Reduction, allocation, avoidance, acceptance",
+    "Protection is valid if **ALE before − after − cost > 0**"
+   ],
+   "narracion": [
+    "To take to the exam: qualitative analysis estimates and quantitative analysis uses money. The S L E is the value times the exposure factor, and the A L E is the S L E times the A R O. The responses to risk are reduction, allocation, avoidance, and acceptance. And a protection is worth it if the A L E before minus the A L E after minus its cost is positive."
+   ]
+  }
+ ]
+}

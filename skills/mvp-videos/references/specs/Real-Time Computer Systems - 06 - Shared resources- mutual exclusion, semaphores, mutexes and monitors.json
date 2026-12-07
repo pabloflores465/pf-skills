@@ -1,0 +1,187 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Shared resources: mutual exclusion, semaphores, mutexes and monitors",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 6",
+   "titulo": "Shared resources: ==mutual exclusion==",
+   "subtitulo": "Critical section · semaphores · mutex · monitors",
+   "narracion": [
+    "Review of computer systems in real time. Topic six: shared resources, mutual exclusion, semaphores, mutexes and monitors. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Critical section and race condition",
+   "items": [
+    "**Shared resource:** variable, buffer or peripheral used by **several tasks**",
+    "**Critical section:** code that accesses that resource",
+    "**Race condition:** the result **depends on the order** of execution",
+    "**Mutual exclusion:** only **one task at a time** in the critical section"
+   ],
+   "narracion": [
+    "A shared resource is a variable, buffer, or peripheral used by multiple tasks. The critical section is the code that accesses it. There is a race condition when the result depends on the order of execution. And mutual exclusion ensures that only one task at a time is in the critical section."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Race condition example: counter++",
+   "pasos": [
+    {
+     "titulo": "1. Task A reads counter = 5",
+     "texto": ""
+    },
+    {
+     "titulo": "2. An interruption arrives and B enters",
+     "texto": ""
+    },
+    {
+     "titulo": "3. B reads 5, adds 1 and writes 6",
+     "texto": ""
+    },
+    {
+     "titulo": "4. To return, add 1 over its 5 and write 6",
+     "texto": ""
+    },
+    {
+     "titulo": "Result: 6 instead of 7",
+     "texto": "Missed an update"
+    }
+   ],
+   "narracion": [
+    "Example with counter plus more. Task A reads five. An interruption comes and B comes in. B reads five, adds one and writes six. Next, add one over your five and write six. The result is six instead of seven: an update was missed."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Traffic lights",
+   "a": {
+    "tag": "Binary",
+    "color": "verde",
+    "items": [
+     "Value **0 or 1**",
+     "Protect a **single resource**",
+     "You can release it **another task** other than the one that took it"
+    ]
+   },
+   "b": {
+    "tag": "Counter",
+    "items": [
+     "Value **0 to N**",
+     "Controls **N identical resources**",
+     "Example: **pool of 3 buffers**"
+    ]
+   },
+   "narracion": [
+    "The binary semaphore takes a value of zero or one and protects a single resource. It can be released by another task other than the one that took it.",
+    "The counter semaphore takes values from zero to N and controls N identical resources, for example a pool of three buffers."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Operations and mechanisms",
+   "columnas": [
+    "Mechanism",
+    "How it works",
+    "note"
+   ],
+   "filas": [
+    [
+     "**wait / P**",
+     "If the value > 0, it **decrements** it; if 0, the task is **blocked**",
+     "Request the resource"
+    ],
+    [
+     "**signal / V**",
+     "**Increments** the value and wakes up a waiting task",
+     "Release the resource"
+    ],
+    [
+     "**Mutex**",
+     "It has **owner**: only he who takes it releases it",
+     "For **mutual exclusion**"
+    ],
+    [
+     "**Monitor**",
+     "Encapsulates **data + procedures** with exclusive access",
+     "Safe and orderly"
+    ],
+    [
+     "**Deshabilitar interrupciones**",
+     "Nothing interrupts the critical section",
+     "Only for **very short** sections"
+    ]
+   ],
+   "nota": "Traffic light = signaling Mutex = exclusion with owner",
+   "narracion": [
+    "Wait, or P, decrements the value if it is greater than zero; if it is zero, the task is blocked. Signal, or V, increments the value and wakes up a waiting task. The mutex has an owner: only whoever takes it releases it, and it serves for mutual exclusion. The monitor encapsulates data and procedures with exclusive access. And disabling interrupts is only useful for very short sections, because it increases latency. Summary: traffic light is signaling; mutex is exclusion with owner."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The race condition occurs when:",
+   "opciones": [
+    "Two tasks have different priorities",
+    "The result depends on the order of execution on a shared resource",
+    "The quantum is very long",
+    "A task finishes before its deadline"
+   ],
+   "correcta": "b",
+   "explicacion": "Unprotected access causes the order to alter the outcome.",
+   "explicacion_voz": "Unprotected access causes the order to alter the outcome."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What differentiates a mutex from a binary semaphore?",
+   "opciones": [
+    "The mutex has an owner: only whoever takes it releases it",
+    "The mutex counts up to N",
+    "Mutex does not block tasks",
+    "The mutex only exists in hardware"
+   ],
+   "correcta": "a",
+   "explicacion": "Owner ownership is the key difference.",
+   "explicacion_voz": "Owner ownership is the key difference."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To control 3 identical buffers, use:",
+   "opciones": [
+    "to mutex",
+    "A binary semaphore",
+    "Disable interrupts",
+    "A semaphore counter initialized to 3"
+   ],
+   "correcta": "d",
+   "explicacion": "The accountant keeps track of free resources.",
+   "explicacion_voz": "The traffic light counter keeps track of free resources."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Two tasks increment a global variable \"sales\" and sometimes records are lost. (1) What problem occurs? (2) What mechanism would you use and how? (3) When would it be enough to disable interrupts? (4) What semaphore for a pool of 5 connections? ==Solve.==",
+   "narracion_enunciado": "Applied case. Two tasks increment a global variable called sales and sometimes records are lost. One: what problem occurs. Two: what mechanism would you use and how. Three: when it would be enough to disable interruptions. Four: what semaphore would you use for a pool of five connections. Solve.",
+   "solucion": [
+    "(1) **Race condition** in an unprotected **critical section**",
+    "(2) **Mutex**: take it before the increment and **release it** after",
+    "(3) If the section is **very short** and there is no other resource involved",
+    "(4) **Counter semaphore** initialized to **5**"
+   ],
+   "narracion_solucion": "Proposal. One: a race condition in an unprotected critical section. Two: a mutex; It is taken before the increase and released after. Three: it would be enough to disable interruptions if the section is very short. And four: a counter semaphore initialized to five."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Critical section** + **mutual exclusion** avoid race conditions",
+    "**Semaphore:** binary (0/1) or counter (0..N); **wait/P** and **signal/V**",
+    "**Mutex:** has **owner**; The traffic light is used to **signal**",
+    "**Monitor:** data + procedures with exclusive access",
+    "Disable interruptions: **very short sections only**"
+   ],
+   "narracion": [
+    "To take the exam. Critical section and mutual exclusion avoid race conditions. The semaphore can be binary or counter, with wait and signal. The mutex has an owner, and the semaphore serves to signal. The monitor encapsulates data and procedures with exclusive access. And disabling interruptions is only valid in very short sections."
+   ]
+  }
+ ]
+}

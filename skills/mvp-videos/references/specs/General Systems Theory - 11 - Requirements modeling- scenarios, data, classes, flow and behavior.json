@@ -1,0 +1,181 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Requirements modeling: scenarios, data, classes, flow and behavior",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 11",
+   "titulo": "==Requirements Modeling==",
+   "subtitulo": "Scenarios · data · classes · flow · behavior",
+   "narracion": [
+    "Review of general systems theory. Topic eleven: requirements modeling, with scenario models, data, classes, flow and behavior. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Modeling objectives",
+   "items": [
+    "Models of reality: the **first technical sketch** of the system; **text and diagrams**",
+    "Focuses on the **what**, not the **how**",
+    "Three objectives: **describe** what the client requires, **basis for the design** and **validable** requirements upon completion",
+    "It is reviewed to be **correct, complete and consistent**",
+    "Feeds the design of **architecture, interface and components**"
+   ],
+   "narracion": [
+    "Requirements modeling creates models of reality, a first technical sketch of the system, with text and diagrams. It focuses on the what, not the how. It has three objectives: describe what the client requires, establish a basis for the design and define requirements that can be validated upon completion. It is reviewed for correctness, completeness and consistency, and feeds into the architecture, interface and component design."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Five types of models",
+   "columnas": [
+    "model",
+    "What does it represent?"
+   ],
+   "filas": [
+    [
+     "Based on **scenarios**",
+     "The system from the point of view of different **actors**: **use cases**"
+    ],
+    [
+     "**Data**",
+     "The **information domain**: data objects, attributes and relationships; **entity-relationship diagram (ERD)**"
+    ],
+    [
+     "Oriented to **classes**",
+     "Classes with **attributes and operations** and their **collaboration**; **CRC** cards, UML"
+    ],
+    [
+     "**flow oriented**",
+     "Functions and how they **transform data** as it flows through the system (**data flow diagram**)"
+    ],
+    [
+     "De **comportamiento**",
+     "How the software reacts to **external events**: **states**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The five models. Scenario-based: the system from the actors' point of view, with use cases. Data: the information domain, with data objects, attributes and relationships, in an entity relationship diagram. Class-oriented: classes with attributes and operations, and their collaboration. Flow-oriented: functions and how they transform data, in a data flow diagram. And behavioral: how the software reacts to external events, through states."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Data model and data object",
+   "a": {
+    "tag": "data object",
+    "color": "verde",
+    "items": [
+     "**Composite information** with multiple properties or **attributes**",
+     "Contains **data only**, no operations",
+     "It is represented as **table**: headers = attributes; rows = instances",
+     "An **identifier** acts as a key (e.g. serial number)"
+    ]
+   },
+   "b": {
+    "tag": "Attributes",
+    "items": [
+     "**Name** an instance",
+     "**Describe** the instance",
+     "**Reference** another instance in another table",
+     "The set of attributes depends on the **problem context**"
+    ]
+   },
+   "narracion": [
+    "A data object is information composed with several attributes; It contains only data, no operations, and is represented as a table, with attributes as headers and instances as rows. An identifier acts as a key.",
+    "Attributes are used to name an instance, describe it, or reference another instance in another table. The set of attributes depends on the context of the problem."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Approaches and rules of thumb",
+   "a": {
+    "tag": "Two approaches",
+    "color": "verde",
+    "items": [
+     "**Structured analysis:** data and processes are **separate entities**",
+     "**Object-oriented analysis:** classes that **collaborate** (UML and Unified Process)",
+     "**Domain analysis:** finding **reusable** classes or patterns"
+    ]
+   },
+   "b": {
+    "tag": "Rules of thumb (Arlow and Neustadt)",
+    "items": [
+     "**high** abstraction: don't get bogged down in details",
+     "Each element **adds understanding**",
+     "**Delay** infrastructure and non-functional to the design",
+     "**Minimize coupling**; keep it **simple**"
+    ]
+   },
+   "narracion": [
+    "There are two approaches: structured analysis, which separates data and processes, and object-oriented, focused on collaborating classes, such as UML and Unified Process. Domain analysis looks for reusable classes or patterns.",
+    "The rules of thumb: keep a high level of abstraction, let each element add understanding, defer infrastructure and non-functionality to the design, minimize coupling, and keep the model simple."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The model that represents the data objects, their attributes and relationships, using an entity-relationship diagram, is the model:",
+   "opciones": [
+    "Behavioral",
+    "flow",
+    "data",
+    "Of scenarios"
+   ],
+   "correcta": "c",
+   "explicacion": "The data model uses data objects and the DER.",
+   "explicacion_voz": "The data model uses data objects, attributes, relationships, and the entity relationship diagram."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The model that shows how the software reacts to external events is:",
+   "opciones": [
+    "Scenario-based",
+    "Behavioral",
+    "Class-oriented",
+    "data"
+   ],
+   "correcta": "b",
+   "explicacion": "Behavior: response to external events through states.",
+   "explicacion_voz": "The behavioral model shows how the software reacts to external events."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "During requirements modeling, the focus is on:",
+   "opciones": [
+    "How the database is implemented",
+    "The what, not the how",
+    "Network infrastructure",
+    "The source code"
+   ],
+   "correcta": "b",
+   "explicacion": "Requirements modeling answers the what, not the how.",
+   "explicacion_voz": "Requirements modeling focuses on the what, not the how."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "They model a library system. (1) A member requests a book and the librarian registers it: what model? (2) Book with title, author, ISBN and partner: what model and what is the identifier? (3) How a book changes from “available” to “borrowed” upon the loan event: what model? (4) Has the database engine been decided yet? ==Solve.==",
+   "narracion_enunciado": "Applied case. They model a library system. One: a member asks for a book and the librarian registers it, what a model. Two: book with title, author, I S B N and partner, what model and what is the identifier. Three: how a book changes from available to borrowed upon the loan event, what model. And four: the database engine is already decided. Solve.",
+   "solucion": [
+    "(1) Model based on **scenarios** (use case, actors: partner and librarian)",
+    "(2) **data** model (Book data object); identifier: **ISBN**",
+    "(3) **behavior** model: state diagram for events",
+    "(4) **No**: infrastructure is delayed until **design**; now the **what** matters"
+   ],
+   "narracion_solucion": "Proposal. One: scenario-based model, with a use case and the partners and librarian actors. Two: data model, with the book data object; the identifier is I S B N. Three: behavioral model, with a state diagram for events. Four: no; infrastructure is delayed until design, because now what matters."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Modeling:** what, not how; design basis",
+    "**Scenarios** · **data (DER)** · **classes (CRC, UML)** · **flow (DFD)** · **behavior (states)**",
+    "**Data object:** data only; identifier as key",
+    "**Structured** vs **object-oriented**; domain analysis",
+    "Rules: high abstraction, low coupling, simple"
+   ],
+   "narracion": [
+    "To take the exam. Modeling responds to what and not how, and is the basis of design. Five models: scenarios, data with D E R, classes with cards C R C and U M L, flow with D F D, and behavior with states. The data object contains only data, with an identifier as a key. There is structured and object-oriented approach, and domain analysis. And the rules: high abstraction, low coupling and simplicity."
+   ]
+  }
+ ]
+}

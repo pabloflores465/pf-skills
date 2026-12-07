@@ -1,0 +1,208 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Software documentation and technical debt",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 12",
+   "titulo": "Documentation and ==technical debt==",
+   "subtitulo": "Technical documentation · user manuals · technical debt · 3 questions and a case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: software documentation and technical debt. We will look at the two types of documentation, how they are produced, and what technical debt is and how it is paid. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Two branches of documentation",
+   "a": {
+    "tag": "Technical",
+    "color": "verde",
+    "titulo": "For developers and QA",
+    "items": [
+     "Specifications and **architecture**",
+     "Database and **UML** diagrams",
+     "Project structure, classes, functions and variables"
+    ]
+   },
+   "b": {
+    "tag": "End user",
+    "titulo": "For whoever uses the system",
+    "items": [
+     "**Manuals** for use",
+     "Reference or step-by-step guide",
+     "Simple language, without internal details"
+    ]
+   },
+   "pie": "All documentation must be **specific, concise and relevant**.",
+   "narracion": [
+    "There are two branches of documentation. The technical one, aimed at developers and QA, includes specifications, architecture, database, U M L diagrams, project structure, classes, functions and variables. The end-user one is the manuals for whoever uses the system.",
+    "All documentation must be specific, concise and relevant."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Technical documentation: three decisions",
+   "pasos": [
+    {
+     "titulo": "1. What to include",
+     "texto": "architecture, DB, UML, project structure"
+    },
+    {
+     "titulo": "2. What goes in the code",
+     "texto": "comments and generated documentation: Javadoc, DocFX, PHP Documentor"
+    },
+    {
+     "titulo": "3. What tool to use",
+     "texto": "Word or Google Docs, Confluence, RoboHelp, LaTeX, Markdown"
+    }
+   ],
+   "narracion": [
+    "Three decisions are made for technical documentation. First, what to include: architecture, database, U M L and project structure. Second, what goes inside the code, such as comments, with tools such as Javadoc in Java, DocFX in C sharp and PHP Documentor. And third, what tool to use: Word or Google Docs, Confluence, RoboHelp, LaTeX or Markdown."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Documentation for the end user",
+   "columnas": [
+    "elements",
+    "What is defined"
+   ],
+   "filas": [
+    [
+     "objective",
+     "What the document is for"
+    ],
+    [
+     "Users",
+     "Who will use it and their technical level"
+    ],
+    [
+     "Format",
+     "Reference manual: each function or button. User guide: one task step by step"
+    ],
+    [
+     "Presentation",
+     "Printed, PDF or help, online"
+    ],
+    [
+     "Tools",
+     "What it is produced with"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "For the end user, the objective, the users, the format, the presentation and the tool are defined.",
+    "In the format, a reference manual describes each function or button, while a user guide explains how to do a task step by step. The presentation can be printed, in P D For help, or online."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Technical debt",
+   "items": [
+    "**Future extra work** for choosing an easy solution in the short term instead of the best global one",
+    "It is also called **design debt**",
+    "It is paid with **refactoring**",
+    "**Causes:** delivery pressure (time to market), poor code review, little testing and lack of knowledge"
+   ],
+   "pie": "It is not always bad, but it **must be paid**.",
+   "narracion": [
+    "Technical debt is the future extra work for choosing an easy solution in the short term, instead of the best global solution. It is also called design debt, and it is paid with refactoring.",
+    "Its causes are delivery pressure, or time to market, poor code review, little testing and lack of knowledge. It is not always bad, but it must be paid."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "If the debt is not paid",
+   "a": {
+    "tag": "Consequences",
+    "color": "rojo",
+    "items": [
+     "**Low quality** of the software",
+     "More **production failures**",
+     "More **QA** cycles",
+     "**Slower** development"
+    ]
+   },
+   "b": {
+    "tag": "How to manage it",
+    "color": "verde",
+    "items": [
+     "**Make it visible**: register it",
+     "**Prioritize it** with the value/effort matrix",
+     "Use a **technical debt tree**",
+     "Pay it with **refactoring**"
+    ]
+   },
+   "narracion": [
+    "If the debt is not paid, quality drops, there are more production failures, more QA cycles and development becomes slower.",
+    "To manage it, it must be made visible, prioritized with a value versus effort matrix, using a technical debt tree and paid with refactoring."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A manual that describes each button and function of the system, one by one, is:",
+   "opciones": [
+    "User guide",
+    "Reference manual",
+    "Technical documentation",
+    "Javadoc"
+   ],
+   "correcta": "b",
+   "explicacion": "The reference manual describes each function or button; The guide explains tasks step by step.",
+   "explicacion_voz": "The reference manual describes each function or button. The user guide, on the other hand, explains a task step by step."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Due to the pressure to deliver fast, a team skips tests and reviews, knowing that it will have to fix it later. What is generated?",
+   "opciones": [
+    "Refactoring",
+    "Technical documentation",
+    "A user manual",
+    "Technical debt"
+   ],
+   "correcta": "d",
+   "explicacion": "Choosing the easy solution today in exchange for future extra work is technical debt.",
+   "explicacion_voz": "Choosing the easy solution today, in exchange for future extra work, is technical debt."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What practice is used to pay technical debt?",
+   "opciones": [
+    "Deliver faster",
+    "Refactoring",
+    "Eliminate the tests",
+    "Remove the documentation"
+   ],
+   "correcta": "b",
+   "explicacion": "Technical debt is paid with refactoring.",
+   "explicacion_voz": "Technical debt is paid with refactoring."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team delivered a pharmacy system in record time. Today it takes weeks to add functions, there are production failures and nobody understands the code. (1) What problem did they accumulate? (2) Name two probable causes. (3) What technical documentation was missing? (4) How would they prioritize it and pay it? ==Solve.==",
+   "narracion_enunciado": "Applied case. A team delivered a pharmacy system in record time. Today it takes weeks to add functions, there are production failures and nobody understands the code. One: what problem did they accumulate. Two: name two probable causes. Three: what technical documentation was missing. Four: how would they prioritize it and pay it. Solve.",
+   "solucion": [
+    "(1) **Technical debt**: easy solutions that charge interest later",
+    "(2) Causes: **delivery pressure** and **little testing or poor code review**",
+    "(3) **Technical documentation** was missing: architecture, DB, UML and comments or Javadoc",
+    "(4) **Make it visible**, prioritize with the **value/effort matrix** and pay it with **refactoring**",
+    "If it is not paid: lower quality, more failures and slow development"
+   ],
+   "narracion_solucion": "Proposal. One: they accumulated technical debt, easy solutions that later charge interest. Two: the probable causes are delivery pressure and little testing or poor code review. Three: technical documentation was missing, such as architecture, database, U M L and comments or Javadoc. And four: make the debt visible, prioritize it with the value versus effort matrix and pay it with refactoring. If it is not paid, quality drops, there are more failures and development becomes slower."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Documentation:** technical (developers, QA) and end user",
+    "**Technical:** what to include, what goes in the code (Javadoc), what tool",
+    "**User:** reference manual (each function) or guide (step by step)",
+    "**Technical debt:** future extra work for shortcuts; it is paid with refactoring",
+    "Prioritize with the **value/effort matrix**; if it is not paid, quality drops"
+   ],
+   "narracion": [
+    "To take the exam. Documentation can be technical, for developers and QA, or end user. The technical one defines what to include, what goes in the code, such as Javadoc, and what tool to use. The user one is a reference manual, with each function, or a guide, step by step. Technical debt is future extra work for taking shortcuts, it is paid with refactoring and prioritized with the value versus effort matrix. If it is not paid, quality drops."
+   ]
+  }
+ ]
+}

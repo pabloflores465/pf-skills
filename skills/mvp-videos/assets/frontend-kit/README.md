@@ -1,9 +1,9 @@
-# Kit de interfaz para MVPs (React + CSS, sin dependencias)
+# UI kit for MVPs (React + CSS, no dependencies)
 
-Es reutilizable en cualquier rubro: los componentes son genéricos (indicador, medidores, serie
-de tiempo, tabla, feed, estados) y la identidad de cada caso se define solo en `tokens.css`.
+It is reusable in any industry: the components are generic (indicator, meters, time series,
+table, feed, states) and each case's identity is defined only in `tokens.css`.
 
-## Instalar en un frontend Vite + React
+## Install in a Vite + React frontend
 
 ```bash
 cp -R <SK>/assets/frontend-kit/ui frontend/src/ui
@@ -13,54 +13,54 @@ cp -R <SK>/assets/frontend-kit/ui frontend/src/ui
 import './ui/tokens.css';
 import './ui/kit.css';
 ```
-Cambia el bloque «Identidad» de `tokens.css` y **carga** sus fuentes (`<link>` de Google Fonts en
-`index.html` o `@fontsource`): si no, todo cae a la fuente del sistema y `capturas.mjs` lo marca.
+Change the "Identity" block in `tokens.css` and **load** its fonts (`<link>` to Google Fonts in
+`index.html` or `@fontsource`): otherwise everything falls back to the system font and `screenshots.mjs` flags it.
 
-## Componentes
+## Components
 
-| Componente | Para qué | Claves |
+| Component | What it is for | Key props |
 |---|---|---|
-| **`ShellLateral`** (por defecto) | Barra lateral oscura con menú agrupado, íconos y contadores; barra superior con el contexto (región, sede…), «En vivo», idioma, usuario y salir; enlace al simulador abajo; cajón con «Menú» en celular | `grupos=[{titulo, items:[{etiqueta, href, icono, cuenta, actual}]}]`, `contexto`, `derecha`, `usuario`, `onSalir`, `simulador={href}`, `Enlace={NavLink} hrefProp="to"`; colores `--k-lateral*` en tokens.css |
-| `Icono` | Íconos de trazo para el menú: panel, vivo, alerta, cadena, grafica, globo, lista, documento, usuarios, config, calendario, mapa, dinero, caja, carrito, camion, fabrica, salud, frio, hoja, energia, escudo, simulador | `nombre` |
-| `TarjetaLectura` + `Lecturas` | Monitor en vivo: una tarjeta por dispositivo con qué mide, valor y unidad, estado en pill, umbral, rango seguro dibujado y origen («sensor-1, hace 4 s») | `estado={tono, texto}`, `contexto`, `rango={min, max, seguro:[a, b]}`, `origen`, `cuando`, `nuevo`, `simulado` |
-| `ResumenPrioridad` | Pendientes por prioridad (P1–P4) y el más antiguo | `conteos={P1: 2…}`, `masAntiguo` |
-| `LoginDemo` | Login dividido (arte con la promesa + formulario) con los usuarios de la demo a un clic y la clave visible | `usuarios=[{usuario, rol}]`, `clave="123456"`, `onEntrar` |
-| `Shell` | Barra superior simple (solo para apps de ≤ 4 pantallas) | `nav=[{etiqueta, href, actual, cuenta}]`, `contexto={<select/>}`, `Enlace={Link} hrefProp="to"` para react-router |
-| `Cabecera` | Título, descripción, «En vivo» y «actualizado hace…» | `conexion`, `actualizado`, `acciones` |
-| `Panel` | Contenedor con título, descripción y pie | `extra` (pill o botón a la derecha), `pie` (explicación de métricas) |
-| `Kpi` | Número con unidad, contexto, meta, estado y tendencia | `tono: ok/atencion/critico`, `estadoTexto`, `tendencia=[…]`, `href` |
-| `Medidores` | Capacidad usada con absoluto («x de y») y umbral | `items=[{etiqueta, valor, total, detalle}]`, `unidad`, `marca=0.85` |
-| `GraficaSerie` | Serie de tiempo real contra pronóstico, con banda, umbral, «ahora» y tooltip | `series`, `banda`, `ejeY={titulo, unidad}`, `ejeX`, `umbral`, `ahora`, `resumen` (texto accesible) |
-| `Factores` | Por qué un puntaje salió así (modelo explicable) | `items=[{variable, aporte}]` con `aporte` en **puntos porcentuales** (nunca log-odds), `etiquetas={variable: 'nombre humano'}` obligatorio, `subeEsMalo` |
-| `Tabla` | Tabla ordenable con franja de estado y filas clicables | `columnas=[{clave, titulo, render, der}]`, `tono=(f)=>…`, `onFila` |
-| `Feed` | Eventos en vivo con tiempo relativo, resaltado y acciones | `items=[{id, tono, etiqueta, titulo, detalle, cuando, nuevo}]`, `acciones` |
-| `VenceEn` | Cuenta regresiva de SLA o plazo | `fecha` |
-| `Pill`, `Aviso`, `EstadoConexion` | Estado en palabras y color | `tono` |
-| `Vacio`, `ErrorCaja`, `Esqueleto`, `ConEstados` | Los 4 estados de una vista | `ConEstados r={useRecurso(...)} vacio={…}>{datos => …}` |
+| **`SidebarShell`** (default) | Dark sidebar with a grouped menu, icons and counters; top bar with the context (region, site…), "Live", language, user and sign out; simulator link at the bottom; drawer with "Menu" on mobile | `groups=[{title, items:[{label, href, icon, count, active}]}]`, `context`, `right`, `user`, `onLogout`, `simulator={href}`, `LinkComponent={NavLink} hrefProp="to"`; colors `--k-sidebar*` in tokens.css |
+| `Icon` | Stroke icons for the menu: dashboard, live, alert, chain, chart, globe, list, document, users, settings, calendar, map, money, box, cart, truck, factory, health, cold, leaf, energy, shield, simulator | `name` |
+| `ReadingCard` + `Readings` | Live monitor: one card per device with what it measures, value and unit, state in a pill, threshold, safe range drawn and source ("sensor-1, 4 s ago") | `state={tone, text}`, `context`, `range={min, max, safe:[a, b]}`, `source`, `when`, `isNew`, `simulated` |
+| `PrioritySummary` | Pending items by priority (P1–P4) and the oldest one | `counts={P1: 2…}`, `oldest` |
+| `DemoLogin` | Split login (art with the promise + form) with the demo users one click away and the password visible | `users=[{user, role}]`, `password="123456"`, `onSubmit` |
+| `Shell` | Simple top bar (only for apps with ≤ 4 screens) | `nav=[{label, href, active, count}]`, `context={<select/>}`, `LinkComponent={Link} hrefProp="to"` for react-router |
+| `PageHeader` | Title, description, "Live" and "updated … ago" | `connection`, `updatedAt`, `actions` |
+| `Panel` | Container with title, description and footer | `extra` (pill or button on the right), `footer` (explanation of metrics) |
+| `Kpi` | Number with unit, context, goal, state and trend | `tone: ok/warning/critical`, `statusText`, `trend=[…]`, `href` |
+| `Meters` | Used capacity with the absolute value ("x of y") and threshold | `items=[{label, value, total, detail}]`, `unit`, `mark=0.85` |
+| `SeriesChart` | Actual vs forecast time series, with band, threshold, "now" and tooltip | `series`, `band`, `yAxis={title, unit}`, `xAxis`, `threshold`, `now`, `summary` (accessible text) |
+| `Factors` | Why a score came out that way (explainable model) | `items=[{variable, contribution}]` with `contribution` in **percentage points** (never log-odds), `labels={variable: 'human name'}` mandatory, `higherIsBad` |
+| `Table` | Sortable table with a state stripe and clickable rows | `columns=[{key, title, render, right}]`, `tone=(f)=>…`, `onRow` |
+| `Feed` | Live events with relative time, highlight and actions | `items=[{id, tone, label, title, detail, when, isNew}]`, `actions` |
+| `DueIn` | SLA or deadline countdown | `date` |
+| `Pill`, `Notice`, `ConnectionStatus` | State in words and color | `tone` |
+| `Empty`, `ErrorBox`, `Skeleton`, `WithStates` | The 4 states of a view | `WithStates r={useResource(...)} empty={…}>{data => …}` |
 
-## Hooks y formatos
+## Hooks and formats
 
-- `useRecurso(cargar, deps, esVacio?)` → `{estado, datos, error, actualizado, recargar}`.
-- `useSSE(url, {evento: fn})` → estado de la conexión, con reconexión automática.
-- `useReloj(ms)` vuelve a dibujar para actualizar los tiempos relativos.
-- `useContexto()` → `[valor, set]`: el contexto global (sede, tienda, planta; `null` = todas), una sola
-  fuente para el selector del `Shell` y las pantallas. Una vista que necesita un valor concreto usa
-  `useContextoRequerido(defecto)`, que también mueve el selector: encabezado y título nunca se contradicen.
-- `num`, `pct`, `pctDe(a, b)` («3 de 4 · 75 %», o «sin casos» si b es 0), `dinero`, `duracion`,
-  `fechaDia('AAAA-MM-DD')` (fechas sin hora: nacimiento, vencimiento; nunca `new Date('AAAA-MM-DD')`,
-  que al oeste de Greenwich muestra el día anterior), `relativo`, `hora(x, segundos?)`, `plural`, `unir` y `niceTicks`
-  (todos con locale configurable con `setLocale`).
-- `Kpi` y `Medidores` aceptan `unidad={['cama', 'camas']}` y eligen el plural según el número.
+- `useResource(load, deps, isEmpty?)` → `{state, data, error, updatedAt, reload}`.
+- `useSSE(url, {event: fn})` → connection state, with automatic reconnection.
+- `useClock(ms)` re-renders to update relative times.
+- `useAppContext()` → `[value, set]`: the global context (site, store, plant; `null` = all), a single
+  source for the `Shell` selector and the screens. A view that needs a specific value uses
+  `useRequiredContext(fallback)`, which also moves the selector: header and title never contradict each other.
+- `num`, `pct`, `pctOf(a, b)` ("3 of 4 · 75 %", or "no cases" if b is 0), `money`, `duration`,
+  `dateOnly('YYYY-MM-DD')` (dates without time: birth, due date; never `new Date('YYYY-MM-DD')`,
+  which west of Greenwich shows the previous day), `relative`, `time(x, seconds?)`, `plural`, `join` and `niceTicks`
+  (all with a locale configurable through `setLocale`).
+- `Kpi` and `Meters` accept `unit={['bed', 'beds']}` and choose the plural according to the number.
 
-## Rejilla
+## Grid
 
-`<div className="k-rejilla">` con hijos `k-c3`, `k-c4`, `k-c5`, `k-c6`, `k-c7` o `k-c8`
-(12 columnas). En celular todo pasa a una columna, y `k-c3` va a 2 columnas en tabletas.
-Las tarjetas de una fila igualan su altura; en una fila con paneles de largo variable (detalle de
-entidad: historia, consentimiento, citas) usa `k-rejilla k-arriba` para que no queden huecos.
+`<div className="k-grid">` with children `k-c3`, `k-c4`, `k-c5`, `k-c6`, `k-c7` or `k-c8`
+(12 columns). On mobile everything becomes one column, and `k-c3` becomes 2 columns on tablets.
+Cards in a row match their height; in a row with panels of variable length (entity detail:
+history, consent, appointments) use `k-grid k-top` so there are no gaps.
 
-## Ejemplo
+## Example
 
-`ejemplo/PanelOperativo.tsx` es un panel completo (caso hospitales) que usa todos los
-componentes. Para otro rubro cambian los datos y las palabras, no la anatomía. Compila en
-TypeScript estricto y se revisó en 1440 px y 390 px, en tema claro y oscuro.
+`example/OperationsPanel.tsx` is a complete panel (hospital case) that uses all the
+components. For another industry the data and the words change, not the anatomy. It compiles in
+strict TypeScript and was reviewed at 1440 px and 390 px, in light and dark themes.

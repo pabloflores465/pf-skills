@@ -1,0 +1,231 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Stored procedures, user functions, cursors and handlers",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 9",
+   "titulo": "Procedures, ==functions==, cursors and handlers",
+   "subtitulo": "Programming within the database · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: programming within the database. We will look at stored procedures, user functions, cursors, and error handling with handlers. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Stored procedure vs function",
+   "a": {
+    "tag": "Procedimiento · CALL",
+    "titulo": "CREATE PROCEDURE",
+    "items": [
+     "IN, OUT and INOUT parameters",
+     "Can execute DML and transactions",
+     "Can return multiple resultsets"
+    ]
+   },
+   "b": {
+    "tag": "Function (UDF) RETURNS",
+    "color": "verde",
+    "titulo": "CREATE FUNCTION",
+    "items": [
+     "Returns a single value",
+     "Used within a SELECT or WHERE",
+     "You should not modify data"
+    ]
+   },
+   "pie": "Both run inside the database: less network traffic and reusable logic.",
+   "narracion": [
+    "A stored procedure is created with create procedure and executed with call. It accepts input, output, and I/O parameters, can execute inserts, updates, and transactions, and can return multiple results.",
+    "A user function is created with create function and returns a single value with returns. That is why it can be used within a select or a where, and should not modify data.",
+    "In both cases, the logic runs inside the database, so there is less network traffic and it can be reused."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "A procedure with IN and OUT parameters",
+   "codigo": "DELIMITER //\nCREATE PROCEDURE sp_depto_empleados(\n  IN p_depto CHAR(4), OUT p_total INT)\nBEGIN\n  SELECT COUNT(*) INTO p_total\n  FROM dept_emp\n  WHERE dept_no = p_depto AND to_date = '9999-01-01';\nEND //\nDELIMITER ;\n\nCALL sp_depto_empleados('d005', @total);\nSELECT @total;",
+   "nota": "**DELIMITER //** changes the terminator so that `;` can be used within the procedure body.",
+   "narracion": [
+    "This procedure receives a department as an input parameter and returns the total number of current employees in an output parameter. The body goes between begin and end.",
+    "Delimiter changes the terminator, so that semicolons can be used inside the body. It is executed with call, and the result is read from the output variable."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Control structures",
+   "columnas": [
+    "Structure",
+    "What is it for?"
+   ],
+   "filas": [
+    [
+     "IF / ELSEIF / CASE",
+     "make decisions"
+    ],
+    [
+     "LOOP … END LOOP",
+     "Cycle that is cut with LEAVE"
+    ],
+    [
+     "WHILE … DO",
+     "Repeat as long as the condition is true"
+    ],
+    [
+     "REPEAT … UNTIL",
+     "Repeat until the condition is true"
+    ],
+    [
+     "LEAVE / ITERATE",
+     "Exit the cycle / go to the next lap"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Within a procedure there are control structures. If, elseif and case are used to make decisions. Loop is a loop that is cut with leave. While repeats as long as the condition is true, and repeat repeats until it is true.",
+    "Leave exits the loop, and iterate moves on to the next loop."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Cursor: go through rows one by one (example class)",
+   "codigo": "DECLARE done BOOLEAN DEFAULT FALSE;\nDECLARE b INT;\nDECLARE cur1 CURSOR FOR\n  SELECT emp_no FROM dept_emp;\nDECLARE CONTINUE HANDLER FOR NOT FOUND\n  SET done = TRUE;\n\nOPEN cur1;\nread_loop: LOOP\n  FETCH cur1 INTO b;\n  IF done THEN LEAVE read_loop; END IF;\nEND LOOP;\nCLOSE cur1;",
+   "nota": "Mandatory order of DECLARE: **variables → cursors → handlers**.",
+   "narracion": [
+    "A cursor cycles through the result of a query row by row. It is declared with declare cursor for select, opened with open, read within a loop with fetch, and closed with close.",
+    "To know when the rows are finished, a handler is declared for not found that activates a variable, here called done. Within the loop, if done is true, exit with leave. And remember the order of the declarations: first variables, then cursors and finally handlers."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Handlers: error handling",
+   "columnas": [
+    "Handler/condition",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "CONTINUE",
+     "Handle the error and continue running"
+    ],
+    [
+     "EXIT",
+     "Handle the error and terminate the block"
+    ],
+    [
+     "SQLEXCEPTION",
+     "Catch errors"
+    ],
+    [
+     "SQLWARNING",
+     "Capture warnings"
+    ],
+    [
+     "NOT FOUND",
+     "Detects the end of a cursor"
+    ],
+    [
+     "1062 / SQLSTATE '23000'",
+     "Duplicate key"
+    ]
+   ],
+   "nota": "**SIGNAL** throws an error of its own. Handlers are declared after variables.",
+   "revelar_filas": true,
+   "narracion": [
+    "Handlers handle errors and conditions. Continue handles the error and continues executing, and exit handles the error and ends the block.",
+    "Conditions can be sqlexception, which catches errors, sqlwarning, which catches warnings, and not found, which catches the end of a cursor. You can also use MySQL code, such as 162 for duplicate key, or a sqlstate. And signal allows you to throw your own error."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Exercise 6: cursor versus set query",
+   "a": {
+    "tag": "Cursor",
+    "color": "rojo",
+    "titulo": "row by row",
+    "texto": "FindEmployeeWithLargestRaise goes through about 300 thousand employees and makes 2 queries for each one: slow."
+   },
+   "b": {
+    "tag": "By sets",
+    "color": "verde",
+    "titulo": "A single query",
+    "texto": "With LAG() or a self-join you get the biggest increase at once. It is the best option when you can."
+   },
+   "pie": "SQL is designed to work in sets: the cursor is the last resort.",
+   "narracion": [
+    "In exercise six, a cursor procedure goes through about three hundred thousand employees and makes two queries for each one, to find the largest salary increase. It works, but it's slow.",
+    "It is best solved by sets, with a single query that uses the lag function or a join of the table with itself. S Q L is designed to work in sets, so the cursor is the last resort."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A routine is needed that receives a department and returns its total employees, to use within a SELECT. What do you believe?",
+   "pregunta_voz": "A routine is needed that receives a department and returns its total number of employees, to use it within a select. What do you believe?",
+   "opciones": [
+    "A procedure that is executed with CALL",
+    "A view",
+    "to trigger",
+    "A function with RETURNS"
+   ],
+   "opciones_voz": "a: a procedure that is executed with call. b: a view. c: a trigger. d: a function with returns.",
+   "correcta": "d",
+   "explicacion": "The function returns a value and is used within a SELECT; the procedure is invoked with CALL.",
+   "explicacion_voz": "The function returns a single value and can be used within a select. The procedure is not used within a select, but is invoked with a call."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a cursor procedure, how do you detect that there are no more rows?",
+   "opciones": [
+    "DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE",
+    "IF cursor IS NULL THEN LEAVE",
+    "With a COMMIT inside the loop",
+    "With CLOSE before the FETCH"
+   ],
+   "opciones_voz": "a: declare continue handler for not found, set done equal to true. b: if cursor is null then leave. c: with a commit inside the loop. d: with close before the fetch.",
+   "correcta": "a",
+   "explicacion": "The NOT FOUND handler sets the flag when FETCH no longer returns rows.",
+   "explicacion_voz": "The handler for not found activates a flag when fetch no longer returns rows, and with that flag the loop is exited."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A procedure must display a message and terminate its block if an attempt is made to insert a duplicate key (error 1062). What does it declare?",
+   "pregunta_voz": "A procedure must display a message and terminate its block if an attempt is made to insert a duplicate key, error 162. What does it declare?",
+   "opciones": [
+    "DECLARE CONTINUE HANDLER FOR NOT FOUND",
+    "DECLARE cur CURSOR FOR 1062",
+    "DECLARE EXIT HANDLER FOR 1062",
+    "SIGNAL SQLSTATE '00000'"
+   ],
+   "opciones_voz": "a: declare continue handler for not found. b: declare cursor for one thousand sixty-two. c: declare exit handler for one thousand sixty-two. d: signal sqlstate zero zero zero zero zero.",
+   "correcta": "c",
+   "explicacion": "EXIT ends the block after handling the error; 1062 is the duplicate key.",
+   "explicacion_voz": "An exit handler handles the error and terminates the block, and one thousand sixty-two is the duplicate key code. Not found is for the end of a cursor."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In the employees base, a procedure is requested to register an employee in dept_emp. If the key is repeated (error 1062) it must respond 'already exists' without stopping the caller, and also return the current department total. ==Describe its structure.==",
+   "narracion_enunciado": "Applied case. In the employees base, a procedure is requested to register an employee in dept emp. If the key is repeated, error one thousand sixty-two, you must respond already exists without stopping the caller, and also return the current total of the department. Describe its structure.",
+   "solucion": [
+    "`CREATE PROCEDURE sp_employee_registration(IN p_emp INT, IN p_dept CHAR(4), OUT p_total INT)`",
+    "`DECLARE EXIT HANDLER FOR 1062 SELECT 'already exists'`, after variables",
+    "`INSERT INTO dept_emp...` inside the BEGIN…END block",
+    "`SELECT COUNT(*) INTO p_total` of the current records of the department",
+    "It is invoked with `CALL sp_high_employee(10001, 'd005', @total)`"
+   ],
+   "narracion_solucion": "Proposal. The procedure is created with two input parameters, the employee and the department, and one output for the total. After declaring the variables, an exit handler is declared for error 162, which displays the message already exists. Exit ends only the procedure block, so the caller continues its execution. Within the block the insert is made in dept emp, and then a select count assigned to the output parameter, counting the current records. It is invoked with call, and the total is read from the output variable."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Procedure:** CALL, IN/OUT/INOUT parameters · **Function:** RETURNS, a value, within the SELECT",
+    "**Cursor:** DECLARE → OPEN → FETCH in a loop → CLOSE",
+    "End of cursor: **CONTINUE HANDLER FOR NOT FOUND**",
+    "**CONTINUE** continues · **EXIT** ends the block · **SIGNAL** throws its own errors",
+    "DECLARE order: **variables → cursors → handlers** · better by sets than by cursor"
+   ],
+   "narracion": [
+    "Takeaway for the exam: the procedure is executed with call and takes input and output parameters, and the function returns a value and is used within a select. The cursor is declared, opened, fetched in a loop, and closed, and the end is detected with a handler for not found. Continue continues executing, exit ends the block, and signal throws its own errors. Declare variables first, then cursors and finally handlers, and always prefer set queries. Success in your private life!"
+   ]
+  }
+ ]
+}

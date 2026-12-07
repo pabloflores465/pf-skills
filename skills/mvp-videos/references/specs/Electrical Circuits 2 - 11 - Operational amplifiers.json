@@ -1,0 +1,208 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Operational amplifiers",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 11",
+   "titulo": "Operational amplifiers",
+   "subtitulo": "Golden rules, basic configurations, integrator and derivator",
+   "narracion": [
+    "In this video we see operational amplifiers: the ideal amplifier, its golden rules with negative feedback, and the basic configurations."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The ideal operational amplifier",
+   "columnas": [
+    "Features",
+    "Ideal",
+    "Real"
+   ],
+   "filas": [
+    [
+     "Voltage gain",
+     "Infinite",
+     "≈ 200 000"
+    ],
+    [
+     "input impedance",
+     "Infinite (no current enters)",
+     "≈ 10^12 Ω (FET)"
+    ],
+    [
+     "Output impedance",
+     "Zero",
+     "Low; max. 5–25mA"
+    ],
+    [
+     "Bandwidth",
+     "Infinite",
+     "a few MHz"
+    ]
+   ],
+   "nota": "Two inputs: inverting (−) and non-inverting (+); an exit; V+ and V− power",
+   "narracion": [
+    "The ideal operational has infinite gain, infinite input impedance so no current inputs, zero output impedance, and infinite bandwidth. In reality the gain is around two hundred thousand, the input is about ten to twelve ohms in FET types, and the bandwidth is a few megahertz. It has two inputs, inverting and non-inverting, and one output."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Feedback and golden rules",
+   "items": [
+    "Without feedback: **V_out = A · (V⁺ − V⁻)** → saturates almost always",
+    "**Negative feedback** → stability",
+    "**Rule 1**: inputs **do not absorb current**",
+    "**Rule 2**: the output makes **V⁺ = V⁻** (zero difference)",
+    "**Positive feedback** → goes to power rails"
+   ],
+   "narracion": [
+    "Without feedback, the output is the gain times the difference between the inputs, so it almost always saturates. With negative feedback the circuit is stabilized, and two golden rules are met: the inputs do not absorb current, and the output does what is necessary so that the difference between both inputs is zero. Positive feedback, on the other hand, drives the output to the power rails."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Basic amplifiers",
+   "formulas": [
+    {
+     "nombre": "Investor",
+     "expr": "V_out = −(R₂ / R₁) · V_in",
+     "nota": "The input − is a virtual land; the profit is negative"
+    },
+    {
+     "nombre": "Non-investor",
+     "expr": "V_out = (1 + R₂ / R₁) · V_in",
+     "nota": "Gain ≥ 1 and positive follower: gain 1"
+    },
+    {
+     "nombre": "Investing adder",
+     "expr": "V_out = −R_f · (V₁/R₁ + V₂/R₂)",
+     "nota": "If R₁ = R₂ = R_f: V_out = −(V₁ + V₂)"
+    }
+   ],
+   "narracion": [
+    "In the inverter the negative input is a virtual ground and the output is minus R two divided by R one times the input. In the non-inverter the gain is one plus R two between R one, always positive, and if the output is connected to the negative input, a follower with gain one is obtained. The inverting adder adds the currents from each input and gives minus R f times the sum of each voltage over its resistance."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Differentiator and integrator",
+   "formulas": [
+    {
+     "nombre": "Subtractor (differential)",
+     "expr": "V_out = (R₂ / R₁) · (V⁺ − V⁻)",
+     "nota": "With equal R₁–R₂ dividers on both inputs"
+    },
+    {
+     "nombre": "Integrator (low pass)",
+     "expr": "V_out = −(1 / RC) · ∫ V_in dt",
+     "nota": "Capacitor in the feedback"
+    },
+    {
+     "nombre": "Differentiator (high pass)",
+     "expr": "V_out = −RC · dV_in / dt",
+     "nota": "Capacitor at the input; amplifies high frequency noise"
+    }
+   ],
+   "narracion": [
+    "The subtractor gives the gain R two over R one times the difference between the inputs. The integrator, with a capacitor in the feedback, gives minus one over R C times the integral of the input, and behaves like a low pass. The differentiator, with the capacitor at the input, gives less R C times the derivative of the input, and acts as a high pass that amplifies high frequency noise."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to analyze a circuit with op-amp",
+   "pasos": [
+    {
+     "titulo": "Check for negative feedback",
+     "texto": ""
+    },
+    {
+     "titulo": "Apply V⁺ = V⁻ (virtual ground if V⁺ = 0)",
+     "texto": ""
+    },
+    {
+     "titulo": "Apply I⁺ = I⁻ = 0 (no current input)",
+     "texto": ""
+    },
+    {
+     "titulo": "Write law of nodes in the investing input",
+     "texto": ""
+    },
+    {
+     "titulo": "Clear V_out and check saturation (±V_cc)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First, it is verified that there is negative feedback. Then it is applied that the voltage of the two inputs is equal, with virtual ground if the positive one is grounded. Then it is applied that no current enters the inputs, the node law is written at the inverting input, and the output is cleared, checking that it does not saturate the supply voltage."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The gain of the inverting amplifier is:",
+   "opciones": [
+    "−R₂ / R₁",
+    "1 + R₂ / R₁",
+    "R₂ / R₁",
+    "−R₁ / R₂"
+   ],
+   "correcta": "a",
+   "explicacion": "V_out = −(R₂/R₁)·V_in.",
+   "explicacion_voz": "V_out = −(R₂/R₁)·V_in."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The gain of the non-inverting amplifier is:",
+   "opciones": [
+    "−R₂ / R₁",
+    "R₂ / R₁",
+    "1 + R₂ / R₁",
+    "1 − R₂ / R₁"
+   ],
+   "correcta": "c",
+   "explicacion": "V_out = (1 + R₂/R₁)·V_in.",
+   "explicacion_voz": "V_out = (1 + R₂/R₁)·V_in."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With negative feedback, the difference V⁺ − V⁻ of the ideal op-amp is:",
+   "opciones": [
+    "V_cc",
+    "Infinite",
+    "200 000 V",
+    "0 V"
+   ],
+   "correcta": "d",
+   "explicacion": "The output is adjusted until V⁺ = V⁻.",
+   "explicacion_voz": "The output is adjusted until V⁺ = V⁻."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An inverting amplifier with R₁ = 2 kΩ and R₂ = 10 kΩ is supplied with ±12 V. Calculate V_out for V_in = 0.5 V and for V_in = 3 V, and the output of a non-inverting amplifier with the same resistors for V_in = 0.5 V.",
+   "narracion_enunciado": "An inverting amplifier with R one of two kiloohms and R two of ten kiloohms is supplied with plus and minus twelve volts. Calculate the output for an input of zero point five volts and for three volts, and the output of a non-inverter with the same resistances for zero point five volts.",
+   "solucion": [
+    "Investing profit: **−R₂/R₁ = −10k/2k = −5**",
+    "V_in = 0.5 V → **V_out = −2.5 V**",
+    "V_in = 3 V → −15 V calculated, but **saturates at ≈ −12 V**",
+    "Non-inverting: gain **1 + 5 = 6** → **V_out = +3 V**",
+    "The investor invests; the non-investor retains the sign"
+   ],
+   "narracion_solucion": [
+    "The investor's profit is negative ten times two, negative five. With zero point five volts, the output is minus two point five volts. With three volts it would output minus fifteen, but it saturates at about minus twelve volts from the power supply. In the non-inverter the gain is one plus five, six, so with zero point five volts three volts come out. The investor invests the sign and the non-inverter keeps it."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Ideal: **gain ∞**, **Z_in ∞**, **Z_out 0**",
+    "Golden rules: **I = 0** and **V⁺ = V⁻**",
+    "Inverter **−R₂/R₁** · Non-inverter **1 + R₂/R₁**",
+    "Adder, subtractor, **integrator**, **differentiator**",
+    "Check **saturation** in ±V_cc"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The ideal operational has infinite gain, infinite input impedance, and zero output impedance. The rules of thumb are zero current at the inputs and V plus equals V minus. The inverter has gain minus R two over R one, and the non-inverter has one plus R two over R one. There are the adder, the subtractor, the integrator and the differentiator, and the saturation in the supply voltage must be checked."
+   ]
+  }
+ ]
+}

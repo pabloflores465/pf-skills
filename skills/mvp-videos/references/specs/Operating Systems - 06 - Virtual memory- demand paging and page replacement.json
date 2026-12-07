@@ -1,0 +1,194 @@
+{
+ "curso": "Operating Systems",
+ "tema": "Virtual memory: demand paging and page replacement",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 6",
+   "titulo": "Virtual memory: demand paging and page replacement",
+   "subtitulo": "Page faults, replacement algorithms, thrashing and effective access time",
+   "narracion": [
+    "In this video we see virtual memory, demand paging and page fault, F I F O, L R U and optimal replacement algorithms, thrashing, and effective access time."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "virtual memory",
+   "a": {
+    "tag": "Idea",
+    "color": "verde",
+    "items": [
+     "Allows you to run processes **larger than physical memory**",
+     "Only the **necessary pages** are loaded into RAM",
+     "Each process sees its own **logical address space**",
+     "Use the **disk (swap)** as a backup"
+    ]
+   },
+   "b": {
+    "tag": "On-demand paging",
+    "color": "rojo",
+    "items": [
+     "A page loads **only when referenced**",
+     "The **valid/invalid bit** of the table indicates whether it is in memory",
+     "If not: **page fault**",
+     "Improves **multiprogramming** and reduces initial I/O"
+    ]
+   },
+   "narracion": [
+    "Virtual memory allows larger processes to run than physical memory. Only the necessary pages are loaded into memory, each process sees its own logical address space, and disk, or swap, is used as a backup.",
+    "In demand paging, a page is loaded only when it is referenced. The valid or invalid bit in the table indicates whether it is in memory. If it is not there, a page fault occurs. Improves multiprogramming and reduces initial input/output."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Attention to a page fault",
+   "pasos": [
+    {
+     "titulo": "CPU references page with invalid bit: **trap** to OS",
+     "texto": ""
+    },
+    {
+     "titulo": "The OS verifies that the reference is **legal**",
+     "texto": ""
+    },
+    {
+     "titulo": "Find a **free frame** (or choose a victim)",
+     "texto": ""
+    },
+    {
+     "titulo": "Read page from **disk** to frame",
+     "texto": ""
+    },
+    {
+     "titulo": "Updates the **page table** and **restarts** the statement",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To address a page fault: the CPU references a page with an invalid bit and a trap occurs to the operating system. The system verifies that the reference is legal. Look for a free frame, or choose a victim. Reads the page from disk to frame. And updates the page table and restarts the statement."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Page replacement algorithms",
+   "columnas": [
+    "Algorithm",
+    "Victim",
+    "note"
+   ],
+   "filas": [
+    [
+     "**FIFO**",
+     "The oldest page",
+     "Simple; may suffer from Belady's anomaly"
+    ],
+    [
+     "**Optimal (OPT)**",
+     "The one that will be used later",
+     "Minimal errors; not feasible, serves as a reference"
+    ],
+    [
+     "**LRU**",
+     "The least used recently",
+     "Good performance; requires hardware or counters"
+    ]
+   ],
+   "nota": "With chain 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 and 3 frames: FIFO = 15 failures LRU = 12 OPT = 9",
+   "narracion": [
+    "The replacement algorithms. F I F O replaces the oldest page; It is simple, but you can suffer from Belady's anomaly. The optimal one replaces the one that will be used later; It has minimal errors, but it is not feasible and serves as a reference. And L R U replaces the least recently used one; It has good performance, but requires hardware or counters. With the classic chain of twenty references and three frames: F I F O gives fifteen failures, L R U twelve and the optimal nine."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Thrashing and effective access time",
+   "formulas": [
+    {
+     "nombre": "Thrashing",
+     "expr": "Too many processes → few frames per process",
+     "nota": "the system spends more time paging than executing"
+    },
+    {
+     "nombre": "EAT",
+     "expr": "EAT = (1 − p) × tmem + p × tfallo",
+     "nota": "p = probability of page fault"
+    },
+    {
+     "nombre": "Example: tmem = 200 ns, tfail = 8 ms, p = 0.001",
+     "expr": "EAT = 0.999 × 200 + 0.001 × 8,000,000 = 8,199.8 ns",
+     "nota": "about 41 times slower than without failures"
+    }
+   ],
+   "narracion": [
+    "Thrashing occurs when there are too many processes and too few frames per process: the system spends more time paging than executing. The effective access time is one minus p, times the memory time, plus p times the failure time. With two hundred nanoseconds of memory, eight milliseconds of failure and p equal to zero point zero zero one: zero point nine hundred ninety-nine times two hundred, plus zero point zero zero one times eight million: eight thousand one hundred ninety-nine point eight nanoseconds, about forty-one times slower."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A page fault occurs when:",
+   "opciones": [
+    "The referenced page is not in memory",
+    "The disk is full",
+    "CPU fails",
+    "A process is closed"
+   ],
+   "correcta": "a",
+   "explicacion": "The table bit indicates that the page is invalid or not loaded.",
+   "explicacion_voz": "The table bit indicates that the page is invalid or not loaded."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The replacement algorithm that gives the minimum number of failures but is not feasible is:",
+   "opciones": [
+    "FIFO",
+    "LRU",
+    "Clock",
+    "Optimal (OPT)"
+   ],
+   "correcta": "d",
+   "explicacion": "You need to know future references.",
+   "explicacion_voz": "You need to know future references."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Thrashing is:",
+   "opciones": [
+    "A type of fragmentation",
+    "A disk algorithm",
+    "Excessive paging: more time paging than executing",
+    "race condition"
+   ],
+   "correcta": "c",
+   "explicacion": "It is avoided by limiting the degree of multiprogramming or by using the working set.",
+   "explicacion_voz": "It is avoided by limiting the degree of multiprogramming or by using the working set."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Reference chain 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 with 3 frames. (a) How many failures does FIFO give? (b) And LRU? (c) And the optimal one? (d) With tmem = 200 ns, tfailure = 8 ms, and p = 0.001, what is the EAT?",
+   "narracion_enunciado": "Reference chain seven, zero, one, two, zero, three, zero, four, two, three, zero, three, two, one, two, zero, one, seven, zero, one, with three frames. How many failures does F I F O give, how many L R U, how many is optimal, and with two hundred nanoseconds of memory, eight milliseconds of failure and p zero point zero zero one, what is the effective access time.",
+   "solucion": [
+    "**FIFO**: **15** fallos",
+    "**LRU**: **12** fallos",
+    "**Optimal**: **9** failures (the minimum possible)",
+    "EAT = 0.999 × 200 + 0.001 × 8,000,000 = **8,199.8 ns**",
+    "Conclusion: **OPT < LRU < FIFO** on failures; failures dominate access time"
+   ],
+   "narracion_solucion": [
+    "F I F O produces fifteen failures, L R U twelve and the optimal nine, which is the minimum possible. The effective access time is zero point nine hundred ninety-nine times two hundred, plus zero point zero zero one times eight million: eight thousand one hundred ninety-nine point eight nanoseconds. In failures, optimal is less than L R U, which is less than F I F O, and failures dominate the access time."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Virtual memory**: processes larger than RAM, with **swap**",
+    "**Paging on demand**: loaded upon referencing; **page fault**",
+    "Replacement: **FIFO, LRU, optimal** (OPT < LRU < FIFO)",
+    "**Thrashing** = more paging than executing",
+    "**EAT = (1 − p) × tmem + p × tfailure**"
+   ],
+   "narracion": [
+    "To take to the exam: virtual memory allows larger processes than physical memory, with swap. Demand paging loads when referencing and produces page faults. Instead, optimal is less than L R U, and this is less than F I F O. Thrashing is paging rather than executing. And the effective access time is one minus p times the memory time, plus p times the failure time."
+   ]
+  }
+ ]
+}

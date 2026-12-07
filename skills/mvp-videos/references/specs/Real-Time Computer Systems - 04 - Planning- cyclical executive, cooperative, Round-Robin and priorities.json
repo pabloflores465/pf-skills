@@ -1,0 +1,174 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Planning: cyclical executive, cooperative, Round-Robin and priorities",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 4",
+   "titulo": "==Planning==: cyclical, Round-Robin and priorities",
+   "subtitulo": "Cyclical executive · cooperative · quantum · Rate Monotonic · EDF",
+   "narracion": [
+    "Review of computer systems in real time. Topic four: planning. Cyclical executive, cooperative, Round-Robin and priorities. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "cyclic executive",
+   "items": [
+    "A **fixed loop** that executes tasks in **predefined order**",
+    "**Major cycle:** the complete repeating pattern",
+    "**Minor cycles:** the time slots within the major cycle",
+    "Very **predictable** and simple, but **not very flexible**"
+   ],
+   "narracion": [
+    "The cyclic executive is a fixed loop that executes tasks in a predefined order. The major cycle is the complete repeating pattern, and the minor cycles are the time slots within it. It is very predictable and simple, but not very flexible."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Cooperative planning",
+   "a": {
+    "tag": "How it works",
+    "color": "verde",
+    "items": [
+     "It is **non-appropriative**",
+     "The task **voluntarily gives up the CPU**",
+     "Context switching **only at defined points**",
+     "Fewer **data sharing** issues"
+    ]
+   },
+   "b": {
+    "tag": "risk",
+    "items": [
+     "A task that **does not yield** blocks everyone",
+     "**Response time** depends on the longest task",
+     "Bad for **strict deadlines**"
+    ]
+   },
+   "narracion": [
+    "In cooperative scheduling, which is non-preemptive, the task is handed over to the processor voluntarily. Context switching occurs only at defined points, which reduces problems with shared data.",
+    "The risk is that a non-yielding task blocks all of them, and the response time depends on the longest task. It's bad for strict deadlines."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Round-Robin with fixed quantum",
+   "pasos": [
+    {
+     "titulo": "1. Ready task queue",
+     "texto": "They are served in order"
+    },
+    {
+     "titulo": "2. Run a quantum",
+     "texto": "Fixed time, for example 10 ms"
+    },
+    {
+     "titulo": "3. If it doesn't end",
+     "texto": "Goes to the end of the queue"
+    },
+    {
+     "titulo": "4. Next task",
+     "texto": "The cycle repeats"
+    }
+   ],
+   "narracion": [
+    "Round-Robin with fixed quantum. One: Ready tasks are in a queue and are served in order. Two: each one executes for a quantum, a fixed time. Three: if it doesn't finish, it goes to the back of the queue. Four: pass the next task and repeat. It is equitable, but it does not respect emergencies."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Planning by priorities",
+   "columnas": [
+    "Algorithm",
+    "ruler",
+    "Condition"
+   ],
+   "filas": [
+    [
+     "**Prioridad fija**",
+     "Priority **does not change** during execution",
+     "Simple and predictable"
+    ],
+    [
+     "**Rate Monotonic (RM)**",
+     "**Shorter period** = higher priority",
+     "U ≤ n(2^(1/n) − 1)"
+    ],
+    [
+     "**EDF**",
+     "The **closest deadline** wins (dynamic)",
+     "U ≤ 1"
+    ]
+   ],
+   "nota": "U = ΣCi/Ti. For large n, the RM limit tends to 69%",
+   "narracion": [
+    "In fixed priority, the priority does not change during execution. In Rate Monotonic, the shorter the period, the higher the priority, and it is schedulable if the utilization is less than or equal to n times two to the power of one over n minus one. In E D F, the closest deadline wins, it is dynamic and is schedulable if the utilization is less than or equal to one. Utilization is the sum of C over T of each task. For large n, the Rate Monotonic limit tends to be sixty-nine percent."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In cooperative planning, task switching occurs when:",
+   "opciones": [
+    "The clock forces it",
+    "The task gives up the CPU voluntarily",
+    "A higher priority task arrives",
+    "The quantum is exhausted"
+   ],
+   "correcta": "b",
+   "explicacion": "It is non-appropriative: the task decides when to give in.",
+   "explicacion_voz": "It is non-appropriative: the task decides when to give in."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In Rate Monotonic, which task has the highest priority?",
+   "opciones": [
+    "The one with the longest execution time",
+    "The one with the furthest deadline",
+    "The one who arrived first",
+    "The one with the shortest period"
+   ],
+   "correcta": "d",
+   "explicacion": "The shorter the period, the higher the priority.",
+   "explicacion_voz": "The shorter the period, the higher the priority."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With EDF, a set of tasks is schedulable if:",
+   "opciones": [
+    "U ≤ 1",
+    "U ≤ 0,69",
+    "U ≥ 1",
+    "U = 0,5"
+   ],
+   "correcta": "a",
+   "explicacion": "EDF reaches up to 100% utilization.",
+   "explicacion_voz": "E D F reaches up to one hundred percent utilization."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Three tasks (C, T in ms): A (1, 4), B (2, 8), C (1, 5). (1) Calculate U. (2) Does it pass the MR test with n = 3 (limit ≈ 0.78)? (3) What about EDF? (4) What priority does each have in RM? ==Solve.==",
+   "narracion_enunciado": "Applied case. Three tasks, with execution time and period in milliseconds: A, one and four; B, two and eight; C, one and five. One: calculate utilization. Two: it passes the Rate Monotonic test with n equal to three, whose limit is approximately zero point seventy-eight. Three: happens with E D F. Four: what priority each task has in Rate Monotonic. Solve.",
+   "solucion": [
+    "(1) U = 1/4 + 2/8 + 1/5 = 0,25 + 0,25 + 0,20 = **0,70**",
+    "(2) **Yes**: 0.70 ≤ 0.78 → plannable with MRI",
+    "(3) **Yes**: 0.70 ≤ 1 → schedulable with EDF",
+    "(4) **A (T=4)** highest, then **C (T=5)**, then **B (T=8)**"
+   ],
+   "narracion_solucion": "Proposal. One: a quarter, plus two eighths, plus a fifth, is zero point twenty-five, plus zero point twenty-five, plus zero point twenty: zero point seventy. Two: yes, because zero point seventy is less than zero point seventy-eight, schedulable with Rate Monotonic. Three: yes, because it is less than one. And four: A, with period four, has the highest priority; then C, with period five; and at the end B, with period eight."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Cyclic executive:** major cycle + minor cycles, predictable",
+    "**Cooperative:** the task yields; a bad task blocks all",
+    "**Round-Robin:** fixed quantum, equitable but without emergencies",
+    "**RM:** shorter period = higher priority; **U ≤ n(2^(1/n)−1)**",
+    "**EDF:** nearest deadline; **U ≤ 1**"
+   ],
+   "narracion": [
+    "To take the exam. The cyclical executive has a major cycle and minor cycles, and is predictable. In the cooperative the task gives way, and a bad task blocks all of them. Round-Robin uses fixed quantum: it is equitable, but does not respect emergencies. Rate Monotonic gives the highest priority to the shortest period, with the bound n times two to the power of one over n minus one. And E D F chooses the closest deadline, with utilization less than or equal to one."
+   ]
+  }
+ ]
+}

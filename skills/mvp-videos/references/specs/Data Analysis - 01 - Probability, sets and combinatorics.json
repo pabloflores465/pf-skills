@@ -1,0 +1,246 @@
+{
+ "curso": "Data Analysis",
+ "tema": "Probability, sets and combinatorics",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 1",
+   "titulo": "Probability, sets and combinatorics",
+   "subtitulo": "The theoretical foundation of data science",
+   "narracion": [
+    "In this video we see the theoretical foundations of data science: set theory, the axioms of probability, conditional probability and Bayes' theorem, and combinatorics with permutations and combinations."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "set theory",
+   "columnas": [
+    "operation",
+    "Notation",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Union",
+     "A ∪ B",
+     "Elements in A, B or both"
+    ],
+    [
+     "intersection",
+     "A ∩ B",
+     "Elements in A and B"
+    ],
+    [
+     "Complement",
+     "Aᶜ",
+     "Elements outside A"
+    ],
+    [
+     "Difference",
+     "A \\ B",
+     "In A but not in B"
+    ],
+    [
+     "Morgan",
+     "(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ",
+     "(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ"
+    ]
+   ],
+   "nota": "Events = result sets; Ω is the sample space",
+   "narracion": [
+    "The union contains the elements that are in A, B, or both. The intersection, those who are in both. The complement, those that are outside A. The difference, those that are in A but not in B. De Morgan's laws say that the complement of a union is the intersection of the complements, and the complement of an intersection is the union of the complements. Events are sets of results, and omega is the sample space."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Axioms and rules of probability",
+   "formulas": [
+    {
+     "nombre": "Kolmogorov axioms",
+     "expr": "P(A) ≥ 0  ·  P(Ω) = 1  ·  P(A ∪ B) = P(A) + P(B) si A ∩ B = ∅",
+     "nota": "From them we deduce: 0 ≤ P(A) ≤ 1 and P(Aᶜ) = 1 − P(A)"
+    },
+    {
+     "nombre": "sum rule",
+     "expr": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+     "nota": "The intersection is subtracted so as not to count it twice"
+    },
+    {
+     "nombre": "Equiprobable",
+     "expr": "P(A) = favorable cases / possible cases",
+     "nota": "Ex.: add 7 with two dice: 6/36 = 1/6"
+    }
+   ],
+   "narracion": [
+    "The Kolmogorov axioms say that the probability is non-negative, that the probability of the sample space is one, and that for disjoint events the probability of the union is the sum. From this it follows that the probability is between zero and one and that the probability of the complement is one minus that of the event. The addition rule is P of A plus P of B minus P of the intersection, so as not to count it twice. And in equiprobable spaces, it is favorable cases among possible cases: the sum seven with two dice is six among thirty-six, one sixth."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Conditional probability, independence and Bayes",
+   "formulas": [
+    {
+     "nombre": "Conditional probability",
+     "expr": "P(A | B) = P(A ∩ B) / P(B)    (P(B) > 0)",
+     "nota": "Product rule: P(A ∩ B) = P(A | B) · P(B)"
+    },
+    {
+     "nombre": "independence",
+     "expr": "P(A ∩ B) = P(A) · P(B)   ⇔   P(A | B) = P(A)",
+     "nota": "Knowing B does not change the probability of A"
+    },
+    {
+     "nombre": "Bayes theorem",
+     "expr": "P(A | B) = P(B | A) · P(A) / P(B)",
+     "nota": "P(B) = P(B | A)P(A) + P(B | Aᶜ)P(Aᶜ) (total probability)"
+    }
+   ],
+   "narracion": [
+    "The conditional probability of A given B is the probability of the intersection between that of B, and from there comes the product rule. Two events are independent if the probability of the intersection is the product of the probabilities, that is, knowing B does not change the probability of A. Bayes' theorem says that P of A given B is P of B given A times P of A, between P of B, where P of B is calculated with the total probability."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Examples of probability",
+   "columnas": [
+    "problem",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Card: heart or figure (J, Q, K)",
+     "13/52 + 12/52 − 3/52",
+     "22/52 ≈ 0.423"
+    ],
+    [
+     "Spam filter: P(spam) = 0.3, P(word | spam) = 0.6, P(word | non-spam) = 0.1",
+     "P(palabra) = 0.6·0.3 + 0.1·0.7 = 0.25",
+     "—"
+    ],
+    [
+     "P(spam | word) (Bayes)",
+     "0.6·0.3 / 0.25 = 0.18 / 0.25",
+     "0.72"
+    ],
+    [
+     "Two coins: both heads",
+     "1/2 · 1/2 (independientes)",
+     "0.25"
+    ]
+   ],
+   "nota": "Bayes updates the prior probability (0.30) with the evidence: posterior 0.72",
+   "narracion": [
+    "When drawing a card, the probability of heart or face is thirteen fifty-seconds plus twelve fifty-seconds minus three fifty-seconds, twenty-two fifty-seconds, close to zero point four hundred and twenty-three. In a spam filter with spam probability of zero point three, word probability given spam of zero point six, and given non-spam of zero point one, the word probability is zero point twenty-five. By Bayes, the probability of spam given the word is zero point eighteen divided by zero point twenty-five: zero point seventy-two. And two independent coins give two heads with probability one quarter. Bayes updates the a priori of zero point thirty to the posterior of zero point seventy-two."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Combinatorics",
+   "columnas": [
+    "concept",
+    "Formula",
+    "Example (n = 5, r = 3)"
+   ],
+   "filas": [
+    [
+     "Factorial",
+     "n! = n·(n−1)·…·1",
+     "5! = 120"
+    ],
+    [
+     "Permutations (order matters)",
+     "nPr = n! / (n − r)!",
+     "5P3 = 60"
+    ],
+    [
+     "Combinations (order does not matter)",
+     "nCr = n! / ( r!(n − r)! )",
+     "5C3 = 10"
+    ],
+    [
+     "Relationship",
+     "nCr = nPr / r!",
+     "10 = 60 / 6"
+    ],
+    [
+     "With repetition (order)",
+     "nʳ",
+     "5³ = 125"
+    ]
+   ],
+   "nota": "nCr = nC(n−r) · number of subsets of a set of n elements: 2ⁿ",
+   "narracion": [
+    "The factorial of n is the product of n and all the minor integers. Permutations, when order matters, are n factorial over n minus r factorial: five permutations of three are sixty. The combinations, when the order does not matter, are n factorial divided by r factorial times n minus r factorial: five combinations of three are ten. They are related: nCr is nPr divided by r factorial, ten equals sixty divided by six. With repetition and order, they are n to r: five cubed, one hundred and twenty-five. And a set of n elements has two to the nth subsets."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The sum of probabilities rule is:",
+   "opciones": [
+    "P(A ∪ B) = P(A) + P(B)",
+    "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+    "P(A ∪ B) = P(A)·P(B)",
+    "P(A ∪ B) = P(A) − P(B)"
+   ],
+   "correcta": "b",
+   "explicacion": "The intersection is subtracted so as not to count it twice.",
+   "explicacion_voz": "The intersection is subtracted so as not to count it twice."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How much is 5C2 (combinations of 5 elements taken 2 at a time) worth?",
+   "opciones": [
+    "20",
+    "5",
+    "25",
+    "10"
+   ],
+   "correcta": "d",
+   "explicacion": "5C2 = 5! / (2!·3!) = 10.",
+   "explicacion_voz": "5C2 = 5! / (2!·3!) = 10."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Events A and B are independent if:",
+   "opciones": [
+    "P(A ∩ B) = P(A)·P(B)",
+    "P(A ∩ B) = 0",
+    "P(A ∪ B) = 1",
+    "P(A) = P(B)"
+   ],
+   "correcta": "a",
+   "explicacion": "Independence: the joint probability is the product.",
+   "explicacion_voz": "Independence: the joint probability is the product."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An analytics team has 8 people. (a) In how many ways is a committee of 3 chosen? (b) And how many are assigned 3 different positions (leader, analyst, engineer)? (c) If the committee of 3 is chosen at random, what is the probability that it includes a given person?",
+   "narracion_enunciado": "An analytics team has eight people. How many ways is a committee of three chosen? Of how many, three different positions are assigned: leader, analyst and engineer. And if the committee of three is chosen at random, what is the probability that it includes a given person.",
+   "solucion": [
+    "Committee (order does not matter): **8C3** = 8·7·6 / 3! = **56**",
+    "Different positions (order matters): **8P3** = 8·7·6 = **336**",
+    "Ratio: 336/3! = **56** ✓",
+    "Committees with the given person: **7C2** = **21**",
+    "**P** = 21 / 56 = **0.375** (= 3/8)"
+   ],
+   "narracion_solucion": [
+    "The committee, where the order does not matter, is eight combinations of three: eight times seven times six times six, fifty-six. The different positions, where order matters, are eight permutations of three: eight times seven times six, three hundred and thirty-six. It is verified: three hundred thirty-six among six, fifty-six. The committees with the given person are seven combinations of two, twenty-one. The probability is twenty-one in fifty-six, zero point three hundred and seventy-five, or three-eighths."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Sets**: ∪, ∩, complement, **Morgan's**",
+    "**P(A ∪ B) = P(A) + P(B) − P(A ∩ B)**",
+    "**P(A | B) = P(A ∩ B)/P(B)** · independence: **P(A ∩ B) = P(A)P(B)**",
+    "**Bayes**: P(A | B) = P(B | A)P(A)/P(B)",
+    "**nPr = n!/(n−r)!** · **nCr = n!/(r!(n−r)!)**"
+   ],
+   "narracion": [
+    "To take to the exam: set operations are union, intersection and complement, with De Morgan's laws. The addition rule subtracts the intersection. The conditional probability is the intersection between that of B, and independence is that the intersection is the product. Bayes updates the a priori with the evidence. And in combinatorics, permutations are n factorial by n minus r factorial, and combinations further divide by r factorial."
+   ]
+  }
+ ]
+}

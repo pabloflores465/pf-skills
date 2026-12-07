@@ -1,0 +1,205 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "System Dynamics: Synergistic Diagrams, Feedback and Forrester Diagrams (Vensim)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 6",
+   "titulo": "==System Dynamics==",
+   "subtitulo": "Synergistic diagrams · feedback loops · Forrester diagrams",
+   "narracion": [
+    "Review of general systems theory. Topic six: system dynamics, with synergistic diagrams, feedback loops and Forrester diagrams. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "System dynamics",
+   "items": [
+    "Study the **behavior and evolution** of systems through **models and simulations**",
+    "A **dynamic system** formalizes parts and relationships, to describe behavior **over time**",
+    "**endogenous** (internal) and **exogenous** (external) influences",
+    "Describes and predicts processes of **import, transformation and export** of energy"
+   ],
+   "narracion": [
+    "System dynamics studies the behavior and evolution of systems through models and simulations. A dynamic system formalizes parts and relationships to describe behavior over time, with endogenous, internal, and exogenous, external influences. Describes and predicts energy import, transformation and export processes."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Synergistic diagrams and relationship types",
+   "a": {
+    "tag": "Synergistic diagram (of influences)",
+    "color": "verde",
+    "items": [
+     "Subsystems joined by **arrows**: show their **structure**",
+     "An arrow from H to C: the **output** of H is **input** of C",
+     "You describe **energy exchanges** between subsystems"
+    ]
+   },
+   "b": {
+    "tag": "Relations",
+    "items": [
+     "**Positive (+):** if H achieves his goal more, so does C (**same meaning**)",
+     "**Negative (−):** if H achieves more, C achieves **less** (**opposite direction**)"
+    ]
+   },
+   "narracion": [
+    "Synergistic, or influence, diagrams link subsystems with arrows to show their structure. An arrow from H to C indicates that an output of H is an input of C. They describe the energy exchanges between subsystems.",
+    "The relationships can be positive, when increasing the achievement of H's objective also increases C's, or negative, when increasing H's objective decreases C's."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Structures and feedback loops",
+   "columnas": [
+    "concept",
+    "Features"
+   ],
+   "filas": [
+    [
+     "Estructura **simple**",
+     "There are no **roads closed**"
+    ],
+    [
+     "Estructura **compleja**",
+     "It has **closed chains**: loops or feedback cycles"
+    ],
+    [
+     "Ciclo **positivo**",
+     "The effect spreads and **reinforces** the initial variation; **even number** of negative relationships"
+    ],
+    [
+     "Ciclo **negativo**",
+     "The effect spreads and produces a change in the **opposite direction**; **odd number** of negative relationships"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "A simple structure has no closed paths. A complex one has closed chains, called loops or feedback loops.",
+    "In a positive cycle, the effect spreads and reinforces the initial variation; has an even number of negative relationships. In a negative cycle, the effect propagates and produces a variation in the opposite direction; you have an odd number of negative relationships."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Example: chicken population",
+   "nodos": [
+    {
+     "titulo": "Births",
+     "texto": "between 2 and 50 per month"
+    },
+    {
+     "titulo": "Chicken population",
+     "texto": "level: starts with 240"
+    },
+    {
+     "titulo": "Deaths and sales",
+     "texto": "1 to 5 die; sell 0 to 10%"
+    }
+   ],
+   "pie": "**Births** → population (**positive** cycle: more chickens, more births). **Deaths and sales** reduce the population (**negative** cycle).",
+   "narracion": [
+    "In the example of the chicken population, two hundred and forty are purchased. Births increase population, and more chickens lead to more births: a positive cycle. Deaths and sales reduce it: a negative cycle."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Forrester diagram (flow)",
+   "columnas": [
+    "elements",
+    "function"
+   ],
+   "filas": [
+    [
+     "forrester diagram",
+     "Translates the causal diagram into a form that allows writing **equations** and **simulation** on a computer"
+    ],
+    [
+     "Levels",
+     "They accumulate: p. e.g. **population**"
+    ],
+    [
+     "Flows",
+     "Levels change: e.g. e.g. **births, deaths, sales**"
+    ],
+    [
+     "Auxiliaries",
+     "Support variables: rates, constants"
+    ],
+    [
+     "Vensim",
+     "Software to build and simulate these models"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The Forrester diagram, or flow diagram, is the characteristic diagram of system dynamics. Translates the causal diagram into a form that allows writing equations and computer simulation.",
+    "Its elements are the levels, which accumulate, like the population; flows, which change levels, such as births, deaths and sales; and the auxiliaries, which are support variables. A software to build them is Vensim."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a synergistic diagram, if increasing the achievement of the objective of H decreases that of C, the relationship is:",
+   "opciones": [
+    "Positive",
+    "Negative",
+    "Exogenous",
+    "Simple"
+   ],
+   "correcta": "b",
+   "explicacion": "Negative relationship: variations in the opposite direction.",
+   "explicacion_voz": "It is a negative relationship: the variations go in the opposite direction."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A positive feedback loop is characterized by:",
+   "opciones": [
+    "An odd number of negative relationships",
+    "An even number of negative relationships",
+    "Not having relationships",
+    "Lack of loops"
+   ],
+   "correcta": "b",
+   "explicacion": "Positive cycle: reinforces the initial effect; even number of negative relationships.",
+   "explicacion_voz": "A positive cycle reinforces the initial effect and has an even number of negative relationships."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a Forrester diagram, births, deaths, and sales are:",
+   "opciones": [
+    "Levels",
+    "Flows",
+    "constants",
+    "borders"
+   ],
+   "correcta": "b",
+   "explicacion": "Flows change levels; the population is the level.",
+   "explicacion_voz": "Flows change levels; the population is the level."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A farmer raises rabbits: the young mature in a month, some die, and he sells up to 10% of the adults. (1) Which elements would be levels and which flows? (2) More adult rabbits, more births: what cycle? (3) And more sales, less adults? (4) What tool would you use to simulate? ==Solve.==",
+   "narracion_enunciado": "Applied case. A farmer raises rabbits: the young mature in a month, some die, and he sells up to ten percent of the adults. One: which elements would be levels and which flows. Two: more adult rabbits, more births, what a cycle. Three: and more sales, less adults. Four: what tool would you use to simulate. Solve.",
+   "solucion": [
+    "(1) **Levels:** young and adult rabbits; **flows:** births, maturation, deaths and sales",
+    "(2) **Positive cycle**: reinforces variation (growth)",
+    "(3) **Negative cycle**: counteracts variation (regulates)",
+    "(4) **Forrester diagram** simulated in **Vensim**"
+   ],
+   "narracion_solucion": "Proposal. One: the levels are young and adult rabbits; The flows are births, maturation, deaths and sales. Two: more adults and more births is a positive cycle, which reinforces variation. Three: more sales and fewer adults is a negative cycle, which counteracts it. Four: a Forrester diagram, simulated in Vensim."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Dynamics:** models and simulations of behavior over time",
+    "**Synergistic diagram:** influence arrows; *++** and **−** relationships",
+    "**Positive cycle:** reinforces, **even** number of negatives; **negative:** counters, **odd**",
+    "**Forrester:** levels, flows and auxiliaries; equations and simulation",
+    "**Vensim:** simulation tool"
+   ],
+   "narracion": [
+    "To take the exam. Dynamics: models and simulations of behavior over time. Synergistic diagram: influence arrows, with positive and negative relationships. Positive cycle: reinforces, with an even number of negative relationships; negative cycle: counteracts, with odd number. Forrester: levels, flows and auxiliaries, with equations and simulation. And Vensim is the simulation tool."
+   ]
+  }
+ ]
+}

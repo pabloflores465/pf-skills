@@ -1,0 +1,277 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Normalization: from 1FN to 5FN",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 3",
+   "titulo": "==Normalization==: from the first to the fifth normal form",
+   "subtitulo": "From class exercise to a design without anomalies · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: normalization, from the first to the fifth normal form. We will start with the class exercise, then three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Why normalize?",
+   "items": [
+    "Avoid data **redundancy**",
+    "Maintain **consistency** of information",
+    "Avoid **anomalies** when inserting, updating and deleting"
+   ],
+   "pie": "Each normal form includes all the rules of the previous one.",
+   "narracion": [
+    "Normalizing serves to avoid data redundancy and maintain consistency, that is, ensuring that the same data does not appear different in several places.",
+    "It also prevents anomalies when inserting, updating and deleting. And remember: each normal form requires compliance with all the previous ones."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The normal forms",
+   "columnas": [
+    "shape",
+    "key rule"
+   ],
+   "filas": [
+    [
+     "First (1NF)",
+     "Atomic values; unique and non-null primary key"
+    ],
+    [
+     "Second (2NF)",
+     "1FN and no partial key dependencies"
+    ],
+    [
+     "Third (3NF)",
+     "2NF and no transitive dependencies"
+    ],
+    [
+     "Boyce-Codd (BCNF)",
+     "Every determinant is a candidate key: whoever determines commands"
+    ],
+    [
+     "Fourth (4FN)",
+     "No multivalued dependencies: don't mix independent lists"
+    ],
+    [
+     "Fifth (5FN)",
+     "No complex join dependencies (very advanced cases)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "These are the normal ways. The first asks for atomic values and a unique, non-null primary key. The second, furthermore, does not allow partial dependencies on the key. The third eliminates transitive dependencies.",
+    "Boyce Codd's normal form says: he who determines rules, that is, every determinant must be a candidate key. The fourth removes multivalued dependencies, and the fifth deals with complex join dependencies, only in very specific cases."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class exercise: unnormalized table",
+   "columnas": [
+    "StudentId",
+    "Yam",
+    "Career",
+    "Subjects",
+    "Telephones"
+   ],
+   "filas": [
+    [
+     "101",
+     "Ana Perez",
+     "Engineering",
+     "Mathematics, Physics",
+     "555-1234, 555-5678"
+    ],
+    [
+     "102",
+     "Luis Gomez",
+     "Architecture",
+     "Drawing, History, Mathematics",
+     "555-8765"
+    ],
+    [
+     "103",
+     "Maria Lopez",
+     "Engineering",
+     "physics",
+     "555-1111, 555-2222"
+    ]
+   ],
+   "resaltar": [
+    {
+     "segmento": 1,
+     "offset": 0.6,
+     "celdas": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    }
+   ],
+   "nota": "**Matters** and **Phones** store multiple values in a cell: violates 1NF.",
+   "narracion": [
+    "This is the class exercise. A table of students with identifier, name, major, subjects and telephone numbers.",
+    "Look at the subject and telephone columns: they store several values within the same cell. That violates first normal form, because the values must be atomic."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Second and third normal form",
+   "a": {
+    "tag": "2NF · partial dependency",
+    "titulo": "Depends on **part** of a compound key",
+    "texto": "OrderDetail(order_id, product_id, product_name): the name depends only on product_id → pass it to Product."
+   },
+   "b": {
+    "tag": "3NF · transitive dependence",
+    "color": "verde",
+    "titulo": "Depends on **another field that is not a key**",
+    "texto": "Employee(id, name, dept_id, dept_name): id → dept_id → dept_name → pass it to Department."
+   },
+   "pie": "1FN → 2FN → 3FN: each step requires the previous one.",
+   "narracion": [
+    "In second normal form there cannot be partial dependencies. For example, in the detail of an order with a key composed of order and product, the product name depends only on the product. Moves to the product table.",
+    "In third normal form there can be no transitive dependencies. In employee, the department name depends on the department identifier, which is not a key. It is moved to the department table."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Exercise result: separate tables",
+   "nodos": [
+    {
+     "titulo": "Career",
+     "texto": "CareerId, Name"
+    },
+    {
+     "titulo": "Student",
+     "texto": "StudentId, Name, CareerId*"
+    },
+    {
+     "titulo": "StudentSubject",
+     "texto": "IdAlumno*, Materia"
+    },
+    {
+     "titulo": "PhoneStudent",
+     "texto": "StudentId*, Telephone"
+    }
+   ],
+   "pie": "One row per subject and one row per telephone: atomic values and no redundancy.",
+   "narracion": [
+    "Applying everything to the exercise, the race appears on its own table, and the student is left with his identifier, his name and a foreign key to the race.",
+    "The subjects go to a student subject table, with a row for each subject. And the phones go to a student phone table, with a row for each phone. Now the values are atomic and there is no redundancy."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Boyce-Codd and fourth normal form",
+   "a": {
+    "tag": "BCNF",
+    "titulo": "Who determines, commands",
+    "texto": "If one field determines another, it must be a candidate key. Any determinant that is not a determinant breaks the normal form."
+   },
+   "b": {
+    "tag": "4FN",
+    "color": "verde",
+    "titulo": "Do not mix independent lists",
+    "texto": "A student's subjects and telephone numbers are not related to each other: they are in different tables."
+   },
+   "narracion": [
+    "In Boyce Codd, he who determines rules: if one field determines another, that field must be a candidate key.",
+    "Fourth normal form avoids mixing independent lists. A student's subjects and their phones have no relationship with each other, so they go in separate tables."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In OrderDetail(order_id, product_id, quantity, product_name) the key is (order_id, product_id) and product_name depends only on product_id. What do you violate?",
+   "pregunta_voz": "In the order detail table, the key is order identifier plus product identifier, and the product name depends only on the product identifier. What normal form does it violate?",
+   "opciones": [
+    "The 1NF: values are not atomic",
+    "The 3NF: transitive dependence",
+    "Only the BCNF",
+    "The 2NF: partial dependence on the key"
+   ],
+   "opciones_voz": "a: the first normal form, because the values are not atomic. b: the third normal form, by transitive dependence. c: Boyce Codd normal form only. d: the second normal form, due to partial dependence on the key.",
+   "correcta": "d",
+   "explicacion": "It depends on part of the compound key: partial dependence → 2FN.",
+   "explicacion_voz": "A field that depends on only part of the compound key is a partial dependency, and violates second normal form. The solution is to move the name to the product table."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In Employee(employee_id, name, dept_id, dept_name), with employee_id key, what is the problem?",
+   "pregunta_voz": "In the employee table, with the employee identifier key, are the name, the department identifier, and the department name. What is the problem?",
+   "opciones": [
+    "Viola 1FN: there are repeated fields",
+    "Violates 3FN: dept_name depends on dept_id, which is not a key",
+    "Viola 2FN: the key is compound",
+    "It's in 3FN: no problems"
+   ],
+   "opciones_voz": "a: violates the first normal form, because there are repeated fields. b: violates third normal form, because the department name depends on the department identifier, which is not a key. c: violates second normal form, because the key is compound. d: He is in third normal form and has no problems.",
+   "correcta": "b",
+   "explicacion": "employee_id → dept_id → dept_name: transitive dependency → 3FN.",
+   "explicacion_voz": "The department name depends on the department identifier, which is not a key. It is a transitive dependency and violates third normal form. The key is simple, so there is no partial dependency."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A table stores each student's subjects such as \"Mathematics, Physics\" in a single cell. What normal form does it violate and how is it fixed?",
+   "pregunta_voz": "A table stores each student's subjects, for example mathematics and physics, in a single cell. What normal form does it violate and how is it fixed?",
+   "opciones": [
+    "Violates 3NF; the department is separated",
+    "Violates 2NF; another primary key is added",
+    "Violates 1NF; one row per subject, in a separate table",
+    "Violates 5FN; the tables are joined"
+   ],
+   "opciones_voz": "a: violates the third normal form, and the department is separated. b: Violates second normal form, and another primary key is added. c: violates first normal form, and one row per subject is used in a separate table. d: violates fifth normal form, and the tables are joined.",
+   "correcta": "c",
+   "explicacion": "Multiple values in a cell are not atomic: 1FN. One row per subject.",
+   "explicacion_voz": "Saving multiple values in a cell breaks atomicity, or first normal form. It is arranged with a separate table that has a row for each subject."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A language academy has a single sheet with StudentId, Name, Phone Numbers and Courses (several per cell) and the TeacherName of each course. ==Normalize it to 3NF and explain what 4NF provides.==",
+   "narracion_enunciado": "Applied case. A language academy has a single sheet with the student's identifier, their name, their telephone numbers and their courses, several per cell, in addition to the name of the teacher of each course. Normalize it to third normal form and explain what the fourth brings.",
+   "solucion": [
+    "**1FN:** phones and courses with a value per row, in separate tables",
+    "**Student**(StudentId, Name) and **StudentPhone**(StudentId*, Phone)",
+    "**Registration**(StudentId*, CourseId*) · **Course**(CourseId, Name, TeacherId*)",
+    "**3FN:** the teacher's name is output to **Teacher**(TeacherId, Name)",
+    "**4FN:** phones and courses are independent lists: never in the same table"
+   ],
+   "narracion_solucion": "Proposal. First normal form: telephone numbers and courses have a value per row, in separate tables. The student remains with an identifier and name, and a student telephone number with a foreign key. The courses are related through registration, with a key composed of student and course, and course carries a foreign key to the teacher. Third normal form: The teacher name depends on the teacher, not the course, so it goes to its own table. And the fourth normal form states that telephone numbers and courses are independent lists and should never be mixed in the same table."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**1FN:** atomic values · Unique and non-zero PK",
+    "**2FN:** without **partial** dependencies on the composite key",
+    "**3FN:** without **transitive** dependencies · **BCNF:** he who determines commands",
+    "**4FN:** do not mix independent lists · 5FN: advanced joins",
+    "Normalize = less redundancy and no anomalies"
+   ],
+   "narracion": [
+    "To take to the exam: first normal form, atomic values. Second, without partial dependencies. Third, without transitive dependencies, and in Boyce Codd, whoever determines rules. Fourth, do not mix independent lists. Normalizing reduces redundancy and prevents anomalies. Success in your private life!"
+   ]
+  }
+ ]
+}

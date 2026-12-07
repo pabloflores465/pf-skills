@@ -1,0 +1,207 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "System tables, data dictionary and DUAL",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 5",
+   "titulo": "System tables and the ==data dictionary==",
+   "subtitulo": "Metadata, USER, ALL, DBA and V$ views, and the DUAL table · 3 questions and a case",
+   "narracion": [
+    "Database systems two review. Topic: system tables, the data dictionary and the dual table. We will see what metadata stores and how it is queried in Oracle and in My S Q L. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is the data dictionary?",
+   "items": [
+    "Tables and views with the **metadata**: data about data",
+    "It stores tables, columns, indexes, users, privileges and statistics",
+    "It is maintained by the DBMS every time you run **DDL**",
+    "For the user it is **read-only**: changing it by hand can corrupt the database",
+    "Codd's rule 4: **relational online catalog**, queryable with the same SQL"
+   ],
+   "narracion": [
+    "The data dictionary is the tables and views with the metadata, that is, data about data: tables, columns, indexes, users, privileges and statistics.",
+    "It is maintained by the D B M S every time you run D D L, and for the user it is read-only; modifying it by hand can corrupt the database. It fulfills Codd's rule four: an online, relational catalog that is queried with the same S Q L."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "What is the metadata for?",
+   "pasos": [
+    {
+     "titulo": "Optimize",
+     "texto": "statistics guide the execution plan"
+    },
+    {
+     "titulo": "Validate yourself",
+     "texto": "does the table or column exist?"
+    },
+    {
+     "titulo": "Protect",
+     "texto": "privileges and security"
+    },
+    {
+     "titulo": "Discover",
+     "texto": "tools read the structure"
+    },
+    {
+     "titulo": "Invalidate yourself",
+     "texto": "recompile dependents if an object changes"
+    }
+   ],
+   "narracion": [
+    "Metadata solves several things. Optimize: statistics guide the optimizer to choose the plan. Validate: check whether the table or column exists. Protect: manage privileges and security.",
+    "Discover: tools read the database structure. And invalidate: if an object changes, the dependents are recompiled."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "View prefixes in Oracle",
+   "columnas": [
+    "Prefix",
+    "What it shows"
+   ],
+   "filas": [
+    [
+     "USER_",
+     "Objects I own"
+    ],
+    [
+     "ALL_",
+     "Objects I have access to"
+    ],
+    [
+     "DBA_",
+     "The entire database (requires privileges)"
+    ],
+    [
+     "V$",
+     "Dynamic views: instance state in memory"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Examples: `USER_TABLES`, `ALL_TABLES`, `DBA_USERS`, `V$LOG`, `V$LOGFILE`, `V$SESSION`.",
+   "narracion": [
+    "In Oracle, the prefixes indicate the scope. User underscore: the objects I own. All: the objects I have access to. D B A: the whole database, and it requires privileges.",
+    "And those that start with v dollar are dynamic performance views: they show the instance state in memory, such as sessions, locks and the redo, with v dollar log and v dollar logfile."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "TimesTen system tables",
+   "columnas": [
+    "table",
+    "Content"
+   ],
+   "filas": [
+    [
+     "SYS.TABLES",
+     "Tables; NUMTUPS = number of rows"
+    ],
+    [
+     "SYS.COLUMNS",
+     "Columns of each table"
+    ],
+    [
+     "SYS.VIEWS",
+     "Defined views"
+    ],
+    [
+     "SYS.COL_STATS",
+     "Per-column statistics: distinct, nulls, min and max"
+    ],
+    [
+     "SYS.ALL_DEPENDENCIES",
+     "Which object depends on which"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "TimesTen is Oracle's **in-memory** relational database.",
+   "narracion": [
+    "In class we saw TimesTen, Oracle's in-memory relational database. Its system tables: sys tables, with the numtups field, which is the number of rows; sys columns and sys views.",
+    "Sys col stats stores per-column statistics, such as distinct values, nulls, minimum and maximum, which the optimizer uses. And sys all dependencies says which object depends on which: a view or procedure depends on a table, and the system uses it to invalidate and recompile."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "The DUAL table and catalog queries",
+   "codigo": "-- DUAL: 1 fila, 1 columna (DUMMY = 'X'), de SYS\nSELECT SYSDATE FROM dual;\nSELECT mi_funcion(5) FROM dual;\n\n-- Mis tablas (Oracle)\nSELECT table_name FROM user_tables;\n\n-- MySQL: information_schema\nSELECT table_name, table_rows\nFROM information_schema.tables\nWHERE table_schema = 'tienda';",
+   "nota": "MySQL allows `SELECT NOW();` without FROM; DUAL exists for compatibility. Other schemas: **performance_schema**, **mysql**, **sys**.",
+   "narracion": [
+    "Dual is a table with one row and one column, dummy equal to X, from the sys user. In Oracle it is used to evaluate expressions or functions that do not need a table, such as select sysdate from dual.",
+    "To see my tables, user tables. In My S Q L, the standard catalog is information schema. There are also performance schema, mysql and sys. And in My S Q L you can do select now without from; dual exists for compatibility."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A DBA wants to list ALL the tables in the Oracle database, from any user. Which view do they want?",
+   "opciones": [
+    "USER_TABLES",
+    "DBA_TABLES",
+    "ALL_TABLES",
+    "V$LOG"
+   ],
+   "opciones_voz": "a: user tables. b: D B A tables. c: all tables. d: v dollar log.",
+   "correcta": "b",
+   "explicacion": "DBA_ shows the entire database (with privileges); USER_ only your own and ALL_ what is accessible.",
+   "explicacion_voz": "D B A shows the entire database, with privileges. User shows only your own, and all that is accessible."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A developer needs to see which sessions are active right now in the instance. Where do they look?",
+   "opciones": [
+    "USER_TABLES",
+    "DUAL",
+    "The clients table",
+    "V$SESSION"
+   ],
+   "opciones_voz": "a: user tables. b: dual. c: the clients table. d: v dollar session.",
+   "correcta": "d",
+   "explicacion": "V$ views are dynamic: they reflect the instance state in memory.",
+   "explicacion_voz": "The v dollar views are dynamic: they reflect the instance state in memory."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A table is modified and a view that depended on it becomes invalid. Which metadata lets the system detect it?",
+   "opciones": [
+    "COL_STATS",
+    "DUAL",
+    "ALL_DEPENDENCIES",
+    "The binlog"
+   ],
+   "opciones_voz": "a: col stats. b: dual. c: all dependencies. d: the binlog.",
+   "correcta": "c",
+   "explicacion": "ALL_DEPENDENCIES records which object depends on which, to invalidate and recompile.",
+   "explicacion_voz": "All dependencies records which object depends on which, to invalidate and recompile."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Guatemalan company migrates from Oracle to MySQL. Its audit script uses `SELECT SYSDATE FROM dual` and queries `USER_TABLES` and `DBA_USERS`. ==How do you adapt it and what precautions do you take?==",
+   "narracion_enunciado": "Applied case. A Guatemalan company migrates from Oracle to My S Q L. Its audit script uses select sysdate from dual, and queries user tables and D B A users. How do you adapt it and what precautions do you take?",
+   "solucion": [
+    "Date: `SELECT NOW();` without FROM (DUAL works for compatibility)",
+    "Tables: `information_schema.tables` filtering by **table_schema**",
+    "Users and privileges: **mysql** database (users) and information_schema",
+    "Instance state (previously V$): **performance_schema** and **sys**",
+    "Only **read** the catalogue; never modify it by hand"
+   ],
+   "narracion_solucion": "Proposal. For the date, select now without from; dual works only for compatibility. For the tables, information schema dot tables, filtering by table schema. Users and privileges are in the mysql database and in information schema. The instance state, which in Oracle was v dollar, is now in performance schema and in sys. And as a precaution: the catalog is only read, never modified by hand."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Dictionary = **metadata** maintained by the DBMS; read-only",
+    "Codd rule 4: online catalog queryable with **SQL**",
+    "**USER_** mine · **ALL_** accessible · **DBA_** everything · **V$** dynamic",
+    "**DUAL**: 1 row, 1 column, to evaluate expressions in Oracle",
+    "MySQL: **information_schema**, performance_schema, mysql, sys"
+   ],
+   "narracion": [
+    "For the exam: the dictionary is the metadata maintained by the D B M S, read-only, and it fulfills Codd's rule four. User is mine, all is accessible, D B A is everything, and v dollar is the dynamic views. Dual is a one-row table for evaluating expressions in Oracle. And in My S Q L, the catalog is information schema. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

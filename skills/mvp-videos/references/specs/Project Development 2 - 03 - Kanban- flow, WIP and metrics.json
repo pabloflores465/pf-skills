@@ -1,0 +1,192 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Kanban: flow, WIP and metrics",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 3",
+   "titulo": "Kanban: flow, WIP and metrics",
+   "subtitulo": "View work and limit what's in progress",
+   "narracion": [
+    "In this video we see what Kanban is, its principles and properties, how a board with work-in-progress limits works, and the lead time and delivery rate metrics."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What is Kanban",
+   "a": {
+    "tag": "Meaning",
+    "color": "verde",
+    "items": [
+     "**Kan** = visual",
+     "**Ban** = tarjeta",
+     "Design, manage and improve **flow systems**"
+    ]
+   },
+   "b": {
+    "tag": "What is it for?",
+    "color": "rojo",
+    "items": [
+     "**knowledge** work",
+     "Intangible elements go through stages",
+     "They end up as **value** for the customer"
+    ]
+   },
+   "narracion": [
+    "Kan means visual and ban means card. Kanban deals with the design, management and improvement of flow systems.",
+    "It is applied to knowledge work, where intangible work elements go through different stages until they become value for customers."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Principles and properties",
+   "a": {
+    "tag": "3 principles",
+    "color": "verde",
+    "items": [
+     "Start with what you do **now**",
+     "Agree on improvement by **evolutionary change**",
+     "Promote **leadership** at all levels"
+    ]
+   },
+   "b": {
+    "tag": "6 properties",
+    "color": "rojo",
+    "items": [
+     "**View** the workflow",
+     "**Limit** work in progress (WIP)",
+     "**Manage** the flow",
+     "Make policies **explicit**",
+     "Implement **feedback cycles**",
+     "**Mejorar** colaborativamente"
+    ]
+   },
+   "narracion": [
+    "The three principles: start with what you do now, agree to improve through evolutionary change, and encourage leadership at all levels of the organization.",
+    "The six properties: visualize workflow, limit work in progress, manage flow, make process policies explicit, implement feedback loops, and improve collaboratively."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Kanban board",
+   "nodos": [
+    {
+     "titulo": "Ideas",
+     "texto": "Collection of ideas"
+    },
+    {
+     "titulo": "Proposals",
+     "texto": "Selected (commitment)"
+    },
+    {
+     "titulo": "Development",
+     "texto": "In progress ready"
+    },
+    {
+     "titulo": "Approval",
+     "texto": "Pre-delivery review"
+    },
+    {
+     "titulo": "Finished",
+     "texto": "Delivered"
+    }
+   ],
+   "pie": "Work in progress (WIP) has a limit per column · discarded items leave the board",
+   "narracion": [
+    "A typical dashboard: collection of ideas, selected proposals, which is the point of commitment, development, with subcolumns in progress and ready, approval, and finished, which is delivery. Each work column has a work-in-progress limit, and discards leave the board."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Metrics and bottlenecks",
+   "a": {
+    "tag": "Metrics",
+    "color": "verde",
+    "items": [
+     "**Lead time**: time from commitment to delivery",
+     "**Delivery rate** (throughput): items per period",
+     "They are read directly from the board"
+    ]
+   },
+   "b": {
+    "tag": "WIP and bottlenecks",
+    "color": "rojo",
+    "items": [
+     "If the column has reached its **WIP limit**, no new work is started",
+     "First you **finish** what is in progress",
+     "A full column indicates a **bottleneck**"
+    ]
+   },
+   "narracion": [
+    "Lead time is the time from commitment to delivery. The delivery rate, or throughput, is the items completed per time period. Both are read from the board.",
+    "If a column reaches its work-in-progress limit, no new work is started: what is in progress is finished first. A full column indicates a bottleneck."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The lead time in Kanban is:",
+   "opciones": [
+    "Finished items per period",
+    "Number of cards in a column",
+    "Time from commitment to delivery",
+    "Total cards on the board"
+   ],
+   "correcta": "c",
+   "explicacion": "Items per period is the delivery rate, not the lead time.",
+   "explicacion_voz": "Items per period is the delivery rate, not the lead time."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A column has reached its WIP limit. The team must:",
+   "opciones": [
+    "Add more cards",
+    "Raise the limit",
+    "Ignore the limit",
+    "Finish work before starting a new one"
+   ],
+   "correcta": "d",
+   "explicacion": "The WIP limit forces you to finish before you start.",
+   "explicacion_voz": "The WIP limit forces you to finish before you start."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "15 items are delivered in 5 weeks. The delivery rate is:",
+   "opciones": [
+    "3 per week",
+    "75 per week",
+    "5 per week",
+    "20 per week"
+   ],
+   "correcta": "a",
+   "explicacion": "15 / 5 = 3 items per week.",
+   "explicacion_voz": "15 out of 5 = 3 items per week."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Board with WIP limit of 4 in Approval, which already has 6 cards, while Development has free space. One card was committed on the 2nd and delivered on the 12th. In 4 weeks, 12 cards were finished. (a) Where is the bottleneck? (b) Lead time of that card. (c) Delivery rate.",
+   "narracion_enunciado": "Board with work in progress limit of four on Approval, which already has six cards, while Development has free space. One card was pledged on day two and delivered on day twelve. Twelve cards were finished in four weeks. Where is the bottleneck, what is the lead time of that card, and what is the delivery rate.",
+   "solucion": [
+    "Bottleneck: **Pass** (6 cards, exceeds limit of 4)",
+    "No more work should be pulled towards Approval: **finish** what is there",
+    "Lead time = 12 − 2 = **10 days**",
+    "Delivery rate = 12 / 4 = **3 cards per week**"
+   ],
+   "narracion_solucion": [
+    "The bottleneck is in Approval: you have six cards and the limit is four. No more work should be spent there; First you have to finish what is there. The lead time is twelve minus two: ten days. And the delivery rate is twelve out of four: three cards per week."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Kan** visual · **ban** card",
+    "3 principles · 6 properties: **visualize, limit WIP, manage flow**…",
+    "**Lead time** = commitment → delivery",
+    "**Delivery rate** = items per period",
+    "Full column = **bottleneck**; respect **WIP limit**"
+   ],
+   "narracion": [
+    "To take to the exam: Kan is visual and ban is card. Kanban has three principles and six properties, including visualizing, limiting work in progress, and managing flow. Lead time goes from commitment to delivery. The delivery rate is the items per period. And a full column is a bottleneck; the limit of work in progress must be respected."
+   ]
+  }
+ ]
+}

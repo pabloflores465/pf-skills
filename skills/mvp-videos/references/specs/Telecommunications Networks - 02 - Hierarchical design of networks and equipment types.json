@@ -1,0 +1,206 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "Hierarchical design of networks and equipment types",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 2",
+   "titulo": "==hierarchical== design of networks and types of equipment",
+   "subtitulo": "Access · distribution · core · stackable · chassis · oversubscription",
+   "narracion": [
+    "Review of telecommunications networks. Topic two: hierarchical design of networks and types of equipment. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Topologies and design factors",
+   "items": [
+    "Topologies: **bus, star, ring, mesh**",
+    "Factors: **interference**, **collisions**, **bandwidth**",
+    "Also: **number of routes**, **redundancy**, **overload**, **scalability**",
+    "The key question: **what capacity is needed at each network level?**"
+   ],
+   "narracion": [
+    "The topologies are bus, star, ring and mesh. Design factors are interference, collisions, bandwidth, number of paths, redundancy, overhead, and scalability. The key question is what capacity is needed at each network level."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Three-layer hierarchical model",
+   "columnas": [
+    "layer",
+    "Purpose",
+    "Features"
+   ],
+   "filas": [
+    [
+     "**Acceso**",
+     "**Entry** of stations and servers to the network",
+     "Access control, **AAA**, filtering, **WLAN**"
+    ],
+    [
+     "**Distribution**",
+     "**Border** between access and core",
+     "**Policies**, **broadcast** domains**, packet manipulation"
+    ],
+    [
+     "**Core**",
+     "**High speed backbone**",
+     "**Highly available and redundant**; **does not manipulate traffic**"
+    ]
+   ],
+   "nota": "AAA = authentication, authorization and accounting",
+   "narracion": [
+    "The hierarchical model has three layers. The access layer is the entrance of stations and servers to the network; controls access, does authentication, authorization and accounting, filters traffic and covers wireless networks. The distribution layer is the boundary between access and core; applies policies, segments broadcast domains and manipulates packets. And the core, or core, is the high-speed backbone; it must be highly available and redundant, and does not manipulate traffic."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of equipment",
+   "columnas": [
+    "guy",
+    "How is",
+    "Ideal use"
+   ],
+   "filas": [
+    [
+     "**Standalone**",
+     "**independent** management; connects through **uplink ports**",
+     "**small** networks"
+    ],
+    [
+     "**Stackable (apilable)**",
+     "**Stacks** with special cable; **a single management IP**",
+     "**High density** port access"
+    ],
+    [
+     "**Chasis**",
+     "**Modular**: cards on a **backplane**",
+     "**Core** and large network distribution"
+    ]
+   ],
+   "nota": "Stackable: more equipment = more capacity · Chassis: scales by changing modules",
+   "narracion": [
+    "A standalone device has independent management and is connected through uplink ports; It works in small networks. A stackable or stackable is joined with a stacking wire and managed with a single I P; It is ideal for high port density access. And a chassis computer is modular: cards on a backplane; It is associated with the core and distribution of large networks. In the stackable you scale by adding equipment; on the chassis, changing modules."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Oversubscription",
+   "formulas": [
+    {
+     "nombre": "concept",
+     "expr": "total possible capacity of access ports ÷ uplink capacity",
+     "nota": "Relate what is available to what could be needed in the worst case"
+    },
+    {
+     "nombre": "Example",
+     "expr": "24 ports × 1 Gbps = 24 Gbps over a 10 Gbps uplink → 2.4 : 1"
+    },
+    {
+     "nombre": "Interpretation",
+     "expr": "higher ratio → more risk of peak-hour congestion"
+    }
+   ],
+   "narracion": [
+    "Oversubscription relates the total possible capacity of the access ports to the uplink capacity. For example, twenty-four one-gigabit ports add up to twenty-four gigabits over an uplink of ten: a ratio of two point four to one. The higher the ratio, the greater the risk of congestion during peak hours."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Steps to size a network",
+   "pasos": [
+    {
+     "titulo": "1. Capacity requirements",
+     "texto": "Users, devices, bandwidth and QoS"
+    },
+    {
+     "titulo": "2. Network type",
+     "texto": "LAN, WAN or PAN"
+    },
+    {
+     "titulo": "3.Topology",
+     "texto": "How devices are connected"
+    },
+    {
+     "titulo": "4. Equipment",
+     "texto": "Switches, routers, firewall according to capacity"
+    },
+    {
+     "titulo": "5. Configure and test",
+     "texto": ""
+    },
+    {
+     "titulo": "6. Monitor and manage",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Steps to size a network. One: identify capacity requirements, with users, devices, bandwidth and quality of service. Two: choose the type of network, L A N, W A N or P A N. Three: design the topology. Four: select the equipment, such as switches, routers and firewall. Five: configure and test. And six: monitor and manage."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which layer of the hierarchical model is the high-speed backbone and does not handle traffic?",
+   "opciones": [
+    "Access",
+    "Distribution",
+    "Core",
+    "Application"
+   ],
+   "correcta": "c",
+   "explicacion": "The core only transports at high speed, with redundancy.",
+   "explicacion_voz": "The core only transports at high speed, with redundancy."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A stackable device is characterized by:",
+   "opciones": [
+    "Be made up of cards on a backplane",
+    "Manage yourself with a single IP even if there are several computers",
+    "Be exclusive to the core",
+    "Not having uplink ports"
+   ],
+   "correcta": "b",
+   "explicacion": "The stack is managed as a single logical unit.",
+   "explicacion_voz": "The stack is managed as a single logical unit."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At what layer is access controlled, authentication and wireless networks considered?",
+   "opciones": [
+    "Access",
+    "Core",
+    "Distribution",
+    "Transportation"
+   ],
+   "correcta": "a",
+   "explicacion": "Access is the entry of users and devices into the network.",
+   "explicacion_voz": "Access is the entry of users and devices into the network."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A building has 100 users: 10 high bandwidth, 50 moderate, and 40 low. A 48-port 1 Gbps access switch has 10 Gbps uplink. (1) What kind of equipment for access? (2) What is the oversubscription? (3) Which layer carries broadcast policies and domains? (4) What equipment for core? ==Solve.==",
+   "narracion_enunciado": "Applied case. A building has one hundred users: ten high bandwidth, fifty moderate, and forty low. A forty-eight port one gigabit access switch has ten gigabit uplink. One: what type of equipment for access. Two: what is the oversubscription. Three: which layer carries broadcast policies and domains. Four: what equipment for the core. Solve.",
+   "solucion": [
+    "(1) **Stackable**: high port density, **single IP** management",
+    "(2) **48 × 1 = 48 Gbps** over **10 Gbps** → **4.8 : 1**",
+    "(3) The **distribution** layer",
+    "(4) **chassis**, **modular** and **redundant** equipment"
+   ],
+   "narracion_solucion": "Proposal. One: stackable, due to the high density of ports and a single IP management. Two: forty-eight times one is forty-eight gigabits over ten: four point eight to one. Three: the distribution layer. And four: a modular and redundant chassis equipment."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Three layers:** access, distribution, core",
+    "**Access:** input and control · **Distribution:** policies and broadcast · **Core:** high speed, without manipulating traffic",
+    "**Standalone, stackable (single IP), chassis (modular, backplane)**",
+    "**Oversubscription** = port capacity ÷ uplink capacity"
+   ],
+   "narracion": [
+    "To take the exam. The model has three layers: access, distribution and core. Access is entry and control; distribution applies policies and segments broadcast; The core is high speed and does not manipulate traffic. The equipment is standalone, stackable with a single IP, and chassis, modular with backplane. And the oversubscription is the capacity of the ports divided by the capacity of the uplink."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Internal rate of return (IRR) and incremental analysis",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 10",
+   "titulo": "Internal rate of return (IRR) and incremental analysis",
+   "subtitulo": "Project performance and choice between exclusive alternatives",
+   "narracion": [
+    "In this video we see the internal rate of return, how to decide with it, what happens when a flow has several IRRs, and how to compare mutually exclusive projects with incremental analysis."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Internal rate of return (IRR)",
+   "formulas": [
+    {
+     "nombre": "Definition",
+     "expr": "Σ flujo_{t} / (1 + TIR)^{t} = 0",
+     "nota": "the rate that equals the input and output amounts (VP = 0)"
+    },
+    {
+     "nombre": "Decision rule (a project)",
+     "expr": "TIR ≥ TMAR → aceptar",
+     "nota": "if IRR < MARR is rejected"
+    },
+    {
+     "nombre": "Calculation",
+     "expr": "trial and error, factor table or Excel (IRR)",
+     "nota": "flow with investment and profits"
+    }
+   ],
+   "narracion": [
+    "The internal rate of return is the rate that equalizes the input and output amounts: it makes the present value of the flows zero. For a project, the rule is to accept if the IRR is greater than or equal to the MARR, and reject if it is less. It is calculated by trial and error, with factor tables or with the Excel IRR function."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Multiple IRR: class flow (thousands of Q)",
+   "columnas": [
+    "Year",
+    "flow",
+    "Year",
+    "flow"
+   ],
+   "filas": [
+    [
+     "0",
+     "600",
+     "8",
+     "3,000"
+    ],
+    [
+     "2",
+     "−2,000",
+     "12",
+     "−20,000"
+    ],
+    [
+     "6",
+     "−9,000",
+     "13–15",
+     "4,500 / 4,600 / 5,000"
+    ]
+   ],
+   "nota": "Years 1, 3–5, 7, 9–11 positive · the flow has two IRRs: ≈ 6% and ≈ 53%",
+   "narracion": [
+    "An unconventional flow can have several IRRs. In the class example, in thousands of quetzales, year zero is positive six hundred, year two is minus two thousand, six minus nine thousand, and twelve minus twenty thousand, with positives in the other years. This flow has two IRRs: approximately six percent and fifty-three percent."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "How to detect multiple TIRs",
+   "a": {
+    "tag": "Rule of signs",
+    "color": "verde",
+    "items": [
+     "Count **sign changes** of the flow",
+     "**k** changes → up to **k** positive IRRs",
+     "Class example: **6 changes**"
+    ]
+   },
+   "b": {
+    "tag": "Norstrom criterion",
+    "color": "rojo",
+    "items": [
+     "Look at the **accumulated flow**",
+     "If it starts **negative** and changes sign **once** → IRR **once**",
+     "If not, **not** a single"
+    ]
+   },
+   "narracion": [
+    "The rule of signs counts changes in the sign of the flow: with k changes there can be up to k positive IRRs. In the class example there are six changes.",
+    "The Norstrom criterion looks at the accumulated flow: if it starts negative and changes sign only once, the IRR is unique. If not, a single one is not guaranteed, and it is better to use the present value."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Incremental analysis (mutually exclusive projects)",
+   "pasos": [
+    {
+     "titulo": "Sort the alternatives by initial investment (from lowest to highest)",
+     "texto": ""
+    },
+    {
+     "titulo": "Verify that the lowest is acceptable: IRR ≥ MARR",
+     "texto": ""
+    },
+    {
+     "titulo": "Incremental flow = larger flow − smaller flow",
+     "texto": ""
+    },
+    {
+     "titulo": "Incremental IRR ≥ MARR → choose the largest investment",
+     "texto": ""
+    },
+    {
+     "titulo": "If not, stay with the minor; repeat with the next (more than two)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "For mutually exclusive projects, the alternatives are ordered by initial investment, from lowest to highest.",
+    "It is verified that the lowest is acceptable, with IRR greater than or equal to the MARR.",
+    "The incremental flow is calculated: that of the largest alternative minus that of the smallest.",
+    "If the incremental IRR is greater than or equal to the MARR, the larger investment is chosen.",
+    "If not, it stays with the smallest one, and with more than two alternatives it repeats with the next one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: MARR = 10%, 5 years",
+   "columnas": [
+    "Alternative",
+    "investment",
+    "Annual flow",
+    "TIR"
+   ],
+   "filas": [
+    [
+     "A",
+     "10,000",
+     "3,000",
+     "15.24 %"
+    ],
+    [
+     "B",
+     "20,000",
+     "5,800",
+     "13.82 %"
+    ],
+    [
+     "B − A (incremental)",
+     "10,000",
+     "2,800",
+     "12.38 %"
+    ]
+   ],
+   "nota": "Incremental IRR 12.38 % ≥ 10 % → B is suitable, although A has a higher IRR (VP: B = 1.987 · A = 1.372)",
+   "narracion": [
+    "Example with MARR of ten percent and five years. Alternative A invests ten thousand and receives three thousand a year: IRR of fifteen point twenty-four percent. B invests twenty thousand and receives five thousand eight hundred: IRR of thirteen point eighty-two percent. The incremental, B minus A, invests ten thousand and receives two thousand eight hundred: IRR of twelve point thirty-eight percent. Since it exceeds the MARR, B is suitable, even though A has a higher IRR. This is confirmed by the present value: B is worth one thousand nine hundred and eighty-seven and A is worth one thousand three hundred and seventy-two."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The IRR is the rate that:",
+   "opciones": [
+    "Makes the VP of the flows equal to zero",
+    "Evens out inflation",
+    "It is equal to the MARR",
+    "Makes the flows positive"
+   ],
+   "correcta": "a",
+   "explicacion": "The IRR equals inputs and outputs: VP = 0.",
+   "explicacion_voz": "The IRR equals inputs and outputs: VP = 0."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A single project is acceptable if:",
+   "opciones": [
+    "TIR < TMAR",
+    "TIR = 0",
+    "VP < 0",
+    "TIR ≥ TMAR"
+   ],
+   "correcta": "d",
+   "explicacion": "It is accepted when the IRR is greater than or equal to the MARR.",
+   "explicacion_voz": "It is accepted when the IRR is greater than or equal to the MARR."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In incremental analysis, the largest investment is chosen if:",
+   "opciones": [
+    "Both IRRs are positive",
+    "The incremental IRR < MARR",
+    "The incremental IRR ≥ MARR",
+    "Greater investment has lower flow"
+   ],
+   "correcta": "c",
+   "explicacion": "The additional investment is justified if its incremental IRR ≥ MARR.",
+   "explicacion_voz": "The additional investment is justified if its incremental IRR ≥ MARR."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "MARR = 15%, life 4 years. Alternative X: investment Q50,000, annual flow Q18,000. Alternative Y: investment Q80,000, annual flow Q28,000. (a) Calculate the IRR of X and Y. (b) Calculate the incremental IRR. (c) Which one is chosen?",
+   "narracion_enunciado": "MARR of fifteen percent and life of four years. Alternative X invests fifty thousand and receives eighteen thousand a year. Alternative Y invests eighty thousand and receives twenty-eight thousand a year. Calculate the IRR of X and Y. Calculate the incremental IRR. And say which one is chosen.",
+   "solucion": [
+    "**X**: 50,000 = 18,000(P/A, i, 4) → **IRR ≈ 16.37 %** ≥ 15 % → acceptable",
+    "**Y**: 80,000 = 28,000(P/A, i, 4) → **IRR ≈ 14.96 %** < 15 %",
+    "**Incremental (Y −",
+    "**X is chosen**: the extra investment does not yield the MARR (PV: X = +1.390 · Y = −61)"
+   ],
+   "narracion_solucion": [
+    "For X, fifty thousand equal to eighteen thousand times P over A: IRR of sixteen point thirty-seven percent, greater than fifteen, is acceptable. For Y, the IRR is fourteen point ninety-six percent, less than fifteen. The incremental invests thirty thousand and receives ten thousand a year: IRR of twelve point fifty-nine percent, lower than the MARR. X is chosen, because the extra investment does not yield the MARR. The present value confirms it:"
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**IRR**: rate that makes **VP = 0**",
+    "A project: **IRR ≥ MARR** → accept",
+    "**Multiple IRRs**: sign rule and Norstrom criterion",
+    "**Exclusives**: **incremental** analysis (major − minor)",
+    "Incremental IRR **≥ MARR** → choose the largest investment"
+   ],
+   "narracion": [
+    "To take to the exam: the IRR is the rate that makes the present value zero. For a project, it is accepted if the IRR is greater than or equal to the MARR. Unconventional flows can have multiple IRRs, and are checked with the sign rule and Norstrom criterion. With exclusive alternatives, incremental analysis is done. And if the incremental IRR is greater than or equal to the MARR, the largest investment is chosen."
+   ]
+  }
+ ]
+}

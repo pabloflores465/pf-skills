@@ -1,0 +1,220 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Foundations of systems architecture, the architect's role and Docker containers",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 1",
+   "titulo": "Fundamentals of ==architecture== and Docker",
+   "subtitulo": "Architecture · the architect's role · containers · 3 questions and a case",
+   "narracion": [
+    "A review of systems architecture, behavior, and optimization. Topic one: fundamentals of architecture, the architect's role, and Docker containers. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is systems architecture?",
+   "items": [
+    "**ANSI/IEEE 1471-2000:** the fundamental organization of a system: its **components**, their **relationships** with each other and with the environment, and the **principles** that govern its design and evolution",
+    "It is a **conceptual model** with structure, behavior, and views",
+    "**Computer system** = hardware + software + people",
+    "**Architecture pattern:** a strategy with a structural scheme that solves recurring problems"
+   ],
+   "narracion": [
+    "According to the ANSI/IEEE 1471 standard, architecture is the fundamental organization of a system: its components, their relationships with each other and with the environment, and the principles that govern its design and evolution.",
+    "It is a conceptual model with structure, behavior, and views. A computer system is hardware, software, and people. And an architectural pattern is a strategy, with a structural scheme, that solves recurring problems."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Questions for studying an architecture",
+   "pasos": [
+    {
+     "titulo": "Decisions and requirements",
+     "texto": "What decisions defined it? What were the requirements?"
+    },
+    {
+     "titulo": "Modularization and connections",
+     "texto": "How was it decomposed? Are the connections between components clear?"
+    },
+    {
+     "titulo": "Outcome and users",
+     "texto": "performance achieved vs. expected; expected vs. current users"
+    },
+    {
+     "titulo": "Scalability and budget",
+     "texto": "Is it scalable? Was the budget in line with the requirements?"
+    }
+   ],
+   "narracion": [
+    "To study an architecture there are key questions. What decisions defined it and what the requirements were. How it was decomposed and modularized, and whether the connections between components are clear.",
+    "What the outcome was versus the expected one, and how many users were expected versus the actual number. And whether the system is scalable and whether the budget was in line with the requirements."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of architecture",
+   "columnas": [
+    "Type",
+    "What it defines"
+   ],
+   "filas": [
+    [
+     "Enterprise",
+     "Business strategy, governance, organization, and key processes"
+    ],
+    [
+     "technology",
+     "Hardware and software needed to deploy the services"
+    ],
+    [
+     "Data",
+     "Logical and physical structure of data and information resources"
+    ],
+    [
+     "Applications",
+     "Plan of the systems, their interaction, and their relationship with business processes"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Data and applications form the **information systems architecture**.",
+   "narracion": [
+    "There are several types of architecture. Enterprise architecture defines business strategy, governance, and key processes. Technology architecture describes the hardware and software for deploying the services.",
+    "Information systems architecture includes data architecture, which defines the logical and physical structure of data, and applications architecture, which is the plan of the systems, their interaction, and their relationship with business processes."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Skills of the software architect",
+   "items": [
+    "**Domain experience** with the problem, to provide optimal solutions",
+    "**Leadership** and authority to make technical decisions",
+    "**Communication:** earning trust, persuading, and guiding; the respect of the team, the PM, and stakeholders",
+    "**Goal orientation** and proactivity, focused on results"
+   ],
+   "narracion": [
+    "The architect needs four skills. Domain experience with the problem. Leadership, with authority to make technical decisions. Communication, to earn trust, persuade, and guide, with the respect of the team, the PM, and the stakeholders. And goal orientation and proactivity, focusing on results."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Container vs. virtual machine",
+   "a": {
+    "tag": "Container",
+    "color": "verde",
+    "items": [
+     "Shares the **host kernel**",
+     "Runs as a discrete **process**: **lightweight**",
+     "Portable, scalable, and interchangeable"
+    ]
+   },
+   "b": {
+    "tag": "virtual machines",
+    "color": "rojo",
+    "items": [
+     "Runs a **complete guest OS**",
+     "Accesses resources through the **hypervisor**",
+     "You consume **more resources** than the application needs"
+    ]
+   },
+   "narracion": [
+    "A container shares the host machine's kernel and runs as a discrete process, which is why it is lightweight, portable, and scalable. A virtual machine, by contrast, runs a complete guest operating system, accesses resources through the hypervisor, and consumes more resources than the application needs."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Docker: from image to container",
+   "nodos": [
+    {
+     "titulo": "Image",
+     "texto": "template with code, libraries, variables, and dependencies"
+    },
+    {
+     "titulo": "docker run",
+     "texto": "the image is instantiated"
+    },
+    {
+     "titulo": "Container",
+     "texto": "a running image"
+    }
+   ],
+   "pie": "Basic commands: `docker pull`, `docker run`, `docker ps`, `docker image ls`. Docker is an **open source** platform.",
+   "narracion": [
+    "Docker is an open source platform for packaging applications into containers. The image is the template with everything needed: code, libraries, environment variables, and dependencies. A container is an instantiated image, that is, one that is running.",
+    "The basic commands are docker pull, docker run, docker ps, and docker image ls."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What distinguishes a Docker container from a virtual machine?",
+   "opciones": [
+    "The container runs a complete guest OS",
+    "The container shares the host kernel",
+    "The container requires a hypervisor",
+    "The container consumes more resources"
+   ],
+   "opciones_voz": [
+    "The container runs a complete guest operating system",
+    "The container shares the host kernel",
+    "The container requires a hypervisor",
+    "The container consumes more resources"
+   ],
+   "correcta": "b",
+   "explicacion": "The container shares the host kernel and runs as a process: it is lightweight.",
+   "explicacion_voz": "The container shares the host kernel and runs as a process, which is why it is lightweight."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A Docker container is, in essence:",
+   "opciones": [
+    "A template that is not running",
+    "A configuration file",
+    "An instantiated image, running",
+    "To hypervisor"
+   ],
+   "correcta": "c",
+   "explicacion": "The image is the template; the container is that image running.",
+   "explicacion_voz": "The image is the template, and the container is that image running."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Defines an organization's business strategy, governance, and key processes:",
+   "opciones": [
+    "Data architecture",
+    "Application architecture",
+    "technology architecture",
+    "Enterprise architecture"
+   ],
+   "correcta": "d",
+   "explicacion": "Enterprise architecture defines strategy, governance, and key business processes.",
+   "explicacion_voz": "Enterprise architecture defines strategy, governance, and key business processes."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "As architects, a company asks you for: (1) a pipeline with GitHub, Jenkins, and Docker with three environments, (2) only one person to approve pull requests, (3) code review, unit tests, and SonarQube to pass before the merge, (4) a justification of why to use containers instead of virtual machines. ==Propose the solution.==",
+   "narracion_enunciado": "Applied case. As architects, a company asks you for: one, a pipeline with GitHub, Jenkins, and Docker with three environments. Two, only one person to approve pull requests. Three, code review, unit tests, and SonarQube to pass before the merge. And four, a justification of why to use containers instead of virtual machines. Propose the solution.",
+   "solucion": [
+    "(1) Environments per branch: **dev**, **uat/QA**, and **master (production)**; each merge updates its environment",
+    "(2) Only the **lead developer** approves pull requests, ensuring that QA is complete",
+    "(3) If code review, unit tests, or SonarQube fails: an **email** to the lead developer and the product owner",
+    "(4) Containers: **lightweight**, **portable**, and **scalable**; they share the kernel",
+    "A single image promoted across environments: the same behavior in dev, UAT, and production"
+   ],
+   "narracion_solucion": "Proposal. First, three environments tied to branches: dev, uat or QA, and master for production; each merge updates its environment. Second, only the lead developer approves pull requests, to ensure that QA is complete. Third, if the code review, the unit tests, or SonarQube fails, an email is sent to the lead developer and the product owner. And fourth, containers are used because they are lightweight, portable, and scalable, since they share the host kernel. This way the same image is promoted across environments and behaves the same."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Architecture:** components, relationships, and principles of design and evolution (IEEE 1471)",
+    "**Types:** enterprise, technology, data, and applications",
+    "**Architect:** domain, leadership, communication, goal orientation",
+    "**Container** shares the kernel (lightweight); **VM** runs a complete OS",
+    "**Image** = template; **container** = running image"
+   ],
+   "narracion": [
+    "To take the exam. Architecture: components, relationships, and principles of design and evolution. Types: enterprise, technology, data, and applications. The architect needs domain, leadership, communication, and goal orientation. A container shares the kernel and is lightweight; a virtual machine runs a complete operating system. And the image is the template, while the container is the running image."
+   ]
+  }
+ ]
+}

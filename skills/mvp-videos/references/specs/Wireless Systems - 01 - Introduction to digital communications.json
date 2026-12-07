@@ -1,0 +1,169 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Introduction to digital communications",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 1",
+   "titulo": "Introduction to ==digital communications==",
+   "subtitulo": "System model · baud · Shannon capacity",
+   "narracion": [
+    "Review of wireless systems. Topic one: introduction to digital communications. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Model of a digital communication system",
+   "nodos": [
+    {
+     "titulo": "Fountain",
+     "texto": "Generate information"
+    },
+    {
+     "titulo": "Encode",
+     "texto": "Convert to bits"
+    },
+    {
+     "titulo": "Modular",
+     "texto": "Bits to waves"
+    },
+    {
+     "titulo": "channel",
+     "texto": "Medium with noise"
+    },
+    {
+     "titulo": "Receiver",
+     "texto": "Demodulate and decode"
+    }
+   ],
+   "pie": "Complete chain: source, encoder, modulator, channel, demodulator and decoder. Channel adds noise and distortion",
+   "narracion": [
+    "The model of a digital communication system: the source generates the information; the encoder converts it into bits; the modulator converts the bits into waves; the channel is the middle, with noise; the demodulator converts the waves into symbols; and the decoder recovers the message. The channel adds noise and distortion, and the receiver must decide what was transmitted."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Wireless Physical Layer Features",
+   "items": [
+    "**Modulation and demodulation** of the signal",
+    "**Encoding** to detect and correct errors",
+    "**Synchronization** of carrier, symbol and frame",
+    "**Signal detection** in the presence of **noise**",
+    "Choose **frequency band** and consider **propagation**"
+   ],
+   "narracion": [
+    "The functions of the wireless physical layer are: modulation and demodulation; coding to detect and correct errors; carrier, symbol and frame synchronization; signal detection in the presence of noise; and choose the frequency band considering the propagation."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Bit rate and symbol rate",
+   "formulas": [
+    {
+     "nombre": "Bits per symbol",
+     "expr": "b = log2(M)",
+     "nota": "M = number of symbols in the constellation"
+    },
+    {
+     "nombre": "Bit rate",
+     "expr": "Rb = Rs · log2(M)",
+     "nota": "Rs = symbol rate in baud"
+    },
+    {
+     "nombre": "Example",
+     "expr": "Rs = 1 Mbaud, M = 16 → Rb = 1 × 4 = 4 Mbps"
+    }
+   ],
+   "narracion": [
+    "The bits per symbol are log base two of M, where M is the number of symbols in the constellation. The bit rate is Rb equal to Rs per log base two of M, with Rs in baud. For example, one megabaud with M equal to sixteen gives Rb equal to one times four, four megabits per second."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Shannon capacity",
+   "formulas": [
+    {
+     "nombre": "Channel capacity",
+     "expr": "C = B · log2(1 + SNR)",
+     "nota": "B in Hz; SNR on linear scale; C to bps"
+    },
+    {
+     "nombre": "SNR in decibels",
+     "expr": "SNR(dB) = 10 · log10(S / N)",
+     "nota": "30 dB = 1,000 times · 20 dB = 100 times · 10 dB = 10 times"
+    },
+    {
+     "nombre": "Example",
+     "expr": "B = 1 MHz, SNR = 30 dB → C ≈ 1 M × log2(1001) ≈ 10 Mbps"
+    }
+   ],
+   "narracion": [
+    "The Shannon capacity is C equal to B times log base two of one plus S N R, with B in hertz, S N R in linear scale, and C in bits per second. The S N R in decibels is ten times log ten of S times N: thirty decibels are a thousand times, twenty are a hundred times, and ten are ten times. For example, with one megahertz and thirty decibels, the capacity is about ten megabits per second."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If Rs = 2 Mbaud and a constellation of M = 8 symbols is used, the bit rate is:",
+   "opciones": [
+    "2Mbps",
+    "4Mbps",
+    "6Mbps",
+    "16Mbps"
+   ],
+   "correcta": "c",
+   "explicacion": "Rb = 2 × log2(8) = 2 × 3 = 6 Mbps.",
+   "explicacion_voz": "Rb equals two times log base two of eight, two times three, six megabits per second."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An SNR of 30 dB is equivalent to a linear relationship of:",
+   "opciones": [
+    "30",
+    "300",
+    "1 000",
+    "3 000"
+   ],
+   "correcta": "c",
+   "explicacion": "30 dB = 10^(30/10) = 1 000.",
+   "explicacion_voz": "Thirty decibels are ten to the power of three, a thousand times."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which system block converts bits into waves for the channel?",
+   "opciones": [
+    "Demodulator",
+    "Source encoder",
+    "Modulator",
+    "Decoder"
+   ],
+   "correcta": "c",
+   "explicacion": "The modulator maps bits to waves.",
+   "explicacion_voz": "The modulator maps bits to waves."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A wireless link uses B = 2 MHz and SNR = 20 dB. (1) What linear SNR is it? (2) Approximate Shannon capacity. (3) How many bits per symbol with M = 16? (4) If Rs = 1 Mbaud with M = 16, what is Rb and how does it compare to C? ==Solve.==",
+   "narracion_enunciado": "Applied case. A wireless link uses bandwidth of two megahertz and S N R of twenty decibels. One: what linear S N R is. Two: approximate Shannon capacity. Three: how many bits per symbol with M equal to sixteen. Four: If Rs is one megabaud with M equal to sixteen, what is Rb and how does it compare to C. Solve.",
+   "solucion": [
+    "(1) **10^(20/10) = 100**",
+    "(2) **C = 2 M × log2(101) ≈ 2 M × 6.66 ≈ 13.3 Mbps**",
+    "(3) **log2(16) = 4 bits** per symbol",
+    "(4) **Rb = 1 × 4 = 4 Mbps**, less than **C ≈ 13.3 Mbps**: error-free transmission possible"
+   ],
+   "narracion_solucion": "Proposal. One: ten to the power of twenty divided by ten, one hundred. Two: two megahertz per log base two of one hundred and one, which is about six point sixty-six, gives about thirteen point three megabits per second. Three: log base two of sixteen, four bits per symbol. And four: Rb is one times four, four megabits per second, less than the capacity of thirteen point three: it is possible to transmit without errors."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Chain:** source → encoder → modulator → channel → demodulator → decoder",
+    "**Rb = Rs · log2(M)**; Rs in baud",
+    "**Shannon:** C = B log2(1 + SNR)",
+    "**SNR(dB) = 10·log10(S/N)**; 30 dB = 1,000"
+   ],
+   "narracion": [
+    "To take the exam. The chain is source, encoder, modulator, channel, demodulator and decoder. Rb is Rs per log base two of M, with Rs in baud. Shannon: C equals B times log base two of one plus S N R. And the S N R in decibels is ten log ten of S over N; Thirty decibels are a thousand times."
+   ]
+  }
+ ]
+}

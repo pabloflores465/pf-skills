@@ -1,0 +1,180 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Uniform series: P/A, A/P, F/A, A/F",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 5",
+   "titulo": "Uniform series: P/A, A/P, F/A, A/F",
+   "subtitulo": "Equal and periodic payments",
+   "narracion": [
+    "In this video we see the uniform series, that is, equal payments in each period, and the four factors that relate them to the present value and the future value."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Uniform series: four factors",
+   "nodos": [
+    {
+     "titulo": "P to A",
+     "texto": "A/P · share capital"
+    },
+    {
+     "titulo": "A to P",
+     "texto": "P/A · current quotas"
+    },
+    {
+     "titulo": "A to F",
+     "texto": "F/A · future savings"
+    },
+    {
+     "titulo": "F to A",
+     "texto": "A/F · savings goal"
+    }
+   ],
+   "pie": "A = uniform payment at the end of each period, for n periods",
+   "narracion": [
+    "A uniform series is an equal payment A at the end of each period, for n periods. There are four factors. From P to A, the factor A over P, which converts capital into quota. From A to P, the factor P over A, which brings the odds to the present. From A to F, the F over A factor, which takes savings into the future. And from F to A, the factor A over F, which converts a goal into periodic savings."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Factors with the present",
+   "formulas": [
+    {
+     "nombre": "(P/A, i, n)",
+     "expr": "P = A · [(1 + i)^{n} − 1] / [i(1 + i)^{n}]",
+     "nota": "present value of a uniform series"
+    },
+    {
+     "nombre": "(A/P, i, n)",
+     "expr": "A = P · [i(1 + i)^{n}] / [(1 + i)^{n} − 1]",
+     "nota": "capital recovery: loan installment"
+    }
+   ],
+   "narracion": [
+    "The factor P over A: P is A times one plus i to the nth, minus one, between i times one plus i to the nth. Gives the present value of a uniform series. The factor A over P is its inverse, and is called capital recovery: it is the installment of a loan."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Factors with the future",
+   "formulas": [
+    {
+     "nombre": "(F/A, i, n)",
+     "expr": "F = A · [(1 + i)^{n} − 1] / i",
+     "nota": "future value of a series of savings"
+    },
+    {
+     "nombre": "(A/F, i, n)",
+     "expr": "A = F · i / [(1 + i)^{n} − 1]",
+     "nota": "sinking fund: saving for a goal"
+    }
+   ],
+   "narracion": [
+    "The factor F over A: F is A times one plus i to the n, minus one, over i. Gives the future value of a series of savings. The factor A over F is its inverse, and is called the amortization fund: it is the periodic savings to achieve a goal."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Solved examples",
+   "columnas": [
+    "problem",
+    "Factor",
+    "Result"
+   ],
+   "filas": [
+    [
+     "A = 500 for 5 years at 8%: Q?",
+     "(P/A, 8 %, 5) = 3.9927",
+     "P = Q1,996.36"
+    ],
+    [
+     "50,000 5-year loan at 10%: A?",
+     "(A/P, 10 %, 5) = 0.26380",
+     "A = Q13,189.87"
+    ],
+    [
+     "Saving 1,000 for 10 years at 6%: F?",
+     "(F/A, 6 %, 10) = 13.1808",
+     "F = Q13,180.79"
+    ],
+    [
+     "Goal of 100,000 in 8 years at 5%: A?",
+     "(A/F, 5 %, 8) = 0.10472",
+     "A = Q10,472.18"
+    ]
+   ],
+   "nota": "The first example is the class one: invest today to receive Q500 annually for 5 years",
+   "narracion": [
+    "Examples. To receive five hundred quetzales annually for five years at eight percent, P is five hundred times three point nine nine two seven: one thousand nine hundred ninety-six and thirty-six. A fifty thousand five-year loan at ten percent has a payment of thirteen thousand one hundred eighty-nine and eighty-seven. Saving one thousand a year for ten years at six percent gives a future of thirteen thousand one hundred eighty and seventy-nine. And for a goal of one hundred thousand in eight years at five percent, you have to save ten thousand four hundred seventy-two and eighteen per year."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To find the uniform payment A of a loan P, the factor is used:",
+   "opciones": [
+    "(A/P, i, n)",
+    "(P/A, i, n)",
+    "(F/A, i, n)",
+    "(P/F, i, n)"
+   ],
+   "correcta": "a",
+   "explicacion": "The installment of a loan is obtained with (A/P, i, n), capital recovery.",
+   "explicacion_voz": "The installment of a loan is obtained with (A/P, i, n), capital recovery."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How much do you have to invest today to receive Q500 annually for 5 years at 8%?",
+   "opciones": [
+    "Q2,500.00",
+    "Q2,000.00",
+    "Q1,996.36",
+    "Q3,992.71"
+   ],
+   "correcta": "c",
+   "explicacion": "P = 500 × 3.9927 = Q1,996.36.",
+   "explicacion_voz": "P = 500 × 3.9927 = Q1,996.36."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What factor calculates uniform savings to achieve a future goal?",
+   "opciones": [
+    "(P/A, i, n)",
+    "(F/A, i, n)",
+    "(A/P, i, n)",
+    "(A/F, i, n)"
+   ],
+   "correcta": "d",
+   "explicacion": "The sinking fund is (A/F, i, n).",
+   "explicacion_voz": "The sinking fund is (A/F, i, n)."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "You purchase equipment with a loan of Q50,000 over 5 years at 10% annually, with equal payments at the end of each year. (a) Calculate the annual fee. (b) How much do you pay in total? (c) How much is the interest? (d) What factor did you use?",
+   "narracion_enunciado": "You purchase equipment with a five-year loan of fifty thousand quetzales at ten percent per year, with equal payments at the end of each year. Calculate the annual fee. How much do you pay in total? How much are the interests? And what factor did you use.",
+   "solucion": [
+    "(A/P, 10 %, 5) = 0.1 × 1.1^{5} / (1.1^{5} − 1) = **0.26380**",
+    "Odds: A = 50,000 × 0.26380 = **Q13,189.87**",
+    "Total paid: 13,189.87 × 5 = **Q65,949** (approx.)",
+    "Interest ≈ 65,949 − 50,000 = **Q15,949** · factor **(A/P, i, n)**"
+   ],
+   "narracion_solucion": [
+    "The factor A over P at ten percent and five years is zero point one times one point one to the five, between one point one to the five minus one: zero point two six three eight. The quota is fifty thousand times zero point two six three eight: thirteen thousand one hundred eighty-nine and eighty-seven. In total, about sixty-five thousand nine hundred and forty-nine are paid. The interest is about fifteen thousand nine hundred and forty-nine. And the factor used is A over P."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P/A**: installments → present value",
+    "**A/P**: capital → quota (capital recovery)",
+    "**F/A**: savings → future value",
+    "**A/F**: goal → savings (sinking fund)",
+    "A at the **end** of each period, for **n** periods"
+   ],
+   "narracion": [
+    "To take to the exam: P over A brings quotas to the present. A over P converts capital into quota. F over A carries savings into the future. And A over F turns a goal into periodic savings. Payment A is made at the end of each period, for n periods."
+   ]
+  }
+ ]
+}

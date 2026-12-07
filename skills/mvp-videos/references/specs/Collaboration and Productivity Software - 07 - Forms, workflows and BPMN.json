@@ -1,0 +1,205 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "Forms, workflows and BPMN",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 7",
+   "titulo": "Forms, workflows and BPMN",
+   "subtitulo": "From data capture to automated and modeled processes",
+   "narracion": [
+    "In this video we see how forms and workflows automate processes, and how a process is modeled with B P M N to find bottlenecks and propose improvements."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Formulario + workflow",
+   "nodos": [
+    {
+     "titulo": "Form",
+     "texto": "Forms: Capture the request"
+    },
+    {
+     "titulo": "Trigger",
+     "texto": "A response starts the flow"
+    },
+    {
+     "titulo": "Approval",
+     "texto": "Power Automate or Zapier"
+    },
+    {
+     "titulo": "Notification",
+     "texto": "Notify the applicant"
+    },
+    {
+     "titulo": "Record",
+     "texto": "List or database"
+    }
+   ],
+   "pie": "Less manual work, fewer errors and faster responses",
+   "narracion": [
+    "A form, such as Microsoft Forms or Google Forms, captures the request. Each response triggers a flow in Power Automate or Zapier: it is sent for approval, the requester is notified, and it is recorded in a list or database. The result is less manual work, fewer errors and faster responses."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Main elements of BPMN",
+   "columnas": [
+    "elements",
+    "What does it represent?"
+   ],
+   "filas": [
+    [
+     "**Eventos**",
+     "Beginning, intermediate and end of the process"
+    ],
+    [
+     "**Actividades / tareas**",
+     "Work being done"
+    ],
+    [
+     "**Compuertas**",
+     "Decisions: exclusive (XOR) or parallel (AND)"
+    ],
+    [
+     "**Sequence flows**",
+     "Order between elements"
+    ],
+    [
+     "**Pools and lanes**",
+     "Participants and those responsible"
+    ]
+   ],
+   "nota": "BPMN = Business Process Model and Notation",
+   "narracion": [
+    "The main elements of B P M N. The events: beginning, middle and end. Activities or tasks: the work that is done. The floodgates: decisions, exclusive or parallel. Sequence flows: the order between elements. And the pools and lanes: the participants and those responsible. B P M N stands for Business Process Model and Notation."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "BPMN example: hospital admission",
+   "nodos": [
+    {
+     "titulo": "start",
+     "texto": "The patient arrives"
+    },
+    {
+     "titulo": "Record",
+     "texto": "Data and insurance"
+    },
+    {
+     "titulo": "Assignment",
+     "texto": "Doctor and room"
+    },
+    {
+     "titulo": "Attention",
+     "texto": "Consultation or entry"
+    },
+    {
+     "titulo": "billing",
+     "texto": "Collection and end"
+    }
+   ],
+   "pie": "Each step is located in a lane: reception, doctor, billing",
+   "narracion": [
+    "An example of a hospital admission. Start: the patient arrives. Registration: data and insurance. Doctor and room assignment. Attention: consultation or admission. And billing, where the process ends. Each step is located in a lane: reception, doctor or billing."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What does BPMN provide?",
+   "a": {
+    "tag": "makes visible",
+    "color": "verde",
+    "items": [
+     "**Waiting** between activities",
+     "**Rework** and reprocessing",
+     "**Transfers** between areas",
+     "Repetitive **manual** steps"
+    ]
+   },
+   "b": {
+    "tag": "Allows improvement",
+    "color": "rojo",
+    "items": [
+     "Detect **bottlenecks**",
+     "Eliminate unnecessary steps",
+     "**Automate** with forms and flows",
+     "Measure **process time** before and after"
+    ]
+   },
+   "narracion": [
+    "The model makes visible waits between activities, rework, transfers between areas and repetitive manual steps.",
+    "With this, bottlenecks are detected, unnecessary steps are eliminated, it is automated with forms and flows, and the process time is measured before and after."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In BPMN, a process decision is represented by:",
+   "opciones": [
+    "A kickoff event",
+    "a gate",
+    "one lane",
+    "to pool"
+   ],
+   "correcta": "b",
+   "explicacion": "Gateways model decisions and parallelism.",
+   "explicacion_voz": "Gates model decisions and parallelism."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What tool is used to trigger automatic approvals?",
+   "opciones": [
+    "I look",
+    "Power Automate",
+    "PowerPoint",
+    "Excel"
+   ],
+   "correcta": "b",
+   "explicacion": "Power Automate (or Zapier) orchestrates flows.",
+   "explicacion_voz": "Power Automate, or Zapier, orchestrates flows."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The lanes of a BPMN diagram represent:",
+   "opciones": [
+    "Those responsible or participants",
+    "The dates",
+    "The costs",
+    "The risks"
+   ],
+   "correcta": "a",
+   "explicacion": "They show who performs each activity.",
+   "explicacion_voz": "They show who performs each activity."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A private hospital has a manual admission process with delays: registration, doctor and ward assignment, and billing. (a) Describe the main elements of a BPMN diagram for this process. (b) How does BPMN help identify bottlenecks? (c) Propose automation with forms and flows.",
+   "narracion_enunciado": "A private hospital has a manual admission process with delays: registration, doctor and ward assignment, and billing. Describe the main elements of a B P M N diagram for this process, explain how it helps identify bottlenecks, and propose automation with forms and flows.",
+   "solucion": [
+    "Events: **start** (patient arrives) and **end** (invoice issued)",
+    "Activities: **register**, **assign doctor and room**, **attend**, **bill**; hatch: **is there a bed available?**",
+    "Lanes: **reception, doctor, billing**",
+    "You see **waits** and **transfers**: there are the **bottlenecks**",
+    "Automate: intake **form** that triggers an assignment and notification **flow**"
+   ],
+   "narracion_solucion": [
+    "The events are the start, when the patient arrives, and the end, when the invoice is issued. The activities are to register, assign doctor and room, attend and bill, with a gate to decide if there is a bed available. The lanes are reception, medical and billing. The diagram shows waiting and handovers, which is where the bottlenecks are. And it is automated with an intake form that triggers an assignment and notification flow."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Form → flow**: capture, approval, notification",
+    "BPMN: **events, activities, gates, flows, pools/lanes**",
+    "Shows **waits, reworks and transfers**",
+    "Detect **bottlenecks**",
+    "Justify with **time saved and fewer errors**"
+   ],
+   "narracion": [
+    "Take to the exam: A form triggers a capture, approval and notification flow. B P M N uses events, activities, gates, sequence flows, and pools and lanes. It shows waits, reworks and handovers, and thus detects bottlenecks. And it is justified with saved time and fewer errors."
+   ]
+  }
+ ]
+}

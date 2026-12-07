@@ -1,0 +1,231 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Storage and structures: BLOBs, pages, clustering, distribution and 2PC",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 11",
+   "titulo": "==Storage== and data distribution",
+   "subtitulo": "BLOBs · pages · cluster · sharding · two-phase commit · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: data storage and distribution. We will see how binaries are saved, what pages are, the difference between cluster and copy, horizontal and vertical distribution, and two-phase commit. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "BLOB: save binary files in the database",
+   "columnas": [
+    "guy",
+    "maximum size",
+    "It is used for"
+   ],
+   "filas": [
+    [
+     "TINYBLOB",
+     "255 bytes",
+     "Very small icons"
+    ],
+    [
+     "BLOB",
+     "64 KB",
+     "Small documents"
+    ],
+    [
+     "MEDIUMBLOB",
+     "16 MB",
+     "Photos and PDFs"
+    ],
+    [
+     "LONGBLOB",
+     "4 GB",
+     "Videos and large files"
+    ]
+   ],
+   "nota": "The **MIME type** (image/png, application/pdf) indicates how to interpret the binary. Common alternative: save the file outside and in the base only its **path**.",
+   "revelar_filas": true,
+   "narracion": [
+    "A blob, binary large object, stores binary files within the database. There are four sizes: tiny blob, up to two hundred and fifty-five bytes; blob, up to sixty-four kilobytes; medium blob, up to sixteen megabytes; and long blob, up to four gigabytes.",
+    "Next to the binary, the mime type is saved, for example image slash png or application slash pdf, to know how to interpret it. A common alternative is to save the file outside and only its path in the base."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Pages: the disk storage unit",
+   "items": [
+    "Minimum disk read and write unit (InnoDB: **16 KB**)",
+    "The entire page is read: take advantage of the **locality** of the data",
+    "**B+Tree** indexes are also saved on pages",
+    "Large BLOBs use overflow pages"
+   ],
+   "pie": "More rows per page means fewer disk reads.",
+   "narracion": [
+    "A page is the minimum unit of disk reading and writing. In InnoDB it measures sixteen kilobytes. The entire page is read because it is likely that nearby data will be needed soon, and that is locality.",
+    "B plus tree indexes are also stored in pages, and large blobs use overflow pages. The more rows that fit on a page, the fewer disk reads are required."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Clustering vs. copy",
+   "a": {
+    "tag": "Cluster",
+    "titulo": "Multiple nodes as a single system",
+    "items": [
+     "Availability: one node takes the place of another",
+     "Share the load",
+     "The nodes are coordinated"
+    ]
+   },
+   "b": {
+    "tag": "Copy/replica",
+    "color": "verde",
+    "titulo": "Duplicate the data",
+    "items": [
+     "Serves as a backup",
+     "Distribute the readings",
+     "By itself it does not provide high availability"
+    ]
+   },
+   "pie": "Cluster = system that works together · copy = duplicate data.",
+   "narracion": [
+    "A cluster is several nodes working as a single system. It provides availability, because if one node fails, another takes its place and distributes the load.",
+    "A copy or replica only duplicates the data. It serves as a backup and to distribute readings, but by itself it does not provide high availability."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Horizontal vs. Vertical Distribution",
+   "a": {
+    "tag": "Horizontal · sharding",
+    "titulo": "The **rows** are distributed",
+    "texto": "According to one criterion: customers from zones 1 to 5 in node A and from zones 6 to 10 in node B."
+   },
+   "b": {
+    "tag": "Vertical",
+    "color": "verde",
+    "titulo": "**columns or tables** are distributed",
+    "texto": "For example: profile data in one node and photos (BLOB) in another."
+   },
+   "narracion": [
+    "In horizontal distribution, called sharding, rows are distributed between nodes according to a criterion, for example, customers from zones one to five in one node and those from zones six to ten in another.",
+    "In the vertical distribution, columns or tables are distributed, for example, the profile data in one node and the photos in another."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Two-Phase Commit (2PC): Distributed Transactions",
+   "pasos": [
+    {
+     "titulo": "Fase 1 · PREPARE",
+     "texto": "the coordinator asks all nodes to prepare"
+    },
+    {
+     "titulo": "Vote",
+     "texto": "each node saves in its log and responds \"ready\" or \"can't\""
+    },
+    {
+     "titulo": "Fase 2 · COMMIT",
+     "texto": "if everyone voted \"done\": global commit"
+    },
+    {
+     "titulo": "Fase 2 · ABORT",
+     "texto": "if one fails: global abort and all rollback"
+    },
+    {
+     "titulo": "risk",
+     "texto": "the coordinator is a critical point: if it falls, the nodes are left waiting"
+    }
+   ],
+   "narracion": [
+    "Two-phase commit is for distributed transactions. In phase one, the coordinator asks all nodes to get ready, and each node saves to its log and votes ready or can't.",
+    "In phase two, if everyone voted ready, the coordinator orders a global commit. If one fails, it orders an abort, and everyone rolls back.",
+    "The risk is that the coordinator is a critical point: if it falls between phases, the nodes are left waiting."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Structure optimization",
+   "items": [
+    "Choose the smallest **data type** you can reach",
+    "Normalize judiciously and **denormalize** only if improvement is measured",
+    "**Partition** large tables, for example by date range",
+    "Archive history and keep BLOBs separate"
+   ],
+   "pie": "Well thought out structures mean that you want to read fewer pages.",
+   "narracion": [
+    "To optimize structures: choose the smallest data type you can reach, normalize judiciously, and denormalize only if you measure an improvement.",
+    "Partition large tables, for example by date range, archive the history tables and keep the blobs separate. This way queries read fewer pages."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An app saves 3 MB profile photos inside the base. What type of data is appropriate?",
+   "pregunta_voz": "One app saves three megabyte profile photos inside the database. What type of data is appropriate?",
+   "opciones": [
+    "TINYBLOB",
+    "BLOB",
+    "MEDIUMBLOB",
+    "VARCHAR(255)"
+   ],
+   "opciones_voz": "a: tiny blob. b: blob. c: medium blob. d: varchar two hundred fifty-five.",
+   "correcta": "c",
+   "explicacion": "MEDIUMBLOB supports up to 16 MB; BLOB only 64KB.",
+   "explicacion_voz": "Medium blob supports up to sixteen megabytes, so it's enough for three photos. Blob only goes up to sixty-four kilobytes, and varchar is for text."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A store distributes its customers between two servers according to the zone: zones 1 to 5 in A and 6 to 10 in B. What is the distribution?",
+   "pregunta_voz": "A store distributes its customers between two servers according to zone: zones one to five on server A, and six to ten on server B. What is the distribution?",
+   "opciones": [
+    "Horizontal (sharding): rows are distributed",
+    "Vertical: columns are distributed",
+    "A highly available cluster",
+    "A backup replica"
+   ],
+   "correcta": "a",
+   "explicacion": "Distributing rows according to a criterion is sharding: horizontal distribution.",
+   "explicacion_voz": "Distributing rows between servers according to a criterion is sharding, horizontal distribution. The vertical distributes columns or tables."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a 2PC, one node responded “ready” and another could not get ready. What does the coordinator decide?",
+   "pregunta_voz": "In a two-phase commit, one node responded ready and another failed to prepare. What does the coordinator decide?",
+   "opciones": [
+    "global COMMIT",
+    "COMMIT only on the node that was ready",
+    "Wait indefinitely without deciding",
+    "Global ABORT: everyone rolls back"
+   ],
+   "opciones_voz": "a: global commit. b: commit only on the node that was ready. c: wait indefinitely without deciding. d: global abort, and everyone rolls back.",
+   "correcta": "d",
+   "explicacion": "A negative vote is enough to abort: the transaction is all or nothing on all nodes.",
+   "explicacion_voz": "A single negative vote is enough to abort. The distributed transaction is all or nothing on all nodes, so everyone rolls back."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A medical records app saves patients and their x-rays (8 MB each). Two offices, north and south, consult almost only their own patients and the base becomes saturated. ==Propose how to save the images, how to distribute the data and how to transfer a patient between locations without leaving it halfway.==",
+   "narracion_enunciado": "Applied case. A medical records application stores patients and their x-rays, each eight megabytes. Two offices, north and south, consult almost only their own patients, and the base is saturated. Suggest how to save images, how to distribute data and how to transfer a patient between locations without leaving them halfway.",
+   "solucion": [
+    "Radiographs: **MEDIUMBLOB** (up to 16 MB) with its **MIME type**, or external file and only the **path**",
+    "Images in a separate table (**vertical**): the profile is read quickly without loading BLOBs",
+    "One base per location: **horizontal sharding** per location, each one with its patients",
+    "A **replica** of each headquarters as a backup and to distribute readings",
+    "Transfer a patient = distributed transaction: **2PC** (prepare on both commit or global abort)"
+   ],
+   "narracion_solucion": "Proposal. The x-rays are saved as a medium blob, which supports up to sixteen megabytes, with its mime type, or as external files with only the path in the base. They are separated into a separate table, which is a vertical layout, so that the patient profile can be read quickly without loading the images. Each location has its own base with its patients, which is horizontal sharding, and a replica as a backup and to distribute readings. And transferring a patient between sites is a distributed transaction, so two-phase commit is used: prepare in both sites, and then global commit, or global abort if either fails."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**BLOB** saves binaries + **MIME type**; MEDIUMBLOB up to 16 MB, LONGBLOB up to 4 GB",
+    "**Page:** disk I/O unit (InnoDB 16 KB); take advantage of the locality",
+    "**Cluster** = nodes as a system · **copy** = duplicate data",
+    "**Horizontal** (sharding) distributes rows · **vertical** distributes columns or tables",
+    "**2PC:** prepare → all “ready” = commit; one fails = global abort"
+   ],
+   "narracion": [
+    "Takeaway for the exam: a blob stores binaries along with their mime type, and medium blob reaches sixteen megabytes. The page is the unit of reading on disk, sixteen kilobytes in InnoDB. A cluster is nodes that function as a single system, and a copy only duplicates data. Horizontal distribution, or sharding, distributes rows, and vertical distribution distributes columns or tables. And in two-phase commit, if all are ready there is global commit, and if one fails, global abort. Success in your private life!"
+   ]
+  }
+ ]
+}

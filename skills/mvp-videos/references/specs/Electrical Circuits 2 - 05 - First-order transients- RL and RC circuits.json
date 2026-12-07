@@ -1,0 +1,219 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "First-order transients: RL and RC circuits",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 5",
+   "titulo": "First-order transients: RL and RC circuits",
+   "subtitulo": "Time constant, natural and forced response",
+   "narracion": [
+    "In this video we see the first order transients in R L and R C circuits: the energy storage, the time constant and the complete response."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Capacitor and inductor",
+   "a": {
+    "tag": "Capacitor",
+    "color": "verde",
+    "items": [
+     "Energy: **w_C = ½ C v²**",
+     "**v_C does not change** instantly",
+     "**i_C = C · dv/dt**",
+     "In DC stable: **open circuit**"
+    ]
+   },
+   "b": {
+    "tag": "Inductor",
+    "color": "rojo",
+    "items": [
+     "Energy: **w_L = ½ L i²**",
+     "**i_L does not change** instantly",
+     "**v_L = L · di/dt**",
+     "In DC stable: **short circuit**"
+    ]
+   },
+   "narracion": [
+    "The capacitor stores energy in an electric field: a half C V square. Its voltage cannot change instantaneously, and the current is C times the derivative of the voltage. In stable direct current it behaves as an open circuit.",
+    "The inductor stores energy in a magnetic field: a half L I square. Its current cannot change instantaneously, and the voltage is L times the derivative of the current. In stable direct current it behaves like a short circuit."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Time constant τ",
+   "columnas": [
+    "circuit",
+    "time constant",
+    "Continuous variable"
+   ],
+   "filas": [
+    [
+     "RC",
+     "τ = R · C",
+     "v_C(t)"
+    ],
+    [
+     "RL",
+     "τ = L / R",
+     "i_L(t)"
+    ]
+   ],
+   "nota": "After ≈ 5τ the circuit reaches the stable regime (≈ 99.3 %)",
+   "narracion": [
+    "The time constant of an R C circuit is R times C, and that of an R L circuit is L times R. The variable that cannot jump is the capacitor voltage or the inductor current. After about five time constants the circuit reaches the stable regime, about ninety-nine percent."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Complete answer",
+   "formulas": [
+    {
+     "nombre": "General form",
+     "expr": "x(t) = x(∞) + [x(0^{+}) − x(∞)] · e^{−t/τ}",
+     "nota": "x(∞) = final value x(0⁺) = initial value just after switching"
+    },
+    {
+     "nombre": "Decomposition",
+     "expr": "x(t) = forced response + natural response",
+     "nota": "Forced: the source · Natural: decays with e^(−t/τ)"
+    },
+    {
+     "nombre": "Tras t = τ",
+     "expr": "63.2 % del cambio total",
+     "nota": "At 5τ: 99.3%"
+    }
+   ],
+   "narracion": [
+    "The full answer is the final value plus the difference between the initial and final value, multiplied by e to the minus t between tau. It can be seen as the sum of the forced response, which depends on the source, and the natural response, which decays exponentially. After a constant time, sixty-three percent of the change has been made, and at five, ninety-nine percent."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Method to resolve a transient",
+   "pasos": [
+    {
+     "titulo": "Find the initial condition v_C(0⁺) or i_L(0⁺)",
+     "texto": ""
+    },
+    {
+     "titulo": "Find the final value x(∞) with the steady state",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate τ with the equivalent resistance",
+     "texto": ""
+    },
+    {
+     "titulo": "Write x(t) = x(∞) + [x(0⁺) − x(∞)]e^(−t/τ)",
+     "texto": ""
+    },
+    {
+     "titulo": "Obtain the other variables with v=L·di/dt or i=C·dv/dt",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The initial condition, the capacitor voltage or inductor current just before switching, is found first because it is conserved. Second, the final value with the stable state. Third, the time constant with the equivalent resistance seen by the element. Fourth, write the general answer. And finally, the other variables are obtained with the derivative relationships."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "RC example: 12 V, 2 kΩ and 100 microfarads",
+   "columnas": [
+    "time",
+    "v_C(t) = 12(1 − e^(−t/0.2))"
+   ],
+   "filas": [
+    [
+     "τ = RC = 0.2 s",
+     "—"
+    ],
+    [
+     "t = 0.2 s (1τ)",
+     "7.58 V"
+    ],
+    [
+     "t = 0.6 s (3τ)",
+     "11.40 V"
+    ],
+    [
+     "t = 1 s (5τ)",
+     "11.92 V"
+    ]
+   ],
+   "nota": "Load: v_C(0⁺) = 0, v_C(∞) = 12 V",
+   "narracion": [
+    "If we charge a hundred microfarad capacitor with twelve volts through two kiloohms, tau is zero point two seconds. The voltage is twelve times one minus e to the minus t between zero point two. At a time constant it is worth seven point fifty-eight volts, at three, eleven point four, and at five, eleven point ninety-two volts."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The time constant of an RC circuit is:",
+   "opciones": [
+    "L / R",
+    "R · C",
+    "R / C",
+    "1 / (R · C)"
+   ],
+   "correcta": "b",
+   "explicacion": "For an R C circuit, τ = R C.",
+   "explicacion_voz": "For an R C circuit, τ = R C."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What variable cannot change instantaneously in an inductor?",
+   "opciones": [
+    "Its voltage",
+    "The resistance",
+    "The power",
+    "Your current"
+   ],
+   "correcta": "d",
+   "explicacion": "The inductor current is continuous; the voltage can jump.",
+   "explicacion_voz": "The inductor current is continuous; the voltage can jump."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "After t = 5τ, the response reaches approximately:",
+   "opciones": [
+    "99.3% of final value",
+    "63.2% of final value",
+    "50 %",
+    "100% accurate"
+   ],
+   "correcta": "a",
+   "explicacion": "With e^(−5) ≈ 0.0067, it is about 99.3%.",
+   "explicacion_voz": "With e^(−5) ≈ 0.0067, it is about 99.3%."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In a series RL circuit, V = 20 V, R = 10 Ω, and L = 0.5 H. The switch closes at t = 0 with zero initial current. Find τ, i(t) and the current at t = τ.",
+   "narracion_enunciado": "In an R L series circuit, V is twenty volts, R ten ohms, and L zero point five henries. The switch closes at t equal to zero with zero initial current. Find tau, the current as a function of time, and the current at a time constant.",
+   "solucion": [
+    "**τ = L/R = 0.5 / 10 = 0.05 s**",
+    "**i(0⁺) = 0** (the inductor conserves its current)",
+    "**i(∞) = V/R = 20 / 10 = 2 A**",
+    "**i(t) = 2(1 − e^(−20t)) A**",
+    "At t = τ: **i = 2(1 − 0.368) ≈ 1.26 A**; stable regime at ≈ **0.25 s**"
+   ],
+   "narracion_solucion": [
+    "Tau is zero point five over ten, fifty milliseconds. The initial current is zero because the inductor retains it. The final is twenty by ten, two amps. So i of t is two times one minus e to the minus twenty t. At a time constant, the current is two times one minus zero point three hundred sixty-eight, about one point twenty-six amperes, and the steady state arrives around two hundred and fifty milliseconds."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**w_C = ½Cv²**, **w_L = ½Li²**",
+    "**v_C** and **i_L** do not jump",
+    "**τ_RC = RC** · **τ_RL = L/R**",
+    "**x(t) = x(∞) + [x(0⁺) − x(∞)]e^(−t/τ)**",
+    "Estable a ≈ **5τ**"
+   ],
+   "narracion": [
+    "To take to the exam: the energy of the capacitor is a half C V square, and that of the inductor a half L I square. The capacitor voltage and inductor current do not jump. Tau is R C in an R C circuit, and L between R in an R L. The full answer is the final value plus the initial difference times the exponential, and the steady state comes to about five time constants."
+   ]
+  }
+ ]
+}

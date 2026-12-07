@@ -1,0 +1,204 @@
+{
+ "curso": "Data Analysis",
+ "tema": "L1 and L2 regularization",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 5",
+   "titulo": "L1 and L2 regularization",
+   "subtitulo": "Ridge, Lasso and how to choose the penalty",
+   "narracion": [
+    "In this video we look at L one and L two regularization in regression: why it is needed, what Ridge and Lasso do with the coefficients, geometric intuition, and how to choose the penalty with cross validation."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ridge (L2) and Lasso (L1)",
+   "formulas": [
+    {
+     "nombre": "Ridge (L2)",
+     "expr": "min ‖y − Xβ‖² + λ · Σ βⱼ²      β̂ = (XᵀX + λI)⁻¹ Xᵀ y",
+     "nota": "Shrink all coefficients; it almost never takes them to 0"
+    },
+    {
+     "nombre": "Lasso (L1)",
+     "expr": "min ½‖y − Xβ‖² + λ · Σ |βⱼ|",
+     "nota": "Take coefficients exactly to 0: variable selection"
+    },
+    {
+     "nombre": "Elastic Net",
+     "expr": "min ½‖y − Xβ‖² + λ [ α·Σ|βⱼ| + (1 − α)/2 · Σ βⱼ² ]",
+     "nota": "L1 and L2 mix: useful with correlated predictors"
+    }
+   ],
+   "narracion": [
+    "Ridge, or L two, minimizes the squared error plus lambda times the sum of the squared coefficients, with a closed solution: X transposed X plus lambda times the identity, inverted. It shrinks all the coefficients, but almost never takes them to zero. Lasso, or L one, adds lambda times the absolute values, and takes coefficients exactly to zero: it does variable selection. Elastic Net mixes both and is useful with correlated predictors."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Geometry and Bayesian approach",
+   "a": {
+    "tag": "L2 (Ridge)",
+    "color": "verde",
+    "items": [
+     "Constraint region: **circle** (β₁² + β₂² ≤ t)",
+     "The solution touches the edge without favoring the axes",
+     "It is equivalent to a **Gaussian prior** over β",
+     "Small but **non-zero** coefficients"
+    ]
+   },
+   "b": {
+    "tag": "L1 (Lasso)",
+    "color": "rojo",
+    "items": [
+     "Constraint region: **diamond** (|β₁| + |β₂| ≤ t)",
+     "The **corners** are on the axes → coefficients at **0**",
+     "It is equivalent to a **Laplace prior** over β",
+     "**disperse** and interpretable model"
+    ]
+   },
+   "narracion": [
+    "With L two, the constraint region is a circle: the solution touches the edge without favoring the axes. It is equivalent to a Gaussian prior, and leaves coefficients small but non-zero.",
+    "With L one, the region is a rhombus, and its corners are on the axes, so some coefficients remain zero. It is equivalent to a Laplace prior, and gives dispersed and interpretable models."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example with one variable (centered data): Sxy = 12, Sxx = 8",
+   "columnas": [
+    "λ",
+    "Ridge: Sxy / (Sxx + λ)",
+    "Lasso: max(Sxy − λ, 0) / Sxx"
+   ],
+   "filas": [
+    [
+     "0",
+     "12 / 8 = 1.50",
+     "12 / 8 = 1.50"
+    ],
+    [
+     "2",
+     "12 / 10 = 1.20",
+     "10 / 8 = 1.25"
+    ],
+    [
+     "4",
+     "12 / 12 = 1.00",
+     "8 / 8 = 1.00"
+    ],
+    [
+     "8",
+     "12 / 16 = 0.75",
+     "4 / 8 = 0.50"
+    ],
+    [
+     "12",
+     "12 / 20 = 0.60",
+     "0 / 8 = 0.00"
+    ]
+   ],
+   "nota": "Ridge reduces smoothly; Lasso subtracts a constant and reaches 0",
+   "narracion": [
+    "With a centered variable, S x y equal to twelve and S x x equal to eight, without penalty the coefficient is one point five. With Ridge, the coefficient is twelve over eight plus lambda: with lambda four it is equal to one, with eight, zero point seventy-five, and with twelve, zero point sixty. With Lasso, it is the maximum between twelve minus lambda and zero, between eight: with lambda four it is equal to one, with eight, zero point five, and with twelve, exactly zero. Ridge reduces smoothly, and Lasso subtracts to constant and reaches zero."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to choose λ and apply regularization",
+   "pasos": [
+    {
+     "titulo": "Standardize the predictors (mean 0, deviation 1)",
+     "texto": ""
+    },
+    {
+     "titulo": "Do not penalize the intercept β₀",
+     "texto": ""
+    },
+    {
+     "titulo": "Test a grid of λ values (logarithmic scale)",
+     "texto": ""
+    },
+    {
+     "titulo": "K-fold cross-validation: choosing the λ with the smallest error",
+     "texto": ""
+    },
+    {
+     "titulo": "1 standard error rule: simplest λ within 1 SE of the minimum",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To apply regularization: first the predictors are standardized, because the penalty depends on the scale. The interception is not penalized. A grid of lambda values on a logarithmic scale is tested. With cross validation of k blocks, the lambda with the lowest error is chosen. And with the one standard error rule, the simplest lambda within one standard error of the minimum is chosen."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Why can Lasso take coefficients exactly to zero?",
+   "opciones": [
+    "Because it uses a Gaussian prior",
+    "Because its constraint region (rhombus) has corners on the axes",
+    "Because it has no parameter λ",
+    "Because you ignore the error"
+   ],
+   "correcta": "b",
+   "explicacion": "The corners of the rhombus fall on the axes: coefficients at 0.",
+   "explicacion_voz": "The corners of the rhombus fall on the axes: coefficients at 0."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Before applying regularization it is advisable:",
+   "opciones": [
+    "Delete the intercept",
+    "Use only one variable",
+    "Increase n",
+    "Standardize predictors"
+   ],
+   "correcta": "d",
+   "explicacion": "The penalty depends on the scale of each variable.",
+   "explicacion_voz": "The penalty depends on the scale of each variable."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The value of λ is usually chosen by:",
+   "opciones": [
+    "Cross validation",
+    "The value of R²",
+    "The order of the columns",
+    "The median of Y"
+   ],
+   "correcta": "a",
+   "explicacion": "The λ with the lowest cross-validation error is chosen.",
+   "explicacion_voz": "The λ with the lowest cross-validation error is chosen."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A model has 200 predictors, n = 150 observations, many correlated, and only ~10 are expected to be relevant. What method would you use and why? Furthermore, with Sxy = 12 and Sxx = 8, calculate the Ridge coefficient with λ = 8 and the Lasso coefficient with λ = 8.",
+   "narracion_enunciado": "A model has two hundred predictors and one hundred and fifty observations, many correlated, and only about ten are expected to be relevant. What method would you use and why? Additionally, with S x y equal to twelve and S x x equal to eight, calculate the Ridge coefficient with lambda eight and the Lasso coefficient with lambda eight.",
+   "solucion": [
+    "**p = 200 > n = 150**: least squares has no unique solution",
+    "Few relevant variables → **Lasso** (select); correlated → **Elastic Net**",
+    "**Ridge** (λ = 8): 12 / (8 + 8) = **0.75**",
+    "**Lasso** (λ = 8): (12 − 8) / 8 = **0.50**",
+    "Choosing λ with **cross-validation** and **standardized** predictors"
+   ],
+   "narracion_solucion": [
+    "Since p is two hundred and n is one hundred fifty, least squares has no unique solution. With few relevant variables, Lasso, who selects, is convenient; and since they are correlated, the better Elastic Net. The Ridge coefficient with lambda eight is twelve out of sixteen: zero point seventy-five. Lasso's is twelve minus eight, between eight: zero point five. And lambda is chosen with cross validation, with standardized predictors."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Ridge (L2)**: λΣβ², shrink; Gaussian prior",
+    "**Lasso (L1)**: λΣ|β|, zeros; Prior of Laplace",
+    "**Elastic Net**: mix of L1 and L2",
+    "**Standardize**, do not penalize β₀, **λ for cross-validation**",
+    "**p > n** or multicollinearity → regularize"
+   ],
+   "narracion": [
+    "To take to the exam: Ridge uses L two, shrinks coefficients and is equivalent to a Gaussian prior. Lasso uses L one, produces zeros and is equivalent to a Laplace prior. Elastic Net mixes both. The predictors are standardized, the intercept is not penalized, and lambda is chosen by cross-validation. And when there are more predictors than observations or multicollinearity, it is advisable to regularize."
+   ]
+  }
+ ]
+}

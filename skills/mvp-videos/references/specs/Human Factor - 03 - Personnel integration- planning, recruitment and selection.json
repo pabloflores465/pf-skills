@@ -1,0 +1,202 @@
+{
+ "curso": "Human Factor",
+ "tema": "Personnel integration: planning, recruitment and selection",
+ "aviso": "Based on the syllabus and course readings (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 3",
+   "titulo": "Personnel integration: planning, recruitment and selection",
+   "subtitulo": "From the job profile to the interview and the 5 Cs of talent risk",
+   "narracion": [
+    "In this video we see the personnel integration process: planning and design of the position, the difference between recruitment and selection, soft skills and hard skills, the interview with the S T A R method, the new ways of working and the five Cs of the talent risk framework."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Personnel integration process",
+   "nodos": [
+    {
+     "titulo": "Planning",
+     "texto": "Personnel needs"
+    },
+    {
+     "titulo": "Profile",
+     "texto": "Design and job description"
+    },
+    {
+     "titulo": "Recruit",
+     "texto": "Attract candidates"
+    },
+    {
+     "titulo": "Select",
+     "texto": "Choose with tests and interview"
+    },
+    {
+     "titulo": "Induction",
+     "texto": "Incorporate and adapt"
+    }
+   ],
+   "pie": "Evaluation and training follow",
+   "narracion": [
+    "The personnel integration process begins with planning personnel needs. Then the position is designed and the profile and description are prepared. Then you recruit, attracting candidates; it is selected, choosing with tests and interviews; and the induction is done, to incorporate and adapt the person. Evaluation and training follow."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Recruitment vs selection",
+   "a": {
+    "tag": "Recruitment",
+    "color": "verde",
+    "items": [
+     "**Attract** candidates to the company",
+     "Sources **internal or external**",
+     "Includes **online** recruitment",
+     "Result: a **group** of candidates"
+    ]
+   },
+   "b": {
+    "tag": "Selection",
+    "color": "rojo",
+    "items": [
+     "**Choose** who to hire",
+     "Tests and **employment interview**",
+     "Compare candidates with **profile**",
+     "Result: the **person** selected"
+    ]
+   },
+   "narracion": [
+    "Recruitment involves attracting candidates to the company, with internal or external sources, including online recruiting. Its result is a group of candidates.",
+    "Selection consists of choosing who to hire, with tests and an employment interview, comparing the candidates with the profile. Its result is the selected person."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Soft skills vs hard skills and STAR interview",
+   "a": {
+    "tag": "Skills",
+    "color": "verde",
+    "items": [
+     "**Hard skills**: technical and measurable (programming, configuring networks)",
+     "**Soft skills**: interpersonal (communication, leadership, teamwork)",
+     "Both weigh in the selection"
+    ]
+   },
+   "b": {
+    "tag": "STAR method (interview)",
+    "color": "rojo",
+    "items": [
+     "**S**ituation: the context",
+     "**Task**: the challenge or responsibility",
+     "**A**action: what the person did",
+     "**R**result: what you achieved"
+    ]
+   },
+   "narracion": [
+    "Hard skills are technical and measurable skills, such as programming or configuring networks. Soft skills are interpersonal, such as communication, leadership and teamwork. Both weigh in the selection.",
+    "The S T A R method structures the responses in the interview: situation, context; task, challenge or responsibility; action, what the person did; and result, what I have achieved."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The 5 Cs of the talent risk framework",
+   "columnas": [
+    "C",
+    "Key questions"
+   ],
+   "filas": [
+    [
+     "**Capabilities** of the workforce",
+     "What capabilities are needed for the new objectives?"
+    ],
+    [
+     "**Cost**",
+     "How much does the change cost without losing business continuity?"
+    ],
+    [
+     "**Conectividad**",
+     "How do you keep teams connected and motivated?"
+    ],
+    [
+     "**Capacidad requerida**",
+     "Do you have the capacity for the new reality?"
+    ],
+    [
+     "**Cumplimiento**",
+     "What legal and regulatory implications are there?"
+    ]
+   ],
+   "nota": "Framework adapted by KPMG to assess talent risk (COVID-19 context and new ways of working)",
+   "narracion": [
+    "The five Cs of the talent risk framework. Workforce capabilities: what capabilities are needed for the new objectives. Cost: how much the change costs without losing business continuity. Connectivity: how to keep teams connected and motivated. Required capacity: if you have the capacity for the new reality. And compliance: the legal and regulatory implications."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Attracting candidates to the company is:",
+   "opciones": [
+    "Selection",
+    "Induction",
+    "Recruitment",
+    "Assessment"
+   ],
+   "correcta": "c",
+   "explicacion": "Recruiting attracts; select choose.",
+   "explicacion_voz": "Recruiting attracts; select choose."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the STAR method, the “R” stands for:",
+   "opciones": [
+    "Recruitment",
+    "Result",
+    "risk",
+    "Requirement"
+   ],
+   "correcta": "b",
+   "explicacion": "Situation, Task, Action and Result.",
+   "explicacion_voz": "Situation, Task, Action and Result."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Communication and leadership are examples of:",
+   "opciones": [
+    "soft skills",
+    "hard skills",
+    "Costs",
+    "Compliance"
+   ],
+   "correcta": "a",
+   "explicacion": "They are interpersonal skills.",
+   "explicacion_voz": "They are interpersonal skills."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A telecommunications company needs a network engineer for hybrid work. (a) What job planning and design steps follow? (b) Give a hard skill and a soft skill for the profile. (c) Pose a STAR method interview question. (d) Which C of the talent framework reviews whether the position can be made remote?",
+   "narracion_enunciado": "A telecommunications company needs a network engineer for hybrid work. What planning and job design steps follow. Gives a hard skill and a soft skill for the profile. Ask an interview question with the S T A R method. And what C of the talent framework checks if the position can be made remote.",
+   "solucion": [
+    "Plan the **need**, design the **position** and write **profile and description**",
+    "Hard skill: **network configuration**; soft skill: **communication** with clients",
+    "STAR: \"Tell me about a **situation** where a network failed: what **task** did you have, what **action** did you take, and what **result** did you achieve?\"",
+    "Remote: **Connectivity** (stay connected to equipment) and **Capacity** of the workforce",
+    "Then: **recruit** (even online) and **select** with virtual interview"
+   ],
+   "narracion_solucion": [
+    "The need is planned, the position is designed and the profile and description are written. A hard skill: network configuration; a soft skill: communication with clients. A S T A R Question: Tell me about a situation where a network failed, what task you had, what action you took, and what result you achieved. For remote work, the connectivity and capacity of the workforce is reviewed. Then you recruit, even online, and select with a virtual interview."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Process: **plan → profile → recruit → select → induce**",
+    "**Recruit** = attract · **select** = choose",
+    "**Hard** (techniques) vs **soft** (interpersonal)",
+    "**STAR**: Situation, Task, Action, Result",
+    "**5 C**: capabilities, cost, connectivity, required capacity, compliance"
+   ],
+   "narracion": [
+    "To take the exam: the process goes from planning to profiling, recruiting, selecting and inducting. Recruiting is attracting and selecting is choosing. Hard skills are technical and soft skills are interpersonal. S T A R is situation, task, action and result. And the five Cs are capabilities, cost, connectivity, required capacity and compliance."
+   ]
+  }
+ ]
+}

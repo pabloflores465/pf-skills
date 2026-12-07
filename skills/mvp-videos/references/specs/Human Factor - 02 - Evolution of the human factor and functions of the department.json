@@ -1,0 +1,197 @@
+{
+ "curso": "Human Factor",
+ "tema": "Evolution of the human factor and functions of the department",
+ "aviso": "Based on the syllabus and course readings (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 2",
+   "titulo": "Evolution of the human factor and functions of the department",
+   "subtitulo": "From personnel management to intellectual capital",
+   "narracion": [
+    "In this video we see how the concept of human factor evolved, from simple personnel administration to intellectual capital, and the seven functions of a human resources department."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Evolution of the concept",
+   "nodos": [
+    {
+     "titulo": "Staff",
+     "texto": "Personnel administration: routine tasks"
+    },
+    {
+     "titulo": "Resources",
+     "texto": "HR Administration HH."
+    },
+    {
+     "titulo": "Management",
+     "texto": "HR Management HH. (80s)"
+    },
+    {
+     "titulo": "Talent",
+     "texto": "Talent and human capital"
+    },
+    {
+     "titulo": "Capital",
+     "texto": "Intellectual capital"
+    }
+   ],
+   "pie": "From worthless pieces to the person as the true meaning of the organization",
+   "narracion": [
+    "The concept evolved in stages. First, personnel administration, with routine and bureaucratic tasks. Then human resources administration. In the eighties, human resources management appeared. Then talent and human capital, and finally intellectual capital. We went from seeing people as worthless pieces to seeing them as the true meaning of the organization."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Personnel administration vs HR management HH.",
+   "a": {
+    "tag": "Personnel administration",
+    "color": "rojo",
+    "items": [
+     "**Reactive** (“post mortem”) approach",
+     "**Routine and bureaucratic** tasks: payment, discipline, absenteeism",
+     "Without **strategic** vision",
+     "Image of **«police»**: monitor and warn"
+    ]
+   },
+   "b": {
+    "tag": "HR Management HH.",
+    "color": "verde",
+    "items": [
+     "**Strategic** approach, linked to objectives",
+     "**Planning**, selection, training and motivation",
+     "Addresses **work environment**, communication and participation",
+     "The worker as **person**"
+    ]
+   },
+   "narracion": [
+    "Personnel administration was reactive, acting on something that had already happened; focused on routine tasks such as payments, discipline, and absenteeism; He lacked strategic vision, and his image was that of a police officer who monitors and admonishes.",
+    "Human resources management is strategic, it is linked to the organization's objectives, it plans, selects, trains and motivates, it addresses the work environment, communication and participation, and sees the worker as a person."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The 7 functions of the department (1/2)",
+   "columnas": [
+    "function",
+    "What's included"
+   ],
+   "filas": [
+    [
+     "**Empleo**",
+     "Plan, recruit, select and incorporate"
+    ],
+    [
+     "**Personnel Administration**",
+     "Contracts, payroll, vacations, permits, time control"
+    ],
+    [
+     "**Relaciones laborales**",
+     "Conflicts, negotiation, equality and security"
+    ],
+    [
+     "**Remuneration**",
+     "Salary system, incentives and performance evaluation"
+    ]
+   ],
+   "nota": "An HR software HH. automates “paperwork” and candidate management",
+   "narracion": [
+    "The first four functions. Employment: plan, recruit, select and incorporate personnel. Personnel administration: contracts, payroll, vacations, permits and time control. Labor relations: resolve conflicts, negotiate, guarantee equality and take care of safety. And remuneration: the salary system, incentives and performance evaluation. An HR software automates paperwork and candidate management."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The 7 functions of the department (2/2)",
+   "columnas": [
+    "function",
+    "What's included"
+   ],
+   "filas": [
+    [
+     "**Clima laboral**",
+     "Measure satisfaction with surveys and detect problems in time"
+    ],
+    [
+     "**Disciplinaria**",
+     "Reprimands, sanctions and dismissals"
+    ],
+    [
+     "**Staff Development**",
+     "Continuous training, career plan and results analysis"
+    ]
+   ],
+   "nota": "A positive climate increases productivity; a bad one creates conflict and worsens results",
+   "narracion": [
+    "The last three functions. Work environment: measure satisfaction with surveys and detect problems in time. Disciplinary: reprimands, sanctions and dismissals. And staff development: continuous training, career plan and results analysis. A positive climate increases productivity; a bad one creates conflict and worsens results."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What characterized the old personnel administration?",
+   "opciones": [
+    "strategic vision",
+    "Reactive approach and routine tasks",
+    "Talent management",
+    "Intellectual capital"
+   ],
+   "correcta": "b",
+   "explicacion": "It acted on events that had already occurred, unrelated to the objectives.",
+   "explicacion_voz": "It acted on events that had already occurred, unrelated to the objectives."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Contracts, payroll, vacations and time control belong to the function of:",
+   "opciones": [
+    "Work environment",
+    "Remuneration",
+    "Staff development",
+    "Personnel administration"
+   ],
+   "correcta": "d",
+   "explicacion": "It is administrative management or \"paperwork.\"",
+   "explicacion_voz": "It is administrative management or paperwork."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Surveys to measure satisfaction belong to the function of:",
+   "opciones": [
+    "Work environment",
+    "Disciplinary",
+    "Employment",
+    "Remuneration"
+   ],
+   "correcta": "a",
+   "explicacion": "Measuring the climate allows problems to be detected in time.",
+   "explicacion_voz": "Measuring the climate allows problems to be detected in time."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An IT company only uses HR. HH. to pay salaries and reprimand. There is high turnover, no one measures satisfaction and there is no training plan. (a) What evolutionary stage is it in? (b) What features are missing? (c) What would you propose?",
+   "narracion_enunciado": "An IT company only uses human resources to pay salaries and reprimand. There is high turnover, no one measures satisfaction and there is no training plan. What evolutionary stage is it in, what functions are missing, and what would you propose.",
+   "solucion": [
+    "Stage: **personnel administration** (reactive, bureaucratic, “police”)",
+    "Missing: **work environment**, **staff development** and **strategic employment**",
+    "**work environment** survey to detect causes of rotation",
+    "**Training** and career plan to retain talent",
+    "Evolve towards **HR management. HR** linked to business objectives"
+   ],
+   "narracion_solucion": [
+    "It is in the personnel administration stage: reactive, bureaucratic, police. The work environment, staff development and strategic employment functions are missing. I propose a work environment survey to detect the causes of turnover, a training and career plan to retain talent, and evolve towards human resources management linked to business objectives."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Evolution: **personnel → human resources → management → talent → intellectual capital**",
+    "Before: **reactive, routine, \"police\"**; today: **strategic**",
+    "7 functions: **employment, administration, labor relations, remuneration, climate, discipline, development**",
+    "The **work environment** affects productivity",
+    "The objective: people and companies achieve their goals"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The concept evolved from personnel management to human resources, management, talent and intellectual capital. Before it was reactive, routine and police; today it is strategic. The seven functions are employment, personnel administration, labor relations, compensation, work environment, discipline and development. The work environment affects productivity."
+   ]
+  }
+ ]
+}

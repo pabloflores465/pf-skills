@@ -1,0 +1,282 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Entity-relationship model, keys, cardinality and data types",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 2",
+   "titulo": "Model ==entity-relationship==: keys, cardinality and data types",
+   "subtitulo": "How to design a database before creating it · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: the entity relationship model. We will see its elements, the types of keys, the cardinality and the data types. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Elements of the entity-relationship diagram",
+   "nodos": [
+    {
+     "titulo": "Entity",
+     "texto": "box with your name and attributes inside"
+    },
+    {
+     "titulo": "Relationship",
+     "texto": "rhombus, with cardinality at the ends"
+    },
+    {
+     "titulo": "Entity",
+     "texto": "foreign keys marked with an asterisk (*)"
+    }
+   ],
+   "pie": "Class example: vehicle parts sales inventory.",
+   "narracion": [
+    "The entity relationship diagram is the blueprint of the database. Each entity is drawn as a box with its name, and its attributes go inside the box.",
+    "The relationships are drawn with a rhombus, and the cardinality is indicated at the ends.",
+    "In class notation, foreign keys are marked with an asterisk. The example we saw was a sales inventory of vehicle parts."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of keys",
+   "columnas": [
+    "Key",
+    "What is",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Primary (PK)",
+     "Unique and not null; identify the row",
+     "student_id"
+    ],
+    [
+     "Foreign (FK)",
+     "Point to the PK of another table",
+     "Pet.client_id"
+    ],
+    [
+     "Simple",
+     "a single field",
+     "course_id"
+    ],
+    [
+     "Composite",
+     "Several fields together",
+     "student_id + course_id"
+    ],
+    [
+     "Candidate",
+     "Possible PK; the others become unique",
+     "DPI, email"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The keys identify and connect. The primary key is unique and not null, and identifies each row. The foreign key points to the primary key of another table, and that allows referential integrity.",
+    "A key can be simple, with a single field, or compound, with several fields together. And a candidate key is any field that could be the primary one; the one that is not chosen remains the only one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cardinality",
+   "columnas": [
+    "Cardinality",
+    "Example",
+    "Tables"
+   ],
+   "filas": [
+    [
+     "One to one (1:1)",
+     "Person and IPR",
+     "Unique FK in a table"
+    ],
+    [
+     "One to many (1:N)",
+     "Client and pets",
+     "FK on the many sides"
+    ],
+    [
+     "Many to one (N:1)",
+     "Pets and client",
+     "The same thing, read backwards"
+    ],
+    [
+     "Many to many (N:M)",
+     "Student and course",
+     "Intermediate table"
+    ],
+    [
+     "Minimum zero",
+     "Customer without orders",
+     "Optional participation"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Cardinality tells how many records on one side relate to how many on the other. It can be one to one, one to many, many to one, or many to many.",
+    "In one-to-many, the foreign key goes on the many side. In many-to-many, you can't do it with a single key: you need an intermediate table. And zero cardinality means that participation is optional, for example a customer who has no orders yet."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Many-to-many is solved with an intermediate table",
+   "nodos": [
+    {
+     "titulo": "Student",
+     "texto": "PK student_id"
+    },
+    {
+     "titulo": "Registration",
+     "texto": "student_id*, course_id*, period, grade"
+    },
+    {
+     "titulo": "course",
+     "texto": "PK course_id"
+    }
+   ],
+   "pie": "Two one-to-many relationships; the primary key of the intermediate table is usually composite.",
+   "narracion": [
+    "A student enrolls in many courses, and a course has many students. That's many to many.",
+    "It is resolved with an intermediate table, here called enrollment, which has a foreign key towards the student and another towards the course, in addition to its own data such as the period and the grade. This leaves two one-to-many relationships, and the primary key of the intermediate table is usually composite."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Data types in MySQL",
+   "columnas": [
+    "guy",
+    "use it for",
+    "eye"
+   ],
+   "filas": [
+    [
+     "VARCHAR(n)",
+     "Variable text, such as names",
+     "CHAR is fixed length"
+    ],
+    [
+     "INT / BIGINT",
+     "Integers and identifiers",
+     "The smallest one I can reach"
+    ],
+    [
+     "DECIMAL(p,s)",
+     "Money and exact values",
+     "Do not use FLOAT"
+    ],
+    [
+     "DATE / DATETIME",
+     "Dates and date with time",
+     "DATETIME includes the time"
+    ],
+    [
+     "BOOLEAN",
+     "True or false",
+     "In MySQL it is TINYINT(1)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Each attribute needs a data type. Varchar is for variable text, such as names, while char is fixed length. Int and big int are for integers and identifiers, and the smallest one is suitable.",
+    "Decimal is used for money, because it keeps exact values; float is not recommended because it rounds. Date stores dates, datetime stores date with time, and boolean stores true or false."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Data redundancy and anomalies",
+   "columnas": [
+    "Anomaly",
+    "Example with supplier repeated in each row"
+   ],
+   "filas": [
+    [
+     "Insertion",
+     "I cannot register a supplier if they do not yet sell any spare parts"
+    ],
+    [
+     "Upgrade",
+     "Changing your phone forces you to edit hundreds of rows"
+    ],
+    [
+     "erasure",
+     "When I delete your last spare part I lose the supplier data"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "It is solved by separating into tables and relating them with keys.",
+   "narracion": [
+    "When the same data is repeated in many rows, anomalies appear. The insertion anomaly prevents recording one piece of information without another. The update requires correcting the same data in many places. And the delete option causes you to lose information when deleting a row.",
+    "The solution is to separate the data into tables and relate them with keys."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A student enrolls in many courses and a course has many students. How is it implemented?",
+   "opciones": [
+    "A course foreign key within the Student table",
+    "A column with the list of courses separated by commas",
+    "Intermediate table Registration with foreign keys to Student and Course",
+    "A single table without keys"
+   ],
+   "correcta": "c",
+   "explicacion": "Many-to-many is solved with an intermediate table with two foreign keys.",
+   "explicacion_voz": "A many-to-many relationship is resolved with an intermediate table that has a foreign key to each table. A comma-separated list doesn't even satisfy first normal form."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To save the price of a spare part in cents, without losing accuracy, what type do you use?",
+   "opciones": [
+    "DECIMAL(10,2)",
+    "FLOAT",
+    "VARCHAR(10)",
+    "DATETIME"
+   ],
+   "opciones_voz": "a: decimal, ten point two. b: float. c: varchar ten. d: datetime.",
+   "correcta": "a",
+   "explicacion": "Money = DECIMAL: exact values. FLOAT rounds.",
+   "explicacion_voz": "Decimal is used for money, because it keeps exact values. Float is approximate and may be rounded. Varchar is text and datetime is date."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A student may take the same course in different periods, but not twice in the same period. What primary key is suitable for Registration?",
+   "pregunta_voz": "A student may take the same course in different periods, but not twice in the same period. What primary key is appropriate in the registration table?",
+   "opciones": [
+    "Only the student ID",
+    "Only the course id",
+    "Just the note",
+    "Composite: student, course and period"
+   ],
+   "opciones_voz": "a: just the student ID. b: only the course identifier. c: just the note. d: composed of student, course and period.",
+   "correcta": "d",
+   "explicacion": "The combination student + course + period is unique and is not repeated.",
+   "explicacion_voz": "The combination of student, course and period identifies each registration and cannot be repeated. Any of the separate fields would be repeated."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A workshop keeps spare parts and suppliers on a single sheet: each row repeats the name, telephone number and address of the supplier. One supplier supplies many parts and one part can come from several suppliers. ==Redesign with an entity-relationship diagram.==",
+   "narracion_enunciado": "Applied case. A workshop keeps parts and suppliers on a single sheet, and each row repeats the name, telephone number and address of the supplier. One supplier supplies many parts, and one part can come from several suppliers. Redesign with an entity relationship diagram.",
+   "solucion": [
+    "Entities **Spare** and **Supplier**, each with its primary key",
+    "Relationship **many-to-many** → intermediate table **Supply**",
+    "Supply carries spare_id* and supplier_id* (composite key) and price",
+    "Price in **DECIMAL(10.2)**, date in **DATE**, telephone in **VARCHAR**",
+    "Provider data is saved **once** - no anomalies"
+   ],
+   "narracion_solucion": "Proposal: two entities, spare part and supplier, each with its primary key. As the relationship is many to many, an intermediate table called supply is created, with a foreign key to the spare part and another to the supplier, which together form the primary key, and also the purchase price. The price is in decimal, the date in date and the telephone number in varchar. Thus, the provider data is saved only once and insertion, update and deletion anomalies disappear."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "ER: **entity** (box) · **relationship** (diamond) · FK with asterisk",
+    "**PK** unique and not null · **FK** points to another PK · simple or compound key",
+    "1:1 · 1:N · N:M → **intermediate table**; zero minimum = optional",
+    "**DECIMAL** for money · VARCHAR text · DATE/DATETIME dates",
+    "Redundancy → insert, update and delete anomalies"
+   ],
+   "narracion": [
+    "Takeaway: The diagram uses boxes for entities, diamonds for relationships, and asterisks for foreign keys. The primary key is unique and not null, and can be composite. Many-to-many is always solved with an intermediate table. For money, decimal. And redundancy causes insert, update and delete anomalies. Success in your private life!"
+   ]
+  }
+ ]
+}

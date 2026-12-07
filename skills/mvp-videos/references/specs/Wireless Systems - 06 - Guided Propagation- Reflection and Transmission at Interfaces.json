@@ -1,0 +1,203 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Guided Propagation: Reflection and Transmission at Interfaces",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 6",
+   "titulo": "Propagation ==guided==: reflection and transmission",
+   "subtitulo": "Perfect conductor · dielectrics · Snell · total internal reflection",
+   "narracion": [
+    "Review of wireless systems. Topic six: guided propagation, reflection and transmission in interfaces. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Normal incidence in a perfect conductor",
+   "items": [
+    "The wave **does not penetrate** the perfect conductor",
+    "**Total reflection:** reflection coefficient **Γ = −1**",
+    "**Null transmission:** τ = 0",
+    "Incident + reflected wave form a **standing wave** (electric field nodes on the surface)"
+   ],
+   "narracion": [
+    "In a perfect conductor, the wave does not penetrate. There is total reflection: the reflection coefficient is minus one. The transmission is null. And the incident wave plus the reflected wave form a standing wave, with electric field nodes on the surface."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Normal incidence in a dielectric without losses",
+   "formulas": [
+    {
+     "nombre": "intrinsic impedance",
+     "expr": "η = √(μ / ε)",
+     "nota": "In air: η0 ≈ 377 Ω · in a dielectric: η = η0 / √εr"
+    },
+    {
+     "nombre": "Reflection coefficient",
+     "expr": "Γ = (η2 − η1) / (η2 + η1)"
+    },
+    {
+     "nombre": "Transmission coefficient",
+     "expr": "τ = 1 + Γ = 2η2 / (η2 + η1)",
+     "nota": "Potencia reflejada = |Γ|²"
+    }
+   ],
+   "narracion": [
+    "The intrinsic impedance is eta equal to the root of mu over epsilon. In air it is worth about three hundred and seventy-seven ohms; In a dielectric, eta zero between root epsilon r. The reflection coefficient is gamma equal to eta two minus eta one, between eta two plus eta one. The transmission one is tau equal to one plus gamma, or two eta two between eta two plus eta one. And the reflected power is gamma squared."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Particular cases of Γ",
+   "columnas": [
+    "Situation",
+    "Γ",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "**η2 = η1** (mismo medio)",
+     "**0**",
+     "Without reflection: **adaptation**"
+    ],
+    [
+     "**η2 → 0** (conductor perfecto)",
+     "**−1**",
+     "**Total reflection**, with phase inversion"
+    ],
+    [
+     "**η2 > η1**",
+     "**positivo**",
+     "Reflection **without** phase inversion"
+    ],
+    [
+     "**η2 < η1** (e.g. air → glass)",
+     "**negativo**",
+     "Reflection **with** phase inversion"
+    ]
+   ],
+   "nota": "τ = 1 + Γ is always satisfied for the electric field",
+   "narracion": [
+    "If eta two is equal to eta one, it is the same medium: gamma is zero, there is no reflection, there is adaptation. If eta two tends to zero, it is a perfect conductor: gamma is minus one, total reflection with phase inversion. If eta two is greater than eta one, gamma is positive and there is no phase inversion. And if eta two is less than eta one, for example from air to glass, gamma is negative, with phase inversion. Tau is always equal to one plus gamma."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Snell's law and total internal reflection",
+   "formulas": [
+    {
+     "nombre": "Snell's Law",
+     "expr": "n1 · sin θ1 = n2 · sin θ2",
+     "nota": "n = √εr = refractive index · angles measured with respect to the normal"
+    },
+    {
+     "nombre": "Critical angle (only if n1 > n2)",
+     "expr": "θc = arcsin( n2 / n1 )"
+    },
+    {
+     "nombre": "Total internal reflection",
+     "expr": "θ1 > θc → all the energy is reflected",
+     "nota": "Optical fiber principle (n1 core > n2 sheath)"
+    }
+   ],
+   "narracion": [
+    "Snell's law says n one times sine theta one is equal to n two times sine theta two, with n equal to the root of epsilon r, and the angles measured with respect to the normal. The critical angle, only if n one is greater than n two, is theta c equal to arcsine of n two over n one. And if theta one exceeds theta c there is total internal reflection: all the energy is reflected. It is the principle of optical fiber, with a core of index n one greater than the sheath n two."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Multiple dielectric interfaces",
+   "nodos": [
+    {
+     "titulo": "Medium 1",
+     "texto": "Incident wave"
+    },
+    {
+     "titulo": "Interface 1–2",
+     "texto": "Part is reflected, part is transmitted"
+    },
+    {
+     "titulo": "Medium 2",
+     "texto": "middle layer"
+    },
+    {
+     "titulo": "Interface 2–3",
+     "texto": "New reflection and transmission"
+    },
+    {
+     "titulo": "Medium 3",
+     "texto": "transmitted wave"
+    }
+   ],
+   "pie": "Multiple reflections combine; with λ/4 layers adaptation can be achieved",
+   "narracion": [
+    "With multiple dielectric interfaces, the wave incident on medium one reaches the first interface: some is reflected and some is transmitted. In the middle layer, the wave reaches the second interface, with new reflection and transmission, and reaches middle three. Multiple reflections combine; with quarter wavelength layers adaptation can be achieved."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At normal incidence on a perfect conductor, the reflection coefficient is:",
+   "opciones": [
+    "0",
+    "+1",
+    "−1",
+    "0,5"
+   ],
+   "correcta": "c",
+   "explicacion": "Total reflection with phase inversion: Γ = −1.",
+   "explicacion_voz": "Total reflection with phase inversion: gamma equal to minus one."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Total internal reflection occurs when:",
+   "opciones": [
+    "n1 < n2 and any angle",
+    "n1 > n2 and θ1 > θc",
+    "n1 = n2",
+    "θ1 = 0°"
+   ],
+   "correcta": "b",
+   "explicacion": "It is necessary to go from a denser medium to a less dense one and overcome the critical angle.",
+   "explicacion_voz": "It is necessary to go from a denser medium to a less dense one and overcome the critical angle."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If η1 = η2, the reflection coefficient Γ is:",
+   "opciones": [
+    "0",
+    "−1",
+    "1",
+    "2"
+   ],
+   "correcta": "a",
+   "explicacion": "Same medium or same impedances: there is no reflection.",
+   "explicacion_voz": "With equal impedances there is no reflection."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A wave normally falls from air (η1 = 377 Ω) on a dielectric with εr = 4. (1) What is η2? (2) Calculate Γ and τ. (3) What percentage of the power is reflected? (4) If light goes from n1 = 1.48 (core) to n2 = 1.46 (shell), what is θc? ==Solve.==",
+   "narracion_enunciado": "Applied case. A wave normally falls from the air, with one of three hundred and seventy-seven ohms, on a dielectric with epsilon r equal to four. One: how much is eta worth two. Two: calculate gamma and tau. Three: what percentage of the power is reflected. Four: if the light goes from n one equal to one point forty-eight, the nucleus, to n two equal to one point forty-six, the envelope, which is theta c. Solve.",
+   "solucion": [
+    "(1) **η2 = 377 / √4 = 188,5 Ω**",
+    "(2) **Γ = (188,5 − 377)/(188,5 + 377) = −0,333**; **τ = 1 + Γ = 0,667**",
+    "(3) **|Γ|² = 0.111 → 11.1 %** of the power",
+    "(4) **θc = arcsin(1.46/1.48) = arcsin(0.9865) ≈ 80.6°**"
+   ],
+   "narracion_solucion": "Proposal. One: three hundred seventy-seven between root four, one hundred eighty-eight point five ohms. Two: gamma is one hundred eighty-eight point five minus three hundred seventy-seven, between one hundred eighty-eight point five plus three hundred seventy-seven: minus zero point three hundred thirty-three; and tau is one plus gamma, zero point six hundred sixty-seven. Three: gamma squared, zero point one hundred eleven: eleven point one percent of the power. And four: arcsine of one point forty-six divided by one point forty-eight, that is, arcsine of zero point nine hundred and eighty-six: about eighty point six degrees."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Perfect conductor:** **Γ = −1**, τ = 0, standing wave",
+    "**Dielectric:** **Γ = (η2 − η1)/(η2 + η1)**, **τ = 1 + Γ**, **η = √(μ/ε)**",
+    "**Snell:** n1 sin θ1 = n2 sin θ2",
+    "**Total internal reflection:** **θc = arcsin(n2/n1)** with n1 > n2 → optical fiber"
+   ],
+   "narracion": [
+    "To take the exam. In the perfect conductor, gamma is minus one, tau is zero, and there is a standing wave. In a dielectric, gamma is eta two minus eta one over eta two plus eta one, tau is one plus gamma, and eta is root of mu over epsilon. Snell: n one sine theta one equals n two sine theta two. And the total internal reflection occurs with theta c equal to arcsine of n two divided by n one, with n one greater than n two: it is the principle of optical fiber."
+   ]
+  }
+ ]
+}

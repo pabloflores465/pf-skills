@@ -1,0 +1,236 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Logistic regression, likelihood and classification",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 4",
+   "titulo": "Logistic regression, likelihood and classification",
+   "subtitulo": "Probabilities, cross entropy and classification metrics",
+   "narracion": [
+    "In this video we see logistic regression: the sigmoid function, likelihood and cross entropy, training with gradient descent, and metrics to evaluate a classifier."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The logistics model",
+   "formulas": [
+    {
+     "nombre": "sigmoid function",
+     "expr": "σ(z) = 1 / (1 + e^(−z))",
+     "nota": "Salida en (0, 1) · σ(0) = 0.5"
+    },
+    {
+     "nombre": "Class 1 probability",
+     "expr": "P(y = 1 | x) = σ(wᵀx) = 1 / (1 + e^(−wᵀx))",
+     "nota": "z = wᵀx = w₀ + w₁x₁ + … (linear combination)"
+    },
+    {
+     "nombre": "Decision boundary",
+     "expr": "wᵀx = 0  ↔  P = 0.5",
+     "nota": "Class 1 is predicted if P ≥ 0.5 (adjustable threshold)"
+    }
+   ],
+   "narracion": [
+    "Logistic regression uses the sigmoid function, one over one plus e to the minus z, which gives an output between zero and one. The probability of class one is the sigmoid of w transposed by x, a linear combination. The decision boundary is where w transposed x is zero, that is probability zero point five. Class one is predicted if the probability is at least zero point five, although the threshold can be adjusted."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Likelihood and cross entropy",
+   "formulas": [
+    {
+     "nombre": "Verisimilitude",
+     "expr": "L(w) = Π pᵢ^yᵢ · (1 − pᵢ)^(1−yᵢ)",
+     "nota": "Probability of observing the data with the parameters w"
+    },
+    {
+     "nombre": "Negative log-likelihood = cross entropy",
+     "expr": "J(w) = − Σ [ yᵢ·ln pᵢ + (1 − yᵢ)·ln(1 − pᵢ) ]",
+     "nota": "Maximize L ≡ minimize J"
+    },
+    {
+     "nombre": "Gradient",
+     "expr": "∇J = Xᵀ (p − y)  ·  w ← w − α·Xᵀ(p − y)",
+     "nota": "No closed solution: gradient descent (α: learning rate)"
+    }
+   ],
+   "narracion": [
+    "The likelihood is the product, over all data, of p i to y i times one minus p i to one minus y i: the probability of observing the data with the parameters w. Maximizing the likelihood is equivalent to minimizing its negative logarithm, which is the cross entropy. The gradient is X transposed by p minus y, and since there is no closed solution, it is trained with gradient descent: w is updated by subtracting alpha times that gradient."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: w₀ = −4, w₁ = 1 (z = x − 4)",
+   "columnas": [
+    "x",
+    "z",
+    "P(y=1) = σ(z)",
+    "Class (threshold 0.5)"
+   ],
+   "filas": [
+    [
+     "3",
+     "−1",
+     "0.269",
+     "0"
+    ],
+    [
+     "4",
+     "0",
+     "0.500",
+     "border"
+    ],
+    [
+     "5",
+     "1",
+     "0.731",
+     "1"
+    ],
+    [
+     "7",
+     "3",
+     "0.953",
+     "1"
+    ]
+   ],
+   "nota": "Odds = P/(1−P) = e^z · the boundary is at x = 4",
+   "narracion": [
+    "With w zero equals negative four and w one equals one, z is x minus four. With x equal to three, z is negative one and the probability is zero point two hundred sixty-nine: class zero. With x equal to four, z is zero and the probability is zero point five: the boundary. With x equal to five, zero point seven hundred thirty-one: class one. And with seven, zero point nine hundred fifty-three. The odds are e to z."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Single data loss (cross entropy)",
+   "columnas": [
+    "case",
+    "predicted p",
+    "Loss −ln(·)"
+   ],
+   "filas": [
+    [
+     "y = 1, p = 0.731",
+     "Hit with confidence",
+     "−ln(0.731) = 0.31"
+    ],
+    [
+     "y = 0, p = 0.731",
+     "You are wrong with confidence",
+     "−ln(0.269) = 1.31"
+    ],
+    [
+     "y = 1, p = 0.05",
+     "very wrong",
+     "−ln(0.05) = 3.00"
+    ]
+   ],
+   "nota": "Cross entropy strongly punishes safe but wrong predictions",
+   "narracion": [
+    "Cross entropy punishes safe but wrong predictions. If y is one and p is zero point seven hundred thirty-one, the loss is zero point thirty-one. If y is zero with that same probability, the loss rises to one point thirty-one. And if y is one but p is zero point zero five, the loss is three."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Classification metrics (confusion matrix)",
+   "columnas": [
+    "Metrics",
+    "Formula",
+    "Example: TP 40, FP 10, FN 20, TN 130"
+   ],
+   "filas": [
+    [
+     "Accuracy",
+     "(TP + TN) / total",
+     "170 / 200 = 0.85"
+    ],
+    [
+     "Precision",
+     "TP / (TP + FP)",
+     "40 / 50 = 0.80"
+    ],
+    [
+     "Sensitivity (recall)",
+     "TP / (TP + FN)",
+     "40 / 60 ≈ 0.67"
+    ],
+    [
+     "F1",
+     "2·P·R / (P + R)",
+     "≈ 0.73"
+    ]
+   ],
+   "nota": "With unbalanced classes, accuracy is deceiving: use precision, recall and F1",
+   "narracion": [
+    "The metrics are calculated with the confusion matrix. Accuracy is hits among total. The precision is true positives among all predicted positives. Sensitivity, or recall, is true positives among all true positives. And F one is its harmonic mean. With forty true positives, ten false positives, twenty false negatives and one hundred and thirty true negatives: accuracy zero point eighty-five, precision zero point eighty, recall zero point sixty-seven, and F one close to zero point seventy-three. With unbalanced classes, accuracy is deceiving."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The output of the sigmoid function is in the interval:",
+   "opciones": [
+    "(−∞, ∞)",
+    "[−1, 1]",
+    "(0, 1)",
+    "[0, 100]"
+   ],
+   "correcta": "c",
+   "explicacion": "σ(z) ∈ (0, 1): it is interpreted as probability.",
+   "explicacion_voz": "σ(z) ∈ (0, 1): it is interpreted as probability."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Maximizing likelihood in logistic regression is equivalent to:",
+   "opciones": [
+    "Minimize cross entropy",
+    "Maximize error",
+    "Minimize the number of data",
+    "Hacer λ = 0"
+   ],
+   "correcta": "a",
+   "explicacion": "The cross entropy is the negative log-likelihood.",
+   "explicacion_voz": "The cross entropy is the negative log-likelihood."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The accuracy of a classifier is calculated as:",
+   "opciones": [
+    "(TP + TN) / total",
+    "TP / (TP + FN)",
+    "FP / (FP + TN)",
+    "TP / (TP + FP)"
+   ],
+   "correcta": "d",
+   "explicacion": "Accuracy = true positives among predicted positives.",
+   "explicacion_voz": "Accuracy = true positives among predicted positives."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A model with z = x − 4 evaluates x = 5. If the actual label is y = 0, it computes P(y = 1), the predicted class, and the loss. Then, with TP = 40, FP = 10, FN = 20 and TN = 130, calculate the accuracy, precision and recall.",
+   "narracion_enunciado": "A model with z equals x minus four evaluates x equals five. If the actual label is zero, calculate the probability of class one, the predicted class, and the loss. Then, with forty true positives, ten false positives, twenty false negatives, and one hundred and thirty true negatives, calculate the accuracy, precision, and recall.",
+   "solucion": [
+    "z = 5 − 4 = 1 → **P(y=1) = σ(1) = 1/(1 + e⁻¹) ≈ 0.731**",
+    "Predicted class (threshold 0.5): **1** → but y actual = 0: **error**",
+    "Loss: −ln(1 − 0.731) = −ln(0.269) ≈ **1.31**",
+    "**Accuracy** = (40 + 130)/200 = **0.85** · **Precision** = 40/50 = **0.80**",
+    "**Recall** = 40/60 ≈ **0.67**"
+   ],
+   "narracion_solucion": [
+    "With z equal to one, the probability of class one is one in one plus e to the minus one, near zero point seven hundred thirty-one. Class one is predicted, but the real one is zero: it is an error. The loss is minus the natural logarithm of zero point two hundred sixty-nine, about one point thirty-one. The accuracy is one hundred seventy out of two hundred, zero point eighty-five, the precision forty out of fifty, zero point eighty, and the recall forty out of sixty, zero point sixty-seven."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**σ(z) = 1/(1+e^(−z))** → probability at (0, 1)",
+    "**Border**: wᵀx = 0 (P = 0.5)",
+    "**Cross entropy** = −log-likelihood",
+    "**Gradient descent**: w ← w − α·Xᵀ(p − y)",
+    "**Precision, recall, F1** with unbalanced classes"
+   ],
+   "narracion": [
+    "Takeaway for the exam: The sigmoid converts z into a probability between zero and one. The decision boundary is w transposed x equal to zero. The cross entropy is the negative log likelihood, and is minimized with gradient descent. And with unbalanced classes, you have to use precision, recall and F one instead of just accuracy."
+   ]
+  }
+ ]
+}

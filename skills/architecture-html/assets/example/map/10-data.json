@@ -1,0 +1,1404 @@
+{
+ "_parte": "data",
+ "modelos": {
+  "modelo": {
+   "titulo": "Tables and relations",
+   "columnas": 5,
+   "tablas": [
+    {
+     "id": "tablas_legado",
+     "col": 0,
+     "fila": 0,
+     "desc": "Monolith tables (pricing, stock, orders, invoices, payments…)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(40)",
+       "k": "UK"
+      }
+     ]
+    },
+    {
+     "id": "accesos",
+     "col": 1,
+     "fila": 0,
+     "desc": "Module↔table matrix (mock `monolito-accesos`)",
+     "campos": [
+      {
+       "n": "modulo_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "modulos.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "tabla_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "tablas_legado.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "operacion",
+       "t": "char(1)",
+       "k": "PK",
+       "nota": "CHECK R · W",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "llamadas_dia",
+       "t": "int",
+       "nota": "CHECK ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "modulos",
+     "col": 2,
+     "fila": 0,
+     "desc": "The monolith's 5 modules and their phase score",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "codigo",
+       "t": "varchar(20)",
+       "k": "UK",
+       "nota": "CHECK pedidos · inventario · facturacion · cobros · precios"
+      },
+      {
+       "n": "criticidad",
+       "t": "smallint",
+       "nota": "CHECK 1–5"
+      },
+      {
+       "n": "cambios_6m",
+       "t": "int",
+       "nota": "CHECK ≥ 0 · DEFAULT 0"
+      },
+      {
+       "n": "despliegues_con_paro",
+       "t": "int",
+       "nota": "DEFAULT 0"
+      },
+      {
+       "n": "fase",
+       "t": "smallint",
+       "nota": "CHECK 0–9"
+      },
+      {
+       "n": "puntaje",
+       "t": "numeric(5,1)",
+       "nota": "0–100 (pricing 90.0)"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(15)",
+       "nota": "monolito · en_extraccion · extraido"
+      }
+     ]
+    },
+    {
+     "id": "dependencias",
+     "col": 3,
+     "fila": 0,
+     "desc": "A depends on B if A reads what B writes",
+     "campos": [
+      {
+       "n": "origen_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "modulos.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "destino_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "modulos.id",
+       "nota": "ON DELETE CASCADE · CHECK ≠ origen_id"
+      },
+      {
+       "n": "tabla_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "tablas_legado.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(12)",
+       "nota": "lectura · escritura_compartida"
+      }
+     ]
+    },
+    {
+     "id": "lecturas",
+     "col": 4,
+     "fila": 0,
+     "desc": "Simulator time series (docks and order flow) (simulated)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "bigserial",
+       "k": "PK"
+      },
+      {
+       "n": "dispositivo",
+       "t": "varchar(40)",
+       "nota": "anden-despacho-2, flujo-pedidos-1…",
+       "i": "lect_disp_ts"
+      },
+      {
+       "n": "magnitud",
+       "t": "varchar(30)",
+       "nota": "despachos_min · pedidos_min · bateria · rssi"
+      },
+      {
+       "n": "valor",
+       "t": "numeric(12,3)"
+      },
+      {
+       "n": "unidad",
+       "t": "varchar(15)"
+      },
+      {
+       "n": "etiquetas",
+       "t": "jsonb",
+       "nota": "DEFAULT '{}' · {anden: 2, bodega: central}"
+      },
+      {
+       "n": "ts",
+       "t": "timestamptz",
+       "i": "lect_disp_ts"
+      }
+     ]
+    },
+    {
+     "id": "auditoria",
+     "col": 0,
+     "fila": 1,
+     "desc": "Who did what (approve, revert, login)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "bigserial",
+       "k": "PK"
+      },
+      {
+       "n": "usuario_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE SET NULL"
+      },
+      {
+       "n": "accion",
+       "t": "varchar(40)",
+       "nota": "lista.aprobar · despliegue.revertir…"
+      },
+      {
+       "n": "recurso",
+       "t": "varchar(60)",
+       "nota": "listas_precio/8"
+      },
+      {
+       "n": "detalle",
+       "t": "jsonb"
+      },
+      {
+       "n": "ts",
+       "t": "timestamptz",
+       "nota": "DEFAULT now()"
+      }
+     ]
+    },
+    {
+     "id": "usuarios",
+     "col": 1,
+     "fila": 1,
+     "desc": "4 demo roles (bcrypt password)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "usuario",
+       "t": "varchar(40)",
+       "k": "UK"
+      },
+      {
+       "n": "hash",
+       "t": "text",
+       "nota": "bcrypt of 123456"
+      },
+      {
+       "n": "rol",
+       "t": "varchar(20)",
+       "nota": "CHECK analista_precios · gerente_comercial · arquitecto · operaciones"
+      },
+      {
+       "n": "activo",
+       "t": "boolean",
+       "nota": "DEFAULT TRUE"
+      }
+     ]
+    },
+    {
+     "id": "listas_precio",
+     "col": 2,
+     "fila": 1,
+     "desc": "List version: v7 current, v8 in canary. Core table",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "version",
+       "t": "int",
+       "k": "UK",
+       "nota": "7, 8…"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(80)"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(20)",
+       "nota": "borrador · lista_para_aprobar · en_canary · vigente · revertida · retirada",
+       "i": "una_vigente"
+      },
+      {
+       "n": "base_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE RESTRICT · v8 is born from v7"
+      },
+      {
+       "n": "creada_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "aprobada_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT · CHECK ≠ creada_por"
+      },
+      {
+       "n": "creada_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "vigente_desde",
+       "t": "timestamptz"
+      },
+      {
+       "n": "(una_vigente)",
+       "t": "índice",
+       "k": "UK",
+       "nota": "UNIQUE parcial WHERE estado = 'vigente'"
+      }
+     ]
+    },
+    {
+     "id": "precios_lista",
+     "col": 3,
+     "fila": 1,
+     "desc": "Base price of each SKU in each version",
+     "campos": [
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "sku",
+       "t": "varchar(20)",
+       "k": "PK·FK",
+       "ref": "productos.sku",
+       "nota": "ON DELETE RESTRICT",
+       "i": "pk_compuestas"
+      },
+      {
+       "n": "precio_base",
+       "t": "numeric(12,2)",
+       "nota": "CHECK > 0 · Q46.00"
+      },
+      {
+       "n": "modificado",
+       "t": "boolean",
+       "nota": "TRUE on the 3 SKUs that v8 raises"
+      }
+     ]
+    },
+    {
+     "id": "productos",
+     "col": 4,
+     "fila": 1,
+     "desc": "6 SKUs (oil, rice, sugar, beans, flour, soap)",
+     "campos": [
+      {
+       "n": "sku",
+       "t": "varchar(20)",
+       "k": "PK",
+       "nota": "SKU-ACE-1L"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(80)"
+      },
+      {
+       "n": "unidad",
+       "t": "varchar(10)"
+      }
+     ]
+    },
+    {
+     "id": "cambios",
+     "col": 0,
+     "fila": 2,
+     "desc": "ITIL change record (standard)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(10)",
+       "nota": "estandar · normal · emergencia"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE SET NULL"
+      },
+      {
+       "n": "solicitado_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "aprobado_por",
+       "t": "int",
+       "k": "FK",
+       "ref": "usuarios.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "resultado",
+       "t": "varchar(12)",
+       "nota": "en_curso · exitoso · revertido"
+      },
+      {
+       "n": "detiene_despacho",
+       "t": "boolean",
+       "nota": "DEFAULT FALSE · KPI target 0"
+      },
+      {
+       "n": "iniciado_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "terminado_en",
+       "t": "timestamptz"
+      }
+     ]
+    },
+    {
+     "id": "caracterizaciones",
+     "col": 1,
+     "fila": 2,
+     "desc": "Golden master: 12 cases against the monolith (mock)",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "casos",
+       "t": "int",
+       "nota": "CHECK > 0 · 12"
+      },
+      {
+       "n": "coincidencias",
+       "t": "int"
+      },
+      {
+       "n": "paridad",
+       "t": "numeric(5,2)",
+       "nota": "≥ 99.50 → lista_para_aprobar"
+      },
+      {
+       "n": "diferencias",
+       "t": "jsonb",
+       "nota": "[{caso, legado, nuevo, sku_modificado}]"
+      },
+      {
+       "n": "ejecutada_en",
+       "t": "timestamptz"
+      }
+     ]
+    },
+    {
+     "id": "reglas_precio",
+     "col": 2,
+     "fila": 2,
+     "desc": "Declarative rules interpreted by the engine",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE CASCADE",
+       "i": "reglas_precio_lista_id_orden_key"
+      },
+      {
+       "n": "orden",
+       "t": "smallint",
+       "k": "UK",
+       "nota": "UNIQUE (lista_id, orden)",
+       "i": "reglas_precio_lista_id_orden_key"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(20)",
+       "nota": "descuento_volumen · descuento_segmento · tope_descuento · redondeo"
+      },
+      {
+       "n": "parametros",
+       "t": "jsonb",
+       "nota": "{\"umbral\":200,\"pct\":9}"
+      },
+      {
+       "n": "origen_codigo",
+       "t": "varchar(120)",
+       "nota": "legado/ventas/PrecioCalc.java:212"
+      }
+     ]
+    },
+    {
+     "id": "despliegues",
+     "col": 3,
+     "fila": 2,
+     "desc": "Canary of a list: 10 → 50 → 100 %",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "porcentaje",
+       "t": "smallint",
+       "nota": "CHECK 0 · 10 · 50 · 100"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(12)",
+       "nota": "activo · completado · revertido",
+       "i": "un_despliegue_activo"
+      },
+      {
+       "n": "motivo",
+       "t": "text",
+       "nota": "e.g. parity 98.7 % < 99.5 %"
+      },
+      {
+       "n": "iniciado_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "terminado_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "(un_despliegue_activo)",
+       "t": "índice",
+       "k": "UK",
+       "nota": "UNIQUE parcial WHERE estado = 'activo'"
+      }
+     ]
+    },
+    {
+     "id": "cotizaciones",
+     "col": 4,
+     "fila": 2,
+     "desc": "Every quote that goes through the facade, with its shadow",
+     "campos": [
+      {
+       "n": "id",
+       "t": "bigserial",
+       "k": "PK"
+      },
+      {
+       "n": "pedido_ref",
+       "t": "varchar(30)",
+       "nota": "hash % 100 decides the route"
+      },
+      {
+       "n": "cliente_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "clientes.id",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "sku",
+       "t": "varchar(20)",
+       "k": "FK",
+       "ref": "productos.sku",
+       "nota": "ON DELETE RESTRICT"
+      },
+      {
+       "n": "cantidad",
+       "t": "int",
+       "nota": "CHECK > 0"
+      },
+      {
+       "n": "ruta",
+       "t": "varchar(8)",
+       "nota": "monolito · nuevo",
+       "i": "cot_ventana"
+      },
+      {
+       "n": "lista_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "listas_precio.id",
+       "nota": "ON DELETE SET NULL"
+      },
+      {
+       "n": "precio_nuevo",
+       "t": "numeric(12,2)"
+      },
+      {
+       "n": "precio_legado",
+       "t": "numeric(12,2)",
+       "nota": "shadow response (mock)"
+      },
+      {
+       "n": "coincide",
+       "t": "boolean"
+      },
+      {
+       "n": "error",
+       "t": "boolean",
+       "nota": "DEFAULT FALSE"
+      },
+      {
+       "n": "latencia_ms",
+       "t": "int",
+       "nota": "CHECK ≥ 0 · p95 basis"
+      },
+      {
+       "n": "creada_en",
+       "t": "timestamptz",
+       "i": "cot_ventana"
+      }
+     ]
+    },
+    {
+     "id": "incidentes",
+     "col": 1,
+     "fila": 3,
+     "desc": "ITIL tickets from the simulator or the gate",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "evento_ext_id",
+       "t": "varchar(60)",
+       "k": "UK",
+       "nota": "simulator idempotency",
+       "i": "incidentes_evento_ext_id_key"
+      },
+      {
+       "n": "origen",
+       "t": "varchar(10)",
+       "nota": "simulator · canary"
+      },
+      {
+       "n": "objeto",
+       "t": "varchar(60)",
+       "nota": "anden-despacho-2 · despliegue/3"
+      },
+      {
+       "n": "titulo",
+       "t": "varchar(160)"
+      },
+      {
+       "n": "prioridad",
+       "t": "char(2)",
+       "nota": "P1 2 h · P2 8 h · P3 48 h",
+       "i": "inc_pend"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(10)",
+       "nota": "abierto · en_curso · resuelto",
+       "i": "inc_pend"
+      },
+      {
+       "n": "abierto_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "resuelto_en",
+       "t": "timestamptz"
+      },
+      {
+       "n": "sla_min",
+       "t": "int",
+       "nota": "120 · 480 · 2880"
+      }
+     ]
+    },
+    {
+     "id": "clientes",
+     "col": 4,
+     "fila": 3,
+     "desc": "MAY-001, MIN-014, RUT-007",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "codigo",
+       "t": "varchar(20)",
+       "k": "UK"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(80)"
+      },
+      {
+       "n": "segmento",
+       "t": "varchar(10)",
+       "nota": "CHECK mayorista · minorista · ruta"
+      }
+     ]
+    },
+    {
+     "id": "elementos_config",
+     "desc": "Configuration items (CI) of the CMDB",
+     "campos": [
+      {
+       "n": "id",
+       "t": "serial",
+       "k": "PK"
+      },
+      {
+       "n": "nombre",
+       "t": "varchar(60)",
+       "k": "UK",
+       "nota": "api, servicio-precios, relevo-api:<sha>…"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(15)",
+       "nota": "servicio · contenedor · imagen · base_datos"
+      },
+      {
+       "n": "version",
+       "t": "varchar(40)",
+       "nota": "commit or tag"
+      },
+      {
+       "n": "estado",
+       "t": "varchar(12)",
+       "nota": "activo · retirado"
+      },
+      {
+       "n": "cambio_id",
+       "t": "int",
+       "k": "FK",
+       "ref": "cambios.id",
+       "nota": "change that introduced it · ON DELETE SET NULL"
+      }
+     ]
+    },
+    {
+     "id": "relaciones_ci",
+     "desc": "Dependencies between configuration items",
+     "campos": [
+      {
+       "n": "origen_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "elementos_config.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "destino_id",
+       "t": "int",
+       "k": "PK·FK",
+       "ref": "elementos_config.id",
+       "nota": "ON DELETE CASCADE"
+      },
+      {
+       "n": "tipo",
+       "t": "varchar(15)",
+       "nota": "depende_de · corre_en · usa"
+      }
+     ]
+    }
+   ],
+   "relaciones": [
+    {
+     "de": "accesos",
+     "a": "modulos",
+     "card": "N:1",
+     "etiqueta": "does it"
+    },
+    {
+     "de": "accesos",
+     "a": "tablas_legado",
+     "card": "N:1",
+     "etiqueta": "on"
+    },
+    {
+     "de": "dependencias",
+     "a": "modulos",
+     "card": "N:1",
+     "etiqueta": "source / target"
+    },
+    {
+     "de": "dependencias",
+     "a": "tablas_legado",
+     "card": "N:1",
+     "etiqueta": "through the table"
+    },
+    {
+     "de": "listas_precio",
+     "a": "listas_precio",
+     "card": "N:0..1",
+     "etiqueta": "base"
+    },
+    {
+     "de": "listas_precio",
+     "a": "usuarios",
+     "card": "N:1",
+     "etiqueta": "created / approved by"
+    },
+    {
+     "de": "precios_lista",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "belongs to"
+    },
+    {
+     "de": "precios_lista",
+     "a": "productos",
+     "card": "N:1"
+    },
+    {
+     "de": "reglas_precio",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "defines"
+    },
+    {
+     "de": "caracterizaciones",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "tests"
+    },
+    {
+     "de": "despliegues",
+     "a": "listas_precio",
+     "card": "N:1",
+     "etiqueta": "publishes"
+    },
+    {
+     "de": "cotizaciones",
+     "a": "listas_precio",
+     "card": "N:0..1",
+     "etiqueta": "quoted with"
+    },
+    {
+     "de": "cotizaciones",
+     "a": "clientes",
+     "card": "N:1"
+    },
+    {
+     "de": "cotizaciones",
+     "a": "productos",
+     "card": "N:1"
+    },
+    {
+     "de": "cambios",
+     "a": "listas_precio",
+     "card": "N:0..1",
+     "etiqueta": "ITIL change"
+    },
+    {
+     "de": "cambios",
+     "a": "usuarios",
+     "card": "N:1",
+     "etiqueta": "requests / approves"
+    },
+    {
+     "de": "auditoria",
+     "a": "usuarios",
+     "card": "N:0..1",
+     "etiqueta": "did it"
+    },
+    {
+     "de": "elementos_config",
+     "a": "cambios",
+     "card": "N:0..1",
+     "etiqueta": "introduced by"
+    },
+    {
+     "de": "relaciones_ci",
+     "a": "elementos_config",
+     "card": "N:1",
+     "etiqueta": "source / target"
+    }
+   ],
+   "lienzo": true,
+   "grupos": [
+    {
+     "id": "analisis",
+     "titulo": "Current system analysis",
+     "color": "azul",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "tablas_legado",
+      "accesos",
+      "modulos",
+      "dependencias"
+     ]
+    },
+    {
+     "id": "acceso",
+     "titulo": "Access and auditing",
+     "color": "verde",
+     "fila": 0,
+     "cols": 1,
+     "tablas": [
+      "usuarios",
+      "auditoria"
+     ]
+    },
+    {
+     "id": "operacion",
+     "titulo": "Operations",
+     "color": "amarillo",
+     "fila": 0,
+     "cols": 3,
+     "tablas": [
+      "lecturas",
+      "incidentes"
+     ]
+    },
+    {
+     "id": "precios",
+     "titulo": "Pricing and publication",
+     "color": "morado",
+     "fila": 1,
+     "cols": 8,
+     "tablas": [
+      "listas_precio",
+      "precios_lista",
+      "productos",
+      "clientes",
+      "reglas_precio",
+      "caracterizaciones",
+      "despliegues",
+      "cotizaciones"
+     ]
+    },
+    {
+     "id": "cmdb",
+     "titulo": "Change management · CMDB (itsm schema)",
+     "color": "gris",
+     "fila": 2,
+     "cols": 3,
+     "tablas": [
+      "cambios",
+      "elementos_config",
+      "relaciones_ci"
+     ]
+    }
+   ],
+   "forma_normal": "3FN",
+   "indices": [
+    {
+     "id": "cot_ventana",
+     "nombre": "cot_ventana",
+     "columnas": "`cotizaciones (ruta, creada_en DESC)`",
+     "tipo": "B-Tree",
+     "para": "The gate every 10 s: `WHERE ruta='nuevo' AND creada_en > now() - interval '60 s'` → error %, p95 and window parity",
+     "mejora": "Seq Scan over thousands of rows → Index Range Scan"
+    },
+    {
+     "id": "lect_disp_ts",
+     "nombre": "lect_disp_ts",
+     "columnas": "`lecturas (dispositivo, ts DESC)`",
+     "tipo": "B-Tree",
+     "para": "Dock dispatches/min on `/en-vivo` and the «min of stopped dispatch» KPI (`WHERE dispositivo='anden-despacho-2' ORDER BY ts DESC LIMIT 60`)",
+     "mejora": "In-memory sort → index order"
+    },
+    {
+     "id": "inc_pend",
+     "nombre": "inc_pend",
+     "columnas": "`incidentes (estado, prioridad) WHERE estado <> 'resuelto'`",
+     "tipo": "Partial B-Tree",
+     "para": "ITIL **Pending** queue of `/incidentes`, sorted P1 → P3; the index only grows with what is open",
+     "mejora": "Seq Scan → Index Scan (small index)"
+    },
+    {
+     "id": "una_vigente",
+     "nombre": "una_vigente",
+     "columnas": "`listas_precio ((true)) WHERE estado='vigente'`",
+     "tipo": "Partial unique",
+     "para": "**A single current list**: if two transactions try to promote, the second fails with 23505",
+     "mejora": "Business rule in the DB, race-free"
+    },
+    {
+     "id": "un_despliegue_activo",
+     "nombre": "un_despliegue_activo",
+     "columnas": "`despliegues ((true)) WHERE estado='activo'`",
+     "tipo": "Partial unique",
+     "para": "**A single canary at a time**: approving v9 while v8 is in canary → 409",
+     "mejora": "Prevents two facades with different percentages"
+    },
+    {
+     "id": "reglas_precio_lista_id_orden_key",
+     "nombre": "reglas_precio_lista_id_orden_key",
+     "columnas": "`(lista_id, orden)`",
+     "tipo": "Unique",
+     "para": "Load the rules in order for the Interpreter (`ORDER BY orden`)",
+     "mejora": "Guarantees deterministic order"
+    },
+    {
+     "id": "incidentes_evento_ext_id_key",
+     "nombre": "incidentes_evento_ext_id_key",
+     "columnas": "`evento_ext_id`",
+     "tipo": "Unique",
+     "para": "Idempotency of `POST /api/incidentes`: the simulator's resend does not duplicate the ticket",
+     "mejora": "INSERT … ON CONFLICT DO UPDATE"
+    },
+    {
+     "id": "pk_compuestas",
+     "nombre": "pk_compuestas",
+     "columnas": "`accesos (modulo_id, tabla_id, operacion)` · `precios_lista (lista_id, sku)`",
+     "tipo": "B-Tree",
+     "para": "Module↔table matrix of `/dependencias` and price of an SKU in the list when quoting",
+     "mejora": "Key lookup in < 1 ms"
+    }
+   ],
+   "titulo_corto": "global (all databases)"
+  },
+  "legado": {
+   "titulo": "Shared DB of the current system",
+   "columnas": 3,
+   "lienzo": true,
+   "tablas": [
+    {
+     "id": "precios",
+     "col": 0,
+     "fila": 0,
+     "desc": "Writes: pricing (inside orders) · Read: orders and billing",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    },
+    {
+     "id": "reglas_desc",
+     "col": 1,
+     "fila": 0,
+     "desc": "Writes: pricing · volume discount, cap and rounding; other rules live only in the code",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    },
+    {
+     "id": "pedidos",
+     "col": 0,
+     "fila": 1,
+     "desc": "Writes: orders · Read: inventory and billing",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "cliente_id",
+       "k": "FK",
+       "ref": "clientes.id"
+      }
+     ]
+    },
+    {
+     "id": "pedido_lineas",
+     "col": 1,
+     "fila": 1,
+     "desc": "Writes: orders",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "pedido_id",
+       "k": "FK",
+       "ref": "pedidos.id"
+      }
+     ]
+    },
+    {
+     "id": "stock",
+     "col": 0,
+     "fila": 2,
+     "desc": "Write: **orders and inventory** (shared write) · Read: orders",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    },
+    {
+     "id": "movimientos",
+     "col": 1,
+     "fila": 2,
+     "desc": "Writes: inventory",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "stock_id",
+       "k": "FK",
+       "ref": "stock.id"
+      }
+     ]
+    },
+    {
+     "id": "facturas",
+     "col": 0,
+     "fila": 3,
+     "desc": "Writes: billing · Read: collections",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "pedido_id",
+       "k": "FK",
+       "ref": "pedidos.id"
+      },
+      {
+       "n": "cliente_id",
+       "k": "FK",
+       "ref": "clientes.id"
+      }
+     ]
+    },
+    {
+     "id": "pagos",
+     "col": 1,
+     "fila": 3,
+     "desc": "Writes: collections",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      },
+      {
+       "n": "factura_id",
+       "k": "FK",
+       "ref": "facturas.id"
+      }
+     ]
+    },
+    {
+     "id": "clientes",
+     "col": 2,
+     "fila": 3,
+     "desc": "Read: orders, billing and collections",
+     "campos": [
+      {
+       "n": "id",
+       "k": "PK"
+      }
+     ]
+    }
+   ],
+   "relaciones": [
+    {
+     "de": "pedidos",
+     "a": "clientes",
+     "card": "N:1",
+     "etiqueta": "of"
+    },
+    {
+     "de": "pedido_lineas",
+     "a": "pedidos",
+     "card": "N:1",
+     "etiqueta": "detail of"
+    },
+    {
+     "de": "movimientos",
+     "a": "stock",
+     "card": "N:1",
+     "etiqueta": "moves"
+    },
+    {
+     "de": "facturas",
+     "a": "pedidos",
+     "card": "N:1",
+     "etiqueta": "invoices"
+    },
+    {
+     "de": "facturas",
+     "a": "clientes",
+     "card": "N:1",
+     "etiqueta": "in the name of"
+    },
+    {
+     "de": "pagos",
+     "a": "facturas",
+     "card": "N:1",
+     "etiqueta": "pays"
+    }
+   ],
+   "grupos": [
+    {
+     "id": "l-pedidos",
+     "titulo": "Orders",
+     "color": "azul",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "pedidos",
+      "pedido_lineas"
+     ]
+    },
+    {
+     "id": "l-precios",
+     "titulo": "Pricing · inside orders",
+     "color": "amarillo",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "precios",
+      "reglas_desc"
+     ]
+    },
+    {
+     "id": "l-inventario",
+     "titulo": "Inventory · stock shared with orders",
+     "color": "morado",
+     "fila": 0,
+     "cols": 2,
+     "tablas": [
+      "stock",
+      "movimientos"
+     ]
+    },
+    {
+     "id": "l-maestros",
+     "titulo": "Master data",
+     "color": "gris",
+     "fila": 1,
+     "cols": 1,
+     "tablas": [
+      "clientes"
+     ]
+    },
+    {
+     "id": "l-facturacion",
+     "titulo": "Billing",
+     "color": "verde",
+     "fila": 1,
+     "cols": 1,
+     "tablas": [
+      "facturas"
+     ]
+    },
+    {
+     "id": "l-cobros",
+     "titulo": "Collections",
+     "color": "gris",
+     "fila": 1,
+     "cols": 1,
+     "tablas": [
+      "pagos"
+     ]
+    }
+   ],
+   "titulo_corto": "Shared DB of the current system",
+   "forma_normal": "sin verificar",
+   "forma_normal_nota": "Only the tables and who reads or writes them are known. What is visible: `stock` has **two writers** (orders and inventory) and part of the pricing rules lives in the code, not in `reglas_desc`."
+  }
+ },
+ "nodos": [
+  {
+   "id": "monolito",
+   "modelo": "legado",
+   "modelo_fases": {
+    "F2": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros",
+      "l-facturacion",
+      "l-cobros"
+     ],
+     "titulo": "Shared DB · no pricing",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`precios` and `reglas_desc` left: their only owner is the pricing service. What remains is still undocumented and with `stock` written by two modules."
+    },
+    "F3": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros",
+      "l-cobros"
+     ],
+     "titulo": "Shared DB · no invoices",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`facturas` moved to the billing service; the relation with `pedidos` points outward (table footer) and is fed by events."
+    },
+    "F4": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros"
+     ],
+     "titulo": "Shared DB · no payments",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`pagos` moved to the collections service, which listens to `factura_emitida` instead of reading tables."
+    },
+    "F5": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-inventario",
+      "l-maestros"
+     ],
+     "titulo": "Shared DB · stock in migration",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "`stock` still lives here and is written by two modules: the new inventory receives it through events (outbox) while it is migrated."
+    },
+    "End": {
+     "de": "legado",
+     "grupos": [
+      "l-pedidos",
+      "l-maestros"
+     ],
+     "titulo": "orders core",
+     "forma_normal": "sin verificar",
+     "forma_normal_nota": "Only `pedidos`, `pedido_lineas` and `clientes` remain: there are no longer tables with two writers."
+    }
+   }
+  },
+  {
+   "id": "db",
+   "modelo": {
+    "de": "modelo",
+    "grupos": [
+     "analisis",
+     "acceso",
+     "operacion",
+     "precios"
+    ],
+    "titulo": "Relevo schema",
+    "forma_normal_nota": "Each piece of data is stored only once: pricing rules are rows of `reglas_precio` and each price lives in `precios_lista`, tied to its list version.",
+    "forma_normal": "3FN"
+   }
+  },
+  {
+   "id": "legado-bd",
+   "modelo": "legado"
+  },
+  {
+   "id": "cmdb",
+   "modelo": {
+    "de": "modelo",
+    "grupos": [
+     "cmdb"
+    ],
+    "titulo": "itsm schema · CMDB",
+    "forma_normal_nota": "Dependencies between items go in their own table (`relaciones_ci`, composite key), not repeated inside each item.",
+    "forma_normal": "3FN"
+   }
+  }
+ ],
+ "zonas": [
+  {
+   "titulo": "Data",
+   "modelo": "modelo"
+  }
+ ]
+}

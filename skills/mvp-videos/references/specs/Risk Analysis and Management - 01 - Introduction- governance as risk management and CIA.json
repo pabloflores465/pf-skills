@@ -1,0 +1,198 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Introduction: governance as risk management and CIA",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 1",
+   "titulo": "Governance as risk management and the CIA triad",
+   "subtitulo": "Confidentiality, integrity and availability",
+   "narracion": [
+    "In this video we see why governance is a way to manage risks, what breach reports say, and the C I A triad: confidentiality, integrity and availability."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Governance = risk management",
+   "items": [
+    "Applies to **all fields**: companies, UN, NGOs, governments",
+    "All systems are **subject to risk**",
+    "It is based on **good and bad management practices**",
+    "Implication: ==there is a lot of work== to do"
+   ],
+   "narracion": [
+    "Governance is a form of risk management. It applies to all fields: companies, the UN, non-governmental organizations and governments. All systems are subject to risk, and we learn from the good and bad practices of others. The implication is that there is a lot of work to do."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "DBIR Report (Verizon)",
+   "a": {
+    "tag": "Incident",
+    "color": "verde",
+    "items": [
+     "Event that **compromises** an asset",
+     "There may or may not be data exposure",
+     "Reported as **verified incident**"
+    ]
+   },
+   "b": {
+    "tag": "gap",
+    "color": "rojo",
+    "items": [
+     "**Breach**: the data was exposed",
+     "It is the confirmed subset",
+     "They are the ones that **did pass**"
+    ]
+   },
+   "narracion": [
+    "The D B I R, Verizon's Data Breach Investigations Report, distinguishes between incidents and breaches. An incident is an event that compromises an asset, although data is not always exposed.",
+    "A breach is when the data was exposed: it is what did happen."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "The CIA Triad",
+   "nodos": [
+    {
+     "titulo": "Confidentiality",
+     "texto": "Only see who should"
+    },
+    {
+     "titulo": "Integrity",
+     "texto": "Real data"
+    },
+    {
+     "titulo": "Availability",
+     "texto": "Always accessible"
+    }
+   ],
+   "pie": "Each security control protects at least one of the three pillars",
+   "narracion": [
+    "The C I A triad has three pillars. Confidentiality: only the data should be seen by those who should see it. Integrity: that the data is real and has not been altered. Availability: that the system is accessible when it is needed. Each security control protects at least one of the three."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Confidentiality and integrity",
+   "columnas": [
+    "Pillar",
+    "Idea",
+    "Controls"
+   ],
+   "filas": [
+    [
+     "Confidentiality",
+     "Show only the required data based on your sensitivity",
+     "Encryption, access control"
+    ],
+    [
+     "Integrity",
+     "The data shown is the real one",
+     "Hashes, signatures, audit"
+    ]
+   ],
+   "nota": "Sensitivity depends on system priority",
+   "narracion": [
+    "Confidentiality consists of showing only the required data, according to its sensitivity, which depends on the priority of the system. It is protected with encryption and access control. Integrity guarantees that the data displayed by the system is real, and is protected with hashes, digital signatures and auditing."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Availability: all nines",
+   "columnas": [
+    "Availability",
+    "Maximum fall per year"
+   ],
+   "filas": [
+    [
+     "99 %",
+     "≈ 3.65 days"
+    ],
+    [
+     "99.9 %",
+     "≈ 8.76 hours"
+    ],
+    [
+     "99.99 %",
+     "≈ 52.6 minutes"
+    ],
+    [
+     "99.999 %",
+     "≈ 5.26 minutes"
+    ]
+   ],
+   "nota": "Classic target: 99.999% (five nines)",
+   "narracion": [
+    "Availability is measured in nines. With ninety-nine percent, about three and a half days of fall per year are allowed. With three nines, about eight and a half hours. With four nines, about fifty-two minutes. And with five nines, the classic objective, just about five minutes a year."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Governance is described as a way of:",
+   "opciones": [
+    "Systems programming",
+    "Risk management",
+    "network design",
+    "Accounting"
+   ],
+   "correcta": "b",
+   "explicacion": "Governance is risk management and applies to all fields.",
+   "explicacion_voz": "Governance is risk management and applies to all fields."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Guaranteeing that the data displayed by the system is real is:",
+   "opciones": [
+    "Confidentiality",
+    "Availability",
+    "I do not repudiate",
+    "Integrity"
+   ],
+   "correcta": "d",
+   "explicacion": "That is integrity: the data has not been altered.",
+   "explicacion_voz": "That is integrity: the data has not been altered."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system with 99.999% availability can be down after approximately one year:",
+   "opciones": [
+    "5 minutes",
+    "5 hours",
+    "5 days",
+    "52 minutes"
+   ],
+   "correcta": "a",
+   "explicacion": "Five nines equals about 5.26 minutes of fall per year.",
+   "explicacion_voz": "Five nines equals about 5.26 minutes of fall per year."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A hospital allows any employee to view all patient records. Additionally, a doctor discovers that a dose was modified in a file without a record, and the system was down for 2 days due to ransomware. Identify which pillars of the CIA triad failed.",
+   "narracion_enunciado": "A hospital allows any employee to view all patient records. A doctor discovers that a dose was modified without registration, and the system was down for two days due to ransomware. Which pillars of the C I A triad failed?",
+   "solucion": [
+    "**Confidentiality**: everyone sees everything; lack of access control",
+    "**Integrity**: dose altered without registration; audit missing",
+    "**Availability**: 2 days down; ≈ 99.5% annually, far from 99.999%",
+    "The **three** pillars failed",
+    "Measures: roles, hashes and logs, backups and recovery plan"
+   ],
+   "narracion_solucion": [
+    "Confidentiality failed, because everyone sees everything and access control is lacking. Integrity failed, because a dose was altered without registration and there is no audit. And availability failed, because two days of failure are far from five nines. All three pillars failed. The measures are access roles, hashes and logs, backups and a recovery plan."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Governance** = risk management",
+    "**Incident** vs **gap** (DBIR)",
+    "**C**confidentiality · **I**integrity · **A**availability",
+    "Five nines ≈ **5 min** fall per year",
+    "All systems are subject to risk"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Governance is risk management. An incident is not the same as a breach. The C I A triad is confidentiality, integrity and availability, and five nines is about five minutes of decline per year. All systems are subject to risk."
+   ]
+  }
+ ]
+}

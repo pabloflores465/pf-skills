@@ -1,0 +1,179 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "CRM: customer relationship management",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 3",
+   "titulo": "CRM: customer relationship management",
+   "subtitulo": "Features, KPIs and benefits compared to spreadsheets",
+   "narracion": [
+    "In this video we see what a C R M is, what problems it solves, its main functionalities, the key indicators to measure the relationship with clients, and how to answer an exam case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Spreadsheets vs CRM",
+   "a": {
+    "tag": "Spreadsheets",
+    "color": "rojo",
+    "items": [
+     "**Duplicate** and messy data",
+     "No **shared** history for each client",
+     "Claims without **tracking**",
+     "Manual reports"
+    ]
+   },
+   "b": {
+    "tag": "CRM",
+    "color": "verde",
+    "items": [
+     "**Single base** of clients without duplicates",
+     "History and **360° view** of the client",
+     "**Ticketing** of post-sales complaints",
+     "Automatic reports and **traceability**"
+    ]
+   },
+   "narracion": [
+    "Spreadsheets generate duplicate and messy data, with no shared history, no claims tracking, and manual reporting.",
+    "A C R M offers a single customer base without duplicates, three hundred and sixty degree history and view, post-sales complaint ticketing, and reports with automatic traceability."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Key features of a CRM",
+   "columnas": [
+    "Functionality",
+    "What solves"
+   ],
+   "filas": [
+    [
+     "**Contacts and history**",
+     "360° view of the client"
+    ],
+    [
+     "**Sales funnel**",
+     "Opportunity Tracking"
+    ],
+    [
+     "**Ticketing**",
+     "Claims and after-sales cases"
+    ],
+    [
+     "**Marketing automatizado**",
+     "Segmented campaigns"
+    ],
+    [
+     "**Omnicanalidad**",
+     "Stores, website and networks in one place"
+    ]
+   ],
+   "nota": "Examples: Salesforce, HubSpot, Dynamics",
+   "narracion": [
+    "The key functionalities. Contacts and history, which give a three-hundred-and-sixty-degree view of the customer. Sales funnel, to follow opportunities. Ticketing, for claims and post-sales cases. Automated marketing, for segmented campaigns. And omnichannel, to unite stores, websites and networks in one place. C R M examples: Salesforce, HubSpot and Dynamics."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Customer relationship KPIs",
+   "columnas": [
+    "KPI",
+    "What does it measure?"
+   ],
+   "filas": [
+    [
+     "**Retention / churn**",
+     "Customers who stay or are lost"
+    ],
+    [
+     "**CSAT**",
+     "Satisfaction with an interaction"
+    ],
+    [
+     "**NPS**",
+     "Loyalty: % promoters − % detractors"
+    ],
+    [
+     "**Resolution time**",
+     "Speed in addressing complaints"
+    ],
+    [
+     "**Repurchase and CLV**",
+     "Customer frequency and value over time"
+    ]
+   ],
+   "nota": "Churn = lost customers / customers at the beginning · NPS = promoters − detractors",
+   "narracion": [
+    "The key indicators. Retention and churn: how many customers stay or are lost. C SAT: satisfaction with an interaction. N P S: loyalty, calculated as percentage of promoters minus percentage of detractors. Resolution time: the speed to address complaints. And repurchase and customer value over time. Churn is customers lost among customers at the beginning."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The “360° view of the customer” is achieved with:",
+   "opciones": [
+    "Separate spreadsheets",
+    "Contacts with centralized history in the CRM",
+    "Just the mail",
+    "An accounting report"
+   ],
+   "correcta": "b",
+   "explicacion": "The CRM centralizes contacts, interactions and cases.",
+   "explicacion_voz": "The C R M centralizes contacts, interactions and cases."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "NPS is calculated as:",
+   "opciones": [
+    "Lost customers / initial customers",
+    "Total sales / customers",
+    "Average response time",
+    "% promotores − % detractores"
+   ],
+   "correcta": "d",
+   "explicacion": "Measure loyalty: promoters less detractors.",
+   "explicacion_voz": "Measure loyalty: promoters less detractors."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "There were 500 clients and 40 were lost. The churn is:",
+   "opciones": [
+    "8 %",
+    "40 %",
+    "92 %",
+    "12 %"
+   ],
+   "correcta": "a",
+   "explicacion": "40 / 500 = 8%; retention is 92%.",
+   "explicacion_voz": "40 out of 500 is 8 percent; retention is 92 percent."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A retail company with physical stores and e-commerce uses spreadsheets with duplicate contacts and does not follow up on post-sales complaints. (a) What CRM features would solve this? (b) What KPIs would you implement? (c) If 40 of 500 customers are lost, what is the churn and retention?",
+   "narracion_enunciado": "A retail company with physical stores and e-commerce uses spreadsheets with duplicate contacts and does not follow up on post-sales complaints. What C R M functionalities would solve this, what indicators would you implement, and if forty out of five hundred clients are lost, what is the churn and retention.",
+   "solucion": [
+    "**Single database** of clients without duplicates and **360° view** with history",
+    "**Ticketing** for tracking post-sales claims",
+    "**Omnichannel** (store + e-commerce) and segmented campaigns",
+    "KPIs: **retention/churn**, **CSAT**, **NPS**, **resolution time**, **repurchase**",
+    "Churn = 40 / 500 = **8%** retention = **92%**"
+   ],
+   "narracion_solucion": [
+    "A single customer base without duplicates with three hundred and sixty degree view and history. Ticketing to follow up on claims. Omnichannel to unite store and e-commerce, with segmented campaigns. The indicators: retention and churn, C SAT, N P S, resolution time and repurchase. And the churn is forty out of five hundred: eight percent; the withholding is ninety-two percent."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "CRM = **single basis** + **360° view** of the customer",
+    "Functions: **funnel, ticketing, marketing, omnichannel**",
+    "KPIs: **churn/retention, CSAT, NPS, resolution time, CLV**",
+    "Churn = **lost / initials**",
+    "Justify with **measurable benefits**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The C R M offers a unique foundation and three hundred and sixty degree view of the client. Its functions are sales funnel, ticketing, automated marketing and omnichannel. The indicators are churn and retention, C SAT, N P S, resolution time and customer value. The churn is lost between initials. And it is always justified with measurable benefits."
+   ]
+  }
+ ]
+}

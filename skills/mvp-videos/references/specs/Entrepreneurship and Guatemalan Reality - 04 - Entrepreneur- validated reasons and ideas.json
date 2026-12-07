@@ -1,0 +1,229 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "Entrepreneur: validated reasons and ideas",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 4",
+   "titulo": "Entrepreneur: validated reasons and ideas",
+   "subtitulo": "Motivations, idea generation, MVP and The Mom Test",
+   "narracion": [
+    "In this video we see why to start a business, how to generate ideas, how to research the market, what a minimum viable product is, and how to talk to clients without them lying to you, according to the book The Mom Test."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Can I be an entrepreneur? Reasons to undertake",
+   "a": {
+    "tag": "Healthy motivations",
+    "color": "verde",
+    "items": [
+     "**Solve a real problem**",
+     "**Autonomy** and personal growth",
+     "**Create value** and employment"
+    ]
+   },
+   "b": {
+    "tag": "Warning signs",
+    "color": "rojo",
+    "items": [
+     "Search for **fast money** without effort",
+     "Undertake **without validating** the problem",
+     "Believing it will be **easy** or risk-free"
+    ]
+   },
+   "narracion": [
+    "Healthy motivations for entrepreneurship are to solve a real problem, seek autonomy and personal growth, and create value and employment.",
+    "The warning signs are looking for quick money without effort, starting without validating the problem, and believing that it will be easy or without risk. The black book of the entrepreneur insists on this realistic dimension."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Techniques for generating ideas",
+   "columnas": [
+    "Technique",
+    "What does it consist of?"
+   ],
+   "filas": [
+    [
+     "Own problems",
+     "Starting from frustrations that one experiences"
+    ],
+    [
+     "Brainstorming",
+     "Generate lots of ideas without judging"
+    ],
+    [
+     "SCAMPER",
+     "Substitute, combine, adapt, modify..."
+    ],
+    [
+     "Observation",
+     "See how people solve the problem today"
+    ],
+    [
+     "Trends",
+     "Technological, social and legal changes"
+    ]
+   ],
+   "nota": "Quantity first, then filter with evidence",
+   "narracion": [
+    "Techniques to generate ideas. Own problems: starting from frustrations that one experiences. Brainstorming: generating many without judging. SCAMPER: replace, combine, adapt, modify and more. Observation: look at how people solve the problem today. And trends: technological, social and legal changes. First you look for quantity, and then you filter it with evidence."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Market research",
+   "columnas": [
+    "guy",
+    "Fountain",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Secondary",
+     "Data already published",
+     "Reports from Banguat, INE, cameras"
+    ],
+    [
+     "Primary",
+     "Data that one collects",
+     "Interviews, surveys, observation"
+    ],
+    [
+     "Qualitative",
+     "Understand why",
+     "In-depth interviews"
+    ],
+    [
+     "Quantitative",
+     "Measure size and frequency",
+     "Sample surveys"
+    ]
+   ],
+   "nota": "It starts with secondary school and ends with primary school.",
+   "narracion": [
+    "In market research, the secondary uses data already published, such as reports from Banguat, the I N E and the cameras. The primary collects its own data, with interviews, surveys and observation. Qualitative seeks to understand why, with in-depth interviews. And the quantitative measures size and frequency, with sample surveys. It starts with secondary school and ends with primary school."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "MVP and build-measure-learn cycle",
+   "nodos": [
+    {
+     "titulo": "Hypothesis",
+     "texto": "What do I think about the client?"
+    },
+    {
+     "titulo": "Build",
+     "texto": "Minimum MVP"
+    },
+    {
+     "titulo": "Measure",
+     "texto": "Real data"
+    },
+    {
+     "titulo": "Learn",
+     "texto": "Persist or pivot"
+    }
+   ],
+   "pie": "MVP = minimum version that allows learning with the least effort",
+   "narracion": [
+    "The minimum viable product, or M V P, is the minimum version that allows learning with the least effort. The cycle starts from a hypothesis about the client. The minimum M V P is constructed. It is measured with real data. And you learn to decide whether to persist or pivot."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "The Mom Test (Rob Fitzpatrick)",
+   "a": {
+    "tag": "do this",
+    "color": "verde",
+    "items": [
+     "Talk about **his life**, not your idea",
+     "Ask for **past and concrete events**",
+     "**Listen** more than you talk"
+    ]
+   },
+   "b": {
+    "tag": "Avoid this",
+    "color": "rojo",
+    "items": [
+     "**Would you like** my product?",
+     "Would you **pay** for this in the future?",
+     "**Pitch** during the interview"
+    ]
+   },
+   "narracion": [
+    "The Mom Test teaches you to ask questions so that not even your mother lies to you. You have to talk about the client's life, not your idea, ask about past and concrete events, and listen more than what is said.",
+    "You should avoid questions such as would you like my product, or would you pay for this in the future, and avoid making a pitch during the interview. Opinions and compliments are not evidence; the facts and commitments do."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is an MVP?",
+   "opciones": [
+    "The final product with all functions",
+    "A five-year financial plan",
+    "The minimum version that allows you to learn with the least effort",
+    "The brand of the product"
+   ],
+   "correcta": "c",
+   "explicacion": "MVP = minimum viable product to validate hypotheses.",
+   "explicacion_voz": "MVP = minimum viable product to validate hypotheses."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to The Mom Test, which question is the best?",
+   "opciones": [
+    "Would you like my idea?",
+    "When was the last time you had this problem and what did you do?",
+    "Would you pay for this one day?",
+    "Do you think my product is good?"
+   ],
+   "correcta": "b",
+   "explicacion": "It asks about past and concrete facts, not opinions about your idea.",
+   "explicacion_voz": "It asks about past and concrete facts, not opinions about your idea."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the order of the validated learning cycle?",
+   "opciones": [
+    "Measure, build, learn",
+    "Learn, measure, build",
+    "Learn, build, measure",
+    "Build, measure, learn"
+   ],
+   "correcta": "d",
+   "explicacion": "The cycle is build, measure and learn.",
+   "explicacion_voz": "The cycle is build, measure and learn."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A student wants to launch an app to order lunches on campus. (a) Rewrite the question 'Would you use my app?' according to The Mom Test. (b) Propose an MVP without programming. (c) What data would you measure to decide if you persevere?",
+   "narracion_enunciado": "A student wants to launch an app to order lunches on campus. Rewrite the question would you use my app according to The Mom Test. Propose an unprogrammed M V P. And what data would you measure to decide if you persevere.",
+   "solucion": [
+    "Question: **«How did you solve your lunch the last time you didn't have time?»**",
+    "MVP: a **messaging group** or form where you order lunches and he delivers them",
+    "Measure: **repeat orders per week** and current willingness to pay",
+    "If there is a buyback, **persists**; if not, **pivot** the problem or segment"
+   ],
+   "narracion_solucion": [
+    "The best question would be: how did you solve your lunch the last time you didn't have time. An unprogrammed M V P would be a messaging group or a form where you order lunches and he delivers them. I would measure repeat orders per week and current willingness to pay. If there is a buyback, it persists. If not, pivot the problem or segment."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Undertake to **solve a real problem**",
+    "Ideas: own problems, brainstorming, SCAMPER",
+    "Market: **secondary** and **primary**",
+    "**MVP** + cycle **build–measure–learn**",
+    "**Mom Test**: past facts, not opinions"
+   ],
+   "narracion": [
+    "To take the exam: undertake to solve a real problem. Ideas arise from own problems, brainstorming and SCAMPER. Market research can be secondary or primary. The M V P and the build, measure and learn cycle allow for quick validation. And The Mom Test teaches you to ask about past facts, not opinions."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Risk management - analysis, matrices and response strategies",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 8",
+   "titulo": "Risk ==management==: analyzing and responding",
+   "subtitulo": "Identification · matrices · strategies · transfer · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: risk management. We will look at what a risk is, how risks are identified and analyzed, risk matrices, response strategies and ways to transfer risk. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a risk?",
+   "items": [
+    "The **probability** that an event or condition with the potential to cause harm occurs",
+    "**Risk = P(x) × Severity**: magnitude of the damage in a hazardous situation",
+    "**Hazard:** event or condition that can cause harm · **Probability:** likelihood that it materializes",
+    "**Risk register:** document that certifies that the hazards were identified"
+   ],
+   "pie": "Reliability: probability that a project develops according to plan.",
+   "narracion": [
+    "A risk is the probability that an event or condition with the potential to cause harm occurs. It is measured with the formula: risk equals probability times severity, which is the magnitude of the damage in a hazardous situation.",
+    "A hazard is any event or condition that can harm a project. Probability measures the likelihood that it materializes. The risk register is the document that certifies that the hazards were identified. And reliability is the probability that a project develops according to plan."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Categories and aspects of risks",
+   "a": {
+    "tag": "Categories",
+    "titulo": "How anticipatable they are",
+    "items": [
+     "**Known:** identified by carefully analyzing the plan and the project",
+     "**Predictable:** inferred from the history of previous projects",
+     "**Unpredictable:** hard to anticipate"
+    ]
+   },
+   "b": {
+    "tag": "Aspects",
+    "color": "verde",
+    "titulo": "A single risk can touch several",
+    "items": [
+     "Operational",
+     "Finance",
+     "Security",
+     "Reputation"
+    ]
+   },
+   "narracion": [
+    "Risks are classified into three categories. Known risks are identified by carefully analyzing the project plan and the project. Predictable risks are identified from the history of previous projects. And unpredictable risks are hard to anticipate.",
+    "Furthermore, a single risk can involve different aspects: operational, financial, security, reputation, and others."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Risk management: an iterative process",
+   "nodos": [
+    {
+     "titulo": "Identify",
+     "texto": "what could put the project at risk?"
+    },
+    {
+     "titulo": "Analyze",
+     "texto": "probability, severity and risk profile"
+    },
+    {
+     "titulo": "Prioritize",
+     "texto": "impact/severity matrix"
+    },
+    {
+     "titulo": "Reply",
+     "texto": "strategy and contingency plan"
+    }
+   ],
+   "pie": "It is applied **throughout the whole project**: whenever there is information about a risk, it is analyzed and prioritized. It is documented in the **risk management plan**.",
+   "narracion": [
+    "Risk management is an iterative process that is applied throughout the whole project. Whenever there is information about a risk, it must be analyzed and priorities set.",
+    "You identify what could put the project at risk, analyze probability and severity, prioritize with the impact and severity matrix, and define the response with its contingency plan. Everything is documented in the risk management plan."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Risk identification: the most used methods",
+   "columnas": [
+    "method",
+    "What it consists of"
+   ],
+   "filas": [
+    [
+     "History of similar projects",
+     "Reviews the risks that already occurred in previous projects"
+    ],
+    [
+     "Brainstorming and expert judgment",
+     "The team and the experts propose the possible hazards"
+    ],
+    [
+     "Analysis by phase",
+     "Risks are reviewed during execution, phase by phase"
+    ]
+   ],
+   "nota": "Risks are listed in a **risk matrix** with their probability of occurrence.",
+   "revelar_filas": true,
+   "narracion": [
+    "Risk identification answers the question: what could put the project at risk? The most used methods are the history of similar projects, brainstorming and expert judgment, and analysis by phase during project execution.",
+    "Risks are listed in a risk matrix, and their probability of occurrence is established."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Risk analysis",
+   "columnas": [
+    "Tools",
+    "What it is for"
+   ],
+   "filas": [
+    [
+     "Risk profile",
+     "Shows, for each decision alternative, the possible outcomes with their probabilities"
+    ],
+    [
+     "Severity",
+     "Magnitude of the consequences: how serious could the possible damage be?"
+    ],
+    [
+     "Impact/severity matrix",
+     "Crosses probability and impact to prioritize risks"
+    ]
+   ],
+   "nota": "The risk profile helps to **identify relevant hazards, set priorities, establish policies, choose safety standards** and define the strategy.",
+   "revelar_filas": true,
+   "narracion": [
+    "Risk analysis helps recognize the difference between the expected value of a decision alternative and the actual outcome. The risk profile shows, for each alternative, the possible outcomes together with their probabilities.",
+    "Severity is the magnitude of the consequences of a hazardous situation: how serious could the possible damage be? And the impact and severity matrix crosses probability with impact to prioritize risks."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Risk response strategies",
+   "columnas": [
+    "Strategy",
+    "What it does",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Accept",
+     "The risk is accepted because it is very small",
+     "A one-day delay in a task with no impact"
+    ],
+    [
+     "Transfer",
+     "Another party is sought",
+     "Take out insurance or contract a responsible provider"
+    ],
+    [
+     "Avoid",
+     "Reduces the probability that the risk arises",
+     "Choose a technology the team already masters"
+    ],
+    [
+     "Mitigate",
+     "You reduce the impact if it occurs",
+     "Daily database backups"
+    ]
+   ],
+   "nota": "Depending on the strategy, a **contingency plan** is prepared in case the risk occurs.",
+   "revelar_filas": true,
+   "narracion": [
+    "There are four response strategies. Accept the risk, if it is very small. Transfer it, seeking another party. Avoid it, reducing the probability that it arises. And mitigate it, reducing its impact.",
+    "For example, taking out insurance is transferring, choosing a technology the team masters is avoiding, and making daily backups is mitigating. Depending on the strategy, a contingency must be prepared in case the risk occurs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ways to transfer a risk",
+   "columnas": [
+    "Form",
+    "What it involves"
+   ],
+   "filas": [
+    [
+     "Hedging",
+     "Reduces exposure to risk in exchange for giving up upside potential"
+    ],
+    [
+     "Insurance",
+     "A premium is paid to reduce potential loss; upside potential is kept"
+    ],
+    [
+     "Diversification",
+     "Investing in a set of investments to reduce exposure to risk"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "There are three ways to transfer a risk. Hedging reduces exposure to risk, in exchange for giving up upside potential. Insurance involves paying a premium to reduce potential loss, and unlike hedging, upside potential is kept.",
+    "And diversification is investing in a set of investments to reduce exposure to risk."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A server failure risk has probability 0.3 and severity 8. What is the risk according to the class formula?",
+   "pregunta_voz": "A server failure risk has probability zero point three and severity eight. What is the risk according to the class formula?",
+   "opciones": [
+    "8.3",
+    "2.4",
+    "0.38",
+    "24"
+   ],
+   "opciones_voz": "a: eight point three. b: two point four. c: zero point thirty-eight. d: twenty-four.",
+   "correcta": "b",
+   "explicacion": "Risk = probability × severity = 0.3 × 8 = 2.4.",
+   "explicacion_voz": "Risk is probability times severity: zero point three times eight, two point four."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A company pays a premium for insurance that covers losses if its site goes down, and keeps its upside potential. What form of transfer is it?",
+   "opciones": [
+    "Hedging",
+    "Diversification",
+    "Acceptance",
+    "Insurance"
+   ],
+   "correcta": "d",
+   "explicacion": "Paying a premium to reduce the loss and preserve the gain: insurance.",
+   "explicacion_voz": "Paying a premium to reduce potential loss, without giving up the gain, is insurance. Hedging does give up upside potential."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The team will make daily backups so that, if the server fails, data loss is minimal. What response strategy is it?",
+   "opciones": [
+    "Mitigate the impact",
+    "Eliminate the probability",
+    "Accept the risk",
+    "Transfer the risk"
+   ],
+   "correcta": "a",
+   "explicacion": "The backup does not prevent the failure, but reduces its impact: mitigate.",
+   "explicacion_voz": "The backup does not prevent the server from failing, but reduces the damage if it does. That is mitigating the impact."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company develops a hospital appointment system in 6 months. The lead may resign, the test server is shared and sometimes fails, and the hospital may change the scope. ==Build a matrix with 3 risks (probability, severity, strategy) and a contingency plan.==",
+   "narracion_enunciado": "Applied case. A company develops a hospital appointment system in six months. The lead may resign, the test server is shared and sometimes fails, and the hospital may change the scope. Build a matrix with three risks, with their probability, severity and strategy, and a contingency plan.",
+   "solucion": [
+    "**Lead resignation:** 0.3 × 8 = **2.4** → **mitigate** (document and prepare a stand-in)",
+    "**Shared server failure:** 0.5 × 5 = **2.5** → **avoid** (own server) or **transfer** (cloud provider)",
+    "**Scope change:** 0.6 × 7 = **4.2** → **mitigate** with change control and agile deliveries",
+    "Priority: first the **scope change (4.2)**, then the server and the lead",
+    "**Contingency** for the scope change: reserve of time and budget and renegotiate the scope"
+   ],
+   "narracion_solucion": "Proposal. First, the risks are identified and recorded. The lead's resignation has probability zero point three and severity eight, so the risk is two point four, and it is mitigated by documenting and preparing a stand-in. The shared server failure is zero point five times five, two point five, and it is avoided with a dedicated server, or transferred with a cloud provider. The scope change is zero point six times seven, four point two, and it is mitigated with change control and agile deliveries. That is the highest-priority risk. And its contingency plan is to have a reserve of time and budget, and renegotiate the scope."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Risk = probability × severity** · hazard, risk register and reliability",
+    "Categories: **known, predictable, unpredictable** · aspects: operational, financial, security, reputation",
+    "Identify: **history, brainstorming/experts, analysis by phase** → risk matrix",
+    "Strategies: **accept, transfer, avoid, mitigate** + contingency plan",
+    "Transfer: **hedging**, **insurance** (premium), **diversification**"
+   ],
+   "narracion": [
+    "To take the exam: risk is probability times severity. Risks can be known, predictable or unpredictable. They are identified with history, brainstorming and expert judgment, and analysis by phase, and listed in a matrix. The strategies are accept, transfer, avoid and mitigate, with a contingency plan. And risk is transferred with hedging, insurance or diversification. Good luck in your private exam!"
+   ]
+  }
+ ]
+}

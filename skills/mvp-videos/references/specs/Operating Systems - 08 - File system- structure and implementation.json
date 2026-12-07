@@ -1,0 +1,193 @@
+{
+ "curso": "Operating Systems",
+ "tema": "File system: structure and implementation",
+ "aviso": "Based on course syllabus, SOSM project and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 8",
+   "titulo": "File system: structure and implementation",
+   "subtitulo": "Files, directories, allocation methods and inodes",
+   "narracion": [
+    "In this video we see the file system: what a file is and its attributes, the directory structure, the contiguous, linked and indexed allocation methods, inodes, and the virtual file system of the S O S M project."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Files and directories",
+   "a": {
+    "tag": "Archive",
+    "color": "verde",
+    "items": [
+     "Logical **storage** unit with **name**",
+     "Attributes: **name, type, size, permissions, dates, location**",
+     "Operations: **create, open, read, write, close, delete**",
+     "The OS saves the metadata in the **FCB / inode**"
+    ]
+   },
+   "b": {
+    "tag": "Directory",
+    "color": "rojo",
+    "items": [
+     "Organize files: **one level, two levels or tree**",
+     "The **tree** is the most used (`/home/user/...`)",
+     "**Links** (links) allow you to share files",
+     "It is protected with **permissions**: read, write, execute"
+    ]
+   },
+   "narracion": [
+    "A file is a named logical unit of storage. It has attributes such as name, type, size, permissions, dates and location. Its operations are create, open, read, write, close and delete. The system saves the metadata in the F C B, or inode.",
+    "A directory organizes files: it can be one level, two levels or in a tree, which is the most used. Links allow file sharing, and are protected with read, write and execute permissions."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Space allocation methods",
+   "columnas": [
+    "method",
+    "How it works",
+    "Ventaja / desventaja"
+   ],
+   "filas": [
+    [
+     "**Contigua**",
+     "Consecutive blocks on disk",
+     "Quick access; external fragmentation"
+    ],
+    [
+     "**Enlazada**",
+     "Each block points to the next",
+     "No external fragmentation; slow shortcut"
+    ],
+    [
+     "**Indexada**",
+     "An index block contains the pointers",
+     "direct access; index block cost"
+    ]
+   ],
+   "nota": "FAT tables: the linked list is stored in an in-memory table · Unix uses inodes (multilevel indexed)",
+   "narracion": [
+    "Assignment methods. Contiguous: consecutive blocks on disk; Access is fast, but there is external fragmentation. Linked: each block points to the next; there is no external fragmentation, but direct access is slow. And indexed: an index block contains the pointers; allows direct access, with the cost of the index block. The F A T table stores the linked list in an in-memory table, and Unix uses inodes, which are multilevel indexing."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Inode: maximum file size",
+   "formulas": [
+    {
+     "nombre": "Pointers per block",
+     "expr": "pointers = block size / pointer size",
+     "nota": "4096 / 4 = 1024 punteros"
+    },
+    {
+     "nombre": "inode capacity",
+     "expr": "(12 + 1024 + 1024²) × 4096 B",
+     "nota": "12 direct · 1 simple indirect · 1 double indirect"
+    },
+    {
+     "nombre": "Result",
+     "expr": "≈ 4.3 × 10⁹ B ≈ 4 GB",
+     "nota": "12 direct ones alone = 48 KB"
+    }
+   ],
+   "narracion": [
+    "With 4 KB blocks and 4-byte pointers, each indirect block stores one thousand twenty-four pointers. An inode with twelve direct pointers, one single indirect pointer, and one double indirect pointer addresses twelve plus one thousand twenty-four plus one thousand twenty-four squared blocks, times four thousand ninety-six bytes: about four billion three hundred million bytes, approximately four gigabytes. The twelve direct pointers alone cover forty-eight kilobytes."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Virtual File System Operations (SOSM)",
+   "a": {
+    "tag": "SimpleFileSystem class",
+    "color": "verde",
+    "items": [
+     "`createFile`: Create a file and its directory entry",
+     "`writeFile`: write data and allocate blocks",
+     "`readFile`: read file data",
+     "`deleteFile`: deletes the file and frees its blocks"
+    ]
+   },
+   "b": {
+    "tag": "Key ideas",
+    "color": "rojo",
+    "items": [
+     "Emulates **open, close, read and write**",
+     "Maintains a **file table** and free blocks",
+     "A **10 KB** file with 4 KB blocks uses **3 blocks**",
+     "Internal waste: **2 KB** in last block"
+    ]
+   },
+   "narracion": [
+    "The project's virtual file system has the SimpleFileSystem class, with the createFile operations, which creates a file and its directory entry; writeFile, which writes data and allocates blocks; readFile, which reads the data; and deleteFile, which deletes the file and frees its blocks.",
+    "It emulates opening, closing, reading and writing, and maintains a table of files and free blocks. A ten kilobyte file with four kilobyte blocks uses three blocks, and wastes two kilobytes on the last one: internal fragmentation."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The assignment method in which each block points to the next is:",
+   "opciones": [
+    "Adjacent",
+    "Indexed",
+    "Linked",
+    "Direct"
+   ],
+   "correcta": "c",
+   "explicacion": "Bound allocation avoids external fragmentation.",
+   "explicacion_voz": "Bound allocation avoids external fragmentation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An inode mainly stores:",
+   "opciones": [
+    "The user's password",
+    "The file's metadata and pointers to its blocks",
+    "Just the file name",
+    "The program code"
+   ],
+   "correcta": "b",
+   "explicacion": "It is the equivalent of FCB on Unix.",
+   "explicacion_voz": "It is the equivalent of FCB on Unix."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which method suffers from external fragmentation?",
+   "opciones": [
+    "Indexed",
+    "Linked",
+    "with inodes",
+    "Adjacent"
+   ],
+   "correcta": "d",
+   "explicacion": "It needs consecutive blocks and leaves gaps.",
+   "explicacion_voz": "It needs consecutive blocks and leaves gaps."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A system uses 4 KB blocks and 4-byte pointers; the inode has 12 direct pointers, 1 single indirect and 1 double indirect. (a) How many pointers can fit in a block? (b) How much do the direct 12 cover? (c) How many blocks does a 10 KB file take up and how much does it waste? (d) What is the approximate maximum file size?",
+   "narracion_enunciado": "One system uses four-kilobyte blocks and four-byte pointers; The inode has twelve direct pointers, one single indirect pointer, and one double indirect pointer. How many pointers can fit in a block. How much do the direct twelve cover. How many blocks does a ten kilobyte file take up and how much does it waste? And what is the approximate maximum file size.",
+   "solucion": [
+    "Pointers per block: 4096 / 4 = **1024**",
+    "12 direct: 12 × 4 KB = **48 KB**",
+    "10 KB file: ⌈10 / 4⌉ = **3 blocks** → 12 KB allocated, **2 KB** internal fragmentation",
+    "Maximum: (12 + 1024 + 1024²) × 4 KB ≈ 4.3 × 10⁹ B ≈ **4 GB**",
+    "A 50 KB file (13 blocks) already needs the **simple indirect**"
+   ],
+   "narracion_solucion": [
+    "In a block four thousand ninety-six fit four: one thousand twenty-four pointers. The twelve direct ones cover forty-eight kilobytes. A ten kilobyte file occupies three blocks: twelve kilobytes allocated, with two kilobytes of internal fragmentation. The maximum is twelve plus one thousand twenty-four plus one thousand twenty-four squared, times four kilobytes: about four gigabytes. And a file of fifty kilobytes, which is thirteen blocks, already needs the simple indirect."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**File**: name + attributes + operations; metadata in **inode/FCB**",
+    "**Directories** in tree, with permissions and links",
+    "**Contiguous** (fast, external frag.) · **linked** · **indexed**",
+    "**Inode**: 12 direct + simple + double indirect",
+    "Pointers per block = **block size / pointer size**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: a file has a name, attributes, and operations, and its metadata lives in the inode or F C B. Directories are organized in a tree, with permissions and links. The allocation can be contiguous, fast but with external fragmentation, linked or indexed. The inode has twelve direct pointers, one single indirect pointer, and one double indirect pointer. And pointers per block are the block size divided by the pointer size."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Decibels, impedance mismatch and maximum power transfer",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 8",
+   "titulo": "Decibels, impedance mismatch and maximum power transfer",
+   "subtitulo": "Gain in dB, impedance matching and adapter networks",
+   "narracion": [
+    "In this video we see the transmission units: neperium and decibel, the decibel as an absolute measurement, the maximum power transfer theorem and impedance adaptation with simple networks."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Neperium and decibel",
+   "formulas": [
+    {
+     "nombre": "Decibel (power)",
+     "expr": "G(dB) = 10 · log₁₀(P₂ / P₁)",
+     "nota": "each ×10 in power = +10 dB"
+    },
+    {
+     "nombre": "Decibel (voltage or current)",
+     "expr": "G(dB) = 20 · log₁₀(V₂ / V₁)",
+     "nota": "with the same impedance: each ×10 in voltage = +20 dB"
+    },
+    {
+     "nombre": "Neperium and equivalents",
+     "expr": "1 Np = 8.686 dB · 1 dB = 0.115 Np",
+     "nota": "loss = negative profit"
+    }
+   ],
+   "narracion": [
+    "The decibel measures the gain in power as ten times the logarithm of P two over P one, and in voltage or current as twenty times the logarithm of V two over V one, with the same impedance. Each multiplication by ten in power is ten decibels, and by ten in voltage, twenty. One neperium is equivalent to eight point six hundred eighty-six decibels. And a loss is a negative gain."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Memory values",
+   "columnas": [
+    "Relationship",
+    "In power",
+    "in voltage"
+   ],
+   "filas": [
+    [
+     "**×2**",
+     "+3 dB",
+     "+6 dB"
+    ],
+    [
+     "**×10**",
+     "+10 dB",
+     "+20 dB"
+    ],
+    [
+     "**×100**",
+     "+20 dB",
+     "+40 dB"
+    ],
+    [
+     "**×½**",
+     "−3 dB",
+     "−6 dB"
+    ]
+   ],
+   "nota": "Absolute measurements: dBm = 10 log₁₀(P / 1 mW) → 1 mW = 0 dBm · 1 W = 30 dBm · dBW referred to 1 W",
+   "narracion": [
+    "Values to memorize. Doubling the power gives you plus three decibels, and doubling the voltage gives you plus six. Multiply by ten, plus ten and plus twenty. For a hundred, plus twenty and plus forty. And hold, minus three and minus six. As an absolute measure, dBm is ten times the logarithm of P divided by one milliwatt: one milliwatt is zero dBm and one watt is thirty dBm."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Maximum power transfer theorem",
+   "a": {
+    "tag": "Statement",
+    "color": "verde",
+    "items": [
+     "The source (**V_th, R_th**) delivers **maximum power** to the load when **R_L = R_th**",
+     "In CA: **Z_L = conjugate of Z_th** (conjugate)",
+     "Maximum power: **P_max = V_th² / (4·R_th)**",
+     "With **R_L = R_th** the performance is only **50%**"
+    ]
+   },
+   "b": {
+    "tag": "Example: V_th = 12 V and R_th = 4 Ω",
+    "color": "rojo",
+    "items": [
+     "R_L = 2 Ω → P = **8 W** (performance 33 %)",
+     "**R_L = 4 Ω → P = 9 W** (maximum, 50%)",
+     "R_L = 8 Ω → P = **8 W** (efficiency 67%)",
+     "R_L = 16 Ω → P = **5.76 W** (80% performance)"
+    ]
+   },
+   "narracion": [
+    "The theorem says that the source, with its voltage and Thévenin resistance, delivers the maximum power to the load when the load resistance is equal to the Thévenin resistance. In alternating current, the load impedance must be the conjugate of the Thévenin impedance. The maximum power is V squared by four R, and with the load equal to the source the efficiency is only fifty percent.",
+    "For example, with twelve volts and four ohms: with a two-ohm load, the power is eight watts; with four ohms, nine watts, the maximum, with fifty percent efficiency; with eight ohms, eight watts; and with sixteen ohms, five point seventy-six watts, with an efficiency of eighty percent."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Impedance matching",
+   "a": {
+    "tag": "Why adapt",
+    "color": "verde",
+    "items": [
+     "**Maximum power** towards the load (antennas, lines, amplifiers)",
+     "Avoid **reflections** in transmission lines",
+     "**Simple adapter networks**: L section (one inductor and one capacitor)",
+     "Adaptation can be **selective**: only at one frequency"
+    ]
+   },
+   "b": {
+    "tag": "L section: 50 Ω to 200 Ω",
+    "color": "rojo",
+    "items": [
+     "Q = √(R_high / R_low − 1) = √(200/50 − 1) = **1.73**",
+     "Element in **series** with low R: X = Q · 50 = **86.6 Ω**",
+     "Element in **parallel** with high R: X = 200 / Q = **115.5 Ω**",
+     "One is **inductive** and the other **capacitive** (resonates at the desired frequency)"
+    ]
+   },
+   "narracion": [
+    "Matching impedances delivers maximum power to the load, such as in antennas, lines and amplifiers, and avoids reflections in transmission lines. Simple adapter networks are used, such as the L section, with an inductor and a capacitor, and the adaptation can be selective, only at one frequency.",
+    "For example, to adapt from fifty to two hundred ohms: Q is the root of two hundred divided by fifty minus one, one point seventy-three. The series element with the low resistance has reactance of Q times fifty: eighty-six point six ohms. The element in parallel with the high resistance, two hundred between Q: one hundred fifteen point five. One is inductive and the other capacitive."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A 100x power gain is equivalent to:",
+   "opciones": [
+    "10dB",
+    "20dB",
+    "40 dB",
+    "100dB"
+   ],
+   "correcta": "b",
+   "explicacion": "10·log₁₀(100) = 20 dB.",
+   "explicacion_voz": "10·log₁₀(100) = 20 dB."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "For maximum DC power transfer, the load resistance must be:",
+   "opciones": [
+    "Much smaller than R_th",
+    "Much larger than R_th",
+    "Equal to R_th",
+    "Zero"
+   ],
+   "correcta": "c",
+   "explicacion": "R_L = R_th; the yield is 50%.",
+   "explicacion_voz": "R_L = R_th; the yield is 50%."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "1 mW referred to 1 mW is equivalent to:",
+   "opciones": [
+    "0 dBm",
+    "1 dBm",
+    "3 dBm",
+    "30 dBm"
+   ],
+   "correcta": "a",
+   "explicacion": "dBm = 10 log₁₀(P / 1 mW) = 0.",
+   "explicacion_voz": "dBm = 10 log₁₀(P / 1 mW) = 0."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "(a) An amplifier steps up the signal from 0.5 V to 5 V over the same impedance: how many dB of gain? (b) At 1 mW signal outputs at 1 W: output gain and power in dBm? (c) A 12 V source with R_th = 4 Ω: which R_L gives the maximum power and how much is it worth? (d) What is the performance in that case?",
+   "narracion_enunciado": "An amplifier steps up the signal from zero point five volts to five volts over the same impedance: how many decibels of gain. A one milliwatt signal outputs one watt: gain and output power in dBm. A twelve volt source with Thévenin's R of four ohms: which load gives the maximum power and how much it is worth. And what performance does it have in that case.",
+   "solucion": [
+    "Voltage: 20 log₁₀(5 / 0.5) = 20 log₁₀(10) = **20 dB**",
+    "Power: 10 log₁₀(1 W / 1 mW) = 10 log₁₀(1000) = **30 dB** · output = **30 dBm**",
+    "Maximum power with **R_L = R_th = 4 Ω**: P_max = 12² / (4 × 4) = **9 W**",
+    "Yield = R_L / (R_L + R_th) = 4 / 8 = **50%**",
+    "For more performance, a higher R_L is used, although **delivered power is lost**"
+   ],
+   "narracion_solucion": [
+    "In voltage, twenty times the logarithm of five above zero point five: twenty decibels. In power, ten times the logarithm of a watt divided by one milliwatt: thirty decibels, and the output is thirty dBm. The maximum power is given with R load equal to four ohms, and is equal to twelve squared by four times four: nine watts. The return is four in eight: fifty percent. For more performance, a higher load is used, although the delivered power is lost."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**dB power = 10·log₁₀(P₂/P₁)** · **dB voltage = 20·log₁₀(V₂/V₁)**",
+    "**+3 dB** = ×2 power · **+10 dB** = ×10 · **1 Np = 8.686 dB**",
+    "**dBm** referred to 1 mW (1 mW = 0 dBm; 1 W = 30 dBm)",
+    "**Maximum transfer**: R_L = R_th (CA: Z_L = conjugate of Z_th) **performance 50%**",
+    "**Adapter networks**: section L; Q = √(R_high/R_low − 1)"
+   ],
+   "narracion": [
+    "To take to the exam: the decibel in power is ten times the logarithm of the quotient, and in voltage, twenty. Plus three decibels is twice the power, plus ten is ten times, and one neperium is eight point six hundred and eighty-six decibels. dBm refers to one milliwatt. Maximum transfer requires a load equal to the Thévenin resistance, with a fifty percent efficiency. And adapter networks, like the L section, use Q equal to the root of the high resistance over the low resistance minus one."
+   ]
+  }
+ ]
+}

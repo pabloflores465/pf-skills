@@ -1,0 +1,187 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "TGS application areas, synergy, conglomerate and recursion",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 2",
+   "titulo": "Areas of application, ==synergy== and recursion",
+   "subtitulo": "Cybernetics · information · games · decision · synergy · conglomerate · recursion",
+   "narracion": [
+    "Review of general systems theory. Topic two: areas of application of T G S, synergy, conglomerate and recursion. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "TGS application areas (1 of 2)",
+   "columnas": [
+    "Area",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Cybernetics",
+     "Norbert Wiener: science of **communication and control** in the animal and the machine; **feedback** and homeostasis"
+    ],
+    [
+     "information theory",
+     "Information as a measurable quantity; formula equal to that of **entropy** with changed sign"
+    ],
+    [
+     "game theory",
+     "Morgenstern and von Neumann: **competition** between rational systems that maximize profits and minimize losses"
+    ],
+    [
+     "Decision theory",
+     "Rational selection of alternatives; **statistics and probabilities** to optimize the result"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Cybernetics, by Norbert Wiener, is the science of communication and control in the animal and the machine; It is based on feedback and homeostasis. Information theory treats information as a measurable quantity, with a formula equal to that of entropy, with the sign changed.",
+    "Game theory, by Morgenstern and von Neumann, analyzes the competition between rational systems that maximize profits and minimize losses. Decision theory analyzes the rational selection of alternatives with statistics and probabilities."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "TGS application areas (2 of 2)",
+   "columnas": [
+    "Area",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Factor analysis",
+     "Isolate the factors of **multivariable** problems with mathematical analysis; reduce to a few independent dimensions"
+    ],
+    [
+     "Systems engineering",
+     "Planning, design, evaluation and construction of **man-machine** systems"
+    ],
+    [
+     "operations research",
+     "scientific control of systems; **mathematical models, statistics and algorithms** to **optimize** decisions"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Factor analysis isolates, with mathematical analysis, the factors of multivariate problems and reduces them to a few independent dimensions. Systems engineering deals with the planning, design, evaluation and construction of human-machine systems. And operations research is the scientific control of systems, with mathematical models, statistics and algorithms to optimize decisions."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Synergy and conglomerate",
+   "a": {
+    "tag": "Synergy",
+    "color": "verde",
+    "items": [
+     "The **sum of the parts is different from the whole**",
+     "Examining isolated parts does not explain or predict the behavior of the whole (Fuller)",
+     "Arises from **interactions** between the parties",
+     "Aristotelian postulate: the whole is not equal to the sum of its parts"
+    ]
+   },
+   "b": {
+    "tag": "Conglomerate",
+    "items": [
+     "Wholeness **without synergy**: the sum of the parts **is equal** to the whole",
+     "The difference with a system: **there are or are not relationships** between the parts",
+     "The **company** is a whole with synergy (Drucker)"
+    ]
+   },
+   "narracion": [
+    "There is synergy when the sum of the parts is different from the whole: examining the isolated parts does not explain or predict the behavior of the whole. It arises from the interactions between the parts, and responds to the Aristotelian postulate that the whole is not equal to the sum of its parts.",
+    "A conglomerate is a whole without synergy, where the sum of the parts is equal to the whole. The difference with a system is in the existence of relationships between the parts. According to Drucker, the company is a whole with synergy."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Recursion",
+   "nodos": [
+    {
+     "titulo": "System",
+     "texto": "object with synergy"
+    },
+    {
+     "titulo": "Subsystems",
+     "texto": "parts that in turn are systems"
+    },
+    {
+     "titulo": "Sub-subsystems",
+     "texto": "and so on"
+    }
+   ],
+   "pie": "Each object, regardless of its size, is a **totality** with its own properties. **Synergy** is inherent to the system; **recursion** is the **hierarchization** of systems.",
+   "narracion": [
+    "Recursion is that a synergistic object, a system, is composed of parts that are themselves systems. Each object, regardless of its size, is a whole with its own properties.",
+    "The idea of synergy is inherent to the concept of a system, and recursivity represents the hierarchization of all existing systems."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Wiener defined cybernetics as the science of:",
+   "opciones": [
+    "Competition between rational systems",
+    "Communication and control in the animal and in the machine",
+    "The isolation of multivariable factors",
+    "The design of man-machine systems"
+   ],
+   "correcta": "b",
+   "explicacion": "Wiener: cybernetics = communication and control in the animal and in the machine.",
+   "explicacion_voz": "Wiener defined cybernetics as the science of communication and control in the animal and in the machine."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A set of parts without interactions, where the sum of the parts is equal to the whole, is:",
+   "opciones": [
+    "A synergistic system",
+    "to conglomerate",
+    "A cybernetic system",
+    "to subsystem"
+   ],
+   "correcta": "b",
+   "explicacion": "A conglomerate lacks synergy: the sum of the parts equals the whole.",
+   "explicacion_voz": "A conglomerate lacks synergy: the sum of the parts equals the whole."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "That a system is made up of parts that in turn are systems is:",
+   "opciones": [
+    "Entropy",
+    "Recursion",
+    "Equifinality",
+    "Teleology"
+   ],
+   "correcta": "b",
+   "explicacion": "Recursion: systems within larger systems.",
+   "explicacion_voz": "Recursion: systems within larger systems."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A logistics company wants to: (1) decide between three routes according to delay probabilities, (2) optimize the allocation of trucks with mathematical models, (3) understand why a team of 10 people performs more than the sum of their individual performances, (4) see their company as departments that are in turn systems. ==Relate each point to an area or concept.==",
+   "narracion_enunciado": "Applied case. A logistics company wants to: one, decide between three routes based on delay probabilities. Two, optimize the allocation of trucks with mathematical models. Three, understand why a team of ten people performs more than the sum of their individual performances. Four, see your company as departments that are in turn systems. Relate each point to an area or concept.",
+   "solucion": [
+    "(1) **Decision theory** (statistics and probabilities)",
+    "(2) **Operations Research** (mathematical models to optimize)",
+    "(3) **Synergy**: the whole is different than the sum of the parts",
+    "(4) **Recursion**: systems within systems",
+    "Without interactions it would be a **conglomerate**"
+   ],
+   "narracion_solucion": "Proposal. One: decision theory, with statistics and probabilities. Two: operations research, with mathematical models to optimize. Three: synergy, because the whole is different than the sum of the parts. Four: recursion, systems within systems. And if there were no interactions, it would be a conglomerate."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Areas:** cybernetics, information, games, decision, factor analysis, systems engineering, operations research",
+    "**Synergy:** the whole is different than the sum of the parts",
+    "**Conglomerate:** without synergy, sum equal to the whole",
+    "**Recursion:** systems within systems",
+    "The **company** is a whole with synergy"
+   ],
+   "narracion": [
+    "To take the exam. Areas: cybernetics, information, games, decision, factor analysis, systems engineering and operations research. Synergy: the whole is different than the sum of the parts. Conglomerate: Without synergy, the sum equals the whole. Recursion: systems within systems. And the company is a whole with synergy."
+   ]
+  }
+ ]
+}

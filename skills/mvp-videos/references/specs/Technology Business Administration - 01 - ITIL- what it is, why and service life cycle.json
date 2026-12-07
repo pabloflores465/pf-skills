@@ -1,0 +1,231 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "ITIL: what it is, why and service life cycle",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 1",
+   "titulo": "ITIL: what it is, why and service life cycle",
+   "subtitulo": "Best practices for managing IT services",
+   "narracion": [
+    "In this video we see what ITIL is and why it is used, the difference between ITSM and ITIL, the five phases of the service life cycle, the focus processes, and the development and DevOps context."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "ITSM vs ITIL",
+   "a": {
+    "tag": "ITSM",
+    "color": "verde",
+    "items": [
+     "**Discipline** to deliver IT as a service to the business",
+     "Improve **customer service** without losing company objectives",
+     "Tools: **help desk**, tickets, reports"
+    ]
+   },
+   "b": {
+    "tag": "ITIL",
+    "color": "rojo",
+    "items": [
+     "**Commonly used set of best practices**",
+     "You describe **how to implement** ITSM",
+     "Provides **governance, templates, processes, metrics and standards**"
+    ]
+   },
+   "narracion": [
+    "ITSM is the discipline of delivering information technology as a service to the business. Improve customer service without losing company objectives, with tools such as the help desk, tickets and reports.",
+    "ITIL is a set of commonly used best practices that describes how to implement ITSM. It provides governance, templates, processes, metrics and standards, and generates order and rules for the entire organization."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Why ITIL?",
+   "columnas": [
+    "reason",
+    "What does it contribute?"
+   ],
+   "filas": [
+    [
+     "Strategic and government",
+     "Align IT with the business and set rules"
+    ],
+    [
+     "Continuous improvement",
+     "Review and optimize services and processes"
+    ],
+    [
+     "TCO and ROI",
+     "Total cost of ownership and return on investment"
+    ],
+    [
+     "Outsourcing / insourcing",
+     "Decide what is contracted and what is done internally"
+    ],
+    [
+     "Change management",
+     "Manage constant change in an orderly manner"
+    ]
+   ],
+   "nota": "TCO = Total Cost of Ownership · ROI = Return on Investment",
+   "narracion": [
+    "Why ITIL? It is strategic and governs: it aligns technology with the business and sets rules. Provides continuous improvement, to review and optimize services and processes. It allows you to measure the T C O, the total cost of ownership, and the R O I, the return on investment. Helps decide between outsourcing and insourcing. And manage constant change in an orderly manner."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "ITIL Service Lifecycle",
+   "nodos": [
+    {
+     "titulo": "Strategy",
+     "texto": "What services and why"
+    },
+    {
+     "titulo": "Design",
+     "texto": "How to design them"
+    },
+    {
+     "titulo": "Transition",
+     "texto": "Test and release"
+    },
+    {
+     "titulo": "operation",
+     "texto": "Operate and monitor"
+    },
+    {
+     "titulo": "CSI",
+     "texto": "Continuous improvement"
+    }
+   ],
+   "pie": "CSI highlights the voice of the customer: their behavior is known to improve service",
+   "narracion": [
+    "The service life cycle has five phases. Strategy, the strategy: what services and why. Design, the design: how they are designed. Transition: test and release, verifying problems that appear when implementing improvements. Operation, the operation: operate and monitor. And continuous service improvement, or C S I, which highlights the voice of the customer: their behavior is known to improve the service."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Focus processes",
+   "columnas": [
+    "process",
+    "What is it for?"
+   ],
+   "filas": [
+    [
+     "Service catalog management",
+     "Maintain information on current services"
+    ],
+    [
+     "Change management",
+     "Control changes to the service"
+    ],
+    [
+     "Asset and configuration management",
+     "Know assets and configurations"
+    ],
+    [
+     "Release and deployment management",
+     "Release and deploy versions"
+    ],
+    [
+     "Incident, event and continuity",
+     "Address failures, events and keep the service operating"
+    ]
+   ],
+   "nota": "Also: generation of service strategy",
+   "narracion": [
+    "The focus processes. Service catalog management: maintains information on current services. Change management: Control changes to the service. Asset and configuration management: Understand your assets and their configurations. Release and deployment management: release and deploy versions. And incident, event and continuity management: addresses failures and events, and keeps the service operating even if failures occur."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Context: development and DevOps",
+   "a": {
+    "tag": "software development",
+    "color": "verde",
+    "items": [
+     "Projects with **SDLC**",
+     "Focus on **Scrum** and **agile** methods",
+     "**Testing** to validate before releasing"
+    ]
+   },
+   "b": {
+    "tag": "DevOps",
+    "color": "rojo",
+    "items": [
+     "**Culture, practices and tools**",
+     "Deliver applications and services at **high speed**",
+     "Evolve products **faster** than the traditional model"
+    ]
+   },
+   "narracion": [
+    "In the context of software development, projects follow the development life cycle, with a focus on Scrum and agile methods, and testing to validate before releasing.",
+    "DevOps is the combination of cultural philosophies, practices and tools that increases an organization's ability to deliver applications and services at high speed, evolving products faster than with traditional processes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "ITIL is:",
+   "opciones": [
+    "Best practices for implementing ITSM",
+    "A programming language",
+    "an operating system",
+    "A type of contract"
+   ],
+   "correcta": "a",
+   "explicacion": "ITIL describes how to implement ITSM with best practices.",
+   "explicacion_voz": "ITIL describes how to implement ITSM with best practices."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the correct sequence of the service life cycle?",
+   "opciones": [
+    "Operation, Strategy, Design, Transition, CSI",
+    "CSI, Design, Strategy, Operation, Transition",
+    "Strategy, Design, Transition, Operation, CSI",
+    "Design, Strategy, Operation, CSI, Transition"
+   ],
+   "correcta": "c",
+   "explicacion": "Strategy, Design, Transition, Operation and Continuous Service Improvement.",
+   "explicacion_voz": "Strategy, Design, Transition, Operation and Continuous Service Improvement."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to the notes, which stage does the voice of the customer highlight to improve the service?",
+   "opciones": [
+    "Transition",
+    "operation",
+    "Design",
+    "Continuous service improvement (CSI)"
+   ],
+   "correcta": "d",
+   "explicacion": "CSI highlights the voice of the customer to understand their behavior and improve.",
+   "explicacion_voz": "CSI highlights the voice of the customer to understand their behavior and improve."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An IT company wants to organize its services with ITIL. Indicate which phase of the life cycle each activity falls into: (a) decide what services to offer and to whom; (b) test and validate a change before releasing it; (c) monitor the service and address incidents; (d) use customer surveys to improve service.",
+   "narracion_enunciado": "An IT company wants to organize its services with ITIL. Indicates which phase of the life cycle each activity falls into. Decide what services to offer and to whom. Test and validate a change before releasing it. Monitor service and address incidents. And use customer surveys to improve service.",
+   "solucion": [
+    "(a) Decide what services and to whom → **Service Strategy**",
+    "(b) Test and validate the change before releasing → **Service Transition**",
+    "(c) Monitor and address incidents → **Service Operation**",
+    "(d) Customer surveys for improvement → **CSI** (continuous improvement)"
+   ],
+   "narracion_solucion": [
+    "Decide what services to offer and to whom it is Service Strategy. Testing and validating the change before releasing it is Service Transition. Monitoring the service and addressing incidents is Service Operation. And using customer surveys to improve service is continuous improvement, C S I. Service Design defines how those services are built."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**ITSM** = discipline · **ITIL** = how to implement it",
+    "ITIL: **best practices, governance, processes, metrics**",
+    "Cycle: **Strategy → Design → Transition → Operation → CSI**",
+    "**TCO** and **ROI** justify the value of IT",
+    "**DevOps**: culture + practices + tools at high speed"
+   ],
+   "narracion": [
+    "Takeaway to the exam: ITSM is the discipline and ITIL is how to implement it. ITIL provides best practices, governance, processes and metrics. The cycle is strategy, design, transition, operation and continuous improvement. The T C O and R O I justify the value of the technology. And DevOps combines culture, practices and tools to deliver at high speed."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Key-value databases (Redis, DynamoDB) and exam question: transactions in MongoDB",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 11",
+   "titulo": "==Key-value== databases and transactions in MongoDB",
+   "subtitulo": "Redis, DynamoDB and the 20-point exam question · 3 questions and a case",
+   "narracion": [
+    "Database systems two review. Last topic: key-value databases, with Redis and Dynamo D B, and the exam question on how to achieve transactions in Mongo D B. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Key-value: the persistent dictionary",
+   "items": [
+    "It is a **dictionary** (hash map): unique key → value",
+    "The value is **opaque**: any object, a BLOB",
+    "Operations: **GET**, **PUT**, **DELETE**; you only search by the key",
+    "No queries on the content of the value (in documents, yes)",
+    "Uses: **cache**, sessions, carts, shared files, configuration"
+   ],
+   "narracion": [
+    "A key-value database is a dictionary, or persistent hash map: each unique key points to a value. The value is opaque, it can be any object, and it fits object-oriented programming by serializing the object.",
+    "The operations are get, put and delete, and you only search for the key. There are no queries on the content of the value, unlike document databases. It is used for cache, sessions, shopping carts, shared files and configurations."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and disadvantages",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "Lower disk usage",
+     "Lightweight execution",
+     "Very fast response",
+     "Horizontal scaling: partition by the hash of the key"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "High memory usage if you want speed",
+     "No complex queries or relationships",
+     "Atomicity only at the level of **a single key**"
+    ]
+   },
+   "pie": "They are optimized for compression and disk reads/writes, more than for processing.",
+   "narracion": [
+    "Advantages: lower disk usage, lightweight execution, very fast response, and easy horizontal scaling, partitioning by the hash of the key.",
+    "Disadvantages: high memory usage if fast response is wanted, there are no complex queries or relationships, and atomicity is only at the level of a single key. They focus on optimizing compression and disk reads and writes, more than on processing."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Redis versus DynamoDB",
+   "columnas": [
+    "Aspect",
+    "Redis",
+    "DynamoDB"
+   ],
+   "filas": [
+    [
+     "Nature",
+     "Inmemory; optional persistence",
+     "Managed AWS service"
+    ],
+    [
+     "Values",
+     "Strings, lists, sets, hashes, sorted sets",
+     "Items up to 400 KB"
+    ],
+    [
+     "Key",
+     "One key per value",
+     "Partition key + optional sort key"
+    ],
+    [
+     "Extras",
+     "TTL, INCR, MULTI/EXEC",
+     "Consistent hashing, replication in 3 zones"
+    ],
+    [
+     "Consistency",
+     "Atomic per key",
+     "Possible, or strong optional"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "DynamoDB is born from the **Dynamo** paper (2007): Amazon's cart always available for writing.",
+   "narracion": [
+    "Redis works in memory, with optional R D B or A O F persistence. It offers structures such as strings, lists, sets, hashes and sorted sets, with T T L, and atomic operations such as incr and multi exec.",
+    "Dynamo D B is a managed Amazon service. The key is a partition key, and optionally a sort key. It uses consistent hashing, replication in three zones, and eventual consistency, or strong if requested. It is born from the Dynamo paper, designed so that the shopping cart always accepts writes.",
+    "Some products limit the value types, by maximum size, performance, and to offer atomic operations on the type."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Exam question (20 points)",
+   "items": [
+    "You are from the original **MongoDB** team (only atomicity per document)",
+    "You can modify the source code",
+    "Propose modules for **commit and rollback** of any set of operations",
+    "Apply what was seen in **relational** databases"
+   ],
+   "pie": "Idea: bring to Mongo what gives ACID in a relational database.",
+   "narracion": [
+    "Now the twenty-point exam question. You are part of the original Mongo D B team, which only has atomicity per document, and you can modify the source code. Propose a scheme and modules to guarantee transactional integrity with commit and rollback of any set of operations, applying what was seen in relational databases.",
+    "The idea: bring to Mongo the mechanisms that give A C I D in a relational database."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Solution: modules for ACID in Mongo",
+   "pasos": [
+    {
+     "titulo": "Transaction Manager",
+     "texto": "start, commit, abort; unique ID and transaction table"
+    },
+    {
+     "titulo": "Write-ahead log",
+     "texto": "before image (undo) and after image (redo); COMMIT with fsync"
+    },
+    {
+     "titulo": "Concurrency",
+     "texto": "locks per document (2PL) or MVCC with snapshots"
+    },
+    {
+     "titulo": "Consistency",
+     "texto": "validations before commit; if they fail, rollback"
+    },
+    {
+     "titulo": "Distribution",
+     "texto": "majority in replica set; 2PC between shards"
+    }
+   ],
+   "narracion": [
+    "First, a Transaction Manager with start transaction, commit and abort. Each transaction receives a unique identifier and is recorded in a transaction table. Without a transaction, atomicity per document continues.",
+    "Second, a write ahead log: before modifying, the before image is saved, for undo, and the after image, for redo. The commit is written and forced to disk with fsync, like Oracle's L G W R.",
+    "Third, concurrency: locks per document with two phase locking and deadlock detection, or better, M V C C with snapshots. Fourth, consistency: validations before commit, and if they fail, rollback. Fifth, distribution: in a replica set, majority of nodes; between shards, two-phase commit."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Two-phase commit (shards)",
+   "nodos": [
+    {
+     "titulo": "Coordinator",
+     "texto": "starts the transaction"
+    },
+    {
+     "titulo": "Phase 1: PREPARE",
+     "texto": "each shard writes to its log and locks"
+    },
+    {
+     "titulo": "Phase 2",
+     "texto": "COMMIT if everyone says OK; otherwise, ABORT"
+    }
+   ],
+   "pie": "ACID mapping: **A** = undo + abort · **C** = validations · **I** = locks or MVCC · **D** = redo with fsync + majority.",
+   "narracion": [
+    "Across shards, a coordinator runs two-phase commit. In phase one, prepare: each shard writes to its log, locks and responds ok or no. In phase two, commit if everyone said ok, and if not, abort on all. The coordinator's state also goes to a log to recover if it crashes.",
+    "The A C I D mapping: the A, with undo and abort; the C, with validations before commit; the I, with locks or M V C C; and the D, with redo forced to disk and majority replication. If there is a crash, with commit redo is done; without commit, undo."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A store needs to save sessions and carts with response in milliseconds, always searching by the session id. What does it choose?",
+   "opciones": [
+    "A columnar database",
+    "A key-value store like Redis",
+    "A hierarchical database",
+    "An OLAP cube"
+   ],
+   "correcta": "b",
+   "explicacion": "Access only by key and fast response: key-value, e.g. Redis (in memory, with TTL).",
+   "explicacion_voz": "Access only by key and fast response: key value, for example Redis, in memory and with T T L."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You need to find all users whose profile (value) contains city = \"Xela\". What limitation does a pure key-value database face?",
+   "pregunta_voz": "You need to find all users whose profile, the value, contains city equal to Xela. What limitation does a pure key value database face?",
+   "opciones": [
+    "It doesn't store more than one key",
+    "It requires a fixed schema",
+    "It cannot store text",
+    "The value is opaque: its content is not wanted, only the key"
+   ],
+   "opciones_voz": "a: it doesn't store more than one key. b: it requires a fixed schema. c: it cannot store text. d: the value is opaque, its content is not queried, only the key.",
+   "correcta": "d",
+   "explicacion": "In key-value the value is opaque; to query by fields a document database is used.",
+   "explicacion_voz": "In key value the value is opaque. To query by fields a document database is used."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the transaction design for Mongo, after a crash the log shows a transaction WITHOUT a COMMIT record. What does recovery do?",
+   "opciones": [
+    "Redo: applies it completely",
+    "It ignores the log",
+    "Undo: restores the before images",
+    "It commits automatically"
+   ],
+   "correcta": "c",
+   "explicacion": "With COMMIT, redo is done; without COMMIT, undo is done with the before images.",
+   "explicacion_voz": "With commit, redo is done; without commit, undo is done, with the before images."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Guatemalan fintech uses MongoDB with **shards**. A transfer must **subtract from one account and add to another** (on different shards) and, if something fails, **nothing must change**. ==What mechanisms does it require?==",
+   "narracion_enunciado": "Applied case. A Guatemalan fintech uses Mongo D B with shards. A transfer must subtract from one account and add to another, on different shards, and if something fails, nothing must change. What mechanisms do you require?",
+   "solucion": [
+    "**Multi-document transaction:** start, commit and abort with a unique ID",
+    "**Write-ahead log** with undo and redo; COMMIT with fsync",
+    "**Two-phase commit:** PREPARE on each shard and then COMMIT or ABORT",
+    "Isolation with **MVCC or locks**: nobody sees half of the transfer",
+    "Majority of nodes (**write concern majority**) for durability"
+   ],
+   "narracion_solucion": "Proposal. A multi-document transaction, with start, commit and abort, and a unique identifier. A write ahead log with undo and redo, and the commit forced to disk. Two-phase commit: prepare on each shard, and then commit if everyone said ok, or abort on all. Isolation with M V C C or locks, so that nobody sees half of the transfer. And confirmation by majority of nodes for durability. Otherwise, the alternative is to embed both accounts in a single document, but here they are on different shards."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Key-value: **dictionary**, opaque value; GET, PUT, DELETE by key",
+    "Fast and lightweight; but no queries by content and **atomic per key**",
+    "**Redis:** in memory, structures, TTL · **DynamoDB:** partition key, eventual",
+    "Transactions in Mongo: **TM + redo/undo log + locks or MVCC + 2PC**",
+    "Without COMMIT in the log: **undo**; with COMMIT: **redo**"
+   ],
+   "narracion": [
+    "For the exam: key value is a dictionary with an opaque value, with get, put and delete by key. It is fast and lightweight, but without queries by content, and atomic per key. Redis works in memory with structures and T T L, and Dynamo D B uses a partition key and eventual consistency. For transactions in Mongo: a transaction manager, a redo and undo log, locks or M V C C, and two-phase commit. Without commit in the log, undo; with commit, redo. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

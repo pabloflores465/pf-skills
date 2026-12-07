@@ -1,3 +1,5 @@
 .DS_Store
-# Manifiesto local opcional: skills que no se publican y donde se enlazan
+# Optional local manifest: skills that are not published and where they are linked
 targets.local.json
+__pycache__/
+*.pyc

@@ -1,0 +1,234 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "The software product and process: framework activities and prescriptive models",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 8",
+   "titulo": "The ==product== and the software process",
+   "subtitulo": "Software features · framework activities · flows · prescriptive models",
+   "narracion": [
+    "Review of general systems theory. Topic eight: the software product and process, with framework activities and prescriptive models. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "The product: the software",
+   "a": {
+    "tag": "double role",
+    "color": "verde",
+    "items": [
+     "**Product:** delivers computing power; transform information",
+     "**Vehicle:** base control (OS), communication (networks) and creation of other programs",
+     "Product = programs, documents and data (Pressman)"
+    ]
+   },
+   "b": {
+    "tag": "Characteristics",
+    "items": [
+     "**It is developed, not manufactured**",
+     "**Does not wear out**, but **deteriorates due to change**",
+     "It is built **custom**, although it is moving towards **reusable components**"
+    ]
+   },
+   "narracion": [
+    "Software has a dual role: it is a product, which delivers computing power and transforms information, and it is the vehicle to deliver it, such as an operating system, networks and tools.",
+    "It is developed, not manufactured. It does not wear out, but it deteriorates due to change: each modification can introduce errors. And although it is often custom built, it is moving towards reusable components."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Seven software application domains",
+   "columnas": [
+    "Domain",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Of systems",
+     "Provides services to other programs (OS, compilers, networks)"
+    ],
+    [
+     "Application",
+     "Solve a specific business need"
+    ],
+    [
+     "Engineering and science",
+     "Algorithms that **devour numbers**; simulation and CAD"
+    ],
+    [
+     "Inlaid",
+     "Within a product (oven, car control)"
+    ],
+    [
+     "product line",
+     "Specific capacity for many consumers (spreadsheets)"
+    ],
+    [
+     "web applications",
+     "Focused on networks; integrated with databases and business"
+    ],
+    [
+     "artificial intelligence",
+     "**non-numerical** algorithms (robotics, expert systems, neural networks)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The seven domains are: systems software, which services other programs; application, which solves a business need; of engineering and science, with algorithms that devour numbers; embedded, within a product; of product line, for many consumers; web applications; and artificial intelligence, with non-numerical algorithms."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The software process",
+   "items": [
+    "**Structure** of activities, actions and tasks to build **high quality** software",
+    "**Activity:** broad objective (communication) · **Action:** set of tasks with a product (architecture design) · **Task:** small, tangible objective (unit testing)",
+    "It's not a rigid prescription: it's an **adaptable** approach",
+    "Gives **stability, control and organization**"
+   ],
+   "narracion": [
+    "The software process is the structure of activities, actions and tasks to build high-quality software. An activity has a broad objective, such as communication; An action is a set of tasks that produces a better product, and a task has a small, tangible goal, like a unit test. It is not a rigid prescription, but an adaptable approach that provides stability, control and organization."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Five structural activities",
+   "nodos": [
+    {
+     "titulo": "Communication",
+     "texto": "understand objectives and gather requirements"
+    },
+    {
+     "titulo": "Planning",
+     "texto": "project plan: tasks, risks, resources, scheduling"
+    },
+    {
+     "titulo": "Modeling",
+     "texto": "models to understand requirements and design"
+    },
+    {
+     "titulo": "Construction",
+     "texto": "code and tests"
+    },
+    {
+     "titulo": "Deployment",
+     "texto": "delivery and feedback"
+    }
+   ],
+   "pie": "**Umbrella activities:** monitoring and control, risks, quality, technical reviews, measurement, configuration, reuse and work products.",
+   "narracion": [
+    "The five structural activities are: communication, to understand objectives and gather requirements; planning, which creates the project plan; modeling, to understand requirements and design; construction, which combines code and testing; and deployment, which delivers the software and collects feedback.",
+    "Umbrella activities apply throughout the entire project: monitoring and control, risk management, quality assurance, technical reviews, measurement, configuration management, reuse, and work products."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Process flows and prescriptive models",
+   "columnas": [
+    "concept",
+    "Features"
+   ],
+   "filas": [
+    [
+     "linear flow",
+     "The 5 activities in **sequence**"
+    ],
+    [
+     "Iterative flow",
+     "**Repeat** one or more activities before continuing"
+    ],
+    [
+     "Evolutionary flow",
+     "Activities in **circle**: each turn, a more complete version"
+    ],
+    [
+     "Parallel flow",
+     "**simultaneous** activities"
+    ],
+    [
+     "Cascade (classical cycle)",
+     "**Linear**; well-defined requirements; **V model** links quality with each stage; the customer sees the product at the end"
+    ],
+    [
+     "Incremental",
+     "Deliver **operational increases**; limited functionality first"
+    ],
+    [
+     "Evolutionary",
+     "For **changing** requirements: tight deadlines, competition"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The process flows are linear, with the five activities in sequence; iterative, which repeats activities; evolutionary, in a circle, with increasingly complete versions; and parallel, with simultaneous activities.",
+    "Prescriptive models prescribe activities, tasks, products and controls. The waterfall is linear and is useful when the requirements are well defined; Its V variant links quality with each stage; Its defect is that the customer sees the product until the end. The incremental delivers operational increases. And the evolutionary one is useful when the requirements change."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a characteristic of software versus hardware?",
+   "opciones": [
+    "It wears out over time",
+    "It is manufactured in series",
+    "It does not wear out, but it deteriorates due to changes",
+    "Does not require people"
+   ],
+   "correcta": "c",
+   "explicacion": "The software does not wear out, but changes deteriorate it.",
+   "explicacion_voz": "The software does not wear out, but it deteriorates due to changes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What structural activity combines code generation and testing?",
+   "opciones": [
+    "Communication",
+    "Planning",
+    "Modeling",
+    "Construction"
+   ],
+   "correcta": "d",
+   "explicacion": "Construction: code plus tests.",
+   "explicacion_voz": "The build combines code generation and testing."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A model that delivers operating software to users in successive partial deliveries is:",
+   "opciones": [
+    "waterfall",
+    "Incremental",
+    "V",
+    "pure linear"
+   ],
+   "correcta": "b",
+   "explicacion": "Incremental: each increment delivers a product that already operates.",
+   "explicacion_voz": "The incremental model delivers, in each increment, a product that already operates."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team builds a booking app with unclear requirements, and the client wants to see something working soon. (1) Waterfall or incremental/evolutionary? (2) What activity raises requirements and with what action? (3) Name two umbrella activities. (4) What software domain is it? ==Solve.==",
+   "narracion_enunciado": "Applied case. A team builds a booking app with unclear requirements, and the client wants to see something working soon. One: waterfall or incremental or evolutionary. Two: what activity raises requirements and with what action. Three: name two umbrella activities. Four: what software domain is it. Solve.",
+   "solucion": [
+    "(1) **Incremental/evolutionary**: changing requirements and early deliveries; the cascade requires clear requirements",
+    "(2) **Communication**, with the action of **raising requirements**",
+    "(3) Ex: **risk management** and **quality assurance**",
+    "(4) **Web application** (or business application)"
+   ],
+   "narracion_solucion": "Proposal. One: incremental or evolutionary, because requirements change and early deliveries are desired; The cascade demands clear requirements. Two: communication, with the action of raising requirements. Three: for example, risk management and quality assurance. And four: it is a web application."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Software:** product and vehicle; it develops, it does not wear out, it deteriorates due to change",
+    "**7 domains:** systems, application, engineering and science, embedded, product line, web, AI",
+    "**5 activities:** communication, planning, modeling, construction, deployment",
+    "**Umbrella:** risks, quality, configuration, measurement…",
+    "**Flows:** linear, iterative, evolutionary, parallel; **models:** waterfall, incremental, evolutionary"
+   ],
+   "narracion": [
+    "To take the exam. Software is product and vehicle; It develops, does not wear out and deteriorates due to change. Seven domains: systems, applications, engineering and science, embedded, product line, web, and artificial intelligence. Five activities: communication, planning, modeling, construction and deployment. Umbrella activities such as risks, quality and configuration. Flows: linear, iterative, evolutionary and parallel. And models: waterfall, incremental and evolutionary."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "curso": "Security",
+ "tema": "Research topics - Deep Web, Silk Road and Blockchain",
+ "aviso": "Based on the course research guides and general knowledge",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 10",
+   "titulo": "Deep Web, Silk Road and Blockchain",
+   "subtitulo": "Anonymity, hidden markets and distributed ledgers",
+   "narracion": [
+    "In this video we review the three research topics of the course: the Deep Web and Tor, the Silk Road case, and Blockchain technology with its security risks."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Layers of the Internet",
+   "columnas": [
+    "layer",
+    "What it is",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Surface web",
+     "Indexed by search engines",
+     "Wikipedia, news"
+    ],
+    [
+     "Deep web",
+     "Not indexed; requires access",
+     "Email, banking, intranets"
+    ],
+    [
+     "dark web",
+     "Hidden networks with special software",
+     ".onion sites on Tor"
+    ]
+   ],
+   "nota": "Deep web is not the same as dark web",
+   "narracion": [
+    "The surface web is what search engines index. The deep web is everything that is not indexed and requires credentials, such as email or online banking. The dark web is part of the deep web, accessible with special software, such as the point onion sites of Tor. Deep web is not the same as dark web."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Tor: onion routing",
+   "nodos": [
+    {
+     "titulo": "client",
+     "texto": "Encrypts in 3 layers"
+    },
+    {
+     "titulo": "guard",
+     "texto": "Know your IP"
+    },
+    {
+     "titulo": "Middle",
+     "texto": "Knows no one"
+    },
+    {
+     "titulo": "exit",
+     "texto": "Sees the destination"
+    },
+    {
+     "titulo": "Destination",
+     "texto": "Sees the exit's IP"
+    }
+   ],
+   "pie": "Each node removes one layer of encryption and only knows the previous and the next one",
+   "narracion": [
+    "Tor encrypts the message in three layers, like an onion. The entry node knows your I P address. The middle node knows neither the origin nor the destination. The exit node sees the destination, and the destination only sees the I P of the exit node. Each node removes one layer and only knows the previous one and the next one."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Silk Road (2011–2013)",
+   "items": [
+    "Black market on Tor, payments in **Bitcoin**",
+    "Founded by **Ross Ulbricht** (“Dread Pirate Roberts”)",
+    "It used **escrow** and seller reputation",
+    "Shut down by the **FBI in October 2013**",
+    "Sentenced to life in prison in 2015"
+   ],
+   "narracion": [
+    "Silk Road was a black market on Tor that operated from 2011 to 2013 and accepted payments in Bitcoin. Ross Ulbricht created it, known as Dread Pirate Roberts. It used an escrow system and seller reputation. The F B I shut it down in October 2013 and Ulbricht was sentenced to life in prison in 2015."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "How they found him",
+   "columnas": [
+    "Mistake",
+    "Consequence"
+   ],
+   "filas": [
+    [
+     "I have posted with his real email on a forum",
+     "I have linked his identity to the site"
+    ],
+    [
+     "Technical question with the same email",
+     "He was connected to the site's code"
+    ],
+    [
+     "Leak of the server's IP",
+     "The infrastructure was located"
+    ],
+    [
+     "Purchases with his identity",
+     "The money flow was traced"
+    ]
+   ],
+   "nota": "The failure was operational, not in Tor's encryption",
+   "narracion": [
+    "Ulbricht was not discovered by breaking Tor. He posted with his real email on a forum, asked a technical question with the same email, there was a leak of the server's I P and the money flow was traced. The failure was operational, not in Tor's encryption."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How Blockchain works",
+   "pasos": [
+    {
+     "titulo": "A transaction is created",
+     "texto": ""
+    },
+    {
+     "titulo": "The nodes validate it",
+     "texto": ""
+    },
+    {
+     "titulo": "It is grouped into a block with a hash",
+     "texto": ""
+    },
+    {
+     "titulo": "Mining: proof of work",
+     "texto": ""
+    },
+    {
+     "titulo": "The block is linked to the previous one",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "A transaction is created and the nodes validate it. Then it is grouped into a block with a hash. Through proof of work, miners compete to close it, and finally the block is linked to the previous one through its hash, which makes the record immutable."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Bitcoin vs Ethereum",
+   "a": {
+    "tag": "Bitcoin",
+    "color": "verde",
+    "items": [
+     "Created by **Satoshi Nakamoto** (2008–2009)",
+     "Decentralized digital currency",
+     "Proof of work",
+     "No banking intermediaries"
+    ]
+   },
+   "b": {
+    "tag": "Ethereum",
+    "color": "rojo",
+    "items": [
+     "Proposed by **Vitalik Buterin** (2015)",
+     "Supports **smart contracts**",
+     "Code that runs by itself",
+     "The DAO attack in 2016"
+    ]
+   },
+   "narracion": [
+    "Bitcoin was created by Satoshi Nakamoto between 2008 and 2009: a decentralized digital currency, with proof of work and no banks.",
+    "Ethereum was proposed by Vitalik Buterin in 2015 and supports smart contracts, code that runs by itself. In 2016 it suffered the attack on The DAO, due to a flaw in the contract code."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Risks and hacks",
+   "columnas": [
+    "attack",
+    "Description"
+   ],
+   "filas": [
+    [
+     "Phishing",
+     "Steals the seed phrase or private key"
+    ],
+    [
+     "51% attack",
+     "Control the majority of the computing power"
+    ],
+    [
+     "Smart contract flaw",
+     "Code error exploited (The DAO)"
+    ],
+    [
+     "exchange hack",
+     "Theft of custodial funds (Mt. Gox)"
+    ]
+   ],
+   "nota": "Whoever has the private key controls the funds",
+   "narracion": [
+    "The most common attacks are phishing to steal the private key, the fifty-one percent attack, code flaws in smart contracts and hacking of exchanges, such as Mt. Gox. Whoever has the private key controls the funds."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The part of the Internet not indexed by search engines, such as email or online banking, is called:",
+   "opciones": [
+    "dark web",
+    "Deep web",
+    "Surface web",
+    "Tor network"
+   ],
+   "correcta": "b",
+   "explicacion": "It is the deep web; the dark web is only a part of it.",
+   "explicacion_voz": "It is the deep web; the dark web is only a part of it."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In Tor, which node knows the client's real IP address?",
+   "opciones": [
+    "exit",
+    "Middle",
+    "guard",
+    "Destination"
+   ],
+   "correcta": "c",
+   "explicacion": "The entry node, or guard, is the only one that knows the client's I P.",
+   "explicacion_voz": "The entry node, or guard, is the only one that knows the client's I P."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How was the Silk Road administrator identified?",
+   "opciones": [
+    "They broke Tor's encryption",
+    "Bitcoin flaw",
+    "A virus in the browser",
+    "Through operational mistakes such as using his real email"
+   ],
+   "correcta": "d",
+   "explicacion": "It was due to operational mistakes, not to compromising Tor.",
+   "explicacion_voz": "It was due to operational mistakes, not to compromising Tor."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company wants to register contracts so that no one can alter them afterwards. It uses a blockchain where an attacker controls 55% of the computing power. What risk exists and what should the company do?",
+   "narracion_enunciado": "A company wants to register contracts so that no one can alter them afterwards. It uses a blockchain where an attacker controls fifty-five percent of the computing power. What risk exists and what should the company do?",
+   "solucion": [
+    "**Risk**: **51% attack**, it can rewrite recent blocks",
+    "It could double-spend or reverse transactions",
+    "Mitigate: a larger and more decentralized network",
+    "Wait for more **confirmations** before accepting a record as valid",
+    "Audit the smart contracts and protect the private keys"
+   ],
+   "narracion_solucion": [
+    "The risk is a fifty-one percent attack: the attacker can rewrite recent blocks and double-spend. The company should use a larger and more decentralized network, wait for more confirmations before accepting a record as valid, audit the smart contracts and protect the private keys."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Deep web** ≠ **dark web**",
+    "**Tor**: 3 layers, guard, middle, exit",
+    "**Silk Road**: brought down by operational mistakes",
+    "**Blockchain**: blocks linked by hash",
+    "Risks: phishing, 51%, smart contracts"
+   ],
+   "narracion": [
+    "For the exam: the deep web is not the dark web. Tor uses three layers with guard, middle and exit nodes. Silk Road fell due to operational mistakes. Blockchain links blocks through hashes, and its risks are phishing, the fifty-one percent attack and flaws in smart contracts."
+   ]
+  }
+ ]
+}

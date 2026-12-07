@@ -1,0 +1,184 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Second order RLC circuits",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 6",
+   "titulo": "Second order RLC circuits",
+   "subtitulo": "Natural response: overdamped, critical and underdamped",
+   "narracion": [
+    "In this video we see second-order R L C circuits: their characteristic equation and the three types of natural response, depending on the damping."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Dual energy circuits",
+   "items": [
+    "They have **two elements that store energy**: L and C",
+    "The differential equation is **second order**",
+    "Total response = **forced + natural**",
+    "Two initial conditions: **v_C(0⁺)** and **i_L(0⁺)**",
+    "There is **duality** series ↔ parallel"
+   ],
+   "narracion": [
+    "R L C circuits have two elements that store energy, the coil and the capacitor, so the differential equation is second order. The total response is the sum of the forced and the natural. Two initial conditions are needed: the capacitor voltage and the inductor current. And there is duality between the series and parallel circuit."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Serial RLC Parameters",
+   "formulas": [
+    {
+     "nombre": "Characteristic equation",
+     "expr": "s² + (R/L)·s + 1/(LC) = 0",
+     "nota": "Its roots s₁ and s₂ determine the answer"
+    },
+    {
+     "nombre": "Damping coefficient",
+     "expr": "α = R / (2L)",
+     "nota": "In parallel: α = 1 / (2RC)"
+    },
+    {
+     "nombre": "natural frequency",
+     "expr": "ω₀ = 1 / √(LC)",
+     "nota": "Roots: s = −α ± √(α² − ω₀²)"
+    }
+   ],
+   "narracion": [
+    "The characteristic equation of the R L C series is s squared plus R over L times s, plus one over L C, equal to zero. The damping coefficient alpha is R over two L, and in parallel it is one over two R C. The natural frequency omega zero is one over root L C. The roots are minus alpha, plus or minus the root of alpha squared minus omega zero squared."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Three types of response",
+   "columnas": [
+    "case",
+    "Condition",
+    "roots",
+    "Answer"
+   ],
+   "filas": [
+    [
+     "Overdamped",
+     "α > ω₀",
+     "different reals",
+     "A₁e^(s₁t) + A₂e^(s₂t)"
+    ],
+    [
+     "Criticism",
+     "α = ω₀",
+     "royal double",
+     "(A₁ + A₂t)e^(−αt)"
+    ],
+    [
+     "Underdamped",
+     "α < ω₀",
+     "Complex",
+     "e^(−αt)(A cos ω_d t + B sin ω_d t)"
+    ]
+   ],
+   "nota": "ω_d = √(ω₀² − α²) · only the underdamped one oscillates",
+   "narracion": [
+    "If alpha is greater than omega zero, the response is overdamped: two distinct real roots and two decreasing exponentials. If they are equal, it is critically damped, with a double real root. And if alpha is less, it is underdamped: complex roots and a decaying oscillation, often omega d equal to the root of omega zero squared minus alpha squared. Only the underdamped one oscillates."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to solve an RLC",
+   "pasos": [
+    {
+     "titulo": "Calculate α and ω₀",
+     "texto": ""
+    },
+    {
+     "titulo": "Compare to know the damping case",
+     "texto": ""
+    },
+    {
+     "titulo": "Obtain the roots of the characteristic equation",
+     "texto": ""
+    },
+    {
+     "titulo": "Total response = forced + natural",
+     "texto": ""
+    },
+    {
+     "titulo": "Find constants with v_C(0⁺) and i_L(0⁺)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First alpha and omega zero are calculated. They are compared to know the damping case and the roots of the characteristic equation are obtained. The total response is the forced plus the natural response, and finally the constants are found with the two initial conditions, the capacitor voltage and the inductor current."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If α < ω₀ in an RLC, the answer is:",
+   "opciones": [
+    "Overdamped",
+    "Critically damped",
+    "Underdamped (oscillatory)",
+    "Unstable"
+   ],
+   "correcta": "c",
+   "explicacion": "With α < ω₀ the roots are complex and the response oscillates.",
+   "explicacion_voz": "With α < ω₀ the roots are complex and the response oscillates."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The natural frequency of a series RLC is:",
+   "opciones": [
+    "1 / √(LC)",
+    "R / 2L",
+    "√(LC)",
+    "1 / (RC)"
+   ],
+   "correcta": "a",
+   "explicacion": "ω₀ = 1 / √(LC).",
+   "explicacion_voz": "ω₀ = 1 / √(LC)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A series RLC with L = 0.1 H and C = 1 mF is critically damped with R equal to:",
+   "opciones": [
+    "10 Ω",
+    "40 Ω",
+    "5 Ω",
+    "20 Ω"
+   ],
+   "correcta": "d",
+   "explicacion": "R_critical = 2√(L/C) = 2 · 10 = 20 Ω.",
+   "explicacion_voz": "R_critical = 2√(L/C) = 2 · 10 = 20 Ω."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A RLC series has R = 40 Ω, L = 0.1 H, and C = 1 mF. Determine α, ω₀, the type of response and the roots.",
+   "narracion_enunciado": "An R L C series has R equal to forty ohms, L equal to zero point one henry, and C equal to one millifarad. Determines alpha, omega zero, the type of response and the roots.",
+   "solucion": [
+    "**α = R / 2L = 40 / 0.2 = 200 s⁻¹**",
+    "**ω₀ = 1/√(LC) = 1/√(10⁻⁴) = 100 rad/s**",
+    "**α > ω₀** → **overdamped** response",
+    "s = −200 ± √(200² − 100²) = −200 ± 173.2",
+    "**s₁ ≈ −26.8** and **s₂ ≈ −373.2**; Critical R = **20 Ω**"
+   ],
+   "narracion_solucion": [
+    "Alpha is forty over zero point two, two hundred. Omega zero is one between the root of ten to the minus four, one hundred radians per second. Since alpha is greater than omega zero, the response is overwhelmed. The roots are minus two hundred plus or minus the root of forty thousand minus ten thousand, or one hundred seventy-three point two. They come out minus twenty-six point eight, and minus three hundred seventy-three point two. The critical resistance would be twenty ohms."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "RLC = **second order**, 2 initial conditions",
+    "**α = R/2L** · **ω₀ = 1/√(LC)**",
+    "**α > ω₀**: over · **α = ω₀**: critical · **α < ω₀**: sub",
+    "Only the **underdamped** oscillates, with **ω_d**",
+    "Total = **forced + natural**"
+   ],
+   "narracion": [
+    "To take to the exam: the R L C is second order and needs two initial conditions. Alpha is R between two L and omega zero is one between root of L C. If alpha is greater, it is overdamped; if equal, criticism; and if it is smaller, underdamped, the only one that oscillates with omega d. The total response is the forced plus the natural one."
+   ]
+  }
+ ]
+}

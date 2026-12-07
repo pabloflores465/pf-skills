@@ -1,0 +1,245 @@
+{
+ "curso": "Security",
+ "tema": "Business continuity (BCP) and disaster recovery (DRP)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 9",
+   "titulo": "Business continuity and disaster recovery",
+   "subtitulo": "BCP, DRP and high availability",
+   "narracion": [
+    "In this video we review business continuity, B C P, disaster recovery, D R P, and high availability, with failover, failback and split brain."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "BCP vs DRP",
+   "a": {
+    "tag": "BCP",
+    "color": "verde",
+    "items": [
+     "**Business continuity**",
+     "Keep critical processes operating during an incident",
+     "Broad view: people, processes and technology",
+     "Responds to any event"
+    ]
+   },
+   "b": {
+    "tag": "DRP",
+    "color": "rojo",
+    "items": [
+     "**Disaster recovery**",
+     "Restore IT systems after the disaster",
+     "Aims for ==0 data loss==",
+     "It is part of the B C P"
+    ]
+   },
+   "narracion": [
+    "The B C P is the plan so that the business keeps operating during any incident, and it includes people, processes and technology.",
+    "The D R P is the technical part: restoring systems after a disaster, aiming for zero data loss. The D R P is part of the B C P."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Recovery metrics",
+   "formulas": [
+    {
+     "nombre": "RTO",
+     "expr": "Maximum time to restore service",
+     "nota": "Recovery Time Objective · how long can it be down?"
+    },
+    {
+     "nombre": "RPO",
+     "expr": "Maximum acceptable data loss (in time)",
+     "nota": "Recovery Point Objective · defines how often backups are made"
+    },
+    {
+     "nombre": "MTD",
+     "expr": "MTD ≥ RTO + WRT",
+     "nota": "Maximum Tolerable Downtime · WRT = time to verify and resume"
+    }
+   ],
+   "narracion": [
+    "The R T O is the maximum time to restore the service. The R P O is the maximum acceptable data loss, measured in time, and it defines how often backups are made. The M T D is the maximum tolerable downtime, and it must be greater than or equal to the R T O plus the time to verify and summarize."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Alternate sites",
+   "columnas": [
+    "Site",
+    "Equipment",
+    "Data",
+    "Recovery",
+    "Cost"
+   ],
+   "filas": [
+    [
+     "Hot",
+     "full",
+     "Almost real time",
+     "Minutes or hours",
+     "High"
+    ],
+    [
+     "Warm",
+     "Partial",
+     "Recent backups",
+     "Hours or days",
+     "Medium"
+    ],
+    [
+     "Cold",
+     "Space only",
+     "None",
+     "Days or weeks",
+     "Low"
+    ]
+   ],
+   "nota": "The lower the RTO, the higher the cost",
+   "narracion": [
+    "A hot site has full equipment and almost real-time data, recovers in minutes and is the most expensive. The warm one has partial equipment and recent backups. The cold one only offers space and takes days or weeks, but costs little. The lower the R T O, the higher the cost."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Backups and automation",
+   "items": [
+    "**Full, incremental, differential**",
+    "**3-2-1 rule**: 3 copies, 2 media, 1 off-site",
+    "Virtual **snapshots** to roll back quickly",
+    "Back up FW, proxy, SIEM, routers, switches, WAF",
+    "**SNMP** and a central console: automatic backups with push"
+   ],
+   "narracion": [
+    "There are full, incremental and differential backups. The three, two, one rule calls for three copies, on two media, one off-site. Virtual snapshots allow a quick rollback. Firewall, proxy, S I E M, routers, switches and W A F are also backed up; each has its own interface, so it is automated with S N M P and a central console that pushes, instead of going one by one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "High availability (HA)",
+   "columnas": [
+    "mode",
+    "operation",
+    "Licensing"
+   ],
+   "filas": [
+    [
+     "Active-active",
+     "Both nodes work",
+     "Both are paid for"
+    ],
+    [
+     "Active-passive",
+     "One waits; it receives config and queue",
+     "Shared"
+    ],
+    [
+     "Passive-passive",
+     "They do not know each other's config",
+     "manual start"
+    ]
+   ],
+   "nota": "HA = no single point of failure · costs double",
+   "narracion": [
+    "High availability means having no single point of failure, and it costs double. In active-active, both nodes work and both licenses are paid for. In active-passive, one waits and, if the active one fails, it receives the configuration and the queue; the ping confirms that the network card is alive. In passive-passive, the nodes do not know each other's configuration and it is started manually."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Failover, failback and split brain",
+   "pasos": [
+    {
+     "titulo": "The active node fails",
+     "texto": ""
+    },
+    {
+     "titulo": "Failover: the role moves to the other node",
+     "texto": ""
+    },
+    {
+     "titulo": "The primary node is repaired",
+     "texto": ""
+    },
+    {
+     "titulo": "Failback: the role returns to the primary",
+     "texto": ""
+    },
+    {
+     "titulo": "Split brain: both believe they are active",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "If the active node fails, failover occurs: the role moves to the other node. When the primary is repaired, failback returns the role to it. The worst scenario is split brain, where both nodes believe they are active and share resources."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A plan that defines the maximum time to restore a service is measured with:",
+   "opciones": [
+    "RPO",
+    "RTO",
+    "Network MTD",
+    "SNMP"
+   ],
+   "correcta": "b",
+   "explicacion": "The R T O is the target recovery time for the service.",
+   "explicacion_voz": "The R T O is the target recovery time for the service."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If a backup is made every 4 hours, what is being defined?",
+   "opciones": [
+    "A 4-hour RTO",
+    "A cold site",
+    "An RPO of up to 4 hours",
+    "Failback"
+   ],
+   "correcta": "c",
+   "explicacion": "The R P O is the maximum data loss over time, equal to the backup interval.",
+   "explicacion_voz": "The R P O is the maximum data loss over time, equal to the backup interval."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Both nodes believe they are active and share resources. This is called:",
+   "opciones": [
+    "Failover",
+    "Failback",
+    "Active-active",
+    "split brain"
+   ],
+   "correcta": "d",
+   "explicacion": "It is split brain, the most dangerous scenario in a cluster.",
+   "explicacion_voz": "It is split brain, the most dangerous scenario in a cluster."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank backs up its database every 6 hours. Its RTO is 2 hours and the primary server fails at 10:00. The last backup was at 06:00. The alternate site is hot.",
+   "narracion_enunciado": "A bank backs up its database every 6 hours. Its R T O is 2 hours. The primary server fails at 10 in the morning, and the last backup was at 6. The alternate site is hot.",
+   "solucion": [
+    "**Current RPO**: 4 hours of data lost (06:00 to 10:00)",
+    "The backup every 6 h allows up to **6 h** of loss: RPO = 6 h",
+    "**RTO**: the service must be back before **12:00**",
+    "Hot site: meets the 2 h RTO",
+    "To reduce loss: more frequent backups or replication"
+   ],
+   "narracion_solucion": [
+    "Four hours of data are lost, from 6 to 10. Since backups are made every 6 hours, the bank's R P O is 6 hours. The service must be back before 12. The hot site meets that R T O. To lose less data, back up more often or replicate."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**BCP** = the business keeps going; **DRP** = restore IT",
+    "**RTO** recovery time · **RPO** data loss",
+    "Sites: hot, warm, cold",
+    "**HA**: active-active, active-passive, passive-passive",
+    "**Failover**, **failback**, **split brain**"
+   ],
+   "narracion": [
+    "For the exam: B C P keeps the business going and D R P restores IT. R T O is recovery time and R P O is data loss. There are hot, warm and cold places. High availability can be active-active, active-passive or passive-passive, with failover, failback and the risk of split brain."
+   ]
+  }
+ ]
+}

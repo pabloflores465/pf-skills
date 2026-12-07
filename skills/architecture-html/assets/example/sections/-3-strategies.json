@@ -1,0 +1,39 @@
+{
+ "orden": -3,
+ "id": "estrategias",
+ "nav": "Strategies",
+ "titulo": "Strategies",
+ "lead": "One strategy for each problem, in the same order.",
+ "bloques": [
+  {
+   "tipo": "puntos",
+   "items": [
+    {
+     "ataca": "Problem 01 · Everything is in a single application",
+     "titulo": "Put a facade in front and take the modules out one by one",
+     "md": "A layer is placed in front of the current system that decides who handles each price query: the usual system or the new service. This way the modules are extracted **one at a time**, without rewriting everything or shutting anything down (Strangler Fig pattern). It starts with pricing."
+    },
+    {
+     "ataca": "Problem 02 · Changing a price for the warehouse",
+     "titulo": "Turn prices into data and publish them in stages",
+     "md": "Prices and rules live in their own service, in **versioned lists**: publishing a new list is a data change, not a deployment, so **dispatch is not stopped**. The list is activated in stages (10 → 50 → 100 % of queries) and **returns to the previous one by itself** if anything gets worse."
+    },
+    {
+     "ataca": "Problem 03 · The modules share tables",
+     "titulo": "One owner per table and an order dictated by dependencies",
+     "md": "It maps which module reads and which module writes each table. A module only leaves when what it needs from another is already offered through an **API or an event**, instead of reading its table directly. Tables written by two modules (such as stock) are resolved **at the end**, with a reservations API."
+    },
+    {
+     "ataca": "Problem 04 · Some rules exist only in the code",
+     "titulo": "Discover the rules by comparing before changing",
+     "md": "Before publishing, real cases are quoted with the current system and with the new one: **each difference reveals a hidden rule**, which is written as a declarative rule with a reference to where it was in the code. During the change, each new price keeps being compared **in shadow** with the current system's."
+    },
+    {
+     "ataca": "Problem 05 · Little time and no ability to stop",
+     "titulo": "Advance in small phases, with a pilot and measurable goals",
+     "md": "Phase 1: prepare the facade, monitoring and comparison. Phase 2: **pricing as a pilot**. Phases 3 to 5: billing, collections and inventory, in that order, within the case's six months. Each phase is evaluated with goals (time to publish a price, minutes of stopped dispatch, failed changes, time to revert) and **it only advances if they are met**."
+    }
+   ]
+  }
+ ]
+}

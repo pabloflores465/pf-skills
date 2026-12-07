@@ -1,0 +1,276 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Introduction to AI and search algorithms",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 1",
+   "titulo": "Introduction to AI and search algorithms",
+   "subtitulo": "Rational agents, BFS, DFS, uniform cost and A*",
+   "narracion": [
+    "In this video we see what artificial intelligence is according to Russell and Norvig, the concept of a rational agent, and search algorithms: uninformed and informed, with A star."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Four approaches to AI (Russell & Norvig)",
+   "columnas": [
+    "",
+    "as human",
+    "Rationally"
+   ],
+   "filas": [
+    [
+     "Think",
+     "Cognitive modeling",
+     "Laws of thought (logic)"
+    ],
+    [
+     "Act",
+     "Turing test",
+     "rational agent"
+    ]
+   ],
+   "nota": "The dominant approach today: the rational agent, who acts to maximize his expected outcome",
+   "narracion": [
+    "Russell and Norvig describe four approaches to artificial intelligence: thinking like a human, with cognitive modeling; act like a human, with the Turing test; think rationally, with the laws of thought and logic; and act rationally, with the rational agent. The latter is the dominant approach today: an agent acting to maximize its expected outcome."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Agent and environment",
+   "nodos": [
+    {
+     "titulo": "Around",
+     "texto": "agent world"
+    },
+    {
+     "titulo": "Sensors",
+     "texto": "Perceptions"
+    },
+    {
+     "titulo": "agent",
+     "texto": "Decide"
+    },
+    {
+     "titulo": "actuators",
+     "texto": "Actions"
+    }
+   ],
+   "pie": "Agent: function of perceptions to actions · Performance measure + PEAS",
+   "narracion": [
+    "An agent perceives the environment with sensors, decides, and acts on it with actuators. It is a function of perceptions to actions. It is described with the performance measurement, environment, actuators and sensors, P E A S scheme."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Environment properties",
+   "columnas": [
+    "Property",
+    "Easy",
+    "Difficult"
+   ],
+   "filas": [
+    [
+     "Observability",
+     "Fully observable",
+     "Partially observable"
+    ],
+    [
+     "Determinism",
+     "Deterministic",
+     "Stochastic"
+    ],
+    [
+     "Episodes",
+     "Episodic",
+     "Sequential"
+    ],
+    [
+     "Dynamism",
+     "static",
+     "dynamic"
+    ],
+    [
+     "States",
+     "Discreet",
+     "Continuous"
+    ]
+   ],
+   "nota": "Ex: chess is observable, deterministic, sequential, static and discrete",
+   "narracion": [
+    "The environment is classified according to its observability, whether it is fully or partially observable; its determinism, deterministic or stochastic; whether it is episodic or sequential; static or dynamic; and discrete or continuous. Chess is totally observable, deterministic, sequential, static and discrete."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "uninformed search",
+   "columnas": [
+    "Algorithm",
+    "Complete",
+    "Optimum",
+    "time",
+    "space"
+   ],
+   "filas": [
+    [
+     "BFS (width)",
+     "Yeah",
+     "If equal costs",
+     "O(b^d)",
+     "O(b^d)"
+    ],
+    [
+     "DFS (depth)",
+     "No (cycles or infinity)",
+     "No",
+     "O(b^m)",
+     "O(b·m)"
+    ],
+    [
+     "uniform cost",
+     "Yeah",
+     "Yeah",
+     "≈ O(b^d)",
+     "≈ O(b^d)"
+    ]
+   ],
+   "nota": "b: branching factor d: goal depth m: maximum depth",
+   "narracion": [
+    "In uninformed search, the width, or B F S, is full and optimal if the costs are equal, but it uses time and memory from b to d. The depth, or D F S, is neither full nor optimal, but it uses little memory: b times m. And the uniform cost always expands the node with the lowest accumulated cost, and is complete and optimal. With b of ten and d of five, B F S already explores about one hundred thousand nodes."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Reported search: A*",
+   "formulas": [
+    {
+     "nombre": "Evaluation function",
+     "expr": "f(n) = g(n) + h(n)",
+     "nota": "g: cost from start to n h: estimate from n to goal"
+    },
+    {
+     "nombre": "Acceptable heuristics",
+     "expr": "h(n) ≤ h*(n)  (never overestimates)",
+     "nota": "With h admissible, A* is optimal (in graphs: consistent h)"
+    },
+    {
+     "nombre": "Extreme cases",
+     "expr": "h = 0 → uniform cost  ·  g = 0 → greedy",
+     "nota": "A* combines cost traveled and estimated cost"
+    }
+   ],
+   "narracion": [
+    "A star expands the node with the smallest f of n, which is g of n plus h of n: the cost from start plus estimate to goal. If the heuristic is admissible, that is, it never overestimates the true cost, A star is optimal. With h equal to zero it is reduced to uniform cost, and with g equal to zero, to greedy search."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: graph S → A, B → G",
+   "columnas": [
+    "edge",
+    "Cost",
+    "Heuristic h",
+    "node"
+   ],
+   "filas": [
+    [
+     "S → A",
+     "2",
+     "h(A) = 4",
+     "f(A) = 2 + 4 = 6"
+    ],
+    [
+     "S → B",
+     "3",
+     "h(B) = 2",
+     "f(B) = 3 + 2 = 5"
+    ],
+    [
+     "A → G",
+     "5",
+     "—",
+     "Route S-A-G = 7"
+    ],
+    [
+     "B → G",
+     "2",
+     "—",
+     "Route S-B-G = 5 (optimal)"
+    ]
+   ],
+   "nota": "A* expands B first (f = 5) and reaches G with cost 5; BFS could return S-A-G (7)",
+   "narracion": [
+    "In the example graph, from S to A costs two and from S to B costs three. From A to G, five, and from B to G, two. With the heuristics h of A equals four and h of B equals two, f of A is six and f of B is five. A star expands B first and reaches G with cost five, the optimal path. B F S, which ignores costs, could return S A G, of cost seven."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An acceptable heuristic is one that:",
+   "opciones": [
+    "Never underestimate the cost",
+    "Never overestimate the real cost",
+    "It is always zero",
+    "It is always greater than g"
+   ],
+   "correcta": "b",
+   "explicacion": "Admissible: h(n) ≤ actual cost to goal.",
+   "explicacion_voz": "Admissible: h(n) ≤ actual cost to goal."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The evaluation function of A* is:",
+   "opciones": [
+    "f(n) = g(n) + h(n)",
+    "f(n) = h(n)",
+    "f(n) = g(n) − h(n)",
+    "f(n) = g(n) · h(n)"
+   ],
+   "correcta": "a",
+   "explicacion": "A* adds the cost incurred and the estimated cost.",
+   "explicacion_voz": "A* adds the cost incurred and the estimated cost."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which algorithm uses the least memory?",
+   "opciones": [
+    "BFS",
+    "uniform cost",
+    "A*",
+    "DFS"
+   ],
+   "correcta": "d",
+   "explicacion": "DFS uses O(b·m): it only saves one path.",
+   "explicacion_voz": "DFS uses O(b·m): it only saves one path."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With the graph of the example (S→A = 2, S→B = 3, A→G = 5, B→G = 2; h(A) = 4, h(B) = 2), indicate the order of expansion of A* and the final path. Then calculate how many nodes BFS scans in the worst case with b = 10 and d = 5.",
+   "narracion_enunciado": "With the graph in the example, from S to A two, from S to B three, from A to G five and from B to G two, with h of A equal to four and h of B equal to two, indicates the order of expansion of A star and the final path. Then calculate how many nodes B F S explores in the worst case with b of ten and d of five.",
+   "solucion": [
+    "Expand **S** → f(A) = 2 + 4 = **6**, f(B) = 3 + 2 = **5**",
+    "Expand **B** (smallest f) → G with g = 3 + 2 = **5**, f = 5",
+    "G (f = 5) leaves before A (f = 6): **path S-B-G, cost 5**",
+    "**Optimal** because h is admissible (h(A) = 4 ≤ 5; h(B) = 2 ≤ 2)",
+    "BFS: 1 + b + … + b^d ≈ **10⁵ ≈ 111 111 nodes** (b = 10, d = 5)"
+   ],
+   "narracion_solucion": [
+    "A star expands S: f of A is six and f of B is five. Expand B, the one with the smallest f, and reach G with cost five. G, with f of five, exits before A, with six: the path is S B G with cost five, optimal because the heuristic is admissible. In the worst case, B F S explores one plus ten, plus one hundred, and so on up to ten to the power of five: about one hundred and eleven thousand nodes."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 approaches** to AI; today: **rational agent**",
+    "Environment: observable, deterministic, episodic, static, discrete",
+    "**BFS** full · **DFS** low memory · **UCS** optimal",
+    "**A***: f = g + h, optimal with **admissible h**",
+    "Typical complexity: **O(b^d)**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: There are four approaches to artificial intelligence, and today the rational agent dominates. The environment is described with observability, determinism, episodes, dynamism and states. B F S is complete, D F S uses little memory, and uniform cost is optimal. A star uses f equal to g plus h and is optimal with admissible heuristics. Typical complexity is b to d."
+   ]
+  }
+ ]
+}

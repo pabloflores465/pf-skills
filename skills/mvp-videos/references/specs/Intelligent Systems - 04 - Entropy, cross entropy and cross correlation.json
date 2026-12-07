@@ -1,0 +1,260 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Entropy, cross entropy and cross correlation",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 4",
+   "titulo": "Entropy, cross entropy and cross correlation",
+   "subtitulo": "Measure information, compare distributions and compare signals",
+   "narracion": [
+    "In this video we look at Shannon entropy, cross entropy, and K L divergence for comparing distributions, and cross correlation for comparing signals, which is the basis of convolutions in convolutional neural networks."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Shannon entropy",
+   "formulas": [
+    {
+     "nombre": "Definition (in bits)",
+     "expr": "H(X) = − Σ p(x) · log₂ p(x)",
+     "nota": "Average uncertainty measures the expected information per symbol"
+    },
+    {
+     "nombre": "Properties",
+     "expr": "0 ≤ H(X) ≤ log₂ n",
+     "nota": "Minimum (0) if a result is certain · maximum if it is uniform"
+    },
+    {
+     "nombre": "Event information",
+     "expr": "I(x) = − log₂ p(x)",
+     "nota": "Rare events provide more information (surprise)"
+    }
+   ],
+   "narracion": [
+    "Shannon entropy is minus the sum of p of x times the base two logarithm of p of x, and is measured in bits. It is the average uncertainty or expected information per symbol. It is between zero and the logarithm of n: zero if a result is certain, and maximum if the distribution is uniform. The information of an event is minus the logarithm of its probability: rare events provide more information."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Examples of entropy",
+   "columnas": [
+    "p distribution",
+    "Calculation",
+    "H (bits)"
+   ],
+   "filas": [
+    [
+     "(1, 0, 0)",
+     "Sure result",
+     "0"
+    ],
+    [
+     "(0.5, 0.25, 0.25)",
+     "0.5·1 + 0.25·2 + 0.25·2",
+     "1.5"
+    ],
+    [
+     "4 symbol uniform",
+     "4 · (¼ · 2)",
+     "2"
+    ],
+    [
+     "Fair Coin (0.5, 0.5)",
+     "2 · (½ · 1)",
+     "1"
+    ],
+    [
+     "Biased currency (0.9, 0.1)",
+     "0.137 + 0.332",
+     "≈ 0.469"
+    ]
+   ],
+   "nota": "More uniform → more uncertainty → higher entropy",
+   "narracion": [
+    "A certain outcome has zero entropy. With zero point five, zero point twenty-five, and zero point twenty-five, the entropy is zero point five times one, plus two times zero point twenty-five times two: one point five bits. A uniform distribution of four symbols has two bits. A fair coin, a bit. And a skewed coin with zero point nine and zero point one, close to zero point four hundred and sixty-nine bits. The more uniform, the greater entropy."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Cross entropy and KL divergence",
+   "formulas": [
+    {
+     "nombre": "Cross entropy (p real, q model)",
+     "expr": "H(p, q) = − Σ p(x) · log₂ q(x)",
+     "nota": "Average bits if encoded with q data following p"
+    },
+    {
+     "nombre": "Kullback–Leibler divergence",
+     "expr": "D_KL(p ‖ q) = H(p, q) − H(p) = Σ p · log₂(p / q)",
+     "nota": "≥ 0 · = 0 only if p = q · is not symmetric"
+    },
+    {
+     "nombre": "Loss in classification",
+     "expr": "L = − Σ yₖ · log q_k   (etiqueta one-hot)",
+     "nota": "Minimize cross entropy ≡ minimize D_KL ≡ maximum likelihood"
+    }
+   ],
+   "narracion": [
+    "The cross entropy between the real distribution p and the model q is minus the sum of p times the logarithm of q: the average bits when encoding with q data that follows p. The Kullback Leibler divergence is the cross entropy minus the entropy of p. It is always greater than or equal to zero, it is zero only if p is equal to q, and it is not symmetric. In classification, the loss is minus the sum of the label times the log of the prediction. Minimizing it is equivalent to minimizing the divergence K L and maximum likelihood."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: p = (0.5, 0.25, 0.25) · q = (0.25, 0.25, 0.5)",
+   "columnas": [
+    "Magnitude",
+    "Calculation",
+    "Value (bits)"
+   ],
+   "filas": [
+    [
+     "H(p)",
+     "0.5·1 + 0.25·2 + 0.25·2",
+     "1.5"
+    ],
+    [
+     "H(p,q)",
+     "0.5·2 + 0.25·2 + 0.25·1",
+     "1.75"
+    ],
+    [
+     "D_KL(p ‖ q)",
+     "H(p, q) − H(p)",
+     "0.25"
+    ],
+    [
+     "D_KL(q ‖ p)",
+     "0.25·(−1) + 0.25·0 + 0.5·(+1)",
+     "0.25 (match here)"
+    ]
+   ],
+   "nota": "In general D_KL(p‖q) ≠ D_KL(q‖p)",
+   "narracion": [
+    "With p equal to zero point five, zero point twenty-five, zero point twenty-five, and q equal to zero point twenty-five, zero point twenty-five, zero point five: the entropy of p is one point five bits. The cross entropy is zero point five times two, plus zero point twenty-five times two, plus zero point twenty-five times one: one point seventy-five. The divergence K L is the difference, zero point twenty-five bits. In general the divergence is not symmetrical."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Signal cross-correlation",
+   "formulas": [
+    {
+     "nombre": "Discrete cross correlation",
+     "expr": "r_xy[k] = Σₙ x[n] · y[n + k]",
+     "nota": "Similarity between x and y shifted k samples"
+    },
+    {
+     "nombre": "Estimated delay",
+     "expr": "k* = argmax_k r_xy[k]",
+     "nota": "The peak indicates how much y is delayed with respect to x"
+    },
+    {
+     "nombre": "Convolution vs Correlation",
+     "expr": "(x ∗ y)[k] = Σ x[n]·y[k − n]   ·   correlation = convolution without flipping y",
+     "nota": "In CNNs, 'convolution' is actually cross-correlation"
+    }
+   ],
+   "narracion": [
+    "Discrete cross-correlation is the sum of x of n times y of n plus k: it measures the similarity between x and y shifted by k samples. The estimated delay is the value of k where the correlation has its peak. The convolution is the same, but inverting one of the signals. In convolutional networks, what is called convolution is actually cross-correlation, with a kernel that slides over the input."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: x = [1, 2, 3, 0] · y = [0, 1, 2, 3] (y[n] = x[n−1])",
+   "columnas": [
+    "Delay k",
+    "Calculation r_xy[k]",
+    "Worth"
+   ],
+   "filas": [
+    [
+     "0",
+     "1·0 + 2·1 + 3·2 + 0·3",
+     "8"
+    ],
+    [
+     "1",
+     "1·1 + 2·2 + 3·3 + 0·0",
+     "14 (peak)"
+    ],
+    [
+     "2",
+     "1·2 + 2·3",
+     "8"
+    ]
+   ],
+   "nota": "Peak at k = 1: signal y is 1 sample behind x",
+   "narracion": [
+    "With x equal to one, two, three, zero, and y equal to x lagged one sample, zero, one, two, three: with lag zero, the correlation is two plus six, eight. With delay one, one plus four plus nine, fourteen: the peak. Delayed two, two plus six, eight. The peak at k equal to one indicates that y is one sample behind x."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The entropy of a fair coin is:",
+   "opciones": [
+    "0 bits",
+    "1 bit",
+    "2 bits",
+    "0.5 bits"
+   ],
+   "correcta": "b",
+   "explicacion": "H = −2·(½·log₂½) = 1 bit.",
+   "explicacion_voz": "H = −2·(½·log₂½) = 1 bit."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The KL divergence D_KL(p‖q) satisfies:",
+   "opciones": [
+    "It's always negative",
+    "It is symmetrical",
+    "It is worth H(p) + H(q)",
+    "≥ 0 and is 0 only if p = q"
+   ],
+   "correcta": "d",
+   "explicacion": "D_KL(p‖q) = H(p,q) − H(p) ≥ 0, with equality if p = q.",
+   "explicacion_voz": "D_KL(p‖q) = H(p,q) − H(p) ≥ 0, with equality if p = q."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In convolutional networks (CNN), the operation called 'convolution' is actually:",
+   "opciones": [
+    "Cross correlation",
+    "Fourier transformation",
+    "A derivative",
+    "A normalization"
+   ],
+   "correcta": "a",
+   "explicacion": "The nucleus slides without inverting: cross correlation.",
+   "explicacion_voz": "The nucleus slides without inverting: cross correlation."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "p = (0.5, 0.5) is the current distribution of a coin and a model predicts q = (0.9, 0.1). Calculate H(p), the cross entropy H(p, q) and D_KL(p‖q). Then, with x = [1, 2, 3, 0] and y = [0, 1, 2, 3], determine the delay.",
+   "narracion_enunciado": "P equals zero point five, zero point five is the actual distribution of a coin, and a model predicts q equals zero point nine, zero point one. Calculate the entropy of p, the cross entropy, and the divergence K L. Then, with x equal to one, two, three, zero, and y equal to zero, one, two, three, determine the delay.",
+   "solucion": [
+    "**H(p)** = 1 bit",
+    "**H(p, q)** = −[0.5·log₂0.9 + 0.5·log₂0.1] = 0.5·0.152 + 0.5·3.322 ≈ **1.737 bits**",
+    "**D_KL(p‖q)** = 1.737 − 1 ≈ **0.737 bits** (the model is poorly calibrated)",
+    "Correlation: r[0] = 8, **r[1] = 14**, r[2] = 8",
+    "**Lag = 1 sample** (peak of correlation)"
+   ],
+   "narracion_solucion": [
+    "The entropy of p is one bit. The cross entropy is minus the sum of zero point five times log two of zero point nine, and zero point five times log two of zero point one: zero point five times zero point one hundred fifty-two, plus zero point five times three point three hundred twenty-two, about one point seven hundred thirty-seven bits. The K L divergence is one point seven hundred thirty-seven minus one, close to zero point seven hundred thirty-seven bits: the model is poorly calibrated. For signals, the correlation is eight with delay zero, fourteen with delay one, and eight with delay two. The peak indicates a delay of one sample."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**H(X) = −Σ p·log₂ p**: maximum if uniform",
+    "**H(p, q) = −Σ p·log q** · **D_KL = H(p, q) − H(p) ≥ 0**",
+    "Cross entropy = classification **loss**",
+    "**r_xy[k] = Σ x[n]·y[n+k]**: peak = delay",
+    "CNN: **'convolution' = cross correlation**"
+   ],
+   "narracion": [
+    "Takeaway: Shannon entropy is minus the sum of p times the logarithm of p, and is maximum if the distribution is uniform. The cross entropy is minus the sum of p times the logarithm of q, and the K L divergence is that cross entropy minus the entropy of p, always greater than or equal to zero. Cross entropy is used as a loss in classification. Cross correlation measures similarity between signals, and its peak indicates the delay. And in C N N, convolution is actually cross correlation."
+   ]
+  }
+ ]
+}

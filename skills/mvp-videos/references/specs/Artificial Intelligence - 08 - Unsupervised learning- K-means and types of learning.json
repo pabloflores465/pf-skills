@@ -1,0 +1,220 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Unsupervised learning: K-means and types of learning",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 8",
+   "titulo": "Unsupervised learning: K-means and types of learning",
+   "subtitulo": "Clustering, centroids and how to choose k",
+   "narracion": [
+    "In this video we see the types of machine learning and the K means clustering algorithm: its steps, its objective function and how to choose the number of groups."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of machine learning",
+   "columnas": [
+    "guy",
+    "Data",
+    "Aim",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "Supervised",
+     "With labels (x, y)",
+     "Predict y from x",
+     "Regression, classification, SVM"
+    ],
+    [
+     "Unsupervised",
+     "No tags (x only)",
+     "Discover structure",
+     "K-means, dimension reduction"
+    ],
+    [
+     "Semi-supervised",
+     "Few labels + lots of unlabeled data",
+     "Take advantage of both",
+     "Partial labeling"
+    ],
+    [
+     "For reinforcement",
+     "Interaction: rewards",
+     "Maximize accumulated reward",
+     "Q-learning, robots, games"
+    ]
+   ],
+   "nota": "Supervised: learn with a 'teacher' · Unsupervised: no correct answers",
+   "narracion": [
+    "Supervised learning uses labeled data and seeks to predict y from x: regression, classification, S V M. Unsupervised learning uses only x and seeks to discover structure: K means or dimension reduction. Semi-supervised combines few labels with many unlabeled data. And reinforcement learning learns from interaction with an environment, maximizing the accumulated reward, like Q learning."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "K-means algorithm",
+   "pasos": [
+    {
+     "titulo": "Choose k and initialize k centroids",
+     "texto": ""
+    },
+    {
+     "titulo": "Assign each point to the nearest centroid",
+     "texto": ""
+    },
+    {
+     "titulo": "Recalculate each centroid as the mean of its points",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat 2 and 3 until the assignments do not change",
+     "texto": ""
+    },
+    {
+     "titulo": "Result: k groups and their centroids",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "K means has five steps. K is chosen and k centroids are initialized. Each point is assigned to the nearest centroid. Each centroid is recalculated as the mean of its points. The assignment and update are repeated until the assignments do not change. The result is k groups with their centroids."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "K-means: objective function",
+   "formulas": [
+    {
+     "nombre": "Euclidean distance",
+     "expr": "d(x, μ) = ‖x − μ‖ = √( Σ (xⱼ − μⱼ)² )",
+     "nota": "Assignment: cᵢ = argmin_k ‖xᵢ − μ_k‖"
+    },
+    {
+     "nombre": "Centroid update",
+     "expr": "μ_k = (1 / |C_k|) · Σ_{x ∈ C_k} x",
+     "nota": "The mean minimizes the sum of squares within the group"
+    },
+    {
+     "nombre": "Objective function (inertia)",
+     "expr": "J = Σ_k Σ_{x ∈ C_k} ‖x − μ_k‖²",
+     "nota": "Each iteration does not increase J: it converges to a local minimum"
+    }
+   ],
+   "narracion": [
+    "The distance is Euclidean, and each point is assigned to the centroid that minimizes that distance. The centroid is updated as the mean of the points in its group, which minimizes the sum of squares. The objective function, or inertia, is the sum of the squared distances of each point to its centroid. Each iteration does not increase it, so it converges to a local minimum."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example 1D: points 1, 2, 3, 10, 11, 12 · k = 2 · start μ₁ = 1, μ₂ = 10",
+   "columnas": [
+    "Passed",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Assignment",
+     "Grupo 1: {1, 2, 3} · Grupo 2: {10, 11, 12}"
+    ],
+    [
+     "Update",
+     "μ₁ = (1+2+3)/3 = 2 · μ₂ = (10+11+12)/3 = 11"
+    ],
+    [
+     "New assignment",
+     "No changes → converges"
+    ],
+    [
+     "J",
+     "(1² + 0² + 1²) + (1² + 0² + 1²) = 4"
+    ]
+   ],
+   "nota": "If the start were different, it could remain at a worse local minimum",
+   "narracion": [
+    "With the points one, two, three, ten, eleven and twelve, and k equal to two, with initial centroids one and ten, the assignment forms group one with one, two and three, and group two with ten, eleven and twelve. The centroids become two and eleven. The new assignment doesn't change, so it converges. Inertia is two plus two, equals four. With another start it could remain at a worse local minimum."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Choose k and limitations",
+   "items": [
+    "**Elbow Method**: Plot **J vs k** and look for the point where the improvement flattens out",
+    "**Silhouette**: measures how well separated each point is from other groups",
+    "**K-means++**: initialization that **spreads** the centroids and improves the result",
+    "Sensitive to **scale** (normalize variables) and **outliers**",
+    "It assumes **spherical groups** of similar size; you have to **set k** beforehand"
+   ],
+   "narracion": [
+    "To choose k you use the elbow method, which plots inertia against k and looks for where the improvement flattens out, or the silhouette coefficient, which measures how well separated each point is from other groups. K means plus plus initializes the sparse centroids and improves the result. The algorithm is sensitive to scale, so the variables are normalized, and to outliers. It assumes spherical groups of similar size, and k must be set beforehand."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "K-means is a learning algorithm:",
+   "opciones": [
+    "Supervised",
+    "Unsupervised",
+    "For reinforcement",
+    "Semi-supervised with tags"
+   ],
+   "correcta": "b",
+   "explicacion": "Cluster data without labels: unsupervised learning.",
+   "explicacion_voz": "Cluster data without labels: unsupervised learning."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In K-means, the new centroid of a cluster is calculated as:",
+   "opciones": [
+    "The furthest point",
+    "The first point of the group",
+    "The median of k",
+    "The average of the group's points"
+   ],
+   "correcta": "d",
+   "explicacion": "μ_k = average of the points assigned to group k.",
+   "explicacion_voz": "μ_k = average of the points assigned to group k."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A common method for choosing the number of groups k is:",
+   "opciones": [
+    "The elbow method",
+    "Bayes' theorem",
+    "The chain rules",
+    "The RBF kernel"
+   ],
+   "correcta": "a",
+   "explicacion": "We look for the elbow in the curve of inertia against k.",
+   "explicacion_voz": "We look for the elbow in the curve of inertia against k."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "2D points: A(1, 1), B(2, 1), C(4, 3), D(5, 4). With k = 2 and initial centroids μ₁ = (1, 1) and μ₂ = (5, 4), perform a K-means iteration: assign, recompute the centroids, and compute J.",
+   "narracion_enunciado": "Points in two dimensions: A one, one; B two, one; C four, three; and D five, four. With k equal to two and initial centroids one, one and five, four, perform an iteration of K means: assign, recalculate the centroids, and calculate the inertia.",
+   "solucion": [
+    "A: d₁ = 0, d₂ = 5 → **group 1** · B: d₁ = 1, d₂ ≈ 4.24 → **group 1**",
+    "C: d₁ ≈ 3.61, d₂ ≈ 1.41 → **group 2** · D: d₂ = 0 → **group 2**",
+    "**μ₁** = ((1+2)/2, (1+1)/2) = **(1.5, 1)**",
+    "**μ₂** = ((4+5)/2, (3+4)/2) = **(4.5, 3.5)**",
+    "**J** = 0.25 + 0.25 + 0.5 + 0.5 = **1.5**"
+   ],
+   "narracion_solucion": [
+    "A is at zero distance from centroid one and five from two: group one. B is one from the first and four point twenty-four from the second: group one. C is three point sixty-one from the first and one point forty-one from the second: group two. D is zero from the second: group two. The new centroids are one point five, one for group one, and four point five, three point five for group two. Inertia is zero point twenty-five, plus zero point twenty-five, plus zero point five, plus zero point five: one point five."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Supervised**, **unsupervised**, **semi-supervised**, **by reinforcement**",
+    "**K-means**: assign to nearest → **recalculate mean**",
+    "**J = ΣΣ ‖x − μ_k‖²** (inertia), converges to local minimum",
+    "**Choose k**: elbow, silhouette · **k-means++** to start",
+    "Sensitive to **scale**, **outliers**, **spherical** groups"
+   ],
+   "narracion": [
+    "Takeaway to the exam: There is supervised, unsupervised, semi-supervised, and reinforcement learning. K means maps each point to the nearest centroid and recalculates the centroids as the mean. It minimizes inertia, the sum of distances squared, and converges to a local minimum. Elbow and silhouette are used to choose k, and K means plus plus improves initialization. It is sensitive to scale, outliers, and assumes spherical groups."
+   ]
+  }
+ ]
+}

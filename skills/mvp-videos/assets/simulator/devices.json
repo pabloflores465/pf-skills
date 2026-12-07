@@ -1,0 +1,35 @@
+{
+  "_comentario": "Example: edit according to the CONTRACT. Each physical device of the MVP is an entry; each external service (payments, printer, SMS, email, third-party API) is a mock.",
+  "dispositivos": [
+    {"id": "temp-sala", "nombre": "Room temperature (HVAC with PID)", "tipo": "actuador", "modelo": "pid",
+     "unidad": "°C", "rango": [16, 30],
+     "parametros": {"inicial": 27, "setpoint": 22, "kp": 2.0, "ki": 0.15, "kd": 0.5, "tau": 8, "ganancia": 0.3, "ambiente": 28, "u_min": -60, "u_max": 10, "ruido": 0.08},
+     "kalman": {"q": 0.01, "r": 0.05}},
+    {"id": "nivel-tanque", "nombre": "Tank level", "tipo": "sensor", "modelo": "primer_orden",
+     "unidad": "%", "rango": [10, 95],
+     "parametros": {"inicial": 20, "objetivo": 80, "tau": 15, "ruido": 0.6, "deriva_por_s": 1.5},
+     "kalman": {"q": 0.02, "r": 0.4}},
+    {"id": "bascula", "nombre": "Scale (damping)", "tipo": "sensor", "modelo": "segundo_orden",
+     "unidad": "kg", "rango": [0, 50],
+     "parametros": {"inicial": 0, "setpoint": 12.5, "wn": 1.2, "zeta": 0.25, "ruido": 0.05}},
+    {"id": "llegadas", "nombre": "Customer arrivals (Poisson)", "tipo": "sensor", "modelo": "poisson",
+     "unidad": "clientes/tick", "rango": [0, 6],
+     "parametros": {"lambda": 2.0}},
+    {"id": "corriente", "nombre": "AC current", "tipo": "sensor", "modelo": "senoidal",
+     "unidad": "A", "rango": [-15, 15],
+     "parametros": {"offset": 0, "amplitud": 10, "frecuencia_hz": 0.2, "ruido": 0.2}},
+    {"id": "enlace-lora", "nombre": "Gateway RF link", "tipo": "enlace", "modelo": "enlace_rf",
+     "unidad": "dBm", "rango": [-90, 0],
+     "parametros": {"distancia_km": 2.0, "frecuencia_mhz": 915, "ptx_dbm": 14, "gtx_dbi": 2, "grx_dbi": 3, "sensibilidad_dbm": -120, "desvanecimiento_db": 4}}
+  ],
+  "mocks": [
+    {"id": "pasarela-pago", "nombre": "Payment gateway", "latencia_ms": 350, "latencia_sigma_ms": 80, "tasa_error": 0.03,
+     "codigo_error": 502, "mensaje_error": "Payment gateway unavailable (simulated)",
+     "respuesta": {"ok": true, "estado": "APROBADO", "autorizacion": "SIM-OK"}},
+    {"id": "impresora", "nombre": "Thermal printer", "latencia_ms": 120, "tasa_error": 0.05,
+     "codigo_error": 503, "mensaje_error": "Out of paper (simulated)",
+     "respuesta": {"ok": true, "estado": "IMPRESO"}},
+    {"id": "sms", "nombre": "SMS provider", "latencia_ms": 200, "tasa_error": 0.02,
+     "respuesta": {"ok": true, "estado": "ENVIADO"}}
+  ]
+}

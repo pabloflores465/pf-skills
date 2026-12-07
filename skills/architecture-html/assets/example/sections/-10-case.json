@@ -1,0 +1,12 @@
+{
+ "orden": -10,
+ "id": "caso",
+ "nav": "Statement",
+ "bloques": [
+  {
+   "tipo": "enunciado",
+   "titulo": "Statement",
+   "texto": "A distributor uses a single application for orders, inventory, billing and collections. A small change in pricing requires deploying the whole application and stopping dispatch. The modules query the same tables and several rules are documented only in the code. There are six months to improve the ability to make changes without suspending sales. Define which parts are worth intervening first, which dependencies condition the order and how you would evaluate the transition."
+  }
+ ]
+}

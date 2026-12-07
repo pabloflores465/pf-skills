@@ -1,0 +1,192 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Design concepts: architecture, components and user interface",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 12",
+   "titulo": "==design concepts==",
+   "subtitulo": "Design model · principles · architecture · components · user interface",
+   "narracion": [
+    "Review of general systems theory. Topic twelve: software design concepts, with architecture, components and user interface. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is software design?",
+   "items": [
+    "Translates the **requirements model** into a representation of the software that can be **evaluated before programming**",
+    "It is the **base** of construction: it goes from **what** to **how**",
+    "The **design model** includes: **data**, **architecture**, **interface** and **components**",
+    "It is refined from **general to detailed**"
+   ],
+   "narracion": [
+    "Software design translates the requirements model into a representation of the software that can be evaluated before programming. It is the basis of construction, since it goes from what to how. The design model includes data, architecture, interface, and components, and is refined from general to detailed."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Design concepts",
+   "columnas": [
+    "concept",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "abstraction",
+     "Highlight the **essential** and hide the detail"
+    ],
+    [
+     "Modularity",
+     "Divide the software into **modules** that integrate"
+    ],
+    [
+     "Hiding information",
+     "The module **hides** its internal details and exposed an interface"
+    ],
+    [
+     "Functional independence",
+     "**High cohesion** and **low coupling**"
+    ],
+    [
+     "Refinement",
+     "Detail step by step from the abstract"
+    ],
+    [
+     "Refactoring",
+     "Improve the design **without changing** its behavior"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The design concepts: abstraction, which highlights the essential; modularity, which divides the software into modules; information hiding, where the module hides its details and exposes an interface; functional independence, with high cohesion and low coupling; refinement, which details step by step; and refactoring, which improves the design without changing its behavior."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Cohesion and coupling",
+   "a": {
+    "tag": "Cohesion (high desirable)",
+    "color": "verde",
+    "items": [
+     "How **related** are the responsibilities **within** a module",
+     "A module must do **one thing well**"
+    ]
+   },
+   "b": {
+    "tag": "Coupling (low desirable)",
+    "color": "rojo",
+    "items": [
+     "How **dependent** are the modules **on each other**",
+     "Less coupling: **easier changes** and better maintenance"
+    ]
+   },
+   "narracion": [
+    "Cohesion measures how related responsibilities are within a module; If high is desired, a module must do only one thing well. Coupling measures how dependent the modules are on each other; low is desired, because changes are easier."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Architecture and component design",
+   "a": {
+    "tag": "Architecture",
+    "color": "verde",
+    "items": [
+     "**Global structure**: components, relationships and principles",
+     "It is supported by **styles and patterns** (layers, MVC, client-server)",
+     "You define how **quality attributes** are met"
+    ]
+   },
+   "b": {
+    "tag": "Components",
+    "items": [
+     "**Detailed** description of each module: **interfaces, data structures and algorithms**",
+     "We think about **reuse**",
+     "It is the step prior to **code**"
+    ]
+   },
+   "narracion": [
+    "Architecture design defines the global structure: components, relationships and principles, relying on styles and patterns such as layers, M V C and client server. You define how quality attributes are met.",
+    "The component design describes each module in detail: interfaces, data structures and algorithms, with reuse in mind. It is the step prior to the code."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "User Interface Design: Golden Rules (Mandel)",
+   "items": [
+    "**Give control to the user:** flexible modes, ability to interrupt and undo",
+    "**Reduce user memory load:** show options, default values, visible information",
+    "**Make the interface consistent:** same patterns and meanings throughout the system",
+    "Design **taking into account users** and their tasks; **test** with prototypes"
+   ],
+   "narracion": [
+    "In user interface design, Mandel's golden rules are threefold. Give control to the user, with flexible modes and the ability to pause and undo. Reduce user memory load by showing options and default values. And make the interface consistent, with the same patterns and meanings throughout the system. It is always designed with users and their tasks in mind, and tested with prototypes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Designing software with modules that do one thing well and depend little on each other seeks to:",
+   "opciones": [
+    "Low cohesion and high coupling",
+    "High cohesion and low coupling",
+    "High cohesion and high coupling",
+    "Low cohesion and low coupling"
+   ],
+   "correcta": "b",
+   "explicacion": "High cohesion and low coupling: functional independence.",
+   "explicacion_voz": "High cohesion and low coupling: functional independence."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Improving the internal design of the code without changing its external behavior is called:",
+   "opciones": [
+    "abstraction",
+    "Refactoring",
+    "Modularity",
+    "Deployment"
+   ],
+   "correcta": "b",
+   "explicacion": "Refactoring: improving the design without changing the behavior.",
+   "explicacion_voz": "Refactoring: improving the design without changing the behavior."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a golden rule of user interface design?",
+   "opciones": [
+    "Increase user memory load",
+    "Give control to the user",
+    "Change patterns on each screen",
+    "Hide available options"
+   ],
+   "correcta": "b",
+   "explicacion": "Give control to the user; reduce your memory load and maintain consistency.",
+   "explicacion_voz": "A rule of thumb is to give control to the user, while also reducing their memory load and maintaining consistency."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A clinic app has a \"Manager\" class that schedules appointments, charges and sends emails, and changing one function breaks the others; Additionally, each screen uses different buttons and colors. (1) What principles are violated in the class? (2) How to correct it? (3) What golden rule fails in the interface? (4) What architectural style would help separate interface, logic, and data? ==Solve.==",
+   "narracion_enunciado": "Applied case. A clinical application has a Manager class that schedules appointments, charges, and sends emails, and changing one function breaks the others; Additionally, each screen uses different buttons and colors. One: what principles are violated in the class. Two: how to correct it. Three: what golden rule fails in the interface. Four: What architectural style would help separate interface, logic and data. Solve.",
+   "solucion": [
+    "(1) **Low cohesion** and **high coupling**: you do too much and everything depends on everything",
+    "(2) **Modularize**: separate agenda, collection and notification modules; **refactor**",
+    "(3) **Consistency** of the interface",
+    "(4) **Layers** or **MVC**: presentation, business logic and data"
+   ],
+   "narracion_solucion": "Proposal. One: cohesion, which is low, and coupling, which is high, are violated, because it does too much and everything depends on everything. Two: modularize, separating agenda, collection and notification, and refactor. Three: Interface consistency fails. And four: a layered style or M V C, which separates presentation, business logic and data, would help."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Design:** from what to how; data, architecture, interface and components",
+    "**Concepts:** abstraction, modularity, hiding, refinement, refactoring",
+    "**Functional independence:** high cohesion, low coupling",
+    "**Architecture** = global structure; **components** = module details",
+    "**Interface:** user control, less memory, consistency"
+   ],
+   "narracion": [
+    "To take the exam. Design moves from what to how, with data, architecture, interface and components. Concepts: abstraction, modularity, hiding, refinement and refactoring. Functional independence: high cohesion and low coupling. The architecture is the global structure, and the components are the details of the modules. And the interface: user control, less memory load and consistency."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Simulation with Sand",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 8",
+   "titulo": "Simulation with ==Sand==",
+   "subtitulo": "Process orientation · SIMAN · basic modules · example of a productive cell",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic eight: simulation with Arena. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is Sand?",
+   "items": [
+    "Combines the **ease of use** of high-level simulations with the **flexibility** of simulation languages",
+    "**process-oriented** tool: describes the experience of the **entity** as it flows through the system",
+    "More natural than **event** orientation, which requires controlling everything",
+    "Built on **SIMAN** (Simulation Modeling and Analysis): allows you to modify the **underlying code**"
+   ],
+   "narracion": [
+    "Arena combines the ease of use of high-level simulators with the flexibility of simulation languages. It is a process-oriented tool: it describes the entity's experience as it flows through the system, which is more natural than event-oriented. It is built on SIMAN, which allows the underlying code to be modified."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Construction of models in Sand",
+   "a": {
+    "tag": "Two types of modules",
+    "color": "verde",
+    "items": [
+     "**Flowchart:** Connected shapes describing the **logic of the process**, with animation",
+     "**Data:** model information, editable parameters in **spreadsheet**"
+    ]
+   },
+   "b": {
+    "tag": "Project bar",
+    "items": [
+     "**Basic Process:** basic modules",
+     "**Reports:** simulation results",
+     "**Navigate:** views and submodels",
+     "Others: Advanced Process, Advanced Transfer, Blocks and Elements"
+    ]
+   },
+   "narracion": [
+    "In Arena there are two types of modules: flowchart, connected forms that describe the logic of the process, and data, with model information, editable in a spreadsheet.",
+    "The project bar has the Basic Process panel, with the basic modules; Reports, with the results; and Navigate, for views and submodels. There are other panels, such as Advanced Process, Advanced Transfer, and Blocks and Elements."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Entities",
+   "items": [
+    "People or objects, **real or imaginary**, that are **produced or attended to**",
+    "Its movement through the system **changes the state**",
+    "They are **dynamic**: they are **created**, circulate and **come out**",
+    "They have **attributes** (arrival time, priority, color...) that differentiate them"
+   ],
+   "narracion": [
+    "Entities are people or objects, real or imaginary, that are being produced or attended to. Its movement through the system changes the state. They are dynamic: they are created, circulate and come out. And they have attributes, such as arrival time, priority or color, that differentiate them."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Basic modules of the Basic Process panel",
+   "columnas": [
+    "Module",
+    "function"
+   ],
+   "filas": [
+    [
+     "**Create**",
+     "**Starting Point**: Create features based on **time between arrivals**"
+    ],
+    [
+     "**Process**",
+     "**Main Processing**; capture and release **resources**; assign process time"
+    ],
+    [
+     "**Dispose**",
+     "**Endpoint**: deletes entities, recording statistics"
+    ],
+    [
+     "**Assign**",
+     "Assigns values to **variables, attributes**, entity types"
+    ],
+    [
+     "**Decide**",
+     "**Decisions** by condition or by **probability**"
+    ],
+    [
+     "**Record**",
+     "**Collect statistics** (time between departures, costs...)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The basic modules: Create, the starting point, creates entities based on an interarrival time. Process, the main processing, captures and releases resources and allocates process time. Dispose, the endpoint, removes entities by logging statistics. Assign assigns values to variables and attributes. Decide makes decisions by condition or by probability. And Record collects statistics."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Data modules and examples",
+   "a": {
+    "tag": "data modules",
+    "color": "verde",
+    "items": [
+     "**Schedule:** resource or arrival calendars",
+     "**Failure:** resource failures",
+     "**Statistics:** additional statistics and output files"
+    ]
+   },
+   "b": {
+    "tag": "Example: productive cell",
+    "items": [
+     "Lathe **NORM(3,1)** → drill **TRIA(2;3;4,5)** with **operator** → grinding machine **NORM(3,5;1,5)** (minutes)",
+     "Piece arrivals: **EXPO(3.5)** minutes",
+     "Simular **50 horas**"
+    ]
+   },
+   "narracion": [
+    "Data modules include Schedule, for resource or arrival calendars; Failure, for resource failures; and Statistics, for additional statistics and output files.",
+    "In the example of the production cell: a lathe with a normal time of average three and deviation one, a drill with a triangular time of two, three and four point five, which needs an operator, and a grinding machine with a normal time of three point five and one point five. The pieces arrive every exponentially in three point five minutes, and are simulated for fifty hours."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Arena is a simulation tool oriented:",
+   "opciones": [
+    "To the event",
+    "To the process",
+    "Just to the code",
+    "To the database"
+   ],
+   "correcta": "b",
+   "explicacion": "Process-oriented: describes the entity's experience in the system.",
+   "explicacion_voz": "Arena is a process-oriented tool."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which Arena module is the starting point for entities?",
+   "opciones": [
+    "Dispose",
+    "Create",
+    "Decide",
+    "Record"
+   ],
+   "correcta": "b",
+   "explicacion": "Create creates entities and is the starting point.",
+   "explicacion_voz": "Create creates the entities and is the starting point of the model."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To decide that 30% of the parts go to reprocessing, the module is used:",
+   "opciones": [
+    "Decide",
+    "Assign",
+    "Dispose",
+    "Create"
+   ],
+   "correcta": "a",
+   "explicacion": "Decide: decisions by condition or probability.",
+   "explicacion_voz": "Decide allows decisions by condition or by probability."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "They model a supermarket box in Sand. (1) Which module creates clients? (2) What does the collection with the cashier as a resource represent? (3) How to send 20% of customers to express checkout? (4) Which module terminates the client? (5) What is Record for? ==Solve.==",
+   "narracion_enunciado": "Applied case. They model a supermarket box in Sand. One: which module creates the clients. Two: which represents the collection with the cashier as a resource. Three: how to send twenty percent of customers to an express checkout. Four: which module terminates the client. Five: what Record is for. Solve.",
+   "solucion": [
+    "(1) **Create**, with an interarrival time (e.g. EXPO)",
+    "(2) **Process**, capturing and releasing the **cashier resource**",
+    "(3) **Decide**, by **probability** (20% / 80%)",
+    "(4) **Dispose**: entity endpoint",
+    "(5) **Record** compiles **statistics** (times, costs...)"
+   ],
+   "narracion_solucion": "Proposal. One: Create, with an interarrival time, for example exponential. Two: Process, capturing and releasing the cashier resource. Three: Decide, by probability, twenty to eighty percent. Four: Dispose, the end point of the entity. And five: Record collects statistics, such as times and costs."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Sand:** oriented to the **process**; about **SIMAN**",
+    "**flowchart** and **data** modules",
+    "**Create → Process → Decide → Assign → Record → Dispose**",
+    "**Entities** with **attributes**; **resources** in Process",
+    "**Schedule, Failure, Statistics**"
+   ],
+   "narracion": [
+    "To take the exam. Arena is process-oriented and based on SIMAN. It has flowchart and data modules. The typical flow: Create, Process, Decide, Assign, Record and Dispose. Entities have attributes, and resources are used in Process. And the data modules are Schedule, Failure and Statistics."
+   ]
+  }
+ ]
+}

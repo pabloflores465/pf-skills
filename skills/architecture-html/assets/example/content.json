@@ -1,0 +1,205 @@
+{
+ "titulo": "Relevo · Modernization in stages",
+ "marca": "Relevo",
+ "estado": "design",
+ "secciones": [],
+ "trazabilidad": [
+  {
+   "curso": "Technology Business Administration",
+   "video": "07 - Service level management- SLA, OLA and SLR",
+   "concepto": "SLA P1 2 h / P2 8 h / P3 48 h, rollback OLA ≤ 5 min, reader support contract and SLR",
+   "aplicado_en": "backend/app/dominio/estados.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Risk Analysis and Management",
+   "video": "06 - Roles, separation of duties and job rotation",
+   "concepto": "Separation of duties: creator of the list ≠ approver (CHECK + 403)",
+   "aplicado_en": "backend/app/repos/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Systems Analysis, Design and Manufacturing",
+   "video": "09 - GoF design patterns - creational, structural and behavioral",
+   "concepto": "Adapter / anticorruption (`MonolitoMock`, `MonolitoReal`), rules interpreter, Observer",
+   "aplicado_en": "backend/app/adaptadores/monolito.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Systems Architecture- Behavior and Optimization",
+   "video": "12 - Data integration vs application integration- scenarios and challenges",
+   "concepto": "Strangler Fig, facade and outbox to stop sharing tables",
+   "aplicado_en": "backend/app/fachada/enrutador.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Electrical Circuits 1",
+   "video": "01 - Systematic circuit analysis- meshes, knots and triangle-star transformation",
+   "concepto": "Not applicable: the MVP is modernization software; there is no circuit design",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Electrical Circuits 2",
+   "video": "01 - Digital logic: mux, demux, flip-flops, counters and Karnaugh maps",
+   "concepto": "Not applicable: there is no proprietary hardware; docks and readers are simulated",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Free Configuration Course 2",
+   "video": "02 - Random variables and distributions",
+   "concepto": "Order and dispatch flow as Poisson variables of the simulator",
+   "aplicado_en": "simulator/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Project Development 1",
+   "video": "07 - Resources- RACI, effort vs duration and resource calendars",
+   "concepto": "RACI of the transition plan and change management",
+   "aplicado_en": "docs/architecture/sections/80-itil.json",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Project Development 2",
+   "video": "03 - Kanban- flow, WIP and metrics",
+   "concepto": "Definition of Done and lead time of a price change as a flow metric",
+   "aplicado_en": "CONTRATO.md",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Entrepreneurship and Guatemalan Reality",
+   "video": "01 - History, SWOT country and political and social actors",
+   "concepto": "Not applicable: this is the modernization of an existing distributor, not a startup",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Human Factor",
+   "video": "06 - Performance, training and new digital capabilities",
+   "concepto": "Training by role on versioned lists, characterization and rollback",
+   "aplicado_en": "docs/architecture/sections/80-itil.json",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Foundations of Social Order",
+   "video": "01 - Legacy of Greece, Rome and the Middle Ages",
+   "concepto": "Not applicable: historical content with no technical application to the MVP",
+   "aplicado_en": "—",
+   "tipo": "no aplica"
+  },
+  {
+   "curso": "Engineering Economics",
+   "video": "01 - What is economic engineering- opportunity cost and decisions",
+   "concepto": "Opportunity cost: every full deployment stops dispatch; separating pricing avoids it",
+   "aplicado_en": "docs/architecture/sections/20-architecture.json",
+   "tipo": "doc"
+  },
+  {
+   "curso": "Artificial Intelligence",
+   "video": "01 - Introduction to AI and search algorithms",
+   "concepto": "Topological ordering of phases over the dependency graph (graph search)",
+   "aplicado_en": "analitica/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Systems Metrics, Modeling and Simulation",
+   "video": "06 - Queuing Theory II- Kendall and M-M-1 Notation",
+   "concepto": "M/M/c of quoting (λ 20–60 orders/min) and of the monolith with shadow",
+   "aplicado_en": "analitica/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Strategic Planning",
+   "video": "07 - Business models, execution and measurement- BSC and OKR",
+   "concepto": "Transition KPI with baseline and target",
+   "aplicado_en": "backend/app/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Telecommunications Networks",
+   "video": "02 - Hierarchical design of networks and equipment types",
+   "concepto": "Physical network of the site and warehouse by VLAN (designed)",
+   "aplicado_en": "docker-compose.yml",
+   "tipo": "infra"
+  },
+  {
+   "curso": "Robotics and Process Automation",
+   "video": "08 - Industrial automation- PLC, SCADA, IIoT and cobots",
+   "concepto": "Docks and handheld readers as simulated IIoT devices",
+   "aplicado_en": "simulator/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Security",
+   "video": "03 - Access control",
+   "concepto": "RBAC by role, bcrypt and rate limit 5/min/IP",
+   "aplicado_en": "backend/app/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Database Systems 1",
+   "video": "08 - Views, sessions and transactions- ACID, COMMIT and ROLLBACK, deadlocks",
+   "concepto": "SERIALIZABLE transaction for approving and launching a canary",
+   "aplicado_en": "backend/app/repos/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Database Systems 2",
+   "video": "02 - Redo log and database logs",
+   "concepto": "`auditoria` and `cotizaciones` append-only log; outbox as event log (designed)",
+   "aplicado_en": "db/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Wireless Systems",
+   "video": "08 - Empirical and simplified propagation models",
+   "concepto": "RSSI of Wi-Fi handheld readers in the warehouse and disconnection failure (simulated)",
+   "aplicado_en": "simulator/",
+   "tipo": "código"
+  },
+  {
+   "curso": "Real-Time Computer Systems",
+   "video": "05 - Appropriative scheduling, TCB and the tick",
+   "concepto": "10 s tick of the quotation worker and of the gate",
+   "aplicado_en": "backend/app/fachada/compuerta.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Intelligent Systems",
+   "video": "01 - Intelligent systems- classification and representation of knowledge",
+   "concepto": "Knowledge representation: price rules as data and an explainable score",
+   "aplicado_en": "backend/app/precios/reglas.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Operating Systems",
+   "video": "03 - Threads and concurrency models",
+   "concepto": "asyncio quotation worker, gate and concurrent SSE",
+   "aplicado_en": "backend/app/eventos/bus.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "Collaboration and Productivity Software",
+   "video": "04 - ERP- integration of finance and operations",
+   "concepto": "ERP-like monolith (orders, inventory, billing, collections) and its extraction by modules",
+   "aplicado_en": "backend/app/adaptadores/monolito.py",
+   "tipo": "código"
+  },
+  {
+   "curso": "IP Technology",
+   "video": "03 - IP addressing and segmentation (subnetting)",
+   "concepto": "Subnetting 172.28.10.0/24 into /28 and VLSM 10.30.0.0/22",
+   "aplicado_en": "docker-compose.yml",
+   "tipo": "infra"
+  },
+  {
+   "curso": "General Systems Theory",
+   "video": "03 - Basic concepts of systems- entity, attribute, relationship, boundary, environment, entropy and types",
+   "concepto": "Monolith as a coupled system: boundary of each module and relations through shared tables",
+   "aplicado_en": "backend/app/",
+   "tipo": "diagrama"
+  }
+ ],
+ "perfil": "arquitectura"
+}

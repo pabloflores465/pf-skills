@@ -1,0 +1,173 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "LMS and HRMS: education and human resources",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 5",
+   "titulo": "LMS and HRMS: education and human resources",
+   "subtitulo": "Functionalities, indicators and benefits of each system",
+   "narracion": [
+    "In this video we see two business systems: the L M S, for online education, and the H R M S, for human resources management, with their functionalities, indicators and benefits."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "LMS: learning management system",
+   "a": {
+    "tag": "Features",
+    "color": "verde",
+    "items": [
+     "**Courses** and online materials",
+     "**Attendance**, homework and **exams** online",
+     "**Immediate feedback**",
+     "Forums and progress **analysis**"
+    ]
+   },
+   "b": {
+    "tag": "Indicators",
+    "color": "rojo",
+    "items": [
+     "**Course Completion Rate**",
+     "**Calificaciones** promedio",
+     "**Participation** in activities",
+     "**Time** on the platform"
+    ]
+   },
+   "narracion": [
+    "An L M S offers online courses and materials, attendance tracking, homework and exams, immediate feedback, forums and progress analytics. Examples: Blackboard, Moodle and Canvas.",
+    "Indicators such as course completion rate, average grades, participation in activities, and time on the platform are used to measure its impact."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "HRMS: human resources management system",
+   "columnas": [
+    "function",
+    "What solves"
+   ],
+   "filas": [
+    [
+     "**Automated payroll**",
+     "Timely payments and without calculation errors"
+    ],
+    [
+     "**Reclutamiento (ATS)**",
+     "Track candidates without losing information"
+    ],
+    [
+     "**Employee file**",
+     "Personal data and centralized contracts"
+    ],
+    [
+     "**Performance**",
+     "Evaluations and objectives"
+    ],
+    [
+     "**Autoservicio**",
+     "Tickets, vacations and permits online"
+    ]
+   ],
+   "nota": "Examples: Workday, BambooHR, SAP SuccessFactors",
+   "narracion": [
+    "An H R M S offers automated payroll, for timely payments and without calculation errors; recruiting with a candidate tracking system, so as not to lose information; centralized employee file; performance evaluation; and self-service for tickets, vacations and permits. Examples: Workday, BambooHR and SAP SuccessFactors."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Benefits of each system",
+   "a": {
+    "tag": "LMS Benefits",
+    "color": "verde",
+    "items": [
+     "Less **administrative** work for the teacher",
+     "**Faster** Feedback",
+     "Track **attendance and grades**",
+     "Works on **hybrid** courses"
+    ]
+   },
+   "b": {
+    "tag": "Benefits of HRMS",
+    "color": "rojo",
+    "items": [
+     "**Fewer errors** and payroll delays",
+     "Candidatos **organizados**",
+     "**Time savings** for the HR area. HH.",
+     "Employees with **immediate access** to your information"
+    ]
+   },
+   "narracion": [
+    "Benefits of L M S: less administrative work for the teacher, faster feedback, tracking attendance and grades, and functioning in hybrid courses.",
+    "Benefits of H R M S: fewer errors and delays in payroll, organized candidates, time savings for the human resources area, and employees' immediate access to their information."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is an LMS?",
+   "opciones": [
+    "SAP",
+    "Moodle",
+    "Workday",
+    "Salesforce"
+   ],
+   "correcta": "b",
+   "explicacion": "Moodle, Canvas and Blackboard are LMS.",
+   "explicacion_voz": "Moodle, Canvas and Blackboard are L M S."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An ATS within an HRMS serves to:",
+   "opciones": [
+    "Calculate taxes",
+    "Teach courses",
+    "Manage inventory",
+    "Follow up on candidates in recruitment"
+   ],
+   "correcta": "d",
+   "explicacion": "ATS = applicant tracking system.",
+   "explicacion_voz": "A T S is the applicant tracking system."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A direct benefit of HRMS for the employee is:",
+   "opciones": [
+    "Ticket and vacation self-service",
+    "Less training",
+    "More meetings",
+    "Less privacy"
+   ],
+   "correcta": "a",
+   "explicacion": "Access your information without manual procedures.",
+   "explicacion_voz": "Access your information without manual procedures."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Case A: A university wants online education for hybrid courses with attendance, homework, exams, and immediate feedback. Case B: A company with 500 employees does payroll and recruiting by hand, with delays and loss of candidate data. (a) Essential LMS functionalities and indicators. (b) How HRMS solves payroll and recruiting. (c) Two benefits for employees.",
+   "narracion_enunciado": "Case A: A university wants online education for hybrid courses with attendance, homework, exams, and immediate feedback. Case B: A company with five hundred employees does payroll and recruiting by hand, with delays and loss of candidate data. Essential functionalities of the L M S and indicators. How H R M S solves payroll and recruiting. And two benefits for employees.",
+   "solucion": [
+    "LMS: **courses, attendance, assignments, online exams** and **immediate feedback**",
+    "Indicators: **completion**, **grades**, **participation**, time on platform",
+    "HRMS payroll: **automated calculation** → timely payments and fewer errors",
+    "HRMS recruitment: **ATS** centralizes candidates and their history",
+    "Employees: **self-service** of tickets and vacations, and **punctual payments**"
+   ],
+   "narracion_solucion": [
+    "The L M S requires courses, attendance, assignments, online exams, and immediate feedback, and measures completion, grades, participation, and time on the platform. The H R M S automates payroll calculation, with timely payments and fewer errors, and centralizes candidates with a tracking system. Two benefits for employees: self-service of receipts and vacations, and timely payments."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**LMS**: courses, attendance, assignments, exams, feedback",
+    "LMS KPIs: **completion, grades, participation**",
+    "**HRMS**: payroll, recruitment (ATS), file, performance",
+    "Employee Benefit: **self-service** and **on-time payments**",
+    "Justify with **measurable benefits**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The L M S manages courses, attendance, assignments, exams, and feedback, and is measured by completion, grades, and participation. The H R M S manages payroll, recruitment with A T S, file and performance. For the employee, it offers self-service and timely payments. And it is always justified with measurable benefits."
+   ]
+  }
+ ]
+}

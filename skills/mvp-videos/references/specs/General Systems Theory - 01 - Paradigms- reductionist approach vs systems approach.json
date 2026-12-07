@@ -1,0 +1,195 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Paradigms: reductionist approach vs systems approach",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 1",
+   "titulo": "==Paradigms==: reductionism and systems approach",
+   "subtitulo": "Paradigm · Bertalanffy · reductionist approach · systems approach · Boulding levels",
+   "narracion": [
+    "Review of general systems theory. Topic one: paradigms, the reductionist approach and the systems approach. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Paradigm and systems paradigm",
+   "items": [
+    "**Paradigm:** model, pattern or theory that serves as an example to solve problems (Thomas Kuhn)",
+    "**Systems paradigm:** introduced around **1930 by Ludwig von Bertalanffy**, accepted since **1945**",
+    "Models objects **with purposes or objectives**, in a delimited environment, which **evolve without losing their identity** (Le Moigne)",
+    "When modeling an object: **functional**, **organic** and **genetic** aspects"
+   ],
+   "narracion": [
+    "A paradigm is a model, pattern or theory that serves as an example for solving problems. The term was popularized by Thomas Kuhn. The systems paradigm was introduced by Ludwig von Bertalanffy around 1930, and was accepted since 1945.",
+    "It models objects with purposes or objectives, in a delimited environment, that evolve without losing their identity. When modeling, three aspects are addressed: functional, organic and genetic."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Reductionist approach and systems approach",
+   "a": {
+    "tag": "reductionist",
+    "color": "rojo",
+    "items": [
+     "Study a complex phenomenon **analyzing its parts**",
+     "Separate the whole to **facilitate your study**",
+     "By superimposing the parts you return to the whole"
+    ]
+   },
+   "b": {
+    "tag": "Of systems",
+    "color": "verde",
+    "items": [
+     "Complex systems have **many parts and complex interactions**",
+     "Its **medium** and **totality** are taken into account.",
+     "The whole matters, but also **components and interactions**"
+    ]
+   },
+   "narracion": [
+    "The reductionist approach studies a complex phenomenon by analyzing its component parts. It separates the whole to facilitate its study, and by superimposing the parts it returns to the whole.",
+    "The systems approach considers that, as systems become more complex, with more parts and interactions, the explanation must take into account their environment and their totality. A totalizing concept is important, but you also have to know the components and their interactions."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "TGS objectives and approaches to achieve them",
+   "items": [
+    "**Low ambition, high confidence:** discover **isomorphisms** between disciplines and useful models in at least two fields",
+    "**High level of ambition:** a **spectrum of theories**, a **system of systems**, with a **gestalt** function",
+    "**Gestalt:** the whole is different from the sum of its parts",
+    "**First approach:** observe the empirical universe and find general phenomena (population, growth, information)",
+    "**Second approach:** sort the fields in a **hierarchy** of complexity"
+   ],
+   "narracion": [
+    "General systems theory can set objectives of different ambitions. With low ambition and high confidence, it seeks to discover isomorphisms, that is, similarities between disciplines. With high ambition, it seeks a spectrum of theories, a system of systems, with a gestalt function: the whole is different than the sum of the parts.",
+    "There are two approaches: observe the empirical universe and find general phenomena, or arrange the fields in a hierarchy of complexity."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Hierarchy of complexity levels",
+   "columnas": [
+    "level",
+    "guy",
+    "Example"
+   ],
+   "filas": [
+    [
+     "1",
+     "static structures",
+     "Electrons in the atom"
+    ],
+    [
+     "2",
+     "Simple dynamic systems",
+     "solar system"
+    ],
+    [
+     "3",
+     "Cybernetic or control systems",
+     "Thermostat"
+    ],
+    [
+     "4",
+     "Open systems",
+     "The cell"
+    ],
+    [
+     "5",
+     "Genetic-social",
+     "The plants"
+    ],
+    [
+     "6",
+     "Animal",
+     "animals"
+    ],
+    [
+     "7",
+     "The man",
+     "human being"
+    ],
+    [
+     "8",
+     "Social structures",
+     "a company"
+    ],
+    [
+     "9",
+     "transcendent systems",
+     "Absolute"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The nine levels of complexity: one, static structures, like the atom. Two, simple dynamical systems, like the solar system. Three, cybernetic systems, like the thermostat. Four, open systems, like the cell. Five, social genetics, like plants. Six, animal. Seven, the man. Eight, social structures, such as a company. And nine, transcendent systems."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Who introduced the systems paradigm around 1930?",
+   "opciones": [
+    "Norbert Wiener",
+    "Ludwig von Bertalanffy",
+    "Thomas Kuhn",
+    "Peter Drucker"
+   ],
+   "correcta": "b",
+   "explicacion": "Ludwig von Bertalanffy introduced the systems paradigm around 1930.",
+   "explicacion_voz": "Ludwig von Bertalanffy introduced the systems paradigm around 1930."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Studying a complex phenomenon by analyzing only the parts that compose it corresponds to the approach:",
+   "opciones": [
+    "Of systems",
+    "Gestalt",
+    "Cyber",
+    "reductionist"
+   ],
+   "correcta": "d",
+   "explicacion": "The reductionist approach analyzes a phenomenon through its parts.",
+   "explicacion_voz": "The reductionist approach analyzes a phenomenon through its parts."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the hierarchy of levels, the thermostat is an example of:",
+   "opciones": [
+    "static structure",
+    "open system",
+    "Cybernetic or control system",
+    "transcendent system"
+   ],
+   "correcta": "c",
+   "explicacion": "The thermostat is the example of the third level: cybernetic or control systems.",
+   "explicacion_voz": "The thermostat is the example of the third level: cybernetic or control systems."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A clinical analyzes why patient satisfaction dropped. A team reviews only each department separately; another studies how admission, laboratory and pharmacy and the environment (insurers, competition) interact. (1) What approach does each team use? (2) Which best explains the problem? (3) What level of complexity is the clinic? ==Solve.==",
+   "narracion_enunciado": "Applied case. A clinical analyzes why patient satisfaction dropped. A team reviews only each department separately; another studies how admission, laboratory and pharmacy, and the environment, interact with insurers and competition. One: what approach each team uses. Two: which best explains the problem. Three: what level of complexity is the clinic. Solve.",
+   "solucion": [
+    "(1) First team: **reductionist**; second team: **systems approach**",
+    "(2) The **systems approach**: considers interactions, wholeness and **environment**",
+    "(3) **Level 8: social structure** (organization)",
+    "Ideal: know components **and** their interactions"
+   ],
+   "narracion_solucion": "Proposal. One: the first team uses the reductionist approach and the second the systems approach. Two: the systems approach explains the problem better, because it considers the interactions, the whole and the middle. Three: the clinic is a social structure, level eight. The ideal is to know the components and also their interactions."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Systems paradigm:** Bertalanffy (1930), models objects with",
+    "**Reductionist:** analyzes the parts; **of systems:** whole, parts, interactions and medium",
+    "**TGS:** isomorphisms; **system of systems**; Gestalt",
+    "**9 levels:** from the atom to transcendent systems",
+    "A company is **level 8** (social structure)"
+   ],
+   "narracion": [
+    "To take the exam. Systems paradigm: Bertalanffy, 1930, models objects with purposes. The reductionist analyzes the parts; that of systems considers the whole, the parts, the interactions and the environment. The T G S looks for isomorphisms and a system of systems, with gestalt. There are nine levels, from the atom to transcendent systems. And a company is level eight."
+   ]
+  }
+ ]
+}

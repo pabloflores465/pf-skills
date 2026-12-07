@@ -1,0 +1,224 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "Fundamentals: telecommunications, organizations and OSI / TCP-IP models",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 1",
+   "titulo": "Fundamentals: ==OSI== and TCP/IP",
+   "subtitulo": "Telecommunications · organisms · layers",
+   "narracion": [
+    "Review of telecommunications networks. Topic one: foundations, organisms and the O S I and TCP I P models. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What are telecommunications?",
+   "items": [
+    "Branch of technology that studies the **transmission of information**: voice, image, data",
+    "Uses **cables**, **electromagnetic waves**, **infrared**, satellites",
+    "A **network** = **hardware** (physical part) + **software** (logical part)",
+    "The device stores information with **binary code** or **ASCII**"
+   ],
+   "narracion": [
+    "Telecommunications is the branch of technology that studies the transmission of information: voice, image and data. They use cables, electromagnetic waves, infrared and satellites. A network is hardware, the physical part, plus software, the logical part. And the computers store the information with binary code or A S C I I."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Organizations that regulate and standardize",
+   "columnas": [
+    "Bodysuit",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "**ITU**",
+     "International Telecommunication Union"
+    ],
+    [
+     "**ISO**",
+     "International standardization (**OSI** model)"
+    ],
+    [
+     "**IEEE**",
+     "Standards such as Ethernet and WLAN"
+    ],
+    [
+     "**IETF**",
+     "Internet Protocols (RFC)"
+    ],
+    [
+     "**ICANN / IANA**",
+     "Internet Assigned Names and Numbers"
+    ],
+    [
+     "**ANSI · EIA/TIA**",
+     "US and wiring standards"
+    ],
+    [
+     "**ARIN · ISOC**",
+     "Address registration · Internet Society"
+    ]
+   ],
+   "nota": "They are requested in the exam by acronym and function",
+   "narracion": [
+    "The main organizations. The I T U, International Telecommunications Union. The I S O, international standardization, creator of the O S I model. The I triple E, which defines Ethernet and wireless networks. The I E T F, Internet protocols. ICANN and IANA, assigned names and numbers. ANSI, EIA and TIA, United States and wiring standards. And ARIN and ISOC: the address registry and the Internet Society."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "OSI model: layers 1 to 4",
+   "columnas": [
+    "layer",
+    "unit",
+    "Key function"
+   ],
+   "filas": [
+    [
+     "**1 Physics**",
+     "**Bits**",
+     "Medium, voltages, connectors **RJ45, V.35, RS232**"
+    ],
+    [
+     "**2 Enlace**",
+     "**Tramas**",
+     "Media access, **MAC** addresses, detect errors"
+    ],
+    [
+     "**3 Red**",
+     "**Paquetes**",
+     "**Routes** and logical addresses (**IP**), congestion"
+    ],
+    [
+     "**4 Transporte**",
+     "**Segmentos**",
+     "End-to-end delivery, **relay**, order"
+    ]
+   ],
+   "nota": "Critical aspect of the physical layer: signal quality",
+   "narracion": [
+    "Layer one, physical, transmits bits over the medium: voltages, coding, and connectors such as R J forty-five, V thirty-five, and R S two hundred and thirty-two. Layer two, link, handles frames, media access, and M A C addresses, and detects errors. Layer three, network, establishes routes with logical addresses, such as IP, and controls congestion. And layer four, transportation, segments, ensures delivery, relays what was lost, and sorts."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "OSI model: layers 5 to 7",
+   "columnas": [
+    "layer",
+    "Key function",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "**5 Session**",
+     "**Establishes, controls and terminates** connections",
+     "Connection Oriented or Not Connection Oriented"
+    ],
+    [
+     "**6 Presentation**",
+     "**Encoding, compression and encryption**",
+     "Representation formats"
+    ],
+    [
+     "**7 Application**",
+     "**Services** that the user uses",
+     "Mail, file transfer, virtual terminal"
+    ]
+   ],
+   "nota": "Bottom-up mnemonics: Physics, Link, Network, Transport, Session, Presentation, Application",
+   "narracion": [
+    "Layer five, session, establishes, controls, and terminates connections, connection-oriented or non-connection-oriented. Layer six, presentation, does encoding, compression and encryption. And layer seven, application, offers the services that the user uses, such as mail, file transfer, and virtual terminal."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "TCP/IP vs OSI",
+   "nodos": [
+    {
+     "titulo": "Application",
+     "texto": "OSI 5, 6 and 7"
+    },
+    {
+     "titulo": "Transportation",
+     "texto": "OSI 4: TCP and UDP"
+    },
+    {
+     "titulo": "Internet",
+     "texto": "OSI 3: IP"
+    },
+    {
+     "titulo": "Network access",
+     "texto": "OSI 1 and 2"
+    }
+   ],
+   "pie": "TCP/IP has 4 layers; OSI has 7. Both use layers and encapsulate data",
+   "narracion": [
+    "TCP I P has four layers and O S I has seven. The TCP I P application layer groups together layers five, six and seven of O S I. Transport corresponds to layer four, with TCP and UDP. Internet corresponds to layer three, with I P. And network access groups layers one and two. Both use layers and encapsulate data."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which OSI layer uses MAC addresses and handles frames?",
+   "opciones": [
+    "physics",
+    "data link",
+    "Grid",
+    "Transportation"
+   ],
+   "correcta": "b",
+   "explicacion": "Link: frames, MAC and media access control.",
+   "explicacion_voz": "Link: frames, M A C and media access control."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The transport layer data unit is:",
+   "opciones": [
+    "Bit",
+    "Package",
+    "Plot",
+    "Segment"
+   ],
+   "correcta": "d",
+   "explicacion": "Transport works with segments.",
+   "explicacion_voz": "Transport works with segments."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What organization created the OSI reference model?",
+   "opciones": [
+    "ISO",
+    "IEEE",
+    "IETF",
+    "ARIN"
+   ],
+   "correcta": "a",
+   "explicacion": "OSI comes from ISO.",
+   "explicacion_voz": "O S I comes from I S O."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A user sends an email from their laptop (Wi-Fi) to a remote server. Describes what each OSI layer does. (1) Layer 7 and 6. (2) Layer 5 and 4. (3) Layer 3 and 2. (4) Layer 1. ==Solve.==",
+   "narracion_enunciado": "Applied case. A user sends an email from his laptop over Wi-Fi to a remote server. Describe what each O S I layer does. One: layers seven and six. Two: layers five and four. Three: layers three and two. Four: layer one. Solve.",
+   "solucion": [
+    "(1) **Application:** the mail program; **Presentation:** encodes, compresses and **encrypts** the message",
+    "(2) **Session:** opens the connection; **Transportation:** divides it into **segments** and ensures delivery",
+    "(3) **Network:** put source and destination **IP** and choose the route; **Link:** build **plots** with **MAC**",
+    "(4) **Physics:** converts frames into radio (Wi-Fi) **bits/signal**"
+   ],
+   "narracion_solucion": "Proposal. One: application is the mail program; Presentation encodes, compresses and encrypts the message. Two: session opens the connection; Transportation divides it into segments and ensures delivery. Three: network puts the source and destination IP and chooses the route; The link creates frames with M A C addresses. And four: physics converts the frames into bits and into a radio signal."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Telecommunications:** voice, image and data transmission; network = hardware + software",
+    "**Organizations:** ITU, ISO, IEEE, IETF, ICANN, IANA, ANSI, EIA/TIA, ARIN, ISOC",
+    "**OSI:** Physical (bits), Link (frames/MAC), Network (packets/IP), Transport (segments), Session, Presentation, Application",
+    "**TCP/IP:** 4 layers ↔ OSI 7 layers"
+   ],
+   "narracion": [
+    "To take the exam. Telecommunications is the transmission of voice, image and data; The network is hardware plus software. Know the organizations: I T U, I S O, I triple E, I E T F, ICANN, IANA, ANSI, EIA and TIA, ARIN and ISOC. O S I has physics with bits, link with frames and M A C, network with packets and IP, transport with segments, session, presentation and application. And TCP I P has four layers that correspond to the seven of O S I."
+   ]
+  }
+ ]
+}

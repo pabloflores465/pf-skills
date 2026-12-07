@@ -1,0 +1,219 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "What is economic engineering: opportunity cost and decisions",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 1",
+   "titulo": "What is economic engineering: opportunity cost and decisions",
+   "subtitulo": "Optimize scarce resources between alternatives",
+   "narracion": [
+    "In this video we see what economic engineering is, opportunity cost, indifference curves, loss aversion, and the process for making decisions between alternatives."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Economics and economic engineering",
+   "a": {
+    "tag": "Economy",
+    "color": "verde",
+    "items": [
+     "**Allocation of scarce resources**",
+     "Limited resources, extensive needs",
+     "Forces you to **choose** and resign"
+    ]
+   },
+   "b": {
+    "tag": "economic engineering",
+    "color": "rojo",
+    "items": [
+     "**Economic principles** applied to engineering problems",
+     "**Formulate, estimate and evaluate** economic results",
+     "When there are **alternatives** for a purpose"
+    ]
+   },
+   "narracion": [
+    "Economics is the allocation of scarce resources: resources are limited, needs are broad, and we must choose and give up.",
+    "Engineering economics is the application of economic principles to engineering problems. It involves formulating, estimating and evaluating economic results when there are alternatives to achieve a defined purpose. It is used in healthcare, banks, home, roads and more."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "opportunity cost",
+   "formulas": [
+    {
+     "nombre": "Definition",
+     "expr": "value of the second-best option",
+     "nota": "what I stopped gaining by choosing another alternative"
+    },
+    {
+     "nombre": "Example",
+     "expr": "I choose A (Q600) instead of B (Q450)",
+     "nota": "opportunity cost of A = Q450"
+    }
+   ],
+   "narracion": [
+    "The cost opportunity is the cost of not making the second best option: what I lost by choosing another alternative. For example, if I choose alternative A, which earns six hundred quetzales, instead of B, which earns four hundred and fifty, the opportunity cost of A is four hundred and fifty quetzales."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Indifference (or preference) curves",
+   "columnas": [
+    "Property",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Combinations",
+     "Same satisfaction between two goods"
+    ],
+    [
+     "Convex to the origin",
+     "The more you have of one good, the less you sacrifice for another"
+    ],
+    [
+     "Negative slope",
+     "To have more than one, you give up part of the other"
+    ],
+    [
+     "They do not intersect",
+     "Transitivity principle"
+    ],
+    [
+     "Insatiability",
+     "The furthest curve from the origin is chosen."
+    ]
+   ],
+   "nota": "At any point on the same curve the utility is the same",
+   "narracion": [
+    "Indifference curves show combinations of two goods that give the same satisfaction. They are convex to the origin, have a negative slope, they never intersect, due to the principle of transitivity, and the furthest one from the origin is always chosen, due to the axiom of insatiability. At any point on the same curve the utility is the same."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Loss aversion",
+   "a": {
+    "tag": "central idea",
+    "color": "rojo",
+    "items": [
+     "**Losing hurts more** than winning",
+     "Losses **hurt twice as much**",
+     "It is an expression of **fear**"
+    ]
+   },
+   "b": {
+    "tag": "Implication",
+    "color": "verde",
+    "items": [
+     "We decide **with bias** if we do not measure",
+     "You have to evaluate with **numbers**",
+     "Compare **all** alternatives"
+    ]
+   },
+   "narracion": [
+    "Loss aversion means that losing hurts more than winning: losses hurt twice as much. It is an expression of fear.",
+    "That is why we decide with bias if we do not measure. You have to evaluate with numbers and compare all the alternatives."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Decision process in economic engineering",
+   "pasos": [
+    {
+     "titulo": "Understand the problem",
+     "texto": ""
+    },
+    {
+     "titulo": "Gather information and define alternatives",
+     "texto": ""
+    },
+    {
+     "titulo": "Estimate flows and choose criteria",
+     "texto": ""
+    },
+    {
+     "titulo": "Evaluate (with sensitivity analysis)",
+     "texto": ""
+    },
+    {
+     "titulo": "Choose, implement and monitor results",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The decision process begins with understanding the problem.",
+    "Information is then gathered and alternatives are defined.",
+    "The flows are estimated and the criteria are chosen.",
+    "It is evaluated, with sensitivity analysis.",
+    "And finally the best alternative is chosen, implemented and the results are monitored."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Economic engineering mainly seeks:",
+   "opciones": [
+    "Evaluate alternatives to optimize resources",
+    "Manufacturing products",
+    "Reduce taxes",
+    "Hire staff"
+   ],
+   "correcta": "a",
+   "explicacion": "Applies economic principles to formulate, estimate and evaluate alternatives.",
+   "explicacion_voz": "Applies economic principles to formulate, estimate and evaluate alternatives."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The cost opportunity is:",
+   "opciones": [
+    "The initial cost",
+    "The total cost",
+    "The value of the second best option that is given up",
+    "The tax"
+   ],
+   "correcta": "c",
+   "explicacion": "This is what is lost by not choosing the second best option.",
+   "explicacion_voz": "This is what is lost by not choosing the second best option."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What property do indifference curves NOT satisfy?",
+   "opciones": [
+    "Negative slope",
+    "be convex to the origin",
+    "Don't cross",
+    "Cross each other"
+   ],
+   "correcta": "d",
+   "explicacion": "Indifference curves never cross, due to transitivity.",
+   "explicacion_voz": "Indifference curves never cross, due to transitivity."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "You have Q5,000 and three options for one year: A) a deposit that earns Q600; B) a fund that earns Q450; C) save it without profit. (a) What would you choose? (b) What is the opportunity cost of your choice? (c) What would happen to the opportunity cost if you chose C?",
+   "narracion_enunciado": "You have five thousand quetzales and three options for one year. A, a deposit that earns six hundred. B, a fund that earns four hundred and fifty. C, save it without profit. What would you choose? What is the opportunity cost of your choice. And what would happen to the opportunity cost if you chose C.",
+   "solucion": [
+    "You choose **A**: higher profit (Q600)",
+    "Opportunity cost of A = **Q450** (second best option, B)",
+    "If you choose **C**, the opportunity cost is **Q600** (you give up the best, A)",
+    "It is compared with numbers to avoid deciding due to **fear of losing**"
+   ],
+   "narracion_solucion": [
+    "A is chosen, because it has the highest profit, six hundred quetzales. Its opportunity cost is four hundred and fifty, which is the second best option, B. If C were chosen, the opportunity cost would be six hundred, because the best option is given up. And it is compared with numbers to avoid deciding for fear of losing."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Economy**: allocation of scarce resources",
+    "**Eng. economic**: formulate, estimate and evaluate alternatives",
+    "**Opportunity cost**: second best option",
+    "**Indifference curves**: convex, negative slope, do not intersect",
+    "**Loss aversion**: they hurt twice as much"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Economics is the allocation of scarce resources. Economic engineering formulates, estimates and evaluates alternatives. Opportunity cost is the next best thing. Indifference curves are convex, negatively sloping, and do not intersect. And loss aversion makes losses hurt twice as much."
+   ]
+  }
+ ]
+}

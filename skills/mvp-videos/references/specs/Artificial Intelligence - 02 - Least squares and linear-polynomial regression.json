@@ -1,0 +1,199 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Least squares and linear/polynomial regression",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 2",
+   "titulo": "Least squares and linear and polynomial regression",
+   "subtitulo": "Fit models to data minimizing error",
+   "narracion": [
+    "In this video we see the least squares criterion, simple and multiple linear regression, and polynomial regression, with their risks of overfitting."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Least squares criterion",
+   "formulas": [
+    {
+     "nombre": "Linear model",
+     "expr": "ŷ = w₀ + w₁·x   ·   ŷ = Xw (matrix form)",
+     "nota": "w₀: intercept · w₁: slope"
+    },
+    {
+     "nombre": "Cost function (sum of squared errors)",
+     "expr": "J(w) = Σ (yᵢ − ŷᵢ)² = ‖y − Xw‖²",
+     "nota": "We choose w that minimizes J: the quadratic error"
+    },
+    {
+     "nombre": "normal equations",
+     "expr": "w = (XᵀX)⁻¹ · Xᵀ · y",
+     "nota": "Closed solution if XᵀX is investable"
+    }
+   ],
+   "narracion": [
+    "The linear model is y hat equals w zero plus w one times x, or in matrix form, X times w. The least squares criterion chooses the weights that minimize the sum of the squared errors, J of w. By differentiating and equating to zero, the normal equations are obtained: w is the inverse of X transposed by"
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Simple linear regression: formulas",
+   "formulas": [
+    {
+     "nombre": "Earring",
+     "expr": "w₁ = Σ (xᵢ − x̄)(yᵢ − ȳ) / Σ (xᵢ − x̄)²",
+     "nota": "Covariance between x and y, on the variance of x"
+    },
+    {
+     "nombre": "Intercept",
+     "expr": "w₀ = ȳ − w₁ · x̄",
+     "nota": "The line passes through the point (x̄, ȳ)"
+    },
+    {
+     "nombre": "Goodness of fit",
+     "expr": "R² = 1 − SSE / SST",
+     "nota": "SSE = Σ(y − ŷ)² · SST = Σ(y − ȳ)² · R² close to 1 = good fit"
+    }
+   ],
+   "narracion": [
+    "In simple linear regression, the slope is the sum of the products of the deviations from x and y, divided by the sum of the deviations from x squared. The intercept is the mean of y minus the slope times the mean of x, so the line passes through the point of the means. Goodness of fit is measured with R squared, one minus S S E over S S T: close to one is a good fit."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: x = 1, 2, 3, 4 · y = 2, 3, 5, 6",
+   "columnas": [
+    "Passed",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Socks",
+     "x̄ = 2.5 · ȳ = 4",
+     "—"
+    ],
+    [
+     "Σ(x−x̄)(y−ȳ)",
+     "3 + 0.5 + 0.5 + 3",
+     "7"
+    ],
+    [
+     "Σ(x−x̄)²",
+     "2.25 + 0.25 + 0.25 + 2.25",
+     "5"
+    ],
+    [
+     "Slope and intercept",
+     "w₁ = 7/5 · w₀ = 4 − 1.4·2.5",
+     "w₁ = 1.4 · w₀ = 0.5"
+    ],
+    [
+     "Prediction at x = 5",
+     "0.5 + 1.4·5",
+     "ŷ = 7.5"
+    ]
+   ],
+   "nota": "Fitted line: ŷ = 0.5 + 1.4x",
+   "narracion": [
+    "With x equal to one, two, three and four, and with y equal to two, three, five and six, the means are two point five and four. The sum of products of deviations is seven, and the sum of deviations of x squared is five. The slope is seven times five, one point four, and the intercept is four minus one point four times two point five, zero point five. The line is y hat equals zero point five plus one point four x, and at x equals five predicts seven point five."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Polynomial regression",
+   "a": {
+    "tag": "Idea",
+    "color": "verde",
+    "items": [
+     "Model: **ŷ = w₀ + w₁x + w₂x² + … + w_d·x^d**",
+     "Still **linear in w parameters**",
+     "It is assembled with the matrix of **characteristics [1, x, x², …]**",
+     "It is solved with the same **normal equations**"
+    ]
+   },
+   "b": {
+    "tag": "risk",
+    "color": "rojo",
+    "items": [
+     "**low** degree: underfit (high bias)",
+     "**high** degree: **overfitting** (high variance)",
+     "With d = n − 1 it goes through all the points but **generalizes poorly**",
+     "Choose the degree with **validation** or **regularization**"
+    ]
+   },
+   "narracion": [
+    "Polynomial regression adjusts a polynomial of degree d, but is still linear in the parameters, because a matrix is assembled with the characteristics one, x, x squared, and so on up to x to d, and is solved with the same normal equations.",
+    "The risk is overfitting: a low degree underfits, with high bias, and a high degree overfits, with high variance. With degree n minus one it goes through all the points, but generalizes poorly. The grade is chosen with validation or regularization."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The least squares criterion minimizes:",
+   "opciones": [
+    "The sum of the errors",
+    "The maximum error",
+    "The sum of the squared errors",
+    "The number of parameters"
+   ],
+   "correcta": "c",
+   "explicacion": "Minimize J = Σ(y − ŷ)².",
+   "explicacion_voz": "Minimize J = Σ(y − ŷ)²."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In simple linear regression, the intercept is:",
+   "opciones": [
+    "w₀ = ȳ − w₁·x̄",
+    "w₀ = w₁ / x̄",
+    "w₀ = x̄ − ȳ",
+    "w₀ = Σy"
+   ],
+   "correcta": "a",
+   "explicacion": "The line passes through (x̄, ȳ): w₀ = ȳ − w₁·x̄.",
+   "explicacion_voz": "The line passes through (x̄, ȳ): w₀ = ȳ − w₁·x̄."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The polynomial regression is:",
+   "opciones": [
+    "Nonlinear in parameters",
+    "Impossible with normal equations",
+    "Always better with high grade",
+    "Linear in parameters"
+   ],
+   "correcta": "d",
+   "explicacion": "It is linear in w: only the characteristics change.",
+   "explicacion_voz": "It is linear in w: only the characteristics change."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With the data x = 1, 2, 3, 4 and y = 2, 3, 5, 6, we already know that ŷ = 0.5 + 1.4x. Calculate the residuals, the SSE and the R².",
+   "narracion_enunciado": "With the data x equal to one, two, three and four, and with y equal to two, three, five and six, we already know that y hat is zero point five plus one point four x. Calculate the residuals, the S S E and the R squared.",
+   "solucion": [
+    "Predicciones: **1.9, 3.3, 4.7, 6.1**",
+    "Residuos (y − ŷ): **0.1, −0.3, 0.3, −0.1**",
+    "**SSE** = 0.01 + 0.09 + 0.09 + 0.01 = **0.20**",
+    "**SST** = (−2)² + (−1)² + 1² + 2² = **10**",
+    "**R² = 1 − 0.20/10 = 0.98** → very good fit"
+   ],
+   "narracion_solucion": [
+    "The predictions are one point nine, three point three, four point seven and six point one. The residuals are zero point one, minus zero point three, zero point three, and minus zero point one. The S S E is zero point zero one, plus zero point zero nine, plus zero point zero nine, plus zero point zero one: zero point twenty. The S S T is four plus one plus one plus four, ten. So R squared is one minus zero point twenty times ten, zero point ninety-eight: a very good fit."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Least squares**: minimize **Σ(y − ŷ)²**",
+    "**w = (XᵀX)⁻¹Xᵀy** (normal equations)",
+    "**w₁ = Sxy/Sxx** · **w₀ = ȳ − w₁x̄**",
+    "**R² = 1 − SSE/SST**",
+    "Polynomial: **linear in w**, beware of **overfitting**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: least squares minimizes the sum of the squared errors. The normal equations give w equal to the inverse of X transposed X, times X transposed y. The slope is S x y between S x x, and the intercept is the mean of y minus the slope times the mean of x. R squared is one minus S S E over S S T. And the polynomial regression is linear in the parameters, but you have to take care of overfitting."
+   ]
+  }
+ ]
+}

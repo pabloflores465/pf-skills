@@ -1,0 +1,235 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "DWDM – Dense Wavelength Multiplexing",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 9",
+   "titulo": "==DWDM==: dense wavelength multiplexing",
+   "subtitulo": "Lambdas · channels · EDFA · OTN",
+   "narracion": [
+    "Review of telecommunications networks. Topic nine: D W D M, dense wavelength multiplexing. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Why DWDM?",
+   "a": {
+    "tag": "The problem",
+    "color": "verde",
+    "items": [
+     "In **STM-64 (10 Gbps)** the bit width is **picoseconds**",
+     "Above that speed the fiber **alters its transmission parameters**",
+     "**disturbances** appear: decrease in amplitude and **distortion** of pulses"
+    ]
+   },
+   "b": {
+    "tag": "The solution",
+    "items": [
+     "Instead of speeding up a single channel, **send multiple wavelengths** over the same fiber",
+     "Each wavelength (**lambda**, a “color”) carries an independent **channel**",
+     "**capacity** is multiplied without laying more fiber"
+    ]
+   },
+   "narracion": [
+    "The problem: in S T M sixty-four, at ten gigabits, the bit width is picoseconds. Above that speed the fiber alters its parameters and disturbances appear: lower pulse amplitude and distortion.",
+    "The solution: Instead of speeding up a single channel, send multiple wavelengths over the same fiber. Each lambda, in color, carries an independent channel, and the capacity is multiplied without laying more fiber."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is DWDM?",
+   "items": [
+    "**Dense Wavelength Division Multiplexing**: very dense form of **WDM**",
+    "Transmits **simultaneously** many signals of **different wavelengths** over **a single fiber**",
+    "Each channel uses a different lambda, so they **do not interfere with each other**",
+    "The receiver uses a **demultiplexer** that separates the lambdas"
+   ],
+   "narracion": [
+    "D W D M stands for dense wavelength division multiplexing. It is a very dense form of W D M. It simultaneously transmits many signals of different wavelengths over a single fiber. Each channel uses a different lambda, so they don't interfere with each other. And the receiver uses a demultiplexer that separates the lambdas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Technical specifications",
+   "columnas": [
+    "parameters",
+    "Worth"
+   ],
+   "filas": [
+    [
+     "**Wavelength range**",
+     "**1530 – 1625 nm**"
+    ],
+    [
+     "**Number of channels**",
+     "Hasta **80 – 96**"
+    ],
+    [
+     "**Channel spacing**",
+     "**0,8 a 0,4 nm**"
+    ],
+    [
+     "**Speed per channel**",
+     "Hasta **100 Gbps**"
+    ]
+   ],
+   "nota": "Total capacity = number of channels × speed per channel",
+   "narracion": [
+    "The wavelength range is from one thousand five hundred thirty to one thousand six hundred twenty-five nanometers. Supports up to eighty to ninety-six channels. The channel spacing is zero point eight to zero point four nanometers. And the speed reaches up to one hundred gigabits per channel. Total capacity is the number of channels times the speed per channel."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "How a DWDM link works",
+   "nodos": [
+    {
+     "titulo": "lasers",
+     "texto": "One lambda per channel"
+    },
+    {
+     "titulo": "Multiplexor",
+     "texto": "Combine in one fiber"
+    },
+    {
+     "titulo": "Amplifier",
+     "texto": "Strengthens all channels"
+    },
+    {
+     "titulo": "Demultiplexer",
+     "texto": "Separate the lambdas"
+    },
+    {
+     "titulo": "Receiver",
+     "texto": "Convert to data"
+    }
+   ],
+   "pie": "The amplification is optical: the signal is not converted to electrical",
+   "narracion": [
+    "How a link works: one laser per channel, each with its lambda; the multiplexer combines everything into one fiber; amplifiers boost all channels at once; the demultiplexer separates the lambdas; and the receiver converts each one into data. The amplification is optical: the signal is not converted to electrical."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Amplification and management",
+   "columnas": [
+    "elements",
+    "function"
+   ],
+   "filas": [
+    [
+     "**EDFA**",
+     "**Erbium-doped fiber** amplifier"
+    ],
+    [
+     "**SOA**",
+     "**semiconductor** optical amplifier"
+    ],
+    [
+     "**Raman**",
+     "Amplifies **in the fiber itself**"
+    ],
+    [
+     "**Filters and diffraction gratings**",
+     "**Multiplex and demultiplex** wavelengths"
+    ],
+    [
+     "**Network management**",
+     "Measures **quality and power per channel** and adjusts lambda and power"
+    ]
+   ],
+   "nota": "DWDM-OTN: optical transport in high capacity networks",
+   "narracion": [
+    "E D F A is the erbium doped fiber amplifier. S O A is the semiconductor optical amplifier. Raman amplifies in the fiber itself. Interference filters and diffraction gratings multiplex and demultiplex wavelengths. And network management measures the quality and power of each channel, and adjusts lambda and power. D W D M with O T N is optical transport in high capacity networks."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "DWDM Applications",
+   "a": {
+    "tag": "Networks and data centers",
+    "color": "verde",
+    "items": [
+     "**Long distance telecommunications trunks**",
+     "**Interconnection of data centers** and buildings",
+     "More **speed and reliability** between servers"
+    ]
+   },
+   "b": {
+    "tag": "Media and science",
+    "items": [
+     "**HD and UHD video** without quality loss",
+     "**Cable and satellite television**",
+     "**Science:** optical signals, for example in **LIGO**"
+    ]
+   },
+   "narracion": [
+    "In networks and data centers: long-distance trunks, interconnection of data centers and buildings, with more speed and reliability between servers.",
+    "In media and science: lossless HD and U HD video, cable and satellite television, and optical signals in scientific experiments, such as L I G O."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What distinguishes each channel in DWDM?",
+   "opciones": [
+    "Your IP address",
+    "Your wavelength (lambda)",
+    "Your cell size",
+    "Your DLCI number"
+   ],
+   "correcta": "b",
+   "explicacion": "Each channel travels at a different lambda on the same fiber.",
+   "explicacion_voz": "Each channel travels at a different lambda on the same fiber."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which amplifier uses erbium doped fiber?",
+   "opciones": [
+    "Raman",
+    "SOA",
+    "electric regenerator",
+    "EDFA"
+   ],
+   "correcta": "d",
+   "explicacion": "EDFA = Erbium-Doped Fiber Amplifier.",
+   "explicacion_voz": "E D F A means Erbium Doped Fiber Amplifier."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If a DWDM system has 40 100 Gbps channels, its total capacity is:",
+   "opciones": [
+    "4Tbps",
+    "400Gbps",
+    "40Gbps",
+    "10Tbps"
+   ],
+   "correcta": "a",
+   "explicacion": "40 × 100 Gbps = 4,000 Gbps = 4 Tbps.",
+   "explicacion_voz": "Forty times one hundred gigabits is four thousand gigabits, four terabits."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An operator must carry 8 Tbps between two cities with a single fiber. (1) How many 100 Gbps channels do you need? (2) Does it fit in a 96 channel system? (3) Why are amplifiers required in a long span? (4) What advantage does DWDM give compared to laying more fibers? ==Solve.==",
+   "narracion_enunciado": "Applied case. An operator must carry eight terabits between two cities with a single fiber. One: how many hundred gigabit channels do you need. Two: it fits into a ninety-six channel system. Three: why amplifiers are required on a long stretch. Four: what advantage does D W D M give compared to laying more fibers. Solve.",
+   "solucion": [
+    "(1) **8,000 Gbps ÷ 100 Gbps = 80 channels**",
+    "(2) **Yes**: 80 ≤ 96 channels",
+    "(3) The optical signal **attenuates with distance**: **EDFA** or another amplifier reinforces it",
+    "(4) **Multiply the capacity** of the existing fiber: **less cost and work**"
+   ],
+   "narracion_solucion": "Proposal. One: eight thousand gigabits between one hundred, eighty channels. Two: yes, because eighty is less than ninety-six. Three: The optical signal attenuates with distance, and is reinforced by an E D F A or other amplifier. And four: it multiplies the capacity of the existing fiber, with less cost and less work."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**DWDM:** many **lambdas** on **a single fiber**, each one channel",
+    "**1530–1625 nm**, up to **80–96 channels**, spacing **0.8–0.4 nm**, up to **100 Gbps** per channel",
+    "**Capacity = channels × speed per channel**",
+    "**EDFA/SOA/Raman** amplify without going electric; uses: trunks and data centers"
+   ],
+   "narracion": [
+    "To take the exam. D W D M puts many lambdas on a single fiber, each like a channel. It operates between one thousand five hundred thirty and one thousand six hundred twenty-five nanometers, with up to eighty to ninety-six channels, spacing from zero point eight to zero point four nanometers, and up to one hundred gigabits per channel. Capacity is channels per speed per channel. And E D F A, S O A and Raman amplify without going electric; It is used in trunks and data centers."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "AI Performance: MLPerf, GPU, and Power",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 6",
+   "titulo": "AI Performance: MLPerf, GPU, and Power",
+   "subtitulo": "How to measure and compare machine learning systems",
+   "narracion": [
+    "In this video we see how the performance of artificial intelligence systems is measured: the MLPerf benchmark, why GPUs accelerate machine learning, and how to compare speed, cost and energy consumption."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "MLPerf (MLCommons): standard AI benchmark",
+   "columnas": [
+    "Part",
+    "What does it measure?",
+    "Primary Metric"
+   ],
+   "filas": [
+    [
+     "Training",
+     "Train a model to a target accuracy",
+     "Time to precision (time-to-train)"
+    ],
+    [
+     "Inference",
+     "Serve predictions with an already trained model",
+     "Latency, performance (queries/s)"
+    ],
+    [
+     "Power/energy",
+     "Consumption measured during execution",
+     "Energy per task, efficiency per watt"
+    ]
+   ],
+   "nota": "Common rules, models and fixed data sets → fair comparisons between hardware",
+   "narracion": [
+    "MLPerf, from MLCommons, is the standard artificial intelligence benchmark. In training it measures the time to train a model to a target accuracy. In inference it measures latency and performance in queries per second with an already trained model. And in power it measures energy consumption per task and efficiency per watt. Use common rules, models, and fixed data sets for fair comparisons between hardware."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "CPU vs GPU",
+   "a": {
+    "tag": "CPU",
+    "color": "rojo",
+    "items": [
+     "**Few powerful cores** (dozens)",
+     "Optimized for **latency** and complex control",
+     "Good at **sequential logic**",
+     "Lower memory bandwidth"
+    ]
+   },
+   "b": {
+    "tag": "GPU",
+    "color": "verde",
+    "items": [
+     "Simple **Thousands of cores**",
+     "Optimized for **parallel performance**",
+     "Excellent in **matrix multiplication** (base of neural networks)",
+     "High memory bandwidth; **tensor cores**"
+    ]
+   },
+   "narracion": [
+    "The C P U has few powerful cores, is optimized for low latency and complex control, and is good at sequential logic, with lower memory bandwidth.",
+    "The GPU has thousands of single cores and is optimized for parallel performance. It is excellent for matrix multiplication, the basis of neural networks, with high memory bandwidth and tensor cores."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Accelerators and performance metrics",
+   "items": [
+    "**TPU / NPU / ASIC**: hardware specialized in neural network operations",
+    "**Throughput**: samples or queries per second",
+    "**Latency**: query response time (ms), key in real time",
+    "**Time to Target Accuracy**: Full Training",
+    "**Energy efficiency**: samples per second per watt · **energy = power × time**"
+   ],
+   "narracion": [
+    "Accelerators such as T P U, N P U and A S I C are hardware specialized in neural network operations. The main metrics are performance, samples or queries per second; latency, the response time of a query, key in real time; time to target accuracy in training; and energy efficiency, samples per second per watt. Energy is power times time."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Formulas to compare systems",
+   "formulas": [
+    {
+     "nombre": "Acceleration (speedup)",
+     "expr": "S = T_base / T_new",
+     "nota": "How many times faster is the new system?"
+    },
+    {
+     "nombre": "Amdahl's Law",
+     "expr": "S = 1 / [ (1 − p) + p / s ]",
+     "nota": "p: accelerable fraction · s: acceleration of that fraction · the rest limits"
+    },
+    {
+     "nombre": "Energy, efficiency and cost",
+     "expr": "E = P · t   ·   η = efficiency / P   ·   cost = E · rate",
+     "nota": "E in kWh if P in kW and t in hours"
+    }
+   ],
+   "narracion": [
+    "The acceleration is the base time divided by the new time. Amdahl's law says that the total acceleration is one over one minus p, plus p over s, where p is the accelerable fraction and s its acceleration: the non-accelerable part limits the result. Energy is power times time, efficiency is performance times power, and cost is energy times rate."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: train the same model to the same precision",
+   "columnas": [
+    "Metrics",
+    "GPU",
+    "CPU cluster",
+    "Comparison"
+   ],
+   "filas": [
+    [
+     "power",
+     "400 W",
+     "200 W",
+     "GPU consumes more power"
+    ],
+    [
+     "time",
+     "2 hours",
+     "8 p.m.",
+     "Acceleration S = 20/2 = 10×"
+    ],
+    [
+     "Energy E = P·t",
+     "0.4 kW · 2 h = 0.8 kWh",
+     "0.2 kW · 20 h = 4 kWh",
+     "CPU spends 5x more energy"
+    ],
+    [
+     "Cost (0.15 USD/kWh)",
+     "0.12 USD",
+     "0.60 USD",
+     "5x cheaper on GPU"
+    ],
+    [
+     "Inference (img/s per W)",
+     "10 000 / 400 = 25",
+     "500 / 200 = 2.5",
+     "10x more efficient GPU"
+    ]
+   ],
+   "nota": "Higher instantaneous power ≠ higher total consumption: power × time matters",
+   "narracion": [
+    "To train the same model to the same accuracy, the GPU consumes four hundred watts for two hours, and the CPU cluster consumes two hundred watts for twenty hours. The acceleration is twenty times two, ten times. The energy of the G P U is zero point four kilowatts per two hours, zero point eight kilowatt hours, and that of the C P U, zero point two times twenty, four kilowatt hours: five times more. At fifteen cents per kilowatt hour, it costs twelve cents versus sixty. In inference, the GPU processes ten thousand images per second with four hundred watts, twenty-five per watt, and the CPU, five hundred and two hundred, two point five: ten times more efficient. Greater instantaneous power does not mean greater total consumption."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "MLPerf is:",
+   "opciones": [
+    "A programming language",
+    "A standard benchmark to measure AI performance",
+    "A type of GPU",
+    "A neural network framework"
+   ],
+   "correcta": "b",
+   "explicacion": "MLPerf (MLCommons) standardizes training and inference benchmarks.",
+   "explicacion_voz": "MLPerf (MLCommons) standardizes training and inference benchmarks."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Why do GPUs speed up neural network training?",
+   "opciones": [
+    "They have less memory",
+    "They always consume less power",
+    "They only execute sequential logic",
+    "Offer massive parallelism for matrix operations"
+   ],
+   "correcta": "d",
+   "explicacion": "Thousands of cores do matrix multiplications in parallel.",
+   "explicacion_voz": "Thousands of cores do matrix multiplications in parallel."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The energy consumed is calculated as:",
+   "opciones": [
+    "E = P · t",
+    "E = P/t",
+    "E = P + t",
+    "E = t / P²"
+   ],
+   "correcta": "a",
+   "explicacion": "Energy = power × time (kWh).",
+   "explicacion_voz": "Energy = power × time (kWh)."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An inference server processes 6,000 queries/s at 300 W; another processes 1,500 queries/s at 100 W. Calculate the efficiency (queries/s per W) of each. Also, with Amdahl, what total speedup is achieved if 90% of the program is sped up 10×?",
+   "narracion_enunciado": "An inference server processes six thousand queries per second at three hundred watts; another processes fifteen hundred queries per second at one hundred watts. Calculate the efficiency in queries per second per watt of each one. Furthermore, with Amdahl's law, what total acceleration is achieved if ninety percent of the program is accelerated ten times.",
+   "solucion": [
+    "Server 1: **6,000 / 300 = 20 queries/s per W**",
+    "Server 2: **1,500 / 100 = 15 queries/s per W**",
+    "Server 1 is **more efficient**, although it consumes more power",
+    "Amdahl: S = 1 / [(1 − 0.9) + 0.9/10] = 1 / (0.1 + 0.09) = **5.26×**",
+    "**10% non-accelerable** limits the improvement (maximum 10×)"
+   ],
+   "narracion_solucion": [
+    "Server one has six thousand out of three hundred, twenty queries per second per watt. Server two, one thousand five hundred among one hundred, fifteen. Server one is more efficient, although it consumes more power. With Amdahl, the acceleration is one over zero point one plus zero point zero nine: five point twenty-six times. The non-accelerable ten percent limits the improvement: it never exceeds ten times."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**MLPerf**: standard benchmark (**training**, **inference**, **energy**)",
+    "**GPU**: thousands of cores, **matrix parallelism** · **CPU**: few, low latency",
+    "Metrics: **throughput**, **latency**, **time-to-train**, **efficiency per W**",
+    "**E = P · t** · **Amdahl**: S = 1/[(1−p)+p/s]",
+    "**High power ≠ high consumption**: power × time matters"
+   ],
+   "narracion": [
+    "Takeaway to the exam: MLPerf is the standard benchmark, with training, inference, and power. The G P U has thousands of cores and matrix parallelism, and the C P U has a few cores with low latency. The metrics are throughput, latency, time to target accuracy, and efficiency per watt. Energy is power times time, and Amdahl's law limits acceleration by the non-accelerable fraction. Greater power does not mean greater consumption: power per time matters."
+   ]
+  }
+ ]
+}

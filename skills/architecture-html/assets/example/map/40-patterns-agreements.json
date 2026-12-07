@@ -1,0 +1,520 @@
+{
+ "_parte": "patterns-agreements",
+ "nodos": [
+  {
+   "id": "api",
+   "patrones": [
+    {
+     "nombre": "Repository",
+     "tipo": "architecture",
+     "diagrama": {
+      "cols": [
+       [
+        "Service"
+       ],
+       [
+        "Repository"
+       ],
+       [
+        "PostgreSQL"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Service",
+        "Repository"
+       ],
+       [
+        "Repository",
+        "PostgreSQL",
+        "parameterized SQL"
+       ]
+      ],
+      "base": "Repository"
+     },
+     "porque": "All SQL lives in one place and is parameterized: the logic **does not depend on the database** and SQL injection is prevented."
+    },
+    {
+     "nombre": "Transition table",
+     "tipo": "domain",
+     "diagrama": {
+      "cols": [
+       [
+        "draft"
+       ],
+       [
+        "ready to approve"
+       ],
+       [
+        "in canary"
+       ],
+       [
+        "current",
+        "reverted"
+       ]
+      ],
+      "base": "in canary"
+     },
+     "porque": "It only allows valid state changes: a list **cannot become current without going through canary**."
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "patrones": [
+    {
+     "nombre": "Observer (pub-sub)",
+     "tipo": "GoF behavioral",
+     "diagrama": {
+      "cols": [
+       [
+        "API"
+       ],
+       [
+        "Event bus"
+       ],
+       [
+        "Live screen",
+        "Incident queue"
+       ]
+      ],
+      "base": "Event bus"
+     },
+     "porque": "Whoever publishes does not know who listens: **adding a new screen does not touch the API**."
+    }
+   ]
+  },
+  {
+   "id": "precios",
+   "patrones": [
+    {
+     "nombre": "Interpreter",
+     "tipo": "GoF behavioral",
+     "diagrama": {
+      "cols": [
+       [
+        "Price list"
+       ],
+       [
+        "Interpreter"
+       ],
+       [
+        "Volume",
+        "Wholesale",
+        "Cap 10 %",
+        "Rounding"
+       ]
+      ],
+      "base": "Interpreter"
+     },
+     "porque": "The rules that were hidden in the code become data: changing a discount is **editing a rule, not deploying**."
+    }
+   ]
+  },
+  {
+   "id": "fachada",
+   "patrones": [
+    {
+     "nombre": "Strangler Fig",
+     "tipo": "migration",
+     "diagrama": {
+      "cols": [
+       [
+        "Order"
+       ],
+       [
+        "Facade"
+       ],
+       [
+        "New service",
+        "Current system"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Order",
+        "Facade"
+       ],
+       [
+        "Facade",
+        "New service",
+        "10 → 100 %"
+       ],
+       [
+        "Facade",
+        "Current system",
+        "the rest"
+       ]
+      ],
+      "base": "Facade"
+     },
+     "porque": "It allows replacing the current system **in parts, without shutting it down**: the facade decides which share of the queries goes to the new one."
+    }
+   ]
+  },
+  {
+   "id": "compuerta",
+   "patrones": [
+    {
+     "nombre": "Canary gate",
+     "tipo": "continuous delivery",
+     "diagrama": {
+      "cols": [
+       [
+        "60 s metrics"
+       ],
+       [
+        "Gate"
+       ],
+       [
+        "Advance %",
+        "Revert"
+       ]
+      ],
+      "enlaces": [
+       [
+        "60 s metrics",
+        "Gate"
+       ],
+       [
+        "Gate",
+        "Advance %",
+        "all good"
+       ],
+       [
+        "Gate",
+        "Revert",
+        "it gets worse"
+       ]
+      ],
+      "base": "Gate"
+     },
+     "porque": "It decides with data whether the publication advances or is undone, **without anyone having to watch it**."
+    }
+   ]
+  },
+  {
+   "id": "monolito",
+   "patrones": [
+    {
+     "nombre": "Adapter (anti-corruption layer)",
+     "tipo": "GoF structural",
+     "diagrama": {
+      "cols": [
+       [
+        "Pricing service"
+       ],
+       [
+        "MonolitoAdapter"
+       ],
+       [
+        "Current system"
+       ]
+      ],
+      "enlaces": [
+       [
+        "Pricing service",
+        "MonolitoAdapter",
+        "asks for price"
+       ],
+       [
+        "MonolitoAdapter",
+        "Current system",
+        "translates"
+       ]
+      ],
+      "base": "MonolitoAdapter"
+     },
+     "porque": "It isolates the new model from the current system's format: moving from the mock to the real system **only changes the adapter**."
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "patrones": [
+    {
+     "nombre": "Transactional outbox",
+     "tipo": "integration",
+     "estado": "Designed",
+     "diagrama": {
+      "cols": [
+       [
+        "Transaction"
+       ],
+       [
+        "outbox table"
+       ],
+       [
+        "Publisher"
+       ],
+       [
+        "Inventory"
+       ]
+      ],
+      "base": "outbox table"
+     },
+     "porque": "For the inventory phase: the change and its event are saved in the same transaction, so **the event is never lost or duplicated**."
+    }
+   ]
+  }
+ ],
+ "evolucion": {
+  "acuerdos": [
+   {
+    "tipo": "SLA",
+    "titulo": "Price quoting",
+    "meta": "≥ 99.5 % · 06–22 h · p95 ≤ 300 ms",
+    "partes": "IT ↔ Commercial management",
+    "metas": [
+     [
+      "Availability",
+      "≥ 99.5 %"
+     ],
+     [
+      "Hours",
+      "06–22 h"
+     ],
+     [
+      "Response (p95)",
+      "≤ 300 ms"
+     ]
+    ],
+    "cubre": [
+     "nginx",
+     "api",
+     "fachada",
+     "precios"
+    ],
+    "estados": [
+     "na",
+     "med",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "SLA",
+    "titulo": "Price publishing",
+    "meta": "≤ 1 h from approval · 0 min of downtime",
+    "partes": "IT ↔ Commercial management",
+    "metas": [
+     [
+      "Published at 100 %",
+      "≤ 1 h from approval"
+     ],
+     [
+      "Dispatch stopped",
+      "0 min"
+     ]
+    ],
+    "cubre": [
+     "precios",
+     "compuerta",
+     "fachada",
+     "actions"
+    ],
+    "estados": [
+     "na",
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "SLA",
+    "titulo": "Incidents",
+    "meta": "P1 2 h · P2 8 h · P3 48 h",
+    "partes": "IT ↔ Operations",
+    "metas": [
+     [
+      "P1 · critical",
+      "2 h"
+     ],
+     [
+      "P2",
+      "8 h"
+     ],
+     [
+      "P3",
+      "48 h"
+     ]
+    ],
+    "cubre": [
+     "andenes",
+     "bus",
+     "compuerta",
+     "api"
+    ],
+    "estados": [
+     "na",
+     "med",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "OLA",
+    "titulo": "Reverting a publication",
+    "meta": "≤ 5 min (platform team)",
+    "partes": "Platform team (internal)",
+    "metas": [
+     [
+      "Revert a canary",
+      "≤ 5 min"
+     ]
+    ],
+    "respalda": "The SLA recovery time",
+    "cubre": [
+     "compuerta",
+     "fachada"
+    ],
+    "estados": [
+     "na",
+     "med",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "OLA",
+    "titulo": "Database backup",
+    "meta": "every 15 min · restore ≤ 30 min",
+    "partes": "DBA (internal)",
+    "metas": [
+     [
+      "Copy",
+      "every 15 min (RPO)"
+     ],
+     [
+      "Tested restore",
+      "≤ 30 min"
+     ],
+     [
+      "Service back",
+      "≤ 1 h (RTO)"
+     ]
+    ],
+    "respalda": "Quoting and publishing SLA",
+    "cubre": [
+     "db",
+     "cmdb",
+     "respaldo-ext"
+    ],
+    "estados": [
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "OLA",
+    "titulo": "Continuous integration (repo)",
+    "meta": "every change passes CI before main · one image per commit",
+    "partes": "Development team (internal)",
+    "metas": [
+     [
+      "Before entering main",
+      "passes continuous integration"
+     ],
+     [
+      "Each version",
+      "one image per commit"
+     ]
+    ],
+    "respalda": "Price publishing SLA",
+    "cubre": [
+     "repo",
+     "actions",
+     "registro",
+     "cmdb"
+    ],
+    "estados": [
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "Contrato",
+    "titulo": "Reader provider",
+    "meta": "replacement ≤ 1 h with on-site stock",
+    "partes": "Handheld reader provider (external)",
+    "metas": [
+     [
+      "Replacing a reader",
+      "≤ 1 h"
+     ],
+     [
+      "Condition",
+      "on-site stock"
+     ]
+    ],
+    "respalda": "P1 incident SLA (2 h)",
+    "cubre": [
+     "andenes",
+     "proveedor-lectores"
+    ],
+    "estados": [
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "tipo": "SLR",
+    "titulo": "Commercial management",
+    "meta": "change prices the same day without requesting a window",
+    "partes": "Requested by Commercial management",
+    "metas": [
+     [
+      "Needs",
+      "to change prices the same day"
+     ],
+     [
+      "Without",
+      "requesting a maintenance window"
+     ]
+    ],
+    "respalda": "Gives rise to the price publishing SLA",
+    "cubre": [
+     "usuarios",
+     "precios"
+    ],
+    "estados": [
+     "na",
+     "na",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  ],
+  "nodo_acuerdos": "acuerdos"
+ }
+}

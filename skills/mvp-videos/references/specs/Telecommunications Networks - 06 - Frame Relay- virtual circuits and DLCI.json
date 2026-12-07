@@ -1,0 +1,207 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "Frame Relay: virtual circuits and DLCI",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 6",
+   "titulo": "==Frame Relay==: virtual circuits and DLCI",
+   "subtitulo": "PVC · SVC · frame · flag 7E · comparison with ATM",
+   "narracion": [
+    "Review of telecommunications networks. Topic six: Frame Relay, virtual circuits and D L C I. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is Frame Relay?",
+   "items": [
+    "**Packet switching** technology that uses **frames**",
+    "Connect **LAN** via **WAN** **cost-effectively**",
+    "It is **dedicated connectionless**: frames **do not require a dedicated physical circuit**",
+    "Supports from **kilobits** to **megabits** per second"
+   ],
+   "narracion": [
+    "Frame Relay is a packet switching technology that uses frames. Connect local networks over wide area networks cost-effectively. The frames do not require a dedicated physical circuit, and support speeds from kilobits to megabits per second."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Virtual Circuits (VC)",
+   "a": {
+    "tag": "what are they",
+    "color": "verde",
+    "items": [
+     "**logical** connection between two **DTEs**",
+     "**No direct electrical connection** end to end",
+     "**They share bandwidth** between several users",
+     "One site talks to any other site **without multiple dedicated lines**"
+    ]
+   },
+   "b": {
+    "tag": "DLCI",
+    "items": [
+     "**Data Link Connection Identifier**",
+     "Identifies the **virtual circuit** at each hop",
+     "Goes in the **address field** of the plot",
+     "It has **local significance**"
+    ]
+   },
+   "narracion": [
+    "A virtual circuit is a logical connection between two D T E. There is no direct end-to-end electrical connection, and bandwidth is shared between multiple users. Thus, one site talks to any other without multiple dedicated lines.",
+    "The D L C I, data link connection identifier, identifies the virtual circuit at each hop. It goes in the frame address field and has local meaning."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PVC vs SVC",
+   "columnas": [
+    "guy",
+    "How to establish",
+    "States"
+   ],
+   "filas": [
+    [
+     "**PVC** (permanente)",
+     "**Preconfigured** by vendor",
+     "Only **IDLE** and **DATA TRANSFER**"
+    ],
+    [
+     "**SVC** (conmutado)",
+     "**Dynamic**, with signaling messages",
+     "**CALL SETUP, DATA TRANSFER, IDLE, CALL TERMINATION**"
+    ]
+   ],
+   "nota": "In some publications, PVCs are called \"private VCs\"",
+   "narracion": [
+    "A P V C, permanent virtual circuit, is preconfigured by the provider and only operates in the idle and data transfer states. An S V C, switched virtual circuit, is established dynamically with signaling messages, and goes through call setup, data transfer, idle and call termination."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to build a Frame Relay frame",
+   "pasos": [
+    {
+     "titulo": "1. Receive a network layer packet",
+     "texto": "For example, IPv4"
+    },
+    {
+     "titulo": "2. Add the address with the DLCI",
+     "texto": ""
+    },
+    {
+     "titulo": "3. Add the checksum (FCS)",
+     "texto": ""
+    },
+    {
+     "titulo": "4. Add 7E flags at the beginning and end",
+     "texto": "01111110"
+    },
+    {
+     "titulo": "5. Pass the frame to the physical layer",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "How the plot is put together. One: receive a network layer packet, for example IP version four. Two: add the address field with the D L C I. Three: add the checksum. Four: add the indicators, or flags, seven E, in binary zero one one one one one one zero, at the beginning and at the end. And five: pass the plot to the physical layer."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Frame Relay vs ATM",
+   "columnas": [
+    "Aspect",
+    "Frame Relay",
+    "ATM"
+   ],
+   "filas": [
+    [
+     "**Unidad**",
+     "**Plot** of **variable length**",
+     "Fixed **53 byte** cell**"
+    ],
+    [
+     "**Identificador**",
+     "**DLCI**",
+     "**VPI / VCI**"
+    ],
+    [
+     "**Typical use**",
+     "**LAN** and branch interconnection",
+     "**Voice and video** with predictable QoS"
+    ],
+    [
+     "**Retardo**",
+     "Variable",
+     "Predictable"
+    ]
+   ],
+   "nota": "FR Applications: VPN, Branch Office, Packet Telephony, Government and Military Networks, Factory Automation",
+   "narracion": [
+    "Frame Relay uses variable length frames; A T M uses fixed cells of fifty-three bytes. Frame Relay is identified with D L C I; A T M, with V P I and V C I. Frame Relay is used to interconnect L A N and branches; A T M, for voice and video with predictable quality of service. And the delay in Frame Relay is variable; in A T M, predictable. Frame Relay Applications: VPN, branch offices, packet telephony, government and military networks, and factory automation."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What does the DLCI identify in Frame Relay?",
+   "opciones": [
+    "A virtual circuit",
+    "An IP address",
+    "To TCP port",
+    "A 53-byte cell"
+   ],
+   "correcta": "a",
+   "explicacion": "The DLCI identifies the virtual circuit at each hop.",
+   "explicacion_voz": "The D L C I identifies the virtual circuit at each hop."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A permanent virtual circuit (PVC) only operates in the states:",
+   "opciones": [
+    "CALL SETUP and CALL TERMINATION",
+    "IDLE and DATA TRANSFER",
+    "SETUP and IDLE",
+    "DATA TRANSFER and TERMINATION"
+   ],
+   "correcta": "b",
+   "explicacion": "Being pre-configured, you do not need to establish or end the call.",
+   "explicacion_voz": "Being pre-configured, you do not need to establish or end the call."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The start and end flags of a Frame Relay frame are valid:",
+   "opciones": [
+    "0xFF",
+    "0x00",
+    "0x7E",
+    "0x55"
+   ],
+   "correcta": "c",
+   "explicacion": "7E in hexadecimal = 01111110 in binary.",
+   "explicacion_voz": "Seven E in hexadecimal is zero one one one one one one one zero in binary."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A chain of stores connects 4 branches to the head office using Frame Relay. (1) What advantage does it give over dedicated lines? (2) PVC or SVC if links are fixed? (3) What does the address field carry? (4) What marks the beginning and end of each plot? ==Solve.==",
+   "narracion_enunciado": "Applied case. A chain store connects four branches to the head office using Frame Relay. One: what advantage it gives over dedicated lines. Two: P V C or S V C if the links are fixed. Three: what the address field carries. Four: what marks the beginning and end of each plot. Solve.",
+   "solucion": [
+    "(1) **Share bandwidth** and avoid **several dedicated physical lines**: it is more **cost-effective**",
+    "(2) **PVC**: pre-configured by the provider and links are permanent",
+    "(3) The **DLCI** that identifies the virtual circuit",
+    "(4) The **flag 7E** (01111110)"
+   ],
+   "narracion_solucion": "Proposal. One: It shares bandwidth and avoids multiple dedicated physical lines, making it more cost-effective. Two: P V C, because the provider preconfigures it and the links are permanent. Three: the D L C I, which identifies the virtual circuit. And four: the flag seven E, zero one one one one one one zero."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Frame Relay: **variable length** frames to join LAN over WAN",
+    "**VC** logical; **DLCI** identifies the circuit at each hop",
+    "**PVC:** preconfigured (IDLE, DATA TRANSFER) **SVC:** dynamic (4 states)",
+    "**Frame:** flag 7E + address (DLCI) + data + FCS + flag 7E"
+   ],
+   "narracion": [
+    "To take the exam. Frame Relay uses variable length frames to link L A N over W A N. The virtual circuit is logical and the D L C I identifies it at each hop. The P V C is preconfigured, with idle and data transfer; the S V C is dynamic, with four states. And the frame has flag seven E, address with D L C I, data, F C S and flag seven E."
+   ]
+  }
+ ]
+}

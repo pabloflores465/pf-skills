@@ -1,0 +1,238 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Innovation as strategy and competitive advantage",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 6",
+   "titulo": "Innovation as strategy and competitive advantage",
+   "subtitulo": "Types of innovation, management and VRIO resources",
+   "narracion": [
+    "In this video we see innovation as a strategy: the types of innovation, how it is managed, and how to build a sustainable competitive advantage with the V R I O framework."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Incremental vs disruptive innovation",
+   "a": {
+    "tag": "Incremental",
+    "color": "verde",
+    "items": [
+     "**Gradual improvements** to existing",
+     "Serves **current** clients",
+     "**Low risk**, fast results"
+    ]
+   },
+   "b": {
+    "tag": "Disruptive",
+    "color": "rojo",
+    "items": [
+     "**New proposal** that redefines the market",
+     "Start in **underserved** niches",
+     "**High risk**, high potential (Christensen)"
+    ]
+   },
+   "narracion": [
+    "Incremental innovation is gradual improvements to what exists, serves current customers, has low risk and quick results.",
+    "Disruptive innovation, according to Christensen, is a new proposal that redefines the market. Start in underserved niches, with high risk and high potential."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of innovation depending on the object",
+   "columnas": [
+    "guy",
+    "What changes",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Product",
+     "What is offered",
+     "A new phone"
+    ],
+    [
+     "process",
+     "How it is produced or delivered",
+     "Automate online"
+    ],
+    [
+     "business model",
+     "How value is created and captured",
+     "Subscription instead of sale"
+    ],
+    [
+     "Organizational",
+     "Structure and culture",
+     "Agile teams"
+    ]
+   ],
+   "nota": "The most difficult advantage to copy is usually in the business model",
+   "narracion": [
+    "Depending on the object, the innovation can be product innovation, which changes what is offered. Process, which changes how it is produced or delivered. Business model, which changes how value is created and captured, for example a subscription instead of a sale. And organizational, which changes structure and culture. The most difficult advantage to copy is usually in the business model."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Innovation funnel",
+   "nodos": [
+    {
+     "titulo": "Ideas",
+     "texto": "Many, from everywhere"
+    },
+    {
+     "titulo": "Filter",
+     "texto": "Strategic criteria"
+    },
+    {
+     "titulo": "Prototype",
+     "texto": "rapid tests"
+    },
+    {
+     "titulo": "Pilot",
+     "texto": "royal market"
+    },
+    {
+     "titulo": "Scale",
+     "texto": "Launch"
+    }
+   ],
+   "pie": "You enter with many ideas and few come out, better validated",
+   "narracion": [
+    "Innovation management uses a funnel. Many ideas come in from everywhere. They are filtered with strategic criteria. They are tested with rapid prototypes. They are validated with a pilot in a real market. And the ones that work are scaled. You enter with many ideas and few come out, better validated."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Innovation portfolio: three horizons",
+   "columnas": [
+    "horizon",
+    "approach",
+    "Time horizon"
+   ],
+   "filas": [
+    [
+     "H1",
+     "Core: improve current business",
+     "Short term"
+    ],
+    [
+     "H2",
+     "Adjacent: expand to new markets",
+     "Medium term"
+    ],
+    [
+     "H3",
+     "Transformational: creating new businesses",
+     "Long term"
+    ]
+   ],
+   "nota": "A healthy portfolio investments in all three horizons",
+   "narracion": [
+    "The innovation portfolio is organized into three horizons. The first is the core: improving the current business, in the short term. The second is adjacent: expand into new markets, in the medium term. And the third is transformational: creating new, long-term businesses. A healthy portfolio investments in all three."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "VRIO: sustainable competitive advantage",
+   "columnas": [
+    "Ask",
+    "letter",
+    "If the answer is no"
+   ],
+   "filas": [
+    [
+     "Is it valuable?",
+     "V",
+     "Competitive disadvantage"
+    ],
+    [
+     "Is it strange?",
+     "R",
+     "Competitive parity"
+    ],
+    [
+     "Is it difficult to imitate?",
+     "I",
+     "Temporary advantage"
+    ],
+    [
+     "Does the organization exploit it?",
+     "O",
+     "Untapped advantage"
+    ]
+   ],
+   "nota": "Yes to all four questions → sustainable competitive advantage",
+   "narracion": [
+    "The V R I O framework evaluates a resource with four questions. Is it valuable? If not, it is a competitive disadvantage. Is it strange? If not, there is competitive parity. Is it difficult to imitate? If not, the advantage is temporary. And does the organization exploit it? If not, the advantage is not used. If the answer is yes to all four questions, there is sustainable competitive advantage."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Disruptive innovation is characterized by:",
+   "opciones": [
+    "Gradual improvements for current customers",
+    "Redefine the market, starting in underserved niches",
+    "Reduce staff",
+    "Copy to leader"
+   ],
+   "correcta": "b",
+   "explicacion": "Disruptive = redefines the market, from neglected niches.",
+   "explicacion_voz": "Disruptive = redefines the market, from neglected niches."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In VRIO, a valuable but NOT rare resource generates:",
+   "opciones": [
+    "Sustainable advantages",
+    "Competitive disadvantage",
+    "Competitive parity",
+    "Temporary advantage"
+   ],
+   "correcta": "c",
+   "explicacion": "Valuable and not rare = competitive parity.",
+   "explicacion_voz": "Valuable and not rare = competitive parity."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Going from selling a product to selling a subscription is an innovation of:",
+   "opciones": [
+    "business model",
+    "process",
+    "Product",
+    "Organizational"
+   ],
+   "correcta": "a",
+   "explicacion": "Change how value is created and captured: business model.",
+   "explicacion_voz": "Change how value is created and captured: business model."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company has a very valuable and unique brand, which competitors cannot imitate, but it does not exploit it on digital channels. (a) Evaluate the resource with VRIO. (b) What kind of advantage do you have today? (c) What innovation horizon is appropriate?",
+   "narracion_enunciado": "A company has a very valuable and unique brand, which competitors cannot imitate, but it does not exploit it on digital channels. Evaluate the resource with V R I O. Say what kind of advantage it has today. And what innovation horizon is appropriate.",
+   "solucion": [
+    "**V**: yes · **R**: yes · **I**: yes (difficult to imitate) · **O**: **no**",
+    "Has **untapped competitive advantage** (untapped potential)",
+    "**H1/H2** is appropriate: exploit the brand in digital channels and adjacent markets",
+    "By organizing to exploit it, you gain **sustainable advantage**"
+   ],
+   "narracion_solucion": [
+    "At V R I O, the brand is valuable, rare and difficult to imitate, but the company does not exploit it. That is why it has an untapped competitive advantage. It is advisable to innovate in horizons one and two: exploit the brand in digital channels and adjacent markets. By organizing to exploit it, it becomes a sustainable advantage."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Incremental**: gradual improvement · **disruptive**: redefines the market",
+    "Types: product, process, **business model**, organizational",
+    "Funnel: ideas → filter → prototype → pilot → scale",
+    "Portfolio: horizons **H1, H2, H3**",
+    "**VRIO**: valuable, rare, inimitable, organized to exploit it"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Incremental innovation gradually improves, and disruptive innovation redefines the market. The types are product, process, business model and organizational. The funnel goes from ideas to filter, prototype, pilot and scale. The portfolio has horizons one, two and three. And V R I O asks if the resource is valuable, rare, difficult to imitate, and if the organization exploits it."
+   ]
+  }
+ ]
+}

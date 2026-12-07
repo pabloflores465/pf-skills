@@ -1,0 +1,182 @@
+{
+ "curso": "Data Analysis",
+ "tema": "Simple and multiple linear regression (assumptions)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 4",
+   "titulo": "Simple and multiple linear regression: assumptions",
+   "subtitulo": "Model, estimation, diagnosis and validation of assumptions",
+   "narracion": [
+    "In this video we see the simple and multiple linear regression model, how the coefficients are estimated, and the assumptions that must be validated for the conclusions to be reliable."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The regression model",
+   "formulas": [
+    {
+     "nombre": "simple regression",
+     "expr": "Y = β₀ + β₁·X + ε     ε ~ N(0, σ²)",
+     "nota": "β₁ = Cov(X, Y) / Var(X) · β₀ = Ȳ − β₁·X̄"
+    },
+    {
+     "nombre": "Multiple regression",
+     "expr": "Y = β₀ + β₁X₁ + … + β_pX_p + ε      β̂ = (XᵀX)⁻¹ Xᵀ y",
+     "nota": "β_j: expected change in Y per unit of X_j, with the others fixed"
+    },
+    {
+     "nombre": "Goodness of fit",
+     "expr": "R² = 1 − SSE/SST   ·   R²_aj = 1 − (1 − R²)(n − 1)/(n − p − 1)",
+     "nota": "R² never goes down when adding variables; R²_aj penalizes them"
+    }
+   ],
+   "narracion": [
+    "The simple regression model is Y equals zero beta plus beta one times X plus a normal error with zero mean and sigma squared variance. Beta one is the covariance between X and Y over the variance of X. In multiple regression, beta is estimated with R squared measures the goodness of fit and never decreases when adding variables, which is why the adjusted R squared is used, which penalizes them."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Model assumptions",
+   "columnas": [
+    "Supposed",
+    "Means",
+    "Revision"
+   ],
+   "filas": [
+    [
+     "Linearity",
+     "E[Y | X] linear",
+     "Residual vs adjusted"
+    ],
+    [
+     "independence",
+     "Uncorrelated errors",
+     "Durbin–Watson ≈ 2"
+    ],
+    [
+     "Normal",
+     "Normal errors",
+     "Q–Q graph"
+    ],
+    [
+     "Homoscedasticity",
+     "constant variance",
+     "Breusch–Pagan"
+    ],
+    [
+     "No multicollinearity",
+     "Poorly correlated predictors",
+     "VIF > 5–10"
+    ]
+   ],
+   "nota": "Memory: LINE = Linearity, Independence, Normality, Equal variance",
+   "narracion": [
+    "The assumptions are five. Linearity: the expectation of Y is linear in the parameters, it is checked with adjusted residuals. Independence: uncorrelated errors, with the Durbin Watson statistics close to two. Normality of errors, with the Q Q graph. Homoscedasticity: constant error variance, with adjusted residuals or the Breusch Pagan test. And absence of multicollinearity, with the variance inflation factor, V I F, which alarms above five or ten. A memory rule is LINE."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical examples",
+   "columnas": [
+    "concept",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Prediction: ŷ = 10 + 2x₁ − 3x₂",
+     "x₁ = 4, x₂ = 1 → 10 + 8 − 3",
+     "ŷ = 15"
+    ],
+    [
+     "Residue if and real = 17",
+     "e = y − ŷ = 17 − 15",
+     "e = 2"
+    ],
+    [
+     "Adjusted R²: n = 20, p = 3, R² = 0.80",
+     "1 − 0.20·19/16",
+     "≈ 0.763"
+    ],
+    [
+     "VIF of X_j if R_j² = 0.90",
+     "1 / (1 − 0.90)",
+     "10 (multicollinearity)"
+    ]
+   ],
+   "nota": "R_j² comes from returning X_j against the other predictors",
+   "narracion": [
+    "With the model and hat equal to ten plus two x one minus three x two, and x one equal to four and x two equal to one, the prediction is ten plus eight minus three: fifteen. If the real value is seventeen, the remainder is two. With n equal to twenty, p equal to three, and R squared zero point eighty, the adjusted R squared is one minus zero point twenty times nineteen times sixteen, close to zero point seven hundred sixty-three. And if the R square of regressing one variable against the others is zero point ninety, its V I F is one out of zero point ten: ten, a sign of multicollinearity."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Homoscedasticity means that:",
+   "opciones": [
+    "Errors are normal",
+    "The predictors are independent",
+    "The variance of the errors is constant",
+    "The relationship is linear"
+   ],
+   "correcta": "c",
+   "explicacion": "Homoscedasticity = constant error variance.",
+   "explicacion_voz": "Homoscedasticity = constant error variance."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A very high VIF in a predictor indicates:",
+   "opciones": [
+    "Multicollinearity",
+    "Non-normal errors",
+    "Autocorrelation",
+    "Non-linearity"
+   ],
+   "correcta": "a",
+   "explicacion": "The predictor is highly explained by the others.",
+   "explicacion_voz": "The predictor is highly explained by the others."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The adjusted R², as opposed to R²:",
+   "opciones": [
+    "Always worth 1",
+    "It is greater than R²",
+    "It does not depend on",
+    "Penalizes adding unuseful variables"
+   ],
+   "correcta": "d",
+   "explicacion": "It includes a penalty for the number of predictors.",
+   "explicacion_voz": "It includes a penalty for the number of predictors."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A pricing model has ŷ = 20 + 5x₁ − 2x₂ (x₁: area, x₂: age). A house has x₁ = 10 and x₂ = 3 and a real price of 60. The plot of residuals versus fitted shows a funnel shape. Calculate the prediction and the residual, and identify the violated assumption.",
+   "narracion_enunciado": "A pricing model has y hat equals twenty plus five x one minus two x two, with x one the area and x two the age. A house has x one equals ten, x two equals three and a real price of sixty. The residuals versus fitted plot shows a funnel shape. Calculate the prediction and the residual, and identify the violated assumption.",
+   "solucion": [
+    "**ŷ** = 20 + 5·10 − 2·3 = 20 + 50 − 6 = **64**",
+    "**Residual** = 60 − 64 = **−4** (the model overestimates)",
+    "**funnel** shape: dispersion increases with ŷ",
+    "Assumption violated: **homoscedasticity**",
+    "Remedies: Y(log) transform, weighted least squares, robust errors"
+   ],
+   "narracion_solucion": [
+    "The prediction is twenty plus five times ten minus two times three: sixty-four. The remainder is sixty minus sixty-four, minus four: the model overestimates. The funnel shape indicates that the dispersion increases with the fitted value, so homoscedasticity is violated. The remedies are to transform Y with logarithm, use weighted least squares or robust standard errors."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Y = β₀ + β₁X + ε** · multiple: **β̂ = (XᵀX)⁻¹Xᵀy**",
+    "**R²** never goes down; **R²_aj** penalizes variables",
+    "**LINE** + **no multicollinearity** assumptions",
+    "Diagnosis: **residues**, **Q–Q**, **Durbin–Watson**, **VIF**",
+    "**Funnel** in residuals = heteroscedasticity"
+   ],
+   "narracion": [
+    "To take to the exam: the model is Y equal to beta zero plus beta one X plus error, and in the multiple case beta is estimated with X transposed X inverse by X transposed y. R squared never goes down and the one adjusted penalizes variables. The assumptions are linearity, independence, normality and constant variance, plus absence of multicollinearity. They are diagnosed with residuals, Q Q, Durbin Watson and V I F. And a funnel in the residuals indicates heteroskedasticity."
+   ]
+  }
+ ]
+}

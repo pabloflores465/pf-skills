@@ -1,0 +1,227 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Demand management: PBA and user profiles",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 4",
+   "titulo": "Demand management: PBA and user profiles",
+   "subtitulo": "Understand, anticipate and influence the demand for services",
+   "narracion": [
+    "In this video we see ITIL demand management: its purpose, business activity patterns, user profiles, and how it is applied at each stage of the lifecycle."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Demand management",
+   "a": {
+    "tag": "Purpose",
+    "color": "verde",
+    "items": [
+     "**Understand, anticipate and influence** customer demand",
+     "Work with **capacity management** to have sufficient capacity",
+     "**Establishes whether there is** demand for a service"
+    ]
+   },
+   "b": {
+    "tag": "Key questions",
+    "color": "rojo",
+    "items": [
+     "**Where** does the demand (the queue) come from?",
+     "**How, when and how often**?",
+     "From the **business**: how it affects or benefits the areas"
+    ]
+   },
+   "narracion": [
+    "The purpose of demand management is to understand, anticipate and influence customer demand for services, working with capacity management to ensure that the supplier has sufficient capacity. It also establishes whether there is demand for a service.",
+    "The key questions: where the demand comes from, how, when and how often it occurs, and how the business sees it, that is, how it affects or benefits the areas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Patterns of business activity (PBA)",
+   "a": {
+    "tag": "What is a PBA",
+    "color": "verde",
+    "items": [
+     "**Business activities** generate demand for services",
+     "They tend to occur in **patterns** (sales, billing)",
+     "Each **service** has its own PBA"
+    ]
+   },
+   "b": {
+    "tag": "What is recorded",
+    "color": "rojo",
+    "items": [
+     "**Frecuencia**",
+     "**Volumen**",
+     "**Location**",
+     "**Duration**"
+    ]
+   },
+   "narracion": [
+    "Business activity patterns, or P B A, describe how business activities generate demand for services. They tend to occur in patterns, like sales or billing, and each service has its own P B A. They help you understand usage and plan for ups and downs.",
+    "The frequency, volume, location and duration are recorded for each pattern."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "User profile",
+   "columnas": [
+    "elements",
+    "Details"
+   ],
+   "filas": [
+    [
+     "Definition",
+     "User demand pattern for IT services"
+    ],
+    [
+     "Contains",
+     "One or more PBA"
+    ],
+    [
+     "Example: sales team",
+     "Contact customers, take orders, create invoices"
+    ],
+    [
+     "It is documented",
+     "Classifications, attributes, requirements and service assets"
+    ]
+   ],
+   "nota": "A user profile groups the PBAs of a user type",
+   "narracion": [
+    "A user profile is a pattern of user demand for technology services, and contains one or more P B A. For example, the sales team: contacting customers, taking orders, and creating invoices. Classifications, attributes, requirements, and service assets are documented."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Demand in the life cycle",
+   "columnas": [
+    "Phase",
+    "Use of demand"
+   ],
+   "filas": [
+    [
+     "Strategy",
+     "Identify services and results of each PBA"
+    ],
+    [
+     "Design",
+     "Redesign with what was learned from the operation"
+    ],
+    [
+     "Transition",
+     "Test and validate by learning from demand"
+    ],
+    [
+     "operation",
+     "Monitor that all demand is met"
+    ],
+    [
+     "CSI",
+     "Plan improvements and maintenance in advance"
+    ]
+   ],
+   "nota": "Examples of peaks: telephone systems, SAT tax increase, IGSS at the end of the year",
+   "narracion": [
+    "In the life cycle: in strategy, the services and results of each P B A are identified. In design, it is redesigned with what is learned from the operation. In transition, it is tested and validated by learning from demand. In operation, it is monitored that all demand is met. And in continuous improvement, improvements and maintenance are planned in advance. Examples of demand peaks: telephone systems, the increase in taxes to the SAT and IGSS at the end of the year."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Key activities",
+   "pasos": [
+    {
+     "titulo": "Identify sources of demand and forecast",
+     "texto": ""
+    },
+    {
+     "titulo": "Identify PBAs and user profiles",
+     "texto": ""
+    },
+    {
+     "titulo": "Manage demand based on activity (activity-based)",
+     "texto": ""
+    },
+    {
+     "titulo": "Develop differentiated offers",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "There are four key activities.",
+    "Identify sources of demand and forecast.",
+    "Identify activity patterns and user profiles.",
+    "Manage demand based on activity.",
+    "And develop differentiated offers, to influence demand."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A user profile is:",
+   "opciones": [
+    "A contract with the supplier",
+    "A user demand pattern that includes one or more PBAs",
+    "A list of IT assets",
+    "A financial report"
+   ],
+   "correcta": "b",
+   "explicacion": "The user profile groups one or more PBAs.",
+   "explicacion_voz": "The user profile groups one or more PBAs."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which is NOT recorded in a business activity pattern?",
+   "opciones": [
+    "Frequency",
+    "Volume",
+    "Color logo",
+    "Duration"
+   ],
+   "correcta": "c",
+   "explicacion": "Frequency, volume, location and duration are recorded.",
+   "explicacion_voz": "Frequency, volume, location and duration are recorded."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An example of a seasonal demand peak is:",
+   "opciones": [
+    "The upload of tax returns to the SAT",
+    "A color change on the web",
+    "A logo update",
+    "The change of coffee supplier"
+   ],
+   "correcta": "a",
+   "explicacion": "Tax or year-end closures generate peaks in demand.",
+   "explicacion_voz": "Tax or year-end closures generate peaks in demand."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A help desk receives 120 tickets on Mondays from 8 to 10 a.m. and 40 tickets per day (in 8 hours) the rest of the week. (a) Calculate the load per hour at the peak and at the rest. (b) How many times larger is the peak? (c) Propose a demand management strategy.",
+   "narracion_enunciado": "A help desk receives one hundred and twenty tickets on Mondays from eight to ten in the morning, and forty tickets a day, in eight hours, the rest of the week. Calculate the load per hour at peak and rest. How many times larger is the peak. And propose a demand management strategy.",
+   "solucion": [
+    "Peak: 120 tickets / 2 h = **60 tickets per hour**",
+    "Rest: 40 tickets / 8 hours = **5 tickets per hour**",
+    "The peak is **12 times** greater (60 / 5): PBA with **high variation**",
+    "Strategy: **self-service** and proactive notices, **staggering** requests and **flexible capacity** at peak"
+   ],
+   "narracion_solucion": [
+    "At the peak there are one hundred and twenty tickets between two hours: sixty per hour. In the rest, forty to eight: five per hour. The peak is twelve times larger, a pattern with high variation. As a strategy: self-service and proactive notifications, staggering requests, and flexible capacity at peak, working with capacity management."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Demand**: understand, anticipate and influence",
+    "**PBA**: frequency, volume, location, duration",
+    "**User Profile** = one or more PBAs",
+    "Work with **capacity management**",
+    "Management **based on activity** and **differentiated** offers"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Demand management seeks to understand, anticipate and influence. The P B A record frequency, volume, location and duration. A user profile groups one or more P B A. It works with capacity management. And management based on activity and differentiated offers is applied."
+   ]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
-# Origen
+# Origin
 
-`SKILL.md` y `LICENSE.txt` son una copia sin cambios de la skill **frontend-design** de
-Anthropic (plugin `frontend-design` 1.1.1 del marketplace `claude-plugins-official`),
-distribuida bajo Apache License 2.0 (ver `LICENSE.txt`).
+`SKILL.md` and `LICENSE.txt` are an unchanged copy of Anthropic's **frontend-design** skill
+(`frontend-design` plugin 1.1.1 from the `claude-plugins-official` marketplace), distributed
+under the Apache License 2.0 (see `LICENSE.txt`).
 
-Se incluye para que el agente de frontend la lea antes de diseñar. Las reglas propias del
-MVP (diseño de información para paneles operativos) están en `../frontend-mvp.md` y el kit
-de componentes en `../../assets/frontend-kit/`.
+It is included so the frontend agent reads it before designing. The MVP's own rules
+(information design for operations dashboards) are in `../frontend-mvp.md` and the component
+kit in `../../assets/frontend-kit/`.

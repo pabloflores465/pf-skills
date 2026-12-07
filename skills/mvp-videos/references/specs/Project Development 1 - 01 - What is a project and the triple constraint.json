@@ -1,0 +1,274 @@
+{
+ "curso": "Project Development 1",
+ "tema": "What is a project and the triple constraint",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 1",
+   "titulo": "What is a project and the triple constraint",
+   "subtitulo": "Definition of PMBOK 8, scope and changes to the project",
+   "narracion": [
+    "In this video we see what a project is according to the PMBOK eighth edition, how it differs from operations, what scope is, and how the triple constraint of scope, cost and time works to evaluate change requests."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Project Definition (PMBOK 8)",
+   "a": {
+    "tag": "Definition",
+    "color": "verde",
+    "items": [
+     "“A **temporary initiative** in a **unique context**, undertaken to **create value**”",
+     "Project management is a **system for value creation**",
+     "Produces tangible or intangible **deliverables**"
+    ]
+   },
+   "b": {
+    "tag": "Characteristics",
+    "color": "rojo",
+    "items": [
+     "**Temporality**: defined start and end, dates and conditions",
+     "**Unique context**: specific conditions and environment",
+     "**Value**: organizational and business value change"
+    ]
+   },
+   "narracion": [
+    "According to the PMBOK eighth edition, a project is a temporary initiative in a unique context, undertaken to create value. Project management is a system for creating value, and projects produce tangible or intangible deliverables: products, services or other results.",
+    "Its characteristics: temporality, with defined beginning and end; unique context, with specific conditions and environment; and value, because they result in organizational change."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Projects vs operations",
+   "columnas": [
+    "Aspect",
+    "Project",
+    "operations"
+   ],
+   "filas": [
+    [
+     "Duration",
+     "Temporary: start and end",
+     "Continuous, without defined end"
+    ],
+    [
+     "Nature",
+     "Unique, not repetitive",
+     "Repetitive and routine"
+    ],
+    [
+     "Result",
+     "Create a deliverable and change",
+     "Keeps the business running"
+    ],
+    [
+     "Example",
+     "Launch a new app",
+     "Manage the daily help desk"
+    ]
+   ],
+   "nota": "There are gray areas: some cases combine both; each characteristic is analyzed",
+   "narracion": [
+    "Projects versus operations. The project is temporary, with a beginning and an end; operations are continuous. The project is unique and not repetitive; The operations are repetitive and routine. The project creates a deliverable and a change; operations keep the business running. For example, launching a new application is a project, and tending to the daily help desk is operations. There are gray areas, and each characteristic is analyzed."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Scope: plan from deliverables",
+   "a": {
+    "tag": "No training in PM",
+    "color": "rojo",
+    "items": [
+     "They start the plan with **what needs to be done**",
+     "They think about **tasks and activities**",
+     "Plans **often fail**"
+    ]
+   },
+   "b": {
+    "tag": "With PM training",
+    "color": "verde",
+    "items": [
+     "They start with **what needs to be delivered**",
+     "And the **criteria that must be met** (scope)",
+     "**Scope** = sum of products, services and results of the project"
+    ]
+   },
+   "narracion": [
+    "We all make plans, and plans often fail. People without training in project management start their plans with what needs to be done, the tasks and activities.",
+    "Professionals start with what needs to be delivered and what criteria it must meet: the scope, which is the sum of the products, services and results to be provided as a project."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Triple constraint",
+   "columnas": [
+    "Restriction",
+    "Definition",
+    "Ask"
+   ],
+   "filas": [
+    [
+     "scope",
+     "Sum of products, services and results",
+     "What do we deliver?"
+    ],
+    [
+     "Cost / budget",
+     "Approved estimate of the project or a component",
+     "What resources do we have?"
+    ],
+    [
+     "Time / schedule",
+     "Activities with dates, durations, milestones and resources",
+     "How much time do we have?"
+    ]
+   ],
+   "nota": "Changing one constraint affects the others: more time = more cost",
+   "narracion": [
+    "The triple restriction. Scope: the sum of products, services and results; answer what we deliver. Cost or budget: The approved estimate for the project or a component; Answer what resources we have. And time or schedule: activities with dates, durations, milestones and resources; Answer with how much time we have. Changing one constraint affects the others: more time means more cost."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "How they affect each other",
+   "columnas": [
+    "If it changes...",
+    "Effect on others"
+   ],
+   "filas": [
+    [
+     "More range (+)",
+     "More resources (cost) and more time"
+    ],
+    [
+     "Less scope (−)",
+     "There are plenty of resources and plenty of time"
+    ],
+    [
+     "More resources (+)",
+     "You can deliver more or deliver earlier"
+    ],
+    [
+     "Less time (−)",
+     "More resources required or scope or quality reduced"
+    ]
+   ],
+   "nota": "3 variables × 3 states (same, more, less) = 27 combinations",
+   "narracion": [
+    "How they affect each other. More reach requires more resources and more time. Less reach leaves resources and time left over. More resources allow you to deliver more or deliver sooner. And less time requires more resources, or scope or quality is reduced. With three variables and three states, more or less, there are twenty-seven combinations."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Change Requests: Diagnostic Examples",
+   "columnas": [
+    "scope",
+    "Cost",
+    "time",
+    "Diagnosis"
+   ],
+   "filas": [
+    [
+     "=",
+     "=",
+     "+",
+     "Accept: viable, feasible and probable"
+    ],
+    [
+     "=",
+     "=",
+     "−",
+     "Reject: possible but risks quality"
+    ],
+    [
+     "=",
+     "+",
+     "=",
+     "Accept: viable, feasible and probable"
+    ],
+    [
+     "=",
+     "+",
+     "−",
+     "Accept: acceleration paid with more resources"
+    ],
+    [
+     "+",
+     "=",
+     "=",
+     "Refuse: Extra work without compensation"
+    ]
+   ],
+   "nota": "= equal · + increases · − reduces",
+   "narracion": [
+    "Examples of change request diagnosis. Same scope and cost, more time: accept, it is viable. Same scope and cost, less time: rejecting is possible but risks quality. Same scope and time, more cost: accept. Same scope, more cost and less time: accept, it is an acceleration paid for with more resources. And more reach with the same cost and time: rejecting is extra work without compensation."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to PMBOK 8, a project is:",
+   "opciones": [
+    "A set of repetitive activities",
+    "A continuous operation of the business",
+    "A task plan without an end date",
+    "A temporary initiative in a unique context, undertaken to create value"
+   ],
+   "correcta": "d",
+   "explicacion": "That is the definition of a project from the PMBOK eighth edition.",
+   "explicacion_voz": "That is the definition of a project from the PMBOK eighth edition."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which is NOT a characteristic of a project?",
+   "opciones": [
+    "Temporality",
+    "Repetitive and continuous activities",
+    "unique context",
+    "Create value"
+   ],
+   "correcta": "b",
+   "explicacion": "Repetitive and continuous activities describe operations, not projects.",
+   "explicacion_voz": "Repetitive and continuous activities describe operations, not projects."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Request: more reach with the same cost and the same time. The diagnosis is:",
+   "opciones": [
+    "Refuse: Extra work without compensation",
+    "Accept without changes",
+    "There are no changes",
+    "Viable and sustainable"
+   ],
+   "correcta": "a",
+   "explicacion": "More reach without more resources or time is not sustainable.",
+   "explicacion_voz": "More reach without more resources or time is not sustainable."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A client asks: (a) to deliver the project 2 weeks early and will pay 15% extra; (b) add 3 new functions without changing budget or date. (c) How many combinations does the triple constraint have?",
+   "narracion_enunciado": "A client asks: deliver the project two weeks early and pay fifteen percent extra; and add three new features without changing budget or date. How many combinations does the triple constraint have?",
+   "solucion": [
+    "(a) Scope **=**, cost **+**, time **−** → **accept**: speedup paid for with more resources",
+    "(b) Scope **+**, cost **=**, time **=** → **reject** or renegotiate: extra work without compensation",
+    "You can offer: more functions in exchange for **more cost and/or more time**",
+    "(c) 3 variables × 3 states = 3³ = **27 combinations**"
+   ],
+   "narracion_solucion": [
+    "In part a, the scope is the same, the cost increases and the time is reduced: it is accepted, it is an acceleration paid for with more resources. In b, the scope increases with the same cost and time: it is rejected or renegotiated, because it is extra work without compensation. More features can be offered in exchange for more cost or more time. And in c, three variables times three states are three cubed: twenty-seven combinations."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Project** = temporary initiative, unique context, creates value",
+    "**Operations**: continuous and repetitive",
+    "**Scope** = sum of products, services and results",
+    "**Triple constraint**: scope, cost, time (27 combinations)",
+    "Evaluate **each change request** for its effect on all three"
+   ],
+   "narracion": [
+    "Takeaway to the exam: a project is a temporary initiative, in a unique context, that creates value. The operations are continuous and repetitive. Scope is the sum of products, services and results. The triple constraint is scope, cost, and time, with twenty-seven combinations. And each change request is evaluated by its effect on all three."
+   ]
+  }
+ ]
+}

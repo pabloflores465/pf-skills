@@ -1,0 +1,220 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Document modeling: embedded vs referenced and tree structures",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 8",
+   "titulo": "Document modeling: ==embedded== or ==referenced==",
+   "subtitulo": "And five tree models · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: document modeling. We will look at when to embed and when to reference, and Mongo D B's five tree models. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Two ways to link information",
+   "a": {
+    "tag": "Embedded",
+    "color": "verde",
+    "titulo": "Denormalized",
+    "items": [
+     "Subdocuments or arrays inside the document",
+     "A single query: fast",
+     "Atomic write (one document)",
+     "Duplicates shared data"
+    ]
+   },
+   "b": {
+    "tag": "Referenced",
+    "titulo": "Normalized",
+    "items": [
+     "The _id of another document is stored",
+     "Several queries or $lookup",
+     "Several writes: transaction for atomicity",
+     "Does not duplicate"
+    ]
+   },
+   "pie": "Decision: **duplication versus speed**, based on access patterns, not on the E-R diagram.",
+   "narracion": [
+    "There are two ways to link information. Embedded: subdocuments or arrays inside the document. It is read with a single query, the write is atomic because it is a single document, but it duplicates shared data.",
+    "Referenced: the identifier of another document is stored. It requires several queries or lookup, several writes that need a transaction to be atomic, but it does not duplicate.",
+    "The decision is duplication versus speed, and it is made based on how the application queries, not on the entity-relationship diagram."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Which one do I choose?",
+   "columnas": [
+    "Situation",
+    "model"
+   ],
+   "filas": [
+    [
+     "1 to 1, or 1 to few",
+     "Embedded"
+    ],
+    [
+     "Data always read together",
+     "Embedded"
+    ],
+    [
+     "\"contains\" relationship",
+     "Embedded"
+    ],
+    [
+     "Large 1 to many or N to M",
+     "Referenced"
+    ],
+    [
+     "Shared data or data that changes a lot",
+     "Referenced"
+    ],
+    [
+     "Document that would grow without limit (16 MB)",
+     "Referenced"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Embed when the relationship is one to one or one to few, when the data is always read together, or when it is a contains relationship.",
+    "Reference when it is a large one to many or many to many, when the data is shared or changes a lot, or when the document would grow without limit, remembering that the maximum is sixteen megabytes."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Example: university students",
+   "codigo": "// Embedded: the student id and address go inside\n{ _id: 1, nombre: \"Ana\",\n  direccion: { zona: 10, ciudad: \"Guatemala\" },\n  telefonos: [\"5555-1111\", \"5555-2222\"] }\n\n// Referenced: the student points to their courses\n{ _id: 1, nombre: \"Ana\", cursos: [101, 102, 103] }\n{ _id: 101, nombre: \"Database Systems 2\" }",
+   "nota": "Address and phones: **1 to few**, read with the student. Courses: **shared** by many students.",
+   "narracion": [
+    "An example with students. The address and phones are embedded: they are one to a few and are read together with the student.",
+    "Courses are referenced: they are shared by many students, and if a course name changes, it is changed in a single place."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Five tree models",
+   "columnas": [
+    "model",
+    "Example",
+    "Ideal for"
+   ],
+   "filas": [
+    [
+     "Parent reference",
+     "parent: \"Databases\"",
+     "Move nodes easily"
+    ],
+    [
+     "Child reference",
+     "children: [\"MongoDB\"]",
+     "Get children"
+    ],
+    [
+     "Ancestors array",
+     "ancestors: [\"Books\", ...]",
+     "Ancestors and descendants fast"
+    ],
+    [
+     "Materialized path",
+     "path: \",Books,Databases,\"",
+     "Prefix search (regex)"
+    ],
+    [
+     "Nested sets",
+     "left and right",
+     "Fast subtree; static tree"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "For trees, Mongo documents five models. Parent reference: moving nodes is easy, but searching a subtree requires recursion. Child reference: easy to get the children, good if the subtree barely changes.",
+    "Ancestors array: finding ancestors and descendants is very fast, with an index on ancestors. Materialized path: the path is stored as text and searched with a prefix regular expression.",
+    "Nested sets, with left and right values: the subtree comes out very fast with a range, but modifying is very expensive because everything must be renumbered, so it works for static trees."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Best practices",
+   "items": [
+    "Model according to **how the application queries** (access patterns)",
+    "Embed what must **change together** (atomicity per document)",
+    "Reference what grows without limit or is shared",
+    "You can build models **tailored** to the application",
+    "**Document** the model: collections, fields and why embedded or referenced"
+   ],
+   "pie": "The most important practice: leave the model documented for the next person.",
+   "narracion": [
+    "Best practices: model according to how the application queries. Embed what must change together, for atomicity per document. Reference what grows without limit or is shared. And you can create tailored models.",
+    "And the most important practice: documenting the model, the collections, the fields and why embedded or referenced was chosen, for the next person."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A blog stores posts and thousands of comments per post, which grow endlessly. Which model is best for the comments?",
+   "opciones": [
+    "All embedded in the post",
+    "Referenced: separate documents with the post's _id",
+    "A single collection without _id",
+    "A giant text field"
+   ],
+   "correcta": "b",
+   "explicacion": "Unlimited growth: referencing avoids exceeding 16 MB and the enormous document.",
+   "explicacion_voz": "With unlimited growth, referencing avoids exceeding sixteen megabytes and enormous documents."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An order is always read together with its 3 or 4 detail lines, and must be saved all or nothing. Which model do you use?",
+   "opciones": [
+    "Referenced with a transaction",
+    "One collection per field",
+    "Nested sets",
+    "Embedded: lines as an array inside the order"
+   ],
+   "opciones_voz": "a: referenced with a transaction. b: one collection per field. c: nested sets. d: embedded, with the lines as an array inside the order.",
+   "correcta": "d",
+   "explicacion": "1 to a few, read together and the write is atomic in a single document.",
+   "explicacion_voz": "It is one to few, they are read together, and the write is atomic in a single document."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A catalog of categories barely changes and you need to get all the ancestors of a category very quickly. Which model?",
+   "opciones": [
+    "Parent reference with recursion",
+    "Child reference",
+    "Ancestors array with an index",
+    "Full embedding"
+   ],
+   "correcta": "c",
+   "explicacion": "The ancestors array, indexed, finds ancestors and descendants very quickly.",
+   "explicacion_voz": "The ancestors array, with an index, finds ancestors and descendants very quickly."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A university models **Student**, **Course** and **Faculty**. Each student has an address and 2 phones; takes about 6 courses shared by hundreds of students; the faculties form a tree of majors. ==How do you model it?==",
+   "narracion_enunciado": "Applied case. A university models student, course and faculty. Each student has an address and two phones; takes about six courses shared by hundreds of students; and the faculties form a tree of majors. How do you model it?",
+   "solucion": [
+    "**Address and phones:** embedded in the student (1 to few)",
+    "**Courses:** separate collection; the student stores an array of `_id` (referenced)",
+    "**Faculties:** tree model with an **ancestors array** or materialized path",
+    "Index on `ancestors` and fast queries by branch",
+    "**Document** the model and why each decision"
+   ],
+   "narracion_solucion": "Proposal. Address and phones are embedded in the student, because they are one to few. Courses go in a separate collection, and the student stores an array of identifiers, because they are shared. Faculties use a tree model, with an ancestors array or materialized path, with an index on ancestors to query by branch. And the model and the reason for each decision are documented."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Embedded:** one read, atomic, duplicates · **Referenced:** no duplication, more queries",
+    "Embed **1 to few** and what is read together; reference **N to M**, shared or unlimited",
+    "Modeling is by **access patterns**, not by the E-R diagram",
+    "Tree: parent, children, **ancestors**, materialized path, nested sets",
+    "**Document** the model"
+   ],
+   "narracion": [
+    "For the exam: embedded gives one read and atomicity but duplicates, referenced does not duplicate but requires more queries. Embed one to few and what is read together, and reference many to many, shared and unlimited. Modeling is by access patterns. Trees can use parent, children, ancestors, materialized path or nested sets. And always document the model. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

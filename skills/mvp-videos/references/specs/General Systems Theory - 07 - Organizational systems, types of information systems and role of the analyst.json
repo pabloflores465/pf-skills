@@ -1,0 +1,171 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Organizational systems, types of information systems and role of the analyst",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 7",
+   "titulo": "==organizational== and information systems",
+   "subtitulo": "The organization TPS, KWS, OAS, DSS, MIS, ESS role of the analyst",
+   "narracion": [
+    "Review of general systems theory. Topic seven: organizational systems, types of information systems and the role of the analyst. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The organization as a system",
+   "items": [
+    "**Open sociotechnical system**: exchanges energy, matter, information and money; inputs, outputs and **feedback** (Velásquez)",
+    "The analyst must investigate: non-formal **information channels**",
+    "**Interdependence** between departments",
+    "**Key people and functions** for success",
+    "**Critical links** in communication: how information and instructions flow"
+   ],
+   "narracion": [
+    "The organization is an open sociotechnical system: it exchanges energy, matter, information and money, with inputs, outputs and feedback. The analyst must investigate the information channels that do not appear in the organization chart, the interdependence between departments, key people and functions, and critical communication links."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Information systems (1 of 3): TPS and KWS",
+   "a": {
+    "tag": "TPS: transaction processing",
+    "color": "verde",
+    "items": [
+     "Improve **routine activities**: billing, payments, deliveries",
+     "Calculation, classification, ordering, storage and reporting",
+     "High volumes, well-defined processes, few exceptions",
+     "They give **speed and accuracy**"
+    ]
+   },
+   "b": {
+    "tag": "KWS: knowledge management",
+    "items": [
+     "**Create and integrate** the organization's knowledge",
+     "**Knowledge workers** generate information; **of data** they use or distribute it",
+     "Tools: word processors, email, calendars, graphics"
+    ]
+   },
+   "narracion": [
+    "Transaction processing systems, T P S, improve routine activities, such as invoicing, payments and deliveries, with high volumes, well-defined processes and few exceptions. They give speed and accuracy.",
+    "Knowledge management systems, K W S, create and integrate organizational knowledge. Knowledge workers generate information; data workers use or distribute it."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Information Systems (2 of 3): OAS and DSS",
+   "a": {
+    "tag": "OAS: office automation",
+    "color": "verde",
+    "items": [
+     "Increase the **productivity of data workers**",
+     "**Coordination and communication**",
+     "Document management, **groupware**, desktop databases, project management"
+    ]
+   },
+   "b": {
+    "tag": "DSS: decision support",
+    "items": [
+     "**Support, not replace**, human decision",
+     "**unstructured** decisions, without clear procedure",
+     "**Flexible** reports: the user defines content and format",
+     "Ex: where to install ATMs"
+    ]
+   },
+   "narracion": [
+    "Office automation systems, O A S, increase the productivity of data workers and support coordination and communication: document management, groupware, desktop databases and project management.",
+    "Decision support systems, D S S, support, not replace, human decision. They are used in unstructured decisions, with flexible reports that the user defines. For example, deciding where to install ATMs."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Information Systems (3 of 3): MIS and ESS",
+   "a": {
+    "tag": "MIS: administrative information",
+    "color": "verde",
+    "items": [
+     "They help managers in decisions that occur **regularly**",
+     "Well-defined processes: **periodic reports** with fixed format",
+     "They use TPS data plus other information"
+    ]
+   },
+   "b": {
+    "tag": "ESS: executive information",
+    "items": [
+     "For **senior management**: **strategic** issues and long-term trends",
+     "Development **in house**, by **increments**",
+     "They seek **competitive advantages** (costs, differentiated services)"
+    ]
+   },
+   "narracion": [
+    "Management information systems, M I S, help managers in decisions that arise regularly. The processes are well defined, and they deliver periodic reports with a predefined format, using T P S data.",
+    "Executive information systems, E S S, support senior management on strategic issues and long-term trends. They tend to be developed in-house, in increments, and seek competitive advantages."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system that helps the manager in unstructured decisions, with flexible reports that the user defines, is a:",
+   "opciones": [
+    "TPS",
+    "MIS",
+    "DSS",
+    "OAS"
+   ],
+   "correcta": "c",
+   "explicacion": "DSS: unstructured decision support; supports, not replaces.",
+   "explicacion_voz": "A D S S supports unstructured decisions, with flexible reporting; supports, not replaces."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The system that automates routine billing and payment activities, with a large volume of transactions, is a:",
+   "opciones": [
+    "ESS",
+    "TPS",
+    "KWS",
+    "DSS"
+   ],
+   "correcta": "b",
+   "explicacion": "TPS: processing routine transactions, with speed and accuracy.",
+   "explicacion_voz": "A T P S processes routine transactions with speed and accuracy."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The systems designed for senior management and long-term strategic decisions are:",
+   "opciones": [
+    "MIS",
+    "OAS",
+    "TPS",
+    "ESS"
+   ],
+   "correcta": "d",
+   "explicacion": "ESS: executive information for senior management and strategy.",
+   "explicacion_voz": "E S S provide executive information to senior management for strategic decisions."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank needs: (1) record ATM deposits and withdrawals, (2) monthly loan and maturity reports with a fixed format, (3) decide the location of new branches with changing and unstructured data, (4) 5-year trend boards for the directory. ==Assign the type of information system.==",
+   "narracion_enunciado": "Applied case. A bank needs: one, to record ATM deposits and withdrawals. Two, monthly reports of loans and maturities with fixed format. Three, decide the location of new branches with changing and unstructured data. Four, five-year trend boards for the board. Assigns the type of information system.",
+   "solucion": [
+    "(1) **TPS**: transaction processing",
+    "(2) **MIS**: periodic reports of defined format",
+    "(3) **DSS**: unstructured and flexible decisions",
+    "(4) **ESS**: executive and strategic information",
+    "The analyst raises **information channels, interdependencies and key people** first"
+   ],
+   "narracion_solucion": "Proposal. One: T P S, transaction processing. Two: M I S, periodic reports of defined format. Three: D S S, unstructured and flexible decisions. Four: E S S, executive and strategic information. And the analyst first sets up information channels, interdependencies and key people."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Organization:** open sociotechnical system; channels, interdependence, key people",
+    "**TPS** routines · **KWS** knowledge · **OAS** office",
+    "**DSS** unstructured decisions · **MIS** periodic reports · **ESS** senior management",
+    "The analyst develops the IS that **meets the needs** of the organization"
+   ],
+   "narracion": [
+    "To take the exam. The organization is an open sociotechnical system. T P S, routines; K W S, knowledge; O A S, office. D S S, unstructured decisions; M I S, periodic reports; E S S, senior management. And the analyst develops the information system that meets the needs of the organization."
+   ]
+  }
+ ]
+}

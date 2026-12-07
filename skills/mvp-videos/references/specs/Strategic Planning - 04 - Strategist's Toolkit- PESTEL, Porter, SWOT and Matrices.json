@@ -1,0 +1,318 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Strategist's Toolkit: PESTEL, Porter, SWOT and Matrices",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 4",
+   "titulo": "Strategist's Toolkit: PESTEL, Porter, SWOT and Matrices",
+   "subtitulo": "Tools to analyze the environment and decide",
+   "narracion": [
+    "In this video we see the basic toolkit of the strategist: the PESTEL analysis of the macroenvironment, Porter's five forces, the SWOT with its crossed version, the B C G matrix, and the external factors evaluation matrix."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PESTEL: the macroenvironment (external)",
+   "columnas": [
+    "Factor",
+    "What it analyzes",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Politics",
+     "Stability, policies, taxes",
+     "Change of government"
+    ],
+    [
+     "Economy",
+     "Inflation, exchange rate, growth",
+     "Interest rate hike"
+    ],
+    [
+     "Social",
+     "Demographics, habits, values",
+     "Aging, e-commerce"
+    ],
+    [
+     "Technological",
+     "Innovation, automation, AI",
+     "Digital payments"
+    ],
+    [
+     "Ecological",
+     "Climate, sustainability",
+     "environmental regulations"
+    ],
+    [
+     "Legal",
+     "Laws, regulations, contracts",
+     "Data protection"
+    ]
+   ],
+   "nota": "It analyzes which factors are an opportunity or threat, and their impact and probability.",
+   "narracion": [
+    "The PESTEL analysis examines the macroenvironment, external to the company. The political factor analyzes stability, policies and taxes. The economic, inflation, exchange rate and growth. The social, demographics, habits and values. Technology, innovation, automation and artificial intelligence. The ecological, climate and sustainability. And the legal, laws, rules and contracts. It analyzes which factors are an opportunity or threat, with their impact and probability."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Porter's Five Forces: The Industry Environment",
+   "columnas": [
+    "Strength",
+    "It is high when…"
+   ],
+   "filas": [
+    [
+     "Rivalry between competitors",
+     "Many rivals, little growth, similar products"
+    ],
+    [
+     "Threat of new entrants",
+     "Low barriers to entry, low investment"
+    ],
+    [
+     "Threat of substitutes",
+     "Cheap alternatives or equivalent"
+    ],
+    [
+     "supplier power",
+     "Few suppliers, unique inputs"
+    ],
+    [
+     "Customer Power",
+     "Few large customers, low switching cost"
+    ]
+   ],
+   "nota": "High forces → less attractive industry (lower potential profitability)",
+   "narracion": [
+    "Porter's five forces analyze the industry environment. Rivalry between competitors is high with many rivals, little growth and similar products. The threat of new entrants is high when there are few barriers to entry. The threat of substitutes, when there are cheap or equivalent alternatives. The power of suppliers, when there are few or with unique inputs. And the power of customers, when they are few and large, or change costs little. With high forces, the industry is less attractive."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SWOT and crossed SWOT",
+   "columnas": [
+    "",
+    "Opportunities (O)",
+    "Threats (A)"
+   ],
+   "filas": [
+    [
+     "Strengths (F)",
+     "FO: offense · use strengths to take advantage of opportunities",
+     "FA: defensive · use strengths to confront threats"
+    ],
+    [
+     "Weaknesses (D)",
+     "DO: reorientation · correct weaknesses by taking advantage of opportunities",
+     "DA: survival · reduce weaknesses and avoid threats"
+    ]
+   ],
+   "nota": "F and D are internal (controllable) O and A are external (not controllable)",
+   "narracion": [
+    "The SWOT identifies strengths and weaknesses, internal and controllable, and opportunities and threats, external and non-controllable. In the crossed F O D A, strengths with opportunities give an offensive strategy: use strengths to take advantage of opportunities. Strengths with threats, defensive. Weaknesses with opportunities, reorientation: correcting weaknesses by taking advantage of opportunities. And weaknesses with threats, survival: reduce weaknesses and avoid threats."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "BCG Matrix: business portfolio",
+   "columnas": [
+    "Quadrant",
+    "market growth",
+    "Relative share",
+    "action"
+   ],
+   "filas": [
+    [
+     "star",
+     "High",
+     "High",
+     "Invest to grow"
+    ],
+    [
+     "dairy cow",
+     "Low",
+     "High",
+     "Harvest: generate cash"
+    ],
+    [
+     "question mark",
+     "High",
+     "Low",
+     "Decide: invest or exit"
+    ],
+    [
+     "dog",
+     "Low",
+     "Low",
+     "Divest or liquidate"
+    ]
+   ],
+   "nota": "Relative share = company share / largest competitor's share (cutoff: 1.0) growth (typical cutoff: 10%)",
+   "narracion": [
+    "The B C G matrix classifies the business portfolio according to market growth and relative share. The star has high growth and high share: it is invested to grow. The dairy cow, low growth and high quota: it is harvested, it generates cash. The question, high growth and low quota: you have to decide whether to invest or exit. And the dog, low growth and low quota: is disinvested or liquidated. Relative share is the company's share among that of its largest competitor, with a cutoff of one, and growth has a typical cutoff of ten percent."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "BCG example with four products",
+   "columnas": [
+    "Product",
+    "Growth",
+    "Cuota / competidor",
+    "Relative share",
+    "Quadrant"
+   ],
+   "filas": [
+    [
+     "A",
+     "15 %",
+     "30 / 20",
+     "1.5",
+     "star"
+    ],
+    [
+     "B",
+     "4 %",
+     "40 / 20",
+     "2.0",
+     "dairy cow"
+    ],
+    [
+     "C",
+     "12 %",
+     "5 / 25",
+     "0.2",
+     "question mark"
+    ],
+    [
+     "D",
+     "3 %",
+     "4 / 24",
+     "0.17",
+     "dog"
+    ]
+   ],
+   "nota": "Portfolio strategy: B finances A and C; D divests",
+   "narracion": [
+    "With four products: A grows fifteen percent, with a share of thirty versus twenty of the competitor: relative share one point five. It's a star. B grows four percent, with forty against twenty: two point zero. It's a dairy cow. C grows twelve percent, with five against twenty-five: zero point two. It's a question. And D grows three percent, with four against twenty-four: zero point seventeen. It's a dog. In the portfolio, B finances A and C, and D divests."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "EFE Matrix: evaluation of external factors",
+   "columnas": [
+    "Factor",
+    "Weight",
+    "Rating (1–4)",
+    "Weighted"
+   ],
+   "filas": [
+    [
+     "Or: e-commerce grows",
+     "0.30",
+     "4",
+     "1.20"
+    ],
+    [
+     "Or: new trade agreement",
+     "0.20",
+     "3",
+     "0.60"
+    ],
+    [
+     "A: a competitor enters",
+     "0.30",
+     "2",
+     "0.60"
+    ],
+    [
+     "A: inflation",
+     "0.20",
+     "3",
+     "0.60"
+    ],
+    [
+     "Total",
+     "1.00",
+     "",
+     "3.00"
+    ]
+   ],
+   "nota": "Average = 2.5 · 3.00 > 2.5 → the company responds well to its environment",
+   "narracion": [
+    "The external factor evaluation matrix weights opportunities and threats: each factor has a weight, the weights add up to one, and a rating from one to four depending on how well the company responds. The growth of e-commerce weighs zero point thirty with a rating of four: one point twenty. The new trade agreement, zero point twenty times three: zero point sixty. The entry of a competitor, zero point thirty times two: zero point sixty. And inflation, zero point twenty times three: zero point sixty. The total is three. Since the average is two point five, the company responds well to its environment."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "PESTEL analysis exams:",
+   "opciones": [
+    "The internal strengths",
+    "The external macroenvironment: political, economic, social, technological, ecological and legal",
+    "Only to competitors",
+    "Production costs"
+   ],
+   "correcta": "b",
+   "explicacion": "PESTEL = general external environment.",
+   "explicacion_voz": "PESTEL = general external environment."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which is NOT one of Porter's five forces?",
+   "opciones": [
+    "Threat of substitutes",
+    "Customer Power",
+    "Rivalry between competitors",
+    "Organizational culture"
+   ],
+   "correcta": "d",
+   "explicacion": "The five forces are rivalry, entrants, substitutes, suppliers and customers.",
+   "explicacion_voz": "The five forces are rivalry, entrants, substitutes, suppliers and customers."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the BCG matrix, a business with high growth and low relative share is:",
+   "opciones": [
+    "question mark",
+    "dairy cow",
+    "dog",
+    "star"
+   ],
+   "correcta": "a",
+   "explicacion": "High growth + low relative share = question mark.",
+   "explicacion_voz": "High growth + low relative share = question mark."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A business has a market share of 12%, its largest competitor has 36%, and the market grows 18%. (a) Calculate the relative share and classify it in BCG. (b) In cross SWOT, which strategy is 'use strengths to exploit opportunities'? (c) In an EFE, a factor with weight 0.25 and rating 4 contributes how much?",
+   "narracion_enunciado": "One business has a twelve percent market share, its biggest competitor has thirty-six percent, and the market is growing eighteen percent. Calculate the relative share and classify it into B C G. In crossed F O D A, what strategy is to use strengths to take advantage of opportunities. And in a matrix E F E, a factor with weight zero point twenty-five and rating four contributes how much.",
+   "solucion": [
+    "**Cuota relativa** = 12 / 36 = **0.33** (< 1)",
+    "Growth **18%** (> 10%) → high growth, low share → **question**",
+    "Decision: **invest** to gain share or **exit** if not viable",
+    "Crossed SWOT FO = **offensive** strategy",
+    "EFE: 0.25 × 4 = **1.00**"
+   ],
+   "narracion_solucion": [
+    "The relative quota is twelve over thirty-six: zero point thirty-three, less than one. Eighteen percent growth is high, so it is a question: you have to invest to gain share or exit if it is not viable. In crossed F O D A, the F O combination is the offensive strategy. And in the matrix E F E, zero point twenty-five times four contributes one."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PESTEL**: Political, Economic, Social, Technological, Ecological, Legal",
+    "**Porter**: rivalry, entrants, substitutes, suppliers, customers",
+    "**SWOT**: Internal F and D · External O and A · crossed **FO, DO, FA, DA**",
+    "**BCG**: star, cow, question mark, dog · relative share",
+    "**EFE**: Σ weight × grade (average 2.5)"
+   ],
+   "narracion": [
+    "To take to the exam: PESTEL is the political, economic, social, technological, ecological and legal factors. Porter's five forces are rivalry, entrants, substitutes, suppliers and customers. The F O D A has internal strengths and weaknesses, and external opportunities and threats, with the combinations F O, D O, F A and D A. The B C G matrix has stars, cows, questions and dogs, depending on the relative share. And the E F E matrix adds weight per grade, with an average of two point five."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Deadlock, task blocking and priority inversion",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 7",
+   "titulo": "==Deadlock== and priority inversion",
+   "subtitulo": "Coffman conditions · prevention · inheritance and priority ceiling",
+   "narracion": [
+    "Review of computer systems in real time. Topic seven: deadlock, task blocking and priority investment. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a deadlock?",
+   "items": [
+    "Two or more tasks **are blocked forever**",
+    "Each **waits for a resource** that the other has",
+    "None advances: **all deadlines** involved are lost",
+    "Example: A has resource 1 and requests resource 2; B has 2 and asks for 1"
+   ],
+   "narracion": [
+    "A deadlock occurs when two or more tasks are blocked forever. Each one waits for a resource that the other has. None of them advance and all the deadlines involved are lost. For example: A has resource one and requests resource two; B has two and asks for one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Coffman conditions (all 4 occur at the same time)",
+   "columnas": [
+    "Condition",
+    "Meaning",
+    "How to break it"
+   ],
+   "filas": [
+    [
+     "**Mutual exclusion**",
+     "The resource is used by **a single task**",
+     "Shareable resources"
+    ],
+    [
+     "**Hold and wait**",
+     "You have one resource and **ask for another**",
+     "Order **everything at once**"
+    ],
+    [
+     "**Non-appropriation**",
+     "The use of force is not **taken away**",
+     "Allow **remove** or use **timeouts**"
+    ],
+    [
+     "**Espera circular**",
+     "**closed** chain of tasks waiting",
+     "**Global order** of resources"
+    ]
+   ],
+   "nota": "It is enough to break ONE condition to prevent deadlock",
+   "narracion": [
+    "Coffman's four conditions occur at the same time. Mutual exclusion: The resource is used by a single task. Hold and wait: The task has one resource and requests another. Non-appropriation: the resource of force is not taken away. And circular waiting: a closed chain of tasks waiting. It is enough to break one to prevent deadlock: request everything at once, use timeouts, or set a global order of resources."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Investment priority",
+   "nodos": [
+    {
+     "titulo": "Low (L)",
+     "texto": "Take the mutex"
+    },
+    {
+     "titulo": "High (H)",
+     "texto": "Requests the mutex and blocks"
+    },
+    {
+     "titulo": "Medium (M)",
+     "texto": "Evict L"
+    },
+    {
+     "titulo": "H wait",
+     "texto": "Locked by M, lower priority"
+    }
+   ],
+   "pie": "Real case: Mars Pathfinder (1997) was restarted due to priority investment",
+   "narracion": [
+    "Priority investment. The low priority task takes the mutex. The high priority one asks for it and is blocked. Then the medium priority evicts the low one, and the high one is left waiting, indirectly blocked by a lower priority task. A real case was the Mars Pathfinder, in 1997, which was restarted due to this problem."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Priority investment solutions",
+   "a": {
+    "tag": "Priority inheritance",
+    "color": "verde",
+    "items": [
+     "L **inherits priority from H** while holding the mutex",
+     "M **can no longer evict** L",
+     "Upon release, L **returns to its priority**"
+    ]
+   },
+   "b": {
+    "tag": "Priority ceiling (ceiling)",
+    "items": [
+     "Each resource has a **ceiling**: the highest priority of whoever uses it",
+     "Whoever takes the resource **goes up to the roof**",
+     "Also **prevents deadlock**"
+    ]
+   },
+   "narracion": [
+    "In priority inheritance, the low task inherits the priority of the high task while it has the mutex. Thus the media can no longer dislodge it, and upon releasing it returns to its priority.",
+    "In priority ceiling, each resource has a ceiling: the highest priority of whoever uses it. Whoever takes the resource goes up to the roof. It also prevents deadlock."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT a Coffman condition for deadlock?",
+   "opciones": [
+    "Mutual exclusion",
+    "circular wait",
+    "Holding and waiting",
+    "Priority inheritance"
+   ],
+   "correcta": "d",
+   "explicacion": "Priority inheritance is a solution, not a condition.",
+   "explicacion_voz": "Priority inheritance is a solution, not a condition."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A global order for requesting resources prevents:",
+   "opciones": [
+    "The circular wait",
+    "mutual exclusion",
+    "Interrupt latency",
+    "The quantum"
+   ],
+   "correcta": "a",
+   "explicacion": "If everyone orders in the same order, the cycle is not closed.",
+   "explicacion_voz": "If everyone orders in the same order, the cycle is not closed."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In priority investment, the high priority task waits because:",
+   "opciones": [
+    "The quantum is exhausted",
+    "A medium task evicts the downward that has the mutex",
+    "It is suspended",
+    "Does not have TCB"
+   ],
+   "correcta": "b",
+   "explicacion": "The average delays the low, and the high is waiting.",
+   "explicacion_voz": "The average delays the low, and the high is waiting."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "The system is rebooted by the watchdog. L (low) takes the bus mutex, H (high) requests it and blocks, and M (medium) runs without stopping. (1) What problem is it? (2) Why is H's deadline missed? (3) Propose a solution. (4) If A and B request resources R1 and R2 in opposite order, what risk is there and how is it prevented? ==Solve.==",
+   "narracion_enunciado": "Applied case. The system is rebooted by the watchdog. L, low priority, takes the bus mutex; H, high priority, requests it and blocks; and M, of medium priority, runs non-stop. One: what a problem it is. Two: why the H deadline is missed. Three: propose a solution. Four: If A and B request resources R one and R two in opposite order, what risk is there and how is it prevented. Solve.",
+   "solucion": [
+    "(1) **Priority inversion**",
+    "(2) H waits for L, and **M evicts L**: H becomes **blocked by a lower priority task**",
+    "(3) **Priority inheritance** (or **priority ceiling**) in the mutex",
+    "(4) **Deadlock** by **circular wait** → **global order**: everyone calls for R1 and then R2"
+   ],
+   "narracion_solucion": "Proposal. One: priority investment. Two: H waits for L, and M evicts L, so H is blocked by a lower priority task. Three: use priority inheritance, or priority ceiling, in the mutex. And four: there is a risk of deadlock due to circular waiting; It is prevented with a global order: everyone asks first for R one and then for R two."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Deadlock:** tasks locked forever waiting",
+    "**Coffman:** mutual exclusion, hold and wait, non-appropriation, circular wait",
+    "**Prevention:** global order, order everything at once, timeouts",
+    "**Priority investment:** the high wait for a medium (Mars Pathfinder)",
+    "**Solutions:** inheritance or priority ceiling"
+   ],
+   "narracion": [
+    "To take the exam. Deadlock leaves tasks blocked forever. Coffman's conditions are mutual exclusion, hold and wait, non-appropriation, and circular wait. It is prevented with global order, requesting everything at once or with timeouts. Priority inversion makes the high wait for a medium, like on Mars Pathfinder. And it is resolved with inheritance or priority ceiling."
+   ]
+  }
+ ]
+}

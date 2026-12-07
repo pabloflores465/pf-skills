@@ -1,0 +1,201 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "System objectives and systems administration",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 4",
+   "titulo": "==Objectives== and systems administration",
+   "subtitulo": "Operational objectives · candidate objectives · self-organization · legalization",
+   "narracion": [
+    "Review of general systems theory. Topic four: system objectives and systems administration. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "System objectives",
+   "a": {
+    "tag": "Strategic (non-operational)",
+    "color": "verde",
+    "items": [
+     "**Statements of principles** or purposes",
+     "They are **non-conflictive**: they give **cohesion** to the human group"
+    ]
+   },
+   "b": {
+    "tag": "Operational or tactical",
+    "items": [
+     "**Benchmarks** of daily, weekly or monthly projects",
+     "They break a strategic objective into **achievable tasks**",
+     "They must be **measurable**"
+    ]
+   },
+   "pie": "The objectives allow **measuring the performance** of the total system and must be defined **from the beginning**. There is no standard methodology: it is a difficult task.",
+   "narracion": [
+    "The objectives allow the performance of the total system to be measured and must be defined from the beginning. There is no standard methodology, so it is a difficult task.",
+    "Strategic, or non-operational, objectives are statements of principles and give cohesion to the group. Operational, or tactical, are the reference points for daily, weekly or monthly projects, and they break down a strategic objective into achievable tasks."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SMART goals, according to Drucker",
+   "columnas": [
+    "Criterion",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Specific",
+     "Focused, of course; indicates actions and expected results"
+    ],
+    [
+     "Measurable",
+     "Quantifiable: e.g. e.g. increase sales by 10%"
+    ],
+    [
+     "Reachable",
+     "Feasible and **agreed** with the interested parties"
+    ],
+    [
+     "Realistic",
+     "A reasonable challenge with the **limited resources** available"
+    ],
+    [
+     "limited time",
+     "With **determined deadline**; helps set priorities"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Drucker suggests that operational objectives be intelligent, that is, SMART. Specific, with actions and expected results. Measurable and quantifiable, for example increasing sales by ten percent. Achievable and agreed upon with stakeholders. Realistic, considering limited resources. And with a specific deadline, which helps set priorities."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to determine system objectives (Churchman)",
+   "pasos": [
+    {
+     "titulo": "1. Candidate objectives",
+     "texto": "range of possible targets, depending on output currents"
+    },
+    {
+     "titulo": "2. Proof of sacrifice",
+     "texto": "Does the system **sacrifice other objectives** to meet this candidate?"
+    },
+    {
+     "titulo": "3. Confirm",
+     "texto": "If he sacrifices the others, the candidate **is a target of the system**"
+    }
+   ],
+   "pie": "Common mistake: putting emphasis on the **obvious**. You have to find the **true and operational** objectives, that is, **measurable**.",
+   "narracion": [
+    "According to Churchman, a range of candidate targets is first proposed, depending on the output currents. Then, for each one, it is analyzed whether the system sacrifices other objectives to meet it. If so, that candidate is a target of the system.",
+    "A common mistake is to emphasize the obvious. You have to find the true and operational objectives, that is, measurable."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Systems administration",
+   "items": [
+    "**Technique** of planning, organization, integration, direction and control of **resources** (human, financial, material, technological, knowledge)",
+    "Seek the **maximum benefit** (social or economic)",
+    "**Macro:** verifies compliance with system objectives; **micro:** that of each **subsystem**; applies correctives",
+    "**management** subsystems: define objectives, provide resources, organize and control (e.g. the brain)"
+   ],
+   "narracion": [
+    "Systems administration is the technique of planning, organizing, integrating, directing and controlling resources, to obtain the maximum social or economic benefit. At a macro level, it verifies compliance with the system's objectives, and at a micro level, those of each subsystem, applying corrective measures. These functions are performed by management subsystems, such as the brain."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Self-learning, self-organization and legalization",
+   "a": {
+    "tag": "Management systems",
+    "color": "verde",
+    "items": [
+     "**Self-learning:** modify **how a task is performed** to better adapt to the environment",
+     "**Self-organization:** they modify their **structure** progressively to achieve their objectives"
+    ]
+   },
+   "b": {
+    "tag": "Legalization",
+    "items": [
+     "Ability to **import and export energy** from the environment",
+     "**Level of legalization:** degree of **relationship and interaction** with the environment (system-environment synergy)",
+     "Requires self-organization and self-control: **autonomy**",
+     "Example: unfriendly software that the engineer is reluctant to modify and no one uses"
+    ]
+   },
+   "narracion": [
+    "Management systems can be self-learning, when they modify the way of performing a task to adapt to the environment, or self-organizing, when they progressively modify their structure to achieve their objectives.",
+    "Legalization is the ability to import and export energy from the environment. Its level is the degree of relationship and interaction with the environment. It requires self-organization and self-control, that is, autonomy. An example is unfriendly software that the engineer is reluctant to modify, and that is why no one uses it."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to Drucker, the operational objectives should be:",
+   "opciones": [
+    "Lazy and flexible",
+    "SMART: specific, measurable, achievable, realistic and time-limited",
+    "Qualitative only",
+    "Defined at the end of the project"
+   ],
+   "correcta": "b",
+   "explicacion": "SMART: specific, measurable, achievable, realistic and time-bound.",
+   "explicacion_voz": "Operational objectives must be smart, that is, specific, measurable, achievable, realistic and time-bound."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system that progressively modifies its structure to achieve its objectives has:",
+   "opciones": [
+    "Self-study",
+    "Self-organization",
+    "Void legalization",
+    "Entropy"
+   ],
+   "correcta": "b",
+   "explicacion": "Self-organization: modifies its structure; Self-learning modifies how a task is done.",
+   "explicacion_voz": "Self-organization is modifying the structure. Self-learning changes how a task is performed."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system manages its relationship with the environment: it imports and exports energy and interacts with it. What level does this measure?",
+   "opciones": [
+    "Efficiency level",
+    "Legalization level",
+    "Entropy level",
+    "tactical level"
+   ],
+   "correcta": "b",
+   "explicacion": "The level of legalization is the degree of relationship and interaction with the environment.",
+   "explicacion_voz": "The level of legalization is the degree of relationship and interaction with the environment."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A software company defines its objective as “improving service.” (1) What's wrong with the goal and how to rephrase it with SMART? (2) Is it strategic or operational? (3) How would you check if “reducing costs” is really the objective of the system? (4) The team refuses to adapt the product to users: what level fails? ==Solve.==",
+   "narracion_enunciado": "Applied case. A software company defines the objective of improving service. One: what's wrong with the goal and how to rephrase it with SMART. Two: it is strategic or operational. Three: how would they check if reducing costs is really the objective of the system. And four: the team refuses to adapt the product to the users, which level fails. Solve.",
+   "solucion": [
+    "(1) It is **vague and not measurable**: “respond to tickets in less than 4 hours, 90% of the time, during the next quarter”",
+    "(2) Improving service is **strategic**; the goal with figures and deadline is **operational**",
+    "(3) **Sacrifice test:** Are other objectives sacrificed to reduce costs? If yes, it is objective",
+    "(4) The **level of legalization**: little interaction with the environment",
+    "Lack of **self-organization** and adaptation"
+   ],
+   "narracion_solucion": "Proposal. One: the goal is vague and not measurable; is reframed as responding to tickets in less than four hours, ninety percent of the time, over the next quarter. Two: improving the service is strategic, and the goal with figures and deadline is operational. Three: the sacrifice test is applied: if the system sacrifices other objectives to reduce costs, then it is an objective of the system. And four: the level of legalization fails, due to little interaction with the environment, and self-organization is lacking."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Strategic** (principles) and **operational** (measurable tasks)",
+    "**SMART:** specific, measurable, achievable, realistic, time-limited",
+    "**Candidate targets:** proof of **sacrifice** (Churchman)",
+    "**Administration:** plans, organizes, integrates, directs and controls resources",
+    "**Legalization:** interaction with the environment; self-organization and self-learning"
+   ],
+   "narracion": [
+    "To take the exam. Strategic objectives, which are principles, and operational objectives, which are measurable tasks. SMART: specific, measurable, achievable, realistic and time-bound. Candidate Objectives and the Test of Sacrifice, by Churchman. Administration plans, organizes, integrates, directs and controls resources. And legalization is the interaction with the environment, with self-organization and self-learning."
+   ]
+  }
+ ]
+}

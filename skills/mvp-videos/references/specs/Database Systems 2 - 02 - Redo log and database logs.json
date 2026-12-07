@@ -1,0 +1,227 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Redo log and database logs",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 2",
+   "titulo": "==Redo log== and database logs",
+   "subtitulo": "Oracle: durability, archiving and LogMiner · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: the redo log and database logs in Oracle. We will see how they guarantee durability, how they are archived and what Log Miner is for. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "How does the redo log work?",
+   "nodos": [
+    {
+     "titulo": "change",
+     "texto": "the user modifies data"
+    },
+    {
+     "titulo": "Redo log buffer",
+     "texto": "instance memory"
+    },
+    {
+     "titulo": "LGWR",
+     "texto": "write on COMMIT"
+    },
+    {
+     "titulo": "Redo log files",
+     "texto": "files on disk"
+    }
+   ],
+   "pie": "First to the log (sequential and fast), then to the datafiles: **write-ahead logging**.",
+   "narracion": [
+    "The redo log records every change made to the data, so that confirmed changes can be redone if the instance fails. That guarantees the D in A C I D: durability.",
+    "The change goes first to the redo log buffer, in memory. Then the L G W R process, the Log Writer, writes it to the redo log files on commit. It is written first to the log, which is sequential and fast, and then to the datafiles. This is called write ahead logging."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Groups, members and log switch",
+   "items": [
+    "The files are used in a **circular** way: when one fills up, there is a log switch",
+    "At least **2 groups**: one is written while the other is archived or waits for the checkpoint",
+    "A group has several **identical members**, on different disks (multiplexing)",
+    "If one member fails, LGWR continues with the others",
+    "If no member of the next group works, the **instance halts**"
+   ],
+   "narracion": [
+    "The redo log files are used in a circular way. When a group fills up, a log switch occurs and it moves to the next one; when it comes back to the first, it is overwritten.",
+    "At least two groups are needed, so that while one is being written, the other can be filed or wait for the checkpoint.",
+    "Each group has several identical members, ideally on different disks. If one fails, the others are used. But if all the members of the next group are unavailable, the instance stops."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "States of a redo group",
+   "columnas": [
+    "State",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "CURRENT",
+     "LGWR is writing here"
+    ],
+    [
+     "ACTIVE",
+     "Still needed to recover the instance"
+    ],
+    [
+     "INACTIVE",
+     "Can now be reused"
+    ],
+    [
+     "UNUSED",
+     "never written"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "The group becomes INACTIVE when the checkpoint has already written the blocks it protected to disk.",
+   "narracion": [
+    "A group goes through four states. Current: it is where L G W R writes now. Active: still needed for instance recovery.",
+    "Inactive: it can now be reused. And unused: it has never been written. A group becomes inactive when the checkpoint has already written the blocks it protected to disk."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "ARCHIVELOG versus NOARCHIVELOG",
+   "a": {
+    "tag": "ARCHIVELOG",
+    "color": "verde",
+    "items": [
+     "The ARCn process copies every full group",
+     "Point-in-time recovery",
+     "Hot backups and standby",
+     "Costs space and administration"
+    ]
+   },
+   "b": {
+    "tag": "NOARCHIVELOG",
+    "color": "rojo",
+    "items": [
+     "The redo is overwritten without being copied",
+     "Protects only against instance failure",
+     "Does not protect against disk loss",
+     "Acceptable in testing, not in critical production"
+    ]
+   },
+   "pie": "A bank or a critical system always runs in ARCHIVELOG.",
+   "narracion": [
+    "In archivelog mode, the A R C n process copies every full group to an archived redo log before reusing it. It allows point-in-time recovery, hot backups and standby. The cost is space and administration.",
+    "In noarchivelog, the redo is overwritten without being copied. It only protects against instance failure, not against losing a disk.",
+    "A bank or a critical system always uses archivelog."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Redo versus Undo",
+   "a": {
+    "tag": "Redo",
+    "titulo": "Redo what is confirmed",
+    "items": [
+     "Durability (the D in ACID)",
+     "forward recovery",
+     "Applied after a failure"
+    ]
+   },
+   "b": {
+    "tag": "undo",
+    "color": "verde",
+    "titulo": "Undo what is not confirmed",
+    "items": [
+     "Atomycity: rollback",
+     "Consistent reads (MVCC)",
+     "Stores the previous value"
+    ]
+   },
+   "pie": "Other logs: alert log, trace, listener, audit trail. In MySQL: binlog, error, general and slow query.",
+   "narracion": [
+    "Do not confuse redo with undo. Redo redoes confirmed changes: it provides durability and forward recovery.",
+    "Undo undoes unconfirmed changes: it provides atomicity through rollback, and consistent reads.",
+    "There are other logs: the alert log, trace files, the listener log and the audit trail. In MySQL there are the binlog, the error log, the general log and the slow query log."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Log Miner: reading the redo with SQL",
+   "codigo": "SELECT sql_redo, sql_undo\nFROM v$logmnr_contents\nWHERE table_name = 'CUSTOMERS';\n\n-- Without a dictionary it looks like this:\ninsert into \"UNKNOWN\".\"OBJ# 45522\"\n  (\"COL 1\", \"COL 2\")\nvalues (HEXTORAW('45465f4748'), ...);",
+   "nota": "It is used for **auditing**, undoing a logical error and replication. It needs a **dictionary** to translate IDs into names.",
+   "narracion": [
+    "Log Miner is a utility for reading the redo and the archived log using S Q L. It queries the v dollar logmnr contents view, with the sql redo and sql undo columns.",
+    "It is used for auditing, for undoing a logical error and for replication. It needs a dictionary to translate identifiers into names; without one, it looks like the slide: unknown, obj number, and values in hexadecimal."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A bank cannot lose any confirmed transaction, even if a disk fails. Which configuration does it choose?",
+   "opciones": [
+    "NOARCHIVELOG with a single group",
+    "NOARCHIVELOG with large files",
+    "ARCHIVELOG with a single member per group",
+    "ARCHIVELOG with members multiplexed on different disks"
+   ],
+   "correcta": "d",
+   "explicacion": "ARCHIVELOG allows point-in-time recovery; multiplexing protects against disk failure.",
+   "explicacion_voz": "Archivelog allows point-in-time recovery, and multiplexing the members on different disks protects against disk failure."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A user ran a wrong DELETE and committed it. Which tool helps to view and revert those changes?",
+   "opciones": [
+    "Log Miner reading the archived redo log",
+    "The listener log",
+    "The buffer pool",
+    "A group in UNUSED state"
+   ],
+   "opciones_voz": "a: Log Miner reading the archived redo log. b: the listener log. c: the buffer pool. d: a group in unused state.",
+   "correcta": "a",
+   "explicacion": "Log Miner shows SQL_REDO and SQL_UNDO: with SQL_UNDO the logical error can be reverted.",
+   "explicacion_voz": "Log Miner shows the sql redo and the sql undo. With the sql undo the logical error can be reverted."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The disk where the redo is archived filled up and the database froze. What happened?",
+   "opciones": [
+    "The datafiles were corrupted",
+    "The users lost their privileges",
+    "The full group cannot be archived and LGWR cannot reuse it",
+    "The undo was deleted automatically"
+   ],
+   "opciones_voz": "a: the datafiles were corrupted. b: the users lost their privileges. c: the full group cannot be archived and L G W R cannot reuse it. d: the undo was deleted automatically.",
+   "correcta": "c",
+   "explicacion": "In ARCHIVELOG a group is not reused until it is archived: that is why space must be monitored.",
+   "explicacion_voz": "In archivelog, a group is not reused until it is archived. That is why the archive space must be monitored."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Guatemalan cooperative runs Oracle with **2 redo groups**, **1 member each**, in **NOARCHIVELOG**. A disk fails and they lose the transactions from the last week. ==What changes do you propose?==",
+   "narracion_enunciado": "Applied case. A Guatemalan cooperative runs Oracle with two redo groups, a single member each, and in noarchivelog mode. A disk fails and they lose the transactions from the last week. What changes do you propose?",
+   "solucion": [
+    "Switch to **ARCHIVELOG**: ARCn copies every full group",
+    "**Multiplex** the redo: 2 or more members per group, on different disks",
+    "Periodic backups + archived redo = point-in-time recovery",
+    "**Monitor** the archive space (OEM): if it fills up, the database freezes",
+    "Balanced redo size: neither too many log switches nor slow recovery"
+   ],
+   "narracion_solucion": "Proposal. First, switch to archivelog, so that A R C n copies every full group. Second, multiplex the redo, with two or more members per group, on different disks. With periodic backups plus the archived redo, point-in-time recovery is possible. Third, monitor the archive space, for example with Enterprise Manager, because if it fills up, the database freezes. And finally, adjust the redo size: if it is too small there are too many log switches, and if it is too large recovery is slower."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Redo** = redo what is confirmed (durability); **undo** = undo what is not confirmed",
+    "Buffer → **LGWR** → redo files, on COMMIT (write-ahead)",
+    "At least **2 groups**, circular; members multiplexed on different disks",
+    "**ARCHIVELOG**: point-in-time recovery and hot backups",
+    "**Log Miner**: reads redo with SQL (SQL_REDO, SQL_UNDO)"
+   ],
+   "narracion": [
+    "For the exam: redo redoes what is confirmed and provides durability, while undo undoes what is not confirmed. The change goes from the buffer to L G W R and to the redo files on commit. At least two circular groups are needed, with members multiplexed on different disks. Archivelog allows point-in-time recovery, and Log Miner reads the redo with S Q L. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

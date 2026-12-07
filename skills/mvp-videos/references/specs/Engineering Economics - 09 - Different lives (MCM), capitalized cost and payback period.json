@@ -1,0 +1,244 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Different lives (MCM), capitalized cost and payback period",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 9",
+   "titulo": "Different lives (MCM), capitalized cost and payback period",
+   "subtitulo": "Compare alternatives with different duration or infinite life",
+   "narracion": [
+    "In this video we see how to compare alternatives with different lives using the least common multiple, how to evaluate infinite life projects with the capitalized cost, and what the payback period is and why it is not recommended for choosing projects."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Different lives: least common multiple (LCM)",
+   "pasos": [
+    {
+     "titulo": "Projects must cover the same time",
+     "texto": ""
+    },
+    {
+     "titulo": "Find the LCM of the lives (e.g. 3 and 2 years → 6 years)",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat each alternative until the LCM is covered.",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate the PV of all flows in the LCM",
+     "texto": ""
+    },
+    {
+     "titulo": "Compare and choose the one with the highest VP",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To compare alternatives with different lives, the projects must cover the same time.",
+    "The least common multiple of lives is found: for example, three and two years equal six years.",
+    "Each alternative is repeated until that period is covered.",
+    "The present value of all flows is calculated within the least common multiple.",
+    "And it is compared, choosing the one with the highest present value."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class example: 8% apartments",
+   "columnas": [
+    "concept",
+    "Apt A",
+    "Apt B"
+   ],
+   "filas": [
+    [
+     "Deposit (non-refundable)",
+     "6,000",
+     "8,000"
+    ],
+    [
+     "Annual income",
+     "4,000",
+     "3,750"
+    ],
+    [
+     "Cleaning costs (at the end)",
+     "2,000",
+     "2,500"
+    ],
+    [
+     "Lease period",
+     "3 years",
+     "2 years"
+    ],
+    [
+     "LCM = 6 years → PV",
+     "−32,102.52",
+     "−43,631.09"
+    ]
+   ],
+   "nota": "A is repeated 2 times and B 3 times · Suitable A is suitable (higher VP, less negative)",
+   "narracion": [
+    "Class example: two apartments at eight percent. A has a deposit of six thousand, rent of four thousand, cleaning of two thousand, and a three-year contract. B, deposit of eight thousand, rent of three thousand seven hundred and fifty, cleaning of two thousand five hundred, and a two-year contract. The least common multiple is six years: A is repeated twice and B three times. The present value of A is minus thirty-two thousand one hundred two and fifty-two, and that of B is minus forty-three thousand six hundred and thirty-one and nine. Apartment A is suitable."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Infinite life: capitalized cost",
+   "formulas": [
+    {
+     "nombre": "For projects that last forever",
+     "expr": "P = A / i",
+     "nota": "perpetual annuity: n tends to infinity in P/A"
+    },
+    {
+     "nombre": "Capitalized cost",
+     "expr": "CC = one-time costs + A_{total} / i",
+     "nota": "A_{total} = annual costs + periodic costs converted to annual"
+    },
+    {
+     "nombre": "Periodic to annual cost",
+     "expr": "A = cost × (A/F, i, n)",
+     "nota": "e.g. paving every 10 years"
+    }
+   ],
+   "narracion": [
+    "For projects that last forever, the present value of a perpetual annuity is A over i, because n approaches infinity in the factor P over A. The capitalized cost is the one-time costs plus the total annual cost over i. The total annual cost includes the annual costs and the periodic costs converted to annual with the factor A over F, for example paving every ten years."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class example: bridge overpass (i = 6%)",
+   "columnas": [
+    "concept",
+    "Design A",
+    "Design B"
+   ],
+   "filas": [
+    [
+     "Construction + right of way",
+     "52 million",
+     "40 million"
+    ],
+    [
+     "Annual maintenance",
+     "35,000",
+     "20,000"
+    ],
+    [
+     "Paving every 10 years",
+     "100,000",
+     "190,000"
+    ],
+    [
+     "Painting every 3 years",
+     "N.A.",
+     "40,000"
+    ],
+    [
+     "Capitalized cost",
+     "≈ 52.7 million",
+     "≈ 40.8 million"
+    ]
+   ],
+   "nota": "Design B is appropriate: lower capitalized cost (≈ 40 million, as in class)",
+   "narracion": [
+    "Class example: an overpass bridge, with a rate of six percent. Design A adds fifty-two million between construction and right of way, with maintenance of thirty-five thousand a year and paving of one hundred thousand every ten years. B adds forty million, with maintenance of twenty thousand, paving of one hundred and ninety thousand every ten years, and painting of forty thousand every three. A's capitalized cost is about fifty-two point seven million, and B's is about forty point eight million. Design B is suitable, the one with the lowest capitalized cost."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Recovery period (payback)",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "**Time** in which the investment is recovered",
+     "**Ex.**: Q40,000 / Q2,500 per month = **16 months**",
+     "Useful as **general guidance**"
+    ]
+   },
+   "b": {
+    "tag": "Limitations",
+    "color": "rojo",
+    "items": [
+     "**Not recommended** for choosing projects",
+     "**Ignores** post-recovery flows",
+     "If life is less than payback, **does not recover**"
+    ]
+   },
+   "narracion": [
+    "The payback period is the time in which the investment is recovered. For example, a forty thousand vehicle that saves two thousand five hundred a month is recovered in sixteen months. It serves as general guidance.",
+    "But it is not recommended for choosing projects, because it ignores the flows after recovery, and if the life of the asset is less than the recovery period, the investment is not recovered."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The least common multiple of 3 and 2 year lives is:",
+   "opciones": [
+    "5 years",
+    "6 years",
+    "3 years",
+    "12 years"
+   ],
+   "correcta": "b",
+   "explicacion": "LCM(3, 2) = 6 years.",
+   "explicacion_voz": "LCM(3, 2) = 6 years."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The capitalized cost of an annual cost A with rate i is:",
+   "opciones": [
+    "A × i",
+    "A × n",
+    "A / i",
+    "A / n"
+   ],
+   "correcta": "c",
+   "explicacion": "For infinite life, P = A/i.",
+   "explicacion_voz": "For infinite life, P = A/i."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A Q40,000 vehicle saves Q2,500 per month. How long does it take to recover?",
+   "opciones": [
+    "24 months",
+    "12 months",
+    "20 months",
+    "16 months"
+   ],
+   "correcta": "d",
+   "explicacion": "40,000 / 2,500 = 16 meses.",
+   "explicacion_voz": "40,000 / 2,500 = 16 meses."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "(a) A water tank that will last forever costs Q10,000,000, with annual maintenance of Q50,000 and repainting of Q30,000 every 5 years, i = 8%. Calculate its capitalized cost. (b) A Q40,000 vehicle saves Q2,500 per month and last 14 months: does it recover the investment?",
+   "narracion_enunciado": "A water tank that will last forever costs ten million quetzales, with annual maintenance of fifty thousand and repainting of thirty thousand every five years, with a rate of eight percent. Calculate its capitalized cost. And a forty thousand vehicle saves two thousand five hundred a month and lasts fourteen months: it recovers the investment.",
+   "solucion": [
+    "Repainting: A = 30,000 × (A/F, 8%, 5) = 30,000 × 0.17046 = **Q5,113.69 per year**",
+    "CC = 10,000,000 + 50,000 / 0.08 + 5,113.69 / 0.08",
+    "CC = 10,000,000 + 625,000 + 63,921 = **Q10,688,921**",
+    "Vehicle: payback = 40,000 / 2,500 = **16 months > 14 months of life** → **does not recover** (saves only Q35,000)"
+   ],
+   "narracion_solucion": [
+    "The repainting is equivalent to thirty thousand times the factor A over F at eight percent and five years, zero point one seven zero four six: five thousand one hundred thirteen and sixty-nine a year. The capitalized cost is ten million, plus fifty thousand divided by zero point zero eight, plus five thousand one hundred thirteen and sixty-nine divided by zero point zero eight: ten million six hundred eighty-eight thousand nine hundred twenty-one. In the vehicle, the recovery period is sixteen months, longer than the fourteen months of life, so you do not recover the investment: you only save thirty-five thousand."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Different lives**: repeat until **MCM** and compare VP",
+    "**Infinite life**: **CC = unique costs + A / i**",
+    "Periodic → annual cost with **(A/F, i, n)**",
+    "**Payback** = investment / periodic savings",
+    "Payback **does not** consider value of money or subsequent flows"
+   ],
+   "narracion": [
+    "To take the exam: with different lives it is repeated until the least common multiple and the present value is compared. With infinite life, the capitalized cost is one-time costs plus A over i, and the periodic costs are converted to annual with the factor A over F. The payback period is an investment between periodic savings, and does not consider the time value of money or subsequent flows."
+   ]
+  }
+ ]
+}

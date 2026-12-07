@@ -1,0 +1,305 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Columnar databases and denormalization",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 10",
+   "titulo": "==Columnar== databases and denormalization",
+   "subtitulo": "DB2-14 and DB2-15 classes · explanation, 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Today: columnar databases and denormalization. First the idea, then three exam-style questions and finally an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What need does it solve?",
+   "a": {
+    "tag": "Relational row · OLTP",
+    "titulo": "How many loaves did ==Gio== buy?",
+    "texto": "You care about **an individual**: bring their complete record."
+   },
+   "b": {
+    "tag": "Columnar · OLAP",
+    "color": "verde",
+    "titulo": "How many loaves were sold ==in the month==?",
+    "texto": "You care about **the data itself**, summed over millions of rows."
+   },
+   "pie": "Applications: big data · business intelligence (BI) · ETL · cubes",
+   "narracion": [
+    "What need does a columnar database solve? The class example: how many loaves did Gio buy? That question is about an individual, and a row relational database answers it very well.",
+    "But if the question is how many loaves were sold in the month, it no longer matters whose data it is, but the data itself, summed over millions of rows.",
+    "That is why columnar databases are used in big data, business intelligence, E T L processes and cubes."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Same table, two ways to store it",
+   "codigo": "By row (relational):\n001:10,Smith,Joe,40000; 002:12,Jones,Mary,50000;\n003:11,Johnson,Cathy,44000; 004:22,Jones,Bob,55000;\n\nBy column (columnar):\nEmpId:     10:001, 12:002, 11:003, 22:004\nLastname:  Smith:001, Jones:002, Johnson:003, Jones:004\nFirstname: Joe:001, Mary:002, Cathy:003, Bob:004\nSalary:    40000:001, 50000:002, 44000:003, 55000:004",
+   "nota": "The **RowId** (001…004) is the map that allows reconstructing each tuple.",
+   "narracion": [
+    "Let's take the class employees table. In a relational database it is stored by row: each complete tuple stays together, ideal for reading or updating a record.",
+    "In a columnar one, each column is stored continuously: all the EmpId together, then the last names, the first names and finally the salaries. Each value carries its RowId, which is the map to rebuild the tuple."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Who earned the most? —row traversal",
+   "columnas": [
+    "RowId",
+    "EmpId",
+    "Lastname",
+    "Firstname",
+    "Salary"
+   ],
+   "filas": [
+    [
+     "001",
+     "10",
+     "Smith",
+     "Joe",
+     "40000"
+    ],
+    [
+     "002",
+     "12",
+     "Jones",
+     "Maria",
+     "50000"
+    ],
+    [
+     "003",
+     "11",
+     "Johnson",
+     "Cathy",
+     "44000"
+    ],
+    [
+     "004",
+     "22",
+     "Jones",
+     "Bob",
+     "55000"
+    ]
+   ],
+   "resaltar": [
+    {
+     "segmento": 0,
+     "offset": 1.0,
+     "celdas": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   ],
+   "nota": "By row: reads **16 values** and discards 12. Columnar: reads **only Salary** (4 values) → 55000:004 → Bob Jones.",
+   "narracion": [
+    "Now let's traverse as the manager would. Question: who earned the most? By row, I read row one completely, keep forty thousand as the maximum, read row two completely, and so on. At the end I read sixteen values and discarded twelve.",
+    "In columnar I read only the salary block: four values. The maximum is fifty-five thousand, with RowId zero zero four, and with that RowId I look up the name: Bob Jones. With millions of rows and dozens of columns, the difference is enormous."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and disadvantages",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "Reads only the necessary columns",
+     "Greater compression (repeated values together)",
+     "SUM, AVG, MAX per column very fast"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "Inserting or updating **a row** is slow",
+     "Bringing a complete record costs more",
+     "It shows at **large** volumes"
+    ]
+   },
+   "pie": "Products seen in class: **Cassandra** (Apache) and **Redshift** (Amazon)",
+   "narracion": [
+    "Advantages: it reads only the columns it needs, compresses better because values of the same type stay together, and per-column operations are very fast.",
+    "Disadvantages: inserting or updating a single row is slow, and the gain shows at large volumes, not at small scales.",
+    "The products seen in class are Cassandra, from Apache, and Redshift, from Amazon."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Denormalization with ETL",
+   "nodos": [
+    {
+     "titulo": "7 tables in 3NF",
+     "texto": "sale, detail, product, category…"
+    },
+    {
+     "titulo": "Nightly ETL",
+     "texto": "the joins run once"
+    },
+    {
+     "titulo": "sales_bi",
+     "texto": "master table with precomputed amount"
+    }
+   ],
+   "pie": "It makes sense with **historical, slowly changing, high-volume** data and repeated queries. Cost: more space and tolerance for not having 100% integrity.",
+   "narracion": [
+    "Denormalizing is adding redundancy on purpose to query faster. The join is expensive: why run it over and over on millions of tuples if the result is the same?",
+    "We generate it once, in an E T L process, and store the result in a master table, as business intelligence does. It makes sense with historical data, which barely changes. The cost is more space, although columnar compression mitigates it."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "OLAP cube operations",
+   "pasos": [
+    {
+     "titulo": "Drill down",
+     "texto": "go down to detail: year → month → day"
+    },
+    {
+     "titulo": "Roll-up",
+     "texto": "go up / aggregate: municipality → department"
+    },
+    {
+     "titulo": "Slice and dice",
+     "texto": "fix one dimension, or take a subcube with several filters"
+    },
+    {
+     "titulo": "Pivot",
+     "texto": "rotate the axes"
+    }
+   ],
+   "narracion": [
+    "Cubes organize data by dimensions, such as time, region and product. Drill down is going down to detail, and roll up is going up and aggregating.",
+    "Slice fixes one dimension, dice takes a subcube with several filters, and pivot rotates the axes. Drill down is easier denormalized, because the whole hierarchy is in the same row."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a columnar database NOT good for?",
+   "opciones": [
+    "Summing a column of millions of rows",
+    "BI reports and cubes",
+    "Inserting and updating individual records with high frequency",
+    "Compressing repeated data"
+   ],
+   "correcta": "c",
+   "explicacion": "Inserting/updating a row touches all the columns: that is OLTP, better by row.",
+   "explicacion_voz": "Inserting or updating a row forces you to touch all the columns. That is the job of a row relational database."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Why do columnar databases compress better?",
+   "opciones": [
+    "Because they use XML",
+    "Values of the same type and repeated are stored together",
+    "Because they don't store the data",
+    "Because they eliminate duplicate rows"
+   ],
+   "correcta": "b",
+   "explicacion": "Homogeneous and repeated values together → dictionary, RLE.",
+   "explicacion_voz": "By storing values of the same type together, and often repeated, techniques such as dictionary or run length encoding are applied."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Denormalizing makes more sense when…",
+   "opciones": [
+    "The data changes constantly and integrity is critical",
+    "There are few rows",
+    "You need to save space",
+    "Historical, slowly changing, high-volume data queried repeatedly"
+   ],
+   "correcta": "d",
+   "explicacion": "Historical + stable + high volume + repeated queries (BI).",
+   "explicacion_voz": "With historical and stable data, redundancy hardly generates anomalies and avoids repeating expensive joins."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company has sales in 3NF across 7 tables. Management wants a dashboard by **department, month and category**, with drill-down to municipality and day. Each query takes minutes due to 6 joins over 300 million rows. ==What do you propose?==",
+   "narracion_enunciado": "Applied case. A company has its sales normalized across seven tables. Management wants a sales dashboard by department, month and category, with drill down, but each query takes minutes due to six joins over three hundred million rows. What do you propose?",
+   "solucion": [
+    "Denormalized **sales_bi** master table, loaded by nightly **ETL**",
+    "Joins run **eleven**; **amount** precomputed",
+    "In a **columnar** database (Redshift): reads 3 columns and compresses repeated texts",
+    "Sorted by date; easy drill-down: the whole hierarchy in the same row"
+   ],
+   "narracion_solucion": "Proposal: a denormalized master table, loaded with a nightly E T L process. The joins run a single time and the amount is stored already computed. That table goes in a columnar database, like Redshift, which reads only the necessary columns and compresses very well. And drill down is simple because the whole hierarchy is in the same row."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Columnar = continuous storage **by column**; the RowId is the map",
+    "It wins in **aggregates** over large volumes; it loses in updates of a single row",
+    "Denormalizing = redundancy on purpose to read fast (ETL, BI, cubes)",
+    "Drill-down · roll-up · slice · dice · pivot"
+   ],
+   "narracion": [
+    "For the exam: columnar is continuous storage by column, and the RowId is the map. It wins in aggregates over large volumes and losses in updates of a single row. Denormalizing is redundancy on purpose to read fast. And remember the cube operations. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

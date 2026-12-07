@@ -1,0 +1,238 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Geometric gradient",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 7",
+   "titulo": "Geometric gradient",
+   "subtitulo": "Flows that grow by a constant percentage",
+   "narracion": [
+    "In this video we see the geometric gradient: flows that grow or decrease a constant percentage in each period, its present value formula, and how to apply it to a budget with income and expenses."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class example: sales growing 10% monthly",
+   "columnas": [
+    "Month",
+    "Sales (Q)",
+    "Expression"
+   ],
+   "filas": [
+    [
+     "1",
+     "10,000",
+     "X"
+    ],
+    [
+     "2",
+     "11,000",
+     "X(1 + g)"
+    ],
+    [
+     "3",
+     "12,100",
+     "X(1 + g)^{2}"
+    ],
+    [
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "12",
+     "28,531",
+     "X(1 + g)^{11}"
+    ]
+   ],
+   "nota": "X = 10,000 · g = 10% · each flow is the previous one multiplied by (1 + g)",
+   "narracion": [
+    "Class example: a business expects to sell ten thousand quetzales the first month, and that each month sales increase ten percent. Month two is eleven thousand, month three twelve thousand one hundred, and so on until month twelve, about twenty-eight thousand five hundred thirty-one. Each flow is the previous one multiplied by one plus g. In general, X times one plus g to the power of n minus one."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Arithmetic vs geometry",
+   "a": {
+    "tag": "Arithmetic gradient",
+    "color": "rojo",
+    "items": [
+     "Changes by a **fixed amount** (G)",
+     "Flows: b, b+G, b+2G…",
+     "Crecimiento **lineal**"
+    ]
+   },
+   "b": {
+    "tag": "Geometric gradient",
+    "color": "verde",
+    "items": [
+     "Changes by a **fixed percentage** (g)",
+     "Flows: A₁, A₁(1+g), A₁(1+g)²…",
+     "Crecimiento **exponencial**"
+    ]
+   },
+   "narracion": [
+    "In the arithmetic gradient the flow changes by a fixed amount, G, with linear growth.",
+    "In the geometry it changes by a fixed percentage, g, with flows A one, A one times one plus g, A one times one plus g squared, and exponential growth."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Present value of geometric gradient",
+   "formulas": [
+    {
+     "nombre": "If i ≠ g",
+     "expr": "P = A_{1} · [1 − ((1 + g)/(1 + i))^{n}] / (i − g)",
+     "nota": "A1 = first flow g = growth rate"
+    },
+    {
+     "nombre": "If i = g",
+     "expr": "P = n · A_{1} / (1 + i)",
+     "nota": "special case: general formula cannot be used"
+    },
+    {
+     "nombre": "Class example (i = g = 10%)",
+     "expr": "P = 12 × 10,000 / 1.10 = Q109,090.91",
+     "nota": "matches the value of 109,000 on the slide"
+    }
+   ],
+   "narracion": [
+    "If i is different from g, the present value is A one times one minus, one plus g over one plus i, to the power n, all over i minus g. If i is equal to g, the general formula cannot be used: P is n times A one over one plus i. In the class example, with i and g of ten percent, P is twelve times ten thousand divided by one point one: one hundred nine thousand ninety quetzales and ninety-one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example with i ≠ g",
+   "columnas": [
+    "Fact",
+    "Worth"
+   ],
+   "filas": [
+    [
+     "A₁ (first month)",
+     "Q10,000"
+    ],
+    [
+     "g (growth)",
+     "10% monthly"
+    ],
+    [
+     "i and n",
+     "2% monthly, 12 months"
+    ],
+    [
+     "Calculation",
+     "P = 10,000 · [1 − (1.10/1.02)^{12}] / (0.02 − 0.10)"
+    ],
+    [
+     "Result",
+     "P = Q184,328.67"
+    ]
+   ],
+   "nota": "The numerator and denominator are negative: the quotient comes out positive",
+   "narracion": [
+    "Example with i different from g. The first flow is ten thousand, the growth ten percent monthly, the rate two percent monthly and twelve months. P is ten thousand times one minus one point ten between one point zero two, to the twelve, between two percent minus ten percent. The result is one hundred eighty-four thousand three hundred twenty-eight and sixty-seven. The numerator and denominator are negative, and the quotient is positive."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Budget with income and expenses that grow differently",
+   "pasos": [
+    {
+     "titulo": "Separate income and expenses: each has its own g",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate P of income with your g",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate P of expenses with your g",
+     "texto": ""
+    },
+    {
+     "titulo": "Net PV = P income − P expenses",
+     "texto": ""
+    },
+    {
+     "titulo": "Compare alternatives by net PV",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "In a budget, income and expenses are first separated, because each has its own g.",
+    "The present value of the income is calculated with its g.",
+    "The present value of the expenses is calculated with its g.",
+    "The net present value is income minus expenses.",
+    "And the alternatives are compared by their net present value. Note: the net flow is not geometric, so it is not calculated directly."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a geometric gradient, g represents:",
+   "opciones": [
+    "A constant change in quetzals",
+    "A constant percentage rate of change per period",
+    "The interest rate",
+    "The number of periods"
+   ],
+   "correcta": "b",
+   "explicacion": "g is the constant percentage change from one period to the next.",
+   "explicacion_voz": "g is the constant percentage change from one period to the next."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If i = g, the present value of a geometric gradient is:",
+   "opciones": [
+    "A₁ / (1 + i)",
+    "n · A₁",
+    "A₁ · n · i",
+    "n A₁ / (1 + i)"
+   ],
+   "correcta": "d",
+   "explicacion": "With i = g: P = n·A₁/(1 + i).",
+   "explicacion_voz": "With i = g: P = n·A₁/(1 + i)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Sales of Q10,000 that grow 10% monthly. How much is sold in month 3?",
+   "opciones": [
+    "Q12,100",
+    "Q12,000",
+    "Q13,310",
+    "Q11,000"
+   ],
+   "correcta": "a",
+   "explicacion": "10,000 × (1.10)^{2} = Q12,100.",
+   "explicacion_voz": "10,000 × (1.10)^{2} = Q12,100."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Option 1 of a partial: income Q1,000,000 that grows 4% annually and expenses Q800,000 that grows 6% annually, for 10 years with i = 10%. Option 5: constant net flow of Q500,000 annually. (a) Why can't a single gradient be applied to the net flow of option 1? (b) Calculate the net PV of option 1. (c) Calculate the PV of option 5 and choose.",
+   "narracion_enunciado": "Option one of a partial: income of one million that grows four percent annually, and expenses of eight hundred thousand that grows six percent annually, for ten years with a rate of ten percent. Option five: constant net flow of five hundred thousand a year. Why can't a single gradient be applied to the net flow of option one. Calculate the net present value of option one. And calculate the present value of option five and choose.",
+   "solucion": [
+    "Net year 1: 200,000; year 2: 192,000; year 3: 182,720 → **does not have constant g**: income and expenses are separated",
+    "P income = 1,000,000 · [1 − (1.04/1.10)^{10}] / 0.06 = **Q7,155,029**",
+    "P expenses = 800,000 · [1 − (1.06/1.10)^{10}] / 0.04 = **Q6,191,014** → Net PV = **Q964,015**",
+    "Option 5: 500,000 × (P/A, 10%, 10) = 500,000 × 6.1446 = **Q3,072,284** → **option 5 is suitable**"
+   ],
+   "narracion_solucion": [
+    "The net flow is two hundred thousand, one hundred ninety-two thousand, one hundred eighty-two thousand seven hundred and twenty: it does not have a constant g, so income and expenses are separated. The present value of the income is seven million one hundred fifty-five thousand twenty-nine. The expenses are six million one hundred ninety-one thousand and fourteen. The net present value of option one is nine hundred sixty-four thousand and fifteen. Option five is worth five hundred thousand times six point one four four six: three million seventy-two thousand two hundred and eighty-four. Option five is suitable."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Geometric**: constant percentage change **g**",
+    "Flows: **A₁(1 + g)^{k}**",
+    "**i ≠ g**: P = A₁[1 − ((1+g)/(1+i))^{n}] / (i − g)",
+    "**i = g**: P = n·A₁/(1 + i)",
+    "Income and expenses with **different g**: calculate **separately**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: the geometric gradient is a constant percentage change g. The flows are A one by one plus g to the k. If i is different from g, the general formula is used. If i is equal to g, P is n times A one over one plus i. And if income and expenses have different g, they are calculated separately."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Hybrid models and the 3 domains of the PMI",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 8",
+   "titulo": "Hybrid models and the 3 domains of the PMI",
+   "subtitulo": "When to mix approaches and what tasks the project manager should master",
+   "narracion": [
+    "In this video we see when a hybrid model is appropriate, examples of combinations between agile and predictive, and the three domains proposed by the PMI: people, processes and business environment."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "When is a hybrid model appropriate?",
+   "columnas": [
+    "Situation",
+    "How to combine"
+   ],
+   "filas": [
+    [
+     "Uncertainty at start, repetitive deployment",
+     "**Agile** to develop; **predictive** to deploy"
+    ],
+    [
+     "Team uses iterations, daily and retrospectives",
+     "Estimation and monitoring **predictive**"
+    ],
+    [
+     "New material, process or technology",
+     "Small tests to choose the best method"
+    ],
+    [
+     "External supplier component",
+     "Integrate it even if it does not work incrementally"
+    ]
+   ],
+   "nota": "Guiding question: What tasks, techniques and tools increase the likelihood of success?",
+   "narracion": [
+    "A hybrid model combines approaches. First: development at the beginning follows agile methods due to uncertainty, complexity or risk; When uncertainty is controlled, deployment, which is a defined and repetitive process, follows a predictive approach. Second: The team uses short iterations, daily, and retrospectives, but estimating, work assignment, and tracking are predictive. Third: With new material, processes or technology, small tests are added to choose the best method. And fourth: a component from an external provider is integrated that will not work collaboratively or incrementally."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Map of agile approaches",
+   "a": {
+    "tag": "They are located by",
+    "color": "verde",
+    "items": [
+     "**Breadth** of life cycle coverage",
+     "**Depth** of orientation detail",
+     "Some are team methods; others, scale approaches"
+    ]
+   },
+   "b": {
+    "tag": "Examples",
+    "color": "rojo",
+    "items": [
+     "Team Method: **Scrum, XP, Kanban, FDD, Crystal**",
+     "At scale: **SAFe, LeSS, Scrum of Scrums**",
+     "Others: **DSDM, Lean, Agile UP, Disciplined Agile**"
+    ]
+   },
+   "narracion": [
+    "Agile approaches are mapped by breadth of lifecycle coverage and depth of guidance detail. Some are team methods and others are scale approaches.",
+    "Team methods: Scrum, X P, Kanban, F D D and Crystal. At scale: SAFe, LeSS and Scrum of Scrums. And also D S D M, Lean, Agile U P and Disciplined Agile."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "PMI: 3 domains",
+   "nodos": [
+    {
+     "titulo": "People",
+     "texto": "8 tasks"
+    },
+    {
+     "titulo": "Processes",
+     "texto": "9 tasks"
+    },
+    {
+     "titulo": "Business",
+     "texto": "Business environment · 2 tasks"
+    }
+   ],
+   "pie": "Each domain → project manager tasks → enablers (examples of what the task may involve)",
+   "narracion": [
+    "The PMI organizes the project manager's work into three domains. People, with eight tasks. Processes, with nine tasks. And business environment, with two tasks. Each domain contains tasks, which are the manager's responsibilities, and each task has enablers, which are examples of what it may involve."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "People Domain: examples of tasks",
+   "columnas": [
+    "Task",
+    "Typical enabler"
+   ],
+   "filas": [
+    [
+     "Manage conflict",
+     "Analyze the context and recommend the solution"
+    ],
+    [
+     "Lead a team",
+     "Servant leadership, clear vision and mission"
+    ],
+    [
+     "Empower the team",
+     "Grant levels of authority in decisions"
+    ],
+    [
+     "Remove impediments",
+     "Prioritize them and use the network to solve them"
+    ],
+    [
+     "Develop shared understanding",
+     "Find the root cause of the misunderstanding"
+    ]
+   ],
+   "nota": "Others: support performance, collaborate with stakeholders, support virtual teams",
+   "narracion": [
+    "In the people domain, examples of tasks: managing the conflict, analyzing its context and recommending the solution. Lead a team, with servant leadership and a clear vision and mission. Empower the team, granting levels of authority to decide. Eliminate impediments, prioritizing them and using the network to resolve them. And develop a shared understanding, looking for the root cause of the misunderstanding. They are also supporting performance, collaborating with stakeholders, and supporting virtual teams."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Domains Processes and Business Environment",
+   "a": {
+    "tag": "Processes (9)",
+    "color": "verde",
+    "items": [
+     "Execute urgently to provide **value**",
+     "Communications, **risks**, interested parties",
+     "Budget and resources, **schedule**",
+     "**Quality**, **scope** and manage issues"
+    ]
+   },
+   "b": {
+    "tag": "Business environment (2)",
+    "color": "rojo",
+    "items": [
+     "Plan and manage **fulfillment** of the project",
+     "Evaluate and generate **benefits and value**"
+    ]
+   },
+   "narracion": [
+    "In processes there are nine tasks: execute the project urgently to provide value, manage communications, risks and stakeholders, plan the budget, resources and schedule, manage quality and scope, and manage problems.",
+    "In a business environment there are two tasks: planning and managing the fulfillment of the project, and evaluating and generating benefits and value."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "One team uses daily and retrospectives but estimates and tracks predictively. It is a model:",
+   "opciones": [
+    "Pure predictive",
+    "Hybrid",
+    "Pure Agile",
+    "Kanban"
+   ],
+   "correcta": "b",
+   "explicacion": "Combine agile practices with predictive estimating and tracking.",
+   "explicacion_voz": "Combine agile practices with predictive estimating and tracking."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What are the three domains of PMI in this topic?",
+   "opciones": [
+    "Scope, time and cost",
+    "Plan, execute and close",
+    "People, processes and business environment",
+    "Scrum, Kanban and XP"
+   ],
+   "correcta": "c",
+   "explicacion": "People, processes and business environment.",
+   "explicacion_voz": "People, processes and business environment."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "“Remove impediments and blockages from the team” is a domain task:",
+   "opciones": [
+    "business environment",
+    "Processes",
+    "Costs",
+    "People"
+   ],
+   "correcta": "d",
+   "explicacion": "It is one of the 8 tasks of the People domain.",
+   "explicacion_voz": "It is one of the eight tasks in the People domain."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company develops a new product with a lot of uncertainty; once stable, it deploys it in 50 branches with a fixed procedure. An external provider will deliver a payment module in a traditional way. (a) Which approach to use in each phase? (b) How to deal with the supplier module? (c) Which PMI domain does “reduce a conflict between two areas” belong to?",
+   "narracion_enunciado": "A company develops a new product with a lot of uncertainty; once stable, it deploys it in fifty branches with a fixed procedure. An external provider will deliver a payment module in a traditional way. What approach to use in each phase. How to deal with the supplier module. And which domain of the PMI belongs to reducing a conflict between two areas.",
+   "solucion": [
+    "Development (high uncertainty): **agile**",
+    "Deployment (defined and repetitive process): **predictive**",
+    "Overall model: **hybrid**",
+    "Supplier module: **integrate** with defined milestones and deliverables, even if you don't work incrementally",
+    "Conflict between areas: **People** domain (manage conflict)"
+   ],
+   "narracion_solucion": [
+    "Development, with high uncertainty, uses agile. Deployment, a defined and repetitive process, uses predictive. Overall it is a hybrid model. The supplier module is integrated with defined milestones and deliveries, although it does not work incrementally. And reducing a conflict between areas is the domain of people, in the task of managing the conflict."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Hybrid** = combine agile and predictive depending on the context",
+    "Agile with uncertainty · predictive in **defined and repetitive** processes",
+    "Approaches: **Scrum, XP, Kanban**… and at scale **SAFe, LeSS**",
+    "PMI: **People (8) · Processes (9) · Business environment (2)**",
+    "Domain → **tasks** → **enablers**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: A hybrid model combines agile and predictive depending on the context: agile with uncertainty, predictive in defined and repetitive processes. There are team methods like Scrum, X P, and Kanban, and scale approaches like SAFe and LeSS. The PMI proposes three domains: people with eight tasks, processes with nine, and business environment with two. Each domain has tasks and each task has enablers."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "PCM: sampling, quantization and coding",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 4",
+   "titulo": "==PCM==: sampling, quantization and coding",
+   "subtitulo": "Nyquist · levels · 64 kbps · DPCM · Delta · Sigma-Delta",
+   "narracion": [
+    "Review of telecommunications networks. Topic four: P C M, pulse code modulation. Sampling, quantization and coding. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is PCM?",
+   "items": [
+    "**Pulse Code Modulation**: transmits audio **digitally**",
+    "Converts the **analog** signal into a **digital number sequence**",
+    "It is the **traditional** way to convert analog audio to digital",
+    "Used in **telephony, radio broadcasting, digital TV, CD/DVD and medicine**"
+   ],
+   "narracion": [
+    "P C M means pulse code modulation. Transmits audio digitally: converts the analog signal into a sequence of digital numbers. It is the traditional way of converting analog audio to digital, and is used in telephony, broadcasting, digital television, C D and D V D, and medicine."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "PCM stages",
+   "nodos": [
+    {
+     "titulo": "Sampling",
+     "texto": "Regular samples"
+    },
+    {
+     "titulo": "Quantize",
+     "texto": "Assign a level"
+    },
+    {
+     "titulo": "Encode",
+     "texto": "binary word"
+    },
+    {
+     "titulo": "Send",
+     "texto": "Channel or disk"
+    },
+    {
+     "titulo": "Recover",
+     "texto": "Decode"
+    }
+   ],
+   "pie": "Stages: sampling, quantization, encoding, transmission and reconstruction. The receiver does the reverse process",
+   "narracion": [
+    "The stages of P C M are: sampling, which takes samples at regular intervals; quantization, which assigns a level of amplitude; encoding, which generates a binary word of fixed length; transmission or storage; and reconstruction, where the receiver decodes and interpolates back to the analog signal."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Sampling and bitrate",
+   "formulas": [
+    {
+     "nombre": "Nyquist-Shannon theorem",
+     "expr": "fs ≥ 2 · fmax",
+     "nota": "The sampling rate must be at least twice the maximum frequency"
+    },
+    {
+     "nombre": "Quantization levels",
+     "expr": "niveles = 2^n",
+     "nota": "n = bits per sample; more bits = more resolution, more data"
+    },
+    {
+     "nombre": "Bit rate",
+     "expr": "R = fs × n",
+     "nota": "Voice: 8,000 samples/s × 8 bits = 64 kbps"
+    }
+   ],
+   "narracion": [
+    "Nyquist-Shannon theorem: The sampling frequency must be greater than or equal to twice the maximum frequency. The quantization levels are two to n, with n bits per sample: more bits give more resolution, but more data. And the bit rate is fs times n. In speech: eight thousand samples per second times eight bits is sixty-four kilobits per second."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PCM Variants",
+   "columnas": [
+    "Variant",
+    "What it transmits",
+    "Features"
+   ],
+   "filas": [
+    [
+     "**PCM**",
+     "The **full value** of each sample",
+     "Fixed word, p. e.g. 8 bits"
+    ],
+    [
+     "**DPCM**",
+     "The **difference** between successive samples",
+     "**Less information** and less sensitive to noise"
+    ],
+    [
+     "**Delta Modulation (DM)**",
+     "Only the **change** compared to the previous sample (**1 bit**)",
+     "You may suffer **big jump error**"
+    ],
+    [
+     "**Sigma-Delta (Σ-Δ)**",
+     "**1 bit** at **high frequency**, then filtered",
+     "Digital audio, digital TV, Internet audio"
+    ]
+   ],
+   "nota": "More compression per sample = fewer bits to send",
+   "narracion": [
+    "P C M transmits the full value of each sample, in a fixed word. D P C M conveys the difference between successive samples: less information and less sensitivity to noise. Delta modulation transmits only the change from the previous sample, with one bit, and may suffer from large jump error. And Sigma Delta uses one bit at high frequency and then filters; It is used in digital audio, digital television, and Internet audio."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "PCM applications",
+   "a": {
+    "tag": "Communications",
+    "color": "verde",
+    "items": [
+     "**Telephony:** digitizes the voice (**64 kbps**)",
+     "**Broadcasting:** digital signal via satellite or terrestrial network",
+     "**Digital television:** audio **PCM** + video **MPEG**"
+    ]
+   },
+   "b": {
+    "tag": "Storage and health",
+    "items": [
+     "**Audio recording:** CD, DVD, hard drives",
+     "**Film and music:** analog audio in digital media",
+     "**Medicine:** signs of heart and brain activity"
+    ]
+   },
+   "narracion": [
+    "In communications: telephony, which digitizes voice at sixty-four kilobits; broadcasting, via satellite or terrestrial network; and digital television, with P C M audio and M P E G video.",
+    "In storage and health: recording to C D, D V D and hard drives; cinema and music; and medicine, for signals of cardiac and brain activity."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to Nyquist-Shannon, for a 4 kHz signal the minimum frequency sampling is:",
+   "opciones": [
+    "2kHz",
+    "4kHz",
+    "8kHz",
+    "16kHz"
+   ],
+   "correcta": "c",
+   "explicacion": "fs ≥ 2 × fmax = 2 × 4 kHz = 8 kHz.",
+   "explicacion_voz": "fs greater than or equal to two times fmax: two times four kilohertz, eight kilohertz."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which variant of PCM conveys the difference between successive samples?",
+   "opciones": [
+    "DPCM",
+    "conventional PCM",
+    "Sigma-Delta",
+    "None"
+   ],
+   "correcta": "a",
+   "explicacion": "DPCM sends differences, reducing the information transmitted.",
+   "explicacion_voz": "D P C M sends differences, reducing the information transmitted."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With n = 8 bits per sample, how many levels of quantization are there?",
+   "opciones": [
+    "64",
+    "128",
+    "512",
+    "256"
+   ],
+   "correcta": "d",
+   "explicacion": "2^8 = 256 niveles.",
+   "explicacion_voz": "Two to eight are two hundred and fifty-six levels."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Telephone voice is digitized with fmax = 4 kHz and 8 bits per sample. (1) Minimum sampling rate? (2) How many levels of quantization? (3) Bit rate? (4) If you go to 12 bits, what changes? ==Solve.==",
+   "narracion_enunciado": "Applied case. Telephone voice is digitized with a maximum frequency of four kilohertz and eight bits per sample. One: minimum sample rate. Two: how many levels of quantization. Three: bit rate. Four: if you go to twelve bits, what changes. Solve.",
+   "solucion": [
+    "(1) **fs ≥ 2 × 4 kHz = 8 kHz** (8,000 samples/s)",
+    "(2) **2^8 = 256 niveles**",
+    "(3) **8 000 × 8 = 64 000 bps = 64 kbps**",
+    "(4) **2^12 = 4096 levels**: more resolution, but **8000 × 12 = 96 kbps** (more data)"
+   ],
+   "narracion_solucion": "Proposal. One: two times four kilohertz, eight kilohertz, that is eight thousand samples per second. Two: two to eight, two hundred and fifty-six levels. Three: eight thousand times eight, sixty-four thousand bits per second, sixty-four kilobits. And four: with twelve bits there are four thousand ninety-six levels, more resolution, but the rate goes up to ninety-six kilobits per second: more data."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PCM:** sampling → quantization → encoding → transmission → reconstruction",
+    "**Nyquist:** fs ≥ 2·fmax · **levels = 2^n** · **R = fs × n**",
+    "**Voice:** 8 kHz × 8 bits = **64 kbps**",
+    "**Variants:** DPCM (differences), Delta (1 bit), Sigma-Delta (1 bit at high frequency)"
+   ],
+   "narracion": [
+    "To take the exam. P C M is sampling, quantization, encoding, transmission and reconstruction. Nyquist: fs greater than or equal to two times fmax; the levels are two to n; and the rate is fs times n. In voice: eight kilohertz times eight bits, sixty-four kilobits. And the variants are D P C M, with differences; delta, with one bit; and Sigma Delta, with one bit at high frequency."
+   ]
+  }
+ ]
+}

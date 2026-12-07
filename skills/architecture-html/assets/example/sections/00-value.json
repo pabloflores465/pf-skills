@@ -1,0 +1,52 @@
+{
+ "orden": 0,
+ "id": "valor",
+ "nav": "Solution",
+ "bloques": [
+  {
+   "tipo": "valor",
+   "titulo": "Solution",
+   "texto": "Changing a price will no longer stop dispatch. The current application is replaced **in parts and without shutting it down**, starting with pricing, which is what hurts the most.",
+   "partes": [
+    {
+     "titulo": "A layer in front of the current application",
+     "resuelve": [
+      1,
+      5
+     ],
+     "md": "A **facade** is placed between the web and today's application. It decides who answers each query: at first, always the current application; later, increasingly the new service. Nobody stops selling in the meantime."
+    },
+    {
+     "titulo": "Pricing moves to its own service",
+     "resuelve": [
+      2
+     ],
+     "md": "Prices and their rules live in a separate **pricing service**. Publishing a new list is saving data, **not deploying the application**: the warehouse keeps dispatching."
+    },
+    {
+     "titulo": "The hidden rules become data",
+     "resuelve": [
+      4
+     ],
+     "md": "The discount, cap and rounding rules that today exist only in the code are **discovered by comparing** with the current system and stored as data that can be read and changed."
+    },
+    {
+     "titulo": "Each new price is tested before being used",
+     "resuelve": [
+      2,
+      5
+     ],
+     "md": "Before activation, each list is **compared** with what the current system would give. Then it is activated **in stages**; if errors rise, **it rolls back by itself** in minutes."
+    },
+    {
+     "titulo": "Then, module by module",
+     "resuelve": [
+      1,
+      3
+     ],
+     "md": "When pricing works, the same is repeated with **billing, collections and inventory, in that order**, which is the one imposed by the shared tables. In the end each piece of data has **a single owner**."
+    }
+   ]
+  }
+ ]
+}

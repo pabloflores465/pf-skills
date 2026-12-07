@@ -1,0 +1,205 @@
+{
+ "curso": "IP Technology",
+ "tema": "Physical, IP and TCP layers; NIC and router",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 2",
+   "titulo": "Layers ==physical, IP and TCP==; NIC and router",
+   "subtitulo": "MAC TTL fragmentation 3-way handshake",
+   "narracion": [
+    "Review of I P technology. Topic two: the physical layers, I P and TCP, with the network card and the router. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Physical layer and network card (NIC)",
+   "items": [
+    "The **physical layer** transmits **bits** over the medium: copper, fiber or radio",
+    "The **NIC** connects the equipment to the network and works between **physical and link**",
+    "The **MAC address** is **48 bits** (6 bytes, in hexadecimal): e.g. **00:1A:2B:3C:4D:5E**",
+    "The first **24 bits** identify the **manufacturer (OUI)**"
+   ],
+   "narracion": [
+    "The physical layer transmits bits over the medium: copper, fiber, or radio. The N I C, network card, connects the equipment to the network and works between the physical and link layers. The M A C address is forty-eight bits, six bytes in hexadecimal, and the first twenty-four bits identify the manufacturer, the O U I."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "IP layer: key fields of the IPv4 header",
+   "columnas": [
+    "field",
+    "Size",
+    "function"
+   ],
+   "filas": [
+    [
+     "**Version**",
+     "4 bits",
+     "IPv4 = 4"
+    ],
+    [
+     "**TTL**",
+     "8 bits",
+     "**Lifetime**: drop 1 per router; When it reaches 0 it is discarded"
+    ],
+    [
+     "**Protocolo**",
+     "8 bits",
+     "What's inside: **6 = TCP**, **17 = UDP**, **1 = ICMP**"
+    ],
+    [
+     "**Source/Destination IP**",
+     "32 bits each",
+     "**logical** addresses"
+    ],
+    [
+     "**Fragmentation**",
+     "Identification, flags and displacement",
+     "Split if packet exceeds **MTU**"
+    ]
+   ],
+   "nota": "The minimum header is 20 bytes",
+   "narracion": [
+    "I P header key fields version four. The version, four bits. The T T L, eight bits, goes down one in each router and, when it reaches zero, it is discarded. The protocol indicates what is inside: six is TCP, seventeen is U D P and one is I C M P. The source and destination IP addresses have thirty-two bits each. And fragmentation splits the packet if it exceeds M T U. The minimum header is twenty bytes."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Router: hop-by-hop routing",
+   "pasos": [
+    {
+     "titulo": "1. Receive the frame and extract the packet",
+     "texto": "Read the destination IP"
+    },
+    {
+     "titulo": "2. Search the route table",
+     "texto": "Choose the longest prefix match"
+    },
+    {
+     "titulo": "3. Decrease the TTL",
+     "texto": "If it reaches 0, discard and send ICMP"
+    },
+    {
+     "titulo": "4. Forward through the output interface",
+     "texto": "New frame with next hop MAC"
+    }
+   ],
+   "narracion": [
+    "The router does hop-by-hop routing. One: receive the frame, extract the packet and read the destination IP. Two: Search the route table and choose the longest prefix match. Three: decrease the T T L; if it reaches zero, it discards and sends an I C M P message. And four: forwards through the exit interface, with a new frame with the M A C of the next hop."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "TCP: three-way handshake",
+   "pasos": [
+    {
+     "titulo": "1. Client → Server: SYN",
+     "texto": "Request connection with your initial sequence number"
+    },
+    {
+     "titulo": "2. Server → Client: SYN-ACK",
+     "texto": "Accept and send your own sequence number"
+    },
+    {
+     "titulo": "3. Client → Server: ACK",
+     "texto": "Confirm; the connection is established"
+    }
+   ],
+   "narracion": [
+    "The TCP three-way handshake. One: the client sends Y Y N, requesting connection, with its initial sequence number. Two: The server responds Y Y N A C K: accepts and sends its own sequence number. And three: the client sends A C K, and the connection is established."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What TCP provides and when to use UDP",
+   "a": {
+    "tag": "TCP (trusted)",
+    "color": "verde",
+    "items": [
+     "**Sequence and ACK numbers**: order and delivery",
+     "**Retransmission** of missed segments",
+     "**Flow** (window) and **congestion** control",
+     "For web, email, files"
+    ]
+   },
+   "b": {
+    "tag": "UDP (fast)",
+    "items": [
+     "**No connection** or confirmations",
+     "**Lower delay** and only **8 bytes** header",
+     "Tolerates **losses**; the delay is worse",
+     "For **voice, video**, DNS, games"
+    ]
+   },
+   "narracion": [
+    "TCP uses sequence numbers and confirmations to guarantee order and delivery, retransmits what was lost, and controls flow, windowing, and congestion. It is used for web, mail and files.",
+    "U D P has no connection or confirmations, with less delay and a header of only eight bytes. Tolerates losses, but not delay. It is used in voice, video, D N S and games."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The MAC address has a size of:",
+   "opciones": [
+    "32 bit",
+    "48 bit",
+    "64 bit",
+    "128 bit"
+   ],
+   "correcta": "b",
+   "explicacion": "MAC = 48 bits (6 bytes).",
+   "explicacion_voz": "M A C is forty-eight bits, six bytes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the correct order of TCP 3-way handshake?",
+   "opciones": [
+    "ACK, SYN, SYN-ACK",
+    "SYN, ACK, SYN-ACK",
+    "SYN-ACK, SYN, ACK",
+    "SYN, SYN-ACK, ACK"
+   ],
+   "correcta": "d",
+   "explicacion": "SYN client → SYN-ACK server → ACK client.",
+   "explicacion_voz": "Client S Y N, server S Y N A C K, client A C K."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "When the TTL of a packet reaches 0, the router:",
+   "opciones": [
+    "Forwards it with higher priority",
+    "It discards it and can send an ICMP",
+    "It fragments it",
+    "Convert it to UDP"
+   ],
+   "correcta": "b",
+   "explicacion": "TTL avoids infinite routing loops.",
+   "explicacion_voz": "The T T L avoids infinite routing loops."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Route table of a router: 192.168.1.0/24 → LAN; 10.0.0.0/8 → R2; 0.0.0.0/0 → ISP. (1) Where does a packet go to 10.5.4.3? (2) And one at 8.8.8.8? (3) A packet with TTL 64 goes through 5 routers: what TTL does it have at the end? (4) An IP packet of 4,000 bytes (20 header) and MTU 1,500: how many fragments? ==Solve.==",
+   "narracion_enunciado": "Applied case. Route table of a router: one hundred ninety-two point one hundred sixty-eight point one point zero slash twenty-four, to the L A N; ten dot zero dot zero dot zero slash eight, to R two; and the default route, to the I S P. One: where a package leaves at ten point five point four point three. Two: and one to eight point eight point eight point eight. Three: A packet with T T L of sixty-four traverses five routers, what T T L does it have at the end. Four: an IP packet of four thousand bytes, with twenty headers, and M T U of fifteen hundred, how many fragments. Solve.",
+   "solucion": [
+    "(1) **10.0.0.0/8 → R2** (matches prefix)",
+    "(2) **0.0.0.0/0 → ISP** (default route)",
+    "(3) **64 − 5 = 59**",
+    "(4) Payload **3 980 B**; each fragment carries **1,480 B** → **1,480 + 1,480 + 1,020 = 3 fragments**"
+   ],
+   "narracion_solucion": "Proposal. One: exits for ten point zero point zero point zero slash eight, towards R two. Two: by the default route, towards the I S P. Three: sixty-four minus five, fifty-nine. And four: the payload is three thousand nine hundred and eighty bytes; each fragment carries one thousand four hundred and eighty; They are one thousand four hundred and eighty, one thousand four hundred and eighty and one thousand twenty: three fragments."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**NIC** and **48-bit MAC** (OUI = manufacturer)",
+    "**IP:** TTL goes down 1 per hop; protocol 6 = TCP, 17 = UDP; fragments according to **MTU**",
+    "**Router:** longest prefix, TTL−1, forwards on the outgoing interface",
+    "**TCP:** SYN → SYN-ACK → ACK, retransmit and control flow · **UDP:** fast, no guarantees"
+   ],
+   "narracion": [
+    "To take the exam. The N I C has a forty-eight-bit M A C, whose O U I identifies the manufacturer. In I P, the T T L goes down one per hop, protocol six is TCP and seventeen U D P, and is fragmented based on the M T U. The router chooses the longest prefix, subtracts one from the T T L, and forwards on the outgoing interface. And TCP does S Y N, S Y N A C K and A C K, retransmit and control the flow; U D P is fast, without guarantees."
+   ]
+  }
+ ]
+}

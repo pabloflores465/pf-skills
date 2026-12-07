@@ -1,0 +1,193 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Systematic circuit analysis: meshes, knots and triangle-star transformation",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 1",
+   "titulo": "Systematic analysis: meshes, knots and triangle-star transformation",
+   "subtitulo": "Kirchhoff's laws, mesh method, knot method and Δ–Y",
+   "narracion": [
+    "In this video we review Kirchhoff's laws, the mesh method, the knot method and the star triangle transformation."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Fundamental laws",
+   "a": {
+    "tag": "Ohm and Kirchhoff's Law",
+    "color": "verde",
+    "items": [
+     "**Ohm**: V = I · R",
+     "**KCL** (currents): the sum of currents in a node is **zero**",
+     "**KVL** (voltages): the sum of voltages in a mesh is **zero**",
+     "Power: P = V I = I² R = V² / R"
+    ]
+   },
+   "b": {
+    "tag": "Series and parallel",
+    "color": "rojo",
+    "items": [
+     "**Series**: the same current · R total = R₁ + R₂ + …",
+     "**Parallel**: the same voltage · 1/R total = 1/R₁ + 1/R₂ + …",
+     "**Voltage divider**: V₁ = V · R₁ / (R₁ + R₂)",
+     "**Current divider**: I₁ = I · R₂ / (R₁ + R₂)"
+    ]
+   },
+   "narracion": [
+    "Ohm's law says that voltage is current times resistance. Kirchhoff's current law says that the sum of currents in a node is zero, and his voltage law says that the sum of voltages in a mesh is zero. Power is voltage times current, or current squared times resistance.",
+    "In series, the current is the same and the resistances add up. In parallel, the voltage is the same and the inverses are added. The voltage divider distributes the voltage in proportion to the resistance, and the current divider, in inverse proportion."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "mesh method",
+   "pasos": [
+    {
+     "titulo": "Identify **meshes** and assign a mesh current (clockwise)",
+     "texto": ""
+    },
+    {
+     "titulo": "Write **KVL** on each mesh",
+     "texto": ""
+    },
+    {
+     "titulo": "Shared resistances subtract current from neighboring mesh",
+     "texto": ""
+    },
+    {
+     "titulo": "Solve the **system of equations**",
+     "texto": ""
+    },
+    {
+     "titulo": "Obtain voltages, branch currents and **powers**",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "In the mesh method: first, identify the meshes and assign a clockwise mesh current. Second, write the voltage law on each mesh. Third, remember that shared resistances subtract the current from the neighboring mesh. Fourth, solve the system of equations. And fifth, obtain voltages, branch currents and powers."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Example of meshes",
+   "formulas": [
+    {
+     "nombre": "Data",
+     "expr": "Fuente 12 V · R₁ = 2 Ω · R₂ = 4 Ω (compartida) · R₃ = 6 Ω",
+     "nota": "two meshes; the second without source"
+    },
+    {
+     "nombre": "Equations",
+     "expr": "6·I₁ − 4·I₂ = 12 · −4·I₁ + 10·I₂ = 0",
+     "nota": "(R₁ + R₂) and (R₂ + R₃) on the diagonal"
+    },
+    {
+     "nombre": "Solution",
+     "expr": "I₁ = 2.73 A · I₂ = 1.09 A",
+     "nota": "Source power: 12 × 2.73 = 32.7 W"
+    }
+   ],
+   "narracion": [
+    "With a twelve volt supply, R one of two ohms, R two shared of four, and R three of six. The equations: six I one minus four I two equals twelve, and minus four I one plus ten I two equals zero. Solving, I one is two point seventy-three amperes and I two, one point zero nine. The source delivers thirty-two point seven watts, equal to the sum of the powers of the three resistors."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Knot method and triangle-star transformation",
+   "a": {
+    "tag": "Knotting method",
+    "color": "verde",
+    "items": [
+     "Choose a **reference** knot (ground)",
+     "Write **KCL** on each remaining knot",
+     "Currents = (V knot − V neighbor) / R",
+     "Solve for **knot voltages**",
+     "It is convenient when there are **more meshes than knots**"
+    ]
+   },
+   "b": {
+    "tag": "Triangle-star (Δ–Y)",
+    "color": "rojo",
+    "items": [
+     "Δ → Y: **R_Y = product of the two adjacent / sum of the three**",
+     "Y → Δ: **R_Δ = (sum of products of two) / opposite resistance**",
+     "If all three are equal: **R_Y = R_Δ / 3**",
+     "Ex.: Δ of 10, 20 and 30 Ω → Y of **5, 3.33 and 10 Ω**"
+    ]
+   },
+   "narracion": [
+    "In the node method, a reference node, or ground, is chosen, the current law is written in each remaining node, with currents equal to the voltage difference between the resistance, and it is solved for the node voltages. It is convenient when there are more meshes than knots.",
+    "In the star triangle transformation, each star resistance is the product of the two adjacent delta, divided by the sum of the three. If the three are equal, the resistance of the star is one third of that of the delta. For example, a delta of ten, twenty and thirty ohms gives a star of five, three point thirty-three and ten ohms."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Kirchhoff's voltage law (KVL) states that, in a mesh, the sum of voltages is:",
+   "opciones": [
+    "Same as current",
+    "Equal to power",
+    "Zero",
+    "Infinite"
+   ],
+   "correcta": "c",
+   "explicacion": "It is energy conservation in a closed loop.",
+   "explicacion_voz": "It is energy conservation in a closed loop."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A delta with three 30 Ω resistors is equivalent to a star with:",
+   "opciones": [
+    "10Ω each",
+    "90Ω each",
+    "15Ω each",
+    "30Ω each"
+   ],
+   "correcta": "a",
+   "explicacion": "R_Y = R_Δ / 3 = 10 Ω.",
+   "explicacion_voz": "R_Y = R_Δ / 3 = 10 Ω."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The knot method mainly applies the law of:",
+   "opciones": [
+    "Kirchhoff voltages",
+    "Kirchhoff currents",
+    "Faraday",
+    "lenz"
+   ],
+   "correcta": "b",
+   "explicacion": "KCL is written on each node.",
+   "explicacion_voz": "KCL is written on each node."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Two mesh circuit: 12 V source, R₁ = 2 Ω, R₂ = 4 Ω shared and R₃ = 6 Ω. (a) Write the mesh equations. (b) Find I₁ and I₂. (c) What voltage drops across R₂? (d) Check the power balance.",
+   "narracion_enunciado": "Two mesh circuit: twelve volt source, R one of two ohms, R two of four ohms shared and R three of six ohms. Write the mesh equations, find I one and I two, say what voltage drops across R two, and check the power balance.",
+   "solucion": [
+    "Mesh 1: **6·I₁ − 4·I₂ = 12** · Mesh 2: **−4·I₁ + 10·I₂ = 0**",
+    "From the second: I₂ = 0.4·I₁ → 4.4·I₁ = 12 → **I₁ = 2.73 A**, **I₂ = 1.09 A**",
+    "V at R₂ = 4 × (I₁ − I₂) = 4 × 1.64 = **6.55 V**",
+    "Powers: R₁ = **14.88 W**, R₂ = **10.71 W**, R₃ = **7.14 W** → total **32.73 W**",
+    "The source delivers 12 × 2.73 = **32.73 W**: the balance **squares**"
+   ],
+   "narracion_solucion": [
+    "Mesh one gives six I one minus four I two equals twelve, and mesh two, minus four I one plus ten I two equals zero. From the second, I two is zero point four I one, so four point four I one is twelve: I one is two point seventy-three amps and I two, one point zero nine. The voltage across R two is four times the difference, one point sixty-four: six point fifty-five volts. The powers are fourteen point eighty-eight, ten point seventy-one and seven point fourteen watts: thirty-two point seventy-three in total. The source delivers twelve times two point seventy-three, thirty-two point seventy-three watts: the balance is right."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**KCL**: currents in a node = 0 · **KVL**: voltages in a mesh = 0",
+    "**Meshes**: KVL per mesh; shared remain",
+    "**Knots**: KCL per knot with reference",
+    "**Δ → Y**: product of adjacents / sum",
+    "Equal value: **R_Y = R_Δ / 3**"
+   ],
+   "narracion": [
+    "To take to the exam: the law of currents says that in a node the sum is zero, and the law of voltages, that in a mesh the sum is zero. Meshes apply voltages per mesh, and the shared resistances subtract. Knots apply currents per knot with a reference knot. From delta to star, product of adjacent between the sum. And if they are equal, the star is the delta between three."
+   ]
+  }
+ ]
+}

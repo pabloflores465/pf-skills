@@ -1,0 +1,214 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Three-phase systems: generator and Y and Δ connections",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 2",
+   "titulo": "Three-phase systems: generator and Y and Δ connections",
+   "subtitulo": "Line and phase voltages and currents",
+   "narracion": [
+    "In this video we see the three-phase generator and its two connections, star and delta, with the relationships between line and phase voltages and currents."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Overview of a three-phase system",
+   "columnas": [
+    "elements",
+    "Options"
+   ],
+   "filas": [
+    [
+     "generator",
+     "Star (Y) or Delta (Δ)"
+    ],
+    [
+     "Burden",
+     "Star (Y) or Delta (Δ)"
+    ],
+    [
+     "Balance",
+     "Balanced or unbalanced"
+    ],
+    [
+     "sequence",
+     "Positive abc or negative cba"
+    ]
+   ],
+   "nota": "The neutral only exists if the source or load is in star",
+   "narracion": [
+    "A three-phase system has a generator and a load. Each one can be connected in star or delta. The load can be balanced or unbalanced, and the sequence can be positive, a b c, or negative, c b a. The neutral only exists if the source or load is in star."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Star generator (Y)",
+   "formulas": [
+    {
+     "nombre": "Phase voltages (sec. +)",
+     "expr": "Van = V∠0° · Vbn = V∠−120° · Vcn = V∠120°",
+     "nota": "120° out of phase with each other; Van + Vbn + Vcn = 0"
+    },
+    {
+     "nombre": "line voltage",
+     "expr": "V_LL = √3 · V_LN",
+     "nota": "With V_LN = 120 V: V_LL = 208 V"
+    },
+    {
+     "nombre": "Current",
+     "expr": "I_L = I_F",
+     "nota": "The line and the phase carry the same current"
+    }
+   ],
+   "narracion": [
+    "In the star generator, the positive sequence phase voltages are V with angle zero, minus one hundred and twenty, and one hundred and twenty degrees. They are one hundred and twenty degrees out of phase with each other and their sum is zero. The line voltage is the root of three times the phase voltage: with one hundred and twenty phase volts, two hundred and eight line volts come out. And the line current is equal to the phase current."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Line Voltages (sec. +, 120 V phase)",
+   "columnas": [
+    "Phase",
+    "Line by line"
+   ],
+   "filas": [
+    [
+     "Van = 120∠0°",
+     "Vab = 208∠30°"
+    ],
+    [
+     "Vbn = 120∠−120°",
+     "Vbc = 208∠−90°"
+    ],
+    [
+     "Vcn = 120∠120°",
+     "Vca = 208∠150°"
+    ]
+   ],
+   "nota": "In sec. +, V_LN lags its V_LL by 30°; in sec. −, advance 30°",
+   "narracion": [
+    "In positive sequence, the line-to-line voltage Vab is two hundred and eight with an angle of thirty degrees, Vbc with minus ninety, and Vca with one hundred and fifty. In positive sequence the phase voltage lags its line voltage by thirty degrees, and in negative sequence it advances it."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Delta connection (Δ)",
+   "formulas": [
+    {
+     "nombre": "Voltages",
+     "expr": "V_L = V_F",
+     "nota": "There are only line-to-line voltages, 120° out of phase"
+    },
+    {
+     "nombre": "Currents",
+     "expr": "I_L = √3 · I_F",
+     "nota": "In sec. +, I_L lags its I_F 30°"
+    },
+    {
+     "nombre": "Neutral",
+     "expr": "Does not exist",
+     "nota": "There is only neutral in star"
+    }
+   ],
+   "narracion": [
+    "In delta, the line voltage is equal to the phase voltage and there are only line-to-line voltages, one hundred and twenty degrees out of phase. The line current is the root of three times the phase current and, in positive sequence, the line current lags the phase current by thirty degrees. In delta there is not neutral."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "And in front of Δ",
+   "a": {
+    "tag": "Star Y",
+    "color": "verde",
+    "items": [
+     "**V_LL = √3 V_F**",
+     "**I_L = I_F**",
+     "Has **neutral**",
+     "Two voltages: line-neutral and line-line"
+    ]
+   },
+   "b": {
+    "tag": "DeltaΔ",
+    "color": "rojo",
+    "items": [
+     "**V_L = V_F**",
+     "**I_L = √3 I_F**",
+     "**Sin neutro**",
+     "Line-to-line voltages only"
+    ]
+   },
+   "narracion": [
+    "In a star, the line voltage is the root of three times the phase voltage, the line current is equal to the phase current, and there is neutral, with two types of voltage.",
+    "In delta the voltage is the same, the line current is root three times the phase current, and there is not neutral."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A Y generator has V_LN = 120 V. What is V_LL?",
+   "opciones": [
+    "120 V",
+    "208 V",
+    "240 V",
+    "360 V"
+   ],
+   "correcta": "b",
+   "explicacion": "V_LL = √3 × 120 ≈ 208 V.",
+   "explicacion_voz": "V_LL = √3 × 120 ≈ 208 V."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a Δ connection, the relationship between line and phase current is:",
+   "opciones": [
+    "I_L = I_F",
+    "I_L = I_F / √3",
+    "I_L = 3 I_F",
+    "I_L = √3 I_F"
+   ],
+   "correcta": "d",
+   "explicacion": "In delta the line current is √3 times that of the phase.",
+   "explicacion_voz": "In delta the line current is √3 times that of the phase."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a balanced three-phase system, the sum of the three phase voltages is:",
+   "opciones": [
+    "Zero",
+    "3 V",
+    "√3 V",
+    "V"
+   ],
+   "correcta": "a",
+   "explicacion": "Out of phase with each other by 120°, their phasor sum is zero.",
+   "explicacion_voz": "Out of phase with each other by 120°, their phasor sum is zero."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Y generator delivers 120 V phase (+ sequence) to a Δ balanced load of 30 Ω per phase (resistive). Calculates line voltage, phase current and line current.",
+   "narracion_enunciado": "A Y generator delivers one hundred and twenty phase volts, positive sequence, to a delta balanced load of thirty ohms per phase, resistive. Calculates line voltage, phase current and line current.",
+   "solucion": [
+    "**V_LL** = √3 × 120 ≈ **208 V**",
+    "At load Δ: **V_F = V_L = 208 V**",
+    "**I_F** = 208 / 30 ≈ **6.93 A**",
+    "**I_L** = √3 × 6.93 ≈ **12 A**",
+    "Non-neutral in Δ; the source And yes it has it"
+   ],
+   "narracion_solucion": [
+    "The line voltage is root three percent twenty, about two hundred eight volts. In delta charging, the phase voltage is equal to the line voltage, two hundred and eight. The phase current is two hundred eight times thirty, about six point nine three amperes. And the line current is root of three so about twelve amperes."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Y**: V_LL = √3 V_F · I_L = I_F · with neutral",
+    "**Δ**: V_L = V_F · I_L = √3 I_F · without neutral",
+    "Phases out of phase **120°**; sum = 0",
+    "Sec. + (abc) and sec. − (cba)",
+    "120 V phase → **208 V** line"
+   ],
+   "narracion": [
+    "To take to the exam: in a star the line voltage is the root of three times the phase voltage, the current is the same and there is a neutral. In delta the voltage is the same, the line current is root three times the phase current and there is not neutral. The phases are one hundred and twenty degrees out of phase and add up to zero. And one hundred and twenty phase volts are equivalent to two hundred and eight line volts."
+   ]
+  }
+ ]
+}

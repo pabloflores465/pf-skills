@@ -1,0 +1,211 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Simple vs. compound interest, nominal vs. effective rate and continuous compounding",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 3",
+   "titulo": "Simple vs. compound interest, nominal vs. effective rate and continuous compounding",
+   "subtitulo": "The basic formula and the rule of 69",
+   "narracion": [
+    "In this video we compare simple interest with compound interest, the nominal rate with the effective rate, we see continuous compounding, and the rule of sixty-nine to estimate how long it takes for money to double."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Simple vs Compound Interest",
+   "a": {
+    "tag": "simple interest",
+    "color": "rojo",
+    "items": [
+     "Interest **only on the initial capital**",
+     "**F = P(1 + n·i)**",
+     "Crecimiento **lineal**"
+    ]
+   },
+   "b": {
+    "tag": "Compound interest",
+    "color": "verde",
+    "items": [
+     "Interest **on principal + accrued interest**",
+     "**F = P(1 + i)^{n}**",
+     "Crecimiento **exponencial**"
+    ]
+   },
+   "narracion": [
+    "In simple interest, interest is charged only on the initial capital. F is P times one plus n times i, and the growth is linear.",
+    "In compound interest, interest is charged on the principal plus accumulated interest. F is P times one plus i, raised to the power n, and the growth is exponential."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: P = Q1,000 · i = 10% annually · 3 years",
+   "columnas": [
+    "Year",
+    "Simple",
+    "Compound"
+   ],
+   "filas": [
+    [
+     "1",
+     "Q1,100",
+     "Q1,100"
+    ],
+    [
+     "2",
+     "Q1,200",
+     "Q1,210"
+    ],
+    [
+     "3",
+     "Q1,300",
+     "Q1,331"
+    ]
+   ],
+   "nota": "The difference grows with time and with the rate",
+   "narracion": [
+    "With one thousand quetzales at ten percent annually. In year one they both give eleven hundred. In year two, simple gives one thousand two hundred and compound one thousand two hundred and ten. In year three, simple gives one thousand three hundred and compound one thousand three hundred and thirty-one. The difference grows with time and with the rate."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Nominal vs effective rate",
+   "a": {
+    "tag": "Nominal (r)",
+    "color": "rojo",
+    "items": [
+     "**Does not consider** interest capitalization",
+     "It can be expressed in **any period**",
+     "Also called **TPA**"
+    ]
+   },
+   "b": {
+    "tag": "Effective (i)",
+    "color": "verde",
+    "items": [
+     "**Takes into account** the accumulation of interest",
+     "Generalmente **anual**",
+     "Also called **RPA**"
+    ]
+   },
+   "narracion": [
+    "The nominal rate does not consider the capitalization of interest, it can be expressed in any period, and is also called annual percentage rate.",
+    "The effective rate takes into account the accumulation of interest, it is generally annual, and is also called annual percentage yield."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "From nominal to effective",
+   "formulas": [
+    {
+     "nombre": "Effective rate per period",
+     "expr": "i = r / m",
+     "nota": "m = number of capitalizations in the period"
+    },
+    {
+     "nombre": "Annual effective rate",
+     "expr": "i_{a} = (1 + r/m)^{m} − 1",
+     "nota": "r = annual nominal rate"
+    },
+    {
+     "nombre": "Class example",
+     "expr": "18 % anual compuesto semanalmente",
+     "nota": "0.18/52 = 0.346 % semanal → (1.00346)^{52} − 1 = 19.68 %"
+    }
+   ],
+   "narracion": [
+    "The effective rate per period is r divided by m, where m is the number of capitalizations. The annual effective rate is one plus r over m, to the power of m, minus one. In the class example, eighteen percent annual compounded weekly: zero point eighteen times fifty-two is zero point three hundred forty-six percent weekly, and the annual effective rate is one point zero zero three hundred forty-six to the fifty-two, minus one: nineteen point sixty-eight percent."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Continuous compounding and rule of 69",
+   "formulas": [
+    {
+     "nombre": "Continuous Future Value",
+     "expr": "F = P · e^{rt}",
+     "nota": "capitalization at every moment"
+    },
+    {
+     "nombre": "Continuous effective rate",
+     "expr": "i_{a} = e^{r} − 1",
+     "nota": "the limit as m tends to infinity"
+    },
+    {
+     "nombre": "Rule of 69 (or 72)",
+     "expr": "t ≈ 69 / (tasa en %)",
+     "nota": "years to double the money"
+    }
+   ],
+   "narracion": [
+    "In continuous compounding, the future value is P times e to the power of r times t, and the effective rate is e to the power of r, minus one, which is the limit as m approaches infinity. The rule of sixty-nine, or seventy-two, estimates the years to double money: sixty-nine divided by the percentage rate."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In compound interest, interest is calculated on:",
+   "opciones": [
+    "Just the initial capital",
+    "Just the interests",
+    "The tax",
+    "The principal plus accumulated interest"
+   ],
+   "correcta": "d",
+   "explicacion": "The compound capitalizes the accumulated interest.",
+   "explicacion_voz": "The compound capitalizes the accumulated interest."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A rate of 12% per year compounded monthly has an annual effective rate:",
+   "opciones": [
+    "Greater than 12%",
+    "Equal to 12%",
+    "Less than 12%",
+    "cannot be calculated"
+   ],
+   "correcta": "a",
+   "explicacion": "(1 + 0.12/12)^12 − 1 = 12.68%, greater than nominal.",
+   "explicacion_voz": "(1 + 0.12/12)^12 − 1 = 12.68%, greater than nominal."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Using the rule of 69, in how many years does money double at 10% annually?",
+   "opciones": [
+    "About 3 years",
+    "About 7 years",
+    "About 10 years",
+    "About 20 years"
+   ],
+   "correcta": "b",
+   "explicacion": "69 / 10 ≈ 7 years.",
+   "explicacion_voz": "69 / 10 ≈ 7 years."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank offers 12% per year compounded monthly. (a) Calculate the monthly effective rate. (b) Calculate the annual effective rate. (c) Using the rule of 69, in how many years does money double to 12%? (d) How much will you have in one year if you deposit Q10,000?",
+   "narracion_enunciado": "A bank offers twelve percent annually compounded monthly. Calculate the monthly effective rate. Calculate the annual effective rate. With the rule of sixty-nine, in how many years money doubles to twelve percent. And how much you will have in a year if you deposit ten thousand quetzales.",
+   "solucion": [
+    "Mensual: i = 0.12 / 12 = **1 %**",
+    "Anual: (1.01)^{12} − 1 = **12.68 %**",
+    "Doubling: 69 / 12 ≈ **5.75 years** (about 6)",
+    "F = 10,000 × (1.01)^{12} = **Q11,268.25**"
+   ],
+   "narracion_solucion": [
+    "The monthly rate is twelve percent out of twelve: one percent. The annual effective is one point zero one to twelve, minus one: twelve point sixty-eight percent. To double, sixty-nine times twelve is almost six years. And the future value is ten thousand times one point zero one to twelve: eleven thousand two hundred and sixty-eight quetzales and twenty-five."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Simple**: F = P(1 + n·i) · **compound**: F = P(1 + i)^{n}",
+    "**Nominal** r does not capitalize · **effective** i yes",
+    "**i_{a} = (1 + r/m)^{m} − 1**",
+    "**Continuous**: F = P·e^{rt}, i_{a} = e^{r} − 1",
+    "**Rule of 69**: years ≈ 69 / rate %"
+   ],
+   "narracion": [
+    "Takeaway for the exam: simple interest is P times one plus n times i, and compound interest is P times one plus i to the power of n. The nominal rate does not capitalize, and the effective rate does. The annual effective is one plus r divided by m, to the m, minus one. The continuous is P times e to the r t, with effective e to the r minus one. And the rule of sixty-nine estimates the years to double."
+   ]
+  }
+ ]
+}

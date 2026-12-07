@@ -1,0 +1,229 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Transfer function, poles, zeros and stability",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 8",
+   "titulo": "Transfer function, poles, zeros and stability",
+   "subtitulo": "How the location of the poles defines the answer",
+   "narracion": [
+    "In this video we see the transfer function, how its poles and zeros are obtained, and how the location of the poles determines the stability of the system."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Transfer function",
+   "formulas": [
+    {
+     "nombre": "Definition",
+     "expr": "H(s) = Y(s) / X(s)",
+     "nota": "Output between input, with initial conditions at zero"
+    },
+    {
+     "nombre": "General form",
+     "expr": "H(s) = N(s) / D(s) = K (s − z₁)(s − z₂)… / (s − p₁)(s − p₂)…",
+     "nota": "z = zeros · p = poles"
+    },
+    {
+     "nombre": "impulse response",
+     "expr": "h(t) = L⁻¹{ H(s) }",
+     "nota": "With input δ(t): Y(s) = H(s)"
+    }
+   ],
+   "narracion": [
+    "The transfer function is the output between the input in domain s, with zero initial conditions. It is written as a numerator between a denominator. The roots of the numerator are the zeros and those of the denominator are the poles. And the impulse response is the inverse transformation of H of s."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Poles and zeros",
+   "a": {
+    "tag": "Zeros",
+    "color": "verde",
+    "items": [
+     "Roots of **numerator N(s)**",
+     "They make **H(s) = 0**",
+     "Shape the response",
+     "They do not define stability"
+    ]
+   },
+   "b": {
+    "tag": "Poles",
+    "color": "rojo",
+    "items": [
+     "Roots of **denominator D(s)**",
+     "They make **H(s) → ∞**",
+     "They define **the free response**",
+     "They determine **stability**"
+    ]
+   },
+   "narracion": [
+    "The zeros are the roots of the numerator: they make H of s zero. They shape the response but do not define stability.",
+    "The poles are the roots of the denominator: they make H of s tend to infinity. They define the free response and determine stability. The order of the system is the degree of the denominator."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Free response according to the pole",
+   "columnas": [
+    "pole",
+    "Response in time",
+    "behavior"
+   ],
+   "filas": [
+    [
+     "Negative real (−a)",
+     "e^(−at)",
+     "Decay"
+    ],
+    [
+     "Complejo (−σ ± jω)",
+     "e^(−σt) cos(ωt + φ)",
+     "Oscillates and decays"
+    ],
+    [
+     "Origin (0)",
+     "constant",
+     "Marginal"
+    ],
+    [
+     "Imaginary (± jω)",
+     "Sinusoidal",
+     "Oscillates without decaying"
+    ],
+    [
+     "Right half plane (+a)",
+     "e^(+at)",
+     "Grows: unstable"
+    ]
+   ],
+   "nota": "A pole in the right semiplane is enough for instability",
+   "narracion": [
+    "A negative real pole gives a decaying exponential. A complex pair with a negative real part gives a decaying oscillation. A pole at the origin gives a constant, and a pure imaginary pair a sustained oscillation: both are marginal. A pole in the right half-plane gives an increasing exponential: the system is unstable. Just one is enough."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Stability criterion",
+   "columnas": [
+    "System type",
+    "Poles"
+   ],
+   "filas": [
+    [
+     "Stable (strictly)",
+     "All in the left half plane (Re < 0)"
+    ],
+    [
+     "Marginally stable",
+     "Simple on the jω axis; none in the right"
+    ],
+    [
+     "Unstable",
+     "Some pole in the right half-plane, or repeated poles in jω"
+    ]
+   ],
+   "nota": "Stable: impulse response tends to zero with t → ∞",
+   "narracion": [
+    "A system is stable if all its poles are in the left half plane. It is marginally stable if it has simple poles on the omega j axis and none on the right. And it is unstable if any pole is in the right half plane, or if there are repeated poles on the imaginary axis. Stable means that the impulse response tends to zero."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to analyze H(s)",
+   "pasos": [
+    {
+     "titulo": "Numerator and denominator factor",
+     "texto": ""
+    },
+    {
+     "titulo": "Numerator roots = zeros",
+     "texto": ""
+    },
+    {
+     "titulo": "Roots of the denominator = poles",
+     "texto": ""
+    },
+    {
+     "titulo": "Order = degree of the denominator",
+     "texto": ""
+    },
+    {
+     "titulo": "Locate the poles: are they at Re < 0?",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First the numerator and denominator are factored. The roots of the numerator are the zeros and those of the denominator are the poles. The order is the degree of the denominator. And finally the poles are located: if they all have a negative real part, the system is stable."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The poles of H(s) are the roots of:",
+   "opciones": [
+    "The numerator",
+    "The derivative",
+    "The denominator",
+    "The entrance"
+   ],
+   "correcta": "c",
+   "explicacion": "The poles are the roots of the denominator D(s).",
+   "explicacion_voz": "The poles are the roots of the denominator D(s)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system is stable if all its poles are:",
+   "opciones": [
+    "In the left half plane",
+    "In the right half plane",
+    "At the origin",
+    "Repeated over jω"
+   ],
+   "correcta": "a",
+   "explicacion": "Stability requires Re(p) < 0 for all poles.",
+   "explicacion_voz": "Stability requires Re(p) < 0 for all poles."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "H(s) = (s + 2) / [(s + 1)(s − 3)] is:",
+   "opciones": [
+    "Stable",
+    "Marginally stable",
+    "Critically damped",
+    "Unstable"
+   ],
+   "correcta": "d",
+   "explicacion": "It has a pole at s = +3, in the right half plane.",
+   "explicacion_voz": "It has a pole at s = +3, in the right half plane."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Given H(s) = 10(s + 3) / [(s + 1)(s² + 2s + 5)], determine the order, zeros, poles, stability and gain in DC H(0).",
+   "narracion_enunciado": "Given H of s equals ten times s plus three, between s plus one times s squared plus two s plus five, determine the order, the zeros, the poles, the stability and the gain in direct current.",
+   "solucion": [
+    "**Order 3** (denominator degree: 1 + 2)",
+    "**Cero**: s = −3",
+    "**Poles**: s = −1 and s² + 2s + 5 = 0 → **s = −1 ± 2j**",
+    "All with **Re = −1 < 0** → **stable system**",
+    "**H(0) = 10 · 3 / (1 · 5) = 6**"
+   ],
+   "narracion_solucion": [
+    "The order is three, the degree of the denominator. Zero is s equals negative three. The poles are s equals negative one, and the roots of s squared plus two s plus five, which are negative one plus or minus two j. All have a real part except one, negative, so the system is stable. And the gain in direct current is ten times three, between one times five: six."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**H(s) = Y/X** = N(s)/D(s)",
+    "**Zeros**: roots of N · **Poles**: roots of D",
+    "**Order** = grade of D(s)",
+    "**Stable**: all poles with Re < 0",
+    "Pole in the **right half plane** = unstable"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The transfer function is output between input, numerator between denominator. The zeros are the roots of the numerator and the poles are the roots of the denominator. The order is the degree of the denominator. It is stable if all the poles have a negative real part, and with one pole in the right half-plane it is unstable."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Replacement analysis and economic useful life",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 11",
+   "titulo": "Replacement analysis and economic useful life",
+   "subtitulo": "Defender, challenger and VUE",
+   "narracion": [
+    "In this video we see the replacement analysis: what the defender and the challenger are, how the economic useful life of an asset is calculated, and how to decide if it is advisable to replace a piece of equipment."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Replacement Analysis Definitions",
+   "columnas": [
+    "Term",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "reasons",
+     "Decreased performance, altered requirements, or obsolescence"
+    ],
+    [
+     "Advocate",
+     "Current asset that is being evaluated to keep"
+    ],
+    [
+     "Challenging",
+     "Best replacement alternative"
+    ],
+    [
+     "Defend initial cost",
+     "Current commercial value + cost of improvements"
+    ],
+    [
+     "Challenger initial cost",
+     "Does not include sunk costs"
+    ]
+   ],
+   "nota": "Point of view: company advisor (looking at the future, not what has already been paid)",
+   "narracion": [
+    "Reasons for replacement are decreased performance, altered requirements, or obsolescence. The defender is the current asset that is being evaluated to keep, and the challenger is the best replacement alternative. The defender's initial cost is its current trade value plus the cost of upgrades. The challenger's does not include sunk costs. The point of view is that of a company advisor: you look at the future, not what has already been paid."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Economic useful life (EUV)",
+   "a": {
+    "tag": "Definition",
+    "color": "verde",
+    "items": [
+     "Number of **n** years in which **VA of costs** is **minimum**",
+     "Use the **most current** costs",
+     "Consider **every year** that the asset can provide service"
+    ]
+   },
+   "b": {
+    "tag": "Components of VA",
+    "color": "rojo",
+    "items": [
+     "**Capital recovery cost** (lower over the years)",
+     "**Annual operating costs** (increase over the years)",
+     "**Total VA = both**: the curve has a minimum"
+    ]
+   },
+   "narracion": [
+    "The economic useful life is the number of years in which the annual value of the costs is minimum, using the most current costs and considering all the years that the asset can provide service.",
+    "The total annual value has two components: the capital recovery cost, which goes down over the years, and the annual operating costs, which go up. The sum has a minimum, and there is the OUV."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "VA calculation for each year n",
+   "formulas": [
+    {
+     "nombre": "Capital recovery",
+     "expr": "CRC_{n} = (P − S_{n})(A/P, i, n) + S_{n}·i",
+     "nota": "P = current commercial value · S_{n} = commercial value at year n"
+    },
+    {
+     "nombre": "Annual operating costs",
+     "expr": "COA_{n} = [Σ C_{t} / (1 + i)^{t}] (A/P, i, n)",
+     "nota": "C_{t} = operating cost of year t"
+    },
+    {
+     "nombre": "total VA",
+     "expr": "VA_{n} = CRC_{n} + COA_{n}",
+     "nota": "VUE = n with the smallest VA_{n}"
+    }
+   ],
+   "narracion": [
+    "For each year n, the capital recovery cost is P minus S n, times A over P, plus S n times i, where P is the current market value and S n the market value at year n. Annual operating costs are the present value of costs up to n, multiplied by A over P. The total annual value is the sum, and the OUV is the n with the lowest annual value."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class example: P = $13,000 · i = 10%",
+   "columnas": [
+    "Year n",
+    "commercial value",
+    "Operating cost",
+    "total VA"
+   ],
+   "filas": [
+    [
+     "1",
+     "9,000",
+     "2,500",
+     "7,800.00"
+    ],
+    [
+     "2",
+     "8,000",
+     "2,700",
+     "6,276.19"
+    ],
+    [
+     "3",
+     "6,000",
+     "3,000",
+     "6,132.33"
+    ],
+    [
+     "4",
+     "2,000",
+     "3,500",
+     "6,556.30"
+    ],
+    [
+     "5",
+     "0",
+     "4,500",
+     "6,579.84"
+    ]
+   ],
+   "nota": "The minimum VA is at n = 3 → VUE = 3 years · VA = $6,132.33",
+   "narracion": [
+    "Class example: an asset with a commercial value of thirteen thousand dollars and a rate of ten percent. Calculating the total annual value for each year: year one, seven thousand eight hundred. Year two, six thousand two hundred and seventy-six and nineteen. Year three, six thousand one hundred thirty-two and thirty-three. Year four, six thousand five hundred fifty-six and thirty. And year five, six thousand five hundred and seventy-nine and eighty-four. The minimum is in year three: the economic useful life is three years, with an annual value of six thousand one hundred thirty-two and thirty-three."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to decide whether to replace",
+   "pasos": [
+    {
+     "titulo": "Define defender and challenger from the advisor's point of view",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate the VA (or the VUE) of each one with current costs",
+     "texto": ""
+    },
+    {
+     "titulo": "Compare cost VAs: choose the lowest",
+     "texto": ""
+    },
+    {
+     "titulo": "Exclude sunk costs from the decision",
+     "texto": ""
+    },
+    {
+     "titulo": "Optional: find the minimum resale price that justifies the change",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First, the defender and the challenger are defined from the advisor's point of view.",
+    "The annual value of each is calculated with current costs.",
+    "The annual cost values are compared and the lowest is chosen.",
+    "Sunk costs are excluded from the decision.",
+    "And, optionally, the minimum resale price that justifies the change is found."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The economic useful life (EUV) is the number of years in which:",
+   "opciones": [
+    "The VA of costs is maximum",
+    "The asset is completely depreciated",
+    "Physically lasts the asset",
+    "The VA of costs is minimal"
+   ],
+   "correcta": "d",
+   "explicacion": "The OUV minimizes the equivalent annual value of the costs.",
+   "explicacion_voz": "The OUV minimizes the equivalent annual value of the costs."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The initial cost of the defender is:",
+   "opciones": [
+    "Your original purchase price",
+    "Its current commercial value (plus improvements)",
+    "Zero",
+    "Its book value"
+   ],
+   "correcta": "b",
+   "explicacion": "The current market value is used, not what was paid.",
+   "explicacion_voz": "The current market value is used, not what was paid."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In replacement analysis, sunk costs:",
+   "opciones": [
+    "Not included",
+    "They join the challenger",
+    "They join the defender",
+    "They are multiplied by i"
+   ],
+   "correcta": "a",
+   "explicacion": "Sunk costs are not recovered and do not affect the decision.",
+   "explicacion_voz": "Sunk costs are not recovered and do not affect the decision."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "i = 10%. Defender: current commercial value Q8,000, 3 years left, operation Q5,000/year and salvage Q2,000. Challenger: cost Q20,000, life 8 years, operation Q2,000/year and salvage Q4,000. (a) Calculate the VA of costs for each one. (b) Is it replaced? (c) The defender was purchased for Q30,000 4 years ago: is it included?",
+   "narracion_enunciado": "Have percent rate. The defender has a current commercial value of eight thousand, he has three years left, an operation of five thousand a year and salvage of two thousand. The challenger costs twenty thousand, lives eight years, with surgery for two thousand a year and rescue for four thousand. Calculate the annual cost value of each one. Tell if it is replaced. And if the defender was purchased for thirty thousand four years ago, it is included.",
+   "solucion": [
+    "**Defender**: 8,000(A/P,10%,3) − 2,000(A/F,10%,3) + 5,000 = 3,216.92 − 604.23 + 5,000 = **Q7,612.69**",
+    "**Challenger**: 20,000(A/P,10%,8) − 4,000(A/F,10%,8) + 2,000 = 3,748.88 − 349.78 + 2,000 = **Q5,399.10**",
+    "**It is replaced**: the challenger has lower VA costs (saves ≈ Q2,213 per year)",
+    "The **Q30,000** are **sunk cost**: they are not included; the commercial value **Q8,000** is used"
+   ],
+   "narracion_solucion": [
+    "The annual value of the defender is eight thousand times A over P, three thousand two hundred sixteen and ninety-two, minus two thousand times A over F, six hundred four and twenty-three, plus five thousand: seven thousand six hundred twelve and sixty-nine. The challenger's is three thousand seven hundred forty-eight and eighty-eight, minus three hundred forty-nine and seventy-eight, plus two thousand: five thousand three hundred and ninety-nine and ten. It is replaced, because the challenger has a lower annual cost value and saves about two thousand two hundred and thirteen per year. The thirty thousand is a sunk cost and is not included: the commercial value of eight thousand is used."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Defender** (current) vs **challenger** (replacement)",
+    "Defender initial cost = **current trade value**",
+    "**VUE** = n with the **lowest VA** of costs",
+    "VA = **capital recovery + operating costs**",
+    "**Sunk costs**: never included"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The defender is the current asset and the challenger is the replacement. The initial cost of the defender is its current market value. The economic useful life is the year with the lowest annual value of costs. The annual value is capital recovery plus operating costs. And sunk costs are never included."
+   ]
+  }
+ ]
+}

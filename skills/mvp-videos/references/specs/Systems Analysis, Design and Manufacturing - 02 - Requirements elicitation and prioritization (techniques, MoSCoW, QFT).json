@@ -1,0 +1,297 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Requirements elicitation and prioritization (techniques, MoSCoW, QFT)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 2",
+   "titulo": "==Requirements==: gather and prioritize",
+   "subtitulo": "Elicitation techniques · MoSCoW · QFT · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: requirements. We will look at what a good requirement is, the techniques to elicit them, how to prioritize them with the MoSCoW method, and the question formulation technique. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a requirement?",
+   "items": [
+    "SWEBOK: **a property the software must exhibit** to solve a real-world problem",
+    "**Functional:** what the system must do · **Non-functional:** quality, organizational or legal constraints",
+    "A good requirement: clear, necessary, complete, verifiable, consistent, prioritized, modifiable, feasible and correct"
+   ],
+   "pie": "Class phrase: project success depends on the care taken to capture and manage requirements.",
+   "narracion": [
+    "According to the S W E B O K, a requirement is a property the software must exhibit to solve a real-world problem. They are classified as functional, which state what the system must do, and non-functional, which are constraints.",
+    "A good requirement is clear, necessary, complete, verifiable, consistent, prioritized, modifiable, feasible and correct. And the class phrase sums it up: project success depends on the care taken to capture and manage requirements."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Techniques for eliciting requirements",
+   "columnas": [
+    "Technique",
+    "How it is used",
+    "Keep in mind"
+   ],
+   "filas": [
+    [
+     "Interviews",
+     "Individual or group, planned",
+     "The first ones give an overview; the next ones, detail"
+    ],
+    [
+     "Surveys and questionnaires",
+     "Remote users or users with little participation",
+     "They give quick statistics and relative priorities"
+    ],
+    [
+     "Facilitated sessions and JAD",
+     "A large group with a common purpose",
+     "In JAD, no one leaves until everything is agreed and documented"
+    ],
+    [
+     "Prototypes",
+     "A partial implementation iterated with the client",
+     "Useful when requirements are unclear"
+    ],
+    [
+     "Observation",
+     "Watch how real processes work",
+     "First-hand information, but slower"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The main elicitation techniques are five. Interviews, individual or group, which must be planned: the first ones give an overview and the next ones seek detail.",
+    "Surveys and questionnaires serve remote users or users with little participation, and give quick statistics. Facilitated sessions bring together a large group; In a J A D session, the group does not leave until everything is agreed and documented.",
+    "Prototypes are a partial implementation iterated with the client, and they help when requirements are unclear. And observation gives first-hand information, although it is slower."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The minimum collected per requirement",
+   "columnas": [
+    "field",
+    "Example: REST authentication"
+   ],
+   "filas": [
+    [
+     "Stakeholder",
+     "Product Owner"
+    ],
+    [
+     "Description",
+     "The system must authenticate and manage users through REST services"
+    ],
+    [
+     "Category",
+     "Functional"
+    ],
+    [
+     "Priority",
+     "Must have"
+    ],
+    [
+     "Acceptance criteria",
+     "Each user has a password · unauthenticated users cannot access anything · authenticated users can only place orders and view the catalog"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "For each requirement, at least five pieces of data must be collected: the stakeholder, the description, the category, the priority and the acceptance criteria.",
+    "The class example is an authentication module through REST services. Each user has a password, unauthenticated users cannot access anything, and authenticated users can only place orders and view the catalog. Those are the acceptance criteria."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Requirements prioritization",
+   "a": {
+    "tag": "What for?",
+    "titulo": "Deliver value from the start",
+    "texto": "It ensures that the most important features reach the client first, so the client starts receiving value from the beginning."
+   },
+   "b": {
+    "tag": "Factors",
+    "color": "verde",
+    "items": [
+     "**Value** to the user",
+     "**Cost** of implementing it",
+     "**Risk** of developing it",
+     "**Learning** the team gains",
+     "**Dependencies** on other requirements"
+    ]
+   },
+   "narracion": [
+    "Requirements are prioritized so that the most important features reach the client first, and the client starts receiving value from the beginning.",
+    "The factors are the value to the user, the cost of implementing it, the risk of developing it, the learning the team gains, and the dependencies on other requirements."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "MoSCoW method",
+   "columnas": [
+    "Category",
+    "Meaning",
+    "Example: sales system"
+   ],
+   "filas": [
+    [
+     "Must have",
+     "Essential: without this the product is useless",
+     "Register the sale"
+    ],
+    [
+     "Should have",
+     "Important, but there is a temporary alternative",
+     "Email the invoice"
+    ],
+    [
+     "Could have",
+     "Desirable if there is time and budget left",
+     "Dark mode for the interface"
+    ],
+    [
+     "Would / Won't have",
+     "Out of this delivery; perhaps in another",
+     "Fingerprint login"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The MoSCoW method is a prioritization technique based on value. Although all requirements may seem important, the ones that add the most value must be highlighted.",
+    "Must have is essential, without which the product is useless. Should have is important, but there is a temporary alternative. Could have is desirable, if there is time and budget left. And would have is out of this delivery, and may be done in another."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "QFT: Question Formulation Technique (6 steps)",
+   "columnas": [
+    "step",
+    "What is done"
+   ],
+   "filas": [
+    [
+     "1 · Question focus",
+     "A stimulus: a topic, image, phrase or situation that triggers questions"
+    ],
+    [
+     "2 · Produce questions",
+     "Write them all down, without discussing, judging or answering"
+    ],
+    [
+     "3 · Improve the questions",
+     "Classify them as open or closed and practice switching between the two"
+    ],
+    [
+     "4 · Prioritize",
+     "Choose the highest-priority ones and justify why"
+    ],
+    [
+     "5 · Next steps",
+     "Turn them into actions (action items)"
+    ],
+    [
+     "6 · Reflection",
+     "What was learned and how to use it: a kind of retrospective"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The question formulation technique, or Q F T, is a six-step process that makes it easier to ask many questions during requirements discovery.",
+    "First, the question focus: a stimulus such as a topic or a situation. Second, produce questions: they are all written down, without discussing, judging or answering. Third, improve: they are classified as open or closed and the team practices switching types.",
+    "Fourth, prioritize the most important ones and justify why. Fifth, next steps: turn them into actions. And sixth, reflection on what was learned, a kind of retrospective."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "QFT, class example: app to manage a condominium",
+   "a": {
+    "tag": "Closed question",
+    "titulo": "Answered with yes or no",
+    "texto": "“Will residents have access to the application?” · “Should it connect to a banking system?”"
+   },
+   "b": {
+    "tag": "Open question",
+    "color": "verde",
+    "titulo": "Asks for clarification or detail",
+    "texto": "“What kind of reports do you expect to generate?” · “What kind of notifications do you have?”"
+   },
+   "pie": "Switching types: “How do you divide the condominium into sectors?” ⇄ “Do you have the condominium divided into sectors?” Priority goes to what changes the design or greatly expands the scope.",
+   "narracion": [
+    "The class example is an application to manage a condominium, with fees, amenities, purposes and notifications by sector.",
+    "A closed question is answered with yes or no, for example, whether residents will have access to the application. An open one asks for clarification, for example, what kind of reports they expect to generate.",
+    "A question can be changed from one type to the other, and priority goes to the ones that change the design structure or greatly expand the scope."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Requirements must be collected from 200 remote branches, with users who will provide minor input, and quick statistics are wanted. Which technique is appropriate?",
+   "opciones": [
+    "direct observation",
+    "A JAD session",
+    "Surveys or questionnaires",
+    "Prototypes"
+   ],
+   "opciones_voz": "a: direct observation. b: a J A D session. c: surveys or questionnaires. d: prototypes.",
+   "correcta": "c",
+   "explicacion": "Questionnaires serve remote users and give quick statistics.",
+   "explicacion_voz": "Questionnaires serve remote users or users with little participation, and give quick statistics. Observation and J A D do not scale to two hundred branches."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a sales system, “register the sale” is essential, “email the invoice” is important but can be manual at first, and “dark mode” is desirable. How are they classified in MoSCoW, in that order?",
+   "pregunta_voz": "In a sales system, registering the sale is essential, emailing the invoice is important but can be manual at first, and dark mode is desirable. How are they classified in MoSCoW, in that order?",
+   "opciones": [
+    "Must · Should · Could",
+    "Should · Must · Won't",
+    "Must Could Should",
+    "Could · Should · Must"
+   ],
+   "opciones_voz": "a: must, should, could. b: should, must, won't. c: must, could, should. d: could, should, must.",
+   "correcta": "a",
+   "explicacion": "Essential = Must · important with an alternative = Should · desirable = Could.",
+   "explicacion_voz": "The essential one is must have, the important one with a temporary alternative is should have, and the desirable one is could have."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the QFT technique, the team writes down all the questions that come to mind without discussing, judging or answering them. Which step is this?",
+   "pregunta_voz": "In the Q F T technique, the team writes down all the questions that come to mind without discussing, judging or answering them. Which step is this?",
+   "opciones": [
+    "The question focus",
+    "Produce questions",
+    "Improve the questions",
+    "Prioritize the questions"
+   ],
+   "correcta": "b",
+   "explicacion": "Step 2: produce questions, without discussing, judging or answering.",
+   "explicacion_voz": "It is step two, produce questions: they are all written down as they come up, without discussing, judging or answering."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A condominium wants an app for fees, amenity rentals and purposes, with notifications by sector. The administrator only said “I want something that saves me time.” ==Define how you would elicit and prioritize the requirements.==",
+   "narracion_enunciado": "Applied case. A condominium wants an application for fees, amenity rentals and purposes, with notifications by sector. The administrator only said, I want something that saves me time. Define how you would elicit and prioritize the requirements.",
+   "solucion": [
+    "**QFT:** focus = “the administrator wastes a lot of time on fees, amenities and purposes”; produces 10 or more questions",
+    "Elicit: **interview** the administrator, **survey** the residents, **observation** of a payment and a **prototype** of screens",
+    "Prioritize questions: first those that change the design (web or mobile?, banking connection?, resident access?)",
+    "Document: stakeholder, description, category, priority and **acceptance criteria**",
+    "**MoSCoW:** Must register payments · Should notifications by sector · Could reports · Won't (for now) automatic purposes"
+   ],
+   "narracion_solucion": "Proposal. Start with the Q F T technique: the focus is that the administrator wastes a lot of time on fees, amenities and purposes, and ten or more questions are produced. To elicit, an interview with the administrator, a survey of the residents, observation of a real payment and a prototype of screens. Priority goes first to the questions that change the design, such as whether it is web or mobile, whether there is a banking connection, and whether residents will have access. Each requirement is documented with its stakeholder, description, category, priority and acceptance criteria. And with MoSCoW: registering payments is must, notifications by sector are should, reports are could, and automatic purposes are left for later."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Requirement** (SWEBOK): a property the software must exhibit; functional and non-functional",
+    "**Techniques:** interviews, surveys, facilitated sessions/JAD, prototypes, observation",
+    "Minimum per requirement: **stakeholder, description, category, priority, acceptance criteria**",
+    "Prioritize by **value, cost, risk, learning and dependencies** · **MoSCoW**: Must, Should, Could, Would",
+    "**QFT:** focus → produce → improve → prioritize → next steps → reflection"
+   ],
+   "narracion": [
+    "For the exam: a requirement is a property the software must exhibit, functional or non-functional. The elicitation techniques are interviews, surveys, facilitated sessions, prototypes and observation. Each requirement carries stakeholder, description, category, priority and acceptance criteria. Prioritization is by value, cost, risk, learning and dependencies, and with MoSCoW: must, should, could and would. And the Q F T technique has six steps: focus, produce, improve, prioritize, next steps and reflection."
+   ]
+  }
+ ]
+}

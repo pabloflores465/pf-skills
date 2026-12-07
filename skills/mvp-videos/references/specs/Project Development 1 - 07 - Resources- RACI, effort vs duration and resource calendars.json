@@ -1,0 +1,223 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Resources: RACI, effort vs duration and resource calendars",
+ "aviso": "Based on the course syllabus and general knowledge (RACI and calendars without class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 7",
+   "titulo": "Resources: RACI, efforts and calendars",
+   "subtitulo": "Who does what, how much work it is and when each resource is available",
+   "narracion": [
+    "In this video we see the domain of resources: the R A C I matrix and its rules, how the total effort and that of each resource are calculated, and what resource calendars are."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "RACI Matrix Roles",
+   "columnas": [
+    "letter",
+    "Role",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "**R**",
+     "Responsible (Responsible)",
+     "Run the activity"
+    ],
+    [
+     "**A**",
+     "Approver (Accountable)",
+     "Account and approve"
+    ],
+    [
+     "**C**",
+     "consulted",
+     "Provide opinion before"
+    ],
+    [
+     "**I**",
+     "Informed",
+     "Find out the result"
+    ]
+   ],
+   "nota": "RACI crosses activities (rows) with people or roles (columns)",
+   "narracion": [
+    "The R A C I matrix crosses the activities with the people or roles of the project. R is responsible: the one who executes the activity. A is the approver, in English accountable: the one who is accountable and approves. C is the consulted: he provides his opinion before deciding. And I is the informed one: he finds out the result."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Rules of a valid RACI matrix",
+   "a": {
+    "tag": "Good practices",
+    "color": "verde",
+    "items": [
+     "**A single A** per activity",
+     "At least one **R** per activity",
+     "A can also be R",
+     "Clear roles, no empty lines"
+    ]
+   },
+   "b": {
+    "tag": "Common mistakes",
+    "color": "rojo",
+    "items": [
+     "**Two or more A** in the same activity",
+     "Activity **without R**: no one executes it",
+     "Activity **without A**: no one responds",
+     "Too many C's and I's: it gets slow"
+    ]
+   },
+   "narracion": [
+    "The rules of a valid matrix. Each activity has a single approver and at least one person in charge. The approver can also be the person responsible. And there should be no empty rows.",
+    "Common errors: two approvers in the same activity, one activity without a person responsible, one activity without an approver, and too many consulted and informed, which makes the process slow."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Effort and duration",
+   "formulas": [
+    {
+     "nombre": "Effort (person-hours)",
+     "expr": "Effort = resources × hours/day × days",
+     "nota": "It's work, not calendar time"
+    },
+    {
+     "nombre": "Duration (effort driven)",
+     "expr": "Duration = effort / (resources × hours/day)",
+     "nota": "more resources → fewer days"
+    },
+    {
+     "nombre": "Example: 40 hours",
+     "expr": "1 person, 8 h/day = 5 days · 2 people = 2.5 days",
+     "nota": "the effort is maintained at 40 hours"
+    }
+   ],
+   "narracion": [
+    "Effort is resources for hours a day for days: it is work, not calendar time. In an effort driven task, the duration is the effort between resources per hour per day: more resources, fewer days. For example, a forty-hour task with a person working eight hours a day last five days; With two people it lasts two point five days, and the effort is still forty hours."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Effort driven vs duration driven",
+   "a": {
+    "tag": "Effort driven",
+    "color": "verde",
+    "items": [
+     "More resources → **less duration**",
+     "Ex: paint a wall",
+     "Ex: write documentation",
+     "It can be accelerated (crashing)"
+    ]
+   },
+   "b": {
+    "tag": "Duration driven",
+    "color": "rojo",
+    "items": [
+     "The duration **does not decrease** with more resources",
+     "Ex.: setting of concrete",
+     "Ex: customs release",
+     "It only changes with another technique or technology"
+    ]
+   },
+   "narracion": [
+    "In effort driven tasks, more resources mean less duration, like painting a wall. They can be accelerated with crashing.",
+    "In duration driven, the duration does not decrease even if we add people, such as concrete setting or customs clearance. It only changes with another technique or technology."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Resource calendars",
+   "a": {
+    "tag": "Utilization",
+    "color": "rojo",
+    "items": [
+     "Hours assigned to each resource per day or week",
+     "Overtime = **overallocated**",
+     "Detected with resource conflicts"
+    ]
+   },
+   "b": {
+    "tag": "Leisure",
+    "color": "verde",
+    "items": [
+     "Hours available without assigned homework",
+     "Used to **reassign** work",
+     "Consider holidays, vacations and part time"
+    ]
+   },
+   "narracion": [
+    "A resource's calendar shows its utilization: the hours allocated per day or week. If it exceeds its day, the resource is overallocated, and this is detected as a resource conflict.",
+    "It also shows your free time: the hours available without homework, useful for reallocating work, considering holidays, vacations and part-time."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a RACI matrix, each activity must have:",
+   "opciones": [
+    "Multiple approvers",
+    "Exactly an approver (A)",
+    "No one responsible",
+    "Only consulted"
+   ],
+   "correcta": "b",
+   "explicacion": "A single A per activity, and at least one R.",
+   "explicacion_voz": "A single A per activity, and at least one R."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "3 resources work 8 hours a day for 4 days. The total effort is:",
+   "opciones": [
+    "12 hours",
+    "32 hours",
+    "24 hours",
+    "96 hours"
+   ],
+   "correcta": "d",
+   "explicacion": "3 × 8 × 4 = 96 horas-persona.",
+   "explicacion_voz": "3 × 8 × 4 = 96 horas-persona."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a duration driven task?",
+   "opciones": [
+    "concrete curing",
+    "paint a wall",
+    "Write tests",
+    "Dig trenches"
+   ],
+   "correcta": "a",
+   "explicacion": "Curing does not speed up with more people.",
+   "explicacion_voz": "Curing does not speed up with more people."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A lasts 5 days with Ana and Luis at 8 hours/day each. B lasts 4 days with Ana at 4 h/day. C lasts 3 days with Luis at 8 hours/day. (a) Total effort. (b) Effort of Ana and Luis. (c) An 80-h effort driven task must last 5 days with 8 h/day: how many people?",
+   "narracion_enunciado": "It lasts five days with Ana and Luis at eight hours a day each. B lasts four days with Ana at four hours a day. C lasts three days with Luis at eight hours a day. Calculate the total effort, the effort of Ana and Luis, and how many people an eighty-hour effort driven task requires to last five days with eight hours a day.",
+   "solucion": [
+    "A = 2 × 8 × 5 = 80 h B = 1 × 4 × 4 = 16 h C = 1 × 8 × 3 = 24 h",
+    "Total effort = 80 + 16 + 24 = **120 hours**",
+    "Ana = 40 + 16 = **56 h** · Luis = 40 + 24 = **64 h** (56 + 64 = 120)",
+    "Personas = 80 / (5 × 8) = **2 personas**"
+   ],
+   "narracion_solucion": [
+    "A is two times eight times five: eighty hours. B is four times four: sixteen. C is eight times three: twenty-four. The total effort is one hundred and twenty hours. Ana works forty of A plus sixteen of B: fifty-six hours. Luis works forty of A plus twenty-four of C: sixty-four. Fifty-six plus sixty-four equals one hundred and twenty. And the eighty-hour task requires eighty times five times eight: two people."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**RACI**: R executes · A approves · C consults · I informs",
+    "**A single A** and at least one **R** per activity",
+    "**Effort** = resources × hours/day × days",
+    "**Effort driven** is shortened with resources · **duration driven** no",
+    "Calendars: **use** and **free time**"
+   ],
+   "narracion": [
+    "To take to the exam: in R A C I, R executes, A approves, C consults and I reports; each activity carries a single A and at least one R. Effort is resources per hour per day per day. Effort driven tasks are shorter with more resources and duration driven tasks are not. And resource calendars show utilization and free time."
+   ]
+  }
+ ]
+}

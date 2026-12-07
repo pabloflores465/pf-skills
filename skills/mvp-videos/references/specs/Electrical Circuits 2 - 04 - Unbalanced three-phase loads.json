@@ -1,0 +1,203 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Unbalanced three-phase loads",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 4",
+   "titulo": "Unbalanced three-phase loads",
+   "subtitulo": "Delta, 4-wire star and 3-wire star",
+   "narracion": [
+    "In this video we see unbalanced three-phase loads: delta, four-wire star and three-wire star with neutral displacement."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What changes when unbalancing?",
+   "items": [
+    "Phase impedances **are no longer the same**",
+    "The currents **are not equal** nor are they at 120°",
+    "In Y, **I_N ≠ 0** (with neutral connected)",
+    "Reduction to single-phase does not work: it is resolved **phase by phase**",
+    "The total power is the **sum of the three phases**"
+   ],
+   "narracion": [
+    "In an unbalanced load the phase impedances are no longer equal, so the currents are not equal nor are they at one hundred and twenty degrees. In star with neutral, the neutral current is no longer zero. Reduction to single-phase does not work: it is resolved phase by phase, and the total power is the sum of the three phases."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Unbalanced load in delta",
+   "formulas": [
+    {
+     "nombre": "Phase currents",
+     "expr": "I_AB = V_AB / Z_AB · I_BC = V_BC / Z_BC · I_CA = V_CA / Z_CA",
+     "nota": "Each phase directly sees the line voltage"
+    },
+    {
+     "nombre": "Line currents (Kirchhoff)",
+     "expr": "I_A = I_AB − I_CA · I_B = I_BC − I_AB · I_C = I_CA − I_BC",
+     "nota": "They no longer comply with I_L = √3 I_F"
+    },
+    {
+     "nombre": "Total power",
+     "expr": "P_T = P_AB + P_BC + P_CA",
+     "nota": "Each P = V · I · cosθ of its phase"
+    }
+   ],
+   "narracion": [
+    "In delta, each phase sees the line voltage directly, so the phase current is the voltage across the impedance of that phase. The line currents are obtained by Kirchhoff: I A is I A B minus I C A, and so on. They no longer fulfill the root-three relationship. The total power is the sum of the power of each phase."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "4-wire unbalanced star",
+   "formulas": [
+    {
+     "nombre": "Line currents",
+     "expr": "I_A = V_AN / Z_A · I_B = V_BN / Z_B · I_C = V_CN / Z_C",
+     "nota": "The neutral keeps the phase voltages fixed"
+    },
+    {
+     "nombre": "neutral current",
+     "expr": "I_N = I_A + I_B + I_C",
+     "nota": "Phasor sum; ≠ 0 if there is imbalance"
+    },
+    {
+     "nombre": "power",
+     "expr": "P_T = P_AN + P_BN + P_CN",
+     "nota": "Q_T = Q_A + Q_B + Q_C · S_T = √(P² + Q²)"
+    }
+   ],
+   "narracion": [
+    "In a four-wire star, the neutral keeps the phase voltages fixed, so each current is the phase voltage divided by its impedance. The neutral current is the phasor sum of the three currents, and is not zero if there is an imbalance. The power is the sum per phase, both active and reactive."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "3-wire unbalanced star",
+   "formulas": [
+    {
+     "nombre": "Admittances",
+     "expr": "Y = 1 / Z",
+     "nota": "More comfortable to add branches"
+    },
+    {
+     "nombre": "Neutral displacement",
+     "expr": "V_on = (V_AN·Y_A + V_BN·Y_B + V_CN·Y_C) / (Y_A + Y_B + Y_C)",
+     "nota": "Without neutral, the center of the load moves"
+    },
+    {
+     "nombre": "Current load voltages",
+     "expr": "V_Ao = V_AN − V_on  ·  I_A = V_Ao · Y_A",
+     "nota": "I_A + I_B + I_C = 0 is satisfied"
+    }
+   ],
+   "narracion": [
+    "In a three-wire star there is no neutral to fix the center of the load, so it moves. With admittances, the neutral displacement voltage is the sum of each phase voltage times its admittance, divided by the sum of admittances. The actual voltages at the load are the phase voltage minus that offset, and the current in each phase is that voltage times its admittance. It is always true that the three currents add up to zero."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example Y 4-wire: 120 V phase, sec. +",
+   "columnas": [
+    "Phase",
+    "Z",
+    "I"
+   ],
+   "filas": [
+    [
+     "A",
+     "10 Ω",
+     "12∠0° A"
+    ],
+    [
+     "B",
+     "20 Ω",
+     "6∠−120° A"
+    ],
+    [
+     "C",
+     "20 Ω",
+     "6∠120° A"
+    ],
+    [
+     "Neutral",
+     "—",
+     "I_N = 6∠0° A"
+    ]
+   ],
+   "nota": "P_T = 1440 + 720 + 720 = 2880 W",
+   "narracion": [
+    "With a four-wire load of one hundred and twenty phase volts, resistances of ten, twenty and twenty ohms, the currents are twelve, six and six amperes. The two six amperes at plus and minus one hundred and twenty degrees add up to minus six, so the neutral current is twelve minus six, equal to six amperes. The total power is one thousand four hundred and forty plus seven hundred twenty plus seven hundred twenty, two thousand eight hundred and eighty watts."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an unbalanced 4-wire star, the neutral current is:",
+   "opciones": [
+    "always zero",
+    "The greatest current",
+    "The average",
+    "The phasor sum I_A + I_B + I_C"
+   ],
+   "correcta": "d",
+   "explicacion": "I_N is the phasor sum of the line currents.",
+   "explicacion_voz": "I_N is the phasor sum of the line currents."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an unbalanced 3-wire star, V_on is called:",
+   "opciones": [
+    "Neutral displacement voltage",
+    "line voltage",
+    "Phase voltage",
+    "Reference voltage"
+   ],
+   "correcta": "a",
+   "explicacion": "It is the displacement of the neutral.",
+   "explicacion_voz": "It is the displacement of the neutral."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an unbalanced load Δ, the line current I_A is:",
+   "opciones": [
+    "√3 I_AB",
+    "I_AB − I_CA",
+    "I_AB + I_BC",
+    "I_AB"
+   ],
+   "correcta": "b",
+   "explicacion": "By Kirchhoff at node A: I_A = I_AB − I_CA.",
+   "explicacion_voz": "By Kirchhoff at node A: I_A = I_AB − I_CA."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A 3-wire Y load has Z_A = 10 Ω, Z_B = Z_C = 20 Ω (resistive), supplied with 120 V phase, positive sequence. Calculate the neutral displacement V_on and the current I_A.",
+   "narracion_enunciado": "A three-wire star load has Z A of ten ohms and Z B and Z C of twenty ohms, resistive, supplied with one hundred and twenty volts of phase, positive sequence. Calculate the displacement of the neutral and the current I A.",
+   "solucion": [
+    "Admittances: **Y_A = 0.1 S**, **Y_B = Y_C = 0.05 S**",
+    "V_BN·Y_B + V_CN·Y_C = 0.05 · (−120) = **−6**",
+    "Numerador = 12 − 6 = 6; denominador = 0.2",
+    "**V_on = 6 / 0.2 = 30 V ∠0°**",
+    "**V_Ao = 120 − 30 = 90 V** → **I_A = 90 · 0.1 = 9 A**"
+   ],
+   "narracion_solucion": [
+    "The admittances are zero point one, and zero point zero five always. The voltages B and C due to their admittances add up to zero point zero five times minus one hundred twenty, that is, minus six. The numerator is twelve minus six, six, and the denominator is zero point two. The neutral displacement is thirty volts. The current voltage on phase A is one hundred twenty minus thirty. ninety volts, and the current I A is ninety times zero point one, nine amperes."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Unbalanced: **resolve phase by phase**",
+    "**Δ**: I_A = I_AB − I_CA (Kirchhoff)",
+    "**And 4 wires**: I_N = I_A + I_B + I_C ≠ 0",
+    "**Y 3 wires**: **V_on** = ΣV·Y / ΣY",
+    "P_T, Q_T = **sum of phases**"
+   ],
+   "narracion": [
+    "To take to the exam: unbalanced loads are resolved phase by phase. In delta, the line currents exit through Kirchhoff. In a four-wire star, the neutral current is the phasor sum. In a three-wire star, the neutral displacement is calculated with admittances. And the total powers are the sum of the phases."
+   ]
+  }
+ ]
+}

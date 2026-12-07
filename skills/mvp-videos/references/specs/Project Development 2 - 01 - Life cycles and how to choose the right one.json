@@ -1,0 +1,233 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Life cycles and how to choose the right one",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 1",
+   "titulo": "Life cycles and how to choose the right one",
+   "subtitulo": "Predictive, iterative, incremental and agile",
+   "narracion": [
+    "In this video we see the four life cycles of a project, when and how much is planned in each one, the questions to diagnose which one is appropriate, and Stacey's matrix."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The four life cycles (chair example)",
+   "columnas": [
+    "cycle",
+    "How the chair is built",
+    "Goal"
+   ],
+   "filas": [
+    [
+     "**Predictivo**",
+     "Design defined from the beginning; the client sees it finished",
+     "Manage costs"
+    ],
+    [
+     "**Iterativo**",
+     "It is refined: present, receive feedback, improve",
+     "Solution fix"
+    ],
+    [
+     "**Incremental**",
+     "It is built in parts; the client sees each part",
+     "speed"
+    ],
+    [
+     "**Agile**",
+     "Small parts, feedback and continuous refinement",
+     "Customer value"
+    ]
+   ],
+   "nota": "From detailed scoping (predictive) to ambiguous scoping (agile)",
+   "narracion": [
+    "With the example of the chair. In the predictive cycle, the design is defined from the beginning and the client sees the finished chair; Your goal is to manage costs. In the iterative, the design is refined with presentation, feedback and improvement; its goal is the correctness of the solution. In the incremental, it is built in parts and the client sees each one; Your goal is speed. And in agile, small parts are completed and refined with feedback; Your goal is customer value."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "You always have to make plans",
+   "columnas": [
+    "cycle",
+    "When is it planned?"
+   ],
+   "filas": [
+    [
+     "**Predictivo**",
+     "Detailed planning in the initial phase"
+    ],
+    [
+     "**Iterativo**",
+     "In each iteration, with feedback on incomplete work"
+    ],
+    [
+     "**Incremental**",
+     "In each increment, with fast delivery information"
+    ],
+    [
+     "**Agile**",
+     "In each sprint: an increase is delivered and what was delivered is improved"
+    ]
+   ],
+   "nota": "Everyone plans: it changes HOW MUCH time is spent planning and WHEN",
+   "narracion": [
+    "All life cycles include planning; changes how much time is spent planning and when. In predictive, detailed planning occurs at the beginning. In the iterative, in each iteration. In the incremental, in each increment. And in agile, in each sprint."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Diagnosis: five dimensions",
+   "pasos": [
+    {
+     "titulo": "Requirements: specific or ambiguous?",
+     "texto": ""
+    },
+    {
+     "titulo": "Deliveries: final, partial or frequent?",
+     "texto": ""
+    },
+    {
+     "titulo": "Changes: is it feasible to incorporate them?",
+     "texto": ""
+    },
+    {
+     "titulo": "Interested parties: can you give feedback often?",
+     "texto": ""
+    },
+    {
+     "titulo": "Risks and costs: appetite and control",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To choose the cycle, five dimensions are diagnosed. Requirements: whether they are specific or ambiguous. Deliveries: whether they will be final, partial or frequent. Changes: if it is feasible to incorporate them during execution. Interested: if they can get involved and give feedback frequently. And risks and costs: risk appetite and cost control flexibility."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Stacey Matrix",
+   "columnas": [
+    "Uncertainty in requirements",
+    "Technical uncertainty",
+    "Area"
+   ],
+   "filas": [
+    [
+     "Low",
+     "Low",
+     "**Simple**: linear approaches"
+    ],
+    [
+     "Average",
+     "Average",
+     "**Complicado**"
+    ],
+    [
+     "High",
+     "High",
+     "**Complex**: adaptive approaches"
+    ],
+    [
+     "very high",
+     "very high",
+     "**Chaos**: fundamentally risky"
+    ]
+   ],
+   "nota": "Selecting a life cycle is choosing a point on the continuum, according to the context of the project.",
+   "narracion": [
+    "The Stacey matrix crosses requirements uncertainty with technical uncertainty. With low uncertainty in both, the project is simple and linear approaches work well. With medium uncertainty, it is complicated. With high uncertainty, it is complex, and adaptive approaches work well. And with very high uncertainty, the project is chaotic, fundamentally risky. Choosing a life cycle is choosing a point on the continuum, depending on the context."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Suitability of the agile approach",
+   "nodos": [
+    {
+     "titulo": "Culture",
+     "texto": "Acceptance and trust"
+    },
+    {
+     "titulo": "Equipment",
+     "texto": "Size, experience, access to the business"
+    },
+    {
+     "titulo": "Project",
+     "texto": "Changes, incremental delivery, criticality"
+    }
+   ],
+   "pie": "The context of the organization influences the context of the project",
+   "narracion": [
+    "To evaluate whether the agile approach is suitable, three things are reviewed. The culture: if there is a favorable environment, with acceptance and trust in the team. The team: whether it is the right size, the necessary experience and access to business representatives. And the project: whether there are high rates of change, whether incremental delivery is possible and how critical it is."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The main goal of the agile life cycle is:",
+   "opciones": [
+    "Manage costs",
+    "Increase customer value",
+    "Delivery speed",
+    "Solution fix"
+   ],
+   "correcta": "b",
+   "explicacion": "Predictive: costs · iterative: correction · incremental: speed · agile: value.",
+   "explicacion_voz": "Predictive: costs. Iterative: correction. Incremental: speed. Agile: courage."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The design is defined at the beginning and the client sees the finished product. It's a cycle:",
+   "opciones": [
+    "Agile",
+    "Incremental",
+    "Predictive",
+    "Iterative"
+   ],
+   "correcta": "c",
+   "explicacion": "Detailed planning at the beginning and a final delivery.",
+   "explicacion_voz": "Detailed planning at the beginning and a final delivery."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With high uncertainty in requirements and technique (complex project) the following approaches work best:",
+   "opciones": [
+    "Adaptive",
+    "Linear",
+    "Predictive",
+    "None"
+   ],
+   "correcta": "a",
+   "explicacion": "In the complex zone adaptive approaches work well.",
+   "explicacion_voz": "In the complex zone adaptive approaches work well."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Case A: An online store must replace its servers before Black Friday; The budget is already approved and the models chosen. Case B: A startup launches an app with ambiguous requirements, frequent changes, and customers who can give feedback every week. What life cycle is appropriate for each case and why?",
+   "narracion_enunciado": "Case A: An online store must replace its servers before Black Friday; The budget is already approved and the models chosen. Case B: A startup launches an app with ambiguous requirements, frequent changes, and customers who can give feedback every week. What life cycle is appropriate for each case and why.",
+   "solucion": [
+    "Case A: **predictive** · known and detailed requirements, a final delivery",
+    "Low risk appetite, high cost control and \"simple\" project",
+    "Case B: **agile** (or iterative) · ambiguous requirements and frequent changes",
+    "Interested parties give **feedback** often and small parts are delivered",
+    "The goal is **customer value**, not controlling a fixed scope"
+   ],
+   "narracion_solucion": [
+    "Case A is predictive: requirements are known and detailed, there is a final delivery, risk appetite is low, cost control is high, and the project is simple. Case B is agile, or iterative: the requirements are ambiguous, there are frequent changes, stakeholders give feedback often, and small parts are delivered. The goal is customer value, not controlling a fixed scope."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Predictive** costs · **iterative** correction · **incremental** speed · **agile** value",
+    "Everyone plans: it changes **how much** and **when**",
+    "Diagnosis: **requirements, deliveries, changes, stakeholders, risks/costs**",
+    "**Stacey**: simple → complicated → complex → chaos",
+    "Agile: review **culture, team and project**"
+   ],
+   "narracion": [
+    "To take the exam: the predictive seeks to manage costs, the iterative the correction, the incremental the speed and the agile the value for the customer. Everyone plans; It changes how much and when. The diagnosis reviews requirements, deliverables, changes, stakeholders, and risks and costs. Stacey's matrix ranges from simple to complicated to complex to chaos. And for agile, culture, team and project are reviewed."
+   ]
+  }
+ ]
+}

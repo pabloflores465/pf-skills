@@ -1,0 +1,200 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Simulation: concept, advantages and steps of a study",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 4",
+   "titulo": "==Simulation==: concept, advantages and steps",
+   "subtitulo": "Model development and experimentation · advantages and disadvantages · 12 steps of a study",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic four: simulation, with its concept, advantages and disadvantages, and the steps of a study. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is simulation?",
+   "items": [
+    "**Logical-mathematical development** of a system that **imitates the operation** of a real process **over time**",
+    "Generates an **artificial history** of the system; Observing it and **experiencing** allows **inferring** its operational characteristics",
+    "Two basic steps: **model development** and **experimentation**",
+    "The model must be **validated**"
+   ],
+   "narracion": [
+    "Simulation is the mathematical logical development of a system that imitates the operation of a real process over time. Generates an artificial history of the system; Observing and experimenting with it allows us to infer its operational characteristics. It has two basic steps: development of the model, which must be validated, and experimentation."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and disadvantages",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "Model **quickly modifiable** to test policies or scenarios",
+     "**Cheaper** to change the model than the real system",
+     "Easier to understand and visualize than purely analytical",
+     "Analyze **more complex** systems (analytics involve simplifications)",
+     "Sometimes it is **the only way**"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "Models **expensive** and slow to develop and validate",
+     "Requires **many runs** for optimal solutions",
+     "It is **difficult to accept** a simulation model",
+     "**Does not always give optimal solutions**",
+     "It can give a **false sense of security**"
+    ]
+   },
+   "narracion": [
+    "The advantages: the model is quickly modified to test policies or scenarios, it is cheaper to change the model than the real system, it is easier to understand and visualize, it analyzes more complex systems than analytical methods, and sometimes it is the only way.",
+    "The disadvantages: the models are expensive and slow to develop and validate, they require many runs, they are difficult to accept, they do not always provide optimal solutions, and they can give a false sense of security."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Steps of a simulation study (1 of 2)",
+   "columnas": [
+    "Passed",
+    "What is done"
+   ],
+   "filas": [
+    [
+     "1. Definition of the problem",
+     "Why is it studied and what **questions** to answer"
+    ],
+    [
+     "2. Project planning",
+     "Estimate **resources**: money, personnel, hardware, software"
+    ],
+    [
+     "3. System definition",
+     "What aspects of reality constitute the system"
+    ],
+    [
+     "4. Conceptual formulation",
+     "Preliminary model: **components, variables and interactions**"
+    ],
+    [
+     "5. Preliminary design of the experiment",
+     "What **inputs and outputs** and how to measure them"
+    ],
+    [
+     "6. Preparation of input data",
+     "How to assign values to input variables"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The steps of a study. One, definition of the problem: why it is studied and what questions to answer. Two, project planning: estimate resources. Three, system definition Four, conceptual formulation of the model, with components, variables and interactions. Five, preliminary design of the experiment, with inputs and outputs. And six, preparation of input data."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Steps of a simulation study (2 of 2)",
+   "columnas": [
+    "Passed",
+    "What is done"
+   ],
+   "filas": [
+    [
+     "7. Model translation",
+     "Write it in a **simulation language**"
+    ],
+    [
+     "8. Verification and validation",
+     "Does it operate as it should? Is the output **credible and representative**?"
+    ],
+    [
+     "9. Final experimental design",
+     "Experiment with several **replicas** under defined conditions"
+    ],
+    [
+     "10. Experimentation",
+     "Run the designed experiment"
+    ],
+    [
+     "11. Analysis and interpretation",
+     "Infer **conclusions** from the data"
+    ],
+    [
+     "12. Implementation and documentation",
+     "Present results, **document** the model and take action"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Seven, translation of the model into a simulation language. Eight, verification and validation: if it operates as it should and if the output is credible and representative. Nine, final experimental design, with several replications. Here, experimentation. Eleven, analysis and interpretation, to infer conclusions. And twelve, implementation and documentation: present results, document the model and take actions."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What are the two basic steps of simulation?",
+   "opciones": [
+    "Planning and analysis",
+    "Model development and experimentation",
+    "Verification and documentation",
+    "Definition and translation"
+   ],
+   "correcta": "b",
+   "explicacion": "Model development and experimentation.",
+   "explicacion_voz": "The two basic steps are model development and experimentation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a disadvantage of simulation?",
+   "opciones": [
+    "Can be modified quickly",
+    "Can give a false sense of security",
+    "It's cheaper than changing the current system",
+    "Allows complex systems to be analyzed"
+   ],
+   "correcta": "b",
+   "explicacion": "It can give the analyst a false sense of security.",
+   "explicacion_voz": "It can give the analyst a false sense of security."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The step that studies whether the model operates as it should and if its output is credible is:",
+   "opciones": [
+    "Model translation",
+    "Verification and validation",
+    "System definition",
+    "Experimentation"
+   ],
+   "correcta": "b",
+   "explicacion": "Verification and validation.",
+   "explicacion_voz": "Verification and validation: whether the model operates as it should and whether its output is credible."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A hospital wants to reduce the wait in the emergency room. (1) What is the first step and what does it include? (2) What is defined in the conceptual formulation? (3) How do you ensure that the model works? (4) Why make multiple replicas? (5) An advantage of simulation before hiring more doctors. ==Solve.==",
+   "narracion_enunciado": "Applied case. A hospital wants to reduce the wait in the emergency room. One: what is the first step and what does it include. Two: what is defined in the conceptual formulation. Three: how to ensure that the model works. Four: why make several replicas. Five: An advantage of simulating before hiring more doctors. Solve.",
+   "solucion": [
+    "(1) **Definition of the problem**: why it is studied and what questions to answer",
+    "(2) **Components, variables and interactions** of the preliminary model",
+    "(3) **Verification and validation**: operates as intended and outputs credible",
+    "(4) **random** inputs cause results to **vary**",
+    "(5) It is **cheaper and faster** to test scenarios in the model"
+   ],
+   "narracion_solucion": "Proposal. One: the definition of the problem, why it is studied and what questions to answer. Two: the components, variables and interactions of the preliminary model. Three: with verification and validation. Four: Random inputs cause results to vary. And five: it is cheaper and faster to test scenarios in the model."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Simulation:** imitate a real process over time; model + experimentation",
+    "**Advantages:** fast, cheap, for complex systems",
+    "**Disadvantages:** expensive, lots of running, false sense of security",
+    "**12 steps:** from problem to documentation",
+    "**Verification and validation** before experimenting"
+   ],
+   "narracion": [
+    "To take the exam. Simulation: imitate a real process over time, with a model and experimentation. Advantages: fast, cheap and for complex systems. Disadvantages: expensive, lots of running around, and false sense of security. Twelve steps, from problem to documentation. And verification and validation before experimenting."
+   ]
+  }
+ ]
+}

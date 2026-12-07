@@ -1,0 +1,225 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Architecture design: requirements, architectural drivers, quality scenarios and ADD",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 6",
+   "titulo": "Architecture design and ==ADD==",
+   "subtitulo": "Requirements · drivers · quality scenarios · Attribute-Driven Design",
+   "narracion": [
+    "Systems architecture review. Topic six: architectural design. We will see requirements, architectural drivers, quality scenarios and the A D D method, Attribute Driven Design. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Functional and non-functional requirements",
+   "a": {
+    "tag": "Functional",
+    "color": "verde",
+    "items": [
+     "Interaction between the **system and its environment**",
+     "What you should do (or not do) when faced with a stimulus",
+     "**Independent** of implementation"
+    ]
+   },
+   "b": {
+    "tag": "Non-functional",
+    "items": [
+     "**Restrictions** that limit the solution",
+     "**Product:** usability, performance, reliability, portability",
+     "**Organizational:** delivery, standards",
+     "**External:** interoperability, legal, security, ethical"
+    ]
+   },
+   "narracion": [
+    "Functional requirements describe the interaction between the system and its environment, what it must do when faced with a stimulus, and are independent of the implementation.",
+    "The non-functional ones are restrictions. They can be about the product, such as usability, performance and reliability; organizational, such as delivery and standards; or external, such as interoperability, legal aspects, security and ethics."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Architectural drivers",
+   "items": [
+    "Every good architecture starts from **functional, quality and business** requirements.",
+    "The **highest priority business objectives** are identified",
+    "They become **quality scenarios or use cases**",
+    "Those with the **greatest impact** on the architecture are chosen: normally **less than 10**"
+   ],
+   "pie": "You cannot design architecture without requirements: you have to **prioritize them**.",
+   "narracion": [
+    "All good architecture starts from functional, quality and business requirements. To find architectural drivers, you identify the highest-priority business objectives, convert them into quality scenarios or use cases, and choose the ones with the highest impact, typically fewer than ten."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Quality scenario: six parts",
+   "columnas": [
+    "Part",
+    "Example (smart switch)"
+   ],
+   "filas": [
+    [
+     "Stimulus",
+     "Turn the switch on or off through the app"
+    ],
+    [
+     "Stimulus source",
+     "The user, from the manufacturer's app"
+    ],
+    [
+     "Atmosphere",
+     "Switch installed anywhere in the house"
+    ],
+    [
+     "Artifact",
+     "The switch and its light bulbs"
+    ],
+    [
+     "Answer",
+     "The switch turns the light bulbs on or off"
+    ],
+    [
+     "Response Measurement",
+     "The app notifies the current status (e.g. in less than 0.5 s)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "A quality scenario is expressed as stimulus and response, with six parts: stimulus, stimulus source, environment, artifact, response, and response measure.",
+    "For example, in the smart switch: the stimulus is to turn it on or off through the app, the source is the user, the environment is the switch installed in the house, the response is that it turns the light bulbs on or off, and the measure is that the app notifies the current state."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Attribute-Driven Design (ADD)",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "Defines the architecture **based on quality attributes**",
+     "**recursive** decomposition: at each stage **tactics and patterns** are chosen",
+     "Goes **after requirements analysis**",
+     "Output: first levels of the **decomposition view** of modules"
+    ]
+   },
+   "b": {
+    "tag": "Key idea",
+    "items": [
+     "Part of **architectural drivers**",
+     "Functionality is assigned to the pattern modules",
+     "It is not a ready-to-implement architecture: detailed decisions are missing"
+    ]
+   },
+   "narracion": [
+    "ADD is an approach that defines architecture based on quality attributes. It is a recursive decomposition: at each stage, tactics and architectural patterns are chosen to satisfy quality scenarios, and then functionality is assigned to the modules. It is applied after requirements analysis, and its output is the first levels of the module decomposition view."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Steps of ADD",
+   "pasos": [
+    {
+     "titulo": "0. Quality cases",
+     "texto": "prioritized requirements and ready quality scenarios"
+    },
+    {
+     "titulo": "1. Choose the module",
+     "texto": "usually the complete system; then subsystems and submodules"
+    },
+    {
+     "titulo": "2. Refine the module",
+     "texto": "A controllers B pattern and tactics C modules and functionality D interfaces E verify cases and scenarios"
+    },
+    {
+     "titulo": "3.Repeat",
+     "texto": "for each module that requires further decomposition"
+    }
+   ],
+   "narracion": [
+    "The steps of ADD. Step zero: have quality scenarios and prioritized requirements. Step one: choose the module to decompose, usually the complete system.",
+    "Step two: refine the module. A, choose the architectural drivers. B, choose a pattern and tactics. C, instantiate modules and assign functionality with multiple views. D, defines the interfaces of the secondary modules. And E, verify and refine use cases and quality scenarios. Step three: repeat for each module that needs decomposition."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "ADD example: smart lamp",
+   "items": [
+    "Restrictions: **interoperability** with Alexa and the cloud; connect in **30 s**, turn on in **0.5 s**",
+    "**Controllers:** network connection via app, efficient communication with the cloud, several assistants, real time",
+    "**Tactics and pattern:** separate interface, communication and light bulb; **Broker** pattern that forwards orders to N bulbs",
+    "**Modules:** user interface, cloud system (requests, sending, data, monitoring) and light bulb (reception, network, remote connection)"
+   ],
+   "narracion": [
+    "In the smart lamp example, the constraints are interoperability with Alexa and the cloud, connecting in thirty seconds, and turning on in half a second.",
+    "The drivers are: connection to the network through the app, efficient communication with the cloud, support of several assistants and real time. The tactic is to separate interface, communication and bulb, and the chosen pattern is the broker, which forwards orders to many bulbs. The modules are the user interface, the cloud system and the light bulb."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many architectural drivers are typically chosen?",
+   "opciones": [
+    "All system requirements",
+    "More than 100",
+    "exactly one",
+    "Less than 10, those with the greatest impact"
+   ],
+   "correcta": "d",
+   "explicacion": "Those with the greatest impact on the architecture are chosen, usually less than 10.",
+   "explicacion_voz": "Those with the greatest impact on the architecture are chosen, usually less than ten."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which is NOT one of the parts of a quality scenario?",
+   "opciones": [
+    "Stimulus",
+    "Response Measurement",
+    "Project budget",
+    "Stimulus source"
+   ],
+   "correcta": "c",
+   "explicacion": "The parts are stimulus, source, environment, artifact, response, and response measurement.",
+   "explicacion_voz": "The parts are stimulus, source, environment, artifact, response, and response measurement. The budget is not one of them."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In ADD, what is done in step 2B of module refinement?",
+   "opciones": [
+    "Verify quality scenarios",
+    "Choose an architectural pattern that satisfies the drivers",
+    "Define the interfaces",
+    "Repeat decomposition"
+   ],
+   "correcta": "b",
+   "explicacion": "2B: Choose an architectural pattern (and tactics) that satisfy the drivers.",
+   "explicacion_voz": "In step two B, an architectural pattern, with its tactics, is chosen that satisfies the drivers."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "They design the architecture of a smart switch with dimmer that is controlled by app and voice assistant, and must respond in less than 0.5 s. (1) What is ADD step 0? (2) Name two drivers. (3) What pattern already seen is used to forward orders to many devices? (4) What is defined in the 2D step? ==Solve.==",
+   "narracion_enunciado": "Applied case. They design the architecture of a smart switch with a dimmer that is controlled by app and voice assistant, and must respond in less than half a second. One: what is step zero of A D D. Two: name two controllers. Three: what pattern already seen is used to forward orders to many devices. And four: what is defined in step two D. Solve.",
+   "solucion": [
+    "(1) Have **prioritized requirements** and **quality scenarios** (stimulus-response)",
+    "(2) Ex.: **response time < 0.5 s** and **interoperability** with multiple assistants",
+    "(3) **Broker** pattern: passes orders through a central system to N devices",
+    "(4) The **interfaces of the secondary modules** (functional, quality and business)",
+    "Then **repeat** the process in the modules that need it"
+   ],
+   "narracion_solucion": "Proposal. One: Step zero is to have prioritized requirements and quality scenarios in the form of stimulus and response. Two: two drivers can be the response time of less than half a second and interoperability with various assistants. Three: the broker pattern, which passes orders through a central system to many devices. Four: in step two D the interfaces of the secondary modules are defined. The process is then repeated in the modules that need it."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Requirements:** functional, quality and business",
+    "**Drivers:** priority objectives converted into scenarios; less than 10",
+    "**Quality scenario:** stimulus, source, environment, artifact, response, measurement",
+    "**ADD:** recursive decomposition guided by quality attributes",
+    "**Steps:** 0 quality cases, 1 choose module, 2 refine (A–E), 3 repeat"
+   ],
+   "narracion": [
+    "To take the exam. Requirements: functional, quality and business. Drivers: priority objectives converted into scenarios, less than ten. Quality scenario: stimulus, source, environment, artifact, response and measurement. A D D: recursive decomposition guided by quality attributes. And the steps: zero, quality cases; one, choose module; two, refine from A to E; three, repeat."
+   ]
+  }
+ ]
+}

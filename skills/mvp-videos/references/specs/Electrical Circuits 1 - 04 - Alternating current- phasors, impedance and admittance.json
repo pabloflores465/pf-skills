@@ -1,0 +1,191 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Alternating current: phasors, impedance and admittance",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 4",
+   "titulo": "Alternating current: phasors, impedance and admittance",
+   "subtitulo": "From the sinusoidal signal to the phasor and the complex Ohm's law",
+   "narracion": [
+    "In this video we look at sinusoidal excitation, phasor transformation, phasor relationships of R, L and C, and the concepts of complex impedance and admittance."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Sine and phasor signal",
+   "formulas": [
+    {
+     "nombre": "Sign in time",
+     "expr": "v(t) = V_m · cos(ω·t + φ)",
+     "nota": "ω = 2π·f in rad/s · φ = phase"
+    },
+    {
+     "nombre": "Phasor (maximum value)",
+     "expr": "V = V_m ∠ φ",
+     "nota": "a complex number that summarizes amplitude and phase"
+    },
+    {
+     "nombre": "Example",
+     "expr": "v(t) = 10·cos(1000·t + 30°) → V = 10 ∠ 30° V",
+     "nota": "ω = 1000 rad/s → f = 159 Hz"
+    }
+   ],
+   "narracion": [
+    "A sinusoidal signal is V maximum times cosine of omega t plus phase, with omega equal to two pi f. Its phasor is a complex number that summarizes amplitude and phase: V maximum with angle fi. For example, ten cosine of one thousand t plus thirty degrees corresponds to the ten phasor with an angle of thirty degrees, with omega of one thousand radians per second, that is, one hundred and fifty-nine hertz."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Phasor relations of R, L and C",
+   "columnas": [
+    "elements",
+    "Phasor relationship",
+    "Phase between V and I"
+   ],
+   "filas": [
+    [
+     "**Resistor R**",
+     "V = R · I",
+     "V and I **in phase**"
+    ],
+    [
+     "**Inductor L**",
+     "V = jωL · I",
+     "V **leads** I 90°"
+    ],
+    [
+     "**Condensador C**",
+     "V = I / (jωC)",
+     "V **lags** I 90°"
+    ]
+   ],
+   "nota": "Mnemonic rule: «ELI the ICE man» → in L the voltage (E) leads the current (I); At C the current leads the voltage",
+   "narracion": [
+    "Phasor relationships. In the resistor, V equal to R times I, in phase. In the inductor, V equals j omega L times I: the voltage leads the current by ninety degrees. In the capacitor, V equal to I between j omega C: the voltage lags the current ninety degrees. Mnemonic rule: ELI the ICE man. At L, voltage leads current; at C, the current leads the voltage."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Impedance and admittance",
+   "columnas": [
+    "concept",
+    "Definition",
+    "Components"
+   ],
+   "filas": [
+    [
+     "**Impedancia Z**",
+     "Z = V/I (ohms)",
+     "Z = R + jX · X = reactance"
+    ],
+    [
+     "**Reactancias**",
+     "X_L = ω·L · X_C = 1 / (ω·C)",
+     "X = X_L − X_C"
+    ],
+    [
+     "**Admitancia Y**",
+     "Y = 1 / Z (siemens)",
+     "Y = G + jB · G = conductance · B = susceptance"
+    ]
+   ],
+   "nota": "Ohm's phasor law: V = Z · I · Z in series add up · And in parallel they add",
+   "narracion": [
+    "Impedance and admittance. The impedance Z is V divided by I, in ohms; is R plus j X, where X is the reactance. The reactances are X L equal to omega L, and X C equal to one over omega C; the net reactance is X L minus X C. The admittance Y is one over Z, in Siemens; is G plus j B, with conductance and susceptance. Ohm's phasor law is V equals Z times I. The series impedances add, and the parallel admittances add."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Example: serial RLC at 1000 rad/s",
+   "formulas": [
+    {
+     "nombre": "Reactances",
+     "expr": "X_L = 1000 × 0.06 = 60 Ω · X_C = 1 / (1000 × 25×10⁻⁶) = 40 Ω",
+     "nota": "R = 30 Ω · net = 60 − 40 = +20 Ω (inductive)"
+    },
+    {
+     "nombre": "Impedance",
+     "expr": "Z = 30 + j20 = 36.06 ∠ 33.69° Ω",
+     "nota": "the current lags 33.69°"
+    },
+    {
+     "nombre": "Current with V = 120 ∠ 0° V",
+     "expr": "I = 120 / Z = 3.33 ∠ −33.69° A",
+     "nota": "Y = 1/Z = 0.0231 − j0.0154 S"
+    }
+   ],
+   "narracion": [
+    "With omega of one thousand radians per second, R of thirty ohms, L of sixty millihenries and C of twenty-five microfarads. The inductive reactance is sixty ohms and the capacitive reactance is forty, so the net reactance is twenty ohms, inductive. The impedance is thirty plus j twenty, that is, thirty-six point zero six with an angle of thirty-three point sixty-nine degrees. With a source of one hundred and twenty volts, the current is three point thirty-three amperes with an angle of minus thirty-three point sixty-nine degrees. And the admittance is zero point zero two three one minus j zero point zero one five four siemens."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an ideal inductor, the voltage with respect to current:",
+   "opciones": [
+    "It is in phase",
+    "90° lags",
+    "Slows down 180°",
+    "Moves forward 90°"
+   ],
+   "correcta": "d",
+   "explicacion": "V = jωL·I: the voltage advances 90°.",
+   "explicacion_voz": "V = jωL·I: the voltage advances 90°."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The impedance of a capacitor is:",
+   "opciones": [
+    "jωC",
+    "1 / (jωC)",
+    "R + jωL",
+    "ωC"
+   ],
+   "correcta": "b",
+   "explicacion": "Z_C = 1 / (jωC) = −j / (ωC).",
+   "explicacion_voz": "Z_C = 1 / (jωC) = −j / (ωC)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The admittance Y is defined as:",
+   "opciones": [
+    "V · I",
+    "R + jX",
+    "1 / Z",
+    "Z²"
+   ],
+   "correcta": "c",
+   "explicacion": "It is measured in Siemens (S).",
+   "explicacion_voz": "It is measured in Siemens (S)."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Series circuit at ω = 1000 rad/s with R = 30 Ω, L = 60 mH and C = 25 µF, supplied by V = 120 ∠ 0° V. (a) Calculate X_L and X_C. (b) Find the impedance in rectangular and polar form. (c) Calculate the current. (d) Is the circuit inductive or capacitive and what phase is the current in?",
+   "narracion_enunciado": "Series to omega circuit of one thousand radians per second with R of thirty ohms, L of sixty millihenries and C of twenty-five microfarads, powered by one hundred and twenty volts with zero angle. Calculate X L and X C. Find the impedance in rectangular and polar form. Calculate the current. And tell if the circuit is inductive or capacitive and what phase the current has.",
+   "solucion": [
+    "X_L = ω·L = 1000 × 0.06 = **60 Ω** · X_C = 1/(ω·C) = **40 Ω**",
+    "Z = 30 + j(60 − 40) = **30 + j20 Ω** = **36.06 ∠ 33.69° Ω**",
+    "I = V / Z = 120 / 36.06 ∠ −33.69° = **3.33 ∠ −33.69° A**",
+    "**Positive** net reactance → **inductive** circuit: the current **lags** 33.69° with respect to the voltage",
+    "Voltages: V_R = **99.8 V**, V_L = **199.7 V**, V_C = **133.1 V** (V_L and V_C can exceed the source)"
+   ],
+   "narracion_solucion": [
+    "The inductive reactance is one thousand times zero point zero six: sixty ohms, and the capacitive reactance is one thousand times twenty-five microfarads: forty ohms. The impedance is thirty plus j of sixty minus forty: thirty plus j twenty, which in polar is thirty-six point zero six point thirty-three point sixty-nine degrees. The current is one hundred twenty between thirty-six point zero six: three point thirty-three amperes with an angle of minus thirty-three point sixty-nine. The net reactance is positive, so the circuit is inductive and the current lags the voltage. The voltages are ninety-nine point eight at R, one hundred ninety-nine point seven at L, and one hundred thirty-three point one at C; in L and C can exceed the source."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Phasor**: amplitude and phase of a sinusoidal signal",
+    "**R** in phase · **L** V advances 90° · **C** V retards 90°",
+    "**Z = R + jX** · **X = X_L − X_C**",
+    "**Y = 1/Z = G + jB**",
+    "**V = Z · I** (Ohm's phasor law)"
+   ],
+   "narracion": [
+    "Takeaway for the exam: The phasor summarizes the amplitude and phase of a sinusoidal signal. At R, voltage and current are in phase; at L, the voltage advances ninety degrees; in C, it goes back ninety degrees. The impedance is R plus j X, with"
+   ]
+  }
+ ]
+}

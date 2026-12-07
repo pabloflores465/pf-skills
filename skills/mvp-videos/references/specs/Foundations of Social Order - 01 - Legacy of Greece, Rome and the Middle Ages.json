@@ -1,0 +1,223 @@
+{
+ "curso": "Foundations of Social Order",
+ "tema": "Legacy of Greece, Rome and the Middle Ages",
+ "aviso": "Based on the syllabus and course readings (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Foundations of Social Order · Topic 1",
+   "titulo": "Legacy of Greece, Rome and the Middle Ages",
+   "subtitulo": "The foundations of Western society and its order",
+   "narracion": [
+    "In this video we see the legacy of Greece, Rome and the Middle Ages to the organization of Western society, with the milestones that should be located on the timeline."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Greece: scientific and political attitude",
+   "a": {
+    "tag": "Contributions from Greece",
+    "color": "verde",
+    "items": [
+     "**Scientific attitude** towards nature, beyond mere observation",
+     "**politics** as a scientific study",
+     "La **democracia**",
+     "Study of the **well-ordered society**"
+    ]
+   },
+   "b": {
+    "tag": "Stages",
+    "color": "rojo",
+    "items": [
+     "**Archaic**: city-states and alphabet",
+     "**Classic**: golden age of Athenian democracy",
+     "**Hellenistic**: Macedonia and Alexandria",
+     "Thinkers: Socrates, Plato and Aristotle"
+    ]
+   },
+   "narracion": [
+    "Greece contributed the scientific attitude towards nature, which goes beyond simple observation; politics as a scientific study; democracy; and the study of well-ordered society.",
+    "Its stages: the archaic, with the city-states and the alphabet; the classical, golden era of Athenian democracy; and the Hellenistic, with Macedonia and Alexandria. His thinkers: Socrates, Plato and Aristotle."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Legacy of Rome",
+   "columnas": [
+    "scope",
+    "Input"
+   ],
+   "filas": [
+    [
+     "**Legal**",
+     "Durable legislation and penal system; basic rights"
+    ],
+    [
+     "**Political**",
+     "Counterweights between powers; social stability"
+    ],
+    [
+     "**Administrativo**",
+     "Center-periphery balance; effective government; safe roads"
+    ],
+    [
+     "**Economic**",
+     "The Mediterranean as the first global economic area"
+    ],
+    [
+     "**Cultural**",
+     "Latin, Christianity and basic standards of education"
+    ],
+    [
+     "**Technological**",
+     "Public works and communication routes"
+    ]
+   ],
+   "nota": "Rome: laws, logistics and great administrators · year zero: 753 BC. c.",
+   "narracion": [
+    "The legacy of Rome. Legal: durable legislation and penal system, and basic rights. Political: counterweights between powers and social stability. Administrative: balance between center and periphery, effective government and safe roads. Economic: the Mediterranean as the first global economic area. Cultural: Latin, Christianity and basic standards of education. And technological: public works and communication routes. In short, laws, logistics and great administrators."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Milestones to locate in time",
+   "columnas": [
+    "Year",
+    "Milestone"
+   ],
+   "filas": [
+    [
+     "**426**",
+     "\"The City of God\", by Saint Augustine"
+    ],
+    [
+     "**476**",
+     "The Western Roman Empire falls"
+    ],
+    [
+     "**622**",
+     "The Hegira: year zero of Islam"
+    ],
+    [
+     "**800**",
+     "Charlemagne crowned emperor"
+    ],
+    [
+     "**1088**",
+     "University of Bologna"
+    ],
+    [
+     "**1215**",
+     "Magna Carta of England"
+    ],
+    [
+     "**1450**",
+     "Gutenberg prints the Bible"
+    ],
+    [
+     "**1492**",
+     "Granada and arrival in America"
+    ]
+   ],
+   "nota": "Middle Ages: 5th to 15th centuries",
+   "narracion": [
+    "The milestones to locate in time. In four hundred and twenty-six, The City of God, by Saint Augustine. In 476, the Western Roman Empire falls. In six hundred and twenty-two, the Hegira, year zero of Islam. In eight hundred, Charlemagne is crowned emperor. In 1888, the University of Bologna. In 1215, the Magna Carta of England. In 1450, Gutenberg printed the Bible. And in 1492, the taking of Granada and the arrival in America."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Legacy of the Middle Ages and nominalism",
+   "a": {
+    "tag": "Legacy (5th–15th centuries)",
+    "color": "verde",
+    "items": [
+     "**Feudalism** and revitalized Roman law",
+     "Stability of **monarchies**",
+     "**Banks**, accounting systems and international trade",
+     "**Universities** and **scholastics** (Thomas Aquinas)"
+    ]
+   },
+   "b": {
+    "tag": "Ockham and relativism",
+    "color": "rojo",
+    "items": [
+     "William of **Ockham**: nominalist",
+     "He maintains that **there are no universal concepts**",
+     "Open the door to **relativism**",
+     "Contrasts with scholasticism's search for **truth**"
+    ]
+   },
+   "narracion": [
+    "The legacy of the Middle Ages: feudalism and revitalized Roman law, the stability of monarchies, banks, accounting and international trade, and universities with scholasticism, whose great exponent is Thomas Aquinas.",
+    "William of Ockham, a nominalist, maintains that there are no universal concepts. With this begins a relativism, which contrasts with the search for truth of scholasticism."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What contribution is attributed to Greece?",
+   "opciones": [
+    "The everlasting criminal law",
+    "Latin as a common language",
+    "Democracy and scientific thought",
+    "The Roman roads"
+   ],
+   "correcta": "c",
+   "explicacion": "Greece: democracy and scientific attitude; Rome: laws and logistics.",
+   "explicacion_voz": "Greece: democracy and scientific attitude. Rome: laws and logistics."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The Mediterranean as the first global economic area is a legacy:",
+   "opciones": [
+    "Politics",
+    "Cultural",
+    "Technological",
+    "Rome Economic"
+   ],
+   "correcta": "d",
+   "explicacion": "The sea became a space for the exchange of products and ideas.",
+   "explicacion_voz": "The sea became a space for the exchange of products and ideas."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "William of Ockham is associated with:",
+   "opciones": [
+    "Nominalism and the beginning of relativism",
+    "feudalism",
+    "The Justinian Code",
+    "The Magna Carta"
+   ],
+   "correcta": "a",
+   "explicacion": "I have denied universal concepts.",
+   "explicacion_voz": "I have denied universal concepts."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team studies the origin of current institutions. (a) What legacy of Rome explains the separation and balance of powers? (b) What medieval institution preserves tradition and develops science? (c) What document from 1215 limits the king's power? (d) What current of the 14th century initiated relativism?",
+   "narracion_enunciado": "A team studies the origin of current institutions. What legacy of Rome explains the separation and balance of powers. What medieval institution preserves tradition and develops science. What document from twelve hundred and fifteen limits the power of the king. And what a current of the fourteenth century relativism began.",
+   "solucion": [
+    "Balance of powers: **political** legacy of Rome (**counterweights**)",
+    "Tradition and science: the **medieval university** (Bologna, 1088) with **scholasticism**",
+    "1215: the **Magna Carta** of England",
+    "14th century: **Ockham's **nominalism**",
+    "Conclusion: The West inherits **democracy** (Greece), **law** (Rome) and **university** (Middle Ages)"
+   ],
+   "narracion_solucion": [
+    "The balance of power comes from Rome's political legacy: counterweights. Tradition and science, from the medieval university, like Bologna, with scholasticism. The document of one thousand two hundred and fifteen is the Magna Carta of England. And the current of the fourteenth century is Ockham's nominalism. In conclusion, the West inherits democracy from Greece, law from Rome and the university from the Middle Ages."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Greece**: scientific attitude, politics and **democracy**",
+    "**Rome**: law, checks and balances, administration, Mediterranean, Latin, public works",
+    "Hitos: **476 · 622 · 800 · 1088 · 1215 · 1450 · 1492**",
+    "**Middle Ages**: feudalism, banks, universities, scholasticism",
+    "**Ockham**: nominalism → beginning of relativism"
+   ],
+   "narracion": [
+    "To take to the exam: from Greece, the scientific attitude, politics and democracy. From Rome, law, counterweights, administration, the Mediterranean, Latin and public works. The milestones: four hundred seventy-six, six hundred twenty-two, eight hundred, one thousand eighty-eight, one thousand two hundred fifteen, one thousand four hundred fifty and one thousand four hundred ninety-two. From the Middle Ages, feudalism, banks, universities and scholasticism. And Ockham, with nominalism, begins relativism."
+   ]
+  }
+ ]
+}

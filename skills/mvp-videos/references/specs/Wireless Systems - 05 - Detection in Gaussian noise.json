@@ -1,0 +1,179 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Detection in Gaussian noise",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 5",
+   "titulo": "==Detection== in Gaussian noise",
+   "subtitulo": "AWGN · MAP and ML · adapted filter · error probability",
+   "narracion": [
+    "Review of wireless systems. Topic five: detection in Gaussian noise. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "AWGN Channel",
+   "items": [
+    "**AWGN:** **white, Gaussian and additive noise**",
+    "Model: **Y = X + N**, with zero-mean Gaussian **N**",
+    "**Power spectral density: N0/2** (bilateral)",
+    "White = **all frequencies** with the same noise power"
+   ],
+   "narracion": [
+    "Channel A W G N has white, Gaussian and additive noise. The model is Y equal to X plus N, with Gaussian N of mean zero. Its power spectral density is N zero over two, bilateral. And white means that all frequencies have the same noise power."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Optimal decision rule",
+   "a": {
+    "tag": "MAP (maximum a posteriori)",
+    "color": "verde",
+    "items": [
+     "Choose the **most likely symbol given what you received**",
+     "Use the **a priori probabilities** of the symbols",
+     "It is the rule that **minimizes the probability of error**"
+    ]
+   },
+   "b": {
+    "tag": "ML (maximum likelihood)",
+    "items": [
+     "Same as MAP when symbols are **equiprobable**",
+     "In Gaussian noise it is equivalent to **minimum distance**",
+     "It is decided by the **closest constellation point**"
+    ]
+   },
+   "narracion": [
+    "The M A P rule, maximum a posteriori, chooses the most probable symbol given what is received. Use a priori probabilities and minimize the probability of error.",
+    "The rule M L, maximum likelihood, coincides with M A P when the symbols are equiprobable. In Gaussian noise it is equivalent to minimum distance: it is decided by the closest point of the constellation."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "BPSK detection (±A) with threshold decision",
+   "pasos": [
+    {
+     "titulo": "1. +A or −A is transmitted",
+     "texto": "With equal probability"
+    },
+    {
+     "titulo": "2. The channel adds noise N",
+     "texto": "Y = ±A + N"
+    },
+    {
+     "titulo": "3. Decision threshold at 0",
+     "texto": "Midpoint between symbols"
+    },
+    {
+     "titulo": "4. If Y > 0 decide +A; if Y < 0 decide −A",
+     "texto": "There is an error if the noise crosses the threshold"
+    }
+   ],
+   "narracion": [
+    "Detection of B P S K with plus minus A. One: plus A or minus A is transmitted with equal probability. Two: the channel adds noise, Y equals plus minus A plus N. Three: the decision threshold is at zero, the midpoint between the symbols. And four: if Y is greater than zero, more A is decided; if it is less, minus A. There is an error if the noise crosses the threshold."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Matched filter",
+   "items": [
+    "Also called **receiver interface filter**",
+    "Its impulse response is the **pulse reversed in time: h(t) = g(T − t)**",
+    "**Maximizes SNR** at **sampling instant**",
+    "Maximum SNR at output: **2E / N0** (E = pulse energy)"
+   ],
+   "narracion": [
+    "The matched filter, also called interface filter, has as its impulse response the pulse reversed in time: h of t equals g of T minus t. Maximizes the S N R at the sampling instant. And the maximum S N R at the output is two E over N zero, where E is the energy of the pulse."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Probability of error",
+   "formulas": [
+    {
+     "nombre": "Q function",
+     "expr": "Q(x) = P(N(0,1) > x)",
+     "nota": "Q(1) ≈ 0,159 · Q(2) ≈ 0,0228 · Q(3) ≈ 0,00135"
+    },
+    {
+     "nombre": "BPSK/binary PAM",
+     "expr": "Pb = Q( √(2 Eb / N0) )",
+     "nota": "Eb = energy per bit · N0/2 = noise density"
+    },
+    {
+     "nombre": "Key idea",
+     "expr": "higher Eb/N0 → fewer errors",
+     "nota": "Coherent bandpass detection gives the same result"
+    }
+   ],
+   "narracion": [
+    "The Q function is the probability that a standard Gaussian exceeds x: Q of one, near zero point one hundred fifty-nine; Q of two, zero point zero two hundred twenty-eight; Q of three, zero point zero zero one hundred thirty-five. For B P S K, Pb is Q root of two Eb between N zero. The key idea: more Eb between zero N, fewer errors. Coherent bandpass detection gives the same result."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With equiprobable symbols in Gaussian noise, the ML rule is equivalent to:",
+   "opciones": [
+    "Choose the furthest symbol",
+    "Decide at random",
+    "Decide by minimum distance",
+    "Ignore threshold"
+   ],
+   "correcta": "c",
+   "explicacion": "The nearest constellation point is chosen.",
+   "explicacion_voz": "The nearest constellation point is chosen."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The matched filter maximizes:",
+   "opciones": [
+    "The SNR at the sampling time",
+    "Bandwidth",
+    "noise power",
+    "The number of symbols"
+   ],
+   "correcta": "a",
+   "explicacion": "Maximizes SNR by sampling the filter output.",
+   "explicacion_voz": "Maximizes S N R by sampling the filter output."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The error probability of BPSK in AWGN is:",
+   "opciones": [
+    "Q(√(Eb/N0))",
+    "Q(2Eb/N0)",
+    "Q(√(2Eb/N0))",
+    "1 − Q(Eb/N0)"
+   ],
+   "correcta": "c",
+   "explicacion": "Pb = Q(√(2Eb/N0)).",
+   "explicacion_voz": "Pb is Q of the root of two Eb between N zero."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A BPSK link in the AWGN channel has Eb/N0 = 2 (≈ 3 dB). (1) Calculate the argument of Q. (2) Approximate Pb. (3) If Eb/N0 rises to 4.5, what is the new Pb? (4) What threshold does the detector use with equiprobable ±A? ==Solve.==",
+   "narracion_enunciado": "Applied case. A link B P S K in channel A W G N has Eb between N zero equal to two, about three decibels. One: calculate the argument of Q. Two: approximate Pb. Three: if Eb between N zero rises to four point five, what is the new Pb. Four: what threshold the detector uses with plus minus equiprobable A's. Solve.",
+   "solucion": [
+    "(1) **√(2 × 2) = √4 = 2**",
+    "(2) **Pb = Q(2) ≈ 0,0228** (≈ 2,3 %)",
+    "(3) **√(2 × 4,5) = √9 = 3** → **Pb = Q(3) ≈ 0,00135**",
+    "(4) **Threshold at 0** (midpoint between −A and +A)"
+   ],
+   "narracion_solucion": "Proposal. One: root two times two, root four, two. Two: Pb is Q of two, close to zero point zero two hundred twenty-eight, one two point three percent. Three: root of two times four point five, root of nine, three; Pb is Q of three, close to zero point zero zero one hundred thirty-five. And four: threshold at zero, the midpoint between minus A and plus A."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**AWGN:** Y = X + N; density **N0/2**",
+    "**MAP** (minimum error) = **ML** if equiprobable = **minimum distance**",
+    "**Adapted filter:** h(t) = g(T − t); Max SNR = **2E/N0**",
+    "**BPSK:** Pb = Q(√(2Eb/N0)); more Eb/N0, fewer errors"
+   ],
+   "narracion": [
+    "To take the exam. In A W G N, Y is X plus N, with zero density N between two. M A P minimizes the error, and is equal to M L if the symbols are equiprobable, which is equivalent to minimum distance. The adapted filter is g of T minus t, with S N R maximum two E between N zero. And in B P S K, Pb is Q of the root of two Eb between N zero: the more Eb between N zero, the fewer errors."
+   ]
+  }
+ ]
+}

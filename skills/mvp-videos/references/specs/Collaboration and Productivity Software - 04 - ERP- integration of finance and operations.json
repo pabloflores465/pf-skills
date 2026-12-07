@@ -1,0 +1,203 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "ERP: integration of finance and operations",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 4",
+   "titulo": "ERP: integration of finance and operations",
+   "subtitulo": "Modules, benefits, risks and implementation phases",
+   "narracion": [
+    "In this video we see what an E R P is, how it integrates areas such as inventory, purchasing and accounting on a single database, its benefits, its risks and the implementation phases."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Separate systems vs ERP",
+   "a": {
+    "tag": "Separate systems",
+    "color": "rojo",
+    "items": [
+     "**Duplicate** data in each area",
+     "Errors in **stock control**",
+     "**Delays** in payments to suppliers",
+     "Reports that do not match"
+    ]
+   },
+   "b": {
+    "tag": "ERP",
+    "color": "verde",
+    "items": [
+     "**A single database**",
+     "Inventory updated in **real time**",
+     "Purchasing and accounting **connected**",
+     "Reportes **consolidados**"
+    ]
+   },
+   "narracion": [
+    "With separate systems, data is duplicated in each area, there are errors in stock control, delays in payments to suppliers, and reports that do not match.",
+    "An E R P uses a single database: inventory is updated in real time, purchasing and accounting are connected, and reports are consolidated."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Modules of an ERP",
+   "columnas": [
+    "Module",
+    "function"
+   ],
+   "filas": [
+    [
+     "**Inventario**",
+     "Stocks and warehouses"
+    ],
+    [
+     "**Compras**",
+     "Orders and suppliers"
+    ],
+    [
+     "**Accounting / finance**",
+     "Accounts payable and receivable"
+    ],
+    [
+     "**Ventas**",
+     "Orders and billing"
+    ],
+    [
+     "**Production**",
+     "Manufacturing planning"
+    ]
+   ],
+   "nota": "Examples: SAP, Oracle, Microsoft Dynamics, Odoo",
+   "narracion": [
+    "Typical modules: inventory, for stocks; purchases, for orders and suppliers; accounting and finance, for accounts payable and receivable; sales, for orders and billing; and production, to plan manufacturing. Examples of E R P: SAP, Oracle, Microsoft Dynamics and Odoo."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Benefits and risks",
+   "a": {
+    "tag": "Measurable benefits",
+    "color": "verde",
+    "items": [
+     "**Fewer capture errors**",
+     "**On-time payments** to suppliers",
+     "**Reliable stock** in real time",
+     "**Time savings** in reports"
+    ]
+   },
+   "b": {
+    "tag": "Risks and challenges",
+    "color": "rojo",
+    "items": [
+     "**High cost** of licensing and implementation",
+     "**Resistance to change** of users",
+     "**Data migration** with errors",
+     "Excessive customization and **dependence** on the supplier"
+    ]
+   },
+   "narracion": [
+    "The measurable benefits: fewer capture errors, on-time payments to suppliers, reliable stock in real time, and time savings in reporting.",
+    "Risks and challenges: high cost of licensing and implementation, user resistance to change, data migration with errors, and excessive customization that creates vendor lock-in."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Implementation phases",
+   "nodos": [
+    {
+     "titulo": "Analysis",
+     "texto": "Processes and requirements"
+    },
+    {
+     "titulo": "Set up",
+     "texto": "Modules and rules"
+    },
+    {
+     "titulo": "Migrate",
+     "texto": "Historical data"
+    },
+    {
+     "titulo": "Prove",
+     "texto": "Tests and adjustments"
+    },
+    {
+     "titulo": "exit",
+     "texto": "Train and start"
+    }
+   ],
+   "pie": "Training and change management determine adoption",
+   "narracion": [
+    "The implementation phases: analysis of processes and requirements, configuration of modules and rules, migration of historical data, testing and adjustments, and finally training and going live. Training and change management determine adoption."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The central characteristic of an ERP is:",
+   "opciones": [
+    "A single database for multiple modules",
+    "Send mass emails",
+    "Manage sales only",
+    "Replace staff"
+   ],
+   "correcta": "a",
+   "explicacion": "Integrate areas on the same database.",
+   "explicacion_voz": "Integrate areas on the same database."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A typical risk when implementing an ERP is:",
+   "opciones": [
+    "Reports too fast",
+    "Fewer capture errors",
+    "User resistance to change",
+    "Stock in real time"
+   ],
+   "correcta": "c",
+   "explicacion": "The other three are benefits, not risks.",
+   "explicacion_voz": "The other three are benefits, not risks."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these is an ERP?",
+   "opciones": [
+    "Zoom",
+    "I look",
+    "Trello",
+    "SAP"
+   ],
+   "correcta": "d",
+   "explicacion": "SAP, Oracle, Dynamics and Odoo are ERP.",
+   "explicacion_voz": "SAP, Oracle, Dynamics and Odoo are E R P."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A manufacturing SME has inventory, purchasing and accounting in separate systems, with stock errors and late payments to suppliers. (a) Explain how an ERP would integrate these areas and what benefits it would bring. (b) Name two risks. (c) How would you mitigate one?",
+   "narracion_enunciado": "A manufacturing SME has inventory, purchasing and accounting in separate systems, with stock errors and late payments to suppliers. Explain how an E R P would integrate these areas and what benefits it would bring, mention two risks, and say how you would mitigate one.",
+   "solucion": [
+    "A **single database**: a purchase updates **inventory** and generates **account payable**",
+    "Benefits: **real-time stock**, **fewer errors**, **on-time payments**, consolidated reports",
+    "Risk 1: **resistance to change** · risk 2: **data migration** (or high cost)",
+    "Mitigation: **training** and change management, with a prior **pilot**",
+    "Measure: % of stock errors and days of late payments"
+   ],
+   "narracion_solucion": [
+    "With a single database, a purchase updates the inventory and generates the account payable. The benefits: real-time stock, fewer errors, on-time payments and consolidated reports. Two risks: resistance to change and data migration, or high cost. It is mitigated with training, change management and a prior pilot. And it is measured with the percentage of stock errors and the days of delay in payments."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "ERP = **single database** that integrates modules",
+    "Modules: **inventory, purchasing, accounting, sales, production**",
+    "Benefits: **real stock, fewer errors, on-time payments**",
+    "Risks: **cost, resistance to change, migration**",
+    "Phases: **analysis → configure → migrate → test → exit**"
+   ],
+   "narracion": [
+    "To take to the exam: the E R P integrates modules on a single database. The modules are inventory, purchasing, accounting, sales and production. The benefits are real stock, fewer errors and on-time payments. The risks are cost, resistance to change and data migration. And the phases go from analysis to configuration, migration, testing and going live."
+   ]
+  }
+ ]
+}

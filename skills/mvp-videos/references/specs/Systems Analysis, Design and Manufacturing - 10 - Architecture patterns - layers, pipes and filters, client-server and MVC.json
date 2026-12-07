@@ -1,0 +1,229 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Architecture patterns - layers, pipes and filters, client-server and MVC",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 10",
+   "titulo": "==Architecture== patterns",
+   "subtitulo": "Layers · pipes and filters · client-server · MVC · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: architectural patterns. We will look at layers, pipes and filters, client-server and M V C, as well as master-slave and service-oriented. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Architecture pattern versus design pattern",
+   "items": [
+    "An **architecture pattern** organizes the **global structure** of the system",
+    "It defines **components** and how they **communicate**",
+    "A GoF design pattern solves a **local** problem of classes and objects",
+    "Choosing it well makes **maintenance, scalability and testing** easier"
+   ],
+   "pie": "The patterns in the syllabus: layers, pipes and filters, client-server, MVC, master-slave and service-oriented.",
+   "narracion": [
+    "An architectural pattern organizes the global structure of the system. It defines its components and how they communicate. In contrast, a design pattern, such as those from the Gang of Four, solves a local problem between classes and objects.",
+    "Choosing the architecture well makes maintenance, scalability and testing easier."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Layered architecture",
+   "nodos": [
+    {
+     "titulo": "Presentation",
+     "texto": "interface with the user"
+    },
+    {
+     "titulo": "Business",
+     "texto": "domain rules and logic"
+    },
+    {
+     "titulo": "Data",
+     "texto": "access and storage"
+    }
+   ],
+   "pie": "Each layer is a **level of abstraction**: it is understood **without the others**, it minimizes dependencies and standardizes services. Drawback: separating the layers poorly.",
+   "narracion": [
+    "In layered architecture, each layer is a level of abstraction. A layer only uses the services of the layer below. The classic example: presentation, business and data.",
+    "Its advantages: each layer is understood without the others, dependencies are minimized and services are standardized. The risk is separating the layers poorly, mixing responsibilities."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Pipes and filters",
+   "nodos": [
+    {
+     "titulo": "Input data",
+     "texto": "source"
+    },
+    {
+     "titulo": "Filter 1",
+     "texto": "transforms"
+    },
+    {
+     "titulo": "Filter 2",
+     "texto": "transforms"
+    },
+    {
+     "titulo": "Output",
+     "texto": "final result"
+    }
+   ],
+   "pie": "**Filters** = components that transform; **pipes** = connections through which data travels. E.g.: compilers, **E T L** pipelines, Unix commands with `|`.",
+   "narracion": [
+    "In pipes and filters, data flows and is transformed successively. The filters are the components that transform the data, and the pipes are the connections through which it travels.",
+    "It is easy to detect errors and perform maintenance, because each filter does only one thing. Examples: compilers, E T L pipelines and Unix commands chained with the vertical bar."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Client-server",
+   "nodos": [
+    {
+     "titulo": "client",
+     "texto": "requests to service"
+    },
+    {
+     "titulo": "protocol",
+     "texto": "defined communication rules"
+    },
+    {
+     "titulo": "server",
+     "texto": "provides the service"
+    }
+   ],
+   "pie": "It is the basis of **the Internet**. It evolves into **N-layer** architectures.",
+   "narracion": [
+    "In client-server there is a defined communication protocol. The server provides the services and the client requests them. It is the basis of the Internet, and evolves toward N-layer architectures."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "MVC: Model, View, Controller",
+   "columnas": [
+    "components",
+    "Responsibility"
+   ],
+   "filas": [
+    [
+     "model",
+     "Data and domain rules"
+    ],
+    [
+     "View",
+     "What interacts with the user"
+    ],
+    [
+     "Controller",
+     "Receives the input, decides and joins model and view: the brain"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "It separates **interface**, **data** and **control logic** so that one can change without affecting the others.",
+   "narracion": [
+    "M V C divides the application into three. The model contains the data and the domain rules. The view is what interacts with the user. And the controller receives the input, decides and joins model and view; it is the brain.",
+    "This way the interface can be changed without touching the data or the logic."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Master-slave and service-oriented",
+   "a": {
+    "tag": "Master-slave",
+    "color": "verde",
+    "titulo": "A master distributes the work",
+    "items": [
+     "The slave process parts in parallel",
+     "The master **combines** the results",
+     "E.g.: database replicas"
+    ]
+   },
+   "b": {
+    "tag": "Service-oriented",
+    "titulo": "Independent services",
+    "items": [
+     "Reusable services with a defined interface",
+     "They communicate over the network",
+     "It is expanded in Systems Architecture"
+    ]
+   },
+   "narracion": [
+    "In master-slave, a master distributes the work to several slaves and combines the results. An example is database replicas.",
+    "In service-oriented architecture, the system is made up of independent and reusable services, with a defined interface, that communicates over the network."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a compiler, data passes through lexical analysis, syntax analysis and code generation, each stage transforming the output of the previous one. Which pattern is it?",
+   "opciones": [
+    "Layers",
+    "Pipes and filters",
+    "Client-server",
+    "M V C"
+   ],
+   "opciones_voz": [
+    "Layers",
+    "Pipes and filters",
+    "Client server",
+    "M V C"
+   ],
+   "correcta": "b",
+   "explicacion": "Successive transformations of a data flow: pipes and filters.",
+   "explicacion_voz": "Successive transformations of a data flow are the pipes and filters pattern."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In MVC, which component receives the user input and joins the model with the view?",
+   "opciones": [
+    "View",
+    "model",
+    "server",
+    "Controller"
+   ],
+   "correcta": "d",
+   "explicacion": "The controller receives the input, decides and joins model and view.",
+   "explicacion_voz": "The controller receives the input, decides and joins the model with the view."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system is divided into presentation, business logic and data access, each level using only the one below. Which pattern is it?",
+   "opciones": [
+    "Master-slave",
+    "Pipes and filters",
+    "Layers",
+    "Observer"
+   ],
+   "correcta": "c",
+   "explicacion": "Stacked levels of abstraction: layered architecture.",
+   "explicacion_voz": "Stacked levels of abstraction is layered architecture."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A university builds an enrollment portal: (1) a browser that requests pages from a central server, (2) separate screens, enrollment rules and database into three levels, (3) web screens that must not modify the data directly, (4) process the grades report every night with chained cleaning and conversion steps. ==Assign the pattern to each need.==",
+   "narracion_enunciado": "Applied case. A university builds an enrollment portal. One: a browser that requests pages from a central server. Two: separate screens, enrollment rules and database into three levels. Three: the web screens must not modify the data directly. Four: process the grades report every night with chained cleaning and conversion steps. Assign the pattern to each need.",
+   "solucion": [
+    "(1) **Client-server**: the browser requests, the server provides",
+    "(2) **Layers**: presentation, business and data",
+    "(3) **M V C**: the controller mediates between view and model",
+    "(4) **Pipes and filters**: chained cleaning and conversion, like an E T L",
+    "A real architecture **combines** several patterns"
+   ],
+   "narracion_solucion": "Proposal. The browser that requests pages from the server is client-server. Separating screens, rules and database is layered architecture. That the screens do not modify the data directly is M V C, where the controller mediates between the view and the model. And the nightly report with chained steps is pipes and filters, like an E T L. A real architecture combines several patterns."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Layers:** levels of abstraction; presentation, business, data",
+    "**Pipes and filters:** filters transform, pipes connect (E T L, compilers)",
+    "**Client-server:** the server provides, the client requests; basis of the Internet",
+    "**M V C:** model = data, view = user, controller = brain",
+    "**Master-slave** and **service-oriented** complete the syllabus"
+   ],
+   "narracion": [
+    "To take the exam. Layers: levels of abstraction, such as presentation, business and data. Pipes and filters: filters transform and pipes connect. Client-server: the server provides and the client requests. M V C: model is the data, view is the user and controller is the brain. And master-slave and service-oriented complete the syllabus."
+   ]
+  }
+ ]
+}

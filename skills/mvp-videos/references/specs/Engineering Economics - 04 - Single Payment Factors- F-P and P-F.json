@@ -1,0 +1,181 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Single Payment Factors: F/P and P/F",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 4",
+   "titulo": "Single Payment Factors: F/P and P/F",
+   "subtitulo": "Move a single quantity in time",
+   "narracion": [
+    "In this video we see the single payment factors: how to bring a present amount to the future with the factor F over P, and how to bring a future amount to the present with the factor P over F."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cash Flow Diagram – Single Amount",
+   "nodos": [
+    {
+     "titulo": "P",
+     "texto": "Present value, period 0"
+    },
+    {
+     "titulo": "i and n",
+     "texto": "Rate and number of periods"
+    },
+    {
+     "titulo": "F",
+     "texto": "Future value, period n"
+    }
+   ],
+   "pie": "A single quantity moves: P towards F with (F/P) and F towards P with (P/F)",
+   "narracion": [
+    "In a single-quantity cash flow diagram, there is a present value P in period zero, a rate i and number of periods n, and a future value F in period n. P moves toward F with the factor F over P, and F moves toward P with the factor P over F."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Single Payment Composite Amount Factor (F/P)",
+   "formulas": [
+    {
+     "nombre": "a period",
+     "expr": "F = P(1 + i)",
+     "nota": "future value = present value + interest"
+    },
+    {
+     "nombre": "n periods",
+     "expr": "F_{n} = P(1 + i)^{n}",
+     "nota": "(F/P, i, n) = (1 + i)^{n}"
+    },
+    {
+     "nombre": "Class example",
+     "expr": "F = 15(1.01) = Q15.15",
+     "nota": "you buy a drink of Q15; At 1% per week they owe you Q15.15 the following week"
+    }
+   ],
+   "narracion": [
+    "For one period, the future value is P times one plus i. For n periods, F n is P times one plus i, to the power n. The factor F over P, with i and n, is one plus i to the power n. In the class example, you buy a drink of fifteen quetzales, and at one percent per week they owe you fifteen point fifteen the following week."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Single Payment Present Value Factor (P/F)",
+   "formulas": [
+    {
+     "nombre": "Solving for P",
+     "expr": "P = F / (1 + i)^{n}",
+     "nota": "bring a future value to the present"
+    },
+    {
+     "nombre": "Factor",
+     "expr": "(P/F, i, n) = 1 / (1 + i)^{n}",
+     "nota": "is the inverse of (F/P, i, n)"
+    }
+   ],
+   "narracion": [
+    "If we solve for P, the present value is F divided by one plus i, raised to the power n. The factor P over F is one over one plus i raised to the power n: it is the inverse of the factor F over P."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical examples",
+   "columnas": [
+    "Fact",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "P = 5,000 · i = 8% · n = 5",
+     "F = 5,000(1.08)^{5}",
+     "Q7,346.64"
+    ],
+    [
+     "F = 10,000 · i = 6% · n = 4",
+     "P = 10,000 / (1.06)^{4}",
+     "Q7,920.94"
+    ],
+    [
+     "Factor (F/P, 8%, 5)",
+     "(1.08)^{5}",
+     "1.4693"
+    ],
+    [
+     "Factor (P/F, 6%, 4)",
+     "1 / (1.06)^{4}",
+     "0.7921"
+    ]
+   ],
+   "nota": "It can also be solved in Excel with VF and VA",
+   "narracion": [
+    "Examples. With five thousand quetzales at eight percent for five years, F is five thousand times one point zero eight to five: seven thousand three hundred forty-six and sixty-four. With a four-year future of ten thousand to six percent, P is ten thousand between one point zero six to four: seven thousand nine hundred twenty and ninety-four. The factors are one point four six nine three, and zero point seven nine two one. It can also be solved in Excel with the future value and current value functions."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The factor (F/P, i, n) is equal to:",
+   "opciones": [
+    "1 / (1 + i)^{n}",
+    "n · i",
+    "(1 + i)^{n} − 1",
+    "(1 + i)^{n}"
+   ],
+   "correcta": "d",
+   "explicacion": "(F/P, i, n) = (1 + i)^{n}.",
+   "explicacion_voz": "(F/P, i, n) = (1 + i)^{n}."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If the number of periods n increases, the factor (P/F, i, n):",
+   "opciones": [
+    "Increase",
+    "decreases",
+    "Doesn't change",
+    "It becomes negative"
+   ],
+   "correcta": "b",
+   "explicacion": "The more distant the future, the lower its present value.",
+   "explicacion_voz": "The more distant the future, the lower its present value."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Loans Q15 at 1% weekly. How much do they owe you next week?",
+   "opciones": [
+    "Q15.00",
+    "Q16.00",
+    "Q15.15",
+    "Q15.50"
+   ],
+   "correcta": "c",
+   "explicacion": "15(1.01) = 15.15.",
+   "explicacion_voz": "15(1.01) = 15.15."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "(a) You deposit Q20,000 today at 7% per year. How much will you have in 6 years? (b) You want to have Q50,000 in 10 years and the rate is 5% per year. How much should you deposit today? (c) What factor did you use in each case?",
+   "narracion_enunciado": "You deposit twenty thousand quetzales today at seven percent annually. How much will you have in six years. You want to have fifty thousand in ten years and the rate is five percent per year. How much should you deposit today. And what factor did you use in each case.",
+   "solucion": [
+    "(a) F = 20,000(1.07)^{6} = 20,000 × 1.5007 = **Q30,014.60**",
+    "(b) P = 50,000 / (1.05)^{10} = 50,000 × 0.6139 = **Q30,695.66**",
+    "(a) use the factor **(F/P, 7%, 6)** · (b) use **(P/F, 5%, 10)**",
+    "Check: F greater than P in (a); P less than F in (b)"
+   ],
+   "narracion_solucion": [
+    "In part a, F is twenty thousand times one point zero seven to six, which is one point five zero zero seven: thirty thousand fourteen point sixty. In b, P is fifty thousand between one point zero five to ten: thirty thousand six hundred ninety-five point sixty-six. In a the factor F over P is used, and in b the factor P over F. As a check, F is greater than P in a, and P is less than F in b."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**F = P(1 + i)^{n}** · factor (F/P, i, n)",
+    "**P = F / (1 + i)^{n}** · factor (P/F, i, n)",
+    "(P/F) is the **inverse** of (F/P)",
+    "Plus **n** or plus **i** → major F and minor P",
+    "Always place **P at 0** and **F at n** in the diagram"
+   ],
+   "narracion": [
+    "To take to the exam: F is P times one plus i to the nth, with the factor F over P. P is F between one plus i to the nth, with the factor P over F, which is the inverse. The more periods or the higher the rate, the greater F and the lower P. And you must always place P in period zero and F in period n in the diagram."
+   ]
+  }
+ ]
+}

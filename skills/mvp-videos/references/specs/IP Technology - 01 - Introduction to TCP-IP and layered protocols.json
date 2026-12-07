@@ -1,0 +1,183 @@
+{
+ "curso": "IP Technology",
+ "tema": "Introduction to TCP/IP and layered protocols",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 1",
+   "titulo": "Introduction to ==TCP/IP== and layered protocols",
+   "subtitulo": "4 layers · encapsulation · RFC 791 · protocols",
+   "narracion": [
+    "Review of I P technology. Topic one: introduction to TCP I P and layered protocols. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "TCP/IP vs OSI model",
+   "columnas": [
+    "TCP/IP (4 layers)",
+    "OSI (7 layers)",
+    "Representative protocols"
+   ],
+   "filas": [
+    [
+     "**Application**",
+     "Application, presentation and session",
+     "**HTTP, HTTPS, DNS, FTP, SMTP**"
+    ],
+    [
+     "**Transporte**",
+     "Transportation",
+     "**TCP, UDP**"
+    ],
+    [
+     "**Internet**",
+     "Grid",
+     "**IP, ICMP, ARP***"
+    ],
+    [
+     "**Network access**",
+     "Link and physics",
+     "**Ethernet, Wi-Fi**"
+    ]
+   ],
+   "nota": "*ARP is usually located between the Internet and network access",
+   "narracion": [
+    "In TCP I P, the application layer groups together the application, presentation, and session layers of O S I; Its protocols are H T T P, H T T P S, D N S, F T P and S M T P. The transport layer corresponds to the O S I transport layer, with TCP and UDP. The Internet layer corresponds to the network layer, with I P, I C M P and A R P. And the network access layer groups link and physical, with Ethernet and Wi Fi. A R P is usually located between the Internet and network access."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "IP Fundamentals",
+   "items": [
+    "**IP (Internet Protocol)**: **network layer**, connectionless and **best effort** protocol",
+    "Defined in **RFC 791** (RFC 760 is its predecessor)",
+    "**RFCs** are published by the **IETF**",
+    "**Does not guarantee** delivery, order or absence of duplicates: that is resolved by **TCP**"
+   ],
+   "narracion": [
+    "I P, the Internet Protocol, is network layer, connectionless, and best effort. It is defined in the R F C seven hundred ninety-one; seven hundred and sixty is its antecedent. The R F C are published by the I E T F. And I P does not guarantee delivery, order or absence of duplicates: that is resolved by TCP."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Data encapsulation",
+   "pasos": [
+    {
+     "titulo": "1. Application: data",
+     "texto": "The user's message"
+    },
+    {
+     "titulo": "2. Transport: segment (TCP) or datagram (UDP)",
+     "texto": "Add ports"
+    },
+    {
+     "titulo": "3. Internet: package",
+     "texto": "Add IP addresses"
+    },
+    {
+     "titulo": "4. Network access: plot",
+     "texto": "Add MAC addresses"
+    },
+    {
+     "titulo": "5. Physics: bits",
+     "texto": "Sign in the middle"
+    }
+   ],
+   "narracion": [
+    "Data encapsulation. In application, the user's message is the data. In transport, a segment is formed, with TCP, or a datagram, with U D P, by adding the ports. On the Internet, the packet is formed, with I P addresses. In network access, the frame, with M A C addresses. And in the physical layer they are bits that travel through the medium."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "TCP vs UDP",
+   "a": {
+    "tag": "TCP",
+    "color": "verde",
+    "items": [
+     "**Connection Oriented** (3-Step Greeting)",
+     "**Reliable:** confirm, relay and order",
+     "Control of **flow and congestion**",
+     "Web, mail, file transfer"
+    ]
+   },
+   "b": {
+    "tag": "UDP",
+    "items": [
+     "**Offline**",
+     "**Untrusted:** no confirmations",
+     "**Lower delay** and less header",
+     "DNS, voice, video, games"
+    ]
+   },
+   "narracion": [
+    "TCP is connection-oriented, with a three-step handshake. It is reliable: confirms, relays and orders, and controls flow and congestion. It is used in web, mail and file transfer.",
+    "U D P is connectionless and unreliable, without confirmations, but with lower delay and less header. It is used in D N S, voice, video and games."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many layers does the TCP/IP model have?",
+   "opciones": [
+    "3",
+    "4",
+    "5",
+    "7"
+   ],
+   "correcta": "b",
+   "explicacion": "TCP/IP has 4 layers; OSI has 7.",
+   "explicacion_voz": "TCP IP has four layers; Or YES I have seven."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The data unit (PDU) of the Internet layer is the:",
+   "opciones": [
+    "Segment",
+    "Plot",
+    "Bit",
+    "Package"
+   ],
+   "correcta": "d",
+   "explicacion": "The Internet works with IP packets.",
+   "explicacion_voz": "The Internet works with I P packets."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What protocol uses connection, confirmations and retransmission?",
+   "opciones": [
+    "TCP",
+    "UDP",
+    "IP",
+    "ICMP"
+   ],
+   "correcta": "a",
+   "explicacion": "TCP is reliable and connection-oriented.",
+   "explicacion_voz": "TCP is reliable and connection-oriented."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A server sends 4,000 bytes of data via TCP over Ethernet (MTU 1,500 bytes; IP and TCP headers each 20 bytes). (1) What is the MSS? (2) How many segments are needed? (3) What does each layer carry when encapsulating? (4) What protocol would a DNS query use and why? ==Solve.==",
+   "narracion_enunciado": "Applied case. A server sends four thousand bytes of data via TCP over Ethernet, with M T U of fifteen hundred bytes and IP and TCP headers of twenty bytes each. One: what is the M S S. Two: how many segments are needed. Three: what each layer carries when encapsulating. Four: What protocol would a D N S query use and why. Solve.",
+   "solucion": [
+    "(1) **MSS = 1 500 − 20 − 20 = 1 460 bytes**",
+    "(2) **4 000 ÷ 1 460 = 2,74 → 3 segmentos** (1 460 + 1 460 + 1 080)",
+    "(3) **Transport:** ports · **Internet:** source and destination IP · **Access:** MAC · **Physics:** bits",
+    "(4) **UDP**: short query; **shorter delay** and connectionless"
+   ],
+   "narracion_solucion": "Proposal. One: one thousand five hundred minus twenty minus twenty, one thousand four hundred and sixty bytes. Two: four thousand among one thousand four hundred sixty is two point seventy-four: three segments, of one thousand four hundred sixty, one thousand four hundred sixty and one thousand eighty. Three: transport adds ports, Internet the IP addresses, access the M A C, and the physics are bits. And four: U D P, because the query is short and requires less delay, without connection."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**TCP/IP:** application, transport, Internet, network access (4 layers)",
+    "**Encapsulation:** data → segment → packet → frame → bits",
+    "**IP** (RFC 791): connectionless, best effort · **TCP** reliable · **UDP** fast",
+    "**MSS = MTU − IP and TCP headers**"
+   ],
+   "narracion": [
+    "To take the exam. TCP I P has four layers: application, transport, Internet and network access. Encapsulation goes from data to segment, packet, frame and bits. I P, from R F C seven hundred and ninety-one, is offline and best effort; TCP is reliable and U D P is fast. And the M S S is the M T U minus the IP and TCP headers."
+   ]
+  }
+ ]
+}

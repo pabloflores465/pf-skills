@@ -1,0 +1,196 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "Project management software: waterfall vs agile",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 2",
+   "titulo": "Project management software: waterfall vs agile",
+   "subtitulo": "MS Project, Jira, Trello and Miro, and how to combine them",
+   "narracion": [
+    "In this video we see which project management tool is best depending on the approach, waterfall or agile, how to combine them in a hybrid model and how the software is implemented in an organization."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Waterfall vs agile",
+   "a": {
+    "tag": "Waterfall (predictive)",
+    "color": "verde",
+    "items": [
+     "Clear phases and **detailed schedule**",
+     "Entregables **documentados**",
+     "Ideal if the **compliance** area requires it",
+     "Tool: **MS Project**"
+    ]
+   },
+   "b": {
+    "tag": "Agile",
+    "color": "rojo",
+    "items": [
+     "**Iterative** deliveries and frequent change",
+     "**Backlog**, sprints and boards",
+     "Continuous team collaboration",
+     "Tools: **Jira, Trello, Miro**"
+    ]
+   },
+   "narracion": [
+    "The waterfall approach has clear phases, a detailed timeline, and documented deliverables. It is ideal when the compliance area requires it, and its typical tool is Microsoft Project.",
+    "The agile approach works with iterative deliveries, backlogs, sprints and boards, with continuous collaboration. Their typical tools are Jira, Trello and Miro."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Project management tools",
+   "columnas": [
+    "Tools",
+    "What is it for?"
+   ],
+   "filas": [
+    [
+     "**MS Project**",
+     "Gantt, dependencies, critical path and baselines"
+    ],
+    [
+     "**Jira**",
+     "Scrum and Kanban: backlog, sprints, stories"
+    ],
+    [
+     "**Trello**",
+     "Simple card boards (Kanban)"
+    ],
+    [
+     "**Miro**",
+     "Collaborative whiteboard: ideas, flows, retrospectives"
+    ]
+   ],
+   "nota": "MS Project = plan in detail Jira/Trello/Miro = collaborate and adapt",
+   "narracion": [
+    "Microsoft Project is used for Gantt charts, dependencies, critical path and baselines. Jira supports Scrum and Kanban, with backlog, sprints and stories. Trello offers simple card boards, Kanban style. And Miro is a collaborative whiteboard for ideas, flows and retrospectives. Project is used to plan in detail; Jira, Trello and Miro to collaborate and adapt."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Hybrid approach",
+   "nodos": [
+    {
+     "titulo": "Project",
+     "texto": "Phases, milestones and baseline"
+    },
+    {
+     "titulo": "Milestones",
+     "texto": "Compliance reports"
+    },
+    {
+     "titulo": "Tour",
+     "texto": "Agile sprint execution"
+    },
+    {
+     "titulo": "I look",
+     "texto": "Collaboration and retros"
+    }
+   ],
+   "pie": "Milestones and phases in Project + agile execution in Jira, synchronized to give visibility to both worlds",
+   "narracion": [
+    "In a hybrid approach, Project defines the phases, milestones, and baseline. Milestones are reported to the compliance area. The team executes in sprints in Jira, and uses Miro to collaborate and do retrospectives. Both tools are synchronized to give visibility to both worlds."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Software implementation",
+   "pasos": [
+    {
+     "titulo": "Define needs and choose the tool",
+     "texto": ""
+    },
+    {
+     "titulo": "Pilot with a small team",
+     "texto": ""
+    },
+    {
+     "titulo": "User training",
+     "texto": ""
+    },
+    {
+     "titulo": "Adoption and change management",
+     "texto": ""
+    },
+    {
+     "titulo": "Measure benefits and improve",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The implementation follows five steps. Define the needs and choose the tool. Make a pilot with a small team. Train users. Drive adoption with change management. And measure the benefits to improve."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What tool is associated with a detailed schedule with critical path and baselines?",
+   "opciones": [
+    "Trello",
+    "I look",
+    "MS Project",
+    "Slack"
+   ],
+   "correcta": "c",
+   "explicacion": "MS Project is the typical waterfall tool.",
+   "explicacion_voz": "Microsoft Project is the typical waterfall tool."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A collaborative whiteboard for brainstorming and retrospectives is:",
+   "opciones": [
+    "I look",
+    "Tour",
+    "SharePoint",
+    "MS Project"
+   ],
+   "correcta": "a",
+   "explicacion": "Miro is a collaborative whiteboard.",
+   "explicacion_voz": "Miro is a collaborative whiteboard."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A bank needs a detailed schedule for compliance, but the team works agile. Suitable:",
+   "opciones": [
+    "Trello only",
+    "No tools",
+    "I just look",
+    "A hybrid approach: Project + Jira"
+   ],
+   "correcta": "d",
+   "explicacion": "Project for phases and milestones; Jira for agile execution.",
+   "explicacion_voz": "Project for phases and milestones; Jira for agile execution."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank's IT department must launch a mobile app in 6 months. Compliance requires a detailed schedule, clear phases and documented deliverables; The development team prefers agile methodologies. (a) What tool would you use to waterfall and why? (b) How would you complement it with Jira, Trello or Miro? (c) It gives a measurable benefit.",
+   "narracion_enunciado": "A bank's IT department must launch a mobile app in six months. Compliance requires a detailed schedule, clear phases and documented deliverables; The development team prefers agile methodologies. What tool would you use for waterfall and why, how would you complement it with Jira, Trello or Miro, and does it give a measurable benefit.",
+   "solucion": [
+    "Waterfall: **MS Project** → Gantt, dependencies, critical path and **baseline** for compliance",
+    "Agile: **Jira** with backlog and sprints; **Trello** if something simple is needed",
+    "**Miro** for collaboration, flows and retrospectives",
+    "Synchronize Project **milestones** with Jira progress",
+    "Measurable benefit: less **reporting time** and less tracking **errors**"
+   ],
+   "narracion_solucion": [
+    "For waterfall, Microsoft Project: offers Gantt, dependencies, critical path and baseline for the compliance area. For agile, Jira with backlog and sprints, or Trello if you need something simple. I look for collaboration, flows and retrospectives. Project milestones are synchronized with Jira progress. And a measurable benefit is reducing reporting time and tracking errors."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Waterfall**: phases, schedule, compliance → **MS Project**",
+    "**Agile**: backlog, sprints, boards → **Jira, Trello, Miro**",
+    "**Hybrid**: milestones in Project + execution in Jira",
+    "Implement: **pilot → training → adoption**",
+    "Justify with **measurable benefits**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: waterfall uses phases and detailed timeline with Microsoft Project. Agile uses backlog, sprints, and boards with Jira, Trello, and Miro. The hybrid puts the milestones in Project and the execution in Jira. Implementation goes from pilot to training and adoption. And it is always justified with measurable benefits."
+   ]
+  }
+ ]
+}

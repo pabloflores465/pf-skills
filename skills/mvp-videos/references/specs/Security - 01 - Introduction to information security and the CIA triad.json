@@ -1,0 +1,186 @@
+{
+ "curso": "Security",
+ "tema": "Introduction to information security and the CIA triad",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 1",
+   "titulo": "Introduction to security and the ==CIA triad==",
+   "subtitulo": "Confidentiality · Integrity · Availability · data states",
+   "narracion": [
+    "Security review. Topic one: introduction to information security and the C I A triad. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is information security?",
+   "items": [
+    "That **functionality is not affected** and that **no one and nothing is compromised** in a **transaction or data transfer**",
+    "Applies to **every field**: banking, health, government, education, industry",
+    "It relies on reports such as the **Verizon Data Breach Investigations Report (DBIR)**, which shows incidents in **all areas**",
+    "Implication: **a lot of work and a shortage of technicians and professionals**"
+   ],
+   "narracion": [
+    "Information security seeks to keep functionality from being affected and to ensure that no one and nothing is compromised in a transaction or data transfer. It applies to every field: banking, health, government, education and industry. It relies on reports such as the Verizon Data Breach Investigations Report, which shows incidents in all areas. And the implication is that there is a lot of work and a shortage of technicians and professionals."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The CIA triad",
+   "columnas": [
+    "Pillar",
+    "What it guarantees",
+    "Typical threat",
+    "Typical control"
+   ],
+   "filas": [
+    [
+     "**Confidentiality**",
+     "Only **authorized** parties access the information",
+     "Data leak, espionage",
+     "**Encryption**, access control"
+    ],
+    [
+     "**Integrity**",
+     "The information **is not altered** without authorization",
+     "Modification of data or software",
+     "**Hash**, signatures, version control"
+    ],
+    [
+     "**Availability**",
+     "Systems and data **are accessible** when needed",
+     "DoS, ransomware, failures",
+     "**Redundancy**, backups, DRP"
+    ]
+   ],
+   "nota": "CIA = Confidentiality, Integrity, Availability",
+   "narracion": [
+    "Confidentiality guarantees that only authorized parties access the information; the threat is a data leak or espionage; the typical control is encryption and access control. Integrity guarantees that the information is not altered without authorization; the threat is modification of data or software; the control is hashes, signatures and version control. And availability guarantees that systems and data are accessible when needed; the threat is D or S, ransomware or failures; the control is redundancy, backups and the recovery plan."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Data states: where security must exist",
+   "pasos": [
+    {
+     "titulo": "1. At rest (source)",
+     "texto": "Stored on disk or in a database: disk encryption and access control"
+    },
+    {
+     "titulo": "2. In transit",
+     "texto": "Traveling over the network to the destination: TLS, VPN"
+    },
+    {
+     "titulo": "3. At rest at the destination",
+     "texto": "Stored again at the destination: same controls as at the source"
+    }
+   ],
+   "narracion": [
+    "Data states. One: at rest at the source, stored on disk or in a database; protected with disk encryption and access control. Two: in transit, traveling over the network to the destination; protected with T L S and V P N. And three: at rest at the destination, stored again; with the same controls as at the source. Security must cover all three states."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Why security is hard",
+   "a": {
+    "tag": "System evolution",
+    "color": "verde",
+    "items": [
+     "**Mainframe:** it was never expected to be **interconnected**",
+     "**Client–server:** the client requests and the server responds",
+     "**Large network and Internet:** the attack surface grows",
+     "Security was added **afterwards**, not in the initial design"
+    ]
+   },
+   "b": {
+    "tag": "Key questions: who, when, to whom?",
+    "items": [
+     "**Authentication:** answers **who** it is",
+     "**Access control:** what it **can do** and **when**",
+     "**Process isolation:** prevents one from affecting another",
+     "Applies to **software integrity**, **data integrity** and **access control**"
+    ]
+   },
+   "narracion": [
+    "In system evolution, the mainframe was never expected to interconnect. In client–server, the client requests and the server responds. With large networks and the Internet, the attack surface grows. And security was added afterwards, not in the initial design.",
+    "The key questions are who, when and to whom. Authentication answers who it is. Access control defines what it can do and when. Process isolation prevents one from affecting another. And all of this applies to software integrity, data integrity and access control."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Course projects",
+   "items": [
+    "**Project 1:** simple attack on a default web page: **dynamic SQL injection**",
+    "**Project 2:** **manual spoofing**",
+    "**Project 3:** **Wi-Fi cracking** (WEP/WPA)",
+    "Always in **authorized laboratory environments**: it is **offensive security for defensive purposes**"
+   ],
+   "narracion": [
+    "The course projects. Project one: a simple attack on a default web page, with dynamic S Q L injection. Project two: manual spoofing. And project three: Wi Fi cracking, W E P and W P A. Always in authorized laboratory environments: it is offensive security for defensive purposes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An attacker modifies the amount of a bank transfer while it travels over the network. Which CIA pill is violated?",
+   "opciones": [
+    "Confidentiality",
+    "Availability",
+    "Authenticity",
+    "Integrity"
+   ],
+   "correcta": "d",
+   "explicacion": "The information was altered without authorization: integrity.",
+   "explicacion_voz": "The information was altered without authorization: integrity."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A denial-of-service (DoS) attack primarily affects:",
+   "opciones": [
+    "Availability",
+    "Confidentiality",
+    "Integrity",
+    "Non-repudiation"
+   ],
+   "correcta": "a",
+   "explicacion": "It prevents users from accessing the service.",
+   "explicacion_voz": "It prevents users from accessing the service."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these is NOT a data state that must be protected?",
+   "opciones": [
+    "At rest at the source",
+    "In transit",
+    "At rest at the destination",
+    "In colors"
+   ],
+   "correcta": "c",
+   "explicacion": "The states are: at rest (source), in transit and at rest at the destination.",
+   "explicacion_voz": "The states are: at rest at the source, in transit and at rest at the destination."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Classify each incident by CIA pill: (1) an employee reads salaries without permission; (2) an attacker changes the price of a product in the database; (3) ransomware encrypts the servers and the store cannot open; (4) in what state is an email while it travels over the Internet and how is it protected? ==Solve.==",
+   "narracion_enunciado": "Applied case. Classify each incident by the C I A pill. One: an employee reads salaries without permission. Two: an attacker changes the price of a product in the database. Three: ransomware encrypts the servers and the store cannot open. Four: in what state is an email while it travels over the Internet and how is it protected. Solve.",
+   "solucion": [
+    "(1) **Confidentiality**: unauthorized access to information",
+    "(2) **Integrity**: data altered without authorization",
+    "(3) **Availability**: the service is not accessible",
+    "(4) **In transit**: protected with **TLS/VPN** (encryption)"
+   ],
+   "narracion_solucion": "Proposal. One: confidentiality, due to unauthorized access to information. Two: integrity, because the data was altered without authorization. Three: availability, because the service is not accessible. And four: in transit; it is protected with T L S or V P N, that is, with encryption."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Security:** functionality is not affected and nothing and no one is compromised",
+    "**CIA:** Confidentiality · Integrity · Availability",
+    "**Data states:** at rest (source) · in transit · at rest (destination)",
+    "**Projects:** SQL injection, manual spoofing, Wi-Fi cracking"
+   ],
+   "narracion": [
+    "For the exam. Security seeks to keep functionality from being affected and to ensure that nothing and no one is compromised. The C I A triad is confidentiality, integrity and availability. Data must be protected at rest at the source, in transit and at rest at the destination. And the projects are S Q L injection, manual spoofing and Wi Fi cracking."
+   ]
+  }
+ ]
+}

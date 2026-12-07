@@ -1,0 +1,243 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "REST services, APIs and application types (hybrid, cross-platform, RIA, SPA)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 9",
+   "titulo": "REST, ==APIs== and application types",
+   "subtitulo": "REST · verbs and codes · API · hybrid · cross-platform · RIA · SPA",
+   "narracion": [
+    "Systems architecture review. Topic nine: REST services, A P I s and types of applications: hybrid, cross platform, R I A and S P A. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "REST: architectural style",
+   "a": {
+    "tag": "Idea",
+    "color": "verde",
+    "items": [
+     "**REpresentational State Transfer**",
+     "Standards for communication between web systems",
+     "Transacciones **independientes**",
+     "**Separate client and server**: evolve separately"
+    ]
+   },
+   "b": {
+    "tag": "Request",
+    "items": [
+     "**HTTP verb**: the operation",
+     "**Header**: content type (`Accept`, MIME types)",
+     "**Path** of the resource (plural and hierarchical)",
+     "**Body** (optional), e.g. e.g. in POST"
+    ]
+   },
+   "narracion": [
+    "REST is an architectural style that establishes standards for communication between web systems, with independent transactions and separate client and server, so that each one evolves on its own.",
+    "A request consists of an H T T P verb, a header with the content type, the path of the resource, which must be plural and hierarchical, and an optional body."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "HTTP verbs and response codes",
+   "columnas": [
+    "Verb/code",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "GET",
+     "Retrieve a resource or collection"
+    ],
+    [
+     "POST",
+     "Create a new resource"
+    ],
+    [
+     "PUT",
+     "Update a resource by ID"
+    ],
+    [
+     "DELETE",
+     "Delete a resource by ID"
+    ],
+    [
+     "200 / 201 / 204",
+     "OK / created / no content"
+    ],
+    [
+     "400 / 403 / 404 / 500",
+     "Bad request/forbidden/not found/internal error"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The four verbs: GET retrieves, POST creates, PUT updates and DELETE deletes.",
+    "The most common codes: two hundred, OK; two hundred and one, created; two hundred and four, without content; four hundred, incorrect request; four hundred and three, prohibited; four hundred and four, not found; and five hundred, internal server error."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The 6 restrictions of RESTful",
+   "items": [
+    "**Client-server**",
+    "**Stateless:** the session state is saved by the **client**",
+    "**Cache capacity**",
+    "**Layered system**",
+    "**Code on demand** (optional)",
+    "**Uniform interface:** identified resources, representations, self-describing messages and **hypermedia**"
+   ],
+   "narracion": [
+    "The six restrictions of RESTful: client server; stateless, where the session state is saved by the client; cache capacity; layered system; code on demand, which is optional; and uniform interface, with identified resources, representations, self-describing messages and hypermedia."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "API, SOAP and REST",
+   "a": {
+    "tag": "API",
+    "color": "verde",
+    "items": [
+     "Set of **definitions and protocols** for integrating software",
+     "They function as a **contract** between the parties",
+     "Policies: **private, public or partner**",
+     "Websites use **HTTP** with **JSON or XML**"
+    ]
+   },
+   "b": {
+    "tag": "SOAP vs. REST",
+    "items": [
+     "**SOAP:** protocol with official standard; **XML** messages; HTTP or SMTP",
+     "**REST:** architecture style; JSON or XML; **simplest** and the most used"
+    ]
+   },
+   "narracion": [
+    "An A P I is a set of definitions and protocols for integrating software, and functions as a contract between the parties. Depending on your policy, it can be private, public or partner. Web APIs use H T T P and J S O N or X M L formats.",
+    "SOAP is a protocol with an official standard and X M L messages. REST is an architectural style, simpler and the most used today."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Hybrid, native and web",
+   "columnas": [
+    "guy",
+    "Characteristics"
+   ],
+   "filas": [
+    [
+     "Native",
+     "Platform specific; use all hardware; **faster**; in the store"
+    ],
+    [
+     "Hybrid",
+     "HTML5, CSS and JavaScript in a **native shell** (webview); a single code base; somewhat slower; in the store"
+    ],
+    [
+     "Web",
+     "Runs in the browser; not installed; limited resources"
+    ],
+    [
+     "Cross-platform (compiled)",
+     "A **compiled to native** codebase; near-native performance (e.g. Flutter); not suitable for web"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The native app is platform-specific, uses all the hardware, and is faster. The hybrid uses H T M L five, C S S and JavaScript within a native shell, with a single code base, and is somewhat slower. The website runs in the browser and is not installed. And cross platform compiles a single code base to native, with near-native performance, like Flutter."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "RIA and SPA",
+   "a": {
+    "tag": "RIA",
+    "color": "verde",
+    "items": [
+     "Web application with **desktop features**",
+     "Part of the calculation is transferred to the **client**",
+     "**Single page** interface, without reloading everything",
+     "Info in **real time**, advanced visualization"
+    ]
+   },
+   "b": {
+    "tag": "SPA (Single Page Application)",
+    "items": [
+     "**A single page** is loaded and **dynamically updated** with JavaScript",
+     "Few requests, smooth experience",
+     "Cons: initial load and **SEO**"
+    ]
+   },
+   "narracion": [
+    "A R I A, Rich Internet Application, is a web application with desktop features. It moves part of the calculation to the client, uses a single-page interface without complete reloads, and offers real-time information and advanced visualization.",
+    "A S P A, single page application, loads a page and dynamically updates it with JavaScript. It has few requests and a smooth experience; Its cons are the initial load and S E O positioning."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To create a new resource in a REST API, use the verb:",
+   "opciones": [
+    "GET",
+    "PUT",
+    "DELETE",
+    "POST"
+   ],
+   "correcta": "d",
+   "explicacion": "POST creates; GET retrieves; PUT updates; DELETE deletes.",
+   "explicacion_voz": "POST creates. GET retrieves, PUT updates, and DELETE deletes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The server responds that the requested resource does not exist. What code does it return?",
+   "opciones": [
+    "200",
+    "404",
+    "500",
+    "201"
+   ],
+   "correcta": "b",
+   "explicacion": "404 Not Found: The resource could not be found.",
+   "explicacion_voz": "Four hundred and four, Not Found: The resource could not be found."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A mobile app written in HTML5, CSS and JavaScript within a native shell for Android and iOS is:",
+   "opciones": [
+    "Native",
+    "Cross compiled",
+    "Hybrid",
+    "RIA"
+   ],
+   "correcta": "c",
+   "explicacion": "Hybrids are web apps within a native shell with a single code base.",
+   "explicacion_voz": "Hybrid applications are web apps within a native shell with a single code base."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A startup wants a mobile app for Android and iOS with a single code base and near-native performance, consuming a book API. (1) What type of app is best? (2) What verb and code when creating a book? (3) What REST restriction implies not saving the session on the server? (4) And for the administration web panel? ==Solve.==",
+   "narracion_enunciado": "Applied case. A startup wants a mobile app for Android and iOS with a single code base and almost native performance, which consumes an A P I of books. One: what type of app is best. Two: what verb and code when creating a book. Three: what REST implies restriction not saving the session on the server. And four: what is best for the administration web panel. Solve.",
+   "solucion": [
+    "(1) **Cross-platform compiled** (e.g. Flutter): one codebase, near-native performance",
+    "(2) **POST** and response **201 (Created)**",
+    "(3) **Stateless**: the session is saved by the client (e.g. with a token)",
+    "(4) A **SPA/RIA** that consumes the same REST API",
+    "The API acts as a **contract** between mobile and web"
+   ],
+   "narracion_solucion": "Proposal. One: a compiled cross-platform app, like Flutter, with a near-native code base and performance. Two: the POST verb and the response two hundred and one, created. Three: the stateless constraint, where the session is saved by the client, for example with a token. Four: a S P A or R I A that consumes the same A P I REST. The A P I acts as a contract between mobile and web."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**REST:** style with separate client-server, **stateless**, layered",
+    "**Verbs:** GET, POST, PUT, DELETE; codes 200, 201, 204, 400, 403, 404, 500",
+    "**API:** contract; private, public or partners; SOAP vs REST",
+    "**Mobile:** native, hybrid (shell + web), cross-platform (compiled)",
+    "**Web:** RIA (desktop on web) and SPA (single page)"
+   ],
+   "narracion": [
+    "To take the exam. REST: separate, stateless and layered client servers. Verbs: GET, POST, PUT and DELETE, with codes two hundred, two hundred one, two hundred four, four hundred, four hundred three, four hundred four and five hundred. An A P I is a contract; It can be private, public or partner. On mobile: native, hybrid and cross platform. On the web: R I A and S P A."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Digital logic: mux, demux, flip-flops, counters and Karnaugh maps",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 1",
+   "titulo": "Digital logic: mux, flip-flops and Karnaugh",
+   "subtitulo": "Multiplexers, flip-flops, counters and simplification",
+   "narracion": [
+    "In this video we review digital logic: multiplexers and demultiplexers, flip-flops, counters, and simplifying functions with Karnaugh maps."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Multiplexer and demultiplexer",
+   "a": {
+    "tag": "MUX",
+    "color": "verde",
+    "items": [
+     "**2^{n}:1**: n selection lines",
+     "Choose **one of 2^{n} entries**",
+     "only one exit",
+     "4:1 uses **2** lines; 8:1 uses **3**"
+    ]
+   },
+   "b": {
+    "tag": "DEMUX",
+    "color": "rojo",
+    "items": [
+     "**1:2^{n}**: one entry",
+     "Send input to **one of 2^{n} outputs**",
+     "Selection lines choose output",
+     "Does the inverse of the MUX"
+    ]
+   },
+   "narracion": [
+    "A two to n to one multiplexer has n selection lines and chooses one of two to n inputs to output to a single output. A four to one uses two lines and an eight to one uses three.",
+    "A demultiplexer does the reverse: it takes an input and sends it to one of two to n outputs, according to the selection lines."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Flip-flops",
+   "columnas": [
+    "guy",
+    "Equation",
+    "note"
+   ],
+   "filas": [
+    [
+     "SR",
+     "Q^{+} = S + R'Q",
+     "S = R = 1 prohibited"
+    ],
+    [
+     "D",
+     "Q^{+} = D",
+     "Copy the entry"
+    ],
+    [
+     "JK",
+     "Q^{+} = JQ' + K'Q",
+     "J = K = 1: switches"
+    ],
+    [
+     "T",
+     "Q^{+} = T ⊕ Q",
+     "T = 1: conmuta"
+    ]
+   ],
+   "nota": "Q^{+} is the next state, after the clock pulse",
+   "narracion": [
+    "Flip-flops store one bit. The S R has the prohibited combination with S and R in one. The D copies its entry: Q next is equal to D. The J K is the most general: Q next is J times Q negated, plus K negated by Q, and with J and K in one commute. T commutes when T is one: next Q is T or exclusive Q."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Accountants",
+   "items": [
+    "**Asynchronous (ripple)**: the output of one FF activates the clock of the next",
+    "**Synchronous**: all FFs share **the same clock**",
+    "To count N states: **2^{n} ≥ N**",
+    "3 flip-flops → module **8**; 4 flip-flops → module **16**",
+    "Synchronous is **faster** and avoids accumulated delays"
+   ],
+   "narracion": [
+    "In an asynchronous counter, the output of one flip-flop drives the clock of the next. In a synchronous one, everyone shares the same clock. To count N states, you need n flip-flops with two to the n greater than or equal to N: three flip-flops give modulo eight, and four flip-flops give modulo sixteen. Synchronous is faster because it avoids accumulated delays."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "From the truth table to the equation",
+   "pasos": [
+    {
+     "titulo": "Output truth table",
+     "texto": ""
+    },
+    {
+     "titulo": "Take the rows where the output is 1",
+     "texto": ""
+    },
+    {
+     "titulo": "Write each minterm (product)",
+     "texto": ""
+    },
+    {
+     "titulo": "Add the minterms: SOP form",
+     "texto": ""
+    },
+    {
+     "titulo": "Simplify with Karnaugh",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "It starts from the truth table of each output. The rows where the output is one are taken, a product is written for each one, called minterm, and they are added: that is the sum of products form. It is then simplified with a Karnaugh map."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "4-variable Karnaugh map",
+   "columnas": [
+    "AB \\ CD",
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "filas": [
+    [
+     "00",
+     "m0",
+     "m1",
+     "m3",
+     "m2"
+    ],
+    [
+     "01",
+     "m4",
+     "m5",
+     "m7",
+     "m6"
+    ],
+    [
+     "11",
+     "m12",
+     "m13",
+     "m15",
+     "m14"
+    ],
+    [
+     "10",
+     "m8",
+     "m9",
+     "m11",
+     "m10"
+    ]
+   ],
+   "nota": "Gray Order: 00, 01, 11, 10. Group 1, 2, 4, 8 or 16 adjacent cells",
+   "narracion": [
+    "The four-variable Karnaugh map arranges rows and columns in Gray code: zero zero, zero one, one one, one zero, so that neighboring cells change only one bit. Adjacent ones are grouped in powers of two: one, two, four, eight or sixteen. The larger the group, the more variables are eliminated. The edges are also adjacent."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many selection lines does an 8:1 multiplexer need?",
+   "opciones": [
+    "2",
+    "4",
+    "3",
+    "8"
+   ],
+   "correcta": "c",
+   "explicacion": "2^{3} = 8, so 3 lines are needed.",
+   "explicacion_voz": "2^{3} = 8, so 3 lines are needed."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a JK flip-flop with J = K = 1, the output:",
+   "opciones": [
+    "Switches on each pulse",
+    "It is set to 0",
+    "It is set to 1",
+    "It is prohibited"
+   ],
+   "correcta": "a",
+   "explicacion": "With J and K at one, the flip-flop switches.",
+   "explicacion_voz": "With J and K at one, the flip-flop switches."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the correct order of the columns of a Karnaugh map?",
+   "opciones": [
+    "00, 01, 10, 11",
+    "00, 11, 01, 10",
+    "01, 00, 10, 11",
+    "00, 01, 11, 10"
+   ],
+   "correcta": "d",
+   "explicacion": "Gray code is used: 00, 01, 11, 10.",
+   "explicacion_voz": "Gray code is used: 00, 01, 11, 10."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An output F(A,B,C,D) is 1 at minterms 0, 1, 2, 3, 8, 9, 10, and 11. Simplify F with a Karnaugh map and plot how many flip-flops are needed for a modulo 10 counter.",
+   "narracion_enunciado": "An output F of A, B, C, and D is worth one in the minterms zero, one, two, three, eight, nine, ten, and eleven. Simplify F with a Karnaugh map and tell how many flip-flops are needed for a module ten counter.",
+   "solucion": [
+    "The 1's fill the rows **AB = 00** and **AB = 10**",
+    "They form a **group of 8** (adjacent edges)",
+    "In the group only **B = 0** is constant",
+    "**F = B'**",
+    "Counter modulo 10: **2^{4} = 16 ≥ 10 → 4 flip-flops**"
+   ],
+   "narracion_solucion": [
+    "The ones fill the rows A B equal to zero zero and A B equal to one zero, which are adjacent along the edge, and form a group of eight. Within the group only B is constant, at zero. So F is equal to B negated. For a module ten counter, four flip-flops are needed, because two to the power of four is sixteen, greater than or equal to ten."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**MUX** 2^{n}:1 and **DEMUX** 1:2^{n}",
+    "**D**: Q^{+} = D · **JK**: JQ' + K'Q · **T**: T ⊕ Q",
+    "**2^{n} ≥ N** for counters",
+    "Truth table → **SOP** → Karnaugh",
+    "**Gray** order and groups of powers of 2"
+   ],
+   "narracion": [
+    "To take to the exam: two-to-n-to-one multiplexer and one-to-two-to-n demultiplexer. The D, the J K and the T have their equations. A counter needs two to the n greater than or equal to N. And from the truth table the sum of products is obtained, which is simplified with Karnaugh, using Gray order and groups of powers of two."
+   ]
+  }
+ ]
+}

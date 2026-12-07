@@ -1,0 +1,223 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Service Strategy: government, suppliers and value (utility and warranty)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 2",
+   "titulo": "Service Strategy: government, suppliers and value",
+   "subtitulo": "Service strategy, types of provider and utility and warranty",
+   "narracion": [
+    "In this video we see the ITIL service strategy: its purpose and scope, its components, governance, types of service provider, and how the value is composed with utility and warranty."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Purpose and scope of Service Strategy",
+   "a": {
+    "tag": "Purpose",
+    "color": "verde",
+    "items": [
+     "Defines **perspective, position, plans and patterns** of the supplier",
+     "To meet the **business results** of the organization",
+     "**The strategy defines the requirements**, not the other way around"
+    ]
+   },
+   "b": {
+    "tag": "scope",
+    "color": "rojo",
+    "items": [
+     "Strategy to **deliver** customer services",
+     "Strategy to **manage** these services",
+     "Principles and processes of **service management**"
+    ]
+   },
+   "narracion": [
+    "The purpose of service strategy is to define the perspective, position, plans and patterns that a supplier needs to meet the organization's business results. The strategy defines the requirements, not the other way around.",
+    "The scope includes the strategy for delivering the services, the strategy for managing them, and the principles and processes of service management. It is one thing to provide the service and another to manage it."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Strategy Components",
+   "columnas": [
+    "components",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Service architecture",
+     "Technology, structure, suppliers and assets"
+    ],
+    [
+     "Voice of the customer and Kano model",
+     "Take into account the customer's opinion"
+    ],
+    [
+     "Efficiency",
+     "Doing it right: processes, savings, resources"
+    ],
+    [
+     "Effectiveness",
+     "Achieve the result, how quickly it is achieved"
+    ],
+    [
+     "Competence",
+     "Understand where we are compared to competitors"
+    ]
+   ],
+   "nota": "Lean and Six Sigma: the strategy is thought in the long term, with statistical quality",
+   "narracion": [
+    "The components of the strategy. The service architecture: technology, organizational structure, providers and assets. The voice of the customer and the Kano model: taking into account the customer's opinion. Efficiency: doing it well, with good processes, savings and resources. Effectiveness: achieving the result, and how quickly it is achieved. And the competition: understand where the competitors are and where we are. The strategy is thought in the long term, with methodologies such as Lean and Six Sigma."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "government",
+   "a": {
+    "tag": "What do you define",
+    "color": "verde",
+    "items": [
+     "**Directions, policies and rules** common to the business and IT",
+     "Ensures **policies are implemented**",
+     "Required **processes** are followed well"
+    ]
+   },
+   "b": {
+    "tag": "What's included",
+    "color": "rojo",
+    "items": [
+     "**Roles and responsibilities**",
+     "**Measurement and reporting**",
+     "**Actions** to resolve detected problems"
+    ]
+   },
+   "narracion": [
+    "The government defines the directions, policies and rules common to the business and technology, and ensures that the policies are implemented and that the required processes are followed correctly.",
+    "It includes defining roles and responsibilities, measuring and reporting, and taking actions to resolve detected problems."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of service providers",
+   "columnas": [
+    "guy",
+    "Yam",
+    "Features"
+   ],
+   "filas": [
+    [
+     "Type I",
+     "Internal supplier",
+     "IT embedded in a business unit"
+    ],
+    [
+     "Type II",
+     "Shared services unit",
+     "Services for several units of the same organization"
+    ],
+    [
+     "Type III",
+     "Third party provider",
+     "Provides services to external clients (outsourcing)"
+    ]
+   ],
+   "nota": "The service portfolio is the complete set of services managed by the provider",
+   "narracion": [
+    "The types of service providers. Type one is the internal supplier, with technology embedded in a business unit. Type two is the shared services unit, which serves several units of the same organization. And type three is the external provider, which provides services to external clients, as in outsourcing. The service portfolio is the complete set of services managed by the provider."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Value composition: utility and warranty",
+   "a": {
+    "tag": "utility",
+    "color": "verde",
+    "items": [
+     "**What the customer gets**",
+     "The **functionality** that supports your result",
+     "Question: **Does it do what I need**?"
+    ]
+   },
+   "b": {
+    "tag": "Warranty",
+    "color": "rojo",
+    "items": [
+     "**How the service is delivered**",
+     "**Availability, capacity, continuity and security**",
+     "Question: **does it work when I need it**?"
+    ]
+   },
+   "narracion": [
+    "The value is made up of utility and warranty. The utility is what the client gets: the functionality that supports its result. Answer if it serves what you need.",
+    "The warranty is how the service is delivered: availability, capacity, continuity and security. Answer if it works when needed. To create value you need both."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the value composition, the utility is:",
+   "opciones": [
+    "How the service is delivered",
+    "What the customer gets",
+    "The cost of the service",
+    "The contract"
+   ],
+   "correcta": "b",
+   "explicacion": "Utility = what the customer gets; warranty = how it is delivered.",
+   "explicacion_voz": "Utility = what the customer gets; warranty = how it is delivered."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What type of provider is a shared services unit?",
+   "opciones": [
+    "Type I (internal)",
+    "Type III (external)",
+    "Type IV",
+    "Type II"
+   ],
+   "correcta": "d",
+   "explicacion": "Type II is the shared services unit.",
+   "explicacion_voz": "Type II is the shared services unit."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to the service strategy:",
+   "opciones": [
+    "The requirements define the strategy",
+    "The budget defines the strategy",
+    "The strategy defines the requirements",
+    "Competitors define the strategy"
+   ],
+   "correcta": "c",
+   "explicacion": "The strategy defines the requirements, not the other way around.",
+   "explicacion_voz": "The strategy defines the requirements, not the other way around."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A fintech offers a digital wallet. (a) Identify your utility and its warranty. (b) If the IT area is from the same company and the infrastructure is in an external cloud, what types of provider appear? (c) What happens to the value if the service is very complete but crashes often?",
+   "narracion_enunciado": "A fintech offers a digital wallet. Identifies your utility and its warranty. If the IT area is from the same company and the infrastructure is in an external cloud, what types of provider appear. And what happens to the value if the service is very complete but fails often.",
+   "solucion": [
+    "**Utility**: send, receive and pay money (the functionality the client needs)",
+    "**Warranty**: high availability, security, peak capacity and continuity",
+    "Own IT = **Type I** (internal) · external cloud = **Type III** (external provider)",
+    "If it crashes frequently, **the warranty fails** → the value is destroyed even if there is a lot of utility"
+   ],
+   "narracion_solucion": [
+    "The utility is to send, receive and pay money, the functionality that the client needs. The warranty is high availability, security, peak hour capacity and continuity. The own IT area is a type one, internal provider, and the external cloud is a type three, external provider. And if the service goes down frequently, the warranty fails, and the value is destroyed even if there is a lot of utility."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**The strategy defines the requirements**",
+    "Components: **architecture, voice of the customer, efficiency, effectiveness, competition**",
+    "**Governance**: rules, roles, measurement and actions",
+    "Suppliers: **Type I internal · II shared · III external**",
+    "**Value = utility (what) + warranty (how)**"
+   ],
+   "narracion": [
+    "To take the exam: the strategy defines the requirements. Its components are architecture, voice of the customer, efficiency, effectiveness and competence. The government sets rules, roles, measurements and actions. The providers are type one internal, type two shared and type three external. And the value is utility, what you get, plus warranty, how it is delivered."
+   ]
+  }
+ ]
+}

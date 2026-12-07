@@ -1,52 +1,52 @@
-# Evaluar y afinar la skill con casos
+# Evaluating and tuning the skill with cases
 
-Este ciclo se repite caso por caso: **resolver → cronometrar → evaluar → afinar**. Cada vuelta
-deja la skill un poco mejor y queda registrada en `HISTORIAL.md` y en `git log`.
+This cycle repeats case by case: **solve → time → evaluate → tune**. Each round
+leaves the skill a little better and is recorded in `HISTORY.md` and in `git log`.
 
-## 1. Resolver un caso con la skill real (≈ 40–60 min)
+## 1. Solve a case with the real skill (≈ 40–60 min)
 
 ```bash
-~/.claude/skills/mvp-videos/eval/correr_caso.sh 7            # eval/casos/caso-07.md
-~/.claude/skills/mvp-videos/eval/correr_caso.sh /ruta/otro-caso.md ~/mvp-evaluacion 30
+~/.claude/skills/mvp-videos/eval/run_case.sh 7            # eval/cases/case-07.md
+~/.claude/skills/mvp-videos/eval/run_case.sh /path/other-case.md ~/mvp-evaluacion 30
 ```
 
-El script abre una sesión de Claude Code sin interfaz que invoca `/mvp-videos` tal como lo
-haría una persona. Deja en `~/mvp-evaluacion/caso-NN/`:
-- `sesion.jsonl`: cada evento con su hora;
-- `TIEMPOS_SESION.md`: hitos, cada subagente con su duración y con cuántos corrió en
-  paralelo, y las herramientas más lentas;
-- `RESPUESTA.md`;
-- el MVP en `mvp/`, con sus contenedores corriendo en el puerto `9000 + N × 10`.
+The script opens a headless Claude Code session that invokes `/mvp-videos` just as
+a person would. It leaves in `~/mvp-evaluacion/case-NN/`:
+- `session.jsonl`: every event with its time;
+- `SESSION_TIMES.md`: milestones, each subagent with its duration and how many ran in
+  parallel, and the slowest tools;
+- `ANSWER.md`;
+- the MVP in `mvp/`, with its containers running on port `9000 + N × 10`.
 
-## 2. Evaluar y afinar (workflow guardado)
+## 2. Evaluate and tune (saved workflow)
 
-En Claude Code, pide: «corre el workflow evaluar-afinar-mvp con args
-`{caso: "07", run: "~/mvp-evaluacion/caso-07", puerto: 9070}`». También funciona pasando
-`scriptPath: ~/.claude/workflows/evaluar-afinar-mvp.js`; hay una copia en esta carpeta.
+In Claude Code, ask: "run the evaluate-refine-mvp workflow with args
+`{case: "07", run: "~/mvp-evaluacion/case-07", port: 9070}`". It also works by passing
+`scriptPath: ~/.claude/workflows/evaluate-refine-mvp.js`; there is a copy in this folder.
 
-- **3 evaluadores en paralelo** (agente `evaluador-mvp`), cada uno con una lente:
-  - proceso y caso;
-  - técnica (corre pruebas, humo y fallas);
-  - visual (capturas del frontend y del HTML).
-  Califican con `RUBRICA.md` (48 puntos) y explican qué instrucción de la skill causó cada
+- **3 evaluators in parallel** (agent `evaluator-mvp`), each with one lens:
+  - process and case;
+  - technical (runs tests, smoke and failures);
+  - visual (frontend and HTML screenshots).
+  They score with `RUBRIC.md` (48 points) and explain which skill instruction caused each
   error.
-- **1 afinador** (agente `afinador-mvp`):
-  - aplica solo arreglos generales;
-  - verifica la skill (pruebas del simulador, generador del HTML, scripts);
-  - agrega la fila a `HISTORIAL.md` y hace el commit.
+- **1 tuner** (agent `refiner-mvp`):
+  - applies only general fixes;
+  - verifies the skill (simulator tests, HTML generator, scripts);
+  - adds the row to `HISTORY.md` and makes the commit.
 
-## 3. Limpiar
+## 3. Clean up
 
 ```bash
-docker compose -p eval-caso-07 down -v
+docker compose -p eval-case-07 down -v
 ```
 
-## Archivos
+## Files
 
-| Archivo | Qué es |
+| File | What it is |
 |---|---|
-| `casos/caso-01.md` … `caso-15.md` | Los 15 casos del material de práctica del examen privado |
-| `RUBRICA.md` | 24 criterios (A proceso · B caso · C HTML · D implementación · E simulación · F frontend · G académico · H honestidad) |
-| `correr_caso.sh`, `marcar_tiempo.py`, `cronometro.py` | Ejecución cronometrada |
-| `evaluar-afinar-mvp.js`, `evaluador-mvp.md`, `afinador-mvp.md` | Copias del workflow y de los agentes (los originales están en `~/.claude/workflows/` y `~/.claude/agents/`) |
-| `HISTORIAL.md` | Una fila por caso evaluado: puntajes, tiempos y commit del afinado |
+| `cases/case-01.md` … `case-15.md` | The 15 cases from the private exam practice material |
+| `RUBRIC.md` | 24 criteria (A process · B case · C HTML · D implementation · E simulation · F frontend · G academic · H honesty) |
+| `run_case.sh`, `mark_time.py`, `timer.py` | Timed run |
+| `evaluate-refine-mvp.js`, `evaluator-mvp.md`, `refiner-mvp.md` | Copies of the workflow and the agents (the originals are in `~/.claude/workflows/` and `~/.claude/agents/`) |
+| `HISTORY.md` | One row per evaluated case: scores, times and tuning commit |

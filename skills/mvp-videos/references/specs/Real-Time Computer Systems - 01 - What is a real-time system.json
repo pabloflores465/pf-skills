@@ -1,0 +1,192 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "What is a real-time system?",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 1",
+   "titulo": "What is a ==real-time== system?",
+   "subtitulo": "Deadline · hard, firm and soft · determinism · RTOS",
+   "narracion": [
+    "Review of computer systems in real time. Topic one: what is a real-time system. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Definition",
+   "items": [
+    "The **correction** depends on the **logical result** and the **instant** in which it occurs",
+    "Each task has a **deadline** or **deadline**",
+    "A **correct but late** answer is a **incorrect** answer",
+    "**Predictability** matters, not just speed"
+   ],
+   "narracion": [
+    "A real-time system is one where the correction depends not only on the logical result, but also on the instant at which it occurs. Each task has a deadline, or deadline. A correct but late answer is a wrong answer. That's why predictability matters, not just speed."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Hard, firm and soft",
+   "columnas": [
+    "guy",
+    "If you miss the deadline",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Hard** (duro)",
+     "**Catastrophic failure**",
+     "Airbag, pacemaker, ABS brakes"
+    ],
+    [
+     "**Firm** (firme)",
+     "The result is **no longer useful**, without serious damage",
+     "An expired sensor reading"
+    ],
+    [
+     "**Soft** (blando)",
+     "**Degrades quality**, still useful",
+     "Video streaming, gaming"
+    ]
+   ],
+   "nota": "The more serious the consequence, the stricter the real time rate",
+   "narracion": [
+    "There are three types. In hard real time, missing the deadline causes a catastrophic failure: an airbag, a pacemaker, the ABS brakes. On firm, firm, the late result is no longer useful, but it does not cause serious damage, such as an expired sensor reading. And in soft, missing the deadline only degrades the quality, as in video streaming."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Real time vs general purpose",
+   "a": {
+    "tag": "real time system",
+    "color": "verde",
+    "items": [
+     "Prioriza **determinismo**",
+     "Measures the **worst case**",
+     "It is usually **embedded**",
+     "Use an **RTOS**"
+    ]
+   },
+   "b": {
+    "tag": "General Purpose OS",
+    "items": [
+     "Prioritize **average performance** and comfort",
+     "Times **not guaranteed**",
+     "Runs on PC and servers",
+     "Examples: Windows, desktop Linux"
+    ]
+   },
+   "narracion": [
+    "A real-time system prioritizes determinism and measures the worst case. It is usually embedded and uses a real-time operating system, or R T O S.",
+    "A general-purpose operating system prioritizes average performance and convenience, and does not guarantee timing. It runs on computers and servers, such as Windows or Linux desktop."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Basic components of an RTOS",
+   "nodos": [
+    {
+     "titulo": "Kernel",
+     "texto": "RTOS core"
+    },
+    {
+     "titulo": "planner",
+     "texto": "Decide what task you run"
+    },
+    {
+     "titulo": "Interruptions",
+     "texto": "They respond to events"
+    },
+    {
+     "titulo": "Synchronization",
+     "texto": "Traffic lights, queues"
+    },
+    {
+     "titulo": "Memory",
+     "texto": "Controlled allocation"
+    }
+   ],
+   "pie": "RTOS simplifies design: software is divided into tasks with clear deadlines",
+   "narracion": [
+    "The basic components of an RTOS are: the kernel, which is the core; the planner, who decides which task runs; interrupt handling, which responds to events; synchronization and communication services, such as traffic lights and queues; and memory management. The RTOS simplifies design because the software is divided into tasks with clear deadlines."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "course project",
+   "items": [
+    "**Interactive game** with hardware, e.g. **Arduino**",
+    "Operates **autonomously**, without user during execution",
+    "**Monitors** the environment and detects **random events**",
+    "Respond within **established response times**"
+   ],
+   "narracion": [
+    "The course project is an interactive game with hardware, for example Arduino. It operates autonomously, monitors the environment, detects random events, and responds within set response times."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a real-time system, a correct answer that arrives after the deadline is:",
+   "opciones": [
+    "Always acceptable",
+    "Incorrect from the system's point of view",
+    "Faster than average",
+    "Typical of a desktop OS"
+   ],
+   "correcta": "b",
+   "explicacion": "The correction includes meeting the deadline.",
+   "explicacion_voz": "The correction includes meeting the deadline."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is an example of hard real time?",
+   "opciones": [
+    "video streaming",
+    "music player",
+    "airbag system",
+    "web browser"
+   ],
+   "correcta": "c",
+   "explicacion": "A late-arriving airbag causes a catastrophic failure.",
+   "explicacion_voz": "A late-arriving airbag causes a catastrophic failure."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The most important thing in a real-time system is:",
+   "opciones": [
+    "The average performance",
+    "Determinism and predictability",
+    "Memory size",
+    "The graphical interface"
+   ],
+   "correcta": "b",
+   "explicacion": "It is designed for the worst case, in a predictable way.",
+   "explicacion_voz": "It is designed for the worst case, in a predictable way."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Classify each system as hard, firm or soft and justify: (1) ABS brake control, (2) video call with occasional loss of frames, (3) temperature reading that has already expired and is discarded. (4) Why isn't a desktop OS good for (1)? ==Solve.==",
+   "narracion_enunciado": "Applied case. Classify each system as hard, firm or soft and justify. One: ABS brake control. Two: video call with occasional frame loss. Three: temperature reading that has already expired and is discarded. Four: why a desktop operating system is no good for ABS. Solve.",
+   "solucion": [
+    "(1) **Hard**: a delay can cause an **accident**",
+    "(2) **Soft**: losing frames only **degrades quality**",
+    "(3) **Firm**: the expired data is **no longer useful**, without serious damage",
+    "(4) Does not **guarantee times**: prioritize the **average**, not the **worst case**"
+   ],
+   "narracion_solucion": "Proposal. One: hard, because a delay can cause an accident. Two: soft, because losing frames only degrades the quality. Three: sign, because the expired data is no longer useful, but there is no serious damage. And four: a desktop operating system does not guarantee times, it prioritizes the average and not the worst case."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Real time:** correction = result **correct + on time**",
+    "**Hard / firm / soft** depending on the severity of missing the deadline",
+    "Prioritize **determinism**, not average speed",
+    "**RTOS:** kernel, scheduler, interrupts, synchronization, memory"
+   ],
+   "narracion": [
+    "To take the exam. In real time the correction is a correct and timely result. It is classified as hard, firm and soft depending on the severity of missing the deadline. Prioritize determinism, not average speed. And an RTOS has kernel, scheduler, interrupts, synchronization and memory."
+   ]
+  }
+ ]
+}

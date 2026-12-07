@@ -1,0 +1,244 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Recurrent networks: prediction and text generation",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 5",
+   "titulo": "Recurrent networks: prediction and text generation",
+   "subtitulo": "RNN, LSTM, time series and temperature sampling",
+   "narracion": [
+    "In this video we see recurrent neural networks: how they process sequences with a hidden state, the vanishing gradient problem and L S T M gates, and their applications in time series prediction and text generation."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The recurring network (RNN)",
+   "formulas": [
+    {
+     "nombre": "hidden status",
+     "expr": "hₜ = tanh( Wₓ·xₜ + W_h·hₜ₋₁ + b )",
+     "nota": "Same weights at all time steps (shared)"
+    },
+    {
+     "nombre": "exit",
+     "expr": "yₜ = W_y·hₜ + c",
+     "nota": "Prediction at every step or just the last one"
+    },
+    {
+     "nombre": "Training",
+     "expr": "BPTT: backpropagation through time",
+     "nota": "The network is 'unrolled' in T steps and the chain rule is applied"
+    }
+   ],
+   "narracion": [
+    "In a recurrent network, the hidden state h t is the hyperbolic tangent of W x times x t, plus W h times the previous state, plus a bias. The same weights are shared across all time steps. The output is W and for h t plus c, in each step or only in the last one. It is trained with backpropagation over time: the network is unrolled in T steps and the chain rule is applied."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: h₀ = 0 · hₜ = tanh(0.5 ·xₜ + 0.8 ·hₜ₋₁) · x = (1, −1)",
+   "columnas": [
+    "Step t",
+    "Calculation",
+    "hₜ"
+   ],
+   "filas": [
+    [
+     "1",
+     "tanh(0.5·1 + 0.8·0) = tanh(0.5)",
+     "0.462"
+    ],
+    [
+     "2",
+     "tanh(0.5·(−1) + 0.8·0.462) = tanh(−0.130)",
+     "−0.129"
+    ]
+   ],
+   "nota": "The h state summarizes the history of the sequence",
+   "narracion": [
+    "With h zero equal to zero and the rule h t equal to the hyperbolic tangent of zero point five times x t plus zero point eight times h above, and the sequence one, minus one: In step one, h one is the hyperbolic tangent of zero point five, zero point four hundred and sixty-two. In step two, it is the hyperbolic tangent of negative zero point five plus zero point eight times zero point four hundred sixty-two, that is, negative zero point thirteen: minus zero point one hundred twenty-nine. State h summarizes the history of the sequence."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Fading or exploding gradient",
+   "a": {
+    "tag": "problem",
+    "color": "rojo",
+    "items": [
+     "The gradient traverses **T steps**: product of T factors",
+     "Factor **< 1** → **fades**: 0.8^10 ≈ 0.11 · 0.8^50 ≈ 1.4·10⁻⁵",
+     "Factor **> 1** → **explota**: 1.2^50 ≈ 9100",
+     "Does not learn **long dependencies**"
+    ]
+   },
+   "b": {
+    "tag": "Solutions",
+    "color": "verde",
+    "items": [
+     "**LSTM** and **GRU**: gates that control the flow",
+     "**Gradient clipping** (clipping) against explosion",
+     "Proper initialization, **ReLU**, residual connections",
+     "**Transformers**: attention instead of recurrence"
+    ]
+   },
+   "narracion": [
+    "The gradient traverses T steps, as a product of T factors. If the factor is less than one, it vanishes: zero point eight to the tenth is close to zero point eleven, and at fifty, one point four times ten to the minus five. If it is greater than one, it explodes: one point two to the fifty is about nine thousand one hundred. Thus the network does not learn long dependencies.",
+    "The solutions are L S T M and G R U, with gates, gradient clipping against explosion, and transformers, with attention instead of recurrence."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "LSTM: gates",
+   "formulas": [
+    {
+     "nombre": "Gates (σ ∈ (0,1))",
+     "expr": "fₜ = σ(·)  olvido  ·  iₜ = σ(·)  entrada  ·  oₜ = σ(·)  salida",
+     "nota": "Each = σ(W·[hₜ₋₁, xₜ] + b)"
+    },
+    {
+     "nombre": "memory cell",
+     "expr": "cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ gₜ     (gₜ = tanh(·), candidato)",
+     "nota": "If fₜ ≈ 1: memory passes almost intact → stable gradient"
+    },
+    {
+     "nombre": "hidden status",
+     "expr": "hₜ = oₜ ⊙ tanh(cₜ)",
+     "nota": "GRU: 2 gates (refresh and reset), no separate cell"
+    }
+   ],
+   "narracion": [
+    "The L S T M has three sigmoid gates: forget, input and output. The memory cell is the forgetting gate for the previous cell, plus the input gate for the candidate. If the forgetting gate is closed to one, the memory passes almost intact and the gradient is stable. The hidden state is the exit gate along the hyperbolic tangent of the cell. The G R U simplifies with two gates, update and reset, without a separate cell."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Applications: prediction and text generation",
+   "columnas": [
+    "Task",
+    "Entry → exit",
+    "loss"
+   ],
+   "filas": [
+    [
+     "Time series prediction",
+     "Window (x_{t−k}, …, x_{t−1}) → x_t",
+     "Mean square error (MSE)"
+    ],
+    [
+     "Text generation",
+     "Previous text → distribution of the next token (softmax)",
+     "Cross entropy"
+    ],
+    [
+     "Step by step generation",
+     "A token is sampled and fed again",
+     "—"
+    ]
+   ],
+   "nota": "Sampling with temperature: pᵢ = exp(zᵢ / T) / Σ exp(zⱼ / T)",
+   "narracion": [
+    "In time series prediction, one window of past values predicts the next, with root mean square error. In text generation, the previous text produces a distribution over the next token with softmax, with cross entropy. It is generated step by step: a token is sampled and fed back to the network. Temperature sampling divides the output values by T before applying softmax."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Temperature when generating text: logits z = (2, 1, 0)",
+   "columnas": [
+    "T",
+    "Probabilities (softmax(z / T))",
+    "effect"
+   ],
+   "filas": [
+    [
+     "0.5",
+     "(0.867, 0.117, 0.016)",
+     "Almost deterministic, repetitive"
+    ],
+    [
+     "1",
+     "(0.665, 0.245, 0.090)",
+     "Original distribution"
+    ],
+    [
+     "2",
+     "(0.506, 0.307, 0.186)",
+     "More diverse and risky"
+    ]
+   ],
+   "nota": "T → 0: always the most probable (greedy) Large T: almost uniform",
+   "narracion": [
+    "With output values two, one, zero: with temperature zero point five, the probabilities are zero point eight hundred sixty-seven, zero point one hundred seventeen and zero point zero sixteen: almost deterministic and repetitive. With temperature one, the original distribution: zero point six hundred sixty-five, zero point two hundred forty-five and zero point ninety. And with temperature two, zero point five hundred six, zero point three hundred seven and zero point one hundred eighty-six: more diverse and risky."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which LSTM mechanism combats gradient fading?",
+   "opciones": [
+    "The bias",
+    "Batch normalization",
+    "The gates and the memory cell",
+    "The loss function"
+   ],
+   "correcta": "c",
+   "explicacion": "The cell with forget gate ≈ 1 preserves the gradient.",
+   "explicacion_voz": "The cell with forget gate ≈ 1 preserves the gradient."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "By lowering the temperature T in text generation, the sampling becomes:",
+   "opciones": [
+    "More deterministic",
+    "More random",
+    "uniform",
+    "Impossible"
+   ],
+   "correcta": "a",
+   "explicacion": "Low T accentuates the most probable token.",
+   "explicacion_voz": "Low T accentuates the most probable token."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A key feature of an RNN is that:",
+   "opciones": [
+    "Use a convolution kernel",
+    "Only works with images",
+    "you have no state",
+    "Share the same weights at all time steps"
+   ],
+   "correcta": "d",
+   "explicacion": "The same weights are applied to each step in the sequence.",
+   "explicacion_voz": "The same weights are applied to each step in the sequence."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A scalar RNN uses h_t = tanh(0.5·x_t + 0.8·h_{t−1}) with h₀ = 0. Calculate h₁ and h₂ for x = (2, 1). Then, for logits z = (2, 1, 0), calculate the probabilities with T = 0.5 and decide whether T = 0.5 or T = 2 is better for generating creative text.",
+   "narracion_enunciado": "A scalar R N N uses h t equal to the hyperbolic tangent of zero point five times x t, plus zero point eight times h above, with h zero equal to zero. Calculate h one and h two for x equals two, one. Then, for z values equal to two, one, zero, calculate the probabilities with T equal to zero point five and decide whether T of zero point five or T of two is better for generating creative text.",
+   "solucion": [
+    "**h₁** = tanh(0.5·2 + 0) = tanh(1) ≈ **0.762**",
+    "**h₂** = tanh(0.5·1 + 0.8·0.762) = tanh(1.110) ≈ **0.804**",
+    "z/T with T = 0.5: (4, 2, 0) → e: (54.60, 7.389, 1), sum 62.99",
+    "**Probabilities** ≈ **(0.867, 0.117, 0.016)** → almost deterministic",
+    "**creative** text: **T = 2** (more diverse); T = 0.5 for **accurate** responses"
+   ],
+   "narracion_solucion": [
+    "H one is the hyperbolic tangent of one, zero point seven hundred sixty-two. H two is the hyperbolic tangent of zero point five plus zero point eight times zero point seven hundred sixty-two, that is, one point one hundred ten: close to zero point eight hundred four. With T of zero point five, z between T is four, two, zero, with exponentials fifty-four point sixty, seven point three hundred eighty-nine and one, sum sixty-two point ninety-nine. The probabilities are zero point eight hundred sixty-seven, zero point one hundred seventeen and zero point zero sixteen: almost deterministic. For creative text, T of two is suitable, more diverse, and T of zero point five for precise answers."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**hₜ = tanh(Wₓxₜ + W_h hₜ₋₁ + b)**: shared weights",
+    "**BPTT**; gradient **fades or explodes**",
+    "**LSTM**: gates **f, i, o** and cell **cₜ** · **GRU**",
+    "Prediction: window → next · text: **softmax** per token",
+    "**Temperature**: Low T = deterministic, High T = diverse"
+   ],
+   "narracion": [
+    "Takeaway: the recurrent network computes h t with hyperbolic tangent and shared weights, and is trained with backpropagation over time, where the gradient can fade or explode. The L S T M uses forget, input and output gates and a memory cell, and the G R U is a simplified version. They are used to predict time series and generate text with softmax per token. And temperature controls diversity: low is deterministic and high is diverse."
+   ]
+  }
+ ]
+}

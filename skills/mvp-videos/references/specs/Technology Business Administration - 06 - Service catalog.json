@@ -1,0 +1,229 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Service catalog",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 6",
+   "titulo": "Service catalog",
+   "subtitulo": "A single source of information on current services",
+   "narracion": [
+    "In this video we see the ITIL service catalog: its purpose, what it contains, the KISS principle, what it is used for, and its two- and three-level views."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Service catalog management",
+   "a": {
+    "tag": "Purpose",
+    "color": "verde",
+    "items": [
+     "**A single source** of consistent information",
+     "Of all **operational** services and those that are being prepared",
+     "**Widely available** to those authorized"
+    ]
+   },
+   "b": {
+    "tag": "What is",
+    "color": "rojo",
+    "items": [
+     "**Database** with information on current services",
+     "It is **part of the portfolio** of services",
+     "Is **involved** in all system services"
+    ]
+   },
+   "narracion": [
+    "The purpose of the service catalog is to provide and maintain a single consistent source of information on all operational services and those preparing to operate, and to ensure that it is widely available to those authorized.",
+    "The catalog is a database with information on current services, including those available for deployment. It is part of the service portfolio, and is involved in all system services."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "What does the catalog include?",
+   "columnas": [
+    "elements",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Deliverables",
+     "What the customer receives from the service"
+    ],
+    [
+     "Prices",
+     "Cost or collection model"
+    ],
+    [
+     "Contact points",
+     "Who to go to"
+    ],
+    [
+     "How to order",
+     "Procedure to request it"
+    ],
+    [
+     "Maintenance",
+     "Update it and check if a service is retired"
+    ]
+   ],
+   "nota": "KISS (Keep It Simple, Stupid): Don't overload database columns",
+   "narracion": [
+    "The catalog includes deliverables, prices, contact points and how to order the service. It should be updated periodically to be relevant and provide value, and review whether a service should be retired. The K I S S principle applies, keep it simple: do not overload the database columns."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Catalog uses",
+   "columnas": [
+    "who",
+    "What do you use it for?"
+   ],
+   "filas": [
+    [
+     "Level and supplier managers",
+     "Understand and manage customer services and support"
+    ],
+    [
+     "Relationship managers",
+     "Recommend or sell services, such as a shopping catalog"
+    ],
+    [
+     "service desk",
+     "Quick reference guide"
+    ],
+    [
+     "Users",
+     "Product catalog: standard services and requests"
+    ],
+    [
+     "All",
+     "Show the relative criticality of each service"
+    ]
+   ],
+   "nota": "It also allows matching demand patterns with underutilized services.",
+   "narracion": [
+    "The uses. Service level and supplier managers use it to understand and manage services. Relationship managers, to recommend or sell services, such as a shopping catalog. The service desk, as a quick reference guide. Users, as a product catalog, with standard services and requests. And all, to see the relative criticality of each service. It also allows matching demand patterns with underutilized services."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Catalog views",
+   "a": {
+    "tag": "Two views (the easiest)",
+    "color": "verde",
+    "items": [
+     "**Business services catalog**",
+     "**Technical services catalog**",
+     "Separate what the customer sees from what IT holds"
+    ]
+   },
+   "b": {
+    "tag": "Three views",
+    "color": "rojo",
+    "items": [
+     "**Wholesale customer view** (wholesale)",
+     "**Retail customer view** (retail)",
+     "**Support Services View**"
+    ]
+   },
+   "narracion": [
+    "The catalog can have two views, the easiest one: the business services catalog and the technical services catalog. Separate what the customer sees from what IT holds.",
+    "Or three views: that of a wholesale client, that of a retail client, and that of support services. This shows the majority of customers."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Catalog management activities",
+   "pasos": [
+    {
+     "titulo": "Agree and document the definition of each service",
+     "texto": ""
+    },
+    {
+     "titulo": "Produce and maintain the catalog, consistent with the portfolio",
+     "texto": ""
+    },
+    {
+     "titulo": "Coordinate with all parts of the business",
+     "texto": ""
+    },
+    {
+     "titulo": "Review periodically and remove obsolete items",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The activities. Agree and document the definition of each service.",
+    "Produce and maintain the catalog, consistent with the portfolio.",
+    "Coordinate with all parts of the business.",
+    "And review periodically, removing what is obsolete. Time limitations on services also help reduce costs."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The service catalog is:",
+   "opciones": [
+    "A list of employees",
+    "A single consistent source of information for operational services",
+    "The annual IT budget",
+    "A user manual"
+   ],
+   "correcta": "b",
+   "explicacion": "It is the only consistent source of information for operational services.",
+   "explicacion_voz": "It is the only consistent source of information for operational services."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What does it mean to apply KISS to the catalog?",
+   "opciones": [
+    "Charge more for each service",
+    "Hide retired services",
+    "Duplicate information in each view",
+    "Keep it simple, without overloading the columns"
+   ],
+   "correcta": "d",
+   "explicacion": "KISS = Keep It Simple, Stupid.",
+   "explicacion_voz": "KISS = Keep It Simple, Stupid."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The three views of the service catalog are:",
+   "opciones": [
+    "Wholesale customer, retail customer and support services",
+    "Business, technical and financial",
+    "Strategy, design and operation",
+    "Internal, external and mixed"
+   ],
+   "correcta": "a",
+   "explicacion": "Wholesale, retail and supporting services.",
+   "explicacion_voz": "Wholesale, retail and supporting services."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company creates its service catalog with 14 columns per service, hasn't updated it in a year, and still lists a service that is no longer offered. (a) What principle is violated by having so many columns? (b) What problem does not update it cause? (c) Which view would you use for the business area and which for the technical team?",
+   "narracion_enunciado": "A company creates its service catalog with fourteen columns per service, hasn't updated it in a year, and still lists a service that is no longer offered. What principle is violated by having so many columns. What problem does not update it cause. And which view would you use for the business area and which for the technical team.",
+   "solucion": [
+    "**KISS** is violated: you must leave only essential columns (deliverables, price, contact, how to order)",
+    "An outdated catalog **loses relevance and value**: it deceives the customer and the service desk",
+    "You must **remove the obsolete service** and update periodically",
+    "Business → **business services catalog** · technical team → **technical services catalog**"
+   ],
+   "narracion_solucion": [
+    "The K I S S principle is violated: you must leave only essential columns, such as deliverables, price, contact and how to order. An outdated catalog loses relevance and value, and deceives the customer and the service desk, so the obsolete service must be removed and updated periodically. For the business area, the business services catalog is used, and for the technical team, the technical services catalog is used."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Catalog** = database of current services, part of the portfolio",
+    "Includes **deliverables, prices, contacts and how to order**",
+    "**KISS** and **periodic maintenance**",
+    "Views: **2** (business/technical) or **3** (wholesale/retail/support)",
+    "Uses: **sales, service desk, users, criticality**"
+   ],
+   "narracion": [
+    "To take to the exam: the catalog is a database of current services, part of the portfolio. Includes deliverables, pricing, contacts and how to order. K I S S and periodic maintenance are applied. It has two views, business and technical, or three, wholesale, retail and support. And it is used for sales, service desk, users and criticality of services."
+   ]
+  }
+ ]
+}

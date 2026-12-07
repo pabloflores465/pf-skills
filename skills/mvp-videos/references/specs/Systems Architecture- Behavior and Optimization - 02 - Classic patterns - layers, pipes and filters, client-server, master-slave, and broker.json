@@ -1,0 +1,232 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Classic patterns - layers, pipes and filters, client-server, master-slave, and broker",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 2",
+   "titulo": "==Classic== architecture patterns",
+   "subtitulo": "Layers · pipes and filters · client-server · master-slave · broker",
+   "narracion": [
+    "A review of systems architecture. Topic two: classic architectural patterns. We will look at layers, pipes and filters, client-server, master-slave, and broker. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Layers",
+   "nodos": [
+    {
+     "titulo": "Presentation",
+     "texto": "user interface"
+    },
+    {
+     "titulo": "Business",
+     "texto": "rules and logic"
+    },
+    {
+     "titulo": "Data",
+     "texto": "persistence"
+    }
+   ],
+   "pie": "**Stacked** levels of abstraction; each layer **only uses the one below**. It makes **maintenance and replacement** easier. Risk: **overhead** from traversing layers.",
+   "narracion": [
+    "In layers, levels of abstraction are stacked: presentation, business, and data. Each layer only uses the layer below. This makes maintenance and replacement of a layer easier. The risk is the overhead of having to traverse all the layers."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Pipes and filters",
+   "nodos": [
+    {
+     "titulo": "Input",
+     "texto": "source data"
+    },
+    {
+     "titulo": "Filter",
+     "texto": "transforms"
+    },
+    {
+     "titulo": "Filter",
+     "texto": "transforms"
+    },
+    {
+     "titulo": "Output",
+     "texto": "result"
+    }
+   ],
+   "pie": "**Filters** transform, **pipes** connect. Examples: compilers, **ETL**, Unix pipes. **Reusable and independent** filters.",
+   "narracion": [
+    "In pipes and filters, data flows through filters that transform it, joined by pipes that connect them. Examples: compilers, ETL processes, and Unix pipes. The filters are reusable and independent of one another."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Client-server",
+   "nodos": [
+    {
+     "titulo": "Clients",
+     "texto": "many, they request services"
+    },
+    {
+     "titulo": "protocol",
+     "texto": "HTTP, SQL"
+    },
+    {
+     "titulo": "server",
+     "texto": "offers the services"
+    }
+   ],
+   "pie": "One server serves **many clients**. It evolves into **N layers**.",
+   "narracion": [
+    "In client-server, a server offers services to many clients through a protocol, such as HTTP or SQL. This architecture evolves toward N layers."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Master-slave",
+   "a": {
+    "tag": "How it works",
+    "color": "verde",
+    "items": [
+     "The **master** distributes the work among **identical slaves**",
+     "The master **combines** the results",
+     "Useful in **parallel computing**"
+    ]
+   },
+   "b": {
+    "tag": "DB replicas",
+    "items": [
+     "**Writes** to the master",
+     "**Reads** from the slaves",
+     "Distributes the query load"
+    ]
+   },
+   "narracion": [
+    "In master-slave, the master distributes the work among identical slaves and combines the results. It is used in parallel computing.",
+    "In database replicas, writes go to the master and reads are spread across the slaves."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Broker",
+   "nodos": [
+    {
+     "titulo": "client",
+     "texto": "sends a request"
+    },
+    {
+     "titulo": "Broker",
+     "texto": "receives and routes"
+    },
+    {
+     "titulo": "Servers / devices",
+     "texto": "registered with the broker"
+    }
+   ],
+   "pie": "Messaging middleware. ADD example: the **smart lamp** forwards orders to **N bulbs**.",
+   "narracion": [
+    "The broker is an intermediary component that receives requests and routes them to the registered servers or devices. It is messaging middleware. For example, in the smart lamp, the broker forwards the orders to many bulbs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Comparative summary",
+   "columnas": [
+    "pattern",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Layers",
+     "Stacked levels; each one uses the one below"
+    ],
+    [
+     "Pipes and filters",
+     "Data transformed step by step"
+    ],
+    [
+     "Client-server",
+     "One server, many clients"
+    ],
+    [
+     "Master-slave",
+     "Work distribution and replicas"
+    ],
+    [
+     "Broker",
+     "Intermediary that routes requests"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "To summarize: layers are stacked levels. Pipes and filters transform data step by step. Client-server has one server and many clients. Master-slave distributes work and replicates. And the broker is an intermediary that routes requests."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A database receives all writes on one node and spreads reads across several replicas. Which pattern is it?",
+   "opciones": [
+    "Broker",
+    "Layers",
+    "Pipes and filters",
+    "Master-slave"
+   ],
+   "correcta": "d",
+   "explicacion": "Writes on the master and reads on the slaves: master-slave.",
+   "explicacion_voz": "Writes on the master and reads on the slaves is the master-slave pattern."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An intermediary component receives requests and routes them to the registered devices. Which pattern is it?",
+   "opciones": [
+    "Broker",
+    "Client-server",
+    "Layers",
+    "Master-slave"
+   ],
+   "correcta": "a",
+   "explicacion": "The broker receives and routes requests to the registered servers or devices.",
+   "explicacion_voz": "The broker receives and routes requests to the registered servers or devices."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the main risk of layered architecture?",
+   "opciones": [
+    "The filters are not reusable",
+    "A single server serves everyone",
+    "Overhead from traversing several layers",
+    "It does not allow replacing a layer"
+   ],
+   "correcta": "c",
+   "explicacion": "Each request must traverse layers: there can be overhead.",
+   "explicacion_voz": "Each request must traverse several layers, which can cause overhead."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A sales system: (1) a browser requests pages from a central server, (2) the nightly report cleans, converts, and loads data in chained steps, (3) heavy queries are spread across read-only replicas, (4) orders to thousands of sensors go through an intermediary. ==Assign the pattern to each point.==",
+   "narracion_enunciado": "Applied case. A sales system: one, a browser requests pages from a central server. Two, the nightly report cleans, converts, and loads data in chained steps. Three, heavy queries are spread across read-only replicas. Four, orders to thousands of sensors go through an intermediary. Assign the pattern to each point.",
+   "solucion": [
+    "(1) **Client-server**: the server offers services to many clients",
+    "(2) **Pipes and filters**: chained steps, ETL style",
+    "(3) **Master-slave**: writes on the master, reads on replicas",
+    "(4) **Broker**: routes the orders to the registered devices",
+    "The complete system can also use **layers** internally"
+   ],
+   "narracion_solucion": "Proposal. One: client-server. Two: pipes and filters, ETL style. Three: master-slave, with writes on the master and reads on replicas. Four: broker, which routes the orders to the registered devices. And the complete system can also use layers internally."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Layers:** stacked; risk of overhead",
+    "**Pipes and filters:** filters transform, pipes connect",
+    "**Client-server:** one server, many clients; evolves into N layers",
+    "**Master-slave:** distributes work; writes to master, reads from slaves",
+    "**Broker:** intermediary that routes requests"
+   ],
+   "narracion": [
+    "To take the exam. Layers: stacked, with risk of overhead. Pipes and filters: filters transform and pipes connect. Client-server: one server and many clients, evolves into N layers. Master-slave: distributes the work, writes on the master and reads on the slaves. And broker: an intermediary that routes requests."
+   ]
+  }
+ ]
+}

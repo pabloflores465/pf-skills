@@ -1,0 +1,207 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Web architecture: components (DNS, balancer, cache, CDN) and scalability",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 8",
+   "titulo": "Architecture ==web== and scalability",
+   "subtitulo": "DNS · balancer · servers · cache · queues · search · data · CDN",
+   "narracion": [
+    "Systems architecture review. Topic eight: web architecture. We will see its components: D N S, load balancer, servers, cache, work queues, search, data, cloud storage and C D N, in addition to scalability. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Route of a web request",
+   "nodos": [
+    {
+     "titulo": "DNS",
+     "texto": "domain name to IP address"
+    },
+    {
+     "titulo": "load balancer",
+     "texto": "distributed between servers"
+    },
+    {
+     "titulo": "Application servers",
+     "texto": "business logic"
+    },
+    {
+     "titulo": "DB, cache and services",
+     "texto": "data and support"
+    }
+   ],
+   "pie": "The **CDN** serves static assets from **perimeter** servers close to the user.",
+   "narracion": [
+    "This is how a petition travels. The D N S translates the domain name to an IP address. The load balancer distributes the requests between the application servers, which execute the business logic and are supported by databases, caches and services. The C D N serves static assets from edge servers close to the user."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Horizontal and vertical scaling",
+   "a": {
+    "tag": "Horizontal",
+    "color": "verde",
+    "items": [
+     "**More machines** are added to the group",
+     "**Fault Tolerant**",
+     "Allows you to **plan interruptions**",
+     "It is what is **preferred** on the web"
+    ]
+   },
+   "b": {
+    "tag": "Vertical",
+    "color": "rojo",
+    "items": [
+     "**More power** is added to a machine (CPU, RAM, disk)",
+     "It has a **limit**",
+     "Single point of failure"
+    ]
+   },
+   "pie": "The **load balancer** distributes requests so that no server is overloaded.",
+   "narracion": [
+    "There are two ways to scale. The horizontal adds more machines; It is fault tolerant and allows interruptions to be planned, which is why it is preferred on the web. The vertical adds more power to a machine, but it has a limit.",
+    "The load balancer makes horizontal scaling possible, spreading out requests so that no server is overloaded."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Components of web architecture (1 of 2)",
+   "columnas": [
+    "components",
+    "function"
+   ],
+   "filas": [
+    [
+     "DNS",
+     "Key-value lookup: domain to IP address"
+    ],
+    [
+     "load balancer",
+     "Route requests and avoid overloading servers"
+    ],
+    [
+     "Application servers",
+     "They execute business logic and respond to the user"
+    ],
+    [
+     "DB servers",
+     "Defines, insert, query, update and delete data"
+    ],
+    [
+     "Cache service",
+     "Key-value store for expensive results: faster response"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The D N S is a key value lookup from domain to IP address. The balancer routes requests and avoids overloading servers. Application servers execute the business logic. Database servers store and query data. And the cache service saves expensive-to-compute results to return them faster."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Components of web architecture (2 of 2)",
+   "columnas": [
+    "components",
+    "function"
+   ],
+   "filas": [
+    [
+     "Work queues and servers",
+     "**asynchronous** background job: a queue of jobs and servers that run them"
+    ],
+    [
+     "Full-text search",
+     "Use an **inverted index** (ElasticSearch, Solr, Algolia)"
+    ],
+    [
+     "Services",
+     "Separate applications: authentication, payments, data conversion"
+    ],
+    [
+     "Data",
+     "Pipeline: **firehose**, **warehouse** and converted storage"
+    ],
+    [
+     "cloud storage",
+     "Save and share files via REST API over HTTP (Amazon S3)"
+    ],
+    [
+     "CDN",
+     "Static assets served from **perimeter** servers"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Work queues run asynchronous tasks in the background. Full text search uses an inverted index, with tools like ElasticSearch. Services are separate applications, such as authentication and payments. The data pipeline has firehose, warehouse, and transformed storage. Cloud storage, such as Amazon S3, saves files with a REST API. And C D N serves static assets from edge servers."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Why is horizontal scaling preferred on the web?",
+   "opciones": [
+    "Because you don't need a balancer",
+    "Because it has a growth limit",
+    "Because it provides fault tolerance and does not have the vertical limit",
+    "Because it uses a single more powerful machine"
+   ],
+   "correcta": "c",
+   "explicacion": "Adding machines provides fault tolerance and avoids the vertical scaling limit.",
+   "explicacion_voz": "Adding machines provides fault tolerance and avoids the vertical scaling limit."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which component reduces latency by serving images and CSS from servers close to the user?",
+   "opciones": [
+    "CDN",
+    "DNS",
+    "Job queue",
+    "Inverted index"
+   ],
+   "correcta": "a",
+   "explicacion": "The CDN distributes static assets to edge servers.",
+   "explicacion_voz": "The C D N distributes static assets on edge servers close to the user."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Sending emails and generating reports in the background, without blocking the response to the user, is solved with:",
+   "opciones": [
+    "Cache service",
+    "load balancer",
+    "DNS Server",
+    "Job queue and job servers"
+   ],
+   "correcta": "d",
+   "explicacion": "The job queue runs asynchronous tasks with job servers.",
+   "explicacion_voz": "The job queue allows you to run asynchronous tasks with job servers."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An online store suffers slowness on Black Friday. (1) How to distribute traffic? (2) How to avoid consulting the DB on each visit to the catalog? (3) How to speed up photos and CSS for distant users? (4) Where to process the sending of confirmation emails? ==Propose components.==",
+   "narracion_enunciado": "Applied case. An online store suffers slowness on Black Friday. One: how to distribute traffic. Two: how to avoid consulting the database on each visit to the catalog. Three: How to speed up photos and C S S for distant users. Four: where to process the sending of confirmation emails. Suggest components.",
+   "solucion": [
+    "(1) **Load balancer** + **horizontal** scaling of application servers",
+    "(2) **Cache service** for catalog and expensive results",
+    "(3) **CDN** with edge servers for static assets",
+    "(4) **Job Queue** with job servers (asynchronous)",
+    "Bonus: **separate full-text search** for the catalog"
+   ],
+   "narracion_solucion": "Proposal. One: a load balancer with horizontal scaling of application servers. Two: a caching service for the catalog. Three: a C D N with edge servers for static assets. Four: a job queue with job servers, asynchronously. And as an extra, a separate full text search service for the catalogue."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Path:** DNS → balancer → application servers → DB, cache, services",
+    "**Horizontal Scaling** preferred: Fault tolerant, no vertical limit",
+    "**Cache** speeds up; **job queue** does the asynchronous thing",
+    "**Full-text:** inverted index; **data:** firehose, warehouse",
+    "**CDN:** static assets from edge servers"
+   ],
+   "narracion": [
+    "To take the exam. The path: D N S, balancer, application servers, and database, cache and services. Horizontal scaling is preferred, because it is fault tolerant. The cache does the accelerating thing and the job queue does the asynchronous thing. Full text search uses inverted index, and the data pipeline has firehose and warehouse. And C D N serves static assets from edge servers."
+   ]
+  }
+ ]
+}

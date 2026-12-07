@@ -1,0 +1,164 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Queuing theory I: Poisson and exponential arrivals",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 5",
+   "titulo": "Theory of ==tails== I: Poisson and exponential",
+   "subtitulo": "Queuing network · source population · arrival process · Poisson distribution",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic five: queuing theory, part one, with the arrival process, the Poisson distribution and the exponential. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a queuing system?",
+   "items": [
+    "Situation where **people, equipment or materials arrive** at a **service unit** and **wait** if the server is **busy**",
+    "The process is modeled as a **queue network**: **nodes** = groups of machines; **arcs** = itineraries between them",
+    "Elements: **source population**, **arrival process**, queue, server"
+   ],
+   "narracion": [
+    "A queuing system is a situation where people, equipment or materials arrive at a service unit and wait if the server is busy. The process is modeled as a queuing network: the nodes are groups of machines and the arcs are the paths between them. Its elements are the source population, the arrival process, the queue and the server."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Source population and arrival process",
+   "a": {
+    "tag": "Source population",
+    "color": "verde",
+    "items": [
+     "**Origin** of the entities requesting the service",
+     "Its basic characteristic is its **dimension**: **finite or infinite**"
+    ]
+   },
+   "b": {
+    "tag": "Arrivals process",
+    "items": [
+     "Formalize **how** the units arrive in the system",
+     "**Deterministic:** preset rules (maintenance schedule)",
+     "**Random:** only the **probability** is known; is described with a distribution"
+    ]
+   },
+   "narracion": [
+    "The source population is the origin of the entities that require the service; Its basic characteristic is its dimension, finite or infinite.",
+    "The arrivals process formalizes how units arrive in the system. It can be deterministic, with preset rules such as a maintenance schedule, or random, where only the probability is known and described with a probability distribution."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Poisson and exponential: two descriptions of arrivals",
+   "a": {
+    "tag": "Poisson (discreet)",
+    "color": "verde",
+    "items": [
+     "Describes the **number of arrivals** in a time interval **T**",
+     "**independent** arrivals between intervals",
+     "An arrival in a very short interval is **proportional** to its duration; **more than one** is insignificant"
+    ]
+   },
+   "b": {
+    "tag": "Exponential (continuous)",
+    "items": [
+     "Describes the **time between successive arrivals**",
+     "If the number of arrivals is **Poisson**, the time between arrivals is **exponential**",
+     "Average rate **λ** arrivals per unit of time"
+    ]
+   },
+   "pie": "**P(n arrivals in T) = e^{−λT}·(λT)^{n} / n!** · Average time between arrivals = **1/λ**",
+   "narracion": [
+    "The discrete Poisson distribution describes the number of arrivals in a time interval T. Arrivals are independent between intervals, the probability of one arrival in a very short interval is proportional to its duration, and the probability of more than one arrival is insignificant.",
+    "The exponential, continuous, describes the time between successive arrivals. If the number of arrivals is Poisson, the time between arrivals is exponential, with average lambda rate. The probability of n arrivals at time T is e to the minus lambda T, times lambda T to the n, over n factorial. The mean time between arrivals is one in lambda."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Calculus with Poisson",
+   "narracion": [
+    "An example, that of the workshop: fifty jobs arrive per eight-hour day. The hourly rate is fifty times eight, six point twenty five jobs per hour. The average time between arrivals is one in six point twenty-five, zero point sixteen hours, about nine point six minutes."
+   ],
+   "formulas": [
+    {
+     "nombre": "Poisson: number of arrivals in T",
+     "expr": "P(n) = e^{−λT} · (λT)^{n} / n!",
+     "nota": "λ = average arrival rate"
+    },
+    {
+     "nombre": "Hourly rate (workshop: 50 jobs in 8 hours)",
+     "expr": "λ = 50 / 8 = 6.25 jobs per hour"
+    },
+    {
+     "nombre": "Average time between arrivals",
+     "expr": "1/λ = 0.16 h ≈ 9.6 minutes"
+    }
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The distribution that describes the time between successive arrivals is:",
+   "opciones": [
+    "Poisson",
+    "Exponential",
+    "Binomial",
+    "geometric"
+   ],
+   "correcta": "b",
+   "explicacion": "The exponential describes the time between arrivals; Poisson the number of arrivals.",
+   "explicacion_voz": "The exponential describes the time between arrivals; the Poisson, the number of arrivals in an interval."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The basic characteristic of the source population is its:",
+   "opciones": [
+    "speed",
+    "Dimension: finite or infinite",
+    "Priority",
+    "Cost"
+   ],
+   "correcta": "b",
+   "explicacion": "The dimension: finite or infinite.",
+   "explicacion_voz": "The basic characteristic of the source population is its dimension, finite or infinite."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A preventive maintenance schedule is an example of an arrival process:",
+   "opciones": [
+    "Random",
+    "Deterministic",
+    "Poisson",
+    "Exponential"
+   ],
+   "correcta": "b",
+   "explicacion": "Deterministic: predetermined rules that set the time of arrival.",
+   "explicacion_voz": "Deterministic: predetermined rules that set the time of arrival."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An average of 12 customers per hour arrive at a window, as a Poisson process. (1) What is λ? (2) Average time between arrivals? (3) What distribution models the interarrival time? (4) Is the source population finite or infinite if anyone in the city can reach it? ==Solve.==",
+   "narracion_enunciado": "Applied case. An average of twelve customers arrive at a window per hour, like a Poisson process. One: what is lambda. Two: average time between arrivals. Three: what distribution models the interarrival time. Four: the source population is finite or infinite if anyone in the city can reach it. Solve.",
+   "solucion": [
+    "(1) **λ = 12 clients per hour**",
+    "(2) **1/λ = 1/12 h = 5 minutes**",
+    "(3) **Exponential**, with mean 1/λ",
+    "(4) **Infinite** (or very large): anyone can reach"
+   ],
+   "narracion_solucion": "Proposal. One: lambda is twelve clients per hour. Two: one in twelve of an hour, that is, five minutes. Three: the exponential, with half one between lambda. And four: infinite population, or very large, because anyone can arrive."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Queuing system:** arrivals, waiting and server; queuing network",
+    "**Source population:** finite or infinite",
+    "**Arrivals:** deterministic or random",
+    "**Poisson:** number of arrivals; **exponential:** time between arrivals",
+    "**λ:** rate; **1/λ:** average time between arrivals"
+   ],
+   "narracion": [
+    "To take the exam. A queuing system has arrivals, waiting and servers. The source population is finite or infinite. Arrivals can be deterministic or random. Poisson describes the number of arrivals, and exponential describes the time between arrivals. Lambda is the rate, and one lambda is the mean interarrival time."
+   ]
+  }
+ ]
+}

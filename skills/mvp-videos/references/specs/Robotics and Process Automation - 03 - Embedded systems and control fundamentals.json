@@ -1,0 +1,231 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Embedded systems and control fundamentals",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 3",
+   "titulo": "Embedded systems and control fundamentals",
+   "subtitulo": "Microcontrollers, PLC, FPGA, open and closed loop",
+   "narracion": [
+    "In this video we see embedded systems, microcontrollers, P L C and F P G A, and the control fundamentals: open and closed loop, transfer functions and block diagrams."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Embedded platforms",
+   "columnas": [
+    "Platform",
+    "What is",
+    "Typical use"
+   ],
+   "filas": [
+    [
+     "Microcontroller",
+     "CPU + memory + peripherals on one chip",
+     "Arduino, STM32, ESP32: robots and prototypes"
+    ],
+    [
+     "PLC",
+     "Rugged industrial controller, 24V I/O",
+     "Plant automation (ladder logic)"
+    ],
+    [
+     "FPGA",
+     "Reconfigurable logic in hardware",
+     "Parallel processing and high speed"
+    ]
+   ],
+   "nota": "An embedded system is a computer dedicated to a specific function.",
+   "narracion": [
+    "An embedded system is a computer dedicated to a specific function. The microcontroller integrates processor, memory and peripherals on a chip, such as Arduino, S T M thirty-two or E S P thirty-two, and is used in robots and prototypes. The P L C is a robust industrial controller with twenty-four volt inputs and outputs, programmed in ladder logic. And the F P G A is hardware reconfigurable logic, ideal for parallel processing and high speed."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Open loop and closed loop",
+   "a": {
+    "tag": "open loop",
+    "color": "rojo",
+    "items": [
+     "**Does not measure** output",
+     "No feedback",
+     "Simple and cheap",
+     "Sensitive to **disturbances**",
+     "Ex: toaster with timer"
+    ]
+   },
+   "b": {
+    "tag": "closed loop",
+    "color": "verde",
+    "items": [
+     "**Measures** the output and compares it to the reference",
+     "**Feedback**: e = r − y",
+     "Corrige **perturbaciones**",
+     "Risk of instability",
+     "Ex: oven with thermostat"
+    ]
+   },
+   "narracion": [
+    "In open loop the output is not measured: it is simple and cheap, but sensitive to disturbances, like a toaster with a timer.",
+    "In closed loop the output is measured and compared with the reference: the error is reference minus output. Corrects disturbances, but can become unstable. An example is an oven with a thermostat."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Transfer functions and block diagrams",
+   "formulas": [
+    {
+     "nombre": "Transfer function",
+     "expr": "G(s) = Y(s) / U(s)",
+     "nota": "Output between input, zero initial conditions"
+    },
+    {
+     "nombre": "Blocks in series",
+     "expr": "G = G₁ · G₂",
+     "nota": "In parallel: G = G₁ + G₂"
+    },
+    {
+     "nombre": "Closed loop (negative feedback)",
+     "expr": "T(s) = G / (1 + G·H)",
+     "nota": "With H = 1 (unitary): T = G / (1 + G)"
+    }
+   ],
+   "narracion": [
+    "The transfer function is output between input. In a block diagram, blocks in series are multiplied and in parallel they are added. And with negative feedback, the closed-loop function is G times one plus G times H, and with unitary feedback, G times one plus G."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: DC motor, G(s) = 10 / (s + 2)",
+   "columnas": [
+    "Features",
+    "open loop",
+    "Closed loop (H = 1)"
+   ],
+   "filas": [
+    [
+     "function",
+     "10 / (s + 2)",
+     "10 / (s + 12)"
+    ],
+    [
+     "pole",
+     "s = −2 (τ = 0.5 s)",
+     "s = −12 (τ ≈ 0.083 s)"
+    ],
+    [
+     "DC Gain",
+     "5",
+     "10/12 ≈ 0.83"
+    ],
+    [
+     "Error before step",
+     "—",
+     "1 − 0.83 ≈ 0.17 (1/(1+5))"
+    ]
+   ],
+   "nota": "The closed loop is faster, but there is still an error in the stable state (it is corrected with I/PID control)",
+   "narracion": [
+    "For a motor with G of s equal to ten over s plus two, the open loop pole is at minus two, with tau of zero point five seconds, and the gain in direct current is five. In closed loop with unit feedback, the function is ten over s plus twelve: the pole is at minus twelve, much faster, but the gain is zero point eighty-three. There remains an error before the step of one in one plus five, about seventeen percent, which is corrected with integral action or a P I D."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Mini-project: position control of a DC motor",
+   "pasos": [
+    {
+     "titulo": "Read the position with an encoder",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate the error e = reference − position",
+     "texto": ""
+    },
+    {
+     "titulo": "Apply the control law (e.g. P: u = K·e)",
+     "texto": ""
+    },
+    {
+     "titulo": "Generate PWM to the motor driver",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat at fixed sampling period",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "In a motor position control mini-project, the position is first read with an encoder. The error is calculated as a reference minus position, the control law is applied, for example proportional, u equal to K times e, and a signal P W M is generated towards the motor driver. All of this is repeated with a fixed sampling period."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An oven with a thermostat that measures the temperature and corrects it is a loop system:",
+   "opciones": [
+    "Open",
+    "No feedback",
+    "Manual",
+    "Closed"
+   ],
+   "correcta": "d",
+   "explicacion": "Measures the output and compares it to the reference: closed loop.",
+   "explicacion_voz": "Measures the output and compares it to the reference: closed loop."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With unit negative feedback, the closed loop function is:",
+   "opciones": [
+    "G / (1 + G)",
+    "G / (1 − G)",
+    "G · (1 + G)",
+    "1 / G"
+   ],
+   "correcta": "a",
+   "explicacion": "T(s) = G / (1 + G·H) with H = 1.",
+   "explicacion_voz": "T(s) = G / (1 + G·H) with H = 1."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which device is designed for industrial environments with ladder logic?",
+   "opciones": [
+    "Breadboard",
+    "Servomotor",
+    "PLC",
+    "LED"
+   ],
+   "correcta": "c",
+   "explicacion": "The PLC is the robust industrial controller programmed in ladder.",
+   "explicacion_voz": "The PLC is the robust industrial controller programmed in ladder."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "By motor you have G(s) = 10 / (s + 2). The loop is closed with unitary feedback. Calculates the closed-loop function, its time constant and the steady-state error over a unit step.",
+   "narracion_enunciado": "A motor has G of s equal to ten times s plus two. The loop is closed with unitary feedback. Calculates the closed-loop function, its time constant and the steady-state error over a unit step.",
+   "solucion": [
+    "**T(s) = G/(1+G) = [10/(s+2)] / [1 + 10/(s+2)] = 10/(s+12)**",
+    "Pole at **s = −12** → **τ = 1/12 ≈ 0.083 s**",
+    "DC gain: **T(0) = 10/12 ≈ 0.833**",
+    "Error before step: **e_ss = 1 − 0.833 ≈ 0.167**",
+    "It is equivalent to **1/(1 + K_p)** with **K_p = G(0) = 5** → 1/6 ✓"
+   ],
+   "narracion_solucion": [
+    "The closed loop function is ten times s plus twelve. The pole is at minus twelve, so tau is one in twelve, near zero point zero eighty-three seconds. The gain in direct current is ten out of twelve, zero point eight hundred thirty-three. The error before the step is one minus that, zero point one hundred and sixty-seven, which coincides with one over one plus K p, with K p equal to five."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Microcontroller**, **PLC**, **FPGA**",
+    "**Open loop**: without measurement · **closed loop**: with feedback",
+    "**G = Y/U**; series ×, parallel +",
+    "**T = G/(1+GH)**",
+    "Steady state error: **1/(1+K_p)**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Microcontrollers, P L C and F P G A are embedded platforms. The open loop does not measure the output and the closed loop does, with feedback. In block diagrams, the series is multiplied and the parallel is added. The closed loop is G over one plus G times H, and the steady-state step error is one over one plus K p."
+   ]
+  }
+ ]
+}

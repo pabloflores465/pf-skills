@@ -1,0 +1,225 @@
+{
+ "curso": "Security",
+ "tema": "Network security I - OSI TCP-IP and Wi-Fi (WEP WPA2)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 4",
+   "titulo": "Network security I: ==OSI, TCP/IP== and Wi-Fi",
+   "subtitulo": "Layers · ports and flags · ICMP and TTL · WEP, WPA2 and WPA3",
+   "narracion": [
+    "Security review. Topic four: network security, part one: O S I and TCP I P models, and Wi Fi with W E P and W P A two. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "OSI model and its equivalence with TCP/IP",
+   "columnas": [
+    "OSI layer",
+    "PDU",
+    "Example",
+    "TCP/IP"
+   ],
+   "filas": [
+    [
+     "**7 Application**",
+     "Data",
+     "HTTP, DNS",
+     "Application"
+    ],
+    [
+     "**6 Presentation**",
+     "Data",
+     "Encryption, format",
+     "Application"
+    ],
+    [
+     "**5 Session**",
+     "Data",
+     "sessions",
+     "Application"
+    ],
+    [
+     "**4 Transport**",
+     "Segment",
+     "TCP, UDP (ports)",
+     "Transportation"
+    ],
+    [
+     "**3 Network**",
+     "Packet",
+     "IP, ICMP",
+     "Internet"
+    ],
+    [
+     "**2 Data link**",
+     "Frame",
+     "Ethernet, MAC",
+     "Network access"
+    ],
+    [
+     "**1 Physical**",
+     "bits",
+     "Cable, radio",
+     "Network access"
+    ]
+   ],
+   "nota": "The most used protocol is TCP/IP · Layers 6 and 7: abstractions, not understandable to a person · Basis for troubleshooting",
+   "narracion": [
+    "O S I model and its equivalence with TCP I P. Layer seven, application: data, with H T T P and D N S. Layer six, presentation: encryption and format. Layer five, session. These three are the application layer of TCP I P. Layer four, transport: segments, with TCP and U D P and ports. Layer three, network: packets, with I P and I C M P; in TCP I P it is Internet. Layer two, data link: frames, with Ethernet and M A C. And layer one, physical: bits, over cable or radio. The last two are network access in TCP I P. The most used protocol is TCP I P; layers six and seven are abstractions; and the model is the basis of troubleshooting."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What is inside a packet",
+   "a": {
+    "tag": "Fields observed",
+    "color": "verde",
+    "items": [
+     "**Destination port:** identifies the **service** (80, 443, 22…)",
+     "**TCP flags:** **SYN** starts the conversation; each flag is **0** (inactive) or **1** (active)",
+     "**TTL:** number of **hops** the packet can take",
+     "**ICMP:** control messages; **ping** is the simplest"
+    ]
+   },
+   "b": {
+    "tag": "Key security ideas",
+    "items": [
+     "**Packets can be sent unencrypted**: encryption **is not mandatory** on the base network",
+     "That is why **TLS, VPN, IPsec** are used for protection",
+     "**Traceroute** uses **TTL** to discover each hop on the route",
+     "**Capture** tools show these fields"
+    ]
+   },
+   "narracion": [
+    "Inside a packet we observe: the destination port, which identifies the service; the TCP flags, where S Y N starts the conversation and each flag is zero or one; the T T L, the number of hops the packet can take; and I C M P, control messages, where ping is the simplest.",
+    "Key security ideas: packets can be sent unencrypted, because encryption is not mandatory on the base network; that is why T L S, V P N and I P sec are used. Traceroute uses the T T L to discover each hop on the route. And capture tools show these fields."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Wi-Fi security: from WEP to WPA3",
+   "columnas": [
+    "protocol",
+    "Encryption",
+    "Status"
+   ],
+   "filas": [
+    [
+     "**WEP**",
+     "**RC4** with **24-bit IV**, CRC-32 integrity",
+     "**Broken**: do not use"
+    ],
+    [
+     "**WPA**",
+     "**RC4 + TKIP** (temporary WEP patch)",
+     "**Obsolete**"
+    ],
+    [
+     "**WPA2** (802.11i)",
+     "**AES-CCMP**; **Personal (PSK)** or **Enterprise (802.1X)**",
+     "**Current standard**, secure with a strong key"
+    ],
+    [
+     "**WPA3**",
+     "**SAE** (replaces PSK), 128- or 192-bit AES",
+     "**More secure**: protects against offline dictionary attacks"
+    ]
+   ],
+   "nota": "WPA2 uses a 4-way handshake to derive the session keys",
+   "narracion": [
+    "Wi Fi security, from W E P to W P A three. W E P uses R C four with a twenty-four-bit I V and C R C thirty-two integrity; it is broken: it must not be used. W P A uses R C four with T K I P, a temporary W E P patch; it is obsolete. W P A two, the eight hundred two point eleven i standard, uses A E S C C M P, in Personal mode, with a shared key, or Enterprise, with eight hundred two point one X; it is the current standard, secure with a strong key. And W P A three uses S A E, which replaces the shared key, and one-hundred-twenty-eight- or one-hundred-ninety-two-bit A E S; it is more secure, because it protects against offline dictionary attacks. W P A two uses a four-way handshake to derive the session keys."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Why they fail and how to defend",
+   "a": {
+    "tag": "Known weaknesses",
+    "color": "verde",
+    "items": [
+     "**WEP:** the **24-bit IV** (16 777 216 values) **repeats**; with enough traffic the **key can be recovered**",
+     "**WPA2-PSK:** if the handshake is captured, a **weak key** falls to an **offline dictionary attack**",
+     "**WPS with PIN** makes the key easier to guess",
+     "A **fake access point** (evil twin) fools users"
+    ]
+   },
+   "b": {
+    "tag": "Defense measures",
+    "items": [
+     "Use **WPA3**, or **WPA2-AES** with a **long, unique key**",
+     "**Disable WPS** and WEP",
+     "**WPA2-Enterprise (802.1X)** in companies",
+     "**Segment** the guest network, update the firmware and **monitor** unauthorized access points"
+    ]
+   },
+   "narracion": [
+    "The known weaknesses. In W E P, the twenty-four-bit I V, with sixteen million seven hundred seventy-seven thousand two hundred sixteen values, repeats, and with enough traffic the key can be recovered. In W P A two with a shared key, if the handshake is captured, a weak key falls to an offline dictionary attack. W P S with P I N makes the key easier to guess. And a fake access point, evil twin, fools users.",
+    "The defense measures. Use W P A three, or W P A two with A E S and a long, unique key. Disable W P S and W E P. Use W P A two Enterprise, with eight hundred two point one X, in companies. And segment the guest network, update the firmware and monitor unauthorized access points."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At which layer of the OSI model are TCP/UDP ports handled?",
+   "opciones": [
+    "physical",
+    "Data link",
+    "Transportation",
+    "network"
+   ],
+   "correcta": "c",
+   "explicacion": "The transport layer uses ports and segments.",
+   "explicacion_voz": "The transport layer uses ports and segments."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The main weakness of WEP is:",
+   "opciones": [
+    "It uses AES-256",
+    "It encrypts nothing",
+    "It only works at 2.4 GHz",
+    "A 24-bit IV that repeats"
+   ],
+   "correcta": "d",
+   "explicacion": "IV reuse allows the key to be recovered.",
+   "explicacion_voz": "The reuse of the I V allows the key to be recovered."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "WPA2 protects data with the encryption:",
+   "opciones": [
+    "AES-CCMP",
+    "RC4 with a 24-bit IV",
+    "ROT13",
+    "None"
+   ],
+   "correcta": "a",
+   "explicacion": "WPA2 uses AES in CCMP mode.",
+   "explicacion_voz": "W P A two uses A E S in C C M P mode."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Coffee uses Wi-Fi with WEP. An access point generates 1,000 packets per second. (1) How many IV values exist? (2) In how long are they exhausted (and repeated)? (3) Why is WPA2-PSK with “12345678” still weak? (4) Two measures to improve it. ==Solve.==",
+   "narracion_enunciado": "Applied case. A café uses Wi Fi with W E P. An access point generates one thousand packets per second. One: how many I V values exist. Two: in how much time they are exhausted and repeated. Three: why W P A two with a shared key of eight digits, one two three four five six seven eight, is still weak. Four: two measures to improve it. Solve.",
+   "solucion": [
+    "(1) **2²⁴ = 16 777 216** values",
+    "(2) **16 777 216 ÷ 1 000 ≈ 16 777 s ≈ 4.7 hours**",
+    "(3) It is in **dictionaries**: it falls to an **offline dictionary attack** after capturing the handshake",
+    "(4) **WPA3 or WPA2-AES with a long, unique key**; **disable WPS** (and WEP)"
+   ],
+   "narracion_solucion": "Proposal. One: two to the twenty-fourth, sixteen million seven hundred seventy-seven thousand two hundred sixteen values. Two: divided by one thousand packets per second, about sixteen thousand seven hundred seventy-seven seconds, close to four point seven hours. Three: that key is in the dictionaries, so it falls to an offline dictionary attack after capturing the handshake. And four: use W P A three, or W P A two with A E S and a long, unique key, and disable W P S and W E P."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**OSI 7 layers** ↔ **TCP/IP 4 layers** · ports at **transport**, TTL and ICMP at **network**",
+    "**Encryption is not mandatory** on the base network → TLS, VPN, IPsec",
+    "**WEP** broken (24-bit IV) · **WPA2** AES-CCMP · **WPA3** SAE",
+    "**Defense:** long, unique key, WPA3, no WPS, 802.1X, segmentation"
+   ],
+   "narracion": [
+    "For the exam. O S I has seven layers and TCP I P four; ports are at transport, and T T L and I C M P at network. Encryption is not mandatory on the base network, which is why T L S, V P N and I P sec are used. W E P is broken because of its twenty-four-bit I V; W P A two uses A E S C C M P; and W P A three uses S A E. And the defense: a long, unique key, W P A three, no W P S, with eight hundred two point one X and segmentation."
+   ]
+  }
+ ]
+}

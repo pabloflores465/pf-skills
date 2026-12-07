@@ -1,0 +1,232 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Laplace transform and the transformed circuit",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 7",
+   "titulo": "Laplace transform and the transformed circuit",
+   "subtitulo": "Going from differential equations to algebra",
+   "narracion": [
+    "In this video we see the Laplace transform and how it is used to solve circuits: the circuit is transformed to the s domain, solved with algebra and returned to time."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Definition and properties",
+   "formulas": [
+    {
+     "nombre": "Laplace transformation",
+     "expr": "F(s) = ∫₀^∞ f(t) · e^(−st) dt",
+     "nota": "s = σ + jω · convert time into complex frequency"
+    },
+    {
+     "nombre": "Derivative",
+     "expr": "L{ f′(t) } = s·F(s) − f(0)",
+     "nota": "This is where the initial conditions come in."
+    },
+    {
+     "nombre": "Comprehensive",
+     "expr": "L{ ∫f dt } = F(s) / s",
+     "nota": "Linearity: L{a·f + b·g} = a·F + b·G"
+    }
+   ],
+   "narracion": [
+    "The Laplace transform is the integral from zero to infinity of f of t times e to the minus s t. The transform of a derivative is s times F of s minus f of zero, and that is where the initial conditions come in. That of an integral is F of s among s. And it is linear."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "basic pairs",
+   "columnas": [
+    "f(t)",
+    "F(s)"
+   ],
+   "filas": [
+    [
+     "δ(t) impulse",
+     "1"
+    ],
+    [
+     "u(t) step",
+     "1 / s"
+    ],
+    [
+     "trap",
+     "1 / s²"
+    ],
+    [
+     "e^(−at)",
+     "1 / (s + a)"
+    ],
+    [
+     "sin ωt",
+     "ω / (s² + ω²)"
+    ],
+    [
+     "cos ωt",
+     "s / (s² + ω²)"
+    ]
+   ],
+   "nota": "Learn them: almost all problems use these pairs",
+   "narracion": [
+    "The basic pairs: the momentum becomes one. The step in one among s. The ramp in one square between each other. The exponential e a la minus a t in one over s plus a. The sine in omega divided by s squared plus omega squared, and the cosine in s divided by s squared plus omega squared."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The transformed circuit",
+   "columnas": [
+    "elements",
+    "In the domain s",
+    "Source by initial condition"
+   ],
+   "filas": [
+    [
+     "Resistor R",
+     "R",
+     "None"
+    ],
+    [
+     "Inductor L",
+     "sL",
+     "L·i(0) source in series"
+    ],
+    [
+     "Capacitor C",
+     "1 / (sC)",
+     "Source v(0)/s in series"
+    ]
+   ],
+   "nota": "If the initial conditions are zero, only the impedance remains",
+   "narracion": [
+    "In the transformed circuit, the resistor remains R. The inductor becomes an impedance s L, with a source L times i of zero in series. The capacitor becomes one with each other C, with a source v of zero with each other in series. If the initial conditions are zero, only the impedance remains."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to solve with Laplace",
+   "pasos": [
+    {
+     "titulo": "Find initial conditions i_L(0⁻) and v_C(0⁻)",
+     "texto": ""
+    },
+    {
+     "titulo": "Draw the transformed circuit in s",
+     "texto": ""
+    },
+    {
+     "titulo": "Solve with Kirchhoff's laws (algebra)",
+     "texto": ""
+    },
+    {
+     "titulo": "Decompose into partial fractions",
+     "texto": ""
+    },
+    {
+     "titulo": "Inverse transform: get f(t)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First the initial conditions are found. The transformed circuit is then drawn in the s domain and solved with Kirchhoff's laws, using only algebra. It is then decomposed into partial fractions and, with the inverse transform and the pair table, the response in time is obtained."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages",
+   "a": {
+    "tag": "classic method",
+    "color": "rojo",
+    "items": [
+     "Solve **differential equation**",
+     "Constants for **initial conditions**",
+     "Length in order 2 or more",
+     "You have to add forced + natural"
+    ]
+   },
+   "b": {
+    "tag": "Laplace",
+    "color": "verde",
+    "items": [
+     "Just **algebra**",
+     "Initial conditions **already included**",
+     "Give the **full** answer at once",
+     "Used for DC, AC and other excitations"
+    ]
+   },
+   "narracion": [
+    "The classical method requires solving the differential equation, finding constants with the initial conditions, and adding the forced response to the natural one.",
+    "With Laplace there is only algebra, the initial conditions are already included, it gives the total answer at once, and it works for direct current, alternating current and other excitations."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The Laplace transform of the unit step u(t) is:",
+   "opciones": [
+    "1",
+    "1 / s",
+    "1 / s²",
+    "yes"
+   ],
+   "correcta": "b",
+   "explicacion": "L{u(t)} = 1/s.",
+   "explicacion_voz": "L{u(t)} = 1/s."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An inductor with i(0) = 0 is represented in the s domain as:",
+   "opciones": [
+    "1 / (sL)",
+    "L / s",
+    "sC",
+    "An impedance sL"
+   ],
+   "correcta": "d",
+   "explicacion": "The inductor is an impedance sL.",
+   "explicacion_voz": "The inductor is an impedance sL."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The transformation of the derivative f′(t) is:",
+   "opciones": [
+    "s·F(s) − f(0)",
+    "F(s) / s",
+    "s·F(s) + f(0)",
+    "F(s) − f(0)"
+   ],
+   "correcta": "a",
+   "explicacion": "L{f′} = sF(s) − f(0).",
+   "explicacion_voz": "L{f′} = sF(s) − f(0)."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A series RL circuit (R = 10 Ω, L = 0.5 H) is connected to a 20 V step with i(0) = 0. Use Laplace to find i(t).",
+   "narracion_enunciado": "A series R L circuit, R of ten ohms and L of zero point five henries, is connected to a step of twenty volts with zero initial current. Use Laplace to find i of t.",
+   "solucion": [
+    "Source: **V(s) = 20 / s**; impedance: **Z(s) = 10 + 0.5s**",
+    "**I(s) = V(s) / Z(s) = 20 / [s(10 + 0.5s)] = 40 / [s(s + 20)]**",
+    "Partial fractions: **I(s) = 2/s − 2/(s + 20)**",
+    "Inverse: **i(t) = 2 − 2e^(−20t) = 2(1 − e^(−20t)) A**",
+    "It matches the classical method: **τ = 0.05 s**"
+   ],
+   "narracion_solucion": [
+    "The source is twenty over s and the impedance is ten plus zero point five s. The current is twenty times s times ten plus zero point five s, which is forty times times s plus twenty. In partial fractions there is two left over s, minus two left over s plus twenty. The inverse is i of t equals two times one minus e to the minus twenty t, in amperes. It coincides with the classical method, with tau of fifty milliseconds."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**F(s) = ∫₀^∞ f(t)e^(−st) dt**",
+    "**L{f′} = sF(s) − f(0)**",
+    "Pairs: **u → 1/s**, **e^(−at) → 1/(s+a)**",
+    "**L → sL**, **C → 1/(sC)** with sources of initial conditions",
+    "Transform → algebra → **partial fractions** → inverse"
+   ],
+   "narracion": [
+    "To take to the exam: the Laplace transform is the integral of f times e to the minus s t. That of a derivative is s F of s minus f of zero. The step is one among s and the exponential is one among s plus a. The inductor is s L and the capacitor is one of s C, with sources due to the initial conditions. And the process is to transform, solve with algebra, partial fractions and inverse."
+   ]
+  }
+ ]
+}

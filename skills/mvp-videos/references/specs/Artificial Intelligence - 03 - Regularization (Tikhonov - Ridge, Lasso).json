@@ -1,0 +1,225 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Regularization (Tikhonov / Ridge, Lasso)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 3",
+   "titulo": "Regularization: Tikhonov (Ridge) and Lasso",
+   "subtitulo": "Control model complexity and avoid overfitting",
+   "narracion": [
+    "In this video we see regularization: why it is needed, Tikhonov, or Ridge, and Lasso regularization, with its effects on weights and overfitting."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Why regularize?",
+   "items": [
+    "Many parameters → **overfitting** (high variance)",
+    "**Multicolinearity**: XᵀX almost singular, huge and unstable weights",
+    "Bad conditioning: small changes in data → **large changes in w**",
+    "Idea: **penalize** large weights along with the error",
+    "You pay a little **bias** to gain a lot **less variance**"
+   ],
+   "narracion": [
+    "With many parameters there is overfitting and high variance. With multicollinearity, the matrix X transposed X becomes almost singular and the weights come out enormous and unstable. The problem is poorly conditioned: small changes in the data produce large changes in w. The idea is to penalize large weights along with error, paying for a little bias to gain much less variance."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Ridge (Tikhonov regularization, L2 penalty)",
+   "formulas": [
+    {
+     "nombre": "cost function",
+     "expr": "J(w) = ‖y − Xw‖² + λ · ‖w‖²",
+     "nota": "λ ≥ 0 controls the strength of the penalty"
+    },
+    {
+     "nombre": "closed solution",
+     "expr": "w = (XᵀX + λI)⁻¹ · Xᵀ · y",
+     "nota": "XᵀX + λI is always invertible for λ > 0"
+    },
+    {
+     "nombre": "Effect of λ",
+     "expr": "λ = 0 → least squares  ·  λ → ∞ → w → 0",
+     "nota": "You reduce weights towards 0, but almost never exactly 0"
+    }
+   ],
+   "narracion": [
+    "Ridge, or Tikhonov regularization, adds a lambda term for the squared norm of the weights to the quadratic error, penalty L two. The closed solution is w equal to the inverse of X transposed X plus lambda times the identity, times X transposed y. That matrix is always invertible if lambda is positive. With zero lambda the least squares are recovered, and with very large lambda the weights tend to zero, although they almost never reach exact zero."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Lasso (L1 penalty)",
+   "formulas": [
+    {
+     "nombre": "cost function",
+     "expr": "J(w) = ½‖y − Xw‖² + λ · ‖w‖₁ = ½‖y − Xw‖² + λ·Σ|wⱼ|",
+     "nota": "There is no general closed solution: it is solved with optimization"
+    },
+    {
+     "nombre": "effect",
+     "expr": "Lleva pesos exactamente a 0 → modelo disperso",
+     "nota": "Makes automatic feature selection"
+    },
+    {
+     "nombre": "Elastic Net",
+     "expr": "J = ½‖y − Xw‖² + λ₁‖w‖₁ + λ₂‖w‖²",
+     "nota": "Combines L1 (dispersion) and L2 (stability)"
+    }
+   ],
+   "narracion": [
+    "Lasso uses the penalty L one: the sum of the absolute values of the weights. It does not have a general closed solution and is solved with optimization. Its effect is to drive weights exactly to zero, so it produces sparse models and does automatic feature selection. Elastic Net combines L one and L two to have dispersion and stability."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ridge facing Lasso",
+   "columnas": [
+    "Features",
+    "Ridge (L2)",
+    "Lasso (L1)"
+   ],
+   "filas": [
+    [
+     "Penalty",
+     "λ · Σ wⱼ²",
+     "λ · Σ |wⱼ|"
+    ],
+    [
+     "Weights",
+     "They reduce, they are almost never 0",
+     "Many remain at 0 (dispersion)"
+    ],
+    [
+     "Variable selection",
+     "No",
+     "Yeah"
+    ],
+    [
+     "closed solution",
+     "Yeah",
+     "No"
+    ],
+    [
+     "better with",
+     "Many correlated variables",
+     "Few really important variables"
+    ]
+   ],
+   "nota": "The intercept w₀ is not penalized; variables must be standardized",
+   "narracion": [
+    "Ridge penalizes the sum of the squared weights, reduces the weights but almost never makes them zero, does not select variables, and has a closed solution. It works best with many correlated variables. Lasso penalizes absolute values, leaves many weights at zero, selects variables and does not have a closed solution. It works best when few variables are really important. In both, the intercept is not penalized and it is convenient to standardize the variables."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example with one variable (centered data): Sxy = 7, Sxx = 5",
+   "columnas": [
+    "λ",
+    "Ridge: w = Sxy / (Sxx + λ)",
+    "Lasso: w = max(Sxy − λ, 0) / Sxx"
+   ],
+   "filas": [
+    [
+     "0",
+     "7 / 5 = 1.40",
+     "7 / 5 = 1.40"
+    ],
+    [
+     "1",
+     "7 / 6 ≈ 1.17",
+     "6 / 5 = 1.20"
+    ],
+    [
+     "2",
+     "7 / 7 = 1.00",
+     "5 / 5 = 1.00"
+    ],
+    [
+     "5",
+     "7 / 10 = 0.70",
+     "2 / 5 = 0.40"
+    ],
+    [
+     "8",
+     "7 / 13 ≈ 0.54",
+     "0 / 5 = 0.00"
+    ]
+   ],
+   "nota": "Ridge shrinks without reaching 0; Lasso reaches exactly 0 when λ ≥ |Sxy|",
+   "narracion": [
+    "With a centered variable, with S x y equal to seven and S x x equal to five, the least squares weight is one point four. With Ridge, the weight is seven times five plus lambda: with lambda five it is zero point seven, and with lambda eight, zero point fifty-four. With Lasso, the weight is the maximum between seven minus lambda and zero, between five: with lambda five it is zero point four, and with lambda eight it is exactly zero. Ridge shrinks without reaching zero, and Lasso reaches zero when lambda reaches the absolute value of S x y."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Ridge regularization penalties:",
+   "opciones": [
+    "The sum of |wⱼ|",
+    "The sum of wⱼ² (L2 norm)",
+    "The number of data",
+    "The maximum error"
+   ],
+   "correcta": "b",
+   "explicacion": "Ridge uses the L2 norm: λ·Σwⱼ².",
+   "explicacion_voz": "Ridge uses the L2 norm: λ·Σwⱼ²."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What regularization can bring pesos exactly to zero?",
+   "opciones": [
+    "Ridge (L2)",
+    "least squares",
+    "None",
+    "Lasso (L1)"
+   ],
+   "correcta": "d",
+   "explicacion": "The L1 penalty generates sparse models.",
+   "explicacion_voz": "The L1 penalty generates sparse models."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If λ → ∞ on Ridge, the weights:",
+   "opciones": [
+    "tend to 0",
+    "They tend to infinity",
+    "They remain the same as at least squares",
+    "They become negative"
+   ],
+   "correcta": "a",
+   "explicacion": "A huge penalty force w → 0.",
+   "explicacion_voz": "A huge penalty force w → 0."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A model with 50 variables, many correlated, overfits. With centered data, Sxy = 7 and Sxx = 5 for one variable. Calculate its weight with Ridge (λ = 5) and with Lasso (λ = 5), and choose the method according to the objective.",
+   "narracion_enunciado": "A model with fifty variables, many correlated, overfits. With centered data, S x y is seven and S x x is five for one variable. Calculate your weight with Ridge with lambda five and with Lasso with lambda five, and choose the method according to the objective.",
+   "solucion": [
+    "**Ridge**: w = 7 / (5 + 5) = **0.70**",
+    "**Lasso**: w = max(7 − 5, 0) / 5 = **0.40**",
+    "Both **shrink** the weight with respect to least squares (**1.40**)",
+    "**Correlated** variables, all useful → **Ridge** (or Elastic Net)",
+    "Objective **interpret / select** few variables → **Lasso**"
+   ],
+   "narracion_solucion": [
+    "With Ridge, the weight is seven times five plus five, zero point seven. With Lasso, it is the maximum between seven minus five and zero, between five: zero point four. Both shrink the weight with respect to least squares, which was one point four. With correlated variables and all of them useful, Ridge or Elastic Net is suitable. If the objective is to interpret and select few variables, Lasso is suitable."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Regularize = **error + λ·penalty**",
+    "**Ridge (L2)**: w = (XᵀX + λI)⁻¹Xᵀy, shrink weights",
+    "**Lasso (L1)**: weights **exactly 0**, select variables",
+    "**λ = 0** → least squares; **λ → ∞** → w → 0",
+    "**Bias ↑, variance ↓**: combat overfitting"
+   ],
+   "narracion": [
+    "To take to the exam: regularizing is adding a penalty with lambda to the error. Ridge uses the L two norm, has a closed solution and shrinks the weights. Lasso uses the L one norm, takes weights exactly to zero and selects variables. With zero lambda the least squares are recovered, and with very large lambda the weights tend to zero. The bias is raised a little to reduce the variance and combat overfitting."
+   ]
+  }
+ ]
+}

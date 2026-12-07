@@ -1,0 +1,227 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Web architecture, security, and root cause analysis (RCA) issues",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 10",
+   "titulo": "Web incidents, security and ==RCA==",
+   "subtitulo": "Physical and application incidents · security · root cause analysis",
+   "narracion": [
+    "Systems architecture review. Topic ten: web architecture incidents, security and root cause analysis, R C A. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Physical and application incidents",
+   "a": {
+    "tag": "physics",
+    "color": "rojo",
+    "items": [
+     "**Server capacity:** disk, memory, connection",
+     "**Location:** response time and connection between servers",
+     "**Bandwidth** and Internet protocols"
+    ]
+   },
+   "b": {
+    "tag": "Application",
+    "items": [
+     "**Scalability:** synchronize servers, times between them, locations, modules that are difficult to scale",
+     "**Incorrect or missing SEO**: you must think from the beginning"
+    ]
+   },
+   "pie": "A good architect understands the **future of the system** and chooses the **right level** of architecture: an MVP does not need over-design.",
+   "narracion": [
+    "Physical incidents arise from the capacity of the server, such as disk, memory and connection, from the location, which affects response time, and from bandwidth.",
+    "Application problems include scalability problems: synchronizing servers, response times between them, different locations and modules that are difficult to scale. And the incorrect or missing S E O, which must be thought about from the beginning. A good architect understands the future of the system and chooses the right level of architecture; an M V P does not need overdesign."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Security incidents (1 of 2)",
+   "columnas": [
+    "stroke",
+    "What does it consist of?"
+   ],
+   "filas": [
+    [
+     "SQL injection",
+     "The attacker uses the application code to **read, alter or delete data** from the database"
+    ],
+    [
+     "Cross-Site Scripting (XSS)",
+     "Injects **client-side scripts** that run in the victim's browser: hijacks sessions or redirects"
+    ],
+    [
+     "Mishandling of authentication",
+     "Unprotected credentials or session IDs: **session is hijacked** and identity is assumed"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "S Q L injection uses application code to read, alter, or delete data from the database. Cross site scripting, or X S S, injects client-side scripts that run in the victim's browser. And mishandled authentication leaves credentials or session identifiers unprotected, allowing the session to be hijacked."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Security incidents (2 of 2)",
+   "columnas": [
+    "stroke",
+    "What does it consist of?"
+   ],
+   "filas": [
+    [
+     "Exposure of object references",
+     "The URL exposes files, records or internal keys and the hacker manipulates them to see **data of others**"
+    ],
+    [
+     "Incorrect configuration",
+     "Lack of maintenance of the app, servers and platform configuration: it can lead to **total compromise**"
+    ],
+    [
+     "CSRF",
+     "A third-party site **tricks the authenticated user** into performing an action they did not intend"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "The best way to know if there are vulnerabilities: **regular security audits**.",
+   "narracion": [
+    "Object reference exposure occurs when the U R L displays internal files or records, and the hacker manipulates them to view data from other users. Misconfiguration is a lack of configuration maintenance, and can compromise the entire system. And C S R F tricks an authenticated user into performing an action they didn't want.",
+    "The best way to detect vulnerabilities is to do regular security audits."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Root Cause Analysis (RCA)",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "Technique to answer **why the problem occurred**",
+     "Determine **what happened**, **why** and **how to reduce** recurrence",
+     "It assumes **interrelated** systems; may reveal **more than one root cause**"
+    ]
+   },
+   "b": {
+    "tag": "Types of causes",
+    "items": [
+     "**Physics:** something material failed",
+     "**Human:** someone did something wrong or didn't do what was necessary",
+     "**Organizational:** a defective system, process or policy"
+    ]
+   },
+   "narracion": [
+    "Root cause analysis answers why the problem occurred. Determine what happened, why it happened, and what to do to reduce the likelihood of it happening again. It assumes that systems are interrelated and can reveal more than one root cause.",
+    "There are three types of causes: physical, when something material fails; human, when someone did something wrong or did not do what was necessary; and organizational, when a system, process or policy is defective."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "The 5 steps of RCA",
+   "pasos": [
+    {
+     "titulo": "1. Define the problem",
+     "texto": "What do you see? What are the symptoms?"
+    },
+    {
+     "titulo": "2. Collect data",
+     "texto": "What proof is there? Since when? What is the impact?"
+    },
+    {
+     "titulo": "3. Identify causal factors",
+     "texto": "5 whys, drill down, appreciation, cause and effect diagram"
+    },
+    {
+     "titulo": "4. Identify the root cause(s)",
+     "texto": "Why does each factor exist?"
+    },
+    {
+     "titulo": "5. Recommend and implement solutions",
+     "texto": "what, how, who and what risks"
+    }
+   ],
+   "narracion": [
+    "The R C A has five steps. One, define the problem and its symptoms. Two, collect data: evidence, duration and impact. Three, identify causal factors with tools such as the five whys, drill down, appreciation, and cause and effect diagrams. Four, identify the root causes. And five, recommend and implement solutions, defining who is responsible and what risks there are."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Tools to analyze a web architecture",
+   "items": [
+    "**Page Speed:** PageSpeed Insights",
+    "**Monitoring** of the site and servers",
+    "**Stress tests:** JMeter (e.g. 100 users or threads)",
+    "**Periodic security audits**"
+   ],
+   "narracion": [
+    "To analyze a web architecture, page speed tools are used, such as PageSpeed Insights; monitoring; stress tests, like JMeter, with, for example, a hundred users; and periodic security audits."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An attacker injects JavaScript into the output of an application to execute it in the victim's browser. What attack is it?",
+   "opciones": [
+    "SQL injection",
+    "CSRF",
+    "Bad configuration",
+    "Cross-Site Scripting (XSS)"
+   ],
+   "correcta": "d",
+   "explicacion": "XSS: injection of client-side scripts into the victim's browser.",
+   "explicacion_voz": "X S S: Injection of client-side scripts that run in the victim's browser."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A third-party site causes a user already authenticated at your bank to inadvertently execute a transfer. What attack is it?",
+   "opciones": [
+    "CSRF",
+    "SQL injection",
+    "Reference exhibition",
+    "XSS"
+   ],
+   "correcta": "a",
+   "explicacion": "CSRF: Authenticated user is tricked into performing an unwanted action.",
+   "explicacion_voz": "C S R F: The authenticated user is tricked into performing an unwanted action."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In RCA, what tool is asking “why?” repeatedly until you get to the root?",
+   "opciones": [
+    "Gantt chart",
+    "The 5 whys",
+    "PageSpeed Insights",
+    "stress test"
+   ],
+   "correcta": "b",
+   "explicacion": "The 5 whys: ask why until you get to the root of the problem.",
+   "explicacion_voz": "The five whys consist of asking why until you get to the root of the problem."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A university site takes 12 seconds to load and sometimes shows another student's data when the ID in the URL changes. (1) What tool measures speed? (2) How to simulate 500 users? (3) What vulnerability is the case of ID in URL? (4) What technique would you use to find the source of the slowness? ==Solve.==",
+   "narracion_enunciado": "Applied case. A university site takes twelve seconds to load and sometimes shows data from another student when changing the I D in the U R L. One: what tool measures the speed. Two: how to simulate five hundred users. Three: how vulnerable is the case of the I D in the U R L. Four: what technique would they use to find the origin of the slowness. Solve.",
+   "solucion": [
+    "(1) **PageSpeed Insights**",
+    "(2) **JMeter**: stress test with 500 users (threads)",
+    "(3) **Exposure of direct object references**: missing authorization validation",
+    "(4) **RCA**: define, collect data, causal factors (5 whys, cause-effect), root cause and solution",
+    "Additionally: **periodic security audits**"
+   ],
+   "narracion_solucion": "Proposal. One: PageSpeed Insights. Two: JMeter, with a stress test of five hundred users. Three: exposure of direct references to objects, because the authorization needs to be validated. Four: root cause analysis, with its five steps and tools such as the five whys and the cause and effect diagram. And also, periodic security audits."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Physical incidents:** capacity, location, bandwidth",
+    "**Application:** scalability and SEO",
+    "**Security:** SQL injection, XSS, authentication, references, configuration, CSRF",
+    "**RCA:** physical, human and organizational causes; 5 steps",
+    "**Tools:** PageSpeed, monitoring, JMeter"
+   ],
+   "narracion": [
+    "To take the exam. Physical incidents: capacity, location and bandwidth. Application: scalability and S E O. Security: S Q L injection, X S S, authentication, references, configuration and C S R F. The R C A has physical, human and organizational causes, and five steps. And the tools are PageSpeed, monitoring and JMeter."
+   ]
+  }
+ ]
+}

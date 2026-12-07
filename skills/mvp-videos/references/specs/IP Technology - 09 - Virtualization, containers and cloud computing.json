@@ -1,0 +1,237 @@
+{
+ "curso": "IP Technology",
+ "tema": "Virtualization, containers and cloud computing",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 9",
+   "titulo": "==Virtualization==, containers and cloud",
+   "subtitulo": "Hypervisors · Docker · IaaS/PaaS/SaaS · cloud types · high availability",
+   "narracion": [
+    "Technology review I P. Topic nine: virtualization, containers and cloud computing. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Hypervisors: type 1 vs type 2",
+   "a": {
+    "tag": "Type 1 (bare-metal)",
+    "color": "verde",
+    "items": [
+     "Installs **directly on the hardware**",
+     "**Better performance and insulation**",
+     "Examples: **VMware ESXi, KVM, Xen, Hyper-V**",
+     "Use: **data centers** and production"
+    ]
+   },
+   "b": {
+    "tag": "Type 2 (hosted)",
+    "items": [
+     "Runs **on a host operating system**",
+     "**More layers** → lower performance",
+     "Examples: **VirtualBox, VMware Workstation**",
+     "Use: **desktop, laboratory and tests**"
+    ]
+   },
+   "narracion": [
+    "The type one, bare metal, hypervisor is installed directly on the hardware. Gives better performance and insulation. Examples: VMware E S X i, K V M, Xen and Hyper V. Used in data centers and production.",
+    "Type two, hosted, runs on a host operating system. It has more layers, so less performance. Examples: VirtualBox and VMware Workstation. It is used in desktop, laboratory and testing."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Virtual machines vs containers (Docker)",
+   "columnas": [
+    "Aspect",
+    "virtual machine",
+    "Container"
+   ],
+   "filas": [
+    [
+     "**Operating system**",
+     "**Full guest OS** per VM",
+     "**Share host kernel**"
+    ],
+    [
+     "**Size**",
+     "**Gigabytes**",
+     "**Megabytes**"
+    ],
+    [
+     "**Arranque**",
+     "**Minutos**",
+     "**Segundos**"
+    ],
+    [
+     "**Aislamiento**",
+     "**Strong** (virtual hardware)",
+     "**Minor** (namespaces and cgroups)"
+    ],
+    [
+     "**Densidad**",
+     "Tens per server",
+     "**Hundreds** per server"
+    ]
+   ],
+   "nota": "Docker: Dockerfile → image → container Kubernetes orchestrates containers",
+   "narracion": [
+    "In a virtual machine, each has a complete guest operating system; the container shares the host kernel. The virtual machine weighs gigabytes and the container weighs megabytes. The virtual machine boots in minutes and the container in seconds. The isolation is strong in the virtual machine, due to the virtual hardware, and less in the container, which uses namespaces and cgroups. And the density: dozens of virtual machines per server, versus hundreds of containers. In Docker, a Dockerfile builds an image, and the image runs as a container. Kubernetes orchestrates containers."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cloud service models",
+   "columnas": [
+    "model",
+    "What it offers",
+    "Examples",
+    "The client manages"
+   ],
+   "filas": [
+    [
+     "**IaaS**",
+     "**Infrastructure**: virtual servers, network, storage",
+     "AWS EC2, Azure VMs, Google Compute",
+     "**OS, runtime, application and data**"
+    ],
+    [
+     "**PaaS**",
+     "**Platform** to develop and deploy",
+     "Heroku, Azure App Service, App Engine",
+     "**Application and data**"
+    ],
+    [
+     "**SaaS**",
+     "**Software** ready to use",
+     "Gmail, Microsoft 365, Salesforce",
+     "**Use and configuration only**"
+    ]
+   ],
+   "nota": "From IaaS to SaaS the client manages less and less",
+   "narracion": [
+    "I a a S offers infrastructure: virtual servers, network and storage; for example A W S E C two, Azure V Ms. The client manages the operating system, runtime, application, and data. P a a S offers a platform to develop and deploy, such as Heroku or Azure App Service; the client manages the application and data. Y S a a S offers ready-to-use software, such as Gmail, Microsoft 365 or Salesforce; the client only uses and configures. From I to S to S to S, the client manages less and less."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cloud types and characteristics",
+   "columnas": [
+    "guy",
+    "Description"
+   ],
+   "filas": [
+    [
+     "**Public**",
+     "From one provider, **shared among many clients** (AWS, Azure, GCP)"
+    ],
+    [
+     "**Privada**",
+     "**Exclusive to an organization**, on-premises or hosted"
+    ],
+    [
+     "**Hybrid**",
+     "**Public + private** connected; data and loads move between both"
+    ],
+    [
+     "**Comunitaria**",
+     "Shared by **several organizations** with common interests"
+    ]
+   ],
+   "nota": "Features (NIST): On-demand self-service, network access, pooled resources, fast elasticity, and metered service",
+   "narracion": [
+    "Public cloud is from one provider and shared among many customers, such as A W S, Azure, and G C P. Private is exclusive to an organization, on-premises or hosted. The hybrid combines public and private, connected, and the loads move between both. And the community is shared by several organizations with common interests. According to the N I S T, the characteristics are on-demand self-service, network access, pooled resources, rapid elasticity, and metered service."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "High availability in distributed systems",
+   "a": {
+    "tag": "Techniques",
+    "color": "verde",
+    "items": [
+     "**Redundancy** of servers, sources and links",
+     "**Load balancer** that distributes traffic",
+     "**Cluster and failover** (automatic switchover)",
+     "**Replication** of data between sites or zones"
+    ]
+   },
+   "b": {
+    "tag": "Availability and annual drop",
+    "items": [
+     "**99%** → 3.65 days per year",
+     "**99.9%** → **8.76 hours** per year",
+     "**99.99%** → **52.6 minutes** per year",
+     "**99.999%** → **5.26 minutes** per year"
+    ]
+   },
+   "narracion": [
+    "High availability techniques are: redundancy of servers, sources and links; a load balancer that distributes traffic; a cluster with failover, that is, automatic switching; and data replication between sites or zones.",
+    "Availability and annual decline: ninety-nine percent is three point sixty-five days a year; ninety-nine point nine, eight point seventy-six hours; ninety-nine point ninety-nine, fifty-two point six minutes; and ninety-nine point ninety-nine ninety-nine, five point twenty-six minutes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these is a type 1 (bare-metal) hypervisor?",
+   "opciones": [
+    "VirtualBox",
+    "VMware Workstation",
+    "Docker",
+    "KVM"
+   ],
+   "correcta": "d",
+   "explicacion": "KVM (like ESXi, Xen and Hyper-V) runs directly on the hardware.",
+   "explicacion_voz": "K V M, like E S X i, Xen and Hyper V, runs directly on the hardware."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Containers differ from VMs because:",
+   "opciones": [
+    "They include a complete OS each",
+    "They share the kernel of the host system",
+    "They are always safer",
+    "They only work in the cloud"
+   ],
+   "correcta": "b",
+   "explicacion": "That's why they are lighter and start in seconds.",
+   "explicacion_voz": "That's why they are lighter and start in seconds."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Microsoft 365 or Gmail are examples of the model:",
+   "opciones": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "DaaS"
+   ],
+   "correcta": "c",
+   "explicacion": "SaaS: software ready to be used by the customer.",
+   "explicacion_voz": "S a a S: software ready for use by the client."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company wants to deploy 20 microservices and just upload their code without managing servers or OS. Your service must have 99.9% availability. (1) Which hypervisor would a vendor use in their data center? (2) Virtual machines or containers for microservices? (3) Which service model fits? (4) How many hours of downtime per year does 99.9% allow? ==Solve.==",
+   "narracion_enunciado": "Applied case. A company wants to deploy twenty microservices and only upload their code without managing servers or operating system. Your service must have ninety-nine point nine percent availability. One: what hypervisor a vendor would use in their data center. Two: virtual machines or containers for microservices. Three: what service model fits. Four: how many hours of fall per year ninety-nine point nine percent allows. Solve.",
+   "solucion": [
+    "(1) **Type 1 (bare-metal)**: KVM, ESXi or Xen",
+    "(2) **Containers** (Docker), orchestrated with **Kubernetes**: light and fast",
+    "(3) **PaaS**: only the **application and data** are managed",
+    "(4) **0.1% × 8,760 h = 8.76 hours** per year"
+   ],
+   "narracion_solucion": "Proposal. Uno: type one, bare metal, such as K V M, E S X i or Xen. Two: containers, with Docker, orchestrated with Kubernetes: light and fast. Three: P a a S, because only the application and data are managed. And four: zero point one percent of eight thousand seven hundred and sixty hours: eight point seventy-six hours a year."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Hypervisor type 1** (on hardware) · **type 2** (on an OS)",
+    "**Container:** shares kernel, MB, seconds · **VM:** full OS, GB, minutes",
+    "**IaaS** (infrastructure) · **PaaS** (platform) · **SaaS** (software)",
+    "**Cloud:** public, private, hybrid, community · **HA:** redundancy, balancing, failover"
+   ],
+   "narracion": [
+    "To take the exam. Hypervisor type one runs on hardware and type two runs on an operating system. The container shares the kernel, weighs megabytes, and boots in seconds; The virtual machine has a full operating system, weighs gigabytes, and boots in minutes. I a a S is infrastructure, P a a S platform and S a a S software. The cloud can be public, private, hybrid or community. And high availability uses redundancy, balancing and failover."
+   ]
+  }
+ ]
+}

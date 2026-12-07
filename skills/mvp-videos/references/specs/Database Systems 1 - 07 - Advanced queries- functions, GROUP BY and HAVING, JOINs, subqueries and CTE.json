@@ -1,0 +1,201 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Advanced queries: functions, GROUP BY and HAVING, JOINs, subqueries and CTE",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 7",
+   "titulo": "Queries ==advanced==: group, join and subqueries",
+   "subtitulo": "Class exercises with the employees base · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: advanced queries. We will see aggregation functions, group by and having, joins with the anti join pattern, subqueries and C T E, using the class exercises with the employees database. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Aggregation and date functions",
+   "columnas": [
+    "function",
+    "What are you doing",
+    "Example"
+   ],
+   "filas": [
+    [
+     "COUNT",
+     "row count",
+     "COUNT(*)"
+    ],
+    [
+     "SUM",
+     "Sum values",
+     "SUM(salary)"
+    ],
+    [
+     "AVG",
+     "Average; ignore NULLs",
+     "AVG(salary)"
+    ],
+    [
+     "MAX / MIN",
+     "Highest and lowest value",
+     "MAX(salary)"
+    ],
+    [
+     "NOW()",
+     "Current date and time",
+     "WHERE hire_date < NOW()"
+    ],
+    [
+     "DATE_FORMAT",
+     "Format a date",
+     "DATE_FORMAT(hire_date, '%Y')"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Aggregation functions summarize multiple rows into a single value. Count counts rows, sum sums, avg calculates the average and ignores nulls, and max and min return the largest and smallest.",
+    "There are also date functions: now returns the current date and time, and date format formats a date, for example to output only the year."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "WHERE vs. HAVING",
+   "a": {
+    "tag": "WHERE",
+    "titulo": "Filter **rows**, before grouping",
+    "texto": "WHERE to_date = '9999-01-01' leaves only current records. You cannot use aggregation functions."
+   },
+   "b": {
+    "tag": "HAVING",
+    "color": "verde",
+    "titulo": "Filter **groups**, after grouping",
+    "texto": "HAVING COUNT(*) > 20000 keeps only large groups. Yes use aggregations."
+   },
+   "pie": "Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.",
+   "narracion": [
+    "Where filters rows, and it does so before grouping, which is why it can't use aggregation functions. For example, to keep only current records.",
+    "Having filters groups, after grouping, and yes you can use aggregations, such as keeping only groups with more than twenty thousand employees.",
+    "The logical order is: from, where, group by, having, select, order by and limit."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "GROUP BY with HAVING (base employees)",
+   "codigo": "SELECT dept_no, COUNT(*) AS empleados\nFROM dept_emp\nWHERE to_date = '9999-01-01'\nGROUP BY dept_no\nHAVING COUNT(*) > 20000\nORDER BY empleados DESC;",
+   "nota": "On this basis, a **current** record has `to_date = '9999-01-01'`.",
+   "narracion": [
+    "This example counts the current employees in each department. Where leaves only the current records, which in this base have a date equal to nine thousand nine hundred ninety-nine.",
+    "Group by groups by department, having keeps those that have more than twenty thousand, and ordering them from largest to smallest."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Anti-join: those who DO NOT have a partner (Exercise 3)",
+   "codigo": "SELECT e.first_name, e.last_name, dm.dept_no\nFROM dept_manager dm\nLEFT JOIN dept_emp de\n  ON dm.emp_no = de.emp_no\n AND dm.dept_no = de.dept_no\nJOIN employees e ON dm.emp_no = e.emp_no\nWHERE de.emp_no IS NULL;",
+   "nota": "**Anti-join:** LEFT JOIN and then right WHERE IS NULL = rows **without** partner. INNER only brings matches; LEFT preserves the entire left side.",
+   "narracion": [
+    "Remember: inner join returns only matches, and left join keeps all rows on the left, with nulls on the other side when there is no match.",
+    "This allows the anti-join pattern from exercise three: managers who do not appear as employees of their own department. A left join is done, and then a where that asks that the right column be null. Those are the rows without a partner."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Subquery in FROM against CTE",
+   "a": {
+    "tag": "Subquery in FROM",
+    "titulo": "Derived table",
+    "texto": "The inner query goes in parentheses inside the FROM and is used like a table. Useful for grouping first and joining later (Exercise 1)."
+   },
+   "b": {
+    "tag": "CTE · WITH",
+    "color": "verde",
+    "titulo": "Named subquery",
+    "texto": "WITH AS name (...) is defined before the main query. It is more readable than nesting subqueries (Exercise 5)."
+   },
+   "narracion": [
+    "A subquery in the from works like a derived table: the inner query is enclosed in parentheses and is used as if it were a table. In exercise one, first the salaries per employee are grouped and then combined with the rest.",
+    "A C T E is defined with the word with, before the main query, and gives a name to the subquery. It makes the code more readable than nesting subqueries, as in exercise five."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "CTE: average of the 10 lowest and highest salaries (Exercise 5)",
+   "codigo": "WITH bajos AS (\n  SELECT AVG(salary) AS prom FROM (\n    SELECT salary FROM salaries\n    ORDER BY salary ASC LIMIT 10) t\n), altos AS (\n  SELECT AVG(salary) AS prom FROM (\n    SELECT salary FROM salaries\n    ORDER BY salary DESC LIMIT 10) t\n)\nSELECT bajos.prom / altos.prom * 100 AS porcentaje\nFROM bajos, altos;",
+   "narracion": [
+    "Here the so-called low C T E calculates the average of the ten lowest salaries, and the so-called high one, the average of the ten highest.",
+    "The final query combines them and calculates what percentage the low average represents compared to the high average. Each step has a name, and is read from top to bottom."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Departments with more than 20,000 current employees are wanted. Where does the counting condition go?",
+   "pregunta_voz": "Departments with more than twenty thousand current employees are wanted. Where does the counting condition go?",
+   "opciones": [
+    "In WHERE with COUNT(*) > 20000",
+    "In GROUP BY",
+    "In HAVING COUNT(*) > 20000",
+    "In ORDER BY"
+   ],
+   "opciones_voz": "a: in where, with count greater than twenty thousand. b: in group by. c: in having, with count greater than twenty thousand. d: in order by.",
+   "correcta": "c",
+   "explicacion": "The condition on an aggregate filters groups: it goes in HAVING.",
+   "explicacion_voz": "A condition on an aggregation function filters groups, so it goes in having. Where is evaluated before grouping and cannot use count."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Managers who are NOT listed as employees of their department are needed. What pattern do you use?",
+   "opciones": [
+    "INNER JOIN and WHERE IS NOT NULL",
+    "CROSS JOIN with DISTINCT",
+    "UNION with the dept_emp table",
+    "LEFT JOIN and WHERE de.emp_no IS NULL"
+   ],
+   "opciones_voz": "a: inner join and where is not null. b: cross join with distinct. c: union with the table of employees by department. d: left join and where the right column is null.",
+   "correcta": "d",
+   "explicacion": "Anti-join: LEFT JOIN and then IS NULL on the right table.",
+   "explicacion_voz": "The anti join pattern uses a left join and then requests that the right table column be null. Those are the rows that do not have a partner."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "We want to compare the average of the 10 lowest salaries with that of the 10 highest, without nesting subqueries. What do you use?",
+   "pregunta_voz": "We want to compare the average of the ten lowest salaries with that of the ten highest, clearly and without nesting subqueries. What do you use?",
+   "opciones": [
+    "to cursor",
+    "A CTE with WITH",
+    "A materialized view",
+    "to trigger"
+   ],
+   "opciones_voz": "a: a cursor. b: a C T E with with. c: a materialized view. d: a trigger.",
+   "correcta": "b",
+   "explicacion": "The CTE names each step and avoids nested subqueries.",
+   "explicacion_voz": "A C T E names each subquery and avoids nesting them. A cursor traverses row by row, and a materialized view or trigger doesn't solve this."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In the employees base, management asks for the department whose current manager manages the largest payroll: name of the manager, department, and total current salaries. ==Describes joins, filters, and grouping.==",
+   "narracion_enunciado": "Applied case. In the employees database, management asks for the department whose current manager manages the largest payroll: the manager's name, the department, and the total current salaries. You describe joins, filters, and grouping.",
+   "solucion": [
+    "**JOIN** dept_manager → employees (name) and departments (dept name)",
+    "**JOIN** dept_emp and salaries: department employees and their salaries",
+    "Only current: `to_date = '9999-01-01'` in manager, employee and salary",
+    "`SUM(s.salary)` with **GROUP BY** manager and department",
+    "`ORDER BY total DESC LIMIT 1`: keeps the largest spreadsheet"
+   ],
+   "narracion_solucion": "Proposal. First, dept manager is joined with employees, for the name of the manager, and with departments, for the name of the department. Then join dept emp and salaries, to obtain the employees of that department and their salaries. Only what is current is filtered, with a date equal to nine thousand nine hundred and ninety-nine, in the manager, in the employee and in the salary, because otherwise the entire history would be added. Salary sum is calculated with group by manager and department, and is ordered by the total from highest to lowest, keeping the first with limit one."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**COUNT, SUM, AVG, MAX, MIN** summary rows · AVG ignores NULL",
+    "**WHERE** filters rows before grouping · **HAVING** filters groups",
+    "**INNER** = matches **LEFT** = entire left side",
+    "**Anti-join:** LEFT JOIN + right WHERE IS NULL",
+    "**CTE (WITH):** named subqueries, more readable than nesting them"
+   ],
+   "narracion": [
+    "Takeaway: Aggregation functions summarize rows, and avg ignores nulls. Where filters rows before grouping, and having filters groups. Inner join brings in matches, and left join keeps the entire left side. The anti join is a left join with right where is null. And a C T E, with with, gives names to the subqueries and makes them more readable. Success in your private life!"
+   ]
+  }
+ ]
+}

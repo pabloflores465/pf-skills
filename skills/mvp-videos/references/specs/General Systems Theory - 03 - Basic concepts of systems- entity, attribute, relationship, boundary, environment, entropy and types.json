@@ -1,0 +1,221 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Basic concepts of systems: entity, attribute, relationship, boundary, environment, entropy and types",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 3",
+   "titulo": "==basic==systems concepts",
+   "subtitulo": "Entity · attribute · relationship · boundary · environment · entropy · types of systems",
+   "narracion": [
+    "Review of general systems theory. Topic three: basic concepts of systems, from entity, attribute and relationship to entropy and types of systems. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Definition of system and its parts",
+   "items": [
+    "**System (Puleo):** set of **entities** with **attributes**, which have **relationships** with each other, located in an **environment**, according to an **objective**",
+    "Basic functions: **inputs, processes and outputs**",
+    "**Entity:** essence of something; **concrete** (measurable) or **abstract**",
+    "**Attribute:** characteristic or property of the parts (brand, model, color...)",
+    "**Relationship:** internal and external; **reciprocal** (circularity) or unidirectional"
+   ],
+   "narracion": [
+    "According to Puleo, a system is a set of entities with attributes, which have relationships with each other and are in an environment, according to an objective. Its basic functions are inputs, processes and outputs.",
+    "The entity is the essence of something, concrete if it is measurable or abstract. The attribute is a characteristic or property of the parts. And relationships can be internal or external, reciprocal or unidirectional."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "More basics",
+   "columnas": [
+    "concept",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Subsystem",
+     "Set of elements and relationships with specialized functions within a larger system"
+    ],
+    [
+     "Border (limit)",
+     "Line that **separates** the system from its environment and defines what belongs to it"
+    ],
+    [
+     "Atmosphere",
+     "Area of events and conditions that **influence** the system; never equals the system"
+    ],
+    [
+     "model",
+     "Construction of an observer to identify relationships; essence: **simplification** (input-output)"
+    ],
+    [
+     "Element and structure",
+     "System parts; **stable interrelationships** form the structure"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "A subsystem is a set of elements and relationships with specialized functions within a larger system. The boundary is the line that separates the system from its environment. The environment is the area of events and conditions that influence the system. The model is a construction of an observer, the essence of which is simplification. And the stable interrelationships of the elements form the structure."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Entropy, information and cybernetics",
+   "a": {
+    "tag": "Entropy",
+    "color": "rojo",
+    "items": [
+     "**Measurement of disorder** or uncertainty",
+     "Reduces with **information**",
+     "Information is the main **negentropic** current"
+    ]
+   },
+   "b": {
+    "tag": "Cybernetics and circularity",
+    "items": [
+     "**Cybernetics:** control and communication (from the Greek *kibernetes*, to steer)",
+     "**Circularity:** A causes B, B causes C and C causes A: **self-causation**",
+     "Cyber systems are **self-regulating**"
+    ]
+   },
+   "narracion": [
+    "Entropy is a measure of disorder or uncertainty, and is reduced with information, which is the main negentropic current of systems.",
+    "Cybernetics studies control and communication; It comes from the Greek kibernetes, to steer. Circularity is self-causation: A causes B, B causes C, and C causes A. Cybernetic systems have self-regulating mechanisms."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "System properties",
+   "columnas": [
+    "concept",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Complexity",
+     "Number of elements, interactions and possible states"
+    ],
+    [
+     "Variedad / variabilidad",
+     "Variety: number of elements; variability: maximum possible relationships (n!)"
+    ],
+    [
+     "Equifinality",
+     "Same final state from **different initial conditions** and paths"
+    ],
+    [
+     "Multipurpose",
+     "Similar initial conditions lead to **different final states**"
+    ],
+    [
+     "homeostasis",
+     "Dynamic balance to **maintain structure**"
+    ],
+    [
+     "Teleology",
+     "Explanation for **final causes**: why it exists"
+    ],
+    [
+     "Viability",
+     "Ability to **survive and adapt**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Complexity indicates the number of elements, interactions and possible states. Variety is the number of elements, and variability is the maximum possible relationships. Equifinality is reaching the same final state from different initial conditions; multifinality is the reverse process. Homeostasis is the dynamic balance that maintains the structure. Teleology explains by final causes, and viability is the ability to survive and adapt."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Types of systems and feedback",
+   "a": {
+    "tag": "Open and closed",
+    "color": "verde",
+    "items": [
+     "**Open:** exchanges energy, matter and information with the environment (living being, plant)",
+     "**Closed:** without exchange of matter with the outside (bottle, battery)",
+     "**Cybernetic:** self-regulation; **trivial:** predictable answer"
+    ]
+   },
+   "b": {
+    "tag": "Feedback",
+    "items": [
+     "**Negative:** self-regulation, **homeostasis**, maintains goals",
+     "**Positive:** reinforces the variation; **morphogenesis**, growth and change",
+     "**Black box:** unknown process; **white box:** known process"
+    ]
+   },
+   "narracion": [
+    "An open system exchanges energy, matter and information with the environment, like living beings. A closed one does not exchange matter with the outside, like a battery. Cybers are self-regulating, and trivials respond in predictable ways.",
+    "Negative feedback is self-regulatory and homeostatic, and maintains goals. The positive reinforces variation and leads to morphogenesis, growth and change. In a black box the process is unknown; in a white box it is known."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Reaching the same final state starting from different initial conditions and by different paths is called:",
+   "opciones": [
+    "Multipurpose",
+    "Equifinality",
+    "homeostasis",
+    "Morphogenesis"
+   ],
+   "correcta": "b",
+   "explicacion": "Equifinality: same final state from different initial conditions.",
+   "explicacion_voz": "Equifinality: the same final state from different initial conditions."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Feedback that reinforces variation and promotes growth and change is:",
+   "opciones": [
+    "Negative",
+    "Positive",
+    "Homeostatic",
+    "Trivial"
+   ],
+   "correcta": "b",
+   "explicacion": "Positive feedback reinforces variation: morphogenesis.",
+   "explicacion_voz": "Positive feedback reinforces variation and leads to morphogenesis."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system that permanently exchanges energy, matter and information with its environment is:",
+   "opciones": [
+    "Closed",
+    "Trivial",
+    "Open",
+    "static"
+   ],
+   "correcta": "c",
+   "explicacion": "Open systems exchange with the environment: e.g. living beings.",
+   "explicacion_voz": "Open systems exchange energy, matter and information with the environment, like living beings."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "They analyze a cafeteria as a system. (1) Name an entity, an attribute, and a relationship. (2) What is the border? (3) The refrigerator thermostat maintains 4 °C: what feedback and what concept? (4) Is it an open or closed system and why? ==Solve.==",
+   "narracion_enunciado": "Applied case. They analyze a cafeteria as a system. One: Name an entity, an attribute, and a relationship. Two: what is the border. Three: the refrigerator thermostat maintains four degrees, what feedback and what concept. Four: is it an open or closed system and why? Solve.",
+   "solucion": [
+    "(1) Entity: **client**; attribute: **name or order**; relationship: **customer buys from barista**",
+    "(2) The **line that separates** the cafeteria from its surroundings and defines what belongs to it",
+    "(3) **Negative feedback**: **homeostasis**, maintains goal",
+    "(4) **Open**: exchange inputs, money and information with the environment"
+   ],
+   "narracion_solucion": "Proposal. One: entity, client; attribute, the order; relationship, the customer buys from the barista. Two: the border is the line that separates the cafeteria from its surroundings and defines what belongs to it. Three: negative feedback, with homeostasis, because it maintains the objective. And four: it is an open system, because it exchanges inputs, money and information with the environment."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**System:** entities, attributes, relationships, environment and objective",
+    "**Border** separates from the environment; **environment** influences",
+    "**Entropy:** disorder; **information** is negentropic",
+    "**Equifinality / multifinality; homeostasis / morphogenesis**",
+    "**Open** exchanges with the environment; **negative** feedback regulates, *positive** reinforces"
+   ],
+   "narracion": [
+    "To take the exam. System: entities, attributes, relationships, environment and objective. The border separates from the environment and the environmental influences. Entropy is disorder and information is negentropic. Equifinality and multifinality; homeostasis and morphogenesis. The open system exchanges with the environment; Negative feedback regulates and positive feedback reinforces."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1443 @@
+{
+ "_parte": "flows",
+ "zonas": [
+  {
+   "titulo": "Current system · today",
+   "flujos": [
+    {
+     "titulo": "Today: changing a price",
+     "actor": "Analyst and IT",
+     "pasos": [
+      {
+       "titulo": "The change is requested",
+       "ruta": [
+        "usuarios",
+        "legado-app"
+       ],
+       "usuario": "Asks IT to change 3 prices and a discount.",
+       "sistema": "There is no way to do it without touching the code.",
+       "quien": "Pricing analyst",
+       "tipo": "ok"
+      },
+      {
+       "titulo": "IT edits the code",
+       "ruta": [
+        "legado-reglas",
+        "legado-app"
+       ],
+       "usuario": "Waits.",
+       "sistema": "The rules live in `PrecioCalc.java`; they are changed by hand.",
+       "quien": "IT team",
+       "tipo": "ok"
+      },
+      {
+       "titulo": "A window is requested",
+       "ruta": [
+        "legado-deploy",
+        "legado-app"
+       ],
+       "usuario": "Schedules the window with the warehouse.",
+       "sistema": "The whole application has to be released.",
+       "quien": "Operations",
+       "tipo": "alt"
+      },
+      {
+       "titulo": "Dispatch stops",
+       "ruta": [
+        "andenes"
+       ],
+       "usuario": "The docks stop while it is deployed.",
+       "sistema": "Orders, inventory, billing and collections restart together.",
+       "quien": "Warehouse",
+       "tipo": "error"
+      },
+      {
+       "titulo": "It resumes and fingers are crossed",
+       "ruta": [
+        "legado-app",
+        "legado-bd"
+       ],
+       "usuario": "They check by hand that prices come out right.",
+       "sistema": "If a hidden rule changed, nobody notices until a customer complains.",
+       "quien": "Everyone",
+       "tipo": "alt"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fronteras": [
+  {
+   "titulo": "Backend",
+   "endpoints": [
+    {
+     "ruta": "GET /health",
+     "rol": "public",
+     "hace": "Status of the API, the DB and the simulator",
+     "errores": "503"
+    },
+    {
+     "ruta": "GET /metrics",
+     "rol": "public",
+     "hace": "`disponibilidad_pct` (seconds with `/health` OK probing every 5 s / seconds since startup) and `p95_cotizar_ms` (last 500)",
+     "errores": "—"
+    },
+    {
+     "ruta": "POST /api/auth/login",
+     "rol": "public",
+     "hace": "JWT with `rol` in `Authorization: Bearer`",
+     "errores": "401 · **429** (5/min/IP)"
+    },
+    {
+     "ruta": "GET /api/modulos",
+     "rol": "architect · manager",
+     "hace": "Modules, access matrix, dependencies and `puntaje` with `aportes[{factor, etiqueta, puntos}]`",
+     "errores": "401 · 403"
+    },
+    {
+     "ruta": "POST /api/modulos/descubrir",
+     "rol": "architect",
+     "hace": "Recalculates the matrix and scores from the `monolito-accesos` and `repo-legado-commits` mocks",
+     "errores": "**502** if the mock falls"
+    },
+    {
+     "ruta": "GET /api/fases",
+     "rol": "everyone",
+     "hace": "Phase plan by topological order: `[{fase, mes, modulos, depende_de, motivo}]`",
+     "errores": "—"
+    },
+    {
+     "ruta": "GET /api/listas",
+     "rol": "everyone",
+     "hace": "Lists that are neither current nor retired (queue of `/precios`)",
+     "errores": "—"
+    },
+    {
+     "ruta": "POST /api/listas",
+     "rol": "analyst",
+     "hace": "Creates v8 from `base_id` with prices and rules → 201 `borrador`",
+     "errores": "400 · 403"
+    },
+    {
+     "ruta": "GET /api/listas/{id}",
+     "rol": "everyone",
+     "hace": "List, prices (`modificado`), rules with `origen_codigo`, characterizations, deployments",
+     "errores": "404"
+    },
+    {
+     "ruta": "POST /api/listas/{id}/caracterizar",
+     "rol": "analyst",
+     "hace": "12 cases against the monolith (mock); parity ≥ 99.5 % → `lista_para_aprobar`",
+     "errores": "409 (state) · **502** (mock)"
+    },
+    {
+     "ruta": "POST /api/listas/{id}/aprobar",
+     "rol": "manager",
+     "hace": "Main transaction → 201 deployment at 10 %",
+     "errores": "**403** (same creator) · **409** (parity, state or active canary)"
+    },
+    {
+     "ruta": "POST /api/despliegues/{id}/avanzar",
+     "rol": "manager · operations",
+     "hace": "10 → 50 → 100 % if the gate passes; at 100 % it promotes to `vigente`",
+     "errores": "**409** `{compuerta}`"
+    },
+    {
+     "ruta": "POST /api/despliegues/{id}/revertir",
+     "rol": "operations · manager",
+     "hace": "`{motivo}` → percentage 0, `revertido`, change `revertido`",
+     "errores": "409 (not active)"
+    },
+    {
+     "ruta": "GET /api/despliegues/activo",
+     "rol": "everyone",
+     "hace": "Live deployment + gate `{error_pct, p95_nuevo, p95_monolito, paridad, n}`",
+     "errores": "404 (no canary)"
+    },
+    {
+     "ruta": "POST /api/cotizar",
+     "rol": "service (SIM_TOKEN) or JWT",
+     "hace": "Facade: `{precio_unitario, total, ruta, lista_version}`",
+     "errores": "400 · 502"
+    },
+    {
+     "ruta": "GET /api/transicion",
+     "rol": "everyone",
+     "hace": "KPI with baseline and target + 30 min series",
+     "errores": "—"
+    },
+    {
+     "ruta": "GET /api/incidentes",
+     "rol": "everyone",
+     "hace": "ITIL queue by priority with SLA clock",
+     "errores": "—"
+    },
+    {
+     "ruta": "PATCH /api/incidentes/{id}",
+     "rol": "operations",
+     "hace": "`{estado}` according to the transition table",
+     "errores": "400 invalid transition"
+    },
+    {
+     "ruta": "POST /api/lecturas",
+     "rol": "SIM_TOKEN",
+     "hace": "Batch of simulator readings → 202",
+     "errores": "401 without token"
+    },
+    {
+     "ruta": "POST /api/incidentes",
+     "rol": "SIM_TOKEN",
+     "hace": "Open/resolved event; idempotent by `evento_ext_id` → 201 / 200",
+     "errores": "401"
+    },
+    {
+     "ruta": "GET /api/stream",
+     "rol": "JWT (query token)",
+     "hace": "SSE `lectura`, `incidente`, `canary`, `cotizacion`",
+     "errores": "401"
+    },
+    {
+     "ruta": "GET /api/auditoria",
+     "rol": "manager",
+     "hace": "Last 100 actions",
+     "errores": "403"
+    }
+   ],
+   "secuencia": {
+    "titulo": "Main thread: approve, publish in stages and revert if it gets worse",
+    "actores": [
+     "Manager",
+     "SPA",
+     "API",
+     "PostgreSQL",
+     "Gate",
+     "Facade"
+    ],
+    "mensajes": [
+     {
+      "de": "Manager",
+      "a": "SPA",
+      "t": "Approves list v8"
+     },
+     {
+      "de": "SPA",
+      "a": "API",
+      "t": "POST /listas/8/aprobar"
+     },
+     {
+      "de": "API",
+      "a": "PostgreSQL",
+      "t": "Transaction: canary at 10 %"
+     },
+     {
+      "de": "PostgreSQL",
+      "a": "API",
+      "t": "ok",
+      "ret": true
+     },
+     {
+      "de": "API",
+      "a": "SPA",
+      "t": "201 · deployed",
+      "ret": true
+     },
+     {
+      "de": "Gate",
+      "a": "PostgreSQL",
+      "t": "Reads 60 s metrics"
+     },
+     {
+      "de": "Gate",
+      "a": "Facade",
+      "t": "All good → moves to 50 % and 100 %"
+     },
+     {
+      "de": "Gate",
+      "a": "Facade",
+      "t": "If it gets worse → back to 0 %"
+     }
+    ]
+   },
+   "capas": {
+    "titulo": "How a request travels",
+    "cols": [
+     [
+      "Router"
+     ],
+     [
+      "Service"
+     ],
+     [
+      "Repository",
+      "Adapter"
+     ],
+     [
+      "PostgreSQL",
+      "Current system"
+     ]
+    ],
+    "enlaces": [
+     [
+      "Router",
+      "Service"
+     ],
+     [
+      "Service",
+      "Repository"
+     ],
+     [
+      "Service",
+      "Adapter"
+     ],
+     [
+      "Repository",
+      "PostgreSQL"
+     ],
+     [
+      "Adapter",
+      "Current system"
+     ]
+    ],
+    "base": "Service"
+   }
+  },
+  {
+   "titulo": "Frontend",
+   "flujos": [
+    {
+     "titulo": "Sign in",
+     "actor": "Everyone",
+     "pasos": [
+      {
+       "titulo": "Enters with username and password",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Opens the application and types their username and password.",
+       "sistema": "The connection goes through Nginx, the only door; the API validates the password and returns a token with their role.",
+       "endpoint": "POST /api/auth/login",
+       "pantalla": {
+        "nombre": "Login",
+        "url": "/login",
+        "estado": "datos",
+        "elementos": [
+         "Username",
+         "Password",
+         "«Sign in» button"
+        ]
+       }
+      },
+      {
+       "titulo": "Reaches their dashboard",
+       "tipo": "ok",
+       "ruta": [
+        "api",
+        "nginx",
+        "spa",
+        "usuarios"
+       ],
+       "usuario": "Sees the dashboard with what belongs to them according to their role.",
+       "sistema": "The SPA stores the token and requests the dashboard data; each role sees its actions.",
+       "endpoint": "GET /api/transicion",
+       "pantalla": {
+        "nombre": "Dashboard",
+        "url": "/",
+        "estado": "datos",
+        "elementos": [
+         "Active deployment and gate",
+         "Open incidents",
+         "Dispatches per minute"
+        ]
+       }
+      },
+      {
+       "titulo": "Wrong password",
+       "tipo": "error",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Sees the notice and tries again.",
+       "sistema": "The API responds 401 and returns no token.",
+       "desde": 0,
+       "vuelve": 0,
+       "endpoint": "401",
+       "pantalla": {
+        "nombre": "Login",
+        "url": "/login",
+        "estado": "error",
+        "elementos": [
+         "Username",
+         "Password",
+         "«Sign in» button"
+        ],
+        "mensaje": "Wrong username or password."
+       }
+      },
+      {
+       "titulo": "Too many attempts",
+       "tipo": "error",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Must wait a minute.",
+       "sistema": "More than 5 attempts per minute from the same IP: the API responds 429.",
+       "desde": 0,
+       "endpoint": "429",
+       "pantalla": {
+        "nombre": "Login",
+        "url": "/login",
+        "estado": "error",
+        "elementos": [
+         "Username",
+         "Password",
+         "«Sign in» button disabled"
+        ],
+        "mensaje": "Too many attempts. Wait a minute."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Create a new list",
+     "actor": "Analyst",
+     "pasos": [
+      {
+       "titulo": "Copies the current list",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api",
+        "precios"
+       ],
+       "usuario": "Opens «Pricing» and chooses «New from current».",
+       "sistema": "The API brings the current list with its prices and rules.",
+       "endpoint": "GET /api/listas/{id}",
+       "pantalla": {
+        "nombre": "Pricing",
+        "url": "/precios",
+        "estado": "datos",
+        "elementos": [
+         "Current list v7",
+         "«New from current» button",
+         "Queue of lists in progress"
+        ]
+       }
+      },
+      {
+       "titulo": "Changes prices and rules",
+       "tipo": "ok",
+       "ruta": [
+        "spa"
+       ],
+       "usuario": "Changes 3 prices and adjusts the volume discount.",
+       "sistema": "Changes are marked as «modified» before saving.",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "datos",
+        "elementos": [
+         "Price table · 3 modified",
+         "Rules · volume discount",
+         "«Save draft» button"
+        ]
+       }
+      },
+      {
+       "titulo": "Saves the draft",
+       "tipo": "ok",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api",
+        "precios"
+       ],
+       "usuario": "Presses «Save draft».",
+       "sistema": "The pricing service saves list v8 as a draft, with the rules as data.",
+       "endpoint": "POST /api/listas → 201",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "datos",
+        "elementos": [
+         "State: draft",
+         "«Compare» button"
+        ],
+        "mensaje": "Draft saved."
+       }
+      },
+      {
+       "titulo": "Invalid data",
+       "tipo": "error",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Fixes the marked fields.",
+       "sistema": "The API responds 400: negative price or malformed rule; nothing is saved.",
+       "desde": 2,
+       "vuelve": 1,
+       "endpoint": "400",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "error",
+        "elementos": [
+         "Price of «Rice 1 kg» marked in red"
+        ],
+        "mensaje": "Check the marked fields."
+       }
+      },
+      {
+       "titulo": "No permission",
+       "tipo": "error",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Does not see the button; if they try, they get the notice.",
+       "sistema": "Only the analyst role can create lists: the API responds 403.",
+       "desde": 2,
+       "endpoint": "403",
+       "pantalla": {
+        "nombre": "Pricing",
+        "url": "/precios",
+        "estado": "error",
+        "elementos": [
+         "Current list v7"
+        ],
+        "mensaje": "Your role cannot create lists."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Compare with the current system",
+     "actor": "Analyst",
+     "pasos": [
+      {
+       "titulo": "Presses «Compare»",
+       "tipo": "ok",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api",
+        "precios",
+        "monolito"
+       ],
+       "usuario": "In the list detail presses «Compare».",
+       "sistema": "12 cases are quoted with the new service and with the current system.",
+       "endpoint": "POST /api/listas/{id}/caracterizar",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "cargando",
+        "elementos": [
+         "Compared cases",
+         "Differences",
+         "Parity"
+        ]
+       }
+      },
+      {
+       "titulo": "Everything matches",
+       "tipo": "ok",
+       "ruta": [
+        "precios",
+        "api",
+        "nginx",
+        "spa"
+       ],
+       "usuario": "Sees parity in green and the list ready to approve.",
+       "sistema": "What was not changed matches at 99.5 % or more: the list moves to «ready to approve».",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "datos",
+        "elementos": [
+         "100 % parity on what was not modified",
+         "State: ready to approve"
+        ]
+       }
+      },
+      {
+       "titulo": "Differences appear",
+       "tipo": "alt",
+       "ruta": [
+        "precios",
+        "monolito"
+       ],
+       "usuario": "Reviews each different case and adds the missing rule.",
+       "sistema": "Parity below 99.5 %: each difference reveals a rule that existed only in the code; it is written as a rule with its origin and compared again.",
+       "desde": 1,
+       "vuelve": 0,
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "datos",
+        "elementos": [
+         "Case 7: wholesale · Q41.40 vs Q41.60",
+         "Suggested rule: rounding to Q0.05"
+        ],
+        "mensaje": "2 of 12 cases do not match."
+       }
+      },
+      {
+       "titulo": "The current system does not respond",
+       "tipo": "error",
+       "ruta": [
+        "api",
+        "precios",
+        "monolito"
+       ],
+       "usuario": "Sees the notice and retries later.",
+       "sistema": "The current system (simulated) does not answer: the API responds 502 and the list stays in draft.",
+       "desde": 0,
+       "endpoint": "502",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "error",
+        "elementos": [
+         "State: draft"
+        ],
+        "mensaje": "Could not compare with the current system. Try again."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Approve and publish in stages",
+     "actor": "Manager",
+     "pasos": [
+      {
+       "titulo": "Reviews and approves",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api",
+        "db"
+       ],
+       "usuario": "Reviews the comparison and presses «Approve».",
+       "sistema": "In a single operation the approval is saved, the change is recorded and the list is activated for 10 % of queries. Nothing is deployed.",
+       "endpoint": "POST /api/listas/{id}/aprobar → 201",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "datos",
+        "elementos": [
+         "Parity and differences",
+         "«Approve» button"
+        ]
+       }
+      },
+      {
+       "titulo": "Orders come in",
+       "tipo": "ok",
+       "ruta": [
+        "flujo",
+        "api",
+        "fachada",
+        "precios"
+       ],
+       "usuario": "Salespeople keep selling; they do not notice the change.",
+       "sistema": "The facade sends 10 % of queries to the new service and the rest to the current system, and compares both prices in shadow.",
+       "quien": "Salespeople (simulated)"
+      },
+      {
+       "titulo": "The gate advances by itself",
+       "tipo": "ok",
+       "ruta": [
+        "compuerta",
+        "fachada",
+        "precios"
+       ],
+       "usuario": "Nobody has to watch it.",
+       "sistema": "Every 10 s it checks errors, response time and match in a 60 s window; if all is well it goes to 50 % and then to 100 %.",
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "datos",
+        "elementos": [
+         "Gate: 50 %",
+         "Errors · response time · parity",
+         "Dispatches per minute"
+        ]
+       },
+       "quien": "Automatic"
+      },
+      {
+       "titulo": "It becomes current",
+       "tipo": "ok",
+       "ruta": [
+        "compuerta",
+        "db"
+       ],
+       "usuario": "Sees list v8 as current on the dashboard.",
+       "sistema": "On reaching 100 % the list is promoted to current and the change is closed.",
+       "pantalla": {
+        "nombre": "Dashboard",
+        "url": "/",
+        "estado": "datos",
+        "elementos": [
+         "Current list: v8",
+         "Dispatch without stopping"
+        ]
+       },
+       "quien": "Automatic"
+      },
+      {
+       "titulo": "He created it himself",
+       "tipo": "error",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Sees the notice: another person must approve it.",
+       "sistema": "Whoever creates a list cannot approve it: the API responds 403.",
+       "desde": 0,
+       "endpoint": "403",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "error",
+        "elementos": [
+         "«Approve» button disabled"
+        ],
+        "mensaje": "You cannot approve a list you created."
+       }
+      },
+      {
+       "titulo": "It cannot be approved yet",
+       "tipo": "alt",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Sees the reason and waits.",
+       "sistema": "Parity is low, the state is not the right one or another list is already being published: the API responds 409.",
+       "desde": 0,
+       "endpoint": "409",
+       "pantalla": {
+        "nombre": "List detail",
+        "url": "/precios/8",
+        "estado": "datos",
+        "elementos": [
+         "«Approve» button disabled"
+        ],
+        "mensaje": "A list is already being published."
+       }
+      },
+      {
+       "titulo": "Something gets worse: it rolls back by itself",
+       "tipo": "error",
+       "ruta": [
+        "compuerta",
+        "fachada",
+        "monolito"
+       ],
+       "usuario": "Receives the incident; does not have to do anything to protect sales.",
+       "sistema": "If errors or response time rise or the match drops, the gate returns everything to the previous list and opens an incident.",
+       "desde": 2,
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "error",
+        "elementos": [
+         "Gate: 0 %",
+         "Previous list v7 active"
+        ],
+        "mensaje": "List v8 was reverted: errors rose."
+       },
+       "quien": "Automatic"
+      }
+     ]
+    },
+    {
+     "titulo": "Watch dispatch live",
+     "actor": "Operations",
+     "pasos": [
+      {
+       "titulo": "Opens «Live»",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Opens the «Live» screen.",
+       "sistema": "The SPA opens the live event connection.",
+       "endpoint": "GET /api/stream",
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "cargando",
+        "elementos": [
+         "Docks",
+         "Dispatches per minute",
+         "Gate"
+        ]
+       }
+      },
+      {
+       "titulo": "The docks report",
+       "tipo": "ok",
+       "ruta": [
+        "andenes",
+        "api",
+        "bus",
+        "spa"
+       ],
+       "usuario": "Sees each dock's dispatches per minute.",
+       "sistema": "The docks (simulated) send readings; the API publishes them on the bus and they arrive on the screen by themselves.",
+       "endpoint": "POST /api/lecturas → 202",
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "datos",
+        "elementos": [
+         "Dock 1 · 6/min",
+         "Dock 2 · 4/min",
+         "Dock 3 · 5/min"
+        ]
+       }
+      },
+      {
+       "titulo": "A dock stops reporting",
+       "tipo": "error",
+       "ruta": [
+        "andenes",
+        "api",
+        "bus",
+        "spa"
+       ],
+       "usuario": "Sees the dock in red and a new incident.",
+       "sistema": "Without readings from a dock, an incident opens with priority and an SLA clock.",
+       "desde": 1,
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "error",
+        "elementos": [
+         "Dock 2 · no data"
+        ],
+        "mensaje": "Dock 2 has had no readings for 30 s."
+       }
+      },
+      {
+       "titulo": "No readings yet",
+       "tipo": "alt",
+       "ruta": [
+        "spa"
+       ],
+       "usuario": "Sees a notice that there is no data yet.",
+       "sistema": "The connection is open but the simulator has not sent anything.",
+       "desde": 0,
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "vacio",
+        "elementos": [
+         "Docks"
+        ],
+        "mensaje": "Waiting for the first readings."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Handle an incident",
+     "actor": "Operations",
+     "pasos": [
+      {
+       "titulo": "An incident arrives",
+       "tipo": "ok",
+       "ruta": [
+        "andenes",
+        "api",
+        "bus",
+        "spa"
+       ],
+       "usuario": "Sees the incident at the top of the queue, with its SLA clock.",
+       "sistema": "The simulator or the gate creates it; if it arrives repeated it is not duplicated.",
+       "endpoint": "POST /api/incidentes → 201",
+       "pantalla": {
+        "nombre": "Incidents",
+        "url": "/incidentes",
+        "estado": "datos",
+        "elementos": [
+         "P1 · Dock 2 with no readings · SLA 1 h 52 min",
+         "P3 · Reader with low battery"
+        ]
+       }
+      },
+      {
+       "titulo": "Takes it",
+       "tipo": "ok",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api",
+        "db"
+       ],
+       "usuario": "Presses «Take».",
+       "sistema": "The incident moves to «in progress» and who took it is recorded.",
+       "endpoint": "PATCH /api/incidentes/{id}",
+       "pantalla": {
+        "nombre": "Incidents",
+        "url": "/incidentes",
+        "estado": "datos",
+        "elementos": [
+         "P1 · in progress · you"
+        ]
+       }
+      },
+      {
+       "titulo": "Resolves it",
+       "tipo": "ok",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api",
+        "db"
+       ],
+       "usuario": "Presses «Resolve».",
+       "sistema": "It moves to «resolved»; if it was P1 it asks for the root cause analysis.",
+       "endpoint": "PATCH /api/incidentes/{id}",
+       "pantalla": {
+        "nombre": "Incidents",
+        "url": "/incidentes",
+        "estado": "datos",
+        "elementos": [
+         "P1 · resolved",
+         "Root cause analysis pending"
+        ]
+       }
+      },
+      {
+       "titulo": "Step not allowed",
+       "tipo": "error",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Sees the notice.",
+       "sistema": "For example, one that nobody took cannot be resolved: the API responds 400.",
+       "desde": 1,
+       "endpoint": "400",
+       "pantalla": {
+        "nombre": "Incidents",
+        "url": "/incidentes",
+        "estado": "error",
+        "elementos": [
+         "P1 · open"
+        ],
+        "mensaje": "That state change is not allowed."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "Revert manually",
+     "actor": "Operations",
+     "pasos": [
+      {
+       "titulo": "Presses «Revert» with a reason",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api",
+        "db"
+       ],
+       "usuario": "Types the reason and confirms.",
+       "sistema": "The deployment goes to 0 % and the change is marked as reverted.",
+       "endpoint": "POST /api/despliegues/{id}/revertir",
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "datos",
+        "elementos": [
+         "Gate: 50 %",
+         "«Revert» button",
+         "Reason"
+        ]
+       }
+      },
+      {
+       "titulo": "Everything returns to the previous list",
+       "tipo": "ok",
+       "ruta": [
+        "api",
+        "fachada",
+        "monolito"
+       ],
+       "usuario": "Sees the previous list active.",
+       "sistema": "The facade sends all queries to the previous price; dispatch does not stop.",
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "datos",
+        "elementos": [
+         "Gate: 0 %",
+         "Active list: v7"
+        ]
+       }
+      },
+      {
+       "titulo": "There is nothing to revert",
+       "tipo": "error",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Sees the notice.",
+       "sistema": "No list is being published: the API responds 409.",
+       "desde": 0,
+       "endpoint": "409",
+       "pantalla": {
+        "nombre": "Live",
+        "url": "/en-vivo",
+        "estado": "error",
+        "elementos": [
+         "Gate: no deployment"
+        ],
+        "mensaje": "There is no active deployment."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "View dependencies and phases",
+     "actor": "Architect",
+     "pasos": [
+      {
+       "titulo": "Opens «Dependencies»",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api",
+        "analitica"
+       ],
+       "usuario": "Opens the «Dependencies» screen.",
+       "sistema": "The API returns the modules, which tables each one reads and writes, and their score.",
+       "endpoint": "GET /api/modulos",
+       "pantalla": {
+        "nombre": "Dependencies",
+        "url": "/dependencias",
+        "estado": "datos",
+        "elementos": [
+         "Module ↔ table matrix",
+         "Score with its contributions",
+         "Order by phases"
+        ]
+       }
+      },
+      {
+       "titulo": "Recalculates",
+       "tipo": "ok",
+       "ruta": [
+        "spa",
+        "nginx",
+        "api",
+        "analitica"
+       ],
+       "usuario": "Presses «Recalculate».",
+       "sistema": "Accesses and code changes are read again, and scores and phases are recalculated.",
+       "endpoint": "POST /api/modulos/descubrir",
+       "pantalla": {
+        "nombre": "Dependencies",
+        "url": "/dependencias",
+        "estado": "cargando",
+        "elementos": [
+         "Module ↔ table matrix",
+         "Score with its contributions"
+        ]
+       }
+      },
+      {
+       "titulo": "The current system could not be read",
+       "tipo": "error",
+       "ruta": [
+        "api",
+        "analitica"
+       ],
+       "usuario": "Sees the notice; the last calculation is kept.",
+       "sistema": "The (simulated) source does not respond: the API responds 502.",
+       "desde": 1,
+       "endpoint": "502",
+       "pantalla": {
+        "nombre": "Dependencies",
+        "url": "/dependencias",
+        "estado": "error",
+        "elementos": [
+         "Last calculation"
+        ],
+        "mensaje": "Could not recalculate. The last calculation is shown."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "View the dashboard",
+     "actor": "Manager",
+     "pasos": [
+      {
+       "titulo": "Opens the dashboard",
+       "tipo": "ok",
+       "ruta": [
+        "usuarios",
+        "spa",
+        "nginx",
+        "api"
+       ],
+       "usuario": "Opens the dashboard.",
+       "sistema": "The API returns the transition indicators and the series for the last 30 min.",
+       "endpoint": "GET /api/transicion",
+       "pantalla": {
+        "nombre": "Dashboard",
+        "url": "/",
+        "estado": "datos",
+        "elementos": [
+         "Current list and the one being published",
+         "Whether it had to be reverted",
+         "Dispatch without stopping"
+        ]
+       }
+      },
+      {
+       "titulo": "It updates by itself",
+       "tipo": "ok",
+       "ruta": [
+        "api",
+        "bus",
+        "spa",
+        "usuarios"
+       ],
+       "usuario": "Does not have to reload.",
+       "sistema": "Every event (gate, incident, dispatch) arrives live and updates the dashboard.",
+       "endpoint": "GET /api/stream",
+       "pantalla": {
+        "nombre": "Dashboard",
+        "url": "/",
+        "estado": "datos",
+        "elementos": [
+         "Gate: 100 %",
+         "Current list: v8"
+        ]
+       }
+      },
+      {
+       "titulo": "No data yet",
+       "tipo": "alt",
+       "ruta": [
+        "spa"
+       ],
+       "usuario": "Sees the empty dashboard with a notice.",
+       "sistema": "There are no lists or dispatches recorded yet.",
+       "desde": 0,
+       "pantalla": {
+        "nombre": "Dashboard",
+        "url": "/",
+        "estado": "vacio",
+        "elementos": [
+         "Indicators"
+        ],
+        "mensaje": "There is no activity to show yet."
+       }
+      }
+     ]
+    }
+   ],
+   "casos": [
+    {
+     "actor": "Analyst",
+     "casos": [
+      "Create list v8",
+      "Compare with the current system"
+     ]
+    },
+    {
+     "actor": "Manager",
+     "casos": [
+      "Approve and publish in stages",
+      "View the dashboard"
+     ]
+    },
+    {
+     "actor": "Architect",
+     "casos": [
+      "View dependencies and phases"
+     ]
+    },
+    {
+     "actor": "Operations",
+     "casos": [
+      "Watch dispatch live",
+      "Handle incidents",
+      "Revert"
+     ]
+    }
+   ],
+   "casos_rel": [
+    {
+     "de": "Approve and publish in stages",
+     "a": "Compare with the current system",
+     "t": "«include»"
+    },
+    {
+     "de": "Revert",
+     "a": "Approve and publish in stages",
+     "t": "«extend»"
+    }
+   ],
+   "pantallas": {
+    "titulo": "Screens and navigation",
+    "cols": [
+     [
+      "Login"
+     ],
+     [
+      "Dashboard"
+     ],
+     [
+      "Pricing",
+      "Live",
+      "Incidents",
+      "Dependencies"
+     ],
+     [
+      "List detail"
+     ]
+    ],
+    "enlaces": [
+     [
+      "Login",
+      "Dashboard"
+     ],
+     [
+      "Dashboard",
+      "Pricing"
+     ],
+     [
+      "Dashboard",
+      "Live"
+     ],
+     [
+      "Dashboard",
+      "Incidents"
+     ],
+     [
+      "Dashboard",
+      "Dependencies"
+     ],
+     [
+      "Pricing",
+      "List detail",
+      "/precios/:id"
+     ]
+    ],
+    "base": "Dashboard"
+   },
+   "estados": {
+    "tipo": "estados",
+    "titulo": "The 4 states of each screen · choose a scenario",
+    "columnas": 3,
+    "filas": 3,
+    "inicial": "cargando",
+    "estados": [
+     {
+      "id": "cargando",
+      "titulo": "Loading",
+      "col": 0,
+      "fila": 1,
+      "desc": "Skeleton of cards and chart; action buttons disabled. Never a blank screen."
+     },
+     {
+      "id": "datos",
+      "titulo": "With data",
+      "col": 2,
+      "fila": 0,
+      "desc": "Differences, rules with `origen_codigo`, characterization and live canary. An SSE `canary` event updates % and gate without reloading."
+     },
+     {
+      "id": "vacio",
+      "titulo": "Empty",
+      "col": 2,
+      "fila": 1,
+      "desc": "«This list has not been characterized yet» or «No active canary» (`GET /api/despliegues/activo` → 404). It offers the next step according to the role."
+     },
+     {
+      "id": "error",
+      "titulo": "Error",
+      "col": 2,
+      "fila": 2,
+      "desc": "Explains what failed: 403 «you cannot approve a list you created», 409 «the gate does not pass: parity 98.7 %», 502 «the monolith (mock) does not respond». **Retry** button."
+     }
+    ],
+    "transiciones": [
+     {
+      "de": "cargando",
+      "a": "datos",
+      "etiqueta": "200 with data"
+     },
+     {
+      "de": "cargando",
+      "a": "vacio",
+      "etiqueta": "200 without characterization / 404"
+     },
+     {
+      "de": "cargando",
+      "a": "error",
+      "etiqueta": "4xx / 5xx"
+     },
+     {
+      "de": "datos",
+      "a": "cargando",
+      "etiqueta": "action or SSE canary"
+     },
+     {
+      "de": "vacio",
+      "a": "cargando",
+      "etiqueta": "characterize"
+     },
+     {
+      "de": "error",
+      "a": "cargando",
+      "etiqueta": "retry"
+     },
+     {
+      "de": "datos",
+      "a": "error",
+      "etiqueta": "action rejected 403 / 409"
+     }
+    ],
+    "escenarios": [
+     {
+      "titulo": "Canary that advances",
+      "pasos": [
+       {
+        "estado": "cargando"
+       },
+       {
+        "estado": "datos",
+        "nota": "v8 lista_para_aprobar · parity 100 %"
+       },
+       {
+        "estado": "cargando",
+        "nota": "manager approves → 201 deployment 10 %"
+       },
+       {
+        "estado": "datos",
+        "nota": "canary at 10 % · gate n=24, parity 100 %"
+       },
+       {
+        "estado": "cargando",
+        "nota": "SSE canary: 10 → 50 %"
+       },
+       {
+        "estado": "datos",
+        "nota": "50 % · error 0.0 %, p95 within the limit"
+       },
+       {
+        "estado": "cargando",
+        "nota": "SSE canary: 50 → 100 %"
+       },
+       {
+        "estado": "datos",
+        "nota": "100 % · v8 current, 0 min of stopped dispatch"
+       }
+      ]
+     },
+     {
+      "titulo": "Manager who created the list",
+      "pasos": [
+       {
+        "estado": "cargando"
+       },
+       {
+        "estado": "datos",
+        "nota": "Approve button hidden"
+       },
+       {
+        "estado": "error",
+        "nota": "direct call → 403 same creator"
+       },
+       {
+        "estado": "cargando",
+        "nota": "retry"
+       },
+       {
+        "estado": "datos"
+       }
+      ]
+     },
+     {
+      "titulo": "List not characterized",
+      "pasos": [
+       {
+        "estado": "cargando"
+       },
+       {
+        "estado": "vacio",
+        "nota": "v8 in draft, without characterization"
+       },
+       {
+        "estado": "cargando",
+        "nota": "analyst presses Characterize"
+       },
+       {
+        "estado": "datos",
+        "nota": "12/12 cases, 100 % parity on unmodified SKUs"
+       }
+      ]
+     },
+     {
+      "titulo": "Monolith mock down",
+      "pasos": [
+       {
+        "estado": "cargando"
+       },
+       {
+        "estado": "error",
+        "nota": "error failure in monolito-cotizar (simulated) → 502"
+       },
+       {
+        "estado": "cargando",
+        "nota": "the failure is removed and it retries"
+       },
+       {
+        "estado": "datos"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

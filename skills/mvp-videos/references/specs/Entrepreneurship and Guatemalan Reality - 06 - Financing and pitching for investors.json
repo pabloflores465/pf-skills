@@ -1,0 +1,200 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "Financing and pitching for investors",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 6",
+   "titulo": "Financing and pitching for investors",
+   "subtitulo": "Sources, stages, dilution and how to present your startup",
+   "narracion": [
+    "In this video we see the sources of financing for a startup, the investment stages, how dilution is calculated, and how to structure a pitch for investors."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Sources of financing for startups",
+   "columnas": [
+    "Fountain",
+    "What is",
+    "Advantage or risk"
+   ],
+   "filas": [
+    [
+     "Bootstrapping",
+     "Own resources and sales",
+     "Full control; grows slow"
+    ],
+    [
+     "FFF",
+     "Friends, family and acquaintances",
+     "Fast; personal risk"
+    ],
+    [
+     "Angels",
+     "Individual investors",
+     "Capital and mentoring"
+    ],
+    [
+     "Venture capital",
+     "Funds that invest in shares",
+     "Lots of capital; demands growth"
+    ],
+    [
+     "Crowdfunding, loans and funds",
+     "Crowd, debt or programs",
+     "Without giving up control; you have to pay or comply"
+    ]
+   ],
+   "nota": "FFF = friends, family and fools",
+   "narracion": [
+    "Financing sources. Bootstrapping: own resources and sales, with total control but slow growth. F F F, friends, family and acquaintances: it is fast but involves personal risk. Angels: individual investors who provide capital and mentoring. Venture capital: funds that invest in shares, with a lot of capital but growth requirements. And crowdfunding, loans and program funds: they allow you not to give up control, but you have to pay or meet conditions."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Investment stages",
+   "nodos": [
+    {
+     "titulo": "Pre-seed",
+     "texto": "Idea and MVP"
+    },
+    {
+     "titulo": "Seed",
+     "texto": "First clients"
+    },
+    {
+     "titulo": "Series A",
+     "texto": "Tested model"
+    },
+    {
+     "titulo": "Serie B+",
+     "texto": "climb"
+    }
+   ],
+   "pie": "In each round new investors enter and the founders are diluted",
+   "narracion": [
+    "The investment stages. Pre-seed: idea and minimum viable product. Seed: first clients. Series A: the model is already tested. And series B onwards: scalar. In each round new investors enter and the founders are diluted."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Valuation and dilution",
+   "formulas": [
+    {
+     "nombre": "Post-money",
+     "expr": "pre-money + investment",
+     "nota": "company value after the round"
+    },
+    {
+     "nombre": "Investor participation",
+     "expr": "investment / post-money",
+     "nota": "percentage you receive"
+    },
+    {
+     "nombre": "Example",
+     "expr": "100 000 / (400 000 + 100 000) = 20 %",
+     "nota": "founders keep 80%"
+    }
+   ],
+   "narracion": [
+    "The post money valuation is the pre money valuation plus the investment. The investor's share is the investment divided by the post-money valuation. For example, one hundred thousand dollars over four hundred thousand plus one hundred thousand is five hundred thousand: the investor receives twenty percent and the founders keep eighty percent."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "pitch structure",
+   "a": {
+    "tag": "First half",
+    "color": "verde",
+    "items": [
+     "**Problem**: real and frequent pain",
+     "**Solution**: your product and its difference",
+     "**Market**: size and opportunity",
+     "**Model**: how you make money"
+    ]
+   },
+   "b": {
+    "tag": "Second half",
+    "color": "rojo",
+    "items": [
+     "**Traction**: customers, sales, growth",
+     "**Team**: why you",
+     "**Request**: how much they ask for and for what",
+     "Clear and **brief** closure"
+    ]
+   },
+   "narracion": [
+    "A pitch starts with the problem: a real and frequent pain. Continue with the solution, the market and the business model, that is, how you make money.",
+    "It continues with traction, which is customers, sales and growth, the team, and the request: how much is requested and for what. It should close clearly and briefly."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What does FFF mean in startup financing?",
+   "opciones": [
+    "Federal tax funds",
+    "Friends, family and fools",
+    "Finance, flow and funds",
+    "Founders, factory and franchise"
+   ],
+   "correcta": "b",
+   "explicacion": "FFF = friends, family and fools: friends, family and acquaintances.",
+   "explicacion_voz": "FFF = friends, family and fools: friends, family and acquaintances."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An investor contributes 100,000 with a pre-money valuation of 400,000. What percentage does he receive?",
+   "opciones": [
+    "25 %",
+    "10 %",
+    "20 %",
+    "50 %"
+   ],
+   "correcta": "c",
+   "explicacion": "Post-money = 500 000; 100 000 / 500 000 = 20 %.",
+   "explicacion_voz": "Post-money = 500 000; 100 000 / 500 000 = 20 %."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What best demonstrates traction in a pitch?",
+   "opciones": [
+    "The decoration of the presentation",
+    "The number of slides",
+    "The experience of grandparents",
+    "Real customers, sales and growth"
+   ],
+   "correcta": "d",
+   "explicacion": "Traction is measurable results: customers, sales and growth.",
+   "explicacion_voz": "Traction is measurable results: customers, sales and growth."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A startup asks for $150,000 in exchange for 15% of the company. (a) What post-money valuation does this imply? (b) What about the pre-money valuation? (c) What percentage do the founders retain?",
+   "narracion_enunciado": "A startup asks for one hundred and fifty thousand dollars in exchange for fifteen percent of the company. What post money valuation does it imply? What is the pre money valuation. And what percentage the founders retain.",
+   "solucion": [
+    "**Post-money** = investment / participation = 150 000 / 0.15 = **1 000 000**",
+    "**Pre-money** = post-money − investment = 1,000,000 − 150,000 = **850,000**",
+    "Fundadores conservan **85 %** (100 % − 15 %)",
+    "In future rounds that percentage is **diluted** more"
+   ],
+   "narracion_solucion": [
+    "The post money valuation is the investment divided by the participation: one hundred and fifty thousand divided by zero point fifteen, which is one million dollars. The pre-money valuation is one million minus one hundred and fifty thousand: eight hundred and fifty thousand. The founders retain eighty-five percent. And in future rounds that percentage is further diluted."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Sources: **bootstrapping, FFF, angels, VC**, crowdfunding, loans",
+    "Stages: **pre-seed, seed, Series A**…",
+    "**Post-money** = pre-money + investment",
+    "Participation = **investment / post-money**",
+    "Pitch: problem, solution, market, model, **traction**, team, request"
+   ],
+   "narracion": [
+    "To take to the exam: the sources are bootstrapping, F F F, angels, venture capital, crowdfunding and loans. The stages are pre-seed, seed, series A and subsequent. Post money valuation is pre money plus investment. Participation is investment between post money. And the pitch covers problem, solution, market, model, traction, team and request."
+   ]
+  }
+ ]
+}

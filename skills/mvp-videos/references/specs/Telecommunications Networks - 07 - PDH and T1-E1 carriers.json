@@ -1,0 +1,208 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "PDH and T1/E1 carriers",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 7",
+   "titulo": "==PDH== and the T1/E1 carriers",
+   "subtitulo": "TDM 64 kbps channels 1.544 and 2.048 Mbps hierarchies",
+   "narracion": [
+    "Review of telecommunications networks. Topic seven: P D H and the carriers T one and E one. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is PDH?",
+   "items": [
+    "**Plesiochronous Digital Hierarchy**: **plesiochronous** digital hierarchy, “almost synchronous”",
+    "Multiplexes voice and data signals of **different speeds** into **a single channel**",
+    "Uses **TDM** and **125 µs** frames (8,000 frames per second)",
+    "It was born in the **60s** and was **replaced by SDH** since the 90s"
+   ],
+   "narracion": [
+    "P D H stands for plesiochronous, or quasi-synchronous, digital hierarchy. Multiplexes voice and data signals of different speeds into a single channel. It uses time division multiplexing and frames of one hundred and twenty-five microseconds, or eight thousand frames per second. It was born in the sixties and was replaced by S D H since the nineties."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "T1 vs E1",
+   "a": {
+    "tag": "T1 (North America)",
+    "color": "verde",
+    "items": [
+     "**24 channels** of **64 kbps** voice",
+     "**+8 kbps** signaling",
+     "**1,544 Mbps**",
+     "**193-bit** frame"
+    ]
+   },
+   "b": {
+    "tag": "E1 (rest of the world)",
+    "items": [
+     "**30 channels** of 64 kbps voice",
+     "**+ 2 channels** of 64 kbps (signaling and synchronization)",
+     "**2,048 Mbps**",
+     "**256-bit** frame"
+    ]
+   },
+   "narracion": [
+    "T one, used in North America, has twenty-four sixty-four kilobit voice channels, plus eight kilobits of signaling: one point five hundred forty-four megabits. Its frame is one hundred ninety-three bits.",
+    "One, used in the rest of the world, has thirty voice channels of sixty-four kilobits, plus two channels of sixty-four, for signaling and synchronization: two point zero forty-eight megabits. Its frame is two hundred and fifty-six bits."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Calculation of the carriers",
+   "formulas": [
+    {
+     "nombre": "Basic channel (DS0 / PDH-0)",
+     "expr": "64 kbps = 8 000 muestras/s × 8 bits"
+    },
+    {
+     "nombre": "T1",
+     "expr": "24 × 64 kbps + 8 kbps = 1 544 kbps",
+     "nota": "193 bits × 8,000 frames/s"
+    },
+    {
+     "nombre": "E1",
+     "expr": "32 × 64 kbps = 2 048 kbps",
+     "nota": "256 bits × 8,000 frames/s"
+    }
+   ],
+   "narracion": [
+    "The basic channel is sixty-four kilobits: eight thousand samples per second times eight bits. T one: twenty-four times sixty-four, plus eight, equals one thousand five hundred and forty-four kilobits; or one hundred ninety-three bits times eight thousand frames. E one: thirty-two times sixty-four, equal to two thousand forty-eight kilobits; or two hundred and fifty-six bits times eight thousand frames."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PDH hierarchies",
+   "columnas": [
+    "level",
+    "American (DS)",
+    "European (E)"
+   ],
+   "filas": [
+    [
+     "**0**",
+     "64kbps",
+     "64kbps"
+    ],
+    [
+     "**1**",
+     "**1,544 Mbps** (24 × 64 kbps)",
+     "**2,048 Mbps** (E1)"
+    ],
+    [
+     "**2**",
+     "**6,312 Mbps** (4 × level 1)",
+     "8Mbps"
+    ],
+    [
+     "**3**",
+     "**44,736 Mbps** (7 × level 2)",
+     "**34 Mbps** (E3)"
+    ],
+    [
+     "**4**",
+     "**274,176 Mbps** (6 × level 3)",
+     "**139 Mbps** (E4)"
+    ]
+   ],
+   "nota": "Each level multiplexes several of the previous level",
+   "narracion": [
+    "The PDH hierarchies. Level zero: sixty-four kilobits in both. Level one: in the American one, one point five hundred forty-four megabits; in the European, two point zero forty-eight. Level two: six point three hundred twelve megabits, which are four of level one; in Europe, eight megabits. Level three: forty-four point seven hundred thirty-six, seven from level two; in Europe, thirty-four. And level four: two hundred seventy-four point one hundred seventy-six; in Europe, one hundred and thirty-nine."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Problems and advantages of PDH",
+   "a": {
+    "tag": "Issues",
+    "color": "verde",
+    "items": [
+     "**Jitter:** variation in the arrival of signals",
+     "**Dimming:** loss of intensity; requires **repeaters**",
+     "**Plesiochronous synchronization:** clocks **almost** equal",
+     "Less flexible and **lower capacity** than SDH"
+    ]
+   },
+   "b": {
+    "tag": "Advantages (TeleRed case)",
+    "items": [
+     "**Reuse** existing infrastructure",
+     "**Robust and reliable**",
+     "Offers service levels: **E1 to E3 (34 Mbps) and T3 (45 Mbps)**",
+     "Avoid the cost of migrating to **SDH or SONET**"
+    ]
+   },
+   "narracion": [
+    "P D H problems: jitter, the variation in the arrival of signals; attenuation, which requires repeaters; plesiochronous synchronization, with almost equal clocks; and less flexibility and capacity than S D H.",
+    "Advantages, according to the TeleRed case: it reuses the existing infrastructure, is robust and reliable, offers service levels from E one to E three and T three, and avoids the cost of migrating to S D H or SONET."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many 64 kbps voice channels does an E1 carry?",
+   "opciones": [
+    "24",
+    "30",
+    "32 voices",
+    "64"
+   ],
+   "correcta": "b",
+   "explicacion": "E1: 30 voice channels + 2 signaling and synchronization channels.",
+   "explicacion_voz": "E one: thirty voice channels plus two signaling and synchronization channels."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The speed of a T1 is:",
+   "opciones": [
+    "2,048Mbps",
+    "6,312Mbps",
+    "34Mbps",
+    "1,544Mbps"
+   ],
+   "correcta": "d",
+   "explicacion": "24 × 64 kbps + 8 kbps = 1 544 kbps.",
+   "explicacion_voz": "Twenty-four times sixty-four kilobits, plus eight kilobits, equals one point five hundred forty-four megabits."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The duration of the PDH frame is:",
+   "opciones": [
+    "125 µs",
+    "125ms",
+    "64 µs",
+    "1ms"
+   ],
+   "correcta": "a",
+   "explicacion": "125 µs = 8,000 frames per second.",
+   "explicacion_voz": "One hundred twenty-five microseconds is eight thousand frames per second."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "TeleRed must carry 30 simultaneous calls between a central office and a branch in Guatemala (E1 standard). (1) Is an E1 enough? (2) How fast is the link? (3) What problem appears in long stretches and how is it solved? (4) If you grow to 120 voice channels, how many E1s do you need? ==Solve.==",
+   "narracion_enunciado": "Applied case. TeleRed must carry thirty simultaneous calls between a central office and a branch, with the E one standard. One: an E one is enough. Two: how fast the link is. Three: what problem appears in long stretches and how it is resolved. Four: if it grows to one hundred and twenty voice channels, how many E's does one need. Solve.",
+   "solucion": [
+    "(1) **Yes**: an E1 has **30 voice channels**",
+    "(2) **2,048 Mbps** (32 × 64 kbps)",
+    "(3) **Attenuation and jitter** → **repeaters** that regenerate the signal",
+    "(4) **120 ÷ 30 = 4 E1** (or multiplex to a higher level)"
+   ],
+   "narracion_solucion": "Proposal. One: Yes, an E one has thirty voice channels. Two: two point zero forty-eight megabits, that is, thirty-two times sixty-four kilobits. Three: attenuation and jitter appear; It is solved with repeaters that regenerate the signal. And four: one hundred twenty among thirty, four E one, or multiplex to a higher level."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PDH:** TDM with **125 µs** frames; **plesiochronous** (almost synchronous)",
+    "**T1:** 24 × 64 + 8 = **1.544 Mbps** · **E1:** 30 + 2 channels = **2.048 Mbps**",
+    "**American hierarchy:** 1,544 → 6,312 → 44,736 → 274,176 Mbps",
+    "**European:** 2 → 8 → **34** → **139 Mbps**; problems: **jitter and attenuation**"
+   ],
+   "narracion": [
+    "To take the exam. P D H uses time division multiplexing with one hundred and twenty-five microsecond frames, and is plesiochronous. T one: twenty-four times sixty-four plus eight, one point five hundred forty-four megabits. E one: thirty plus two channels, two point zero forty-eight megabits. The American hierarchy goes from one point five to six point three, forty-four point seven and two hundred and seventy-four point one; the European, from two to eight, thirty-four and one hundred thirty-nine. And its problems are jitter and attenuation."
+   ]
+  }
+ ]
+}

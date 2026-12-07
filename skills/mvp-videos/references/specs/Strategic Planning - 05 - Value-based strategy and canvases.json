@@ -1,0 +1,259 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Value-based strategy and canvases",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 5",
+   "titulo": "Value-based strategy and canvases",
+   "subtitulo": "Value proposition, Business Model Canvas and blue ocean",
+   "narracion": [
+    "In this video we see the value-based strategy: the value proposition canvas, the Business Model Canvas with its nine blocks, and the blue ocean with the E R I C matrix."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Value Proposition Canvas",
+   "a": {
+    "tag": "Customer profile",
+    "color": "verde",
+    "items": [
+     "**Jobs** you want to solve",
+     "**Frustrations**: obstacles, risks and costs",
+     "**Joys**: benefits you expect or desire"
+    ]
+   },
+   "b": {
+    "tag": "Value map",
+    "color": "rojo",
+    "items": [
+     "**Products and services** you offer",
+     "**Frustration Relievers**",
+     "**Creators** of joy"
+    ]
+   },
+   "narracion": [
+    "The value proposition canvas has two sides. The client profile describes the jobs they want to solve, their frustrations, that is, obstacles, risks and costs, and their joys, the benefits they expect.",
+    "The value map describes the products and services you offer, the relievers of frustrations and the creators of joy. There is fit when relievers and creators respond to the client's frustrations and joys."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Business Model Canvas: Client Side",
+   "columnas": [
+    "block",
+    "Key questions"
+   ],
+   "filas": [
+    [
+     "Customer segments",
+     "Who do we create value for?"
+    ],
+    [
+     "Value proposition",
+     "What value do we deliver?"
+    ],
+    [
+     "Channels",
+     "How do we reach the client?"
+    ],
+    [
+     "Customer relations",
+     "How do we relate?"
+    ],
+    [
+     "Income sources",
+     "Why does the client pay?"
+    ]
+   ],
+   "nota": "Right side of the canvas: market and value",
+   "narracion": [
+    "The Business Model Canvas has nine blocks. On the customer side: customer segments, for whom we create value. Value proposition, what value we deliver. Channels, how we reach the client. Relationships with clients, how we relate. And sources of income, why the client pays."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Business Model Canvas: operation side",
+   "columnas": [
+    "block",
+    "Key questions"
+   ],
+   "filas": [
+    [
+     "Key resources",
+     "What assets do we need?"
+    ],
+    [
+     "Key activities",
+     "What should we do well?"
+    ],
+    [
+     "Key partners",
+     "Who helps us?"
+    ],
+    [
+     "Cost structure",
+     "How much does it cost to operate?"
+    ]
+   ],
+   "nota": "Left side: efficiency · the value proposition unites both sides",
+   "narracion": [
+    "On the operation side: key resources, what assets we need. Key activities, what we should do well. Key partners, who helps us. And cost structure, how much it costs to operate. The value proposition unites both sides of the canvas."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Red ocean vs blue ocean",
+   "a": {
+    "tag": "red ocean",
+    "color": "rojo",
+    "items": [
+     "**existing** and saturated market",
+     "**Compete** for the same demand",
+     "Choose between **differentiation or cost**"
+    ]
+   },
+   "b": {
+    "tag": "blue ocean",
+    "color": "verde",
+    "items": [
+     "**new** market space",
+     "Make competition **irrelevant**",
+     "**Differentiation and low cost** at the same time"
+    ]
+   },
+   "narracion": [
+    "In the red ocean, the market exists and is saturated, there is competition for the same demand and a choice is made between differentiation or cost.",
+    "In the blue ocean, a new market space is created, competition is made irrelevant and differentiation and low cost are sought at the same time."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "ERIC matrix: four stocks",
+   "columnas": [
+    "action",
+    "Ask",
+    "effect"
+   ],
+   "filas": [
+    [
+     "Eliminate",
+     "What factor do we consider obvious and unnecessary?",
+     "Reduce costs"
+    ],
+    [
+     "Reduce",
+     "What to lower well below the standard?",
+     "Reduce costs"
+    ],
+    [
+     "Increase",
+     "What to raise far above the standard?",
+     "Raise value"
+    ],
+    [
+     "Create",
+     "What factor has never been offered?",
+     "Raise value"
+    ]
+   ],
+   "nota": "Eliminate and reduce lower costs · increase and create increase value",
+   "narracion": [
+    "The matrix E R I C has four actions. Eliminate: what factor is considered obvious and unnecessary. Reduce: what to lower far below the standard. Increase: what to raise well above the standard. And create: what factor has never been offered. Eliminating and reducing lower costs, and increasing and creating increases value."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "How to build a blue ocean",
+   "nodos": [
+    {
+     "titulo": "current curve",
+     "texto": "Industry profile"
+    },
+    {
+     "titulo": "Eric Matrix",
+     "texto": "Four actions"
+    },
+    {
+     "titulo": "New curve",
+     "texto": "Different value"
+    },
+    {
+     "titulo": "model",
+     "texto": "Take it to the canvas"
+    }
+   ],
+   "pie": "Value innovation = customer value + low costs",
+   "narracion": [
+    "It is based on the current value curve of the industry. The E R I C matrix is applied. A new, different value curve is obtained. And it takes the business model on the canvas. This is value innovation: more value for the customer with lower costs."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the Value Proposition Canvas, what describe the customer profile?",
+   "opciones": [
+    "Products and relievers",
+    "Work, frustrations and joys",
+    "Channels and partners",
+    "Costs and income"
+   ],
+   "correcta": "b",
+   "explicacion": "Client profile = jobs, frustrations and joys.",
+   "explicacion_voz": "Client profile = jobs, frustrations and joys."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many blocks does the Business Model Canvas have?",
+   "opciones": [
+    "Four",
+    "seven",
+    "Nine",
+    "Twelve"
+   ],
+   "correcta": "c",
+   "explicacion": "The BMC has nine blocks.",
+   "explicacion_voz": "The BMC has nine blocks."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the ERIC matrix, what actions lower costs?",
+   "opciones": [
+    "Increase and create",
+    "Delete and reduce",
+    "Create and reduce",
+    "Increase and delete"
+   ],
+   "correcta": "b",
+   "explicacion": "Eliminate and reduce low costs; increase and create raising value.",
+   "explicacion_voz": "Eliminate and reduce low costs; increase and create raising value."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A traditional gym competes on price and equipment. It proposes a model of short 20-minute workouts, without showers or rooms, with app-guided routines. (a) Classify each decision in ERIC. (b) Is the ocean red or blue? (c) Which block of the canvas changes the most?",
+   "narracion_enunciado": "A traditional gym competes on price and equipment. It proposes a model of short twenty-minute workouts, without showers or rooms, with routines guided by an app. Classify each decision into E R I C. Say if it is a red or blue ocean. And which canvas block changes the most.",
+   "solucion": [
+    "**Eliminate**: showers and lounges · **Reduce**: time per session (20 min)",
+    "**Increase**: convenience and personalization · **Create**: app-guided routines",
+    "It's **blue ocean**: new market space with low cost",
+    "**value proposition**, **channels** (app) and **cost structure** change more"
+   ],
+   "narracion_solucion": [
+    "Showers and lounges are eliminated, and the time per session is reduced. Convenience and personalization are increased, and the app-guided routine is created. It is a blue ocean, because it opens a new market space with low cost. In the canvas, the value proposition, the channels, the app, and the cost structure change more."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**VPC**: customer profile (work, frustrations, joys) + value map",
+    "**BMC**: nine blocks, the value proposition to the center",
+    "**Red ocean**: compete · **blue ocean**: create new market",
+    "**ERIC**: eliminate, reduce, increase, create",
+    "Value innovation = more value with less cost"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The value proposition canvas links the customer profile to the value map. The Business Model Canvas has nine blocks, with the value proposition at the center. The red ocean is to compete, and the blue ocean is to create a new market. The E R I C matrix is eliminate, reduce, increase and create. And value innovation is more value with less cost."
+   ]
+  }
+ ]
+}

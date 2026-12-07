@@ -1,0 +1,208 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Modeling and construction of the conceptual model",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 2",
+   "titulo": "Modeling and ==conceptual model==",
+   "subtitulo": "Model construction · hidden variables · when not to experiment with the real system",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic two: modeling and construction of the conceptual model. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "From conceptual model to executable model",
+   "items": [
+    "System analysis requires a **numerically manipulable** representation",
+    "First, the **conceptual model** is built: **approximate logical** and **simplified** representation of the real system",
+    "It is then translated into a **model suitable for running on a computer**",
+    "The model is a **research instrument** that is reviewed and refined"
+   ],
+   "narracion": [
+    "System analysis requires a representation that can be manipulated numerically. First, the conceptual model is built, a logical, approximate and simplified representation of the real system. It is then translated into a model that can be run on a computer. The model is a research instrument that is reviewed and refined."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Model analysis and construction process",
+   "pasos": [
+    {
+     "titulo": "1. Entities and attributes",
+     "texto": "identify the main entities and their characteristic attributes"
+    },
+    {
+     "titulo": "2. Rules",
+     "texto": "identify and represent the rules that govern the system"
+    },
+    {
+     "titulo": "3. Logical interactions",
+     "texto": "capture the nature of system interactions"
+    },
+    {
+     "titulo": "4. Verification",
+     "texto": "check that the rules are a valid representation of the real system"
+    },
+    {
+     "titulo": "5.Randomness",
+     "texto": "represent random behavior"
+    }
+   ],
+   "narracion": [
+    "The process has five steps. One, identify the main entities and their attributes. Two, identify and represent the rules that govern the system. Three, grasp the nature of logical interactions. Four, verify that the model rules are a valid representation of the real system. And five, represent random behavior."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Hidden variables",
+   "a": {
+    "tag": "The risk",
+    "color": "rojo",
+    "items": [
+     "It must be guaranteed that **there are no hidden variables**",
+     "Example: greater **influx of public** in one period than in another, when comparing **two service strategies**",
+     "Example: greater **workload** in the experimental period"
+    ]
+   },
+   "b": {
+    "tag": "Consequence",
+    "items": [
+     "It is **attributed** to the change in strategy which actually caused **another variable**",
+     "Experiment results **are not comparable**"
+    ]
+   },
+   "narracion": [
+    "It must be ensured that there are no hidden variables. For example, if the influx of public is greater in the period in which one service strategy is tested than in the period of the other, or if the workload is greater. Then the change in strategy is attributed to what caused another variable, and the results are not comparable."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "When you can't experiment with the real system",
+   "columnas": [
+    "reason",
+    "Example"
+   ],
+   "filas": [
+    [
+     "The system **does not exist yet**",
+     "A factory in design"
+    ],
+    [
+     "**High economic cost**",
+     "Stop a production line"
+    ],
+    [
+     "May cause **harm or discomfort**",
+     "Test changes with real customers"
+    ],
+    [
+     "**Time** required not feasible",
+     "Years of operation"
+    ],
+    [
+     "Es **peligroso**",
+     "Reactor tests"
+    ],
+    [
+     "**Variables inaccessible** or out of range",
+     "They cannot be modified in reality"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "You cannot experiment with the real system when it does not yet exist, when the economic cost is high, when it can cause harm or discomfort, when the time required makes it unfeasible, when it is dangerous, or when inaccessible or out-of-range variables are required."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Example: manufacturing workshop",
+   "a": {
+    "tag": "Entities",
+    "color": "verde",
+    "items": [
+     "**Groups of machines** of the same type (identical to each other)",
+     "**Pieces** of **three types of product**",
+     "Each product follows a **sequence of operations** in defined order"
+    ]
+   },
+   "b": {
+    "tag": "Attributes and rules",
+    "items": [
+     "Attribute: **average time** of each operation",
+     "Rule: the piece goes through **each group** in its order",
+     "If there is no free machine, **wait in line**",
+     "Randomness: service times **variables**"
+    ]
+   },
+   "narracion": [
+    "For example, a manufacturing workshop: the entities are the groups of machines, identical to each other, and the parts of three types of product, each with a sequence of operations in a defined order.",
+    "The attributes include the average time of each operation. The rules: the piece goes through each group in its order and, if there is no free machine, it waits in line. And service times are variable, that is, random."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The logical, approximate and simplified representation of the real system that is built first is the model:",
+   "opciones": [
+    "Executable",
+    "Conceptual",
+    "Numeric",
+    "End"
+   ],
+   "correcta": "b",
+   "explicacion": "The conceptual model is a simplified abstraction of the real system.",
+   "explicacion_voz": "The conceptual model is a simplified abstraction of the real system."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT a reason to avoid experimenting with the real system?",
+   "opciones": [
+    "It's dangerous",
+    "The system does not exist yet",
+    "The cost is high",
+    "It is easy to modify all the variables"
+   ],
+   "correcta": "d",
+   "explicacion": "If it were easy to modify all the variables, you could experiment.",
+   "explicacion_voz": "If it were easy to modify all the variables, it would be possible to experiment with the real system."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Comparing two service strategies in periods with different influx of public is an example of:",
+   "opciones": [
+    "Entity",
+    "Hidden variable",
+    "Attribute",
+    "State"
+   ],
+   "correcta": "b",
+   "explicacion": "Hidden variable: another variable causes the difference.",
+   "explicacion_voz": "It is an example of a hidden variable: another variable causes the difference."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A pizzeria wants to test a second oven. (1) Why simulate before buying it? (2) Name entities and attributes of the conceptual model. (3) Two rules of the system. (4) They tried strategy A on the weekend and B on the weekday: what's the problem? ==Solve.==",
+   "narracion_enunciado": "Applied case. A pizzeria wants to test a second oven. One: why simulate before you buy it. Two: name entities and attributes of the conceptual model. Three: two rules of the system. Four: they tried strategy A on the weekend and B during the week, what's the problem. Solve.",
+   "solucion": [
+    "(1) The system **does not exist yet** and purchasing the oven has **high cost**",
+    "(2) **Order** (size, time), **oven** (free or busy, capacity), **queue** (orders waiting)",
+    "(3) The order goes to the **first free oven**; if there is none, **wait**; cooking time is **random**",
+    "(4) **Hidden variable**: the different **affluence** makes A and B not comparable"
+   ],
+   "narracion_solucion": "Proposal. One: the system does not exist yet and purchasing the oven has a high cost. Two: order, with size and time; oven, free or occupied and with capacity; and queue, with orders waiting. Three: the order goes to the first free oven, if there is no wait, and the cooking time is random. And four: hidden variable, because the different influx makes A and B not comparable."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Conceptual model:** logical and simplified abstraction of the system",
+    "**5 steps:** entities, rules, interactions, verification, randomness",
+    "**Hidden variables:** invalidate the comparison of experiments",
+    "**Do not experiment in reality:** does not exist, cost, damage, time, danger, inaccessible variables"
+   ],
+   "narracion": [
+    "To take the exam. The conceptual model is a logical and simplified abstraction of the system. Five steps: entities, rules, interactions, verification and randomness. Hidden variables invalidate the comparison of experiments. And it is not experienced in reality if it does not exist, is expensive, harmful, slow, dangerous or has inaccessible variables."
+   ]
+  }
+ ]
+}

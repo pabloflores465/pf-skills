@@ -1,0 +1,13 @@
+{
+  "_caso": "Example built only from catalog templates: plant with 2 lines. Copy it and change whatever the case requires.",
+  "dispositivos": [
+    {"usa": "maquina_produccion", "id": "maquina-{linea}-{i}", "nombre": "Machine {i} · line {linea}", "cantidad": 6, "etiquetas": {"linea": ["A", "B"], "planta": "Escuintla"}, "topico": "planta/{planta}/{linea}/{id}"},
+    {"usa": "horno", "id": "horno-{linea}", "nombre": "Oven · line {linea}", "cantidad": 2, "etiquetas": {"linea": ["A", "B"], "planta": "Escuintla"}},
+    {"usa": "vibracion_motor", "id": "vibracion-{linea}-{i}", "cantidad": 4, "etiquetas": {"linea": ["A", "B"]}},
+    {"usa": "contador_piezas", "id": "piezas-{linea}", "cantidad": 2, "etiquetas": {"linea": ["A", "B"]}},
+    {"usa": "puerta_acceso", "id": "puerta-bodega", "nombre": "Warehouse door"},
+    {"usa": "medidor_energia", "id": "medidor-planta", "nombre": "Main meter", "parametros": {"base": 120, "pico": 260}, "rango": [0, 450]},
+    {"usa": "gateway_iot", "id": "gateway-planta", "nombre": "Plant gateway"}
+  ],
+  "mocks": [{"usa": "erp_proveedor"}, {"usa": "correo"}, {"usa": "clima"}]
+}

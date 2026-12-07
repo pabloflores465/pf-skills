@@ -1,0 +1,257 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Boltzmann machine and energy-based models",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 3",
+   "titulo": "Boltzmann machine and energy-based models",
+   "subtitulo": "Energy, temperature, RBM and contrastive divergence",
+   "narracion": [
+    "In this video we see the Boltzmann machine and energy-based models: the energy function, the Boltzmann distribution, the restricted Boltzmann machine, its training with contrastive divergence, and its relationship with Hopfield networks."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Energy-based models",
+   "formulas": [
+    {
+     "nombre": "Energy of a configuration s (binary units)",
+     "expr": "E(s) = − Σ_{i<j} wᵢⱼ sᵢ sⱼ − Σ bᵢ sᵢ",
+     "nota": "Low energy settings = more likely"
+    },
+    {
+     "nombre": "Boltzmann distribution",
+     "expr": "P(s) = e^(−E(s)/T) / Z",
+     "nota": "T: temperature · Z = Σ e^(−E/T): partition function (normalizes)"
+    },
+    {
+     "nombre": "Stochastic activation of unit i",
+     "expr": "P(sᵢ = 1) = σ(ΔEᵢ / T) = 1 / (1 + e^(−ΔEᵢ/T))",
+     "nota": "ΔEᵢ: energy difference between sᵢ = 0 and sᵢ = 1"
+    }
+   ],
+   "narracion": [
+    "An energy-based model assigns an energy to each configuration: minus the sum of the weights times the products of the units, minus the biases times the units. Low power configurations are more likely. The Boltzmann distribution says that the probability is e to the minus the energy over T, divided by Z, the partition function that normalizes. Each unit is activated stochastically with the sigmoid of the energy difference between T."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Effect of temperature (ΔE = 2)",
+   "columnas": [
+    "Temperature T",
+    "P(unit = 1) = σ(2 / T)",
+    "behavior"
+   ],
+   "filas": [
+    [
+     "T → ∞",
+     "→ 0.5",
+     "Totally random"
+    ],
+    [
+     "T = 2",
+     "σ(1) = 0.731",
+     "Very exploratory"
+    ],
+    [
+     "T = 1",
+     "σ(2) = 0.881",
+     "Moderate"
+    ],
+    [
+     "T → 0",
+     "→ 1",
+     "Deterministic (like Hopfield)"
+    ]
+   ],
+   "nota": "Simulated annealing: start with high T and cool to escape local minima",
+   "narracion": [
+    "Temperature controls randomness. With T very large, the probability tends to zero point five: totally random. With T equal to two and energy difference of two, the probability is the sigmoid of one, zero point seven hundred thirty-one. With T equal to one, zero point eight hundred eighty-one. And with T tending to zero, the unit becomes deterministic, as in a Hopfield network. Simulated annealing starts with high temperature and cools, to minimize local exhaust."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Hopfield, Boltzmann and R.B.M.",
+   "a": {
+    "tag": "Hopfield",
+    "color": "rojo",
+    "items": [
+     "Binary units **deterministic**",
+     "Minimizes **energy** (associative memory)",
+     "May be trapped in **local minimum**",
+     "No hidden units or temperature"
+    ]
+   },
+   "b": {
+    "tag": "Boltzmann / RBM",
+    "color": "verde",
+    "items": [
+     "**stochastic** units with temperature",
+     "Units **visible and hidden**",
+     "**RBM**: bipartite, **no connections within a layer**",
+     "Learn a **probability distribution**"
+    ]
+   },
+   "narracion": [
+    "The Hopfield network uses deterministic binary units, minimizes energy as associative memory, and can be trapped in local minima. It has no hidden units or temperature.",
+    "The Boltzmann machine uses stochastic units with temperature, with visible and hidden units. The restricted machine, or R B M, is bipartite: it has no connections within the same layer. Learn a probability distribution."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Restricted Boltzmann Machine (RBM)",
+   "formulas": [
+    {
+     "nombre": "Energy",
+     "expr": "E(v, h) = − aᵀv − bᵀh − vᵀ W h",
+     "nota": "v: visible · h: hidden · a, b: biases · W: visible–hidden weights"
+    },
+    {
+     "nombre": "Joint probability",
+     "expr": "P(v, h) = e^(−E(v,h)) / Z",
+     "nota": "P(v) = Σₕ P(v, h) (marginal)"
+    },
+    {
+     "nombre": "Conditionals factorize (because there are no intra-layer connections)",
+     "expr": "P(hⱼ = 1 | v) = σ(bⱼ + Σᵢ vᵢ Wᵢⱼ)   ·   P(vᵢ = 1 | h) = σ(aᵢ + Σⱼ Wᵢⱼ hⱼ)",
+     "nota": "Allows block Gibbs sampling: efficient"
+    }
+   ],
+   "narracion": [
+    "In the R B M, the energy is minus a transposed v, minus b transposed h, minus v transposed by W times h. The joint probability is e at minus the energy, between Z, and the marginal probability is obtained by adding over the hidden ones. As there are no connections within a layer, the conditionals factor: the probability that a hidden one is worth one, given v, is the sigmoid of b j plus the sum of v i times W i j, and analogously for the visible ones. This allows for very efficient block Gibbs sampling."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Training: contrastive divergence (CD-1)",
+   "pasos": [
+    {
+     "titulo": "Positive phase: take v (data) and sample h ~ P(h | v)",
+     "texto": ""
+    },
+    {
+     "titulo": "Negative phase: rebuild v′ ~ P(v | h) and then h′ ~ P(h | v′)",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate ⟨v hᵀ⟩ in data and ⟨v′ h′ᵀ⟩ in reconstruction",
+     "texto": ""
+    },
+    {
+     "titulo": "Update: ΔW = ε ( ⟨v hᵀ⟩_data − ⟨v′ h′ᵀ⟩_recon )",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat in batches; stack RBM for deep networks (DBN)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Contrastive divergence training has five steps. In the positive phase, a data v is taken and h is sampled given v. In the negative phase v prime is reconstructed from h, and then h prime. Correlations are calculated in the data and in the reconstruction, and the weights are updated with epsilon for the difference between the two. It is repeated in batches, and R B M can be stacked to form deep belief networks."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "RBM example: 2 visible, 1 hidden · a = (0, 0) · b = −0.5 · W = (1, 1)",
+   "columnas": [
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "P(h = 1 | v = (1,1)) = σ(−0.5 + 2)",
+     "σ(1.5) = 0.818"
+    ],
+    [
+     "P(h = 1 | v = (1,0)) = σ(−0.5 + 1)",
+     "σ(0.5) = 0.622"
+    ],
+    [
+     "P(h = 1 | v = (0,0)) = σ(−0.5)",
+     "σ(−0.5) = 0.378"
+    ],
+    [
+     "E(v=(1,1), h=1) = −b − 2",
+     "0.5 − 2 = −1.5 → e^(1.5) = 4.48"
+    ],
+    [
+     "Z = 4 + (0.607 + 2·1.649 + 4.482)",
+     "≈ 12.39 → P(v=(1,1), h=1) ≈ 0.362"
+    ]
+   ],
+   "nota": "More visible actives push h = 1 and reduce its energy",
+   "narracion": [
+    "In the example of the R B M, with two visible, one hidden, a equals zero, b equals negative zero point five and W equals one, one: with v equals one, one, the probability of h equals one is the sigmoid of one point five, zero point eight hundred eighteen. With v equal to one, zero, the sigmoid of zero point five, zero point six hundred twenty-two. With v equal to zero, zero, the sigmoid of negative zero point five, zero point three hundred seventy-eight. The energy of v equals one, one with h equals one is minus one point five, and e at one point five is four point forty-eight. Adding all the configurations, Z is about twelve point thirty-nine, and the joint probability is about zero point three hundred sixty-two."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an RBM, the restriction is that:",
+   "opciones": [
+    "There are no hidden units",
+    "All units connect to each other",
+    "No connections within the same layer",
+    "The units are continuous"
+   ],
+   "correcta": "c",
+   "explicacion": "There are only visible-hidden connections: bipartite graph.",
+   "explicacion_voz": "There are only visible-hidden connections: bipartite graph."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At P(s) = e^(−E(s)/T) / Z, the constant Z is:",
+   "opciones": [
+    "The partition function (normalization)",
+    "The temperature",
+    "The minimum energy",
+    "The number of units"
+   ],
+   "correcta": "a",
+   "explicacion": "Z sums e^(−E/T) over all configurations.",
+   "explicacion_voz": "Z sums e^(−E/T) over all configurations."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "When T → 0, a Boltzmann unit behaves as follows:",
+   "opciones": [
+    "totally random",
+    "With probability 0.5",
+    "Energy independent",
+    "Deterministic"
+   ],
+   "correcta": "d",
+   "explicacion": "With T → 0, σ(ΔE/T) tends to 0 or 1.",
+   "explicacion_voz": "With T → 0, σ(ΔE/T) tends to 0 or 1."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With the RBM of the example (a = (0,0), b = −0.5, W = (1,1)) and v = (1, 0): calculate P(h = 1 | v). Then, for a unit with ΔE = 2 and T = 1, calculate P(unit = 1) and say what happens if T drops to 0.1.",
+   "narracion_enunciado": "Using the R B M in the example, with v equal to one, zero, calculate the probability that h is worth one. Then, for a unit with an energy difference of two and T equal to one, calculate the probability that it is worth one, and say what happens if T drops to zero point one.",
+   "solucion": [
+    "**P(h = 1 | v = (1,0))** = σ(b + v₁W₁ + v₂W₂) = σ(−0.5 + 1 + 0) = σ(0.5) ≈ **0.622**",
+    "Unit with **ΔE = 2, T = 1**: P = σ(2) = 1/(1 + e⁻²) ≈ **0.881**",
+    "With **T = 0.1**: P = σ(20) ≈ **1.000**",
+    "Lower T → **almost deterministic** behavior",
+    "Greater T → more **exploration** (useful for escaping local minima)"
+   ],
+   "narracion_solucion": [
+    "The probability of h equals one, given v equals one, zero, is the sigmoid of negative zero point five plus one plus zero, the sigmoid of zero point five, near zero point six hundred twenty-two. For the unit with energy difference of two and T of one, it is the sigmoid of two, zero point eight hundred and eighty-one. With T of zero point one, it is the sigmoid of twenty, practically one: almost deterministic. A higher temperature gives more exploration, useful for escaping local minima."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P(s) = e^(−E/T)/Z**: low energy = more likely",
+    "**Boltzmann**: stochastic units · **Hopfield**: deterministic",
+    "**RBM**: bipartite, conditionals **σ(·)** factor",
+    "**CD-1**: ΔW = ε(⟨vhᵀ⟩_data − ⟨v′h′ᵀ⟩_recon)",
+    "**High T** explore · **T → 0** deterministic (annealed)"
+   ],
+   "narracion": [
+    "To bring to the exam: the probability of a configuration is e to the minus E over T, over Z, and the low energy ones are more probable. Boltzmann uses stochastic units, and Hopfield uses deterministic units. The R B M is bipartite and its conditionals are sigmoids that factor. Contrastive divergence updates the weights with the difference between the correlations in the data and in the reconstruction. And a high temperature explores, while at zero temperature it is deterministic."
+   ]
+  }
+ ]
+}

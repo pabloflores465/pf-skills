@@ -1,0 +1,272 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Transformers and reinforcement learning",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 8",
+   "titulo": "Transformers and reinforcement learning",
+   "subtitulo": "Attention, encoder and decoder architectures, MDP and Q-learning",
+   "narracion": [
+    "In this video we see two central themes of modern artificial intelligence: transformers, with the attention mechanism, and reinforcement learning, with Markov decision processes and Q learning."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Attention and transformers",
+   "formulas": [
+    {
+     "nombre": "Attention scaled by dot product",
+     "expr": "Attention(Q, K, V) = softmax( Q·Kᵀ / √d_k ) · V",
+     "nota": "Q: queries K: keys V: values √d_k stabilizes gradients"
+    },
+    {
+     "nombre": "Self-care and multi-head",
+     "expr": "Self-attention: Q, K, V come from the same sequence",
+     "nota": "Multi-head: h heads in parallel, concatenated and projected"
+    },
+    {
+     "nombre": "Positional coding",
+     "expr": "PE(pos, 2i) = sin( pos / 10000^(2i/d) )   ·   PE(pos, 2i+1) = cos( … )",
+     "nota": "It is added to the embeddings: the model does not have recurrence, it needs order"
+    }
+   ],
+   "narracion": [
+    "The attention scaled by dot product is the softmax of Q times K transposed, between the root of d k, times V. Q are the queries, K the keys and V the values; Dividing by the root of d k stabilizes the gradients. In self-attention, Q, K and V come out of the same sequence, and in multi-head several attentions are made in parallel, which are concatenated and projected. Since the model does not have recurrence, the positional coding, with sines and cosines, is added to the embeddings to give the order."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Attention example: d_k = 2, query q = (1, 0)",
+   "columnas": [
+    "Passed",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Keys and values",
+     "k₁ = (1.0), k₂ = (0.1) · v₁ = (2.0), v₂ = (0.4)",
+     "—"
+    ],
+    [
+     "Scores q·kᵢ / √2",
+     "(1·1 + 0)/1.414 y (0)/1.414",
+     "(0.707, 0)"
+    ],
+    [
+     "softmax",
+     "e^0.707 = 2.028 and e^0 = 1 → sum 3.028",
+     "pesos (0.670, 0.330)"
+    ],
+    [
+     "exit",
+     "0.670·(2,0) + 0.330·(0,4)",
+     "(1.340, 1.320)"
+    ]
+   ],
+   "nota": "The output is a weighted average of the values, with weights according to the query-key similarity",
+   "narracion": [
+    "With d k equal to two, query one, zero, keys one, zero and zero, one, and values two, zero and zero, four: the scores are one between one point four hundred fourteen and zero, that is zero point seven hundred seven and zero. The softmax gives weights of zero point six hundred seventy and zero point three hundred thirty. The output is zero point six hundred seventy times two, zero, plus zero point three hundred thirty times zero, four: one point three hundred forty and one point three hundred twenty. The output is a weighted average of the values, based on the similarity between the query and the key."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Transformer Architectures",
+   "a": {
+    "tag": "Encoder only (BERT)",
+    "color": "verde",
+    "items": [
+     "**Two-way** attention: see full context",
+     "For **understanding**: classification, extraction",
+     "Pre-training: **word masking** (MLM)"
+    ]
+   },
+   "b": {
+    "tag": "Decoder only (GPT)",
+    "color": "rojo",
+    "items": [
+     "**causal** attention (masked): only see the past",
+     "For **generation** of text, token by token",
+     "Pretraining: **predict the next token**"
+    ]
+   },
+   "narracion": [
+    "BERT uses only the encoder, with bidirectional attention: it sees the entire context. It is used for comprehension, classification and extraction, and is pre-trained by masking words.",
+    "G P T uses only the decoder, with causal attention: it only sees the past. It is used to generate text token by token, and is pretrained by predicting the next token. The original Transformer combines encoder and decoder, for example for translation."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Reinforcement Learning (RL): Elements of an MDP",
+   "columnas": [
+    "elements",
+    "symbol",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Estados · Acciones",
+     "S · A",
+     "Environmental situations · agent decisions"
+    ],
+    [
+     "Transition",
+     "P(s′ | s, a)",
+     "Probability of the next state"
+    ],
+    [
+     "Reward",
+     "R(s, a)",
+     "Immediate signal"
+    ],
+    [
+     "Descuento · Retorno",
+     "γ ∈ [0,1] · G = Σ γᵗ·rₜ",
+     "Weight of the future · accumulated reward"
+    ],
+    [
+     "Politics · Value",
+     "π(a | s) · V(s), Q(s, a)",
+     "How the agent acts · how good a state/action is"
+    ]
+   ],
+   "nota": "Return example: r = (1, 1, 1), γ = 0.9 → G = 1 + 0.9 + 0.81 = 2.71",
+   "narracion": [
+    "A Markov decision process has states and actions, the transition, which is the probability of the next state, the immediate reward, the gamma discount factor, and the return, which is the sum of the discounted rewards, and the policy along with the value functions V and Q. For example, with rewards one, one, one, and gamma of zero point nine, the return is one plus zero point nine plus zero point eighty-one: two point seventy-one."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Q-learning and exploration",
+   "formulas": [
+    {
+     "nombre": "Optimal Bellman equation",
+     "expr": "Q*(s, a) = R + γ · max_a′ Q*(s′, a′)",
+     "nota": "The value of acting now = reward + discounted value of the better future"
+    },
+    {
+     "nombre": "Q-learning update (off-policy)",
+     "expr": "Q(s,a) ← Q(s,a) + α · [ r + γ·max Q(s′,a′) − Q(s,a) ]",
+     "nota": "[ … ] = temporal difference error (TD) · α: learning rate"
+    },
+    {
+     "nombre": "ε-greedy policy",
+     "expr": "With prob. 1 − ε: best action · with prob. ε: random action",
+     "nota": "Balances exploitation (the known) and exploration (testing)"
+    }
+   ],
+   "narracion": [
+    "The optimal Bellman equation says that the value of acting now is the most gamma reward times the maximum value of the next state. The Q learning update adds to Q alpha times the temporal difference error: the reward plus gamma for the next best Q, minus the current Q. It's off policy. And the epsilon greedy policy chooses the best action with probability one minus epsilon, and a random action with probability epsilon, balancing exploitation and exploration."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical example of Q-learning and ε-greedy",
+   "columnas": [
+    "elements",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Fact",
+     "Q = 0.5 · α = 0.2 · r = 1 · γ = 0.9 · max Q′ = 2",
+     "—"
+    ],
+    [
+     "Aim",
+     "r + γ·max Q′ = 1 + 0.9·2",
+     "2.8"
+    ],
+    [
+     "TD error",
+     "2.8 − 0.5",
+     "2.3"
+    ],
+    [
+     "New Q",
+     "0.5 + 0.2·2.3",
+     "0.96"
+    ],
+    [
+     "ε-greedy, ε = 0.1, 4 acciones",
+     "Best: 1 − 0.1 + 0.1/4 · others: 0.1/4",
+     "0.925 and 0.025 each"
+    ]
+   ],
+   "nota": "Q rises towards the target 2.8 (without arriving suddenly: α = 0.2)",
+   "narracion": [
+    "With Q equal to zero point five, alpha of zero point two, reward one, gamma of zero point nine, and next best Q equal to two: the goal is one plus zero point nine times two, two point eight. The time difference error is two point eight minus zero point five, two point three. The new Q is zero point five plus zero point two times two point three: zero point ninety-six. With epsilon of zero point one and four actions, the best action has probability zero point nine hundred twenty-five, and each of the others has probability zero point zero twenty-five."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In attention, dividing by √d_k serves to:",
+   "opciones": [
+    "Increase the number of heads",
+    "Stabilize gradients by avoiding very large dot products",
+    "Remove positional encoding",
+    "Convert output to probability"
+   ],
+   "correcta": "b",
+   "explicacion": "Large knit products saturate the softmax; √d_k scales them.",
+   "explicacion_voz": "Large knit products saturate the softmax; √d_k scales them."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "GPT is an architecture:",
+   "opciones": [
+    "Encoder only, bidirectional",
+    "Convolutional",
+    "Recurring",
+    "Decoder only, with causal attention"
+   ],
+   "correcta": "d",
+   "explicacion": "GPT generates token by token with masked attention.",
+   "explicacion_voz": "GPT generates token by token with masked attention."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The ε-greedy policy serves to:",
+   "opciones": [
+    "Balance exploration and exploitation",
+    "Calculate the gradient",
+    "Normalize the reward",
+    "Reduce network size"
+   ],
+   "correcta": "a",
+   "explicacion": "With probability ε explore; with 1 − ε exploits the best action.",
+   "explicacion_voz": "With probability ε explore; with 1 − ε exploits the best action."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An agent has Q(s,a) = 1.0, receives r = 2, γ = 0.9, the best Q of the next state is 3 and α = 0.1. Calculate the new Q(s,a). Then, in attention with d_k = 2, what weights does the softmax give to the scores (1, 0)?",
+   "narracion_enunciado": "An agent has Q of s, a equals one, receives reward two, gamma of zero point nine, the best Q of the next state is three, and alpha of zero point one. Calculate the new Q. Then, in attention, what weights does the softmax give to the scores one and zero.",
+   "solucion": [
+    "Objective = r + γ·max Q′ = 2 + 0.9·3 = **4.7**",
+    "Error TD = 4.7 − 1.0 = **3.7**",
+    "**New Q** = 1.0 + 0.1·3.7 = **1.37**",
+    "Softmax(1, 0): e¹ = 2.718, e⁰ = 1 → sum 3.718",
+    "**Pesos** = (0.731, 0.269)"
+   ],
+   "narracion_solucion": [
+    "The goal is two plus zero point nine times three, four point seven. The time difference error is four point seven minus one, three point seven. The new Q is one plus zero point one times three point seven, one point thirty-seven. For the softmax of one and zero, e to the power of one is two point seven hundred eighteen, and e to the power of zero is one, with the sum of three point seven hundred eighteen. The weights are zero point seven hundred thirty-one and zero point two hundred sixty-nine."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Attention = softmax(QKᵀ/√d_k)·V** · multi-head · **positional encoding**",
+    "**BERT**: encoder, bidirectional · **GPT**: decoder, causal",
+    "**MDP**: (S, A, P, R, γ) · return **G = Σ γᵗ·rₜ**",
+    "**Q ← Q + α[r + γ·max Q′ − Q]** (TD)",
+    "**ε-greedy**: explore vs exploit"
+   ],
+   "narracion": [
+    "Takeaway to the exam: attention is the softmax of Q times K transposed between the root of d k, times V, with multiple heads and positional encoding. BERT is encoder-only and bidirectional, and G P T is decoder-only and causal. An M D P has states, actions, transition, reward and discount, and the return is the sum of discounted rewards. Q learning updates Q with the temporal difference error. And the epsilon greedy policy balances exploring and exploiting."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Physical storage and MySQL storage engines (InnoDB)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 4",
+   "titulo": "MySQL: ==storage engines== and InnoDB",
+   "subtitulo": "Layers, buffer pool, redo, doublewrite and engines · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: physical storage and My S Q L storage engines, with emphasis on InnoDB. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "MySQL layer architecture",
+   "nodos": [
+    {
+     "titulo": "client",
+     "texto": "connection and SQL queries"
+    },
+    {
+     "titulo": "Server layer",
+     "texto": "parser, optimizer, cache, security"
+    },
+    {
+     "titulo": "storage engine",
+     "texto": "InnoDB, MyISAM, MEMORY…"
+    },
+    {
+     "titulo": "Files",
+     "texto": "data on disk"
+    }
+   ],
+   "pie": "MySQL processes the SQL; the **engine** handles storage. It is **pluggable**: it is chosen per table.",
+   "narracion": [
+    "A logical table, with rows and columns, is independent of how it is physically stored in files and pages.",
+    "My S Q L uses layers. The server layer handles connections, parser, optimizer, cache and security. Below, a pluggable storage engine stores and reads the data. This separates concerns: My S Q L processes the S Q L, and the engine handles storage. And a different engine can be chosen per table."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "InnoDB: the default engine",
+   "items": [
+    "Default since MySQL **5.5**",
+    "**ACID** transactions, row locking and **MVCC**",
+    "**Foreign keys** and referential integrity",
+    "**Clustered** index on the primary key",
+    "Automatic **crash recovery** with redo log"
+   ],
+   "pie": "Isolation levels and locks are handled by InnoDB, not by the MySQL layer.",
+   "narracion": [
+    "InnoDB is the default engine since version five point five. It offers A C I D transactions, row locking, M V C C, foreign keys, a clustered index on the primary key and automatic crash recovery.",
+    "An important detail: isolation levels and locks are handled by InnoDB, not by the My S Q L layer."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Internal components of InnoDB",
+   "columnas": [
+    "components",
+    "What it does"
+   ],
+   "filas": [
+    [
+     "Buffer pool",
+     "In-memory cache of data and index pages"
+    ],
+    [
+     "Redo log",
+     "Records changes for recovery (ib_logfile0 and 1)"
+    ],
+    [
+     "Undo log",
+     "Previous values: rollback and MVCC"
+    ],
+    [
+     "Doublewrite buffer",
+     "Prior copy of the page to avoid torn pages"
+    ],
+    [
+     "OS integration",
+     "O_DIRECT, fsync, asynchronous I/O"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The buffer pool is the in-memory cache of data and index pages; dirty pages are written to disk later, automatically. The redo log records changes for recovery, in two files that rotate, like the Oracle idea. The undo log stores previous values for rollback and M V C C.",
+    "The doublewrite buffer is a prior copy of the page. And it integrates with the operating system through direct, fsync and asynchronous input and output."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Why doublewrite if there is already redo?",
+   "a": {
+    "tag": "problem",
+    "color": "rojo",
+    "titulo": "Torn page",
+    "texto": "If the disk fails **halfway** through writing a 16 KB page, it is left half done: neither old nor new."
+   },
+   "b": {
+    "tag": "Solution",
+    "color": "verde",
+    "titulo": "Doublewrite buffer",
+    "texto": "InnoDB writes first to the doublewrite area. On recovery, it takes the **complete copy** from there."
+   },
+   "pie": "Redo is not enough: it needs a complete page on which to apply the changes.",
+   "narracion": [
+    "A typical question: if redo already exists, what is doublewrite for? Because if the disk fails halfway through writing a sixteen-kilobyte page, it is left half done, neither old nor new.",
+    "InnoDB first writes the page to the doublewrite area, and on recovery it takes the complete copy from there. Redo is not enough, because it needs a complete page on which to apply the changes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Other storage engines",
+   "columnas": [
+    "Engine",
+    "Features",
+    "Use"
+   ],
+   "filas": [
+    [
+     "MyISAM",
+     "No transactions or FK; table locking",
+     "Legacy, read-only"
+    ],
+    [
+     "MEMORY",
+     "InRAM; volatile",
+     "Temporary cache"
+    ],
+    [
+     "CSV",
+     "Plain-text .csv file",
+     "Data exchange"
+    ],
+    [
+     "ARCHIVE",
+     "Compressed; only INSERT and SELECT",
+     "Logs and historical data"
+    ],
+    [
+     "BLACKHOLE",
+     "Discards what is written (it stays in the binlog)",
+     "Replication relay"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "**MariaDB** is a fork created by Monty Widenius when Oracle bought Sun and MySQL.",
+   "narracion": [
+    "Other engines. My I S A M: no transactions or foreign keys, table locking, fast for reads; it is legacy. Memory: everything in R A M, volatile, for temporary data and cache.",
+    "C S V stores data in plain text for exchange. Archive compresses and only allows insert and select, ideal for historical data. And blackhole discards what is written, although it stays in the binlog, useful as a replication relay.",
+    "Maria D B is a fork of My S Q L, created by Monty Widenius when Oracle bought Sun and My S Q L."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Choosing the engine per table",
+   "codigo": "CREATE TABLE pagos (\n  id INT PRIMARY KEY,\n  monto DECIMAL(10,2)\n) ENGINE = InnoDB;\n\nCREATE TABLE sesiones_tmp (\n  token CHAR(32) PRIMARY KEY,\n  usuario INT\n) ENGINE = MEMORY;\n\nSHOW ENGINES;",
+   "nota": "The engine defines **transactionality, locks, durability and performance**: choose it according to use.",
+   "narracion": [
+    "This is how the engine is chosen per table. Payments go in InnoDB, because they need transactions and durability. Temporary sessions can go in memory, because they are volatile and fast. Show engines lists the available engines.",
+    "The conclusion: the engine defines transactionality, locks, durability and performance, and it is chosen according to use."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A payments app needs transactions, foreign keys and crash recovery. Which engine does it use?",
+   "opciones": [
+    "InnoDB",
+    "MyISAM",
+    "MEMORY",
+    "BLACKHOLE"
+   ],
+   "opciones_voz": "to: InnoDB. b: My I S A M. c: memory. d: blackhole.",
+   "correcta": "a",
+   "explicacion": "Only InnoDB offers ACID, FK, row locking and crash recovery among these.",
+   "explicacion_voz": "Only InnoDB offers A C I D, foreign keys, row locking and crash recovery."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A power outage interrupts the writing of a 16 KB page halfway. Which mechanism repairs it?",
+   "opciones": [
+    "The binlog",
+    "The slow query log",
+    "The query cache",
+    "The doublewrite buffer"
+   ],
+   "opciones_voz": "a: the binlog. b: the slow query log. c: the query cache. d: the doublewrite buffer.",
+   "correcta": "d",
+   "explicacion": "The complete copy is taken from doublewrite; the redo is applied to a complete page.",
+   "explicacion_voz": "The complete copy is taken from doublewrite, and then the redo is applied to a complete page."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You want to store historical logs, with only INSERT and SELECT, using the least space. Which engine?",
+   "opciones": [
+    "CSV",
+    "InnoDB with indexes on everything",
+    "ARCHIVE",
+    "MEMORY"
+   ],
+   "opciones_voz": "a: C S V. b: InnoDB with indexes on everything. c: archive. d:memory.",
+   "correcta": "c",
+   "explicacion": "ARCHIVE compresses and only allows INSERT and SELECT: ideal for historical data.",
+   "explicacion_voz": "Archive compresses and only allows insert and select, ideal for historical data."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An online store uses **MyISAM** in all its tables. After a power outage, one order was left without its detail lines, and in high season the queries block each other. ==What do you fix and how?==",
+   "narracion_enunciado": "Applied case. An online store uses My I S A M in all its tables. After a power outage, one order was left without its detail lines, and in high season the queries block each other. What do you fix and how?",
+   "solucion": [
+    "Migrate orders and details to **InnoDB**: transactions and rollback",
+    "**Row** locking (not table locking) and MVCC: fewer blocks between queries",
+    "**Foreign keys** detail → order for integrity",
+    "**Redo log + doublewrite**: crash recovery",
+    "Leave **MEMORY** for sessions and **ARCHIVE** for historical data"
+   ],
+   "narracion_solucion": "Proposal. Migrate orders and details to InnoDB, to have transactions with rollback: either the whole order is saved, or nothing. Row locking and M V C C reduce blocking between queries. Foreign keys are added from detail to order, for integrity. The redo log and doublewrite provide crash recovery. And memory is reserved for sessions and archive for historical data."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "MySQL = server layer + **storage engine** pluggable per table",
+    "**InnoDB**: ACID, row locking, MVCC, FK, clustered by PK",
+    "Buffer pool · redo · undo · **doublewrite** (avoids torn pages)",
+    "MyISAM, MEMORY, CSV, ARCHIVE, BLACKHOLE: each with its use",
+    "**MariaDB**: MySQL fork by Monty Widenius"
+   ],
+   "narracion": [
+    "For the exam: My S Q L has a server layer and a storage engine pluggable per table. InnoDB provides A C I D, row locking, M V C C, foreign keys and clustering by primary key. Its pieces are buffer pool, redo, undo and doublewrite, which avoids torn pages. Each engine has its uses. And Maria D B is a fork of My S Q L. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

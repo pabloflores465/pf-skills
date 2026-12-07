@@ -1,67 +1,67 @@
-/* Tokens del kit. Cada caso define SU identidad: cambia el bloque "Identidad" (fuentes, acento,
-   neutros con un leve tinte del acento) siguiendo references/frontend-design/SKILL.md.
-   Los colores semánticos (ok / atención / crítico / info / simulado) no son el acento: no los uses para decorar.
-   Puntos de partida por rubro en references/frontend-mvp.md §5. */
+/* Kit tokens. Each case defines ITS identity: change the "Identity" block (fonts, accent,
+   neutrals with a slight accent tint) following references/frontend-design/SKILL.md.
+   The semantic colors (ok / warning / critical / info / simulated) are not the accent: do not use them for decoration.
+   Starting points per industry in references/frontend-mvp.md §5. */
 :root {
-  /* Identidad (personalizar por caso). Las fuentes se CARGAN en index.html (Google Fonts) o con @fontsource. */
-  --k-font-texto: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --k-font-titulo: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --k-font-datos: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --k-acento: #1f6f8b;
-  --k-acento-suave: rgba(31, 111, 139, 0.1);
-  --k-sobre-acento: #ffffff;
-  /* Barra lateral (ShellLateral y login): oscura con un tinte del acento; el ítem activo, en acento */
-  --k-lateral: #14303d; --k-lateral-2: #1f4252; --k-lateral-texto: #d9e7ee; --k-lateral-activo: #2a8aa8;
+  /* Identity (customize per case). Fonts are LOADED in index.html (Google Fonts) or with @fontsource. */
+  --k-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --k-font-heading: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --k-font-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --k-accent: #1f6f8b;
+  --k-accent-soft: rgba(31, 111, 139, 0.1);
+  --k-on-accent: #ffffff;
+  /* Sidebar (SidebarShell and login): dark with an accent tint; the active item, in accent */
+  --k-sidebar: #14303d; --k-sidebar-2: #1f4252; --k-sidebar-text: #d9e7ee; --k-sidebar-active: #2a8aa8;
 
-  /* Neutros (leve tinte frío) */
-  --k-fondo: #f4f6f7;
-  --k-superficie: #ffffff;
-  --k-superficie-2: #eef1f3;
-  --k-texto: #16212b;
-  --k-texto-2: #4f5d68;
-  --k-texto-3: #76838d;
-  --k-borde: #d6dde2;
-  --k-borde-fuerte: #b9c4cc;
+  /* Neutrals (slight cool tint) */
+  --k-bg: #f4f6f7;
+  --k-surface: #ffffff;
+  --k-surface-2: #eef1f3;
+  --k-text: #16212b;
+  --k-text-2: #4f5d68;
+  --k-text-3: #76838d;
+  --k-border: #d6dde2;
+  --k-border-strong: #b9c4cc;
 
-  /* Semánticos */
-  --k-ok: #237a4b;      --k-ok-suave: rgba(35, 122, 75, 0.1);
-  --k-atencion: #a86207; --k-atencion-suave: rgba(168, 98, 7, 0.12);
-  --k-critico: #b42318; --k-critico-suave: rgba(180, 35, 24, 0.1);
-  --k-info: #2b62a8;    --k-info-suave: rgba(43, 98, 168, 0.1);
-  --k-simulado: #6a4fc4; --k-simulado-suave: rgba(106, 79, 196, 0.1);
+  /* Semantics */
+  --k-ok: #237a4b;      --k-ok-soft: rgba(35, 122, 75, 0.1);
+  --k-warning: #a86207; --k-warning-soft: rgba(168, 98, 7, 0.12);
+  --k-critical: #b42318; --k-critical-soft: rgba(180, 35, 24, 0.1);
+  --k-info: #2b62a8;    --k-info-soft: rgba(43, 98, 168, 0.1);
+  --k-simulated: #6a4fc4; --k-simulated-soft: rgba(106, 79, 196, 0.1);
 
-  /* Gráficas: serie real en tinta, pronóstico en acento, banda suave */
-  --k-serie-1: #16212b;
-  --k-serie-2: var(--k-acento);
-  --k-serie-3: #8a5a00;
-  --k-rejilla: #e3e8ec;
+  /* Charts: actual series in ink, forecast in accent, soft band */
+  --k-series-1: #16212b;
+  --k-series-2: var(--k-accent);
+  --k-series-3: #8a5a00;
+  --k-grid: #e3e8ec;
 
-  /* Escalas */
+  /* Scales */
   --k-r-sm: 4px; --k-r-md: 8px; --k-r-lg: 12px;
-  --k-sombra: 0 1px 2px rgba(22, 33, 43, 0.06), 0 4px 14px rgba(22, 33, 43, 0.05);
+  --k-shadow: 0 1px 2px rgba(22, 33, 43, 0.06), 0 4px 14px rgba(22, 33, 43, 0.05);
   --k-t-xs: 12px; --k-t-sm: 13.5px; --k-t-md: 15px; --k-t-lg: 18px; --k-t-xl: 24px; --k-t-2xl: 32px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --k-acento: #5fb4d3; --k-acento-suave: rgba(95, 180, 211, 0.14); --k-sobre-acento: #0b1a22;
-    --k-fondo: #0f1519; --k-superficie: #161e24; --k-superficie-2: #1d272e;
-    --k-texto: #e5ecf0; --k-texto-2: #a9b6bf; --k-texto-3: #7f8d97; --k-borde: #2b3740; --k-borde-fuerte: #3b4954;
-    --k-ok: #5cc28a; --k-ok-suave: rgba(92, 194, 138, 0.13); --k-atencion: #e9b45a; --k-atencion-suave: rgba(233, 180, 90, 0.14);
-    --k-critico: #f38b80; --k-critico-suave: rgba(243, 139, 128, 0.13); --k-info: #86b6ef; --k-info-suave: rgba(134, 182, 239, 0.13);
-    --k-simulado: #ad9ef5; --k-simulado-suave: rgba(173, 158, 245, 0.14);
-    --k-serie-1: #e5ecf0; --k-serie-3: #e9b45a; --k-rejilla: #24303a;
-    --k-sombra: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+    --k-accent: #5fb4d3; --k-accent-soft: rgba(95, 180, 211, 0.14); --k-on-accent: #0b1a22;
+    --k-bg: #0f1519; --k-surface: #161e24; --k-surface-2: #1d272e;
+    --k-text: #e5ecf0; --k-text-2: #a9b6bf; --k-text-3: #7f8d97; --k-border: #2b3740; --k-border-strong: #3b4954;
+    --k-ok: #5cc28a; --k-ok-soft: rgba(92, 194, 138, 0.13); --k-warning: #e9b45a; --k-warning-soft: rgba(233, 180, 90, 0.14);
+    --k-critical: #f38b80; --k-critical-soft: rgba(243, 139, 128, 0.13); --k-info: #86b6ef; --k-info-soft: rgba(134, 182, 239, 0.13);
+    --k-simulated: #ad9ef5; --k-simulated-soft: rgba(173, 158, 245, 0.14);
+    --k-series-1: #e5ecf0; --k-series-3: #e9b45a; --k-grid: #24303a;
+    --k-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --k-acento: #5fb4d3; --k-acento-suave: rgba(95, 180, 211, 0.14); --k-sobre-acento: #0b1a22;
-  --k-fondo: #0f1519; --k-superficie: #161e24; --k-superficie-2: #1d272e;
-  --k-texto: #e5ecf0; --k-texto-2: #a9b6bf; --k-texto-3: #7f8d97; --k-borde: #2b3740; --k-borde-fuerte: #3b4954;
-  --k-ok: #5cc28a; --k-ok-suave: rgba(92, 194, 138, 0.13); --k-atencion: #e9b45a; --k-atencion-suave: rgba(233, 180, 90, 0.14);
-  --k-critico: #f38b80; --k-critico-suave: rgba(243, 139, 128, 0.13); --k-info: #86b6ef; --k-info-suave: rgba(134, 182, 239, 0.13);
-  --k-simulado: #ad9ef5; --k-simulado-suave: rgba(173, 158, 245, 0.14);
-  --k-serie-1: #e5ecf0; --k-serie-3: #e9b45a; --k-rejilla: #24303a;
-  --k-sombra: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --k-accent: #5fb4d3; --k-accent-soft: rgba(95, 180, 211, 0.14); --k-on-accent: #0b1a22;
+  --k-bg: #0f1519; --k-surface: #161e24; --k-surface-2: #1d272e;
+  --k-text: #e5ecf0; --k-text-2: #a9b6bf; --k-text-3: #7f8d97; --k-border: #2b3740; --k-border-strong: #3b4954;
+  --k-ok: #5cc28a; --k-ok-soft: rgba(92, 194, 138, 0.13); --k-warning: #e9b45a; --k-warning-soft: rgba(233, 180, 90, 0.14);
+  --k-critical: #f38b80; --k-critical-soft: rgba(243, 139, 128, 0.13); --k-info: #86b6ef; --k-info-soft: rgba(134, 182, 239, 0.13);
+  --k-simulated: #ad9ef5; --k-simulated-soft: rgba(173, 158, 245, 0.14);
+  --k-series-1: #e5ecf0; --k-series-3: #e9b45a; --k-grid: #24303a;
+  --k-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }

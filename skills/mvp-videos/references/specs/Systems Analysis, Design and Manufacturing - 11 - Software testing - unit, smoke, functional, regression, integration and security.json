@@ -1,0 +1,228 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Software testing - unit, smoke, functional, regression, integration and security",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 11",
+   "titulo": "==Software== testing",
+   "subtitulo": "Unit · smoke · functional · regression · integration · security",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: software testing. We will look at unit, smoke, functional, regression, integration and security tests. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is software testing?",
+   "items": [
+    "They help **ensure the quality** of the software at the different stages",
+    "They certify that the functionalities expected by the **stakeholders** work",
+    "Each type of test has its **moment** and its **form**",
+    "Typical order: **unit → smoke → functional → regression → integration**; **security** testing runs throughout the cycle"
+   ],
+   "narracion": [
+    "Software testing helps ensure the quality of the software at the different stages, and certify that the functionalities expected by the stakeholders work properly.",
+    "Each type of test has its moment and its form. The typical order is: unit, smoke, functional, regression and integration. Security testing is applied throughout the cycle."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Unit tests",
+   "a": {
+    "tag": "what they are",
+    "color": "verde",
+    "items": [
+     "**First level**: they test individual units of code",
+     "They are written by the **development team**",
+     "**Automated** in the pipeline, before installing on the servers",
+     "Useful when doing **refactor**"
+    ]
+   },
+   "b": {
+    "tag": "Test-first",
+    "titulo": "Write the test first",
+    "items": [
+     "Thinking about the test **improves the design** of the functionality",
+     "**Requirements are translated into tests**",
+     "It guarantees compliance with all requirements"
+    ]
+   },
+   "narracion": [
+    "Unit tests are the first level: they test individual units of code. They are written by the development team, automated in the pipeline to always run before installing on the servers, and they are very useful when doing refactor.",
+    "The goal is to follow the test first principle: write the test before the functionality. This way the design improvements and requirements are translated into tests."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Smoke testing",
+   "pasos": [
+    {
+     "titulo": "New build",
+     "texto": "a new compilation (build) arrives"
+    },
+    {
+     "titulo": "Key subset",
+     "texto": "QA runs the cases for the most important functions"
+    },
+    {
+     "titulo": "If it fails",
+     "texto": "testing stops and a new build is requested"
+    },
+    {
+     "titulo": "If it passes",
+     "texto": "functional testing continues"
+    }
+   ],
+   "pie": "They cover the main functions, **never in depth**. They expose integration problems early. They are automated if builds are frequent.",
+   "narracion": [
+    "Smoke testing is a quick review of the key functions of a compilation. If the new compilation fails, testing stops and a new build is requested. If it passes, functional testing continues.",
+    "It covers the main functions, but never in depth. If the application is badly damaged, detailed testing would be a waste of time."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Regression testing: four approaches",
+   "columnas": [
+    "approach",
+    "What it does"
+   ],
+   "filas": [
+    [
+     "Retest everything",
+     "All cases are re-executed; the most **costly**"
+    ],
+    [
+     "Selection",
+     "Only the cases affected by the module's code change"
+    ],
+    [
+     "Prioritization",
+     "High-priority ones first: criticality, impact and frequency of use"
+    ],
+    [
+     "Hybrid",
+     "Selection + prioritization: only the selected ones, by priority"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "They verify that a **change** (improvement, fix or new development) **does not break** what already worked. They are usually **automated**.",
+   "narracion": [
+    "Regression verifies that a code change does not affect existing functionality. Previous cases are re-executed. There are four approaches: retest everything, which is the most costly; selection, only the cases affected by the change; prioritization, high-priority ones first according to criticality, impact and frequency of use; and hybrid, which combines selection and prioritization.",
+    "They are usually automated and reviewed every sprint."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Integration testing: order of the tests",
+   "columnas": [
+    "approach",
+    "How it is tested"
+   ],
+   "filas": [
+    [
+     "Top Down",
+     "First the higher-level modules, then the lower ones"
+    ],
+    [
+     "Bottom Up",
+     "First the lower-level ones; the higher ones are simulated"
+    ],
+    [
+     "Hybrid",
+     "Combination, according to the system's priorities"
+    ],
+    [
+     "big Bang",
+     "All or almost all units are tested at once"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Second level, after unit tests. They look for defects in **interfaces** and **interactions** between components. Passing unit tests **does not guarantee** that the whole works.",
+   "narracion": [
+    "Integration testing combines individual units and tests them as a group. It is the second level, after unit tests, and it looks for defects in interfaces and in the interactions between components.",
+    "The approaches are: top down, bottom up, hybrid and big bang, where everything is tested at once. Even if unit tests pass, the system can fail when integrated."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "security testing",
+   "items": [
+    "They ensure the **information** and the **access according to the user's role**",
+    "**Access:** several accounts with different roles; each role sees **only its modules, screens and menus**",
+    "**Data:** each user sees only their data; data **encrypted** in the sensitive DB and in transit",
+    "Also validated: SQL Injection, cross site scripting, session management and third-party services"
+   ],
+   "pie": "Security standards are defined **at the start** of the project and tested **throughout the cycle**.",
+   "narracion": [
+    "Security testing ensures the information and the access according to the user's role. In access, several accounts with different roles are tested, and each role must see only its own modules, screens and menus.",
+    "In information protection, each user sees only their data, and sensitive data, such as passwords and cards, is encrypted in the database and in transit. SQL injection, cross site scripting, session management and third-party services are also validated."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "After receiving a new build, QA quickly runs a subset of key cases; if it fails, the rest of the tests stop. What test is it?",
+   "opciones": [
+    "regression",
+    "Integration",
+    "Smoke",
+    "unit"
+   ],
+   "correcta": "c",
+   "explicacion": "Quick review of key functions that decide whether the build is stable: smoke testing.",
+   "explicacion_voz": "A quick review of the key functions, which decides whether the build is stable, is smoke testing."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "After fixing a bug, previous cases are run again to confirm that what already worked was not damaged. What test is it?",
+   "opciones": [
+    "regression",
+    "Security",
+    "unit",
+    "big Bang"
+   ],
+   "correcta": "a",
+   "explicacion": "Verifies that a change does not affect existing functionality: regression.",
+   "explicacion_voz": "Verifying that a change does not affect existing functionality is regression testing."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "All unit tests passed, but the system fails when the modules are combined. Which test level would detect those interface defects?",
+   "opciones": [
+    "unit",
+    "Smoke",
+    "Security",
+    "Integration"
+   ],
+   "correcta": "d",
+   "explicacion": "Integration tests expose defects in interfaces and interactions between components.",
+   "explicacion_voz": "Integration tests expose defects in the interfaces and in the interactions between components."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team delivers a build of the sales app. (1) First they verify in minutes that login and sales registration work, (2) they fix a bug in discounts and want to confirm that nothing else was damaged, prioritizing the most critical, (3) a salesperson manages to see the administration menu, (4) the developer validates each calculation function before uploading the code. ==Identify the type of test for each situation.==",
+   "narracion_enunciado": "Applied case. A team delivers a build of the sales app. One: first they verify in minutes that login and sales registration work. Two: they fix a bug in discounts and want to confirm that nothing else was damaged, prioritizing the most critical. Three: a salesperson manages to see the administration menu. Four: the developer validates each calculation function before uploading the code. Identify the type of test for each situation.",
+   "solucion": [
+    "(1) **Smoke**: quick subset of the build's key functions",
+    "(2) **Regression** with **prioritization**: critical ones first",
+    "(3) **Security** failure (role-based access control): the problem is recorded",
+    "(4) **Unit**: individual units, automated in the pipeline",
+    "After unit tests comes **integration** between components"
+   ],
+   "narracion_solucion": "Proposal. Verifying login and sales registration in minutes is smoke testing. Confirming that the fix did not damage anything, prioritizing the critical, is regression with prioritization. A salesperson seeing the administration menu is a security failure in role-based access control, and it is recorded as a problem. And validating each calculation function is a unit test, automated in the pipeline. After that, integration would test the combined components."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Unit:** individual unit, written by the developer, test-first",
+    "**Smoke:** quick review of the build; if it fails, everything stops",
+    "**Regression:** a change must not break what exists; 4 approaches",
+    "**Integration:** interfaces between components; top-down, bottom-up, hybrid, big bang",
+    "**Security:** roles, encryption and access; throughout the cycle"
+   ],
+   "narracion": [
+    "To take the exam. Unit: an individual unit, written by the developer, with test first. Smoke: quick review of the build; If it fails, everything stops. Regression: a change must not break what exists, with four approaches. Integration: interfaces between components, with top down, bottom up, hybrid and big bang. And security: roles, encryption and access, throughout the cycle."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Generative Adversarial Networks (GAN)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 7",
+   "titulo": "Generative Adversarial Networks (GAN)",
+   "subtitulo": "Generator, discriminator and the minimax game",
+   "narracion": [
+    "In this video we see generative adversarial networks: the generator and the discriminator, the minimax game, training, equilibrium, typical problems such as mode collapse, and their applications."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Architecture of a GAN",
+   "nodos": [
+    {
+     "titulo": "z noise",
+     "texto": "z ~ N(0, I)"
+    },
+    {
+     "titulo": "generator",
+     "texto": "G creates G(z)"
+    },
+    {
+     "titulo": "fake sample",
+     "texto": "G(z)"
+    },
+    {
+     "titulo": "Discrimination d",
+     "texto": "Real or fake?"
+    },
+    {
+     "titulo": "exit",
+     "texto": "D(x) ∈ (0, 1)"
+    }
+   ],
+   "pie": "G tries to fool D · D tries to distinguish real samples x from fake ones G(z)",
+   "narracion": [
+    "A G A N has two networks. The generator receives noise z and produces a false sample G of z. The discriminator receives real samples x and fake samples G from z, and gives the probability that they are real, a value between zero and one. The generator tries to fool the discriminator, and the discriminator tries to distinguish real samples from fake ones."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The minimax game",
+   "formulas": [
+    {
+     "nombre": "value function",
+     "expr": "V(D, G) = E_x~p_data[ ln D(x) ] + E_z~p_z[ ln(1 − D(G(z))) ]",
+     "nota": "D maximizes V (classifies well) G minimizes V (cheats)"
+    },
+    {
+     "nombre": "problem",
+     "expr": "min_G max_D V(D, G)",
+     "nota": "Zero sum game between two players"
+    },
+    {
+     "nombre": "Optimal discriminator",
+     "expr": "D*(x) = p_data(x) / ( p_data(x) + p_g(x) )",
+     "nota": "At equilibrium p_g = p_data → D* = 1/2 and V = −ln 4"
+    }
+   ],
+   "narracion": [
+    "The value function is the expectation of the log of D of x over the real data, plus the expectation of the log of one minus D of G of z over the noise. The discriminator maximizes V by classifying well, and the generator minimizes it by deceiving. It is a zero-sum game: the minimum over G to the maximum over D. The optimal discriminator is p of the data over p of the data plus p of the generator. At equilibrium, the generator equals the true distribution, D is worth one half and V is worth minus ln of four."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Alternate training",
+   "pasos": [
+    {
+     "titulo": "Sample a batch of real data x and noise z",
+     "texto": ""
+    },
+    {
+     "titulo": "Update D: raise ln D(x) + ln(1 − D(G(z)))",
+     "texto": ""
+    },
+    {
+     "titulo": "Update G: lower ln(1 − D(G(z))) (or raise ln D(G(z)))",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat (sometimes k steps of D times 1 of G)",
+     "texto": ""
+    },
+    {
+     "titulo": "Balance: D ≈ 0.5 and realistic samples",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Training is alternated. A batch of real and noise data is sampled. The discriminator is updated to raise the logarithm of D of x plus that of one minus D of G of z. The generator is updated, lowering the log of one minus D of G of z, or more used, raising the log of D of G of z, the non-saturating loss. It is repeated, sometimes with k steps of the discriminator and one of the generator. And equilibrium is reached with D close to zero point five and realistic samples."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical example of value function",
+   "columnas": [
+    "Situation",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "D(x) = 0.9 (real) · D(G(z)) = 0.2",
+     "V = ln 0.9 + ln(1 − 0.2) = −0.105 − 0.223",
+     "V ≈ −0.329 (D is going well)"
+    ],
+    [
+     "Equilibrio: D = 0.5",
+     "V = ln 0.5 + ln 0.5",
+     "V = −ln 4 ≈ −1.386"
+    ],
+    [
+     "G loss (non-saturating), D(G(z)) = 0.2",
+     "−ln 0.2",
+     "1.609"
+    ],
+    [
+     "After improving G: D(G(z)) = 0.5",
+     "−ln 0.5",
+     "0.693 (lower)"
+    ],
+    [
+     "Optimal D: p_data = 0.6, p_g = 0.2",
+     "0.6 / (0.6 + 0.2)",
+     "D* = 0.75"
+    ]
+   ],
+   "nota": "G improves when D(G(z)) increases: the discriminator gets more and more wrong",
+   "narracion": [
+    "With D of At equilibrium, with D equal to zero point five, V is negative ln four, about negative one point three hundred eighty-six. The non-saturating loss of the generator, with D of G of z equal to zero point two, is minus ln of zero point two, one point six hundred nine; After improving, with zero point five, it drops to zero point six hundred ninety-three. And with p from the data zero point six and p from the generator zero point two, the optimal discriminator is zero point seventy-five."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Problems and applications",
+   "a": {
+    "tag": "Issues",
+    "color": "rojo",
+    "items": [
+     "**Mode collapse**: G produces few varieties",
+     "**Instability** of training (does not converge)",
+     "**Fading gradient** if D is too good",
+     "Difficult **to evaluate** (FID, Inception Score)"
+    ]
+   },
+   "b": {
+    "tag": "Applications and improvements",
+    "color": "verde",
+    "items": [
+     "**Image generation** (StyleGAN), **super-resolution**",
+     "**Data augmentation**, image translation (CycleGAN)",
+     "**cGAN**: label-conditioned generation",
+     "**WGAN**, spectral normalization: more stable training"
+    ]
+   },
+   "narracion": [
+    "The problems are mode collapse, where the generator produces few varieties, training instability, gradient vanishing if the discriminator is too good, and the difficulty of evaluating, with metrics like F I D.",
+    "Applications include image generation with StyleGAN, super resolution, data augmentation, image translation with CycleGAN, and conditional generation with cGAN. Improvements like WGAN and spectral normalization give more stable training."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The discriminator of a GAN has the task of:",
+   "opciones": [
+    "Generate new samples from noise",
+    "Compress the data",
+    "Distinguish real samples from generated ones",
+    "Calculate entropy"
+   ],
+   "correcta": "c",
+   "explicacion": "D classifies x real versus G(z) fake.",
+   "explicacion_voz": "D classifies x real versus G(z) fake."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the ideal equilibrium of a GAN, the discriminator gives:",
+   "opciones": [
+    "D = 0.5 for any sample",
+    "D = 1 for the real ones",
+    "D = 0 for false",
+    "D = 2"
+   ],
+   "correcta": "a",
+   "explicacion": "With p_g = p_data, D* = 1/2 and V = −ln 4.",
+   "explicacion_voz": "With p_g = p_data, D* = 1/2 and V = −ln 4."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The 'mode collapse' consists of:",
+   "opciones": [
+    "The discriminator stops learning",
+    "The loss is always zero",
+    "Little data is used",
+    "The generator produces only a few varieties of samples"
+   ],
+   "correcta": "d",
+   "explicacion": "G concentrates on few modes of the real distribution.",
+   "explicacion_voz": "G concentrates on few modes of the real distribution."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A GAN has p_data(x) = 0.6 and p_g(x) = 0.2 at a point x. (a) Calculate D*(x). (b) If D(x) = 0.8 in a real sample and D(G(z)) = 0.3 in a false one, calculate V. (c) What does it indicate that D(G(z)) rises from 0.3 to 0.5?",
+   "narracion_enunciado": "A G A N has p from the zero point six data and p from the zero point generator two at a point x. Calculate the optimal discriminator. If D of x is zero point eight in a real sample and D of G of z is zero point three in a false one, calculate V. And what does it mean for D of G of z to go from zero point three to zero point five.",
+   "solucion": [
+    "**D\\*(x)** = 0.6 / (0.6 + 0.2) = **0.75**",
+    "**V** = ln 0.8 + ln(1 − 0.3) = −0.223 − 0.357 ≈ **−0.580**",
+    "D(G(z)): 0.3 → 0.5: the **generator improves** (deceives D more)",
+    "G loss: −ln 0.3 = 1.204 → −ln 0.5 = **0.693** (low)",
+    "**D = 0.5** at all x → equilibrium: p_g ≈ p_data"
+   ],
+   "narracion_solucion": [
+    "The optimal discriminator is zero point six between zero point six plus zero point two: zero point seventy-five. V is ln of zero point eight, plus ln of one minus zero point three: minus zero point two hundred twenty-three, minus zero point three hundred fifty-seven, close to minus zero point five hundred eighty. That D of G of z rises from zero point three to zero point five indicates that the generator improves: it deceives the discriminator more, and its loss drops from one point two hundred four to zero point six hundred ninety-three. With D equal to zero point five at all x, equilibrium is reached, with p of the generator almost equal to p of the data."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**G(z)** generates · **D(x)** distinguishes real/false",
+    "**min_G max_D** [ln D(x) + ln(1 − D(G(z)))]",
+    "**D\\* = p_data/(p_data + p_g)** · equilibrium **D = ½**, V = −ln 4",
+    "Issues: **mode crash**, **instability**",
+    "Applications: images, **data augmentation**, cGAN, CycleGAN"
+   ],
+   "narracion": [
+    "Takeaway to the exam: the generator creates samples from noise and the discriminator distinguishes real from fake. It is a minimax game on the log of D of x plus the log of one minus D of G of z. The optimal discriminator is p of the data between the sum, and in equilibrium D is worth one half and V minus ln of four. The problems are mode collapse and instability. And they apply to images, data augmentation, cGAN and CycleGAN."
+   ]
+  }
+ ]
+}

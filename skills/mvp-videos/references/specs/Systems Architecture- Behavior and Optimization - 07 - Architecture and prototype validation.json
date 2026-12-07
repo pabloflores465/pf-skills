@@ -1,0 +1,223 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Architecture and prototype validation",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 7",
+   "titulo": "Validation of ==architecture== and prototypes",
+   "subtitulo": "Validation · quality scenarios · prototypes: dimensions, advantages and disadvantages",
+   "narracion": [
+    "Systems architecture review. Topic seven: validation of the architecture and prototypes. We will see what validation is, how an architecture is validated and what prototypes are. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Validation in software and architecture",
+   "a": {
+    "tag": "Insoftware",
+    "color": "verde",
+    "items": [
+     "Application of **tests** and **scenario tests**",
+     "Unitary, smoke, functional, regression, integration"
+    ]
+   },
+   "b": {
+    "tag": "In architecture",
+    "items": [
+     "**Check quality scenarios**",
+     "Acceptance criteria",
+     "**Restrictions and limitations**"
+    ]
+   },
+   "pie": "Validating is **ensuring quality** and **certifying** that the expected functionalities work.",
+   "narracion": [
+    "Validation means ensuring quality and certifying that the expected functionalities work. In software it is done with tests and scenario tests: unit, smoke, functional, regression and integration. In architecture it is done by verifying the quality scenarios, the acceptance criteria and the restrictions or limitations."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Software testing, in order",
+   "columnas": [
+    "guy",
+    "When and how"
+   ],
+   "filas": [
+    [
+     "Unitary",
+     "At the beginning of the cycle; it is written by the developer; automated in the pipeline"
+    ],
+    [
+     "Smoke",
+     "After the unitary; subset of cases that covers the most important"
+    ],
+    [
+     "Functional",
+     "After the smoke; verifies that a feature works as required"
+    ],
+    [
+     "regression",
+     "After the functional ones; automated; reviewed every sprint"
+    ],
+    [
+     "Integration",
+     "After functionals and regression; test interactions between components"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The order of software testing: unitary, early in the cycle, written by the developer, and automated. Smoke, a subset of cases that covers the most important things. Functional, which checks a feature based on its requirement. Regression, automated and reviewed every sprint. And integration, which tests the interactions between components."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Validate the architecture with ADD",
+   "items": [
+    "Each **quality scenario** is marked as: **satisfied**, satisfied **with restrictions**, **neutral** (is assigned to a module) or **not satisfied**",
+    "If a scenario is not satisfied and is important, the decomposition is **reconsidered**; If not, **justification is recorded**",
+    "The **constraints** can be satisfied by decomposition, by **one** child module or by **several**",
+    "Knowing which module meets each constraint allows you to **validate it after development**; everything is **documented**"
+   ],
+   "narracion": [
+    "With ADD, each quality scenario is marked as satisfied, satisfied with constraints, neutral, in which case it is assigned to a module, or not satisfied. If an important one is not satisfied, the decomposition is reconsidered; if not, the justification is recorded.",
+    "The constraints can be met by decomposition, by one child module or by several. Knowing which module meets each constraint allows it to be validated after development, and everything must be documented."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a prototype?",
+   "items": [
+    "**concrete** representation of part or all of a system: a **tangible artifact**, not an abstract description",
+    "Allows users, clients and developers to **visualize and reflect** on the system",
+    "More oriented to **discover and generate ideas** than to evaluate existing ones",
+    "Architects use them to study **technical feasibility**; the successful ones **evolve towards the final product**"
+   ],
+   "narracion": [
+    "A prototype is a concrete representation of part or all of a system; It is a tangible artifact, not an abstract description. It allows users, clients and developers to visualize and reflect on the system, and is more aimed at discovering new ideas than evaluating existing ones.",
+    "Architects use them to study technical feasibility, and successful prototypes evolve into the final product."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Four dimensions of a prototype",
+   "columnas": [
+    "Dimension",
+    "What does it describe?"
+   ],
+   "filas": [
+    [
+     "Representation",
+     "The way: paper sketches or computer simulations"
+    ],
+    [
+     "Precision",
+     "Level of detail: informal or very refined"
+    ],
+    [
+     "Interactivity",
+     "How much the user can interact: visual only or interactive"
+    ],
+    [
+     "Evolution",
+     "Expected life cycle: disposable or iterative"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The prototypes are analyzed in four dimensions. The representation, or form: sketches on paper or simulations. Precision, or level of detail. Interactivity, how much the user can interact. And evolution, which can be disposable or iterative."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and disadvantages of prototypes",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "**Less time and cost**: they better estimate the next effort",
+     "**More user participation** and early feedback",
+     "**They ensure quality**: they reveal oversights and limitations",
+     "**Innovation**: they explore new ideas"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "**Insufficient analysis** due to overconfidence in the prototype",
+     "**User confusion** between prototype and finished system",
+     "**Expenses** of the prototyping phase"
+    ]
+   },
+   "narracion": [
+    "The advantages: less time and cost, greater user participation with early feedback, quality assurance because they reveal oversights and limitations, and innovation.",
+    "The disadvantages: insufficient analysis due to overconfidence in the prototype, user confusion between the prototype and the finished system, and the expense of the prototyping phase."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A quality scenario is not satisfied with the current decomposition and is important. What should be done?",
+   "opciones": [
+    "ignore it",
+    "Rethink decomposition",
+    "Remove it from the requirements",
+    "Mark it as satisfied"
+   ],
+   "correcta": "b",
+   "explicacion": "If it is important, the decomposition is reconsidered; if not, the justification is recorded.",
+   "explicacion_voz": "If it is important, the decomposition is reconsidered; if not, the justification is recorded."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The dimension of a prototype that indicates whether it is disposable or iterative is:",
+   "opciones": [
+    "Representation",
+    "Evolution",
+    "Precision",
+    "Interactivity"
+   ],
+   "correcta": "b",
+   "explicacion": "Evolution describes the life cycle of the prototype: disposable or iterative.",
+   "explicacion_voz": "Evolution describes the life cycle of the prototype: disposable or iterative."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a disadvantage of prototypes?",
+   "opciones": [
+    "Increased user engagement",
+    "Lower cost",
+    "User confusion between the prototype and the final system",
+    "Better innovation"
+   ],
+   "correcta": "c",
+   "explicacion": "The user may confuse the prototype with the finished system, especially if the end differs greatly.",
+   "explicacion_voz": "The user may confuse the prototype with the finished system, especially if the end differs greatly."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team designed the architecture of a home automation app. (1) How do you validate the “power on in less than 0.5 s” scenario? (2) They want to show the idea to clients with paper sketches and then a clickable version. What dimensions vary? (3) A prototype risk. ==Solve.==",
+   "narracion_enunciado": "Applied case. A team designed the architecture of a home automation application. One: how they validate the scenario turning on in less than half a second. Two: they want to show the idea to clients with paper sketches and then a clickable version; what dimensions vary. And three: a prototype risk. Solve.",
+   "solucion": [
+    "(1) Verify the **quality scenario** with its **response measure** (0.5 s) in the responsible module",
+    "(2) They change **representation** (paper to digital) and **interactivity** (visual to clickable)",
+    "(3) Risk: the client **confuses the prototype with the final system**, or **insufficient analysis is done**",
+    "Document scenarios, responsibilities and restrictions"
+   ],
+   "narracion_solucion": "Proposal. One: check the quality scenario against its response measure, half a second, in the responsible module. Two: they change the representation, from paper to digital, and the interactivity, from only visual to clickable. Three: the risk is that the client confuses the prototype with the final system, or that insufficient analysis is done. And everything is documented: scenarios, responsibilities and restrictions."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Validate:** ensure quality; software tests, architecture scenarios",
+    "**Scenarios:** satisfied, with restrictions, neutral or not satisfied",
+    "**Prototype:** concrete representation of part or all of the system",
+    "**4 dimensions:** representation, precision, interactivity, evolution",
+    "**Pros:** less cost and early feedback; **cons:** confusion and insufficient analysis"
+   ],
+   "narracion": [
+    "To take the exam. Validating is ensuring quality: software tests, quality scenarios in architecture. Scenarios can be satisfied, constrained, neutral or unsatisfied. A prototype is a concrete representation of part or all of the system, with four dimensions: representation, precision, interactivity and evolution. Its advantages: less cost and early feedback; Its disadvantages: user confusion and insufficient analysis."
+   ]
+  }
+ ]
+}

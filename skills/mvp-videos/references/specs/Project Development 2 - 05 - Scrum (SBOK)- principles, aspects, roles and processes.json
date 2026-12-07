@@ -1,0 +1,244 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Scrum (SBOK): principles, aspects, roles and processes",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 5",
+   "titulo": "Scrum (SBOK): principles, aspects, roles and processes",
+   "subtitulo": "The most used agile framework",
+   "narracion": [
+    "In this video we see Scrum according to the S B O K guide: its six principles, five aspects, the main roles and the nineteen processes grouped into five phases."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "6 principles of Scrum",
+   "columnas": [
+    "principle",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Empirical process control",
+     "Transparency, inspection and adaptation"
+    ],
+    [
+     "Self-organization",
+     "Order arises from individual interaction"
+    ],
+    [
+     "Collaboration",
+     "Creating value is a shared process"
+    ],
+    [
+     "Value-based prioritization",
+     "Deliver maximum business value first"
+    ],
+    [
+     "Time boxing",
+     "Time is a constraint that is managed"
+    ],
+    [
+     "Iterative development",
+     "Manage changes and satisfy the customer"
+    ]
+   ],
+   "nota": "Scrum runs in time-boxes with defined roles and responsibilities",
+   "narracion": [
+    "The six principles. Empirical process control: transparency, inspection and adaptation, learning by experimentation. Self-organization: order arises from the interaction between individuals. Collaboration: creating value is a shared process. Value-based prioritization: Deliver maximum business value first. Time-boxing: managing time as a restriction. And iterative development: managing changes and meeting customer needs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "5 aspects of Scrum",
+   "columnas": [
+    "Aspect",
+    "What does it cover?"
+   ],
+   "filas": [
+    [
+     "**Organization**",
+     "Defined roles and responsibilities"
+    ],
+    [
+     "**Business justification**",
+     "Evaluation and feasibility before starting"
+    ],
+    [
+     "**Quality**",
+     "Meet acceptance criteria and expected value"
+    ],
+    [
+     "**Cambio**",
+     "It is accepted; each sprint incorporates feedback"
+    ],
+    [
+     "**Risk**",
+     "It is minimized by working in sprints"
+    ]
+   ],
+   "nota": "Risks: identify, evaluate, prioritize, mitigate and communicate",
+   "narracion": [
+    "The five aspects. Organization: defined roles and responsibilities. Business justification: evaluation and feasibility before starting the project. Quality: meet acceptance criteria and expected value. Change: Scrum is designed to embrace it, incorporating feedback into every sprint. And risk: it is minimized by working in sprints, and it is identified, evaluated, prioritized, mitigated and communicated."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Main roles (core)",
+   "columnas": [
+    "Role",
+    "Responsibility"
+   ],
+   "filas": [
+    [
+     "**Product Owner**",
+     "Voice of the customer; vision and justification; prioritize the backlog"
+    ],
+    [
+     "**Scrum Master**",
+     "Facilitator; teaches Scrum and removes impediments"
+    ],
+    [
+     "**Scrum Team**",
+     "Understand requirements, estimate stories and create deliverables"
+    ]
+   ],
+   "nota": "Non-principal roles (optional): business stakeholders and suppliers",
+   "narracion": [
+    "Main roles are required. The Product Owner is the voice of the customer: articulating requirements, maintaining the business justification, and prioritizing the backlog. The Scrum Master is the facilitator: he teaches Scrum practices, removes impediments, and ensures that processes are followed. And the Scrum Team understands the requirements, estimates the user stories and creates the deliverables. Business stakeholders and suppliers are optional roles."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "19 processes in 5 phases",
+   "nodos": [
+    {
+     "titulo": "start",
+     "texto": "1 to 6"
+    },
+    {
+     "titulo": "Plan",
+     "texto": "7 to 12"
+    },
+    {
+     "titulo": "Execute",
+     "texto": "13 to 15"
+    },
+    {
+     "titulo": "Review",
+     "texto": "16 and 17"
+    },
+    {
+     "titulo": "Release",
+     "texto": "18 and 19"
+    }
+   ],
+   "pie": "6 + 6 + 3 + 2 + 2 = 19 processes · the core phases are repeated in each sprint",
+   "narracion": [
+    "The nineteen processes are grouped into five phases. Start, processes one through six. Planning and estimating, seven to twelve. Implement, thirteen to fifteen. Review and retrospect, sixteen and seventeen. And release, eighteen and nineteen. The core phases are repeated in each sprint."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Key processes by phase",
+   "columnas": [
+    "Phase",
+    "Processes"
+   ],
+   "filas": [
+    [
+     "start",
+     "Vision, Scrum Master and stakeholders, team, epics, prioritized backlog, release plan"
+    ],
+    [
+     "Plan",
+     "Stories, estimate, commit, tasks, sprint backlog"
+    ],
+    [
+     "Implement",
+     "Create deliverables, daily standup, refine backlog"
+    ],
+    [
+     "Review",
+     "Demonstrate and validate sprint retrospective"
+    ],
+    [
+     "Release",
+     "Send deliverables · release retrospective"
+    ]
+   ],
+   "nota": "Product Owner: define the vision, create epics and personas, prioritize the backlog and define the Done",
+   "narracion": [
+    "The key processes. To start: create the vision, identify the Scrum Master and stakeholders, form the team, develop epics, create the prioritized product backlog and plan the releases. In planning: create and estimate user stories, commit them, identify and estimate tasks, and create the sprint backlog. In implement: create deliverables, the daily meeting and refine the backlog. In review: demonstrate and validate the sprint, and the retrospective. And in releasing: send the deliverables and do the retrospective of the release."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many principles does Scrum have according to the SBOK?",
+   "opciones": [
+    "3",
+    "5",
+    "6",
+    "12"
+   ],
+   "correcta": "c",
+   "explicacion": "There are 6 principles; There are 5 aspects and 19 processes.",
+   "explicacion_voz": "There are six principles; The aspects are five and the processes nineteen."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Who eliminates the team's impediments?",
+   "opciones": [
+    "The Scrum Master",
+    "The Product Owner",
+    "The client",
+    "The Scrum Team separately"
+   ],
+   "correcta": "a",
+   "explicacion": "The Scrum Master facilitates and eliminates impediments.",
+   "explicacion_voz": "The Scrum Master facilitates and eliminates impediments."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The “Implement” phase includes the process:",
+   "opciones": [
+    "Create the vision",
+    "Estimate user stories",
+    "Send deliverables",
+    "Drive the daily standup"
+   ],
+   "correcta": "d",
+   "explicacion": "Implement: create deliverables, daily standup and refine the backlog.",
+   "explicacion_voz": "Implement: create deliverables, daily standup and refine the backlog."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team has just been formed for a new product. (a) Who defines the vision and prioritizes the backlog? (b) Who facilitates the meeting and removes blockages? (c) What process and in what phase is the effort of the stories estimated? (d) What principle guides delivering first what provides the most value?",
+   "narracion_enunciado": "A team has just been formed for a new product. Who defines the vision and prioritizes the backlog. Who facilitates the meeting and eliminates blockages. What process and in what phase the effort of the stories is estimated. And what guiding principle is delivering first what brings the most value.",
+   "solucion": [
+    "Vision and backlog: **Product Owner**",
+    "Facilitate and eliminate blockages: **Scrum Master**",
+    "Estimate Stories: **Estimate User Stories** process, **Plan and Estimate** phase",
+    "Deliver the most valuable first: **value-based prioritization**",
+    "The Scrum Team **estimates and creates** the deliverables"
+   ],
+   "narracion_solucion": [
+    "The vision and backlog are defined by the Product Owner. The one who facilitates and eliminates blockages is the Scrum Master. Story estimation is the process of estimating user stories, in the plan and estimate phase. And delivering first what brings the most value is the principle of value-based prioritization. The Scrum Team estimates and creates the deliverables."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**6 principles** · **5 aspects** · **19 processes** in **5 phases**",
+    "Principles: empirical, self-organization, collaboration, value, time-boxing, iterative",
+    "Roles: **Product Owner** · **Scrum Master** · **Scrum Team**",
+    "Phases: **initiate, plan, implement, review, release**",
+    "Scrum embraces **change** and reduces **risk** with sprints"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Scrum has six principles, five aspects, and nineteen processes in five phases. The roles are Product Owner, Scrum Master and Scrum Team. The phases are initiate, plan, implement, review and release. And Scrum embraces change and reduces risk by working in sprints."
+   ]
+  }
+ ]
+}

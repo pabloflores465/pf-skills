@@ -1,0 +1,224 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Robust, adaptive control and route planning",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 5",
+   "titulo": "Robust, adaptive control and route planning",
+   "subtitulo": "Uncertainty, MRAC, RRT and PRM",
+   "narracion": [
+    "In this video we see robust and adaptive control to face uncertainty, and the R R T and P R M trajectory planning algorithms for mobile robots."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Robust vs adaptive",
+   "a": {
+    "tag": "Robust control",
+    "color": "verde",
+    "items": [
+     "**A single fixed controller** designed for an entire **band of uncertainty**",
+     "Ensures stability and performance **in the worst case**",
+     "Ex.: **sliding modes**, **H∞**",
+     "May be **conservative**"
+    ]
+   },
+   "b": {
+    "tag": "adaptive control",
+    "color": "rojo",
+    "items": [
+     "The controller **adjusts its parameters online**",
+     "Estimate the plant while it operates",
+     "Ex: **MRAC**, MIT rule",
+     "More complex; requires **excitation** and stability analysis"
+    ]
+   },
+   "narracion": [
+    "Robust control uses a single fixed controller, designed for one band of uncertainty, and ensures stability and worst-case performance. For example, sliding modes or infinite H. It can be conservative.",
+    "Adaptive control adjusts its parameters online and estimates the plant as it operates. For example, the M R A C and the M I T rule. It is more complex and requires stability analysis."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "MRAC: adaptive control with reference model",
+   "nodos": [
+    {
+     "titulo": "Reference r",
+     "texto": "entrance"
+    },
+    {
+     "titulo": "Controller",
+     "texto": "θadjustable"
+    },
+    {
+     "titulo": "plants",
+     "texto": "uncertain"
+    },
+    {
+     "titulo": "model",
+     "texto": "Desired answer y_m"
+    },
+    {
+     "titulo": "adaptation",
+     "texto": "dθ/dt = −γ·e·y_m"
+    }
+   ],
+   "pie": "The error e = y − y_m feeds the adaptation law that adjusts the parameters",
+   "narracion": [
+    "In the M R A C, the reference enters the controller with adjustable parameters, which acts on an uncertain plant. A reference model defines the desired response. The error between the output of the plant and that of the model feeds the adaptation law, for example the M I T rule: the derivative of the parameter is minus gamma times the error due to the model output. In this way, the parameters are adjusted until the plant behaves like the model."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "RRT: Rapidly-exploring Random Tree",
+   "pasos": [
+    {
+     "titulo": "Sample a random point q_rand in free space",
+     "texto": ""
+    },
+    {
+     "titulo": "Find the closest node of the q_near tree",
+     "texto": ""
+    },
+    {
+     "titulo": "Move one step δ towards q_rand: q_new",
+     "texto": ""
+    },
+    {
+     "titulo": "If the span does not collide, add q_new to the tree",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat until you reach the goal",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The R R T samples a random point, finds the closest node in the tree, moves one delta step towards the point to get new q, and if the leg does not hit obstacles it adds it to the tree. It is repeated until the goal is reached. It is efficient in high-dimensional spaces, but it is not optimal."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "RRT vs PRM",
+   "columnas": [
+    "Features",
+    "RRT",
+    "PRM"
+   ],
+   "filas": [
+    [
+     "Idea",
+     "Tree that grows from the beginning",
+     "Graph (road map) of free nodes"
+    ],
+    [
+     "Phases",
+     "A single query",
+     "Aprendizaje + consulta"
+    ],
+    [
+     "best for",
+     "A consultation, changing environment",
+     "Many queries, static environment"
+    ],
+    [
+     "Final Search",
+     "Follow the tree to the finish line",
+     "A* or Dijkstra in the graph"
+    ],
+    [
+     "Optimum",
+     "No (RRT* yes, asymptotically)",
+     "No (PRM* yes, asymptotically)"
+    ]
+   ],
+   "nota": "Both are probabilistically complete.",
+   "narracion": [
+    "The R R T builds a tree that grows from the beginning, is a single query, and is suitable for changing environments. The P R M has two phases: learning, where a graph of free nodes is sampled and connected, and query, where start and finish are connected and searched with A star or Dijkstra. It is better with many queries in a static environment. Neither is optimal, although R R T star and P R M star are asymptotically optimal, and both are probabilistically complete."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "When to use each technique",
+   "items": [
+    "Charge mass **unknown or variable** → **adaptive**",
+    "Perturbations and model errors **bounded** → **robust**",
+    "Static map, **many queries** → **PRM**",
+    "A query, **high dimension** or dynamic environment → **RRT**",
+    "Combine: **global planning** + robust local **control**"
+   ],
+   "narracion": [
+    "If the mass of the load is unknown or variable, adaptive control is appropriate. If there are perturbations and bounded model errors, the robust one. With a static map and many queries, P R M. With a single query, high dimension or a dynamic environment, R R T. And in practice global planning is combined with robust local control."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "RRT means:",
+   "opciones": [
+    "Robot Routing Tool",
+    "Random Route Table",
+    "Rapidly-exploring Random Tree",
+    "Real-time Robot Trajectory"
+   ],
+   "correcta": "c",
+   "explicacion": "Rapidly-exploring Random Tree: Rapidly-exploring random tree.",
+   "explicacion_voz": "Rapidly-exploring Random Tree: Rapidly-exploring random tree."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The two phases of PRM are:",
+   "opciones": [
+    "Learning (roadmap) and consultation",
+    "Sampling and deletion",
+    "Control and adaptation",
+    "Simulation and calibration"
+   ],
+   "correcta": "a",
+   "explicacion": "First the graph is built and then it is queried with start and finish.",
+   "explicacion_voz": "First the graph is built and then it is queried with start and finish."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Adaptive control is characterized by:",
+   "opciones": [
+    "A fixed controller for the worst case",
+    "Do not use sensors",
+    "Delete the model",
+    "Adjust your parameters online"
+   ],
+   "correcta": "d",
+   "explicacion": "The adaptive controller adjusts parameters while operating.",
+   "explicacion_voz": "The adaptive controller adjusts parameters while operating."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A manipulator robot picks up loads of unknown and changing mass, and its mobile base must reach a goal in a warehouse with obstacles. Choose control and planning techniques. Furthermore, in an RRT with step δ = 0.5 m, the nearest node is (2, 0) and the sample is (2, 4): which is q_new?",
+   "narracion_enunciado": "A manipulator robot picks up loads of unknown and changing mass, and its mobile base must reach a goal in a warehouse with obstacles. Choose control and planning techniques. Also, in a R R T with zero step point five meters, the nearest node is two, zero and the sample is two, four: what is q new?",
+   "solucion": [
+    "Unknown and variable mass → **adaptive control (MRAC)**",
+    "Alternative: **robust** if the mass varies in a limited range",
+    "Static warehouse and multiple deliveries → **PRM** (repeated queries)",
+    "Changing environment or single query → **RRT**",
+    "RRT: direction = (0, 4)/4 = (0, 1) → **q_new = (2, 0) + 0.5·(0, 1) = (2, 0.5)**"
+   ],
+   "narracion_solucion": [
+    "For unknown and variable mass, adaptive control is appropriate, an M R A C. If the mass varies in a limited range, the robust control is useful. For a static warehouse with several deliveries, a P R M, for repeated queries. If the environment changes or there is a single query, an R R T. In the R R T, the direction towards the sample is zero, one, so q new is two, zero plus zero point five times zero, one: two, zero point five."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Robust**: fixed controller for a range of uncertainty",
+    "**Adaptive**: adjust parameters online (**MRAC**)",
+    "**RRT**: tree, one query, high dimension",
+    "**PRM**: graph, learning + query",
+    "**global** planning + **local** control"
+   ],
+   "narracion": [
+    "To bring to the exam: robust control uses a fixed controller for a range of uncertainty, and adaptive adjusts parameters online, like the M R A C. The R R T grows a tree and is good for one query and high dimension. The P R M constructs a graph with a learning phase and a query phase. And global planning is combined with local control."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "MongoDB: CRUD, cursors, aggregations, indexes, atomicity and transactions",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 7",
+   "titulo": "==MongoDB==: CRUD, aggregations and transactions",
+   "subtitulo": "Documents, indexes and atomicity · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: Mongo D B. We will look at its structure, the crud operations, cursors, the aggregation pipeline, indexes, and atomicity and transactions. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "MongoDB structure",
+   "columnas": [
+    "mongo",
+    "Equivalent to",
+    "Details"
+   ],
+   "filas": [
+    [
+     "Database",
+     "Database",
+     "Group collections"
+    ],
+    [
+     "Collection",
+     "table",
+     "Its documents can have different fields"
+    ],
+    [
+     "Document",
+     "row",
+     "BSON, 16 MB maximum"
+    ],
+    [
+     "field",
+     "Column",
+     "BSON types: Date, ObjectId, NumberLong…"
+    ],
+    [
+     "_id",
+     "primary key",
+     "Mandatory, unique and immutable"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "If you don't provide `_id`, it generates a 12-byte **ObjectId**. It is the default index.",
+   "narracion": [
+    "Mongo is a document database oriented toward availability with replica sets, scalability with sharding, and structural flexibility. A database groups collections; a collection is like a table, but its documents can have different fields.",
+    "A document is like a row, in B S O N format, a binary J S O N with more types, and with a maximum of sixteen megabytes. The _id field is mandatory, unique and immutable; if you don't provide it, a twelve-byte ObjectId is generated, and it is the default index."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "CRUD: create and read",
+   "codigo": "db.inventory.insertOne({ item: \"paper\", qty: 25,\n  status: \"A\", size: { h: 8, uom: \"in\" },\n  tags: [\"red\", \"blank\"] })\n\ndb.inventory.find(\n  { status: \"A\", qty: { $lt: 30 } },\n  { item: 1, _id: 0 }\n)\n\ndb.inventory.find({ \"size.uom\": \"in\" })\ndb.inventory.find({ tags: \"red\" })",
+   "nota": "The second parameter of `find` = **projection**. Dot notation for subdocuments; a value on an array searches **inside** the array.",
+   "narracion": [
+    "To create, insert one or insert many. To read, find: the first parameter is the filter, and the second, the projection. Here, status A and quantity less than thirty, showing only item.",
+    "With dot notation you want inside subdocuments, like size dot uom. And if the field is an array, searching for a value checks inside the array."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "CRUD: update and delete",
+   "codigo": "db.inventory.updateOne(\n  { item: \"paper\" },\n  { $set: { \"size.uom\": \"cm\", status: \"P\" } }\n)\n\ndb.inventory.updateMany(\n  { qty: { $lt: 50 } }, { $inc: { qty: 10 } })\n\ndb.inventory.replaceOne(\n  { item: \"paper\" }, { item: \"paper\", qty: 5 })\n\ndb.inventory.deleteMany({ status: \"D\" })",
+   "nota": "**$set** modifies fields; **replaceOne** replaces the ENTIRE document (except `_id`): omitted fields disappear.",
+   "narracion": [
+    "To update, update one and update many, with operators like set and inc. Set modifies only the indicated fields. Replace one, on the other hand, replaces the complete document, except the _id, and the fields you don't include disappear.",
+    "To delete, delete one and delete many."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Main operators",
+   "columnas": [
+    "Type",
+    "Operators"
+   ],
+   "filas": [
+    [
+     "Comparison",
+     "$eq $ne $gt $gte $lt $lte $in $nin"
+    ],
+    [
+     "Logical",
+     "$and $or $not $nor"
+    ],
+    [
+     "Arrays",
+     "$all $elemMatch $size"
+    ],
+    [
+     "Update",
+     "$set $unset $inc $push $pull $addToSet"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "`find()` returns a **cursor**, not the documents: it is iterated with `forEach`, `hasNext`, `toArray`, and supports `sort`, `limit`, `skip`.",
+   "narracion": [
+    "The operators are grouped like this: comparison, such as gt, lt and in; logical, such as and and or; array, such as all, element match and size; and update, such as set, unset, inc, push and pull.",
+    "Important: find returns a cursor, not the documents. It is iterated with for each, or with to array, and supports sort, limit and skip. Results arrive in batches and the cursor expires from inactivity, about ten minutes."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Aggregation pipeline",
+   "codigo": "db.orders.aggregate([\n  { $match: { status: \"A\" } },\n  { $group: { _id: \"$cust_id\",\n              total: { $sum: \"$amount\" } } },\n  { $sort: { total: -1 } },\n  { $limit: 5 }\n])\n\ndb.col.createIndex({ name: 1 })\ndb.col.createIndex({ ts: 1 },\n  { expireAfterSeconds: 3600 })",
+   "nota": "$match ≈ WHERE · $group ≈ GROUP BY · $project ≈ SELECT · $lookup ≈ LEFT JOIN · $unwind unwinds arrays.",
+   "narracion": [
+    "The aggregation pipeline chains stages. Match is equivalent to where, group to group by with sum or avg, sort sorts, project is the select, and limit trims. Lookup is equivalent to a left join between collections, and unwind arrays. This example sums the amount per customer and shows the five largest.",
+    "Indexes are created with create index: one ascending, minus one descending. There are simple, compound, multikey on arrays, text, geospatial, hashed for sharding, and T T L, which expire documents."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Atomicity and transactions",
+   "a": {
+    "tag": "By default",
+    "titulo": "Atomic per document",
+    "items": [
+     "Includes subdocuments and arrays",
+     "That is why **embedding** what changes together is recommended",
+     "Fast, no coordination"
+    ]
+   },
+   "b": {
+    "tag": "Multi-document",
+    "color": "verde",
+    "titulo": "Transactions",
+    "items": [
+     "Since 4.0 (replica sets) and 4.2 (sharded)",
+     "startTransaction, commit, abort",
+     "They cost performance and coordination"
+    ]
+   },
+   "pie": "No complex joins: fast reads, but complex relationships are hard ($lookup limited, duplication).",
+   "narracion": [
+    "By default, Mongo is atomic at the level of a single document, including its subdocuments and arrays. That is why embedding what must change together is recommended.",
+    "Since version four point zero on replica sets, and four point two on sharded, there are multi-document transactions, with start transaction, commit and abort. They are not the default because of their performance and distributed coordination cost.",
+    "And as both an advantage and a disadvantage: there are no complex joins, so reads are fast, but complex relationships become difficult."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "replaceOne({item:\"paper\"}, {qty: 5}) is run on a document with item, qty, status and tags. What remains?",
+   "pregunta_voz": "Replace one is run on the document with item paper, replacing it with a document that only brings qty equal to five. The original had item, qty, status and tags. What remains?",
+   "opciones": [
+    "Only qty = 5 and the _id",
+    "item, status and tags intact and qty = 5",
+    "Error: the $set operator is missing",
+    "The document is deleted"
+   ],
+   "opciones_voz": "a: only qty equal to five and the _id. b: item, status and tags intact and qty equal to five. c: error, the set operator is missing. d: the document is deleted.",
+   "correcta": "a",
+   "explicacion": "replaceOne replaces the whole document (except _id); omitted fields disappear.",
+   "explicacion_voz": "Replace one replaces the whole document, except the _id. Omitted fields disappear."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You need total sales per customer only for active orders, from highest to lowest. Which pipeline do you use?",
+   "opciones": [
+    "$sort, $match, $group",
+    "$group, $limit, $unwind",
+    "$lookup, $project, $set",
+    "$match, $group, $sort"
+   ],
+   "opciones_voz": "a: sort, match, group. b: group, limit, unwind. c: lookup, project, set. d: match, group, sort.",
+   "correcta": "d",
+   "explicacion": "First filter ($match), then group with $sum ($group) and sort ($sort).",
+   "explicacion_voz": "First you filter with match, then you group with sum, and finally you sort with sort."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A transfer must subtract the balance from one account and add it to another, in different documents, all or nothing. What do you do?",
+   "opciones": [
+    "Two updateOne calls in a row, nothing more",
+    "A multi-document transaction with commit and abort",
+    "Create a TTL index",
+    "Use replaceOne on both accounts"
+   ],
+   "opciones_voz": "a: two update one calls in a row, nothing more. b: a multi-document transaction with commit and abort. c: create a T T L index. d: use replace one on both accounts.",
+   "correcta": "b",
+   "explicacion": "Two documents require a multi-document transaction (or redesigning to embed both).",
+   "explicacion_voz": "With two documents you must use a multi-document transaction, or redesign to embed both in one."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An order app in Mongo stores orders with their lines embedded. Management asks for **total sold per department (only delivered orders)**, the **top 5**, and that **user sessions expire after an hour**. ==How do you solve it?==",
+   "narracion_enunciado": "Applied case. An order application in Mongo stores orders with their lines embedded. Management asks for the total sold per department, only for delivered orders, the top five, and that user sessions expire after an hour. How do you solve it?",
+   "solucion": [
+    "`$match` with `status: \"delivered\"`",
+    "`$unwind` of the **lines** and `$group` by department with `$sum`",
+    "`$sort` descending and `$limit: 5`",
+    "**TTL** index with `expireAfterSeconds: 3600` on the sessions",
+    "Compound index on `status` and department to speed up the `$match`"
+   ],
+   "narracion_solucion": "Proposal. A pipeline: first match with the delivered status. Then unwind over the embedded lines and group by department, summing the amounts. Then sort descending and limit five. For the sessions, a T T L index with expire after seconds three thousand six hundred. And a compound index on status and department to speed up the match."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "DB → collection → document (**BSON**, 16 MB) → field; `_id` unique",
+    "**$set** modifies; **replaceOne** replaces the entire document",
+    "`find()` returns a **cursor**; the pipeline: match, group, sort, project, lookup",
+    "Indexes: simple, compound, multikey, text, geo, hashed, **TTL**",
+    "Atomic per **document**; multi-document transactions since 4.0"
+   ],
+   "narracion": [
+    "For the exam: database, collection, B S O N document of up to sixteen megabytes, and unique _id. Set modifies, replace one replaces everything. Find returns a cursor, and the pipeline chains match, group, sort, project and lookup. There are simple, compound, multikey, text, geo, hashed and T T L indexes. And atomicity is per document, with multi-document transactions since version four. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Financial management of IT services",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 5",
+   "titulo": "Financial management of IT services",
+   "subtitulo": "Costs, business case and financial activities",
+   "narracion": [
+    "In this video we see the financial management of IT services: its purpose, the cost model with its types, the tax shield, the cost-benefit analysis within the business case, and the financial activities."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Technology is not free",
+   "a": {
+    "tag": "What are you looking for?",
+    "color": "verde",
+    "items": [
+     "**Know where to invest** and how to do it",
+     "Make IT **an asset**, not just a cost",
+     "**Reduce** cost"
+    ]
+   },
+   "b": {
+    "tag": "Purpose of the process",
+    "color": "rojo",
+    "items": [
+     "Ensure **adequate level of funds**",
+     "To **design, develop and deliver** services",
+     "That they comply with the **strategy** of the organization"
+    ]
+   },
+   "narracion": [
+    "Everything that you have to do with technology is not cheap, much less free. The aim is to know where to invest and how to do it, to make IT an asset and not just at a cost, and to reduce the cost.",
+    "The purpose of financial management is to ensure the appropriate level of funds to design, develop and deliver services that meet the organization's strategy. First you have to know the cost."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Cost model: types",
+   "columnas": [
+    "guy",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Straight",
+     "Attributable to a specific product or service"
+    ],
+    [
+     "indirect",
+     "Shared by a group of people or items; it is not explicit"
+    ],
+    [
+     "Capital",
+     "Infrastructure and equipment: creates future profit and depreciates"
+    ],
+    [
+     "Operational",
+     "Monthly or annual maintenance; has no value in time"
+    ],
+    [
+     "For service",
+     "Costs to build and sustain each service, according to demand"
+    ]
+   ],
+   "nota": "A cost model allows you to determine the cost of services and assign them correctly",
+   "narracion": [
+    "A cost model allows the cost of providing services to be determined and allocated correctly. The types. Direct: attributable to a specific product or service. Indirect: shared by a group of people or elements, it is not explicit in the product. Capital: infrastructure and equipment that create future profit and depreciate. Operational: monthly or annual maintenance, without value over time, is an unrecoverable expense. And cost per service: what is necessary to build and sustain each service, and serves to increase or decrease capacities according to demand."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Depreciation and tax shield",
+   "formulas": [
+    {
+     "nombre": "Straight-line depreciation",
+     "expr": "(cost − salvage) / useful life",
+     "nota": "Capital assets lose value over time (tangible assets)"
+    },
+    {
+     "nombre": "tax shield",
+     "expr": "depreciation × tax rate",
+     "nota": "tax savings because depreciation reduces taxable income"
+    },
+    {
+     "nombre": "Example",
+     "expr": "(200,000 − 0)/5 = 40,000 · 40,000 × 25 % = 10,000",
+     "nota": "Q200,000 server, 5 years, 25% rate (assumed)"
+    }
+   ],
+   "narracion": [
+    "Capital assets depreciate. Linear depreciation is cost less salvage, over the useful life. The tax shield is depreciation times the tax rate: tax savings because depreciation reduces taxable income. For example, a server worth two hundred thousand quetzales over five years depreciates forty thousand a year, and with an assumed rate of twenty-five percent the tax shield is ten thousand."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Business case and cost-benefit analysis",
+   "pasos": [
+    {
+     "titulo": "Document with all the information on the service and investment",
+     "texto": ""
+    },
+    {
+     "titulo": "Cost-benefit: project costs vs expected benefits",
+     "texto": ""
+    },
+    {
+     "titulo": "Sections: introduction, methods, impact, risks, recommendations",
+     "texto": ""
+    },
+    {
+     "titulo": "The investment money is signed and assigned",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The business case is a document with all the information about the service and the investment.",
+    "It includes the cost-benefit analysis: the projection of the costs of the service compared to the expected benefits.",
+    "It has sections on introduction, methods and assumptions, impact, risks and recommendations.",
+    "And it is preparing to be signed and to allocate the investment money to the service."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "financial activities",
+   "columnas": [
+    "Activity",
+    "What is"
+   ],
+   "filas": [
+    [
+     "Budgeting",
+     "All income and expenses and where the money goes"
+    ],
+    [
+     "Accounting",
+     "Accounting books: day-to-day accounts"
+    ],
+    [
+     "Charging",
+     "Collections according to payment agreements with clients"
+    ]
+   ],
+   "nota": "The project charter continues the business case: it includes the project requirements",
+   "narracion": [
+    "There are three financial activities. Budgeting, the budget: all income and expenses, and where the money goes. Accounting, accounting: accounting books with day-to-day accounts. And charging: collections according to payment agreements with clients."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The cost that refers to monthly or annual maintenance and has no value in time is the cost:",
+   "opciones": [
+    "capital",
+    "Straight",
+    "indirect",
+    "Operational"
+   ],
+   "correcta": "d",
+   "explicacion": "The operational cost is a recurring expense and recoverable only through the service.",
+   "explicacion_voz": "The operational cost is a recurring expense and recoverable only through the service."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What financial activity does the accounting books keep on a day-to-day basis?",
+   "opciones": [
+    "Accounting",
+    "Budgeting",
+    "Charging",
+    "Remove"
+   ],
+   "correcta": "a",
+   "explicacion": "Accounting = contabilidad.",
+   "explicacion_voz": "Accounting = contabilidad."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A piece of equipment worth Q200,000, useful life of 5 years and without salvage, has linear annual depreciation of:",
+   "opciones": [
+    "Q20,000",
+    "Q50,000",
+    "Q40,000",
+    "Q200,000"
+   ],
+   "correcta": "c",
+   "explicacion": "200,000 / 5 = Q40,000.",
+   "explicacion_voz": "200,000 / 5 = Q40,000."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "One service uses Q200,000 servers (life 5 years, without rescue) and has operating costs of Q60,000 per year (support, licenses, energy). Generates benefits of Q130,000 per year. Tax rate: 25%. (a) Classify each cost. (b) Calculate the total annual cost and net benefit. (c) Calculate the benefit/cost ratio. (d) Calculate the tax shield.",
+   "narracion_enunciado": "One service uses servers worth two hundred thousand quetzales, with a life of five years and without rescue, and has operating costs of sixty thousand per year. It generates profits of one hundred and thirty thousand a year. The tax rate is twenty-five percent. Classify each cost. Calculate the total annual cost and net benefit. Calculate the benefit-cost ratio. And calculate the tax shield.",
+   "solucion": [
+    "Servers = **capital cost** · support, licenses and energy = **operational cost**",
+    "Depreciation = 200,000 / 5 = **Q40,000** · total annual cost = 40,000 + 60,000 = **Q100,000**",
+    "Net profit = 130,000 − 100,000 = **Q30,000** · B/C = 130,000 / 100,000 = **1.3**",
+    "Tax shield = 40,000 × 25% = **Q10,000** per year"
+   ],
+   "narracion_solucion": [
+    "Servers are capital cost, and support, licenses and power are operational cost. The depreciation is two hundred thousand divided by five: forty thousand. The total annual cost is forty thousand plus sixty thousand: one hundred thousand. The net profit is one hundred thirty thousand minus one hundred thousand: thirty thousand, and the benefit-cost ratio is one point three. The tax shield is forty thousand times twenty-five percent: ten thousand quetzales per year."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**IT is not free**: invest well and make it **an asset**",
+    "Costs: **direct, indirect, capital, operational**",
+    "**Depreciation** and **tax shield** (dep. × rate)",
+    "**Business case** + **cost-benefit analysis**",
+    "Activities: **budgeting, accounting, charging**"
+   ],
+   "narracion": [
+    "To take the exam: technology is not free, and we seek to invest well and make it an asset. The costs are direct, indirect, capital and operational. Depreciation generates the tax shield, which is depreciation per tax rate. The business case includes the cost-benefit analysis. And the financial activities are budgeting, accounting and collection."
+   ]
+  }
+ ]
+}

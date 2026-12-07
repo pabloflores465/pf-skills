@@ -1,0 +1,194 @@
+{
+ "curso": "Project Development 2",
+ "tema": "SDLC and when a predictive approach in IT is appropriate",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 4",
+   "titulo": "SDLC and when a predictive approach in IT is appropriate",
+   "subtitulo": "Phases of systems development and limits of agile",
+   "narracion": [
+    "In this video we see the software development life cycle, S D L C, its common phases, and why not all technology projects fit a purely agile approach."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Common SDLC Phases",
+   "nodos": [
+    {
+     "titulo": "Requirements",
+     "texto": "Analysis and planning"
+    },
+    {
+     "titulo": "Design",
+     "texto": "Solution and architecture"
+    },
+    {
+     "titulo": "Development",
+     "texto": "Construction"
+    },
+    {
+     "titulo": "Evidence",
+     "texto": "Integration"
+    },
+    {
+     "titulo": "Delivery",
+     "texto": "Maintenance"
+    }
+   ],
+   "pie": "SDLC = Software Development Life Cycle: typical phases and their progression when developing a system",
+   "narracion": [
+    "The S D L C describes the typical phases of system development and the progression between them. The common elements are: requirements, analysis and planning; design, solutions and architecture; development, construction and implementation; testing and integration; and delivery and maintenance."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Why not all IT is agile",
+   "a": {
+    "tag": "Limitations of agile",
+    "color": "rojo",
+    "items": [
+     "Not every organization can **adapt** to agile methods",
+     "Not every IT project has **unknown or ambiguous** requirements",
+     "Banking and health require **extensive documentation**"
+    ]
+   },
+   "b": {
+    "tag": "Create vs deploy",
+    "color": "verde",
+    "items": [
+     "**Create** an IT service (software, systems, platforms)",
+     "**Implement** an existing business IT service",
+     "Implement allows predictive **costing**"
+    ]
+   },
+   "narracion": [
+    "Not every organization can adapt to agile methods. Not all IT projects have unknown or ambiguous requirements. And industries like banking and healthcare require extensive documentation, which contradicts the principle of software running on extensive documentation.",
+    "There is also a difference between projects that create IT services, such as software, systems or platforms, and projects that implement existing commercial IT services. Implement allows you to estimate costs predictively."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Predictive cycle for an IT services project",
+   "nodos": [
+    {
+     "titulo": "Initiation",
+     "texto": "Minutes, interested parties"
+    },
+    {
+     "titulo": "Planning",
+     "texto": "Scope, schedule, cost"
+    },
+    {
+     "titulo": "execution",
+     "texto": "Monitoring and control"
+    },
+    {
+     "titulo": "Closing",
+     "texto": "Delivery and lessons"
+    }
+   ],
+   "pie": "If the installation cost must be known in advance, initial detailed planning is necessary",
+   "narracion": [
+    "An IT services project with a predictive cycle follows initiation, planning, execution with monitoring and control, and closure. If we were using a purely agile methodology, how would we determine the cost of setting up a business service? Initial detailed planning allows you to know in advance."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Predictive or agile in IT?",
+   "columnas": [
+    "Situation",
+    "approach"
+   ],
+   "filas": [
+    [
+     "Clear and stable requirements; approved fixed cost",
+     "**Predictivo**"
+    ],
+    [
+     "Implement an existing commercial product",
+     "**Predictivo**"
+    ],
+    [
+     "Regulated industry with extensive documentation",
+     "**Predictive** (or hybrid)"
+    ],
+    [
+     "New product with ambiguous and changing requirements",
+     "**Agile**"
+    ]
+   ],
+   "nota": "The criterion is the context of the project, not the fashion: a point on the continuum is chosen",
+   "narracion": [
+    "So: with clear and stable requirements and an approved fixed cost, predictive is convenient. When implementing an existing commercial product, too. In regulated industries with extensive documentation, predictive or hybrid. And for a new product with ambiguous and changing requirements, agile. The criterion is the context of the project."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The SDLC describes:",
+   "opciones": [
+    "Just software testing",
+    "A uniquely agile approach",
+    "Typical phases of system development",
+    "The IT budget"
+   ],
+   "correcta": "c",
+   "explicacion": "Requirements, design, development, testing and delivery/maintenance.",
+   "explicacion_voz": "Requirements, design, development, testing, and delivery and maintenance."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What industry requires extensive documentation, in tension with agile?",
+   "opciones": [
+    "Banking and health",
+    "video games",
+    "Startup prototypes",
+    "Hackathons"
+   ],
+   "correcta": "a",
+   "explicacion": "Banking and healthcare require extensive documentation and regulation.",
+   "explicacion_voz": "Banking and healthcare require extensive documentation and regulation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Implementing an existing commercial IT service lends itself to:",
+   "opciones": [
+    "Just pure agile",
+    "No cycle",
+    "Iterative only",
+    "A predictive approach with estimated cost"
+   ],
+   "correcta": "d",
+   "explicacion": "The range is known, so it can be paid for in advance.",
+   "explicacion_voz": "The range is known, so it can be paid for in advance."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank is going to implement a commercial payments platform with an approved budget, regulatory requirements and audits. A startup, on the other hand, creates a new app whose market it does not yet know. What approach suits each one and what factors justify it?",
+   "narracion_enunciado": "A bank is going to implement a commercial payments platform with an approved budget, regulatory requirements and audits. A startup, on the other hand, creates a new app whose market it does not yet know. What approach suits each one and what factors justify it.",
+   "solucion": [
+    "Bank: **predictive** (or hybrid) by commercial service **implemented**",
+    "Approved budget: must be **costed** in advance",
+    "Regulation and audits: **extensive documentation**",
+    "Startup: **agile** because it **creates** a service with ambiguous requirements",
+    "You need to learn from the market with small deliveries and feedback"
+   ],
+   "narracion_solucion": [
+    "The bank needs a predictive, or hybrid, approach: it implements a commercial service, has an approved budget that requires upfront costing, and regulation and audits demand extensive documentation. The startup needs agile: it creates a new service with ambiguous requirements, and it must learn from the market with small deliveries and feedback."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SDLC**: requirements → design → development → testing → delivery/maintenance",
+    "**Not all IT is agile**: organization, requirements, regulation",
+    "**Banking and health**: extensive documentation",
+    "**Create** an IT service vs **implement** a commercial one",
+    "Choose based on **context**, not fashion"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The S D L C goes from requirements to design, development, testing and delivery with maintenance. Not every IT project is agile: it depends on the organization, requirements and regulation. Banking and healthcare require extensive documentation. We must distinguish creating an IT service from implementing a commercial one. And it is chosen according to the context, not according to fashion."
+   ]
+  }
+ ]
+}

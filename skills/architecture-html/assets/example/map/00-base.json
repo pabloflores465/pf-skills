@@ -1,0 +1,1214 @@
+{
+ "_parte": "base",
+ "_seccion": {
+  "orden": 20,
+  "id": "arquitectura",
+  "nav": "Architecture",
+  "titulo": "Architecture"
+ },
+ "_bloques_despues": [],
+ "tipo": "mapa",
+ "id": "arq",
+ "titulo": "Architecture (phases 1 and 2)",
+ "columnas": 6,
+ "filas": 6.25,
+ "zonas": [
+  {
+   "titulo": "Users",
+   "col": [
+    0,
+    0
+   ],
+   "fila": [
+    0,
+    1
+   ],
+   "detalle": "Who enters the system.\n\n- **4 roles:** pricing analyst, commercial manager, architect and operations.\n- They come in from the browser through a single port: `9102`.\n- Each role sees and does only what belongs to it."
+  },
+  {
+   "titulo": "DMZ",
+   "sub": "172.28.10.0/28",
+   "col": [
+    1,
+    1
+   ],
+   "fila": [
+    0,
+    1
+   ],
+   "detalle": "The only entrance.\n\n- **Nginx** receives all outside traffic.\n- It serves the web application.\n- It forwards `/api/` to the API and `/sim/` to the simulator.\n- It adds the security headers: nothing behind it is exposed.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Application",
+   "sub": "app 172.28.10.16/28",
+   "col": [
+    2,
+    3
+   ],
+   "fila": [
+    0,
+    2
+   ],
+   "detalle": "Where each price is decided.\n\n- **API:** login, roles and business rules.\n- **Pricing service:** versioned lists; publishing one does not require deploying.\n- **Facade:** decides whether each price is computed by the current system or the new one.\n- **Gate:** advances the publication in stages or reverts it if anything gets worse.\n- **Analytics:** orders which module is intervened first.\n- **Event bus:** sends updates live to the screen.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "IoT · simulator",
+   "sub": "172.28.10.48/28 · internal · simulated",
+   "col": [
+    4,
+    5
+   ],
+   "fila": [
+    0,
+    1
+   ],
+   "detalle": "What in reality is outside the software.\n\n- **Dispatch docks:** show live whether the warehouse keeps dispatching.\n- **Order flow:** generates orders like those from salespeople and the web.\n- **Current system:** a mock that answers prices as the real one would.",
+   "simulado": true
+  },
+  {
+   "titulo": "Data",
+   "sub": "172.28.10.32/28 · internal",
+   "col": [
+    4,
+    5
+   ],
+   "fila": [
+    2,
+    2
+   ],
+   "detalle": "Where everything is stored.\n\n- **PostgreSQL:** price lists, rules, comparisons, publications, quotes, readings and incidents.\n- It is on an internal network: only the API reaches the database.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Development · GitHub",
+   "sub": "code and continuous integration",
+   "col": [
+    0,
+    2
+   ],
+   "fila": [
+    4.25,
+    5.25
+   ],
+   "detalle": "Where the code lives and how it reaches production.\n\n- **Private repository** on GitHub with the whole MVP.\n- **GitHub Actions** tests, builds and verifies every change.\n- The image registry and automatic deployment remain designed.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Extracted services",
+   "sub": "planned from F3",
+   "col": [
+    3,
+    5
+   ],
+   "fila": [
+    3,
+    3
+   ],
+   "detalle": "What leaves the current system after pricing.\n\n- **Billing** (phase 3), **collections** (phase 4) and **inventory** (phase 5).\n- Each one communicates through events, not by reading other modules' tables.\n- Move the phase line to see them appear.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Current system · today",
+   "sub": "legacy · a single application",
+   "col": [
+    1,
+    3
+   ],
+   "fila": [
+    0,
+    2
+   ],
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "How the distributor works today.\n\n- One application with orders, inventory, billing, collections and the price calculation.\n- One database that all modules read and write.\n- Every change is released with a window that **stops dispatch**."
+  },
+  {
+   "titulo": "External services",
+   "sub": "providers",
+   "col": [
+    3,
+    5
+   ],
+   "fila": [
+    4.25,
+    4.25
+   ],
+   "detalle": "Third parties the operation depends on.\n\n- **Internet:** the provider's link; the only entrance from outside.\n- **Off-site backup:** encrypted daily copy (designed).\n- **Reader provider:** replaces a damaged reader in ≤ 1 h."
+  }
+ ],
+ "nodos": [
+  {
+   "id": "usuarios",
+   "titulo": "Roles",
+   "sub": "analyst · manager · architect · ops",
+   "tipo": "cliente",
+   "col": 0,
+   "fila": 0,
+   "detalle": "Those who use the solution.\n\n- **Analyst:** creates price lists and compares them with the current system.\n- **Manager:** approves (never what he created himself) and launches the publication.\n- **Architect:** sees dependencies and the phase plan.\n- **Operations:** watches dispatch and handles incidents.",
+   "archivos": [
+    "backend/app/routers/auth.py"
+   ],
+   "curso": "Security · 03 - Access control",
+   "porque": "Separating roles prevents the same person from creating and approving a price, and each one sees only what is needed."
+  },
+  {
+   "id": "spa",
+   "titulo": "React SPA",
+   "sub": "Vite · SidebarShell",
+   "col": 0,
+   "fila": 1,
+   "detalle": "The web application that opens in the browser.\n\n- Transition dashboard, dependencies, price lists, live monitor and incidents.\n- It updates itself with live events.\n- Each screen has loading, empty and error states.",
+   "archivos": [
+    "frontend/src/pages/",
+    "frontend/src/App.tsx"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 09 - REST services, APIs and application types (hybrid, cross-platform, RIA, SPA)",
+   "porque": "A single web application for everyone: nothing has to be installed and the progress of the transition is seen live."
+  },
+  {
+   "id": "nginx",
+   "titulo": "Nginx",
+   "sub": ":9102 → :80 · 172.28.10.0/28",
+   "col": 1,
+   "fila": 0,
+   "detalle": "The entrance.\n\n- Only open port: `9102`.\n- It serves the web application and forwards `/api/` to the API and `/sim/` to the simulator.\n- It adds the security headers.",
+   "archivos": [
+    "infra/nginx/nginx.conf",
+    "docker-compose.yml"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 08 - Web architecture- components (DNS, balancer, cache, CDN) and scalability",
+   "porque": "With a single door everything else can be closed and security placed in one place."
+  },
+  {
+   "id": "analitica",
+   "titulo": "Phase analytics",
+   "sub": "score 0–100 · topological order",
+   "col": 2,
+   "fila": 0,
+   "detalle": "Decides which module is worth intervening first.\n\n- It gives each module a score from 0 to 100 based on how much it changes, how much it stops dispatch, whether it shares table writes and how critical it is.\n- It shows how much each factor contributes.\n- It respects dependencies: nobody leaves before what it depends on.",
+   "archivos": [
+    "analitica/puntaje.py",
+    "analitica/fases.py"
+   ],
+   "curso": "Intelligent Systems · 01 - Intelligent systems- classification and representation of knowledge",
+   "porque": "The order of intervention has to come from data (changes, stoppages, dependencies) and be explainable, not from opinions."
+  },
+  {
+   "id": "api",
+   "titulo": "FastAPI API",
+   "sub": "api:8000 · JWT · RBAC",
+   "col": 2,
+   "fila": 1,
+   "detalle": "The center of the application.\n\n- Login, roles and permissions.\n- It receives the commands to create, compare, approve, advance or revert a list.\n- It stores everything in the database and notifies the event bus.",
+   "archivos": [
+    "backend/app/main.py",
+    "backend/app/routers/",
+    "backend/app/repos/"
+   ],
+   "curso": "Systems Analysis, Design and Manufacturing · 10 - Architecture patterns - layers, pipes and filters, client-server and MVC",
+   "porque": "It concentrates the rules and permissions in a single place, separate from the screen and the database."
+  },
+  {
+   "id": "bus",
+   "titulo": "Event bus",
+   "sub": "pub-sub → SSE",
+   "tipo": "cola",
+   "col": 2,
+   "fila": 2,
+   "detalle": "The one that notifies live.\n\n- It receives every update: dock readings, incidents, publication progress.\n- It sends it instantly to the open screens.",
+   "archivos": [
+    "backend/app/eventos/bus.py"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 03 - Peer-to-peer, event (pub-sub), blackboard, and data-based patterns",
+   "porque": "Operations needs to find out instantly if dispatch stops or if a publication is reverted, without reloading the page."
+  },
+  {
+   "id": "precios",
+   "titulo": "Pricing service",
+   "sub": "versioned lists · interpreter",
+   "col": 3,
+   "fila": 0,
+   "detalle": "The new pricing service (the first phase).\n\n- It stores the price lists with a version.\n- The rules that were hidden in the code become data that can be read and changed.\n- Publishing a new list **requires no deployment** at all.",
+   "archivos": [
+    "backend/app/precios/reglas.py",
+    "backend/app/precios/service.py"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 05 - Microservices and Interpreter pattern",
+   "porque": "It is the module that changes the most and the one that today forces dispatch to stop: taking it out first gives the greatest benefit with the least risk."
+  },
+  {
+   "id": "fachada",
+   "titulo": "Quotation facade",
+   "sub": "Strangler Fig · hash % 100",
+   "col": 3,
+   "fila": 1,
+   "detalle": "Decides who computes each price.\n\n- It sends a share of the queries to the new service (10, 50 or 100 %) and the rest to the current system.\n- It always compares the new price in shadow with the current system's.",
+   "archivos": [
+    "backend/app/fachada/enrutador.py"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 04 - Service-oriented architecture (SOA)",
+   "porque": "It allows moving to the new system without shutting down the previous one: if anything fails, it is enough to send everything back to the current system."
+  },
+  {
+   "id": "compuerta",
+   "titulo": "Canary gate",
+   "sub": "every 10 s · 60 s window",
+   "col": 3,
+   "fila": 2,
+   "detalle": "It watches the publication in stages.\n\n- Every 10 seconds it checks errors, response time and price match.\n- If everything goes well, it advances to the next percentage.\n- If anything gets worse, **it rolls back by itself to the previous list** and opens an incident.",
+   "archivos": [
+    "backend/app/fachada/compuerta.py"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 11 - Continuous integration and delivery (CI-CD) and distributed applications",
+   "porque": "Nobody has to watch each publication by hand: if the numbers get worse, it reverts by itself in minutes."
+  },
+  {
+   "id": "flujo",
+   "titulo": "Order flow",
+   "sub": "2 · Poisson 20–60/min",
+   "tipo": "dispositivo",
+   "simulado": true,
+   "col": 4,
+   "fila": 0,
+   "detalle": "Simulated orders that keep coming in.\n\n- It imitates orders from salespeople and from the web.\n- Each order asks the facade for its price, as a real sale would.",
+   "archivos": [
+    "simulator/devices.json",
+    "simulator/simulator.py"
+   ],
+   "curso": "Systems Metrics, Modeling and Simulation · 05 - Queuing theory I- Poisson and exponential arrivals",
+   "porque": "Without orders coming in, it cannot be shown that sales continue during the change."
+  },
+  {
+   "id": "andenes",
+   "titulo": "Dispatch docks",
+   "sub": "3 · 3–9 dispatches/min",
+   "tipo": "dispositivo",
+   "simulado": true,
+   "col": 5,
+   "fila": 0,
+   "detalle": "The warehouse docks, simulated.\n\n- They report live how many dispatches leave per minute.\n- If a dock stops reporting, an incident is opened.\n- They serve to show that dispatch **does not stop** when a price changes.",
+   "archivos": [
+    "simulator/devices.json"
+   ],
+   "curso": "Robotics and Process Automation · 08 - Industrial automation- PLC, SCADA, IIoT and cobots",
+   "porque": "It is the proof of what the case asks: that dispatch does not stop while prices change."
+  },
+  {
+   "id": "monolito",
+   "titulo": "Legacy monolith",
+   "sub": "mock · version 7.4.2",
+   "tipo": "externo",
+   "simulado": true,
+   "col": 5,
+   "fila": 1,
+   "detalle": "The distributor's current system, as a mock.\n\n- It answers prices as the usual application would.\n- It delivers which module reads and writes each table, and its change history.\n- Failures (slowness or error) can be induced for the demo.",
+   "archivos": [
+    "backend/app/adaptadores/monolito.py",
+    "simulator/mocks/"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 12 - Data integration vs application integration- scenarios and challenges",
+   "porque": "The solution coexists with the current system; the mock allows comparing prices and inducing failures without touching the real system.",
+   "legacy": true,
+   "fases": {
+    "F1": "It is today's single application, now behind the facade: everything new asks it through an adapter and nobody reads its tables directly."
+   }
+  },
+  {
+   "id": "db",
+   "titulo": "PostgreSQL 16",
+   "sub": "relevo schema · 16 tables",
+   "tipo": "bd",
+   "col": 4,
+   "fila": 2,
+   "detalle": "The solution's database.\n\n- It stores lists, rules, comparisons, publications, quotes, readings and incidents.\n- Only the API can reach it.\n- By design it prevents two publications at once and someone approving what he created.",
+   "archivos": [
+    "db/migrations/001_init.sql"
+   ],
+   "curso": "Database Systems 1 · 08 - Views, sessions and transactions- ACID, COMMIT and ROLLBACK, deadlocks",
+   "porque": "Prices and their history are critical data: they need transactions, integrity rules and backup."
+  },
+  {
+   "id": "repo",
+   "titulo": "Repository",
+   "sub": "GitHub · private",
+   "tipo": "externo",
+   "col": 0,
+   "fila": 4.25,
+   "detalle": "The code of the whole MVP.\n\n- **Private** repository: [distribuidora-modernizacion-mvp](https://github.com/pabloflores465/distribuidora-modernizacion-mvp).\n- Every change arrives through a pull request to `main`.",
+   "porque": "A single source of truth for the code, with a history of who changed what.",
+   "archivos": [
+    "README.md",
+    ".github/workflows/ci.yml"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 11 - Continuous integration and delivery (CI-CD) and distributed applications",
+   "simulado": false
+  },
+  {
+   "id": "actions",
+   "titulo": "GitHub Actions",
+   "sub": "CI · .github/workflows/ci.yml",
+   "col": 1,
+   "fila": 4.25,
+   "detalle": "Continuous integration.\n\n- On every push or pull request it runs the tests, compiles the frontend and builds the images.\n- It brings up the whole system and runs the end-to-end smoke test.\n- If anything fails, **it cannot be merged**.",
+   "porque": "A price or code change should not reach the warehouse without having passed the same tests every time.",
+   "archivos": [
+    ".github/workflows/ci.yml",
+    "scripts/smoke.sh"
+   ],
+   "curso": "Systems Architecture- Behavior and Optimization · 11 - Continuous integration and delivery (CI-CD) and distributed applications"
+  },
+  {
+   "id": "registro",
+   "titulo": "Image registry",
+   "sub": "ghcr.io · per commit",
+   "col": 2,
+   "fila": 4.25,
+   "categoria": "Designed",
+   "detalle": "Where the built images are stored.\n\n- One image per service and per commit: `relevo-api:<sha>`, `relevo-nginx:<sha>`.\n- From here it is deployed to the server; reverting means going back to the previous image.\n- Deployment to the server (VLAN 40) remains **designed**: today the MVP runs with `./start.sh`.",
+   "porque": "Always deploy the same image that was tested, and be able to go back in minutes.",
+   "curso": "Systems Architecture- Behavior and Optimization · 01 - Foundations of systems architecture, the architect's role and Docker containers"
+  },
+  {
+   "id": "facturacion",
+   "titulo": "Billing service",
+   "sub": "from F3",
+   "col": 3,
+   "fila": 3,
+   "categoria": "Designed",
+   "detalle": "Issues invoices.\n\n- It listens to the `pedido_cerrado` event.\n- It takes the price from the pricing service, not from the current system's table.",
+   "porque": "It depends only on pricing, which already left in phase 2."
+  },
+  {
+   "id": "cobros",
+   "titulo": "Collections service",
+   "sub": "from F4",
+   "col": 4,
+   "fila": 3,
+   "categoria": "Designed",
+   "detalle": "Records payments.\n\n- It listens to the `factura_emitida` event.",
+   "porque": "It reads invoices: it has to leave after billing."
+  },
+  {
+   "id": "inventario",
+   "titulo": "Inventory service",
+   "sub": "from F5 · reservations API",
+   "col": 5,
+   "fila": 3,
+   "categoria": "Designed",
+   "detalle": "Single owner of stock.\n\n- Orders reserve stock through an API, it no longer writes the table.\n- It publishes `stock_reservado` with outbox.",
+   "porque": "It is the riskiest one (stock is written by two modules): it goes at the end, with what was learned."
+  },
+  {
+   "id": "legado-app",
+   "titulo": "Single application",
+   "sub": "5 modules together",
+   "col": 2,
+   "fila": 0,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Orders, inventory, billing, collections and pricing in a single deployment.",
+   "porque": "It is what will be taken apart phase by phase.",
+   "legacy": true
+  },
+  {
+   "id": "legado-deploy",
+   "titulo": "Manual deployment",
+   "sub": "stops dispatch",
+   "col": 1,
+   "fila": 1,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Any change, even a price, releases the whole application and stops dispatch.",
+   "porque": "It is the case's main pain.",
+   "legacy": true
+  },
+  {
+   "id": "legado-reglas",
+   "titulo": "Rules in the code",
+   "sub": "PrecioCalc.java",
+   "col": 3,
+   "fila": 1,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Discounts, cap and rounding exist only in the code.",
+   "porque": "They have to be discovered before taking pricing out.",
+   "legacy": true
+  },
+  {
+   "id": "legado-bd",
+   "titulo": "Shared DB",
+   "sub": "everyone reads and writes",
+   "tipo": "bd",
+   "col": 2,
+   "fila": 2,
+   "solo_etapas": [
+    0
+   ],
+   "detalle": "Prices, stock, orders, invoices and payments in the same tables; stock is written by two modules.",
+   "porque": "It sets the order in which each module can be taken out.",
+   "legacy": true
+  },
+  {
+   "id": "cmdb",
+   "titulo": "CMDB · change management",
+   "sub": "itsm schema · same instance",
+   "tipo": "bd",
+   "col": 5,
+   "fila": 2,
+   "detalle": "The ITIL record of changes and configuration items.\n\n- **Changes:** each price publication is a standard change with who requested it, who approved it and how it ended (successful or reverted).\n- **Configuration items:** services, containers and images (per commit) and how they depend on each other.\n- It lives in **PostgreSQL**, in a separate schema (`itsm`), not in another database.",
+   "porque": "Approving a list and recording its change must happen **in the same transaction**: if the change went to another database, a published list could be left without its record (or the other way around). A separate schema separates it from business data without losing that guarantee."
+  },
+  {
+   "id": "internet",
+   "titulo": "Internet",
+   "sub": "ISP · 200 Mb/s",
+   "tipo": "externo",
+   "col": 3,
+   "fila": 4.25,
+   "detalle": "The provider's link. It comes in only through the edge router and the firewall.",
+   "porque": "It is the only point through which anything from outside reaches the network.",
+   "simulado": false
+  },
+  {
+   "id": "respaldo-ext",
+   "titulo": "Off-site backup",
+   "sub": "IPsec · daily copy",
+   "tipo": "externo",
+   "col": 4,
+   "fila": 4.25,
+   "categoria": "Designed",
+   "detalle": "Encrypted daily copy of the database at another site.",
+   "porque": "If the whole server is lost, the information is still safe.",
+   "simulado": true
+  },
+  {
+   "id": "proveedor-lectores",
+   "titulo": "Reader provider",
+   "sub": "contract · replacement ≤ 1 h",
+   "tipo": "externo",
+   "col": 5,
+   "fila": 4.25,
+   "detalle": "Replaces the docks' handheld readers with on-site stock.",
+   "porque": "It backs the P1 incident SLA (2 h).",
+   "simulado": false
+  },
+  {
+   "id": "acuerdos",
+   "titulo": "Service agreements",
+   "sub": "ops/acuerdos.yml · 8 agreements",
+   "col": 0,
+   "fila": 5.25,
+   "detalle": "The SLAs, OLAs, the contract and the SLR, written in the repository.\n\n- Each agreement states its goal and which services it covers.\n- Continuous integration checks on every change that the metrics still comply.\n- When clicked, its lines are drawn toward the services it backs.",
+   "porque": "Versioned alongside the code, agreements change with review and it is always known which service must meet what.",
+   "archivos": [
+    "ops/acuerdos.yml",
+    "ops/sla.sh"
+   ]
+  }
+ ],
+ "enlaces": [
+  {
+   "de": "usuarios",
+   "a": "spa"
+  },
+  {
+   "de": "spa",
+   "a": "nginx",
+   "etiqueta": "HTTPS :9102",
+   "flujo": true
+  },
+  {
+   "de": "nginx",
+   "a": "api",
+   "etiqueta": "proxy /api → :8000",
+   "flujo": true
+  },
+  {
+   "de": "api",
+   "a": "analitica",
+   "etiqueta": "puntaje() · fases()"
+  },
+  {
+   "de": "api",
+   "a": "precios",
+   "etiqueta": "create · characterize"
+  },
+  {
+   "de": "precios",
+   "a": "monolito",
+   "etiqueta": "12 golden cases",
+   "estilo": "async"
+  },
+  {
+   "de": "flujo",
+   "a": "api",
+   "etiqueta": "orders/min",
+   "flujo": true,
+   "paquetes": 3
+  },
+  {
+   "de": "andenes",
+   "a": "api",
+   "etiqueta": "dispatches/min",
+   "flujo": true,
+   "paquetes": 2
+  },
+  {
+   "de": "api",
+   "a": "fachada",
+   "etiqueta": "quotes",
+   "flujo": true,
+   "paquetes": 2
+  },
+  {
+   "de": "fachada",
+   "a": "precios",
+   "etiqueta": "new route (%)",
+   "flujo": true
+  },
+  {
+   "de": "fachada",
+   "a": "monolito",
+   "etiqueta": "monolith + shadow",
+   "flujo": true,
+   "estilo": "async"
+  },
+  {
+   "de": "compuerta",
+   "a": "fachada",
+   "etiqueta": "sets % · reverts"
+  },
+  {
+   "de": "compuerta",
+   "a": "db",
+   "etiqueta": "60 s window"
+  },
+  {
+   "de": "api",
+   "a": "db",
+   "etiqueta": "parameterized SQL",
+   "flujo": true
+  },
+  {
+   "de": "api",
+   "a": "bus",
+   "etiqueta": "publishes"
+  },
+  {
+   "de": "bus",
+   "a": "spa",
+   "etiqueta": "SSE /api/stream",
+   "flujo": true,
+   "estilo": "async"
+  },
+  {
+   "de": "repo",
+   "a": "actions"
+  },
+  {
+   "de": "actions",
+   "a": "registro"
+  },
+  {
+   "de": "bus",
+   "a": "facturacion",
+   "estilo": "async"
+  },
+  {
+   "de": "facturacion",
+   "a": "cobros",
+   "estilo": "async"
+  },
+  {
+   "de": "inventario",
+   "a": "db",
+   "estilo": "async"
+  },
+  {
+   "de": "usuarios",
+   "a": "legado-app"
+  },
+  {
+   "de": "legado-deploy",
+   "a": "legado-app",
+   "estilo": "async"
+  },
+  {
+   "de": "legado-reglas",
+   "a": "legado-app",
+   "estilo": "async"
+  },
+  {
+   "de": "legado-app",
+   "a": "legado-bd"
+  },
+  {
+   "de": "flujo",
+   "a": "legado-app"
+  },
+  {
+   "de": "db",
+   "a": "cmdb"
+  },
+  {
+   "de": "repo",
+   "a": "acuerdos"
+  },
+  {
+   "de": "acuerdos",
+   "a": "actions",
+   "estilo": "async"
+  }
+ ],
+ "interaccion": "detalle",
+ "frontera": {
+  "titulo": "Solution boundary",
+  "zonas": [
+   "DMZ",
+   "Application",
+   "Data",
+   "Extracted services"
+  ],
+  "detalle": "What is inside the amber line is **the new solution**. Outside remain the **users**, the **warehouse devices**, the **current system** and **GitHub** (code and continuous integration).\n\n- Everything that crosses the boundary authenticates: people with JWT, devices with `SIM_TOKEN`.\n- People only enter through Nginx (9102); devices, through the `iot` network.\n- Everything runs with `docker compose`: 4 containers (nginx, api, db and simulator) and **only port 9102 is published**.",
+  "seguridad": [
+   {
+    "t": "Defense in depth",
+    "ref": "segmentación",
+    "d": "`datos` (172.28.10.32/28) and `iot` (172.28.10.48/28) networks are **internal**; only Nginx publishes a port."
+   },
+   {
+    "t": "Secrets out of the code",
+    "ref": "OWASP A02",
+    "d": "`JWT_SECRET` and `SIM_TOKEN` live in `.env`, outside the repository and never in the HTML."
+   },
+   {
+    "t": "Nothing enters without identifying itself",
+    "ref": "OWASP A01 · A07",
+    "d": "Every request that crosses carries a JWT or the service token; if not, 401."
+   }
+  ],
+  "notas": {
+   "DMZ": "Nginx · only port 9102",
+   "Application": "API · pricing · facade · gate",
+   "Data": "PostgreSQL · internal network, no port",
+   "Extracted services": "billing · collections · inventory (planned)"
+  },
+  "cruces": [
+   {
+    "desde": "Users",
+    "sub": "JWT · HTTPS :9102",
+    "hacia": "DMZ",
+    "lado": "izq"
+   },
+   {
+    "desde": "Warehouse devices",
+    "sub": "SIM_TOKEN · iot network",
+    "hacia": "Application",
+    "lado": "izq"
+   },
+   {
+    "desde": "Current system",
+    "sub": "Adapter · mock",
+    "hacia": "Application",
+    "lado": "der",
+    "sale": true
+   },
+   {
+    "desde": "GitHub Actions",
+    "sub": "deploys :sha images",
+    "hacia": "DMZ",
+    "lado": "der"
+   }
+  ],
+  "extras": [
+   "redes_docker"
+  ],
+  "desde_etapa": 1
+ },
+ "fronteras": [
+  {
+   "titulo": "Whole-system boundary",
+   "holgura": [
+    34,
+    14,
+    3,
+    14
+   ],
+   "zonas": [
+    "Users",
+    "DMZ",
+    "Application",
+    "IoT · simulator",
+    "Data",
+    "Extracted services"
+   ],
+   "detalle": "Everything that runs on the distributor's network: users, warehouse, the current system and the new solution. Outside remain only **Internet**, **GitHub** and the **off-site backup**.\n\n- The only entrance from the Internet is the edge router and the firewall.\n- Inside, the core switch separates everything into VLANs and applies the rules between zones.",
+   "notas": {
+    "Users": "VLAN 10 · 30 · offices",
+    "DMZ": "edge router · firewall",
+    "Application": "VLAN 40 · servers",
+    "IoT · simulator": "VLAN 20 · warehouse · current system",
+    "Data": "VLAN 40 · DB · NAS",
+    "Extracted services": "billing · collections · inventory (planned)"
+   },
+   "cadena": false
+  },
+  {
+   "titulo": "Backend",
+   "nodos": [
+    "api",
+    "precios",
+    "fachada",
+    "compuerta",
+    "analitica",
+    "bus"
+   ],
+   "pad": 12,
+   "etiqueta": "centro",
+   "detalle": "The layered API: each request enters through a router, the rule lives in a service and the SQL only in the repositories.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Frontend",
+   "nodos": [
+    "spa"
+   ],
+   "pad": 12,
+   "detalle": "The SPA in React: seven screens, it updates itself with live events and each screen has its 4 states. Below, each flow with its normal path, its alternatives and its errors.",
+   "desde_etapa": 1
+  },
+  {
+   "titulo": "Sources and external systems",
+   "zonas": [
+    "Development · GitHub",
+    "External services"
+   ],
+   "holgura": [
+    8,
+    14,
+    10,
+    14
+   ],
+   "etiqueta": "abajo",
+   "estilo": "ext",
+   "detalle": "Everything the system uses but does not control: the code, the service agreements and continuous integration on GitHub, Internet, the off-site backup and the reader provider.\n\n- Each one has an agreement that backs it (continuous integration OLA, backup OLA, provider contract).\n- None of this enters the network without passing through the whole-system boundary."
+  }
+ ],
+ "evolucion": {
+  "titulo": "Evolution by phases",
+  "inicial": 2,
+  "nota_kpis": "«Not yet applicable»: there is still nothing to measure in that phase. «Being measured»: the baseline is taken. «In effect»: it applies and is measured against its target.",
+  "etapas": [
+   {
+    "titulo": "Current situation: a single application",
+    "corto": "Start",
+    "nota": "A single application and a shared database: changing a price requires deploying everything and **stopping dispatch**. Hover over the ⚠ to see each problem.",
+    "ocultar": [
+     "actions",
+     "acuerdos",
+     "analitica",
+     "api",
+     "bus",
+     "cmdb",
+     "cobros",
+     "compuerta",
+     "db",
+     "fachada",
+     "facturacion",
+     "inventario",
+     "monolito",
+     "nginx",
+     "precios",
+     "registro",
+     "repo",
+     "respaldo-ext",
+     "spa"
+    ],
+    "sub": {
+     "monolito": "4 modules + pricing"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "legado-app",
+      "estado": "abierto",
+      "t": "Touching one module means releasing all five."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "abierto",
+      "t": "Every deployment stops dispatch."
+     },
+     {
+      "n": 3,
+      "nodo": "legado-bd",
+      "estado": "abierto",
+      "t": "Everyone reads and writes the same tables; stock has two owners."
+     },
+     {
+      "n": 4,
+      "nodo": "legado-reglas",
+      "estado": "abierto",
+      "t": "Discounts, cap and rounding live only in the code."
+     },
+     {
+      "n": 5,
+      "nodo": "legado-deploy",
+      "estado": "abierto",
+      "t": "The system cannot be shut down to rewrite it."
+     }
+    ],
+    "migra": []
+   },
+   {
+    "titulo": "Phase 1: prepare",
+    "corto": "F1",
+    "nota": "The **facade**, the **gate**, monitoring and **continuous integration** appear. All traffic still goes to the current system, now compared in shadow.",
+    "ocultar": [
+     "precios",
+     "registro",
+     "facturacion",
+     "cobros",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "4 modules + pricing"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "fachada",
+      "estado": "curso",
+      "t": "The facade is already in front; no module has left yet."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "abierto",
+      "t": "Prices are still published with the current system."
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "abierto",
+      "t": "The tables are still shared."
+     },
+     {
+      "n": 4,
+      "nodo": "fachada",
+      "estado": "curso",
+      "t": "The shadow comparison starts to discover the rules."
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": "The gate allows changing without shutting anything down."
+     }
+    ],
+    "migra": []
+   },
+   {
+    "titulo": "Phase 2: pricing (pilot, MVP scope)",
+    "corto": "F2",
+    "nota": "The **pricing service** is born: publishing a list is a data change and it is activated in stages. The current system loses the price calculation.",
+    "ocultar": [
+     "registro",
+     "facturacion",
+     "cobros",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "4 modules, no pricing"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "precios",
+      "estado": "curso",
+      "t": "The first module leaves: pricing."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": "Publishing a price no longer stops dispatch."
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "abierto",
+      "t": "Stock, orders and invoices are still shared."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": "The rules are data with their origin in the code."
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": "It advances in stages and reverts by itself."
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "precios",
+      "t": "migrates prices and rules"
+     }
+    ]
+   },
+   {
+    "titulo": "Phase 3: billing",
+    "corto": "F3",
+    "nota": "**Billing** leaves: it listens to `pedido_cerrado` and takes prices from the new service.",
+    "ocultar": [
+     "registro",
+     "cobros",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "orders · inventory · collections"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "facturacion",
+      "estado": "curso",
+      "t": "Billing leaves."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "curso",
+      "t": "Billing finds out through events, not by reading tables."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": ""
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "facturacion",
+      "t": "migrates invoices"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Extracted services": {
+       "sub": "billing · collections and inventory planned"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Phase 4: collections",
+    "corto": "F4",
+    "nota": "**Collections** leaves, listening to `factura_emitida`.",
+    "ocultar": [
+     "registro",
+     "inventario"
+    ],
+    "sub": {
+     "monolito": "orders · inventory"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "cobros",
+      "estado": "curso",
+      "t": "Collections leaves."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "monolito",
+      "estado": "curso",
+      "t": "Collections listens to factura_emitida."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": ""
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "cobros",
+      "t": "migrates payments"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Extracted services": {
+       "sub": "billing · collections · inventory planned"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Phase 5: inventory under construction",
+    "corto": "F5",
+    "nota": "Inventory's **reservations API** is built; orders start reserving stock through it.",
+    "ocultar": [
+     "registro"
+    ],
+    "sub": {
+     "monolito": "orders · inventory",
+     "inventario": "phase 5 · under construction"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "inventario",
+      "estado": "curso",
+      "t": "Inventory is being extracted."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "inventario",
+      "estado": "curso",
+      "t": "Stock starts having a single owner."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "curso",
+      "t": ""
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "inventario",
+      "t": "migrates stock"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Extracted services": {
+       "sub": "billing · collections · inventory under construction"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Final state",
+    "corto": "End",
+    "nota": "Inventory already owns stock; the current system remains as the **orders** core and each image is stored per commit.",
+    "ocultar": [],
+    "sub": {
+     "monolito": "orders core"
+    },
+    "problemas": [
+     {
+      "n": 1,
+      "nodo": "monolito",
+      "estado": "resuelto",
+      "t": "Pricing, billing, collections and inventory left; only orders remain."
+     },
+     {
+      "n": 2,
+      "nodo": "andenes",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 3,
+      "nodo": "inventario",
+      "estado": "resuelto",
+      "t": "Stock has a single owner (reservations API + outbox)."
+     },
+     {
+      "n": 4,
+      "nodo": "precios",
+      "estado": "resuelto",
+      "t": ""
+     },
+     {
+      "n": 5,
+      "nodo": "compuerta",
+      "estado": "resuelto",
+      "t": "The transition ended without stopping sales."
+     }
+    ],
+    "migra": [
+     {
+      "de": "monolito",
+      "a": "inventario",
+      "t": "stock with a single owner"
+     }
+    ],
+    "cambios": {
+     "zonas": {
+      "Extracted services": {
+       "sub": "billing · collections · inventory"
+      }
+     }
+    }
+   }
+  ],
+  "problemas_titulos": {
+   "1": "Everything is in a single application",
+   "2": "Changing a price for the warehouse",
+   "3": "The modules share tables",
+   "4": "Some rules exist only in the code",
+   "5": "Little time and no ability to stop"
+  }
+ },
+ "ancho_celda": 300,
+ "alto_celda": 150,
+ "ancho_nodo": 212,
+ "alto_nodo": 62
+}

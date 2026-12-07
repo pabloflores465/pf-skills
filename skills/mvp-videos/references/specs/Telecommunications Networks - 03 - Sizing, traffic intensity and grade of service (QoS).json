@@ -1,0 +1,236 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "Sizing, traffic intensity and grade of service (QoS)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 3",
+   "titulo": "Sizing, ==traffic== and QoS",
+   "subtitulo": "Traffic intensity · grade of service · RF design",
+   "narracion": [
+    "Review of telecommunications networks. Topic three: sizing, traffic intensity and grade of service, or Q or S. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Traffic intensity",
+   "items": [
+    "Measures the **amount of traffic** passing through the network at a given time",
+    "Units: **bps**, **Bps** (bytes per second) and **pps** (packets per second)",
+    "It is measured with **traffic analyzers**, **monitoring software** or **equipment statistics** (routers and switches)",
+    "Uses: **sizing**, **optimizing**, **billing for usage** and **congestion control**"
+   ],
+   "narracion": [
+    "Traffic intensity measures the amount of traffic passing through the network at any given time. It is expressed in bits per second, bytes per second or packets per second. It is measured with traffic analyzers, monitoring software or router and switch statistics. And it serves to size, optimize, bill per use and control congestion."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Traffic and capacity measurements",
+   "formulas": [
+    {
+     "nombre": "Added traffic",
+     "expr": "traffic = users × bandwidth per user",
+     "nota": "Basis for sizing links"
+    },
+    {
+     "nombre": "Useful conversion",
+     "expr": "1 Byte = 8 bits  →  100 Mbps = 12,5 MBps"
+    },
+    {
+     "nombre": "Telephone traffic (Erlang)",
+     "expr": "A = λ × h",
+     "nota": "λ = calls per hour · h = average duration (in hours)"
+    }
+   ],
+   "narracion": [
+    "Aggregate traffic is users per bandwidth per user; It is the basis for sizing links. Remember that one byte is eight bits, so one hundred megabits per second is twelve point five megabytes per second. And in telephony, traffic in erlangs is A equal to lambda per h: calls per hour times average duration in hours."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Sizing a network (class example)",
+   "pasos": [
+    {
+     "titulo": "1. Capacity requirements",
+     "texto": "100 PCs; minimum 100 Mbps per device"
+    },
+    {
+     "titulo": "2. Network type",
+     "texto": "LAN: few computers in one location"
+    },
+    {
+     "titulo": "3.Topology",
+     "texto": "Star with a central switch"
+    },
+    {
+     "titulo": "4. Equipment",
+     "texto": "1 Gbps layer 3 switch, router and firewall"
+    },
+    {
+     "titulo": "5. Addressing",
+     "texto": "One subnet per area starting at 168.90.5.0"
+    },
+    {
+     "titulo": "6. Test and monitor",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Class example: one hundred computers. First, requirements: at least one hundred megabits per computer. Second, it is an L A N. Third, star topology with a central switch. Fourth, a one gigabit layer three switch, a router and a firewall. Fifth, addressing: one subnet per area starting at one hundred sixty-eight point ninety point five point zero. And sixth, test and monitor."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Subnets by area",
+   "columnas": [
+    "Area",
+    "Teams",
+    "Subnet"
+   ],
+   "filas": [
+    [
+     "**Engineering**",
+     "30",
+     "168.90.5.0/24"
+    ],
+    [
+     "**Ventas**",
+     "40",
+     "168.90.6.0/24"
+    ],
+    [
+     "**Human resources**",
+     "30",
+     "168.90.7.0/24"
+    ]
+   ],
+   "nota": "Each /24 supports 254 hosts – plenty of room to grow",
+   "narracion": [
+    "One subnet per area. Engineering, thirty computers, subnet one hundred sixty-eight point ninety point five point zero slash twenty-four. Sales, forty teams, point six. And human resources, thirty teams, point seven. Each twenty-four bar supports two hundred and fifty-four teams, so there is plenty of room to grow."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Grade of Service (QoS)",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "**Quality of the service** that the user receives",
+     "How **bandwidth, response time, availability, reliability and security** are applied",
+     "**Prioritizes** voice and data in **real time**"
+    ]
+   },
+   "b": {
+    "tag": "Requirements for voice (VoIP)",
+    "items": [
+     "**Latencia baja**",
+     "**Poco jitter**",
+     "**Minimal packet loss**",
+     "**Sufficient bandwidth** and **congestion control**"
+    ]
+   },
+   "narracion": [
+    "The grade of service, Q or S, is the quality of the service that the user receives. Indicates how bandwidth, response time, availability, reliability and security are applied, and prioritizes voice and data in real time.",
+    "For voice over IP, low latency, little jitter, minimal packet loss, sufficient bandwidth and congestion control are required."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Radio Frequency (RF) Preliminary Design",
+   "pasos": [
+    {
+     "titulo": "1. Requirements: capacity, coverage and quality",
+     "texto": ""
+    },
+    {
+     "titulo": "2. Choose the RF system",
+     "texto": ""
+    },
+    {
+     "titulo": "3. Topology: base stations, repeaters and accesses",
+     "texto": ""
+    },
+    {
+     "titulo": "4.Analyze interference",
+     "texto": ""
+    },
+    {
+     "titulo": "5. Plan frequencies and select equipment",
+     "texto": ""
+    },
+    {
+     "titulo": "6. Simulate before implementing",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Preliminary radio frequency design. One: capacity, coverage and quality requirements. Two: choose the RF system. Three: defines the topology, with base stations, repeaters and access points. Four: analyze the interference. Five: plan frequencies and select equipment. And six: simulate before implementing."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "One use of traffic intensity measurement is:",
+   "opciones": [
+    "Encrypt messages",
+    "Bill for current network usage",
+    "Assign MAC addresses",
+    "Compile programs"
+   ],
+   "correcta": "b",
+   "explicacion": "It also serves to size, optimize and control congestion.",
+   "explicacion_voz": "It also serves to size, optimize and control congestion."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT a QoS requirement for voice over IP?",
+   "opciones": [
+    "Low latency",
+    "Low packet loss",
+    "little jitter",
+    "High latency to save bandwidth"
+   ],
+   "correcta": "d",
+   "explicacion": "Voice demands low latency; High latency degrades conversation.",
+   "explicacion_voz": "Voice demands low latency; High latency degrades conversation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In preliminary RF design, analyzing “other wireless networks or devices” corresponds to:",
+   "opciones": [
+    "Plan frequencies",
+    "Select teams",
+    "Interference analysis",
+    "Simulation"
+   ],
+   "correcta": "c",
+   "explicacion": "Its impact on the network is evaluated.",
+   "explicacion_voz": "Its impact on the network is evaluated."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An office has 100 PCs that need 100 Mbps each, divided into 30, 40 and 30 per area. (1) Maximum aggregate traffic if all transmit at the same time. (2) How many /24 subnets and what advantage does it give? (3) What QoS metrics to monitor for video calls? (4) How to measure traffic intensity? ==Solve.==",
+   "narracion_enunciado": "Applied case. An office has one hundred PCs that need one hundred megabits per second each, divided into thirty, forty and thirty per area. One: maximum traffic added if all transmit at the same time. Two: how many subnets twenty-four and what advantage it gives. Three: What Q or S metrics to monitor for video calls. Four: how to measure traffic intensity. Solve.",
+   "solucion": [
+    "(1) **100 × 100 Mbps = 10,000 Mbps = 10 Gbps** worst case",
+    "(2) **3 /24 subnets**: organizes the network and makes it easier to **identify devices by area**",
+    "(3) **Latency, jitter, packet loss and bandwidth**",
+    "(4) **Traffic analyzers**, **monitoring software** or **statistics** of routers and switches"
+   ],
+   "narracion_solucion": "Proposal. One: one hundred percent megabits are ten thousand megabits, that is, ten gigabits in the worst case. Two: three subnets twenty-four; They organize the network and make it easier to identify devices by area. Three: latency, jitter, packet loss and bandwidth. And four: with traffic analyzers, monitoring software or router and switch statistics."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Traffic intensity:** bps, Bps, pps; serves to size, optimize, bill and control",
+    "**Size:** requirements → network type → topology → equipment → test → monitor",
+    "**QoS:** bandwidth, latency, availability, reliability; voice priority",
+    "**RF design:** requirements, system, topology, interference, frequencies, simulation"
+   ],
+   "narracion": [
+    "To take the exam. Traffic intensity is measured in bits, bytes or packets per second, and is used for sizing, optimization, billing and control. Sizing is requirements, network type, topology, equipment, testing and monitoring. Q or S are bandwidth, latency, availability and reliability, with priority to voice. And R F design covers requirements, system, topology, interference, frequencies and simulation."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Service-oriented architecture (SOA)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 4",
+   "titulo": "Service-oriented ==architecture==",
+   "subtitulo": "SOA · concepts · roles · principles · advantages and disadvantages",
+   "narracion": [
+    "A review of systems architecture. Topic four: service-oriented architecture, or SOA. We will look at concepts, roles, principles, advantages, and disadvantages. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is SOA?",
+   "items": [
+    "Applications **use services available on the network**, called through communication over the Internet",
+    "It allows **combining existing services** to form applications",
+    "Design principles for integrating components into a **coherent and decentralized** system",
+    "**Aligns business processes with IT systems**"
+   ],
+   "narracion": [
+    "SOA is an approach in which applications make use of services available on the network, called through communication over the Internet. It allows combining existing services to form applications, integrates components into a coherent and decentralized system, and aligns business processes with IT systems."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Key concepts",
+   "columnas": [
+    "concept",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Service",
+     "Unit of logic that runs on a network; it handles a business process or technical task; **relatively independent**"
+    ],
+    [
+     "Orchestration",
+     "A service **aggregates data from others** or creates workflows to serve the consumer"
+    ],
+    [
+     "Choreography",
+     "Coordinated interaction of services **without a single point of control**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "A service is a unit of logic that runs on a network, handles a business process or a technical task, and is relatively independent of other software.",
+    "Orchestration occurs when a service aggregates data from others or creates workflows to serve the consumer. Choreography is the coordinated interaction of services without a single point of control."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Roles in SOA",
+   "nodos": [
+    {
+     "titulo": "Provider",
+     "texto": "publishes services and their contract in a registry"
+    },
+    {
+     "titulo": "Registry",
+     "texto": "metadata and contract: usage, requirements, fees"
+    },
+    {
+     "titulo": "consumer",
+     "texto": "locates the service and binds to and uses it"
+    }
+   ],
+   "narracion": [
+    "There are two roles. The service provider makes it available and can publish it in a registry, with a contract that specifies its nature, its usage, the requirements, and the fees. The consumer locates the metadata in the registry and develops the client to bind to and use the service."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SOA principles (1 of 2)",
+   "columnas": [
+    "principle",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Standardized contract",
+     "Described in service description documents"
+    ],
+    [
+     "loose coupling",
+     "Autonomous components with few dependencies"
+    ],
+    [
+     "abstraction",
+     "The service is defined by its contract; it **hides its logic**"
+    ],
+    [
+     "Reuse",
+     "Reusable components: less time and cost"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "There are seven principles. First, a standardized service contract. Second, loose coupling, with autonomous services and few dependencies. Third, abstraction: the service is defined by its contract and hides its logic. And fourth, reuse, which reduces development time and costs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SOA principles (2 of 2)",
+   "columnas": [
+    "principle",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Autonomy",
+     "Control over the logic it encapsulates"
+    ],
+    [
+     "Discoverability",
+     "Described with metadata so they can be found"
+    ],
+    [
+     "Composability",
+     "They are combined through orchestration and choreography"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Fifth, autonomy: the service controls the logic it encapsulates. Sixth, discoverability: they are described with metadata so they can be found. And seventh, composability: services are building blocks that are combined through orchestration and choreography."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and disadvantages of SOA",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "**Reuse** of services",
+     "**Easy maintenance**: independent services",
+     "**Platform-independent**",
+     "More **reliable**: small services are easy to debug",
+     "**Scalable**: services on different servers"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "**High overhead**: parameters are validated on every interaction",
+     "**High initial investment**",
+     "**Complex management**: millions of messages"
+    ]
+   },
+   "narracion": [
+    "The advantages are: reuse, easy maintenance, platform independence, greater reliability because small services are easy to debug, and scalability by running on different servers.",
+    "The disadvantages are: high overhead, because parameters are validated on every interaction, high initial investment, and the complex management of an enormous number of messages."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In SOA, what is the coordinated interaction of services without a single point of control called?",
+   "opciones": [
+    "Orchestration",
+    "Choreography",
+    "Discoverability",
+    "abstraction"
+   ],
+   "correcta": "b",
+   "explicacion": "Choreography: coordinated interaction without a single point of control. Orchestration does have a central control.",
+   "explicacion_voz": "Choreography is the coordinated interaction without a single point of control. Orchestration, by contrast, does have a central control."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which SOA principle indicates that the service hides its logic and is defined only by its contract?",
+   "opciones": [
+    "Reuse",
+    "Discoverability",
+    "loose coupling",
+    "abstraction"
+   ],
+   "correcta": "d",
+   "explicacion": "Abstraction: the service is defined by its contract and encapsulates its logic.",
+   "explicacion_voz": "Abstraction: the service is defined by its contract and encapsulates its logic."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a disadvantage of SOA?",
+   "opciones": [
+    "Platform dependency",
+    "High overhead from validating parameters on every interaction",
+    "Inability to reuse services",
+    "Low scalability"
+   ],
+   "correcta": "b",
+   "explicacion": "Constant parameter validation generates high overhead; it also requires a large investment.",
+   "explicacion_voz": "Constant parameter validation generates high overhead, and SOA also requires a large initial investment."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank wants to build its loan app from existing customer, scoring, and payment services, published in a registry. (1) Who are the provider and the consumer? (2) What document describes how to use each service? (3) Orchestration or choreography if one service coordinates the others? (4) One risk. ==Solve it.==",
+   "narracion_enunciado": "Applied case. A bank wants to build its loan application from existing customer, scoring, and payment services, published in a registry. One: who are the provider and the consumer. Two: what document describes how to use each service. Three: orchestration or choreography if one service coordinates the others. And four: one risk. Solve it.",
+   "solucion": [
+    "(1) **Providers**: the customer, scoring, and payment teams; **consumer**: the loan app",
+    "(2) The **service contract** published in the registry (usage, requirements, fees)",
+    "(3) **Orchestration**: one service coordinates the flow of the others",
+    "(4) Risk: **overhead** and management of many messages; it requires a large investment",
+    "Benefit: **reuse** and independent maintenance"
+   ],
+   "narracion_solucion": "Proposal. The providers are the customer, scoring, and payment teams, and the consumer is the loan application. The service contract, published in the registry, describes usage, requirements, and fees. If one service coordinates the flow of the others, it is orchestration. One risk is overhead and the management of many messages, in addition to the high investment. The benefit is reuse and independent maintenance."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SOA:** applications that consume services from the network",
+    "**Roles:** provider and consumer, with a **registry and contract**",
+    "**Orchestration** with control; **choreography** without a single point of control",
+    "**7 principles:** contract, loose coupling, abstraction, reuse, autonomy, discoverability, composability",
+    "**Against:** overhead, high investment, and complex management"
+   ],
+   "narracion": [
+    "To take the exam. SOA: applications that consume services from the network. Roles: provider and consumer, with a registry and contract. Orchestration has control; choreography has no single point of control. Seven principles: contract, loose coupling, abstraction, reuse, autonomy, discoverability, and composability. And its drawbacks: overhead, high investment, and complex management."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "curso": "Operating Systems",
+ "tema": "Introduction to operating systems: services, interface and system calls",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 1",
+   "titulo": "Introduction to operating systems",
+   "subtitulo": "Goals, services, user interface and system calls",
+   "narracion": [
+    "In this video we see what an operating system is, its goals, the services it offers, the user interface and system calls."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Abstraction and goals",
+   "a": {
+    "tag": "What is an OS",
+    "color": "verde",
+    "items": [
+     "**Intermediary** between the user and the hardware",
+     "**Abstracts** the hardware: offers files, processes and memory",
+     "Manages and **allocates resources**: CPU, memory, I/O",
+     "The **kernel** is the kernel that is always running"
+    ]
+   },
+   "b": {
+    "tag": "Goals",
+    "color": "rojo",
+    "items": [
+     "**Convenience**: facilitate the use of the computer",
+     "**Efficiency**: use hardware well",
+     "**Protection** and security between users and processes",
+     "Allow **developing** programs without knowing the hardware"
+    ]
+   },
+   "narracion": [
+    "An operating system is the intermediary between the user and the hardware. It abstracts the hardware, offering files, processes, and memory, and allocates resources such as CPU, memory, and I/O. The kernel is the core that is always running.",
+    "Its goals are comfort, which facilitates the use of the computer; efficiency, which makes good use of the hardware; protection and security between users and processes; and allow developing programs without knowing the hardware."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Services offered by an OS",
+   "columnas": [
+    "Service",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "**Program Execution**",
+     "Load and run programs"
+    ],
+    [
+     "**I/O operations**",
+     "Device access"
+    ],
+    [
+     "**File system**",
+     "Create, read and delete files"
+    ],
+    [
+     "**Communication**",
+     "Between processes, local or network"
+    ],
+    [
+     "**Error Detection**",
+     "CPU, memory or device failures"
+    ]
+   ],
+   "nota": "Additionally: resource allocation, accounting and protection",
+   "narracion": [
+    "The services it offers. Running programs: load and run. Input-output operations: access to devices. File system: create, read and delete files. Communication between processes, local or via network. And error detection in the CPU, memory or devices. There are also resource allocation, accounting and protection."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "User interface and system calls",
+   "a": {
+    "tag": "User interface",
+    "color": "verde",
+    "items": [
+     "**Command line** (shell)",
+     "**Graphics** (GUI): windows and icons",
+     "**Batch** (batch): command scripts",
+     "It is the way the user **interacts** with the OS"
+    ]
+   },
+   "b": {
+    "tag": "System calls",
+    "color": "rojo",
+    "items": [
+     "Interface between a **program** and the **kernel**",
+     "Change from **user mode** to **kernel mode**",
+     "Types: control of processes, files, devices, information and communication",
+     "They are used through an **API** (e.g.: `open`, `read`, `fork`)"
+    ]
+   },
+   "narracion": [
+    "The user interface can be command line, with a shell; graphic, with windows and icons; or batch, with command scripts.",
+    "System calls are the interface between a program and the kernel. They change from user mode to kernel mode. Its types are process control, files, devices, information and communication, and they are used through an API, such as open, read or fork."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The component that is always running and controls the hardware is:",
+   "opciones": [
+    "The shell",
+    "The kernel",
+    "The compiler",
+    "The editor"
+   ],
+   "correcta": "b",
+   "explicacion": "It is the core of the operating system.",
+   "explicacion_voz": "It is the core of the operating system."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A program asks the OS to open a file using:",
+   "opciones": [
+    "to viruses",
+    "To spreadsheet",
+    "to compiler",
+    "A system call"
+   ],
+   "correcta": "d",
+   "explicacion": "System calls are the gateway to the kernel.",
+   "explicacion_voz": "System calls are the gateway to the kernel."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The user interface with windows and icons is:",
+   "opciones": [
+    "Graphic (GUI)",
+    "batch",
+    "Command line",
+    "A network service"
+   ],
+   "correcta": "a",
+   "explicacion": "GUI = Graphical User Interface.",
+   "explicacion_voz": "GUI = Graphical User Interface."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A C program needs to create a child process, read a file, and display the result. (a) What OS services do you use? (b) What types of system calls appear? (c) What changes when you enter kernel mode? (d) What OS goal is met by preventing one process from reading the memory of another?",
+   "narracion_enunciado": "A C program needs to create a child process, read a file, and display the result. What operating system services it uses, what type of system calls appear, what changes when it enters kernel mode, and what goal is accomplished by preventing one process from reading another process's memory.",
+   "solucion": [
+    "Services: **program execution**, **file system** and **I/O operations**",
+    "Calls: **process control** (`fork`), **files** (`open`, `read`) and **writing** (`write`)",
+    "Kernel mode: code can access **privileged instructions** and hardware",
+    "When you return, you return to **user mode**",
+    "Goal achieved: **protection** between processes"
+   ],
+   "narracion_solucion": [
+    "It uses the services of program execution, file system and input output operations. The calls are for process control, such as fork, for files, such as open and read, and for writing. In kernel mode the code can access privileged instructions and hardware, and when finished it returns to user mode. And preventing one process from reading another's memory meets the protection goal."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "SO = **intermediary** that **abstracts** and allocates resources",
+    "Goals: **comfort, efficiency, protection**",
+    "Services: **execution, I/O, files, communication, errors**",
+    "Interface: **CLI, GUI, batch**",
+    "**System calls**: from user mode to **kernel mode**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The operating system is the middleman that abstracts the hardware and allocates resources. Its goals are comfort, efficiency and protection. It offers execution, input-output, file, communication and error detection services. The interface can be command line, graphical or batch. And system calls go from user mode to kernel mode."
+   ]
+  }
+ ]
+}

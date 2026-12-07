@@ -1,0 +1,198 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Free propagation and free space loss",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 7",
+   "titulo": "==free== propagation and loss in free space",
+   "subtitulo": "Power density Friis FSPL link budget",
+   "narracion": [
+    "Review of wireless systems. Topic seven: free propagation and loss in free space. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Propagation of waves in free space",
+   "items": [
+    "An **isotropic antenna** radiates **equally in all directions**: **spherical** wavefront",
+    "The power is distributed over a **sphere of area 4πd²**",
+    "**Power density: S = Pt·Gt / (4π d²)**",
+    "By **doubling the distance**, the density drops **4 times (−6 dB)**"
+   ],
+   "narracion": [
+    "An isotropic antenna radiates equally in all directions: the wave front is spherical. The power is distributed over a sphere of area four pi d square. The power density is S equals Pt times Gt over four pi d squared. And by doubling the distance, the density drops four times, that is, six decibels."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Friis equation",
+   "formulas": [
+    {
+     "nombre": "Received power",
+     "expr": "Pr = Pt · Gt · Gr · ( λ / 4πd )²",
+     "nota": "Pt = transmitted power · Gt, Gr = antenna gains (linear) · λ = c/f"
+    },
+    {
+     "nombre": "Loss in free space (linear)",
+     "expr": "Lfs = ( 4πd / λ )²",
+     "nota": "Pr = Pt·Gt·Gr / Lfs"
+    },
+    {
+     "nombre": "Dependence",
+     "expr": "Pr ∝ 1/d² y Pr ∝ 1/f²",
+     "nota": "The higher the frequency, the greater the loss (with the same antenna gain)"
+    }
+   ],
+   "narracion": [
+    "The Friis equation: Pr equals Pt times Gt times Gr times lambda over four pi d, squared. Pt is the transmitted power, Gt and Gr are the linear antenna gains, and lambda is c divided by f. The free space loss, linearly, is four pi d times lambda, squared, and Pr is Pt Gt Gr times that loss. Pr is proportional to one over d squared and one over f squared: the higher the frequency, the greater the loss."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "FSPL in decibels",
+   "formulas": [
+    {
+     "nombre": "practical formula",
+     "expr": "FSPL(dB) = 20·log10(d km) + 20·log10(f MHz) + 32,44",
+     "nota": "d to kilometers · f to megahertz"
+    },
+    {
+     "nombre": "6 dB rule",
+     "expr": "doubling d (or f) → +6 dB loss",
+     "nota": "Multiply by 10 → +20 dB"
+    },
+    {
+     "nombre": "Example",
+     "expr": "f = 2 400 MHz, d = 1 km → 0 + 67,6 + 32,44 ≈ 100 dB"
+    }
+   ],
+   "narracion": [
+    "The free space loss in decibels is twenty log ten of d in kilometers, plus twenty log ten of f in megahertz, plus thirty-two point forty-four. Six-decibel rule: Doubling the distance or frequency adds six decibels of loss; multiplying by ten equals twenty. Example: two thousand four hundred megahertz to one kilometer equals zero, plus sixty-seven point six, plus thirty-two point forty-four: about one hundred decibels."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: FSPL at 2.4 GHz based on distance",
+   "columnas": [
+    "Distance",
+    "20 log10(d km)",
+    "total FSPL"
+   ],
+   "filas": [
+    [
+     "**0,1 km**",
+     "−20 dB",
+     "**80 dB**"
+    ],
+    [
+     "**1 km**",
+     "0 dB",
+     "**100 dB**"
+    ],
+    [
+     "**2 km**",
+     "+6 dB",
+     "**106 dB**"
+    ],
+    [
+     "**10 km**",
+     "+20 dB",
+     "**120 dB**"
+    ]
+   ],
+   "nota": "Every time the distance is doubled, 6 dB is added",
+   "narracion": [
+    "Example at two point four gigahertz. At zero point one kilometer, the loss is eighty decibels. One kilometer away, one hundred. Two kilometers away, one hundred and six. And ten kilometers away, one hundred and twenty. Each time the distance is doubled, six decibels are added."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Link quote",
+   "formulas": [
+    {
+     "nombre": "Received power",
+     "expr": "Pr(dBm) = Pt + Gt + Gr − Lfs − other losses",
+     "nota": "Pt in dBm; dBi gains; losses in dB"
+    },
+    {
+     "nombre": "Link Margin",
+     "expr": "Margen = Pr − sensibilidad del receptor",
+     "nota": "It must be positive; margin for fades is added"
+    },
+    {
+     "nombre": "Conversion",
+     "expr": "P(dBm) = 10·log10( P en mW )",
+     "nota": "1 mW = 0 dBm · 100 mW = 20 dBm · 1 W = 30 dBm"
+    }
+   ],
+   "narracion": [
+    "The link budget: Pr in dBm is Pt, plus Gt, plus Gr, minus free space loss, minus other losses. The link margin is Pr minus the receiver sensitivity; must be positive, and margin for fading is added. And the conversion is P in dBm equals ten log ten of the power in milliwatts: one milliwatt is zero dBm, one hundred milliwatts is twenty, and one watt is thirty."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If the free space distance is doubled, the loss (FSPL):",
+   "opciones": [
+    "Increase 3 dB",
+    "Increase 6 dB",
+    "Increase 12 dB",
+    "Doesn't change"
+   ],
+   "correcta": "b",
+   "explicacion": "FSPL ∝ 20·log10(d): doubling d adds 6 dB.",
+   "explicacion_voz": "The loss is proportional to twenty log ten of d: doubling d adds six decibels."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The Friis equation relates Pr with:",
+   "opciones": [
+    "Just the distance",
+    "Pt, antenna gains, λ and d",
+    "Just the frequency",
+    "Modulation"
+   ],
+   "correcta": "b",
+   "explicacion": "Pr = Pt·Gt·Gr·(λ/4πd)².",
+   "explicacion_voz": "Pr is Pt times Gt times Gr times lambda times four pi d, squared."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A power of 1 W is equivalent to:",
+   "opciones": [
+    "0 dBm",
+    "10 dBm",
+    "20 dBm",
+    "30 dBm"
+   ],
+   "correcta": "d",
+   "explicacion": "1 W = 1,000 mW → 10 log10(1000) = 30 dBm.",
+   "explicacion_voz": "A watt is a thousand milliwatts: ten log ten of a thousand, thirty dBm."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A radio link at 900 MHz and 10 km uses Pt = 30 dBm, Gt = 12 dBi, Gr = 3 dBi and sensitivity of −90 dBm. (1) Calculate FSPL. (2) Pr. (3) Link margin. (4) How much does the FSPL change if the distance increases to 20 km? ==Solve.==",
+   "narracion_enunciado": "Applied case. A radio link at nine hundred megahertz and ten kilometers uses Pt of thirty dBm, Gt of twelve dBi, Gr of three dBi and sensitivity of minus ninety dBm. One: calculate the F S P L. Two: Pr. Three: link margin. Four: how much the F S P L changes if the distance increases to twenty kilometers. Solve.",
+   "solucion": [
+    "(1) **FSPL = 20 log10(10) + 20 log10(900) + 32.44 = 20 + 59.08 + 32.44 ≈ 111.5 dB**",
+    "(2) **Pr = 30 + 12 + 3 − 111,5 = −66,5 dBm**",
+    "(3) **Margin = −66.5 − (−90) = 23.5 dB** (positive: link closes)",
+    "(4) **+6 dB** → FSPL ≈ **117.5 dB** (headroom drops to 17.5 dB)"
+   ],
+   "narracion_solucion": "Proposal. One: twenty log ten of ten is twenty; twenty log ten of nine hundred is fifty-nine point zero eight; plus thirty-two point forty-four: about one hundred eleven point five decibels. Two: thirty plus twelve plus three, minus one hundred eleven point five: minus sixty-six point five dBm. Three: minus sixty-six point five minus minus ninety: twenty-three point five decibels, positive: the link closes. And four: add six decibels, about one hundred and seventeen point five, and the margin drops to seventeen point five."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Friis:** Pr = Pt·Gt·Gr·(λ/4πd)²",
+    "**FSPL(dB) = 20log10(d km) + 20log10(f MHz) + 32.44**",
+    "**Double d or f → +6 dB**; ×10 → +20 dB",
+    "**Pr(dBm) = Pt + Gt + Gr − losses**; margin = Pr − sensitivity"
+   ],
+   "narracion": [
+    "To take the exam. Friis: Pr is Pt Gt Gr times lambda over four pi d squared. The F S P L is twenty log ten of d in kilometers plus twenty log ten of f in megahertz plus thirty-two point forty-four. Doubling the distance or frequency adds six decibels. And in the link budget, Pr is Pt plus Gt plus Gr minus losses, with margin equal to Pr minus the sensitivity."
+   ]
+  }
+ ]
+}

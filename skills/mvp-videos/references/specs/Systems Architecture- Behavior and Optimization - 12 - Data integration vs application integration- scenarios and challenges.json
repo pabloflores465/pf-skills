@@ -1,0 +1,187 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Data integration vs application integration: scenarios and challenges",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 12",
+   "titulo": "Integration of ==data== versus applications",
+   "subtitulo": "ETL · real time · advantages · scenarios and challenges",
+   "narracion": [
+    "Systems architecture review. Topic twelve: data integration versus application integration, with its common scenarios and challenges. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Data integration and application integration",
+   "a": {
+    "tag": "data",
+    "color": "verde",
+    "items": [
+     "Gather data in a **standard and non-redundant** way, without sacrificing quality",
+     "Oriented to **batch** and **data at rest**",
+     "Uses: **ETL** and data cleaning",
+     "Quantity: from one record to **terabytes**"
+    ]
+   },
+   "b": {
+    "tag": "From applications",
+    "items": [
+     "Integrates **live operational data**, in **real time**",
+     "An **event** triggers a stream that updates other applications",
+     "**Reliable and timely** exchange of messages between applications",
+     "Little data per task, **thousands of tasks per hour**"
+    ]
+   },
+   "narracion": [
+    "Data integration brings data together in a standard, non-redundant way, without sacrificing its quality. It is oriented towards batches and data at rest, and its uses are E T L and data cleansing. You can move from one record to terabytes.",
+    "Application integration integrates live, real-time operational data. An event triggers a flow that updates other applications, with a reliable and timely exchange of messages. Each task moves little data, but there can be thousands per hour."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Comparison",
+   "columnas": [
+    "Aspect",
+    "Data integration",
+    "Application integration"
+   ],
+   "filas": [
+    [
+     "approach",
+     "Move and transform data; ignore business logic",
+     "Links systems at the **application logic** level; data is spectators"
+    ],
+    [
+     "mode",
+     "**Batches**, data at rest",
+     "**Real time**, messages"
+    ],
+    [
+     "Mechanism",
+     "Databases and their migration modules",
+     "**APIs**"
+    ],
+    [
+     "Frequency",
+     "Scheduled: weekly, daily, hourly",
+     "Many times per hour"
+    ],
+    [
+     "Availability",
+     "Requires that the DB not be in use",
+     "Data available at all times"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Let's compare. Data integration moves and transforms data and ignores business logic; Applications link systems at the application logic level.",
+    "The data works in batches, with data at rest, through the databases. The applications one works in real time, with messages and APIs. The data one requires that the database is not in use; In applications, data is available at all times."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Advantages of application integration",
+   "items": [
+    "**Instant data:** real-time integration to detect anomalies and decide with data",
+    "**Fragmented data** between applications (SaaS): consulted by **API**",
+    "**Agility:** respond quickly to new sources, logic changes and new applications",
+    "**Cloud and open source APIs:** reduce the complexity of integrating in real time"
+   ],
+   "narracion": [
+    "Its advantages: instant dataification, because by integrating in real time anomalies are detected and decisions are made with data. Fragmented data between applications, due to the use of SaaS, which is consulted by A P I. Agility, to respond quickly to new sources and changes. And cloud and open source APIs, which reduce complexity."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Common challenges and scenarios",
+   "a": {
+    "tag": "Data integration",
+    "color": "rojo",
+    "items": [
+     "**Lack of availability:** the database must not be in use",
+     "**Compatibility:** different data types between bases",
+     "**Difficulty:** duplicates, missing and **inconsistency** when joining sources"
+    ]
+   },
+   "b": {
+    "tag": "Application integration",
+    "color": "rojo",
+    "items": [
+     "**Poorly documented APIs:** delay integration",
+     "**Connection problems:** queued processes to be resolved",
+     "**Poorly developed APIs:** without standards or good practices"
+    ]
+   },
+   "narracion": [
+    "In data integration the challenges are: lack of availability, because the database must not be in use; compatibility, because each database handles data types differently; and the difficulty of matching sources, which causes duplicates, missing data, and inconsistency.",
+    "In application integration: poorly documented APIs, which delay integration; connection problems, which leave processes queued; and poorly developed APIs, without standards or good practices."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Every night millions of records are extracted, transformed and uploaded from various databases to a warehouse. What is it?",
+   "opciones": [
+    "Application integration",
+    "Data integration (ETL)",
+    "Event architecture",
+    "Load balancing"
+   ],
+   "correcta": "b",
+   "explicacion": "Batch processing with data at rest: data integration (ETL).",
+   "explicacion_voz": "A batch process with data at rest is data integration, E T L."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "When a sale is recorded, an event instantly updates inventory and billing in other applications. What is it?",
+   "opciones": [
+    "Application integration",
+    "Data Cleaning",
+    "Batch migration",
+    "Nighttime replication"
+   ],
+   "correcta": "a",
+   "explicacion": "An event triggers real-time flow between applications: application integration.",
+   "explicacion_voz": "An event that triggers a real-time flow between applications is application integration."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a typical data integration challenge?",
+   "opciones": [
+    "Poorly documented APIs",
+    "Processes queued due to connection failure",
+    "Duplicates and inconsistency when joining sources",
+    "APIs without standards"
+   ],
+   "correcta": "c",
+   "explicacion": "When joining sources, duplicates, missing parts, and inconsistencies may appear; the other options are application integration challenges.",
+   "explicacion_voz": "When merging sources, duplicates, missing data, and inconsistencies may appear. The other options are application integration challenges."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A chain of stores needs: (1) to consolidate the sales of 50 branches in a central warehouse every morning, (2) for the website to notify the order to the warehouse and billing instantly, (3) to integrate a payment API with poor documentation. ==Indicate the type of integration and a challenge for each point.==",
+   "narracion_enunciado": "Applied case. A chain of stores needs: one, to consolidate the sales of fifty branches in a central warehouse every morning. Two, the website notifies the order to the warehouse and billing instantly. Three, integrate a payment API with poor documentation. Indicates the type of integration and a challenge for each point.",
+   "solucion": [
+    "(1) **Data Integration** (Batch ETL); Challenge: **duplicates and inconsistencies**, database availability",
+    "(2) Real-time **Application Integration** (event + API); challenge: **connection problems**",
+    "(3) **Application Integration**; Challenge: **Poorly documented API** that delays integration",
+    "Mitigate: validate and clean data, retry queues, and document APIs"
+   ],
+   "narracion_solucion": "Proposal. One: data integration, a batch E T L; The challenge is duplicates and inconsistencies, as well as database availability. Two: real-time application integration, with events and A P I; The challenge is connection problems. Three: application integration; The challenge is poorly documented A P I, which delays integration. To mitigate: validate and clean data, use retry queues, and document A P Is."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Data:** batch, data at rest, ETL; ignore business logic",
+    "**Applications:** real time, messages and APIs; bind application logic",
+    "**Application advantages:** instant data, agility, APIs",
+    "**Data challenges:** availability, compatibility, duplicates",
+    "**Application challenges:** Poorly documented or developed APIs, connection"
+   ],
+   "narracion": [
+    "To take the exam. Data integration: batch, data at rest, E T L, and ignores business logic. Application integration: real time, messages and A P I s, linking application logic. Advantages of application: instant data, agility and A P I s. Data challenges: availability, compatibility and duplicates. Application challenges: Poorly documented or developed APIs, and connection problems."
+   ]
+  }
+ ]
+}

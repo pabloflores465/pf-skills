@@ -1,0 +1,242 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Scope: SOW, EDT/WBS and traceability",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 4",
+   "titulo": "Scope: SOW, EDT/WBS and traceability",
+   "subtitulo": "From requirement to deliverable",
+   "narracion": [
+    "In this video we look at the scope performance domain: the difference between product and project scope, the scope statement or S O W, the work breakdown structure, and the traceability matrix."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Scope Domain: Processes",
+   "nodos": [
+    {
+     "titulo": "Plan",
+     "texto": "Scope management"
+    },
+    {
+     "titulo": "Requirements",
+     "texto": "Obtain and analyze"
+    },
+    {
+     "titulo": "Define",
+     "texto": "Scope statement"
+    },
+    {
+     "titulo": "Structure",
+     "texto": "EDT/WBS"
+    },
+    {
+     "titulo": "Monitor",
+     "texto": "Control and validate"
+    }
+   ],
+   "pie": "Scope = sum of products, services and results to be provided as a project",
+   "narracion": [
+    "The scope domain has these processes. Scope management plan. Obtain and analyze requirements. Define the scope, with the statement. Develop the scope structure, the E D T. And monitor, control and validate the scope. The scope is the sum of products, services and results to be provided as a project."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Product Scope vs Project Scope",
+   "a": {
+    "tag": "Product Scope",
+    "color": "verde",
+    "items": [
+     "**What is** the product, service or result",
+     "Its **features and functions**",
+     "Measured against **requirements**"
+    ]
+   },
+   "b": {
+    "tag": "Project Scope",
+    "color": "rojo",
+    "items": [
+     "**The work** necessary to deliver it",
+     "Includes **deliverables and acceptance criteria**",
+     "Also defines **exclusions**"
+    ]
+   },
+   "narracion": [
+    "Product scope is what the product, service or result is, with its features and functions, and is measured against the requirements.",
+    "The scope of the project is the work necessary to deliver it. Includes deliverables and acceptance criteria, and also defines exclusions."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Scope statement (formerly: SOW)",
+   "columnas": [
+    "elements",
+    "What it contains"
+   ],
+   "filas": [
+    [
+     "Product Description",
+     "Product Scope"
+    ],
+    [
+     "Deliverables",
+     "Verifiable project results"
+    ],
+    [
+     "Acceptance criteria",
+     "Conditions to validate each deliverable"
+    ],
+    [
+     "Exclusions",
+     "What the project does NOT include"
+    ]
+   ],
+   "nota": "Documents the entire scope (project and product) originating from the contract, negotiation, requirements and business case",
+   "narracion": [
+    "The scope statement, formerly called S O W, documents the entire scope: of the project and of the product. It contains the product description, deliverables, acceptance criteria, and project exclusions. It originates in the negotiation, the contract or service agreement, the requirements and the business case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "EDT/WBS: project decomposition",
+   "columnas": [
+    "level",
+    "Content",
+    "note"
+   ],
+   "filas": [
+    [
+     "0",
+     "Project",
+     "Structure root"
+    ],
+    [
+     "1–2",
+     "Phases or work blocks",
+     "Control accounts"
+    ],
+    [
+     "3–4",
+     "Deliverables",
+     "Objects or results, tangible or intangible"
+    ],
+    [
+     "Tasks",
+     "Verbs, actions",
+     "Outside EDT/WBS"
+    ]
+   ],
+   "nota": "WBS = Work Breakdown Structure · subdivides deliverables and work into smaller, more manageable components",
+   "narracion": [
+    "The E D T, or W B S, subdivides project deliverables and work into smaller, more manageable components. Level zero is the project. Levels one and two are phases or blocks of work, which are control accounts. Levels three and four are the deliverables: objects or results, tangible or intangible. Deliverables are broken down into tasks, which are verbs and actions, and are not included in the E D T."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Traceability matrix (example)",
+   "columnas": [
+    "Interested",
+    "Requirement",
+    "EDT",
+    "Acceptance criteria"
+   ],
+   "filas": [
+    [
+     "A",
+     "Requirement 1",
+     "Deliverable 2.1",
+     "Defined by interested"
+    ],
+    [
+     "A",
+     "Requirement 2",
+     "Deliverable 3.1",
+     "Defined by interested"
+    ],
+    [
+     "B",
+     "Requirement 3",
+     "Deliverable 4.5",
+     "Defined by interested"
+    ],
+    [
+     "C",
+     "Requirement 2",
+     "Deliverable 3.1",
+     "Defined by interested"
+    ]
+   ],
+   "nota": "Map requirements against deliverables and vice versa: increase the probability of project success",
+   "narracion": [
+    "The traceability matrix maps stakeholders, requirements, E D T deliverables and acceptance criteria. For example, interested party A with requirement one and deliverable two point one; interested party C with requirement two and deliverable three point one. Map requirements against deliverables and vice versa, and increase the probability of project success."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The EDT/WBS is:",
+   "opciones": [
+    "A to-do list with dates",
+    "The process of subdividing deliverables and working into smaller, more manageable components",
+    "The project schedule",
+    "The detailed budget"
+   ],
+   "correcta": "b",
+   "explicacion": "The WBS/WBS subdivides the project deliverables and work.",
+   "explicacion_voz": "The WBS/WBS subdivides the project deliverables and work."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The traceability matrix relates:",
+   "opciones": [
+    "Requirements with deliverables (and with interested parties)",
+    "Costs with risks",
+    "Tasks with dates",
+    "Roles with salaries"
+   ],
+   "correcta": "a",
+   "explicacion": "Map requirements against deliverables and vice versa.",
+   "explicacion_voz": "Map requirements against deliverables and vice versa."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT included in the EDT/WBS?",
+   "opciones": [
+    "Phases",
+    "Work blocks or control accounts",
+    "Deliverables",
+    "The tasks"
+   ],
+   "correcta": "d",
+   "explicacion": "Deliverables are broken down into tasks, which are not included in the WBS.",
+   "explicacion_voz": "Deliverables are broken down into tasks, which are not included in the WBS."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Project: online store. (a) Write the scope statement (product, deliverables, an acceptance criterion, and an exclusion). (b) Propose a 3-level WBS. (c) Write a row of the traceability matrix.",
+   "narracion_enunciado": "Project: online store. Write the scope statement, with product, deliverables, an acceptance criterion and an exclusion. Propose a three-level E D T. And write a row of the traceability matrix.",
+   "solucion": [
+    "**Product**: site with catalog, cart and payment · **Criteria**: full payment in max. 3 steps · **Exclusion**: mobile app and logistics",
+    "**EDT**: 0 Online store → 1 Design (1.1 Approved prototype) · 2 Development (2.1 Catalog, 2.2 Cart and payment) · 3 Closing (3.1 User Manual)",
+    "The deliverables are **nouns** (results); **tasks** (verbs) are left out of the WBS",
+    "**Matrix**: Sales manager → requirement “pay by card” → deliverable **2.2** → criterion “payment in ≤ 3 steps”"
+   ],
+   "narracion_solucion": [
+    "The product is a site with a catalog, cart and payment. An acceptance criterion: full payment in a maximum of three steps. One exclusion: the mobile app and logistics. The E D T: level zero, online store; one, design, with approved prototype; two, development, with catalog and cart and payment; three, closure, with user manual. Deliverables are nouns, and tasks, which are verbs, are left out. And one row of the matrix: the sales manager, requirement to pay by card, deliverable two point two, payment criterion in a maximum of three steps."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Scope** = sum of products, services and results",
+    "**Statement of Scope (SOW)**: product, deliverables, acceptance, exclusions",
+    "**EDT/WBS**: phases, blocks, deliverables (without tasks)",
+    "**Traceability matrix**: requirements ↔ deliverables",
+    "Flow: **stakeholders → requirements → SOW → EDT → traceability**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Scope is the sum of products, services, and outcomes. The scope statement includes product, deliverables, acceptance, and exclusions. The E D T has phases, blocks and deliverables, without tasks. The traceability matrix relates requirements and deliverables. And the flow goes from stakeholders to requirements, scope statement, E D T and traceability."
+   ]
+  }
+ ]
+}

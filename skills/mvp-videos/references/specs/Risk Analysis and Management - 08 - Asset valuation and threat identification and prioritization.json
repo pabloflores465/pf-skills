@@ -1,0 +1,218 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Asset valuation and threat identification and prioritization",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 8",
+   "titulo": "Asset valuation and threat prioritization",
+   "subtitulo": "From identifying value to deciding what to protect first",
+   "narracion": [
+    "In this video we see how assets are valued, how threats are identified and how they are prioritized according to their severity, frequency and probability."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Basis of risk management",
+   "nodos": [
+    {
+     "titulo": "ID",
+     "texto": "Assets and risks"
+    },
+    {
+     "titulo": "Analysis",
+     "texto": "Value and threats"
+    },
+    {
+     "titulo": "Protection",
+     "texto": "Countermeasures"
+    }
+   ],
+   "pie": "Initial analysis identifies risks through asset evaluation",
+   "narracion": [
+    "Risk management is based on three elements. First the identification of assets and risks. Then the analysis, of value and threats. And based on the analysis, protection is provided. The initial analysis identifies risks through asset evaluation."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Asset Valuation",
+   "columnas": [
+    "Value type",
+    "What's included",
+    "Difficulty"
+   ],
+   "filas": [
+    [
+     "Initial",
+     "Purchase, licenses, development, maintenance, support",
+     "The most common"
+    ],
+    [
+     "Organizational",
+     "Cost of acquiring or recreating the information",
+     "Difficult; It is usually intangible"
+    ],
+    [
+     "Public external",
+     "Patents, proprietary code, reputation",
+     "Very difficult to measure"
+    ]
+   ],
+   "nota": "The owner must not be visible to the public",
+   "narracion": [
+    "The initial value includes purchase, licenses, development, maintenance and support, and is the most common valuation. Organizational value is the cost of acquiring or recreating information, and it is difficult because it is usually intangible. External or public value includes patents, proprietary code, and reputation, and is very difficult to measure. These things should not be in public view."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is the purpose of valuing?",
+   "items": [
+    "Identify which **risks are highest**",
+    "Allows for a **cost-benefit** analysis",
+    "Management decisions are based on this analysis",
+    "Impacts **acquisition of protections**",
+    "**quantitative** (software, probabilities) or **qualitative** (estimation by abstraction) approach"
+   ],
+   "narracion": [
+    "Valuing assets allows you to identify which risks are higher and perform a cost-benefit analysis. Management decisions are based on that analysis, and it affects the acquisition of protections. The approach can be quantitative, with software and probabilities, or qualitative, with estimates by abstraction."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Prioritize threats",
+   "pasos": [
+    {
+     "titulo": "Choose priority assets (top 3 or 5)",
+     "texto": ""
+    },
+    {
+     "titulo": "Define the threats of each one",
+     "texto": ""
+    },
+    {
+     "titulo": "Identify the consequences",
+     "texto": ""
+    },
+    {
+     "titulo": "Estimate frequency and probability",
+     "texto": ""
+    },
+    {
+     "titulo": "Address high priority ones first",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First, the priority assets are chosen, the top three or five depending on resources. Then its threats are defined and the consequences are identified. Then it is estimated how frequent and how likely each threat is. And the high priority ones are attended to first; When they run out, we move on to the downgrades. It focuses one by one."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Types of threats",
+   "a": {
+    "tag": "Natural",
+    "color": "verde",
+    "items": [
+     "**Terremotos**",
+     "**Huracanes**",
+     "**Tormentas**"
+    ]
+   },
+   "b": {
+    "tag": "human",
+    "color": "rojo",
+    "items": [
+     "**Unauthorized access**",
+     "**Errors** and data injection",
+     "**Strikes**, labor disputes, thefts",
+     "**Malicious code**"
+    ]
+   },
+   "narracion": [
+    "Natural hazards are earthquakes, hurricanes and storms.",
+    "Humans affect systems technology: unauthorized access, errors, data injection, strikes, labor disputes, theft and malicious code."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Severity, frequency and probability",
+   "items": [
+    "How **severe** will the impact be on the asset?",
+    "How **frequent** is the threat?",
+    "How **likely** is it to happen or not?",
+    "First **high priority**, from **medium up**",
+    "Unlikely and very expensive: it is **decided** whether to attend"
+   ],
+   "narracion": [
+    "The question is how severe the impact on the asset will be, how frequent the threat is and how likely it is to happen. Priority is given from medium to high. If a threat is unlikely but very costly, a decision must be made whether to address it or not."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the most common asset valuation?",
+   "opciones": [
+    "Public external",
+    "Organizational",
+    "Initial: purchase, licenses, development and support",
+    "None"
+   ],
+   "correcta": "c",
+   "explicacion": "The initial assessment includes purchase, licenses, development, maintenance and support.",
+   "explicacion_voz": "The initial assessment includes purchase, licenses, development, maintenance and support."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The value of patents, proprietary code and reputation corresponds to the valuation:",
+   "opciones": [
+    "Initial",
+    "Organizational",
+    "Quantitative",
+    "Public external"
+   ],
+   "correcta": "d",
+   "explicacion": "It is the external or public assessment, very difficult to measure.",
+   "explicacion_voz": "It is the external or public assessment, very difficult to measure."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A very frequent, very probable and high impact threat must:",
+   "opciones": [
+    "Take care first",
+    "ignore each other",
+    "Come to the end",
+    "Always transfer"
+   ],
+   "correcta": "a",
+   "explicacion": "It is a high priority and is attended to first.",
+   "explicacion_voz": "It is a high priority and is attended to first."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company has three threats: A) server failure, frequent, probable and high impact; B) earthquake, rare, unlikely, very high impact; C) capture error, frequent, probable, low impact. There is only budget to attend to one now. Which one do you prioritize and why?",
+   "narracion_enunciado": "A company has three threats. A: server failure, frequent, probable and high impact. B: earthquake, rare, unlikely, very high impact. C: capture error, frequent, probable, low impact. There is only budget to attend to one now. Which one do you prioritize and why?",
+   "solucion": [
+    "**A) Server failure**: high frequency, probability and impact",
+    "B) Earthquake: very high impact but **unlikely**; It is decided with cost-benefit",
+    "C) Capture error: frequent but **low impact**",
+    "A is served first; then B or C depending on the analysis",
+    "Focuses **one by one**"
+   ],
+   "narracion_solucion": [
+    "A, server failure, is prioritized because it combines high frequency, probability and impact. The earthquake has a very high impact but is unlikely, so it is decided with a cost-benefit analysis. The capture error is frequent but of low impact. A is attended to first and then B or C depending on the analysis, focusing one by one."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Identification → analysis → protection",
+    "Value **initial**, **organizational**, **external public**",
+    "**quantitative** vs **qualitative** analysis",
+    "Prioritize: top 3-5 assets, severity, frequency, probability",
+    "**natural** and **human** threats"
+   ],
+   "narracion": [
+    "Takeaway to the exam: risk management goes from identification to analysis to protection. The value of an asset can be initial, organizational or external. The analysis can be quantitative or qualitative. The main assets are prioritized according to severity, frequency and probability. And the threats are natural or human."
+   ]
+  }
+ ]
+}

@@ -1,140 +1,122 @@
-# Frontend del MVP: diseño de información para cualquier rubro
+# MVP frontend: information design for any industry
 
-Lee esto **junto con** `frontend-design/SKILL.md`, la skill oficial de Anthropic incluida
-aquí. Esa skill fija la identidad visual: paleta, tipografía, tono y el proceso de plan,
-revisión y crítica. Esta guía fija cómo se **entiende y se opera** una pantalla de MVP, sea
-de hospitales, supermercados, fábricas, bancos, transporte, agricultura, edificios o
-cualquier otro caso.
+Read this **together with** `frontend-design/SKILL.md`, the official Anthropic skill included
+here. That skill sets the visual identity: palette, typography, tone and the plan, review and
+critique process. This guide sets how an MVP screen is **understood and operated**, whether it
+is for hospitals, supermarkets, factories, banks, transport, agriculture, buildings or any
+other case.
 
-El kit `assets/frontend-kit/` ya resuelve la mayoría de las reglas: úsalo en vez de dibujar
-componentes desde cero.
+The `assets/frontend-kit/` kit already solves most of the rules: use it instead of drawing
+components from scratch.
 
-## 1. La prueba de los 5 segundos
+## 1. The 5-second test
 
-Cada pantalla responde, sin hacer clic ni leer código:
+Every screen answers, without clicking or reading code:
 
-1. **¿Qué necesita mi atención ahora?** Arriba van lo vencido, lo crítico y lo que crece.
-2. **¿Estamos bien o mal?** Cada número lleva una meta y un estado (bien, atención o
-   crítico) en palabras y en color.
-3. **¿Qué hago?** Las acciones van junto al dato (Reconocer, Asignar, Reponer, Ver detalle).
+1. **What needs my attention now?** At the top go the overdue, critical and growing items.
+2. **Are we doing well or badly?** Every number carries a target and a status (good, warning or
+   critical) in words and in color.
+3. **What do I do?** Actions go next to the data (Acknowledge, Assign, Restock, View detail).
 
-## 2. Reglas que no se negocian
+## 2. Non-negotiable rules
 
-| Problema típico | Regla | En el kit |
+| Typical problem | Rule | In the kit |
 |---|---|---|
-| Un número solo («1», «0.18») | Todo número lleva unidad, contexto en palabras, meta y estado. Nada de jerga sin traducir: «ρ 0.18» se escribe «Saturación 18 %: 2,9 llegadas/h para 4 médicos». | `Kpi` (`contexto`, `meta`, `tono`, `estadoTexto`) |
-| Porcentajes sin base («18 %») | Muestra el **absoluto** y el porcentaje: «4 de 22 camas · 18 %». | `Medidores` |
-| Gráficas sin ejes | Eje Y con título y unidad, eje X con unidad o horas reales, leyenda, línea «ahora», umbral o meta y tooltip. Real contra pronóstico, con banda de incertidumbre. | `GraficaSerie` |
-| Métricas técnicas crudas (MAPE, p95, F1) | Tradúcelas a una decisión: «error medio 36 %, úsalo como orientación». Los factores de un modelo explicable llevan nombre humano de un diccionario («apellidos parecidos», no `jw_apellidos`, «Jw apellidos» ni «intercepto»; nunca un `replace('_', ' ')`), su aporte en puntos porcentuales de probabilidad (no log-odds) y se ocultan los de aporte 0. | `Panel` `pie` + `Pill`, `Factores` (`etiquetas`) |
-| Contexto contradictorio («Madrid» arriba, «Todas» en el filtro) | Una sola fuente de verdad del contexto (sede, tienda, planta, cuenta), visible en el encabezado y en el título de la página. Una vista que no admite «todas» fija el selector con la sede efectiva. | `useContexto()`, `useContextoRequerido(defecto)` |
-| Pantalla vacía o a medio cargar | Los 4 estados siempre: esqueleto al cargar, vacío que invita a actuar, error que dice qué pasó y cómo seguir, y datos. | `useRecurso` + `ConEstados` |
-| Tiempo real invisible | Indicador de conexión («En vivo» o «Sin conexión, reintentando…»), «Actualizado hace X» y resaltado del evento nuevo. | `useSSE`, `EstadoConexion`, `Feed` |
-| Listas que no se pueden accionar | Tablas ordenadas por urgencia, con franja de estado por fila, fila clicable y SLA como cuenta regresiva. | `Tabla`, `VenceEn` |
-| Datos simulados que parecen reales | Aviso «Datos simulados» y etiqueta en cada componente simulado. | `Aviso tono="simulado"`, `Pill tono="simulado"` |
-| Espacio muerto o tarjetas desiguales | Rejilla de 12 columnas con anchos según la importancia (3/4/5/7/8); cada fila llena su ancho y las tarjetas de una fila tienen la misma altura. | `k-rejilla`, `k-c*` |
-| Fechas, monedas y números crudos | Formatos locales: «hace 3 min», «1 h 12 min», `Q 1 250`, `96,4 %`, cifras tabulares. Fechas sin hora (nacimiento, vencimiento) solo con `fechaDia()`: `new Date('AAAA-MM-DD')` muestra el día anterior al oeste de Greenwich. Un porcentaje sobre 0 casos dice «sin casos» (`pctDe`). Plurales con `plural()` o `unidad={['cama', 'camas']}`. | `formato.ts` |
+| A number on its own («1», «0.18») | Every number carries a unit, context in words, a target and a status. No untranslated jargon: «ρ 0.18» is written «Saturation 18%: 2,9 arrivals/h for 4 doctors». | `Kpi` (`context`, `goal`, `tone`, `statusText`) |
+| Percentages without a base («18%») | Show the **absolute** and the percentage: «4 of 22 beds · 18%». | `Meters` |
+| Charts without axes | Y axis with title and unit, X axis with unit or real hours, legend, "now" line, threshold or target and tooltip. Actual versus forecast, with an uncertainty band. | `SeriesChart` |
+| Raw technical metrics (MAPE, p95, F1) | Translate them into a decision: «average error 36%, use it as guidance». The factors of an explainable model carry a human name from a dictionary («similar surnames», not `jw_apellidos`, «Jw surnames» or «intercept»; never a `replace('_', ' ')`), their contribution in percentage points of probability (not log-odds), and contributions of 0 are hidden. | `Panel` `footer` + `Pill`, `Factors` (`labels`) |
+| Contradictory context («Madrid» at the top, «All» in the filter) | A single source of truth for context (site, store, plant, account), visible in the header and in the page title. A view that does not support «all» fixes the selector to the effective site. | `useAppContext()`, `useRequiredContext(fallback)` |
+| Empty or half-loaded screen | All 4 states, always: skeleton while loading, an empty state that invites action, an error that says what happened and how to continue, and data. | `useResource` + `WithStates` |
+| Invisible real time | Connection indicator («Live» or «Offline, retrying…»), «Updated X ago» and highlighting of the new event. | `useSSE`, `ConnectionStatus`, `Feed` |
+| Lists you cannot act on | Tables sorted by urgency, with a status stripe per row, a clickable row and the SLA as a countdown. | `Table`, `DueIn` |
+| Simulated data that looks real | A «Simulated data» notice and a label on every simulated component. | `Notice tone="simulated"`, `Pill tone="simulated"` |
+| Dead space or uneven cards | 12-column grid with widths by importance (3/4/5/7/8); every row fills its width and the cards in a row have the same height. | `k-grid`, `k-c*` |
+| Raw dates, currencies and numbers | Local formats: «3 min ago», «1 h 12 min», `Q 1 250`, `96,4 %`, tabular figures. Dates without a time (birth, expiry) only with `dateOnly()`: `new Date('AAAA-MM-DD')` shows the previous day west of Greenwich. A percentage over 0 cases says «no cases» (`pctOf`). Plurals with `plural()` or `unit={['bed', 'beds']}`. | `format.ts` |
 
-## 3. Estructura de la app (estilo por defecto)
+## 3. App structure (default style)
 
-Toda app usa **`ShellLateral`**:
-- **Barra lateral** oscura con el tinte del acento, con:
-  - la marca (nombre y un ícono propio del rubro);
-  - el menú en grupos (p. ej. «Operación» y «Control»), con un `Icono` por pantalla y contadores de pendientes;
-  - abajo, el enlace «Simulador (demo)».
-- **Barra superior** con:
-  - los selectores del contexto global (región, país, sede, tienda o planta), que filtran todas las pantallas;
-  - a la derecha, «En vivo», el idioma si aplica, el usuario con su rol y «Cerrar sesión».
-- **Login** con `LoginDemo`: la promesa del producto a la izquierda; a la derecha, el formulario y los usuarios de la demo a un clic (clave `123456`).
-- **Monitor en vivo**: `TarjetaLectura` agrupadas por sede o tienda, junto a «Alertas e incidentes» (`Feed`) y «Incidentes pendientes» (`ResumenPrioridad`).
-- **Colores de la barra lateral**: se cambian en `tokens.css` (`--k-lateral`, `--k-lateral-2`, `--k-lateral-texto`, `--k-lateral-activo`), según la identidad del caso.
+Every app uses **`SidebarShell`**:
+- **Sidebar**, dark with the accent tint, with:
+  - the brand (name and an icon specific to the industry);
+  - the menu in groups (e.g. «Operation» and «Control»), with an `Icon` per screen and counters of pending items;
+  - at the bottom, the «Simulator (demo)» link.
+- **Top bar** with:
+  - the global context selectors (region, country, site, store or plant), which filter every screen;
+  - on the right, «Live», the language if applicable, the user with their role and «Sign out».
+- **Login** with `DemoLogin`: the product promise on the left; on the right, the form and the demo users one click away (password `123456`).
+- **Live monitor**: `ReadingCard` grouped by site or store, next to «Alerts and incidents» (`Feed`) and «Pending incidents» (`PrioritySummary`).
+- **Sidebar colors**: changed in `tokens.css` (`--k-sidebar`, `--k-sidebar-2`, `--k-sidebar-text`, `--k-sidebar-active`), according to the identity of the case.
 
-`Shell` (barra superior) solo se usa en una app de 4 pantallas o menos.
+`Shell` (top bar) is only used in an app with 4 screens or fewer.
 
-## 4. Arquetipos de pantalla (sirven para cualquier rubro)
+## 4. Screen archetypes (they work for any industry)
 
-| Arquetipo | Para qué | Anatomía (de arriba hacia abajo) |
+| Archetype | Purpose | Anatomy (top to bottom) |
 |---|---|---|
-| **Panel operativo** | Estado general de la sede, tienda, planta o cuenta | Encabezado con contexto, conexión y «actualizado» → aviso si hay datos simulados → 4 `Kpi` con estado → capacidad (`Medidores`) junto a la tendencia (`GraficaSerie`) → `Feed` en vivo junto a la `Tabla` de pendientes |
-| **Monitor en vivo** | Ver eventos al instante y actuar | Conexión prominente → filtros (sede, severidad) → `Feed` grande con acciones → resumen lateral de conteos. Cada lectura dice qué mide, con unidad, umbral y estado. El panel del simulador (`/sim/`) se enlaza en otra pestaña, nunca en un iframe |
-| **Cola de trabajo** | Triaje, pedidos, tickets, solicitudes de crédito | `Tabla` ordenada por prioridad o vencimiento → panel de detalle con la explicación (por qué está arriba) y acciones. El filtro por defecto es **«Pendientes» = todo lo no resuelto** (abierto + en progreso): tomar un ticket nunca lo hace desaparecer de la vista inicial; el estado se ve en una columna y los contadores (nav, KPI) cuentan lo mismo |
-| **Detalle de entidad** | Paciente, producto, máquina, cliente, vehículo | Encabezado con identidad y estado → datos clave → historial (`GraficaSerie`) → eventos → acciones. Los paneles de largo variable van en una columna o en `k-rejilla k-arriba` (sin huecos) |
-| **Formulario o flujo** | Registrar, agendar, aprobar | Un solo objetivo por pantalla, campos agrupados, validación en línea, botón que dice exactamente qué hace y confirmación con el mismo verbo |
-| **Ejecutivo** | Dirección: comparar sedes o regiones | KPIs por región en `Tabla` con franjas de estado → tendencia comparada → los 3 peores casos con enlace |
+| **Operational dashboard** | Overall status of the site, store, plant or account | Header with context, connection and «updated» → notice if there is simulated data → 4 `Kpi` with status → capacity (`Meters`) next to the trend (`SeriesChart`) → live `Feed` next to the pending `Table` |
+| **Live monitor** | See events instantly and act | Prominent connection → filters (site, severity) → large `Feed` with actions → side summary of counts. Every reading says what it measures, with unit, threshold and status. The simulator panel (`/sim/`) is linked in another tab, never in an iframe |
+| **Work queue** | Triage, orders, tickets, credit requests | `Table` sorted by priority or due date → detail panel with the explanation (why it is at the top) and actions. The default filter is **«Pending» = everything unresolved** (open + in progress): taking a ticket never makes it disappear from the initial view; the status is shown in a column and the counters (nav, KPI) count the same |
+| **Entity detail** | Patient, product, machine, customer, vehicle | Header with identity and status → key data → history (`SeriesChart`) → events → actions. Variable-length panels go in a column or in `k-grid k-top` (no gaps) |
+| **Form or flow** | Register, schedule, approve | A single goal per screen, grouped fields, inline validation, a button that says exactly what it does and confirmation with the same verb |
+| **Executive** | Management: compare sites or regions | KPIs by region in a `Table` with status stripes → compared trend → the 3 worst cases with a link |
 
-## 5. Proceso del agente de frontend (dentro de los 30 min)
+## 5. Frontend agent process (within the 30 min)
 
-1. **Plan de diseño (2 min).** Escribe en `frontend/src/ui/tokens.css` el bloque «Identidad»
-   para este caso: fuentes, acento y tinte de neutros. Usa como punto de partida §6 y sigue
-   `frontend-design/SKILL.md`: algo específico del rubro, no el aspecto genérico. **Carga**
-   las fuentes (`<link>` de Google Fonts en `index.html` o `@fontsource`; `capturas.mjs`
-   avisa si caen a la del sistema) y agrega al menos un elemento visual propio del rubro
-   (iconografía, gráfico o motivo), no solo el acento.
-2. **Copia el kit:** `cp -R <SK>/assets/frontend-kit/ui frontend/src/ui` e importa
-   `tokens.css` y `kit.css` en `main.tsx`. Si el frontend no es React, usa solo
-   `tokens.css` y `kit.css` con las mismas clases.
-3. **Arma cada pantalla con la estructura de §3 y un arquetipo de §4.** Escribe los textos desde el usuario
-   («Reconocer alerta», no «PATCH incidente»). Mira el ejemplo completo en
-   `assets/frontend-kit/ejemplo/PanelOperativo.tsx`.
-4. **Conecta los datos reales:** `useRecurso(() => api.get(...))` para cada panel y
-   `useSSE('/api/stream', {...})` para el tiempo real.
-5. **Revisión visual (obligatoria, 2–3 min):** con la app corriendo, en reposo y otra vez
-   después de `make demo` (las pantallas del hilo conductor con datos),
+1. **Design plan (2 min).** Write in `frontend/src/ui/tokens.css` the «Identity» block for this case: fonts, accent and tint of the neutrals. Use §6 as a starting point and follow `frontend-design/SKILL.md`: something specific to the industry, not the generic look. **Load** the fonts (`<link>` to Google Fonts in `index.html` or `@fontsource`; `screenshots.mjs` warns if they fall back to the system font) and add at least one visual element of the industry (iconography, graphic or motif), not just the accent.
+2. **Copy the kit:** `cp -R <SK>/assets/frontend-kit/ui frontend/src/ui` and import `tokens.css` and `kit.css` in `main.tsx`. If the frontend is not React, use only `tokens.css` and `kit.css` with the same classes.
+3. **Build each screen with the structure from §3 and an archetype from §4.** Write the texts from the user's side («Acknowledge alert», not «PATCH incident»). Look at the full example in `assets/frontend-kit/example/OperationsPanel.tsx`.
+4. **Connect the real data:** `useResource(() => api.get(...))` for each panel and `useSSE('/api/stream', {...})` for real time.
+5. **Visual review (mandatory, 2–3 min):** with the app running, at rest and again after `make demo` (the screens of the main thread with data),
    ```bash
-   node <SK>/scripts/capturas.mjs http://localhost:PUERTO <OUT>/docs/capturas --rutas "/,/vivo,/incidentes"
+   node <SK>/scripts/screenshots.mjs http://localhost:PORT <OUT>/docs/screenshots --routes "/,/vivo,/incidentes"
    ```
-   Si la app tiene login, agrega `--storage '{"<clave del token>":"<token>"}'` (obtén el token
-   con `curl` al endpoint de login) para capturar las pantallas con sesión iniciada; nunca
-   agregues al código un atajo de sesión (p. ej. un token en la URL). Corrige todo lo que
-   marque: desborde, texto cortado, navegación recortada, valores crudos (`null`, `NaN`,
-   decimales largos, `snake_case`, `[2, 8]`), textos de gráfica encimados, fuente sin cargar,
-   iframes, panel sin gráfica y errores de consola. Luego **mira las capturas**, en escritorio
-   y celular y en tema claro y oscuro, contra la lista de §6. Lo que veas mal se corrige o se
-   reporta; no queda como «detalle menor».
+   If the app has a login, add `--storage '{"<token key>":"<token>"}'` (get the token by calling the login endpoint with `curl`) to capture the screens with a session started; never add a session shortcut to the code (e.g. a token in the URL). Fix everything it flags: overflow, cut-off text, clipped navigation, raw values (`null`, `NaN`, long decimals, `snake_case`, `[2, 8]`), overlapping chart texts, font not loaded, iframes, panel without a chart and console errors. Then **look at the screenshots**, on desktop and mobile and in light and dark theme, against the list in §6. Anything you see wrong is fixed or reported; it does not remain as a «minor detail».
 
-## 6. Puntos de partida por rubro (adáptalos; no son plantillas)
+## 6. Starting points by industry (adapt them; they are not templates)
 
-| Rubro | Tono | Acento sugerido | Tipografía | Detalle propio del rubro |
+| Industry | Tone | Suggested accent | Typography | Detail specific to the industry |
 |---|---|---|---|---|
-| Salud | sereno, clínico, alto contraste en alertas | azul petróleo `#1f6f8b` | IBM Plex Sans / Plex Mono | signos vitales con unidades clínicas (lpm, %, mmHg) |
-| Retail / supermercados | ágil, comercial | verde hoja `#2f7d3a` o naranja mercado `#c2561a` | Work Sans / DM Mono | SKU, unidades, quiebres de stock, moneda local |
-| Industria / manufactura | robusto, de planta | amarillo seguridad `#c99a06` sobre grafito | Barlow / JetBrains Mono | OEE, piezas/min, estados de máquina |
-| Banca / fintech | sobrio, confiable | azul tinta `#1d3f8f` | Source Sans 3 / IBM Plex Mono | montos con moneda, riesgo, antifraude |
-| Logística / transporte | operativo, de mapa | azul ruta `#1a5fb4` | Archivo / Roboto Mono | ETA, km, rutas y estados de vehículo |
-| Agro | natural, de campo | verde oliva `#5b7a1e` | Figtree / Space Mono | humedad del suelo, radiación, riego |
-| Edificios / energía | técnico, limpio | cian `#0e7c86` | Manrope / IBM Plex Mono | kW, °C por piso, accesos |
-| TI / nube / plataformas | preciso, de operación | índigo `#4338ca` sobre grafito | Inter / JetBrains Mono | estado de despliegues y migraciones, costo mensual, latencia p95, mapa de dependencias |
-| Educación / gobierno | accesible, claro | azul institucional `#2a4d9b` | Atkinson Hyperlegible | lenguaje llano y máxima legibilidad |
+| Health | calm, clinical, high contrast in alerts | petroleum blue `#1f6f8b` | IBM Plex Sans / Plex Mono | vital signs with clinical units (bpm, %, mmHg) |
+| Retail / supermarkets | agile, commercial | leaf green `#2f7d3a` or market orange `#c2561a` | Work Sans / DM Mono | SKU, units, stockouts, local currency |
+| Industry / manufacturing | robust, shop-floor | safety yellow `#c99a06` on graphite | Barlow / JetBrains Mono | OEE, parts/min, machine states |
+| Banking / fintech | sober, trustworthy | ink blue `#1d3f8f` | Source Sans 3 / IBM Plex Mono | amounts with currency, risk, anti-fraud |
+| Logistics / transport | operational, map-like | route blue `#1a5fb4` | Archivo / Roboto Mono | ETA, km, routes and vehicle states |
+| Agriculture | natural, field | olive green `#5b7a1e` | Figtree / Space Mono | soil moisture, radiation, irrigation |
+| Buildings / energy | technical, clean | cyan `#0e7c86` | Manrope / IBM Plex Mono | kW, °C per floor, access |
+| IT / cloud / platforms | precise, operations | indigo `#4338ca` on graphite | Inter / JetBrains Mono | state of deployments and migrations, monthly cost, p95 latency, dependency map |
+| Education / government | accessible, clear | institutional blue `#2a4d9b` | Atkinson Hyperlegible | plain language and maximum legibility |
 
-El color semántico (bien, atención, crítico, simulado) es **el mismo en todos los rubros**:
-no se usa como acento ni como decoración.
+Semantic color (good, warning, critical, simulated) is **the same in every industry**:
+it is not used as an accent or as decoration.
 
-## 7. Lista de revisión de las capturas
+## 7. Screenshot review checklist
 
-- [ ] A 5 segundos se ve qué requiere atención y qué hacer.
-- [ ] Ningún número va sin unidad, contexto y meta; ninguna sigla sin traducir. Las siglas
-      ambiguas en el dominio (VPN, TCO, RPO) se escriben completas («valor presente neto»).
-- [ ] Las barras muestran el absoluto («x de y»).
-- [ ] El panel operativo y el detalle de entidad tienen al menos una `GraficaSerie` con
-      datos reales; las gráficas tienen ejes con unidades, leyenda, «ahora» y umbral, y no
-      quedan ni vacías ni planas.
-- [ ] El contexto (sede, tienda o cuenta) es coherente en el encabezado, el título y los
-      filtros.
-- [ ] Los estados de carga, vacío y error están diseñados (provoca uno apagando la API).
-- [ ] El indicador «En vivo» funciona y el evento nuevo se resalta.
-- [ ] Con datos llegando en vivo, la página no «se va para arriba»: el scroll queda donde lo
-      dejó el usuario (`html { overflow-anchor: none }` del kit; nada de `scrollIntoView` o
-      `focus()` al actualizar). `capturas.mjs` baja al final y lo mide.
-- [ ] Lo simulado está marcado.
-- [ ] En celular (390 px) no hay desborde horizontal; la navegación es usable y las tablas
-      se desplazan dentro de su caja.
-- [ ] El tema claro y el oscuro se leen bien, y el foco del teclado es visible.
-- [ ] Las tarjetas de una misma fila tienen la misma altura y no hay huecos grandes ni
-      columnas vacías (paneles de largo variable: `k-arriba`).
-- [ ] La misma fecha se ve igual en la lista y en el detalle.
-- [ ] El texto usa verbos claros y los errores dicen qué pasó y cómo seguir.
-- [ ] Nunca se ve `null`, `undefined`, `NaN` ni `[object Object]` (usa `unir()` y `num()`;
-      `capturas.mjs` lo detecta).
-- [ ] Plurales correctos (`plural(n, …)`), decimales con coma y cifras redondeadas (`num`,
-      `pct`); nada de «8.0799 °C».
-- [ ] Los mensajes que vienen de sistemas o simuladores se muestran en lenguaje humano.
-- [ ] La demo no muestra datos de prueba (sedes, usuarios o registros creados por los tests).
+- [ ] At 5 seconds you can see what needs attention and what to do.
+- [ ] No number goes without a unit, context and target; no acronym without being spelled out. Acronyms
+      that are ambiguous in the domain (VPN, TCO, RPO) are written out in full («net present value»).
+- [ ] Bars show the absolute («x of y»).
+- [ ] The operational dashboard and the entity detail have at least one `SeriesChart` with
+      real data; the charts have axes with units, a legend, «now» and a threshold, and are
+      neither empty nor flat.
+- [ ] The context (site, store or account) is consistent in the header, the title and the
+      filters.
+- [ ] The loading, empty and error states are designed (trigger one by turning off the API).
+- [ ] The «Live» indicator works and the new event is highlighted.
+- [ ] With data arriving live, the page does not «jump up»: the scroll stays where the
+      user left it (`html { overflow-anchor: none }` from the kit; no `scrollIntoView` or
+      `focus()` on update). `screenshots.mjs` scrolls to the bottom and measures it.
+- [ ] What is simulated is marked.
+- [ ] On mobile (390 px) there is no horizontal overflow; navigation is usable and tables
+      scroll inside their box.
+- [ ] The light and dark themes read well, and keyboard focus is visible.
+- [ ] The cards in the same row have the same height and there are no large gaps or empty
+      columns (variable-length panels: `k-top`).
+- [ ] The same date looks the same in the list and in the detail.
+- [ ] The text uses clear verbs and errors say what happened and how to continue.
+- [ ] `null`, `undefined`, `NaN` or `[object Object]` are never shown (use `join()` and `num()`;
+      `screenshots.mjs` detects it).
+- [ ] Correct plurals (`plural(n, …)`), decimals with a comma and rounded figures (`num`,
+      `pct`); no «8.0799 °C».
+- [ ] Messages that come from systems or simulators are shown in human language.
+- [ ] The demo does not show test data (sites, users or records created by the tests).

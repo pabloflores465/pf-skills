@@ -1,0 +1,210 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Project: budget and viability of a business",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 12",
+   "titulo": "Project: budget and viability of a business",
+   "subtitulo": "From the business model to the decision with the course tools",
+   "narracion": [
+    "In this video we see how to structure the course project: the four sections, how to put together the cost budget and income estimate, and how to decide feasibility with economic engineering tools, using a virtual reality theme park as an example."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Project structure and evaluation",
+   "columnas": [
+    "Section/criterion",
+    "Content or points"
+   ],
+   "filas": [
+    [
+     "1. Business model",
+     "Value proposition, market, channels, relationships"
+    ],
+    [
+     "2. Cost estimation",
+     "Investment, variable and fixed expenses"
+    ],
+    [
+     "3. Demand and price",
+     "Predicted customers × rate"
+    ],
+    [
+     "4. Feasibility decision",
+     "VP, IRR, recovery with TMAR"
+    ],
+    [
+     "Evaluation (20 points)",
+     "Presentation 5 · Realism 5 · Excel 5 · Relationship with value proposition 5"
+    ]
+   ],
+   "nota": "Work in groups of 3 to 4 people · written (printed and digital) plus presentation",
+   "narracion": [
+    "The project has four sections: business model, with value proposition, market, channels and relationships; cost estimation, with investment, variable and fixed expenses; demand and price estimation, with customers forecast by rate; and viability decision, with present value, IRR and recovery against the MARR. It is evaluated on twenty points: presentation, realism in income and costs, order of the Excel sheet, and relationship with the value proposition, five points each. You work in groups of three to four people."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Budget: types of expenses",
+   "a": {
+    "tag": "Investment and fixed",
+    "color": "verde",
+    "items": [
+     "**Investment**: machines, installation, furniture (at the beginning)",
+     "**Fixed**: they do not change with demand (personnel, rent)",
+     "Indicate **frequency, amount and method** of payment"
+    ]
+   },
+   "b": {
+    "tag": "Variables",
+    "color": "rojo",
+    "items": [
+     "**Variables**: they change with the number of clients (energy, supplies)",
+     "Identify **what variable depends** each expense",
+     "A **sunk cost** does not enter into the decision"
+    ]
+   },
+   "narracion": [
+    "In the budget, the investment includes machines, installation and furniture, at the beginning. Fixed expenses do not change with demand, such as staff and rent. You must indicate frequency, amount and payment method.",
+    "Variable expenses change with the number of clients, such as energy and supplies. You must identify which variable each expense depends on, and a sunk cost does not enter into the decision."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: virtual reality theme park",
+   "columnas": [
+    "concept",
+    "Amount (Q)"
+   ],
+   "filas": [
+    [
+     "investment",
+     "760,040.00"
+    ],
+    [
+     "Variable expenses",
+     "65,000.00"
+    ],
+    [
+     "Fixed expenses",
+     "241,390.26"
+    ],
+    [
+     "Cost Summary Total",
+     "1,066,430.26"
+    ],
+    [
+     "Rates: adult/child",
+     "170 / 140"
+    ]
+   ],
+   "nota": "Income: 25 adults and 75 children per day → Q4,250 + Q10,500 = Q14,750 per day = Q442,500 per month",
+   "narracion": [
+    "Project example: a virtual reality theme park. The investment is seven hundred sixty thousand forty quetzales, the variable expenses sixty-five thousand, and the fixed expenses two hundred forty-one thousand three hundred ninety and twenty-six, for a total of one million sixty-six thousand four hundred thirty and twenty-six. Rates are one hundred and seventy per adult and one hundred and forty per child. With twenty-five adults and seventy-five children per day, the income is four thousand two hundred fifty plus ten thousand five hundred: fourteen thousand seven hundred fifty per day, or four hundred forty-two thousand five hundred per month."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Feasibility decision (illustrative assumptions)",
+   "columnas": [
+    "indicator",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Monthly operating profit",
+     "442,500 − 65,000 − 241,390.26",
+     "Q136,109.74"
+    ],
+    [
+     "Recovery period",
+     "760,040 / 136,109.74",
+     "5.6 months"
+    ],
+    [
+     "PV at 36 months (i = 1%)",
+     "−760,040 + 136,109.74 × 30.1075",
+     "Q3,337,885"
+    ],
+    [
+     "balance point",
+     "241,390.26 / (147.50 − 21.67)",
+     "≈ 1,918 customers/month"
+    ]
+   ],
+   "nota": "Assumption: monthly variable and fixed expenses · PV > 0 → the business is viable with these assumptions",
+   "narracion": [
+    "To decide the feasibility, with the assumption that the variable and fixed expenses are monthly. The monthly operating profit is four hundred forty-two thousand five hundred, minus sixty-five thousand, minus two hundred forty-one thousand three hundred ninety: one hundred thirty-six thousand one hundred nine and seventy-four. The recovery period is five point six months. The present value at thirty-six months with one percent per month is three million three hundred thirty-seven thousand eight hundred eighty-five. And the break-even point is about nineteen hundred and eighteen clients per month. With present value greater than zero, the business is viable with these assumptions."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which is NOT one of the four sections of the project?",
+   "opciones": [
+    "business model",
+    "Cost estimate",
+    "logo design",
+    "Feasibility decision"
+   ],
+   "correcta": "c",
+   "explicacion": "The sections are business model, costs, demand and price, and feasibility decision.",
+   "explicacion_voz": "The sections are business model, costs, demand and price, and feasibility decision."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "25 adults at Q170 and 75 children at Q140 per day generate:",
+   "opciones": [
+    "Q10,500",
+    "Q4,250",
+    "Q12,000",
+    "Q14,750"
+   ],
+   "correcta": "d",
+   "explicacion": "4,250 + 10,500 = Q14,750 per day.",
+   "explicacion_voz": "4,250 + 10,500 = Q14,750 per day."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An expense whose amount depends on the number of clients is:",
+   "opciones": [
+    "Fixed",
+    "Variable",
+    "investment",
+    "sunken"
+   ],
+   "correcta": "b",
+   "explicacion": "Variable expenses change with the volume of clients.",
+   "explicacion_voz": "Variable expenses change with the volume of clients."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A studio cafeteria requires an investment of Q120,000. Expect 30 clients per day with average consumption of Q35, 30 days a month. Variable expenses: 40% of sales. Fixed expenses: Q9,000 per month. MARR: 1% monthly, 24-month horizon. (a) Calculate the monthly operating profit. (b) Calculate the payback period. (c) Calculate the PV and decide.",
+   "narracion_enunciado": "A studio cafeteria requires an investment of one hundred and twenty thousand quetzales. Expect thirty customers per day with average consumption of thirty-five, thirty days a month. Variable expenses: forty percent of sales. Fixed expenses: nine thousand a month. The MARR is one percent monthly, with a horizon of twenty-four months. Calculate the monthly operating profit, payback period, and present value, and decide.",
+   "solucion": [
+    "Income = 30 × 35 × 30 = **Q31,500/month** · variables = 40% = **Q12,600**",
+    "Operating profit = 31,500 − 12,600 − 9,000 = **Q9,900/month**",
+    "Payback = 120,000 / 9,900 = **12.1 months**",
+    "PV = −120,000 + 9,900 × (P/A, 1%, 24) = −120,000 + 9,900 × 21.2434 = **Q90,310 > 0 → viable**"
+   ],
+   "narracion_solucion": [
+    "The income is thirty times thirty-five times thirty: thirty-one thousand five hundred per month, and the variables are forty percent: twelve thousand six hundred. The operating profit is thirty-one thousand five hundred, minus twelve thousand six hundred, minus nine thousand: nine thousand nine hundred per month. The recovery is one hundred and twenty thousand among nine thousand nine hundred: twelve point one months. The present value is minus one hundred and twenty thousand, plus nine thousand nine hundred times twenty-one point two four three four: ninety thousand three hundred ten, greater than zero. The project is viable."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 sections**: model, costs, demand and price, feasibility",
+    "Expenses: **investment, fixed, variable** (with their dependence)",
+    "Revenue = **customers × rate**",
+    "Viability: **PV ≥ 0**, IRR ≥ MARR; payback only as a guide",
+    "Show **assumptions** and sort the Excel"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The project has four sections: business model, costs, demand and price, and feasibility. Expenses are investment, fixed and variable, indicating what they depend on. Revenue is fee customers. Viability is decided with a present value greater than or equal to zero, or IRR greater than or equal to the MARR, and the payback period only as a guide. And you have to show the assumptions and organize the Excel sheet."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Inverse kinematics, Jacobian and mobile robots",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 2",
+   "titulo": "Inverse kinematics, Jacobian and mobile robots",
+   "subtitulo": "From the desired position to the angles, and from the angles to the velocities",
+   "narracion": [
+    "In this video we see the inverse kinematics of an arm, the Jacobian matrix that relates joint speeds to effector speeds, and the kinematics of mobile robots."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Direct and inverse",
+   "a": {
+    "tag": "direct kinematics",
+    "color": "verde",
+    "items": [
+     "**Input**: joint angles",
+     "**Output**: position and orientation of the effector",
+     "**unique** solution",
+     "It is solved by multiplying matrices"
+    ]
+   },
+   "b": {
+    "tag": "Inverse kinematics",
+    "color": "rojo",
+    "items": [
+     "**Input**: desired pose of the effector",
+     "**Output**: joint angles",
+     "There may be **several solutions or none**",
+     "**analytical** and **numerical** methods"
+    ]
+   },
+   "narracion": [
+    "Direct kinematics starts from the joint angles and gives the pose of the effector, with a unique solution.",
+    "Inverse kinematics starts from the desired pose and looks for the angles. It can have several solutions or none, and is solved with analytical or numerical methods."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "2R flat arm inverse kinematics",
+   "formulas": [
+    {
+     "nombre": "Second joint",
+     "expr": "cosθ₂ = (x² + y² − l₁² − l₂²) / (2·l₁·l₂)",
+     "nota": "Achievable only if −1 ≤ cosθ₂ ≤ 1 · θ₂ = ± arccos(·)"
+    },
+    {
+     "nombre": "First joint",
+     "expr": "θ₁ = atan2(y, x) − atan2(l₂·sinθ₂, l₁ + l₂·cosθ₂)",
+     "nota": "Two solutions: down elbow (θ₂ > 0) and up elbow (θ₂ < 0)"
+    },
+    {
+     "nombre": "Workspace",
+     "expr": "|l₁ − l₂| ≤ √(x² + y²) ≤ l₁ + l₂",
+     "nota": "Outside this ring there is no solution"
+    }
+   ],
+   "narracion": [
+    "For the two-jointed flat arm, the cosine of theta two is x squared plus y squared minus l one squared minus l two squared, over two l one l two. It is only achievable if it is between minus one and one. Theta one is the arctangent of y between x, minus the arctangent of l two sine theta two between l one plus l two cosine theta two. There are two solutions, elbow down and elbow up. And the workspace is a ring between the difference and the sum of the links."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Jacobian",
+   "formulas": [
+    {
+     "nombre": "speed ratio",
+     "expr": "v = J(q) · q̇",
+     "nota": "v: effector velocity · q̇: joint velocities"
+    },
+    {
+     "nombre": "Arm Jacobian 2R",
+     "expr": "J = [[−l₁s₁ − l₂s₁₂, −l₂s₁₂], [l₁c₁ + l₂c₁₂, l₂c₁₂]]",
+     "nota": "s₁₂ = sin(θ₁ + θ₂) · c₁₂ = cos(θ₁ + θ₂)"
+    },
+    {
+     "nombre": "Singularities",
+     "expr": "det J = l₁·l₂·sinθ₂ = 0  →  θ₂ = 0 or π",
+     "nota": "Extended or folded arm: one degree of freedom is lost"
+    }
+   ],
+   "narracion": [
+    "The Jacobian relates the joint velocities to the velocity of the effector: v is J times q point. For the two-jointed arm it has the shape of the screen, with sines and cosines of theta one and the sum. Its determinant is l one times l two times sine of theta two. Singularities occur when it is zero, that is, with theta two equal to zero or pi: the extended or folded arm, where a degree of freedom is lost."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Differential drive mobile robot",
+   "columnas": [
+    "Variable",
+    "Formula",
+    "With v_R = 0.6, v_L = 0.4 m/s, L = 0.5 m"
+   ],
+   "filas": [
+    [
+     "linear speed",
+     "v = (v_R + v_L) / 2",
+     "0.5 m/s"
+    ],
+    [
+     "Angular velocity",
+     "ω = (v_R − v_L) / L",
+     "0.4 rad/s"
+    ],
+    [
+     "model",
+     "ẋ = v·cosφ · ẏ = v·sinφ · φ̇ = ω",
+     "Go forward and turn left"
+    ]
+   ],
+   "nota": "Radius of gyration R = v/ω · same speeds → straight line",
+   "narracion": [
+    "In a differential traction robot, the linear speed is the average of the wheel speeds, and the angular speed is the difference between right and left, between the distance L between wheels. The model is x dot equals v cosine phi, y dot equals v sine phi, and phi dot equals omega. With zero point six and zero point four meters per second and L of zero point five, v is zero point five and omega zero point four radians per second. If the wheels are the same, move in a straight line."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Holonomic and non-holonomic",
+   "a": {
+    "tag": "Holonomic",
+    "color": "verde",
+    "items": [
+     "Can be moved **in any direction** instantly",
+     "Ex.: **omnidirectional or mecanum** wheels",
+     "Controllable degrees of freedom = total degrees of freedom"
+    ]
+   },
+   "b": {
+    "tag": "Non-holonomic",
+    "color": "rojo",
+    "items": [
+     "**Restrictions** on speed (does not move sideways)",
+     "Ex.: **differential drive**, auto",
+     "Requires **maneuvers** to reach any pose"
+    ]
+   },
+   "narracion": [
+    "A holonomic robot can move instantly in any direction, for example with omnidirectional wheels. A non-holonomic robot, such as a differential drive robot or a car, has restrictions on speed: it does not move sideways, and requires maneuvers to reach any pose."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The inverse kinematics of a 2R arm usually have:",
+   "opciones": [
+    "A single solution always",
+    "Up to two solutions (elbow up and down)",
+    "Infinite solutions always",
+    "No solution"
+   ],
+   "correcta": "b",
+   "explicacion": "There are two configurations: elbow up and elbow down.",
+   "explicacion_voz": "There are two configurations: elbow up and elbow down."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A robot is in a singularity when:",
+   "opciones": [
+    "The speed is zero",
+    "The links are the same",
+    "The effector does not move",
+    "det(J) = 0"
+   ],
+   "correcta": "d",
+   "explicacion": "With det(J) = 0 one degree of freedom is lost.",
+   "explicacion_voz": "With det(J) = 0 one degree of freedom is lost."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The linear speed of a differential robot is:",
+   "opciones": [
+    "(v_R + v_L) / 2",
+    "v_R − v_L",
+    "(v_R − v_L) / L",
+    "v_R · v_L"
+   ],
+   "correcta": "a",
+   "explicacion": "v is the average of the wheel speeds.",
+   "explicacion_voz": "v is the average of the wheel speeds."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A plane arm 2R with l₁ = l₂ = 1 m must reach the point (1, 1). Find θ₁ and θ₂ for elbow below and elbow above, and check for singularity.",
+   "narracion_enunciado": "A two-jointed flat arm with one-meter links must reach point one, one. Find theta one and theta two for elbow down and elbow up, and check for singularity.",
+   "solucion": [
+    "cosθ₂ = (1 + 1 − 1 − 1) / 2 = **0** → θ₂ = **±90°**",
+    "**Elbow down**: θ₂ = +90° → θ₁ = 45° − atan2(1, 1) = 45° − 45° = **0°**",
+    "**Elbow up**: θ₂ = −90° → θ₁ = 45° − atan2(−1, 1) = 45° + 45° = **90°**",
+    "Down elbow verification: x = 1 + 0 = 1 · y = 0 + 1 = 1 ✓",
+    "det J = l₁l₂sinθ₂ = ±1 ≠ 0 → **no singularity**"
+   ],
+   "narracion_solucion": [
+    "The cosine of theta two is one plus one minus one minus one, divided by two: zero, so theta two is worth roughly ninety degrees. Elbow down, theta two is ninety and theta one is forty-five minus forty-five: zero degrees. Elbow up, theta two is minus ninety and theta one is forty-five plus forty-five: ninety degrees. It is verified that the effector reaches one, one. The determinant is plus or minus one, non-zero: there is no singularity."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Inverse**: pose → angles; **various solutions**",
+    "2R: **cosθ₂ = (x²+y²−l₁²−l₂²)/(2l₁l₂)**",
+    "**v = J·q̇**; singularity when **det J = 0**",
+    "Differential: **v = (v_R+v_L)/2**, **ω = (v_R−v_L)/L**",
+    "**Holonomic** vs **non-holonomic**"
+   ],
+   "narracion": [
+    "To take the exam: inverse kinematics starts from the pose and looks for the angles, with several possible solutions. In the two-jointed arm, the cosine of theta two comes out of the law of cosines. The Jacobian relates velocities and there is singularity when its determinant is zero. In a differential robot, v is the average of the wheels and omega is their difference between L. And robots can be holonomic or non-holonomic."
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-// Kit de interfaz para MVPs operativos. Copia la carpeta ui/ a frontend/src/ui/ e importa:
+// UI kit for operational MVPs. Copy the ui/ folder to frontend/src/ui/ and import:
 //   import './ui/tokens.css'; import './ui/kit.css';
-//   import { Shell, Cabecera, Panel, Kpi, Medidores, GraficaSerie, Tabla, Feed, ConEstados, useRecurso, useSSE } from './ui';
-export * from './componentes';
+//   import { Shell, PageHeader, Panel, Kpi, Meters, SeriesChart, Table, Feed, WithStates, useResource, useSSE } from './ui';
+export * from './components';
 export * from './hooks';
-export * from './formato';
+export * from './format';

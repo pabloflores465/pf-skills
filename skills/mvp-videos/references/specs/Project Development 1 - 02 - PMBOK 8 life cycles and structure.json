@@ -1,0 +1,240 @@
+{
+ "curso": "Project Development 1",
+ "tema": "PMBOK 8 life cycles and structure",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 2",
+   "titulo": "PMBOK 8 life cycles and structure",
+   "subtitulo": "How to choose the life cycle and how the guide is organized",
+   "narracion": [
+    "In this video we see the life cycles of a project, how to choose the right one based on scope clarity, and the structure of the PMBOK eighth edition: focus areas, performance domains, processes and principles."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Life cycles: depending on scope clarity",
+   "columnas": [
+    "Life cycle",
+    "When is it appropriate?",
+    "Features"
+   ],
+   "filas": [
+    [
+     "Predictive",
+     "Detailed scope: we know exactly what we want",
+     "Everything is planned at the beginning"
+    ],
+    [
+     "Iterative",
+     "High complexity, frequent changes, stakeholders with different points of view",
+     "Prototyping and timeboxing; learn more than fast"
+    ],
+    [
+     "Incremental",
+     "Immediate delivery to the business is required, even if it is incomplete",
+     "Frequent deliveries of small deliverables"
+    ],
+    [
+     "Agile",
+     "Ambiguous scope: the result shows the way",
+     "Combine iterations and increments"
+    ]
+   ],
+   "nota": "From detailed scoping (predictive) to ambiguous scoping (agile)",
+   "narracion": [
+    "Life cycles are chosen based on how clear the scope is. The predictive, when the scope is detailed: everything is planned at the beginning. The iterative one, with high complexity, frequent changes or stakeholders with different points of view: uses prototypes and timeboxing, and is optimized for learning, not for speed. The incremental, when immediate delivery to the business is required even if it is incomplete: frequent deliveries of small deliverables. And agile, when the scope is ambiguous and the results indicate the path. It goes from detailed, predictive scope to ambiguous, agile scope."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Structure of PMBOK 8",
+   "nodos": [
+    {
+     "titulo": "5 focus areas",
+     "texto": "When in the project"
+    },
+    {
+     "titulo": "7 domains",
+     "texto": "What is managed"
+    },
+    {
+     "titulo": "40 processes",
+     "texto": "How to do it"
+    },
+    {
+     "titulo": "Beginning",
+     "texto": "PM Mindset"
+    }
+   ],
+   "pie": "It can be studied by grid (areas × domains) or by order of processes and inputs/outputs.",
+   "narracion": [
+    "The structure of the PMBOK eighth edition has five focus areas, which indicate when we are in the project; seven performance domains, which indicate what is managed; forty processes, which indicate how it is done; and the principles, which form the mentality of the project manager. It can be studied as a grid of areas by domains, or following the order of the processes and their inputs and outputs."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Five focus areas and domain sevens",
+   "a": {
+    "tag": "5 Focus Areas (When)",
+    "color": "verde",
+    "items": [
+     "**Initiation**",
+     "**Planning**",
+     "**Execution**",
+     "**Monitoring and control**",
+     "**Cierre**"
+    ]
+   },
+   "b": {
+    "tag": "7 performance domains (what)",
+    "color": "rojo",
+    "items": [
+     "**Governance** · **Stakeholders**",
+     "**Scope** · **Schedule**",
+     "**Finance** · **Resources**",
+     "**Risks**",
+     "Each domain appears in several areas"
+    ]
+   },
+   "narracion": [
+    "The five areas of focus, which indicate when we are in the project: initiation, planning, execution, monitoring and control, and closure.",
+    "The seven performance domains, which indicate what is managed: governance, stakeholders, scope, schedule, finances, resources and risks. Each domain can appear in several focus areas."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "What occurs in each focus area",
+   "columnas": [
+    "Area",
+    "Typical products"
+   ],
+   "filas": [
+    [
+     "start",
+     "Article of incorporation, registry of assumptions, registry of interested parties"
+    ],
+    [
+     "Planning",
+     "Management plans, requirements, WBS, schedule, budget, risk register"
+    ],
+    [
+     "execution",
+     "Deliverables, quality reports, lessons learned, issue log"
+    ],
+    [
+     "Monitoring and control",
+     "Performance information, forecasts, change requests, accepted deliverables"
+    ],
+    [
+     "Closing",
+     "final report"
+    ]
+   ],
+   "nota": "End-to-end (E2E) project narrative",
+   "narracion": [
+    "What is produced in each area. Beginning: the articles of incorporation, the register of assumptions and the register of interested parties. Planning: management plans, requirements, E D T, schedule, budget and risk register. Execution: deliverables, quality reports, lessons learned and the issues registry. Monitoring and control: performance information, forecasts, change requests and accepted deliverables. And closing: the final report."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PMBOK 8 Principles (Project Mindset)",
+   "columnas": [
+    "principle",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Take a holistic view",
+     "The whole is the result of how the parts are related."
+    ],
+    [
+     "Focus on value",
+     "Net benefit that the deliverables generate to the interested parties"
+    ],
+    [
+     "Incorporate quality",
+     "In processes and deliverables, within scope, time and cost"
+    ],
+    [
+     "Be a responsible leader",
+     "Be accountable, deliver what you promise and ensure ethics"
+    ],
+    [
+     "Empowered culture · sustainability",
+     "Trust in the team and integrate sustainability in all areas"
+    ]
+   ],
+   "nota": "Six principles in total",
+   "narracion": [
+    "The principles, six in total. Adopt a holistic view: the whole is the result of how the parts relate. Focus on value: the net benefit that deliverables generate to stakeholders. Incorporate quality into processes and deliverables. Be a responsible leader, who is accountable and delivers what he promises. And build an empowered culture and integrate sustainability in all areas of the project."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What life cycle is appropriate when immediate delivery to the business is required, even if it is incomplete?",
+   "opciones": [
+    "Incremental",
+    "Predictive",
+    "Iterative",
+    "None of the above"
+   ],
+   "correcta": "a",
+   "explicacion": "Incremental optimizes frequent delivery of small deliverables.",
+   "explicacion_voz": "Incremental optimizes frequent delivery of small deliverables."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many focus areas does PMBOK 8 have?",
+   "opciones": [
+    "3",
+    "4",
+    "7",
+    "5"
+   ],
+   "correcta": "d",
+   "explicacion": "Initiation, planning, execution, monitoring and control, and closure.",
+   "explicacion_voz": "Initiation, planning, execution, monitoring and control, and closure."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these is a principle of PMBOK 8?",
+   "opciones": [
+    "Always reduce the scope",
+    "Avoid quality",
+    "Focus on value",
+    "Eliminate interested parties"
+   ],
+   "correcta": "c",
+   "explicacion": "Focusing on value is one of the principles.",
+   "explicacion_voz": "Focusing on value is one of the principles."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Choose the life cycle: (a) a construction company will build a bridge with fully detailed plans and scope; (b) a startup will develop an app with ambiguous scope and frequent changes; (c) a bank needs to launch the payment module in 1 month even if the other modules are missing. Next, in which focus area is the charter issued and in which is the scope validated?",
+   "narracion_enunciado": "Choose the life cycle: a construction company will build a bridge with fully detailed plans and scope; a startup will develop an app with ambiguous scope and frequent changes; A bank needs to launch the payment module in a month even if the other modules are missing. Then, in which focus area the charter is issued and in which the scope is validated.",
+   "solucion": [
+    "(a) Detailed scope → **predictive**",
+    "(b) Ambiguous scope and frequent changes → **agile** (or iterative)",
+    "(c) Early but incomplete delivery → **incremental**",
+    "Article of incorporation → **Home** · validate the scope (accepted deliverables) → **Monitoring and control**"
+   ],
+   "narracion_solucion": [
+    "For the bridge, with detailed scope, the cycle is predictive. For the app, with ambiguous scope and frequent changes, it is agile, or iterative. For the bank, with early although incomplete delivery, it is incremental. The charter is issued in the start area, and the scope is validated, with the accepted deliverables, in monitoring and control."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Cycle according to **scope**: **predictive → iterative → incremental → agile**",
+    "PMBOK 8: **5 areas**, **7 domains**, **40 processes**",
+    "Areas: **initiation, planning, execution, monitoring and control, closure**",
+    "**6 principles**: holistic vision, value, quality, leadership...",
+    "Each area **produces documents** (minutes, EDT, deliverables, final report)"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The lifecycle is chosen based on clarity of scope: predictive, iterative, incremental, or agile. The PMBOK Eighth Edition has five focus areas, seven domains, and forty processes. The areas are initiation, planning, execution, monitoring and control, and closure. There are six principles, such as holistic vision, value, quality and responsible leadership. And each area produces documents, such as the minutes, the E D T, the deliverables and the final report."
+   ]
+  }
+ ]
+}

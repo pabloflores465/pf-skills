@@ -1,0 +1,194 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Frequency response and RLC resonance: quality factor",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 6",
+   "titulo": "Frequency response and RLC resonance",
+   "subtitulo": "Resonance frequency, quality factor and bandwidth",
+   "narracion": [
+    "In this video we see the frequency response of an R L C resonant circuit: the resonance frequency, the quality factor, the bandwidth and what happens to the current and voltages at resonance."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "serial resonance",
+   "a": {
+    "tag": "What happens in resonance",
+    "color": "verde",
+    "items": [
+     "**X_L = X_C**: reactances cancel",
+     "The impedance is **minimum**: Z = R",
+     "The **current is maximum**: I = V / R",
+     "The **voltage and current** are in **phase** (fp = 1)"
+    ]
+   },
+   "b": {
+    "tag": "Resonance frequency",
+    "color": "rojo",
+    "items": [
+     "**ω₀ = 1 / √(L·C)**",
+     "**f₀ = ω₀ / 2π**",
+     "It depends only on **L and C**, not on R",
+     "Below f₀ the circuit is **capacitive**; above, **inductive**"
+    ]
+   },
+   "narracion": [
+    "In series resonance, the inductive and capacitive reactances are equal and cancel each other. The impedance is minimum, equal to R; the current is maximum, V between R; and voltage and current remain in phase, with power factor one.",
+    "The resonant frequency is omega zero equal to one over the root of L times C, and f zero is omega zero over two pi. It depends only on L and C, not on R. Below f zero the circuit is capacitive, and above it, inductive."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Quality factor and bandwidth",
+   "formulas": [
+    {
+     "nombre": "Quality factor (series)",
+     "expr": "Q = ω₀·L / R = 1 / (ω₀·R·C)",
+     "nota": "how selective is the circuit"
+    },
+    {
+     "nombre": "Bandwidth",
+     "expr": "BW = ω₂ − ω₁ = ω₀ / Q = R / L",
+     "nota": "between the half power points"
+    },
+    {
+     "nombre": "Half power points",
+     "expr": "ω₁,₂ ≈ ω₀ ∓ BW / 2 · current = 70.7 % of maximum",
+     "nota": "a −3 dB"
+    }
+   ],
+   "narracion": [
+    "The quality factor of a series circuit is omega zero L over R, or one over omega zero R C; indicates how selective the circuit is. The bandwidth is omega two minus omega one, equal to omega zero over Q, or R over L, measured between the half-power points. At those points the current is seventy point seven percent of the maximum, minus three decibels. A high Q means a narrow bandwidth."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ideal circuit vs real circuit",
+   "columnas": [
+    "Aspect",
+    "Ideal",
+    "Real"
+   ],
+   "filas": [
+    [
+     "**Resistencia**",
+     "R = 0 → Q infinite",
+     "R small but not zero (coil, cables)"
+    ],
+    [
+     "**Current at resonance**",
+     "Infinite (theoretical)",
+     "Limited: I = V/R"
+    ],
+    [
+     "**Voltages in L and C**",
+     "Infinities (theoretical)",
+     "V_L = V_C = Q · V (surge)"
+    ],
+    [
+     "**Response**",
+     "Infinitely sharp peak",
+     "Curve with finite bandwidth"
+    ]
+   ],
+   "nota": "The quality factor Q also indicates how many times the source voltage appears at L and at C",
+   "narracion": [
+    "Ideal vs. real circuit. In the ideal, R is zero and Q infinite; In real, there is a small resistance of the coil and wires. At resonance, the theoretical current is infinite in the ideal, and in the real it is limited to V between R. The voltages at L and C are infinite in the ideal; in the real they are equal to Q times V, a arises. And the response goes from an infinitely sharp peak to a curve with finite bandwidth. The quality factor indicates how many times the source voltage appears at L and at C."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Example: R = 20 Ω, L = 0.1 H, C = 10 microfarads",
+   "formulas": [
+    {
+     "nombre": "Resonance",
+     "expr": "ω₀ = 1 / √(0.1 × 10×10⁻⁶) = 1000 rad/s",
+     "nota": "f₀ = 1000 / 2π = 159.2 Hz"
+    },
+    {
+     "nombre": "Q and bandwidth",
+     "expr": "Q = ω₀·L / R = 100 / 20 = 5 · BW = R / L = 200 rad/s",
+     "nota": "≈ 31.8 Hz · ω₁ ≈ 905 and ω₂ ≈ 1105 rad/s"
+    },
+    {
+     "nombre": "With V = 10 V at resonance",
+     "expr": "I = V / R = 0.5 A · V_L = V_C = 100 × 0.5 = 50 V",
+     "nota": "=Q V: 5 times overvoltage"
+    }
+   ],
+   "narracion": [
+    "With R of twenty ohms, L of zero point one henry and C of ten microfarads: omega zero is one thousand radians per second, and f zero is one hundred fifty-nine point two hertz. Q is one hundred times twenty: five, and the bandwidth is R times L: two hundred radians per second, about thirty-one point eight hertz, with half-power frequencies of nine hundred five and one thousand one hundred five. With ten volts at resonance, the current is zero point five amperes, and the voltages across L and C are fifty volts each: Q times V, a five-fold surge."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a series RLC circuit at resonance:",
+   "opciones": [
+    "The impedance is maximum",
+    "The current is minimal",
+    "The reactances cancel (X_L = X_C)",
+    "Voltage advances 90°"
+   ],
+   "correcta": "c",
+   "explicacion": "The impedance is minimum (Z = R) and the current is maximum.",
+   "explicacion_voz": "The impedance is minimum (Z = R) and the current is maximum."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The bandwidth of a serial RLC is:",
+   "opciones": [
+    "ω₀ · Q",
+    "R / L",
+    "L / R",
+    "1 / (R·C)"
+   ],
+   "correcta": "b",
+   "explicacion": "BW = ω₀ / Q = R / L.",
+   "explicacion_voz": "BW = ω₀ / Q = R / L."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If the quality factor Q increases, the bandwidth:",
+   "opciones": [
+    "Decreases (more selective)",
+    "Increase",
+    "Doesn't change",
+    "It becomes infinite"
+   ],
+   "correcta": "a",
+   "explicacion": "BW = ω₀ / Q.",
+   "explicacion_voz": "BW = ω₀ / Q."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Series RLC with R = 20 Ω, L = 0.1 H and C = 10 µF, supplied with 10 V. (a) Calculate ω₀ and f₀. (b) Calculate Q and the bandwidth. (c) How much is the current at resonance? (d) What is the voltage across the inductor at resonance and what does it mean?",
+   "narracion_enunciado": "R L C series with R of twenty ohms, L of zero point one henry and C of ten microfarads, supplied with ten volts. Calculate omega zero and f zero. Calculate Q and the bandwidth. How much is the current at resonance? And what is the voltage across the inductor at resonance and what does it mean.",
+   "solucion": [
+    "ω₀ = 1 / √(L·C) = **1000 rad/s** · f₀ = 1000 / 2π = **159.2 Hz**",
+    "Q = ω₀·L / R = 100 / 20 = **5** · BW = R / L = **200 rad/s** (≈ 31.8 Hz)",
+    "At resonance Z = R → I = 10 / 20 = **0.5 A**, in phase with V",
+    "V_L = X_L · I = 100 × 0.5 = **50 V** = **Q · V**",
+    "It means a **5 times arise**: the inductor and capacitor support more than the source"
+   ],
+   "narracion_solucion": [
+    "Omega zero is one between the root of zero point one times ten to the minus five: one thousand radians per second, and f zero is one hundred fifty-nine point two hertz. Q is one hundred times twenty: five, and the bandwidth is R times L: two hundred radians per second. At resonance, the impedance is R, so the current is ten out of twenty: zero point five amperes, in phase with the voltage. The voltage across the inductor is one hundred times zero point five: fifty volts, equal to Q times V. It means a five-fold overvoltage: the inductor and capacitor carry more voltage than the source."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Resonance**: X_L = X_C · Z = R · I maximum · fp = 1",
+    "**ω₀ = 1 / √(LC)** · **f₀ = ω₀ / 2π**",
+    "**Q = ω₀L / R** · **BW = ω₀ / Q = R / L**",
+    "**V_L = V_C = Q · V** at resonance",
+    "High Q → **more selective**, **narrow** bandwidth"
+   ],
+   "narracion": [
+    "To take to the exam: at resonance, X L equals X C, the impedance is R, the current is maximum and the power factor is one. Omega zero is one over the root of L C. The quality factor is omega zero L over R, and the bandwidth is omega zero over Q, or R over L. The voltages at L and C are worth Q times V. And a high Q means a more selective circuit, with narrow bandwidth."
+   ]
+  }
+ ]
+}

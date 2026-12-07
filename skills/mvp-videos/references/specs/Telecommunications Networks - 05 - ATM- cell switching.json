@@ -1,0 +1,221 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "ATM: cell switching",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 5",
+   "titulo": "==ATM==: cell switching",
+   "subtitulo": "53-byte cell VPI and VCI QoS 155–622 Mbps",
+   "narracion": [
+    "Review of telecommunications networks. Topic five: A T M, asynchronous transfer mode, and cell switching. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is ATM?",
+   "items": [
+    "**Asynchronous Transfer Mode**: **packet switching** technology",
+    "Splits data into **cells** of **fixed length** and sends them **independently and asynchronously**",
+    "Transmits **data, voice and video** with predictable **quality of service**",
+    "Combines the best of **packet networks** and **circuit switched networks**"
+   ],
+   "narracion": [
+    "ATM means asynchronous transfer mode. It is a packet switching technology that divides data into fixed length cells and sends them independently and asynchronously. It transmits data, voice and video with predictable quality of service, combining the best of packet networks and circuit-switched networks."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The ATM cell",
+   "formulas": [
+    {
+     "nombre": "cell size",
+     "expr": "53 bytes = 5 (header) + 48 (payload)",
+     "nota": "fixed length"
+    },
+    {
+     "nombre": "What does the header have?",
+     "expr": "VPI + VCI + control",
+     "nota": "They determine the routing between nodes"
+    },
+    {
+     "nombre": "Header percentage",
+     "expr": "5 / 53 ≈ 9,4 %",
+     "nota": "Cost of using small cells"
+    }
+   ],
+   "narracion": [
+    "The A T M cell measures fifty-three bytes: five header plus forty-eight payload. The header carries the V P I, the V C I and control data, which determines the routing between nodes. And the header is five in fifty-three, about nine point four percent: the cost of using small cells."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Why 53 bytes?",
+   "a": {
+    "tag": "The problem",
+    "color": "verde",
+    "items": [
+     "Before: **frames of different sizes**: **unpredictable** traffic",
+     "Voice and video (**small packets**) mixed with data (**large packets**) generate **unacceptable delays**",
+     "Solution: **cell-based networks**"
+    ]
+   },
+   "b": {
+    "tag": "The commitment",
+    "items": [
+     "**USA US** proposed **64 bytes**; **Europe**, **32**",
+     "Acceptable delay in telephony: **24 ms**",
+     "Average: **48 bytes** of user **+ 5** of header"
+    ]
+   },
+   "narracion": [
+    "The problem: before the frames had different sizes and the traffic was unpredictable. Mixing small voice and video packets with large data packets created unacceptable delays. The solution: cell-based networks.",
+    "The compromise: the United States proposed sixty-four bytes and Europe thirty-two. The acceptable delay in telephony is twenty-four milliseconds. A middle ground was agreed upon: forty-eight user bytes plus five header bytes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Virtual circuits and roads",
+   "columnas": [
+    "Identifier",
+    "Means",
+    "function"
+   ],
+   "filas": [
+    [
+     "**VPI**",
+     "Virtual Path Identifier",
+     "Identifies the **virtual path** (group of circuits)"
+    ],
+    [
+     "**VCI**",
+     "Virtual Channel Identifier",
+     "Identify the **virtual circuit** within the path"
+    ]
+   ],
+   "nota": "Switches use switching tables with VPI/VCI to route each cell",
+   "narracion": [
+    "The V P I identifies the virtual path, a group of circuits. The V C I identifies the virtual circuit within the path. Switches use switching tables with V P I and V C I to route each cell."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "How an ATM network works",
+   "nodos": [
+    {
+     "titulo": "LAN source",
+     "texto": "Data per digital line"
+    },
+    {
+     "titulo": "ATM switch",
+     "texto": "Fiber optic cells"
+    },
+    {
+     "titulo": "ATM Network",
+     "texto": "Interconnected switches"
+    },
+    {
+     "titulo": "Destination switch",
+     "texto": "Delivery to the LAN"
+    }
+   ],
+   "pie": "Point-to-point access · 155 to 622 Mbps · a typical switch connects 16 to 32 nodes",
+   "narracion": [
+    "The data leaves the source L A N via a digital line to an ATM switch, which sends it in cells via fiber optics. They traverse the network of interconnected switches and reach the destination switch, which delivers them to the L A N. Access is point-to-point, the speed ranges from one hundred fifty-five to six hundred twenty-two megabits, and a typical switch connects sixteen to thirty-two nodes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Components and applications",
+   "columnas": [
+    "components",
+    "function"
+   ],
+   "filas": [
+    [
+     "**Switch ATM**",
+     "Route the cells; multiple simultaneous connections"
+    ],
+    [
+     "**NIC ATM**",
+     "Convert data to cells on the final computer"
+    ],
+    [
+     "**Controlador ANIC**",
+     "Software that controls the flow between the equipment and the switch"
+    ],
+    [
+     "**Management Server**",
+     "Monitor and manage the network"
+    ]
+   ],
+   "nota": "Applications: WAN, Internet access, video on demand, telephony, data. Today largely replaced by Ethernet and MPLS",
+   "narracion": [
+    "The A T M switch routes cells and handles multiple connections. The A T M network card converts data into cells at the end equipment. The A N I C controller is the software that controls the flow between the equipment and the switch. And management servers monitor and manage the network. It is used in wide area networks, Internet access, video on demand, telephony and data, although today it has been largely replaced by Ethernet and M P L S."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the size of an ATM cell?",
+   "opciones": [
+    "32 bytes",
+    "48 bytes",
+    "64 bytes",
+    "53 bytes"
+   ],
+   "correcta": "d",
+   "explicacion": "53 bytes: 5 header and 48 payload.",
+   "explicacion_voz": "Fifty-three bytes: five header and forty-eight payload."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In ATM, routing between nodes is determined by:",
+   "opciones": [
+    "VPI and VCI",
+    "MAC Addresses",
+    "TCP ports",
+    "Subnet masks"
+   ],
+   "correcta": "a",
+   "explicacion": "The VPI and VCI identifiers go in the header of each cell.",
+   "explicacion_voz": "The identifiers V P I and V C I go in the header of each cell."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Why were small, fixed-size cells chosen?",
+   "opciones": [
+    "To use more header",
+    "So that voice and video do not suffer delays due to large packets",
+    "To remove switches",
+    "Because Europe demanded it without an agreement"
+   ],
+   "correcta": "b",
+   "explicacion": "Small, fixed cells make traffic predictable.",
+   "explicacion_voz": "Small, fixed cells make traffic predictable."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An ATM link transmits 1,000 cells. (1) How many bytes of payload are sent? (2) How many header bytes? (3) What is the total transmitted? (4) What advantage does fixed length give to voice? ==Solve.==",
+   "narracion_enunciado": "Applied case. An A T M link transmits one thousand cells. One: how many bytes of payload are sent. Two: how many header bytes. Three: what is the total transmitted. Four: what advantage does the fixed length give to the voice. Solve.",
+   "solucion": [
+    "(1) **1,000 × 48 = 48,000 bytes** payload",
+    "(2) **1,000 × 5 = 5,000 bytes** header",
+    "(3) **1,000 × 53 = 53,000 bytes** in total",
+    "(4) **predictable transmission times**: voice **does not wait** behind large packets"
+   ],
+   "narracion_solucion": "Proposal. One: one thousand times forty-eight, forty-eight thousand bytes of payload. Two: one thousand times five, five thousand header bytes. Three: one thousand times fifty-three, fifty-three thousand bytes in total. And four: the fixed length gives predictable transmission times, and voice doesn't wait behind large packets."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**ATM:** fixed length **cell** switching",
+    "**Cell = 53 bytes** (5 header + 48 payload)",
+    "**VPI** (path) and **VCI** (circuit) route on the switches",
+    "**155–622 Mbps**, predictable QoS; replaced by Ethernet and MPLS"
+   ],
+   "narracion": [
+    "To take the exam. A T M switches cells of fixed length. The cell is fifty-three bytes: five header and forty-eight payload. The V P I, path, and the V C I, circuit, route on the switches. And it works between one hundred fifty-five and six hundred twenty-two megabits, with predictable quality of service; Today it is replaced by Ethernet and M P L S."
+   ]
+  }
+ ]
+}

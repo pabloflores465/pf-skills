@@ -1,0 +1,192 @@
+{
+ "curso": "Operating Systems",
+ "tema": "Threads and concurrency models",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 3",
+   "titulo": "Threads and concurrency",
+   "subtitulo": "What they share, thread models and Amdahl's law",
+   "narracion": [
+    "In this video we see what a thread is, how it is different from a process, the benefits of multithreading, thread models, the pthreads library and Amdahl's law."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Thread vs process",
+   "a": {
+    "tag": "Each thread has",
+    "color": "verde",
+    "items": [
+     "Your own thread **ID**",
+     "Your **program counter** and **registers**",
+     "Your own **stack**",
+     "It is the **execution unit** of the CPU"
+    ]
+   },
+   "b": {
+    "tag": "The threads of a process share",
+    "color": "rojo",
+    "items": [
+     "The **code** of the program",
+     "The global **data** and the **heap**",
+     "**open files** and resources",
+     "Changing threads is **cheaper** than changing processes"
+    ]
+   },
+   "narracion": [
+    "Each thread has its own identifier, its program counter and registers, and its own stack. It is the execution unit of the C P U.",
+    "The threads of the same process share the code, the global data and the heap, and the open files. That's why changing the thread is cheaper than changing the process."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Benefits and models",
+   "a": {
+    "tag": "Benefits of multithreading",
+    "color": "verde",
+    "items": [
+     "**Responsiveness**: Interface does not freeze",
+     "**Share resources** in a simple way",
+     "**Economy**: creating threads costs less than processes",
+     "**Scalability** on multi-core processors"
+    ]
+   },
+   "b": {
+    "tag": "Thread models",
+    "color": "rojo",
+    "items": [
+     "**Many to One**: Multiple user threads on top of one kernel thread",
+     "**One to one**: each user thread has its kernel thread",
+     "**Many-to-many**: user threads are multiplexed into several kernel threads"
+    ]
+   },
+   "narracion": [
+    "The benefits of multithreading: responsiveness, because the interface does not freeze; easy sharing of resources; economy, because creating threads costs less than processes; and scalability on multicore processors.",
+    "The thread models. Many to One: Multiple user threads on top of a kernel thread. One by one: each user thread has its kernel thread. And many to many: user threads are multiplexed into multiple kernel threads."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Threads with pthreads (C)",
+   "columnas": [
+    "function",
+    "What is it for?"
+   ],
+   "filas": [
+    [
+     "`pthread_create`",
+     "Create a new thread"
+    ],
+    [
+     "`pthread_join`",
+     "Wait for a thread to end"
+    ],
+    [
+     "`pthread_exit`",
+     "End current thread"
+    ],
+    [
+     "`pthread_mutex_lock`",
+     "Protect a critical section"
+    ]
+   ],
+   "nota": "User threads (library) vs kernel threads (OS-scheduled)",
+   "narracion": [
+    "With pthreads, in C: pthread_create creates a thread, pthread_join waits for it to finish, pthread_exit terminates the current thread, and pthread_mutex_lock protects a critical section. User threads are managed by a library; kernel ones are planned by the operating system."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Amdahl's Law",
+   "formulas": [
+    {
+     "nombre": "Maximum acceleration",
+     "expr": "Speedup = 1 / (S + (1 − S) / N)",
+     "nota": "S = serial fraction N = nuclei"
+    },
+    {
+     "nombre": "Example: S = 25%, N = 4",
+     "expr": "1 / (0.25 + 0.75 / 4) = 2.29",
+     "nota": "even if you have 4 cores"
+    },
+    {
+     "nombre": "Limit with infinite cores",
+     "expr": "Maximum speedup = 1 / S = 4",
+     "nota": "the serial part limits the improvement"
+    }
+   ],
+   "narracion": [
+    "Amdahl's law says that the maximum acceleration is one of the serial fraction plus the parallel fraction divided by the nuclei. For example, with twenty-five percent serial and four cores: one over zero point twenty-five plus zero point seventy-five over four, equals two point twenty-nine. And with infinite cores, the maximum is one in S: four. The serial part limits the improvement."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What do the threads of the same process NOT share?",
+   "opciones": [
+    "The code",
+    "The global data",
+    "The stack of each thread",
+    "open files"
+   ],
+   "correcta": "c",
+   "explicacion": "Each thread has its own stack and registers.",
+   "explicacion_voz": "Each thread has its own stack and registers."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The model where each user thread corresponds to a kernel thread is:",
+   "opciones": [
+    "many to one",
+    "many to many",
+    "Hybrid without kernel",
+    "one by one"
+   ],
+   "correcta": "d",
+   "explicacion": "It takes advantage of multiple cores, but creates more kernel threads.",
+   "explicacion_voz": "It takes advantage of multiple cores, but creates more kernel threads."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To wait for a thread to finish with pthreads use:",
+   "opciones": [
+    "pthread_join",
+    "pthread_create",
+    "pthread_exit",
+    "pthread_kill"
+   ],
+   "correcta": "a",
+   "explicacion": "join waits for completion.",
+   "explicacion_voz": "join waits for completion."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A program has 25% serial code and runs on 4 cores. (a) Calculate the maximum acceleration with Amdahl. (b) What is the maximum with infinite nuclei? (c) What resources do the threads you create share? (d) Which pthreads function would you use to protect a shared counter?",
+   "narracion_enunciado": "A program is twenty-five percent serial code and runs on four cores. Calculate the maximum speedup with Amdahl, say what the maximum is with infinite cores, what resources are shared by the threads it creates, and what pthreads function you would use to protect a shared counter.",
+   "solucion": [
+    "Speedup = 1 / (0.25 + 0.75 / 4) = 1 / 0.4375 = **2.29**",
+    "With infinite cores: 1 / 0.25 = **4**",
+    "They share **code, global data, heap and open files**",
+    "Each thread has its own **stack and registers**",
+    "Protect counter: **`pthread_mutex_lock`** (mutex) to avoid **race conditions**"
+   ],
+   "narracion_solucion": [
+    "The acceleration is one over zero point twenty-five plus zero point seventy-five over four: one over zero point four three seven five, equal to two point twenty-nine. With infinite cores, one out of zero point twenty-five: four. Threads share code, global data, heaps, and open files; each has its own stack and registers. And to protect the shared counter pthread mutex lock is used, to avoid race conditions."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Thread = execution unit with **stack and own registers**",
+    "They share **code, data, heap and files**",
+    "Models: **many to one, one to one, many to many**",
+    "**pthreads**: create, join, exit, mutex",
+    "**Amdahl**: 1 / (S + (1 − S) / N)"
+   ],
+   "narracion": [
+    "Takeaway for the exam: a thread is a unit of execution with its own stack and registers, and shares code, data, heap and files with its process. The models are many-to-one, one-to-one, and many-to-many. With pthreads you use create, join, exit and mutex. And Amdahl's law is one over S plus one minus S, over N."
+   ]
+  }
+ ]
+}

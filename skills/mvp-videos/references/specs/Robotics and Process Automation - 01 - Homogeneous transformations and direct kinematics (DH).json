@@ -1,0 +1,225 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Homogeneous transformations and direct kinematics (DH)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 1",
+   "titulo": "Homogeneous transformations and direct kinematics (DH)",
+   "subtitulo": "From joint variables to the pose of the end effector",
+   "narracion": [
+    "In this video we see the rotation matrices, the homogeneous transformations, and the Denavit Hartenberg notation to calculate the direct kinematics of a robotic arm."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Rotations",
+   "formulas": [
+    {
+     "nombre": "2D rotation (angle θ)",
+     "expr": "R(θ) = [[cosθ, −sinθ], [sinθ, cosθ]]",
+     "nota": "Rotate to vector counterclockwise"
+    },
+    {
+     "nombre": "3D rotation around z",
+     "expr": "R_z(θ) = [[cosθ, −sinθ, 0], [sinθ, cosθ, 0], [0, 0, 1]]",
+     "nota": "Analogous R_x(θ) and R_y(θ)"
+    },
+    {
+     "nombre": "Properties",
+     "expr": "R⁻¹ = Rᵀ  ·  det(R) = +1",
+     "nota": "Orthogonal matrices: lengths and angles do not change"
+    }
+   ],
+   "narracion": [
+    "The two-dimensional rotation matrix has cosine and minus sine in the first row, and sine and cosine in the second. In three dimensions, rotation about z adds a one on the diagonal. Rotation matrices are orthogonal: their inverse is their transpose and their determinant is one, so they do not change lengths or angles."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "4×4 homogeneous transformation",
+   "formulas": [
+    {
+     "nombre": "Structure",
+     "expr": "T = [[R, p], [0 0 0, 1]]",
+     "nota": "A: 3×3 rotation · p: 3×1 translation"
+    },
+    {
+     "nombre": "Application to a point",
+     "expr": "[x′ y′ z′ 1]ᵀ = T · [x y z 1]ᵀ",
+     "nota": "Equivalent to x′ = R·x + p"
+    },
+    {
+     "nombre": "link chain",
+     "expr": "T₀ₙ = T₀₁ · T₁₂ · … · T₍ₙ₋₁₎ₙ",
+     "nota": "Order matters: the product is not commutative"
+    }
+   ],
+   "narracion": [
+    "The homogeneous transformation is a four-by-four matrix with the rotation at the top left, the translation at the right, and a row of zeros and a one. When applied to a point, we obtain R times the point plus p. For a robot with several links, the chain transformations are multiplied, and the order matters because the product is not commutative."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Denavit–Hartenberg parameters",
+   "columnas": [
+    "parameters",
+    "Meaning",
+    "It is measured"
+   ],
+   "filas": [
+    [
+     "θᵢ",
+     "Joint angle",
+     "Spin around z_(i−1)"
+    ],
+    [
+     "dᵢ",
+     "Link displacement",
+     "Translation along z_(i−1)"
+    ],
+    [
+     "aᵢ",
+     "Link length",
+     "Translation along x_i"
+    ],
+    [
+     "αᵢ",
+     "Link Twist",
+     "Spin around x_i"
+    ]
+   ],
+   "nota": "Articulation of revolution: θ is variable · prismatic: d is variable",
+   "narracion": [
+    "Denavit Hartenberg's notation describes each link with four parameters. Theta is the joint angle, the twist around z. D is the displacement along z. A is the length of the link, along x. And alpha is the twist, the twist around x. In a revolution joint the variable is theta, and in a prismatic joint the variable is d."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Direct kinematics with DH",
+   "pasos": [
+    {
+     "titulo": "Assign z axes to each joint",
+     "texto": ""
+    },
+    {
+     "titulo": "Assign x-axes and origins of each frame",
+     "texto": ""
+    },
+    {
+     "titulo": "Fill the table DH (θ, d, a, α)",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate A_i = Rot_z(θ)·Trans_z(d)·Trans_x(a)·Rot_x(α)",
+     "texto": ""
+    },
+    {
+     "titulo": "Multiply T₀ₙ = A₁·A₂·…·Aₙ: end effector pose",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First the z axes are assigned to each joint. Then the x axes and the origins of each frame, and the table is filled with the four parameters of each link. For each one, the matrix A i is calculated, as rotation in z by theta, translation in z by d, translation in x by a and rotation in x by alpha. And they are all multiplied: the result gives the position and orientation of the end effector."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: 2-joint flat arm (l₁ = 1 m, l₂ = 0.5 m)",
+   "columnas": [
+    "Result",
+    "Formula"
+   ],
+   "filas": [
+    [
+     "x of the effector",
+     "l₁·cosθ₁ + l₂·cos(θ₁ + θ₂)"
+    ],
+    [
+     "and of the effector",
+     "l₁·sinθ₁ + l₂·sin(θ₁ + θ₂)"
+    ],
+    [
+     "Orientation",
+     "φ = θ₁ + θ₂"
+    ],
+    [
+     "θ₁ = 30°, θ₂ = 60°",
+     "x ≈ 0.866 m · y = 1.0 m"
+    ]
+   ],
+   "nota": "Direct kinematics: joint variables → effector pose",
+   "narracion": [
+    "In a two-jointed flat arm, with one-and-a-half-meter links, the position of the effector is The orientation is theta one plus theta two. With thirty and sixty degrees x comes from zero point eight hundred sixty-six meters and y from one meter."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The determinant of a rotation matrix is:",
+   "opciones": [
+    "0",
+    "−1",
+    "+1",
+    "Depends on the angle"
+   ],
+   "correcta": "c",
+   "explicacion": "The proper rotation matrices have det(R) = +1.",
+   "explicacion_voz": "The proper rotation matrices have det(R) = +1."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The inverse of a rotation matrix is:",
+   "opciones": [
+    "Its transposed",
+    "It's opposite",
+    "Herself",
+    "Its determinant"
+   ],
+   "correcta": "a",
+   "explicacion": "R⁻¹ = Rᵀ, because it is orthogonal.",
+   "explicacion_voz": "R⁻¹ = Rᵀ, because it is orthogonal."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In DH, the parameter that represents the link length is:",
+   "opciones": [
+    "θ",
+    "d",
+    "α",
+    "to"
+   ],
+   "correcta": "d",
+   "explicacion": "aᵢ is the length of the link, measured along x.",
+   "explicacion_voz": "aᵢ is the length of the link, measured along x."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A plane arm has l₁ = 1 m and l₂ = 0.5 m, with θ₁ = 30° and θ₂ = 60°. Calculates the position of the end effector and its orientation. Then apply a 90° rotation in z with translation p = (2, 1, 0) to the point (1, 0, 0).",
+   "narracion_enunciado": "A flat arm has links of one and zero point five meters, with angles of thirty and sixty degrees. Calculates the position of the end effector and its orientation. Then it applies a ninety degree z rotation with translation of two, one, zero to the point one, zero, zero.",
+   "solucion": [
+    "**x** = 1·cos30° + 0.5·cos90° = 0.866 + 0 = **0.866 m**",
+    "**y** = 1·sin30° + 0.5·sin90° = 0.5 + 0.5 = **1.0 m**",
+    "**Orientation** φ = 30° + 60° = **90°**",
+    "Point: R_z(90°)·(1,0,0) = **(0, 1, 0)**",
+    "More translation: (0,1,0) + (2,1,0) = **(2, 2, 0)**"
+   ],
+   "narracion_solucion": [
+    "The x coordinate is cosine of thirty plus zero point five times cosine of ninety, zero point eight hundred and sixty-six meters. The y coordinate is sine of thirty plus zero point five times sine of ninety, one meter. The orientation is thirty plus sixty, ninety degrees. For the point, rotating one, zero, zero ninety degrees in z gives zero, one, zero, and adding the translation of two, one, zero gives two, two, zero."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**R⁻¹ = Rᵀ** and **det R = +1**",
+    "**T = [[R, p],[0, 1]]**; string **T₀ₙ = T₀₁·T₁₂·…**",
+    "DH: **θ, d, a, α**",
+    "**Direct kinematics**: joints → effector pose",
+    "Arm 2R: **x = l₁cosθ₁ + l₂cos(θ₁+θ₂)**"
+   ],
+   "narracion": [
+    "To take to the exam: the rotations satisfy R inverse equal to R transposed and determinant one. The homogeneous transformation combines rotation and translation, and the chains are multiplied in order. Denavit Hartenberg's four parameters are theta, d, a, and alpha. Direct kinematics lead from the joint variables to the pose of the end effector."
+   ]
+  }
+ ]
+}

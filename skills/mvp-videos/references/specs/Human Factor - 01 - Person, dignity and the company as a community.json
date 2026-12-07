@@ -1,0 +1,196 @@
+{
+ "curso": "Human Factor",
+ "tema": "Person, dignity and the company as a community",
+ "aviso": "Based on the syllabus and course readings (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 1",
+   "titulo": "Person, dignity and the company as a community",
+   "subtitulo": "The anthropological foundation of people management",
+   "narracion": [
+    "In this video we see the anthropological foundation of people management: what the person and their dignity are, the dignity of work, the decalogue of good work, and the company understood as a community of people."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Person and dignity",
+   "a": {
+    "tag": "The person",
+    "color": "verde",
+    "items": [
+     "Being **rational** and endowed with **freedom**",
+     "He has **intelligence** and **will**",
+     "It is subject, not a simple resource",
+     "It is an **individual and social** being"
+    ]
+   },
+   "b": {
+    "tag": "The dignity",
+    "color": "rojo",
+    "items": [
+     "**Inherent value** for the mere fact of being a person",
+     "It is **essential**, not accidental (it does not depend on being rich, poor, healthy or sick)",
+     "It is **respected** by workers, employers, clients and suppliers"
+    ]
+   },
+   "narracion": [
+    "The person is a rational being, endowed with freedom, with intelligence and will. It is a subject, not a simple resource, and it is an individual and social being.",
+    "Dignity is the inherent value of the person simply for being one. It is essential, not accidental: it does not depend on being rich or poor, healthy or sick. It is respected by workers, employers, clients and suppliers."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Dignity at work",
+   "a": {
+    "tag": "What do you take care of her?",
+    "color": "verde",
+    "items": [
+     "Equality of **access** to the position, without discrimination",
+     "**Security** that protects life and integrity",
+     "**Respectful** treatment and free from harassment",
+     "Freedom to **work**"
+    ]
+   },
+   "b": {
+    "tag": "What offends her?",
+    "color": "rojo",
+    "items": [
+     "**humiliating** or discriminatory treatment",
+     "**Violence** and legal inequality",
+     "**Discrimination** salary or conditions",
+     "Lack of **security** and workplace harassment"
+    ]
+   },
+   "narracion": [
+    "Dignity at work is appreciated for with equal access to the position, without discrimination, with security that protects life and integrity, with respectful treatment free of harassment, and with freedom to work.",
+    "She is offended by humiliating or discriminatory treatment, violence, wage or condition discrimination, lack of security and workplace harassment."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Key idea about work",
+   "columnas": [
+    "Ask",
+    "Answer"
+   ],
+   "filas": [
+    [
+     "Where does the dignity of work reside?",
+     "In the **person** who does it, not in the type of work"
+    ],
+    [
+     "What makes work worthy?",
+     "The **worker** makes it worthy"
+    ],
+    [
+     "What is a good job?",
+     "Integrate **salary, schedule and relationships**"
+    ],
+    [
+     "First requirement of good work?",
+     "**Take care of the dignity** of the person"
+    ]
+   ],
+   "nota": "Decalogue of Good Work (Job for a Brother): minimum conditions, beyond the legal ones",
+   "narracion": [
+    "All work is dignified because it is carried out by a person: the dignity of work lies in the person, not in the type of work. A good job is not reduced to a good salary, a good schedule or good relationships separately; integrate those factors. The first requirement of good work, according to the Decalogue, is to take care of the dignity of the person."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "The company as a community of people",
+   "a": {
+    "tag": "Key ideas",
+    "color": "verde",
+    "items": [
+     "Community of people that lives together for up to **three quarters** of their time",
+     "Ask for **participation and collaboration**, not class struggle",
+     "**common** interests, not conflicting",
+     "**productivity** increases real wages and profits"
+    ]
+   },
+   "b": {
+    "tag": "Trust and leadership",
+    "color": "rojo",
+    "items": [
+     "**sincere and reciprocal** information → trust → solidarity",
+     "Trust is **earned** and built",
+     "The leader seeks the **common good**",
+     "You must **inform yourself about reality** to decide"
+    ]
+   },
+   "narracion": [
+    "The company is a community of people who coexist up to three quarters of their available time. It demands participation and collaboration, not class struggle, because interests are common. And productivity is the healthy means to raise real wages and profits.",
+    "Sincere and reciprocal information engenders trust, and trust engenders solidarity; Trust is earned and built. The leader seeks the common good and must inform himself about reality to decide."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The dignity of the person is:",
+   "opciones": [
+    "Accidental, depends on your position",
+    "Essential, for the mere fact of being a person",
+    "A reward for good performance",
+    "A quality of employers"
+   ],
+   "correcta": "b",
+   "explicacion": "It is not accidental: no one lacks dignity.",
+   "explicacion_voz": "It is not accidental: no one lacks dignity."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Where does the dignity of work reside?",
+   "opciones": [
+    "on the salary",
+    "In the prestige of the position",
+    "in ancient times",
+    "In the person who does it"
+   ],
+   "correcta": "d",
+   "explicacion": "The person is the one who makes any job worthy.",
+   "explicacion_voz": "The person is the one who makes any job worthy."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to the reading, trust in the company comes from:",
+   "opciones": [
+    "Sincere and reciprocal information",
+    "constant surveillance",
+    "Individual awards",
+    "Isolate teams"
+   ],
+   "correcta": "a",
+   "explicacion": "Honest information breeds trust, and trust breeds solidarity.",
+   "explicacion_voz": "Honest information breeds trust, and trust breeds solidarity."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In a technology company, a female engineer is paid less than a colleague with the same position, and the support team works without a security protocol. The manager says that the support area \"is a minor job.\" (a) What principle of dignity is violated in each situation? (b) What do you respond to the manager's statement? (c) What would you propose to build trust?",
+   "narracion_enunciado": "In a technology company, a female engineer is paid less than a colleague with the same position, and the support team works without a security protocol. The manager says that support is a minor job. What principle of dignity is violated in each situation, what responds to the manager's statement, and what would you propose to build trust.",
+   "solucion": [
+    "Unequal payment: **salary discrimination** → lack of dignity and equal conditions",
+    "Without security protocol: life and integrity are put at risk",
+    "The dignity of work **does not depend on the type of work**, but on the **person** who does it",
+    "Trust: **inform honestly** and reciprocally about decisions and salaries",
+    "**Participation and collaboration** approach, with the **common good** as an objective"
+   ],
+   "narracion_solucion": [
+    "Unequal pay is wage discrimination, a lack of dignity and equal conditions. The lack of security protocol puts life and integrity at risk. The manager's statement is answered that the dignity of work does not depend on the type of work but on the person who does it. To build trust, decisions and salaries are honestly and reciprocally informed, with a focus on participation and collaboration, and the common good as an objective."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Person**: rational, free, with intelligence and will",
+    "**Dignity**: inherent and **essential** value",
+    "The dignity of work is in the **person**, not in the type of work",
+    "Good job: integrate **salary, schedule and relationships**",
+    "Company = **community** of people: participation, **trust**, common good"
+   ],
+   "narracion": [
+    "To take the exam: the person is a rational and free being, with intelligence and will. Your dignity is an inherent and essential value. The dignity of work is in the person, not in the type of work. A good job integrates salary, hours and relationships. And the company is a community of people, with participation, trust and the common good as its objective."
+   ]
+  }
+ ]
+}

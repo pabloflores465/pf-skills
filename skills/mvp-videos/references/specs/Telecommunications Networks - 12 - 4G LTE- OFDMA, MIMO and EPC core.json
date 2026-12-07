@@ -1,0 +1,217 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "4G LTE: OFDMA, MIMO and EPC core",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 12",
+   "titulo": "==4G LTE==: OFDMA, MIMO and EPC core",
+   "subtitulo": "eNodeB · MME · SGW · PGW · HSS · PCRF · IMS",
+   "narracion": [
+    "Review of telecommunications networks. Topic twelve, the last one: four G L T E. O F D M A, M I M O and the core E P C. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is 4G LTE?",
+   "items": [
+    "**LTE** = **Long Term Evolution**: evolution of previous mobile networks, such as 3G",
+    "According to **ITU**, a network is 4G if it reaches **100 Mbps in motion** and **1 Gbps at rest**",
+    "**IP-based**: packet switching",
+    "Between **5 and 10 times faster** than 3G; Typical speeds of **5 to 100 Mbps** downstream and **2 to 50 Mbps** upstream"
+   ],
+   "narracion": [
+    "L T E stands for long-term evolution: it is the evolution of previous mobile networks, such as three G. According to the U I T, a network is four G if it reaches one hundred megabits in motion and one gigabit at rest. It is based on IP, with packet switching. It is five to ten times faster than three G, with typical speeds of five to one hundred megabits downstream and two to fifty megabits upstream."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Techniques that improve efficiency",
+   "columnas": [
+    "Technique",
+    "What are you doing",
+    "Benefit"
+   ],
+   "filas": [
+    [
+     "**OFDMA**",
+     "**Orthogonal subcarriers** per user",
+     "More **users** without interfering"
+    ],
+    [
+     "**MIMO**",
+     "**Multiple antennas** (Tx and Rx)",
+     "Better **signal** and more speed"
+    ],
+    [
+     "**QAM avanzada**",
+     "More symbols for **amplitude and phase**",
+     "More **bits per symbol**"
+    ],
+    [
+     "**Resultado**",
+     "Higher **spectral efficiency**",
+     "More data and **lower latency**"
+    ]
+   ],
+   "nota": "OFDMA = Orthogonal Frequency Division Multiple Access MIMO = Multiple Input Multiple Output",
+   "narracion": [
+    "O F D M A divides the bandwidth into orthogonal subcarriers assigned to different users: more users without interfering and greater capacity. M I M O uses multiple transmit and receive antennas: better signal quality, less interference and more speed. Advanced Q A M uses more symbols with combinations of amplitude and phase: more bits per symbol. The result is greater spectral efficiency and lower latency."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "LTE architecture",
+   "nodos": [
+    {
+     "titulo": "UE",
+     "texto": "User terminal"
+    },
+    {
+     "titulo": "eNodeB",
+     "texto": "Base station (E-UTRAN)"
+    },
+    {
+     "titulo": "EPC",
+     "texto": "MME, SGW, PGW, HSS, PCRF"
+    },
+    {
+     "titulo": "External networks",
+     "texto": "Internet, IMS"
+    }
+   ],
+   "pie": "The eNodeB integrates access functions in a single point; EPC is the IP-based core",
+   "narracion": [
+    "The architecture goes from the user terminal to the e Node B, the base station of the E UTRAN access network, then to the E P C core, which includes M M E, S G W, P G W, H S S and P C R F, and finally to external networks, such as the Internet and I M S. The e Node B integrates the access functions at a single point, and the E P C is the core based on I P."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Elements of the EPC",
+   "columnas": [
+    "elements",
+    "function"
+   ],
+   "filas": [
+    [
+     "**eNodeB**",
+     "Transmits IP packets, manages **radio resources**, **handover** and **power control**; choose the **MME**"
+    ],
+    [
+     "**MME**",
+     "**Control plane**: signaling, **mobility**, authentication; **select SGW and PGW**"
+    ],
+    [
+     "**SGW**",
+     "**Route user packets** and control handover between eNodeB"
+    ],
+    [
+     "**PGW**",
+     "**Gateway** to external networks; **assigns IP addresses**"
+    ],
+    [
+     "**HSS**",
+     "**Subscriber Database** (**HLR + AuC**): Authentication and Authorization"
+    ],
+    [
+     "**PCRF**",
+     "**Policies, charging** and **QoS** control"
+    ]
+   ],
+   "nota": "HLR + AuC of 2G/3G are centralized in the HSS",
+   "narracion": [
+    "The e Node B transmits I P packets, manages radio resources, handover and power control, and chooses the M M E. The M M E is the control plane: signaling, mobility and authentication, and selects the S G W and the P G W. The S G W routes the user packets and controls the handover between e Node B. The P G W is the gateway to external networks and assigns I P addresses. The H S S is the subscriber database: it centralizes the H L R and the A u C. And the P C R F manages policies, pricing and quality of service."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "IMS and applications",
+   "a": {
+    "tag": "IMS (IP Multimedia Subsystem)",
+    "color": "verde",
+    "items": [
+     "Platform that gives **intelligence** to the network",
+     "Based on **SIP**; allows **VoLTE** (voice over LTE)",
+     "**P-CSCF, I-CSCF, S-CSCF**",
+     "**SBC** controls signaling with external networks"
+    ]
+   },
+   "b": {
+    "tag": "4G applications",
+    "items": [
+     "**HD/4K Streaming**, Video Conferencing, Online Gaming",
+     "**M2M and IoT** in industry",
+     "**Remote monitoring** and predictive maintenance",
+     "**Logistics**, augmented and virtual reality; **5G** as successor"
+    ]
+   },
+   "narracion": [
+    "The I M S is the platform that gives intelligence to the network. It is based on S I P and enables VoLTE, voice over L T E. It includes P C S C F, I C S C F and S C S C F, and the S B C controls signaling with external networks.",
+    "Applications: H D and four K streaming, video conferencing and online gaming; M two M and I or T in industry; remote monitoring and predictive maintenance; and logistics, augmented and virtual reality. The successor is five G."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which element of the EPC assigns IP addresses to terminals and outputs to external networks?",
+   "opciones": [
+    "MME",
+    "SGW",
+    "PGW",
+    "HSS"
+   ],
+   "correcta": "c",
+   "explicacion": "The PGW is the gateway to other networks and assigns IPs.",
+   "explicacion_voz": "The P G W is the gateway to other networks and assigns the I P addresses."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "MIMO consists of:",
+   "opciones": [
+    "Use multiple transmit and receive antennas",
+    "Split time into slots",
+    "Use a single 200 kHz carrier",
+    "Use 53-byte cells"
+   ],
+   "correcta": "a",
+   "explicacion": "MIMO = Multiple Input Multiple Output.",
+   "explicacion_voz": "M I M O means multiple inputs and multiple outputs."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "LTE HSS centralizes the functions of:",
+   "opciones": [
+    "MSC and BSC",
+    "RNC and Node B",
+    "SGSN and GGSN",
+    "HLR and AuC"
+   ],
+   "correcta": "d",
+   "explicacion": "HSS = HLR + AuC: Subscriber database and authentication.",
+   "explicacion_voz": "H S S is H L R plus A u C: Subscriber database and authentication."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A user calls over VoLTE, downloads a video, and moves between two eNodeBs. (1) What element does the SGW and PGW select? (2) Who controls the handover between eNodeBs at the user plane? (3) Which platform supports voice over LTE? (4) What technique allows multiple users to share bandwidth without interfering with each other? ==Solve.==",
+   "narracion_enunciado": "Applied case. A user calls over VoLTE, downloads a video, and moves between two Node Bs. One: which element selects the S G W and the P G W. Two: who controls the handover between the Node B in the user plane. Three: what platform supports voice over L T E. Four: what technique allows several users to share bandwidth without interfering with each other. Solve.",
+   "solucion": [
+    "(1) The **MME** (control plane)",
+    "(2) The **SGW** (also the eNodeB manages the radio handover)",
+    "(3) The **IMS**, based on **SIP**, with the **SBC**",
+    "(4) **OFDMA**: orthogonal subcarriers per user"
+   ],
+   "narracion_solucion": "Proposal. One: the M M E, in the control plane. Two: the S G W; e Node B also manages radio handover. Three: the I M S, based on S I P, with the S B C. And four: O F D M A, with orthogonal subcarriers for each user."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4G (ITU):** 100 Mbps moving and 1 Gbps at rest; **LTE** = evolution, IP based",
+    "**OFDMA, MIMO and advanced QAM** → spectral efficiency and low latency",
+    "**eNodeB + EPC:** **MME** (control), **SGW**, **PGW** (IP and egress), **HSS** (HLR+AuC), **PCRF** (policies)",
+    "**IMS/SIP/SBC** for VoLTE · uses: streaming, IoT/M2M, industry 4.0 · successor: **5G**"
+   ],
+   "narracion": [
+    "To take the exam. Four G, according to the U I T, is one hundred megabits in motion and one gigabit at rest; L T E is the evolution, based on I P. O F D M A, M I M O and advanced Q A M give spectral efficiency and low latency. The architecture is e Node B plus E P C: M M E for control, S G W, P G W for I P and output, H S S bringing together H L R and A u C, and P C R F for policies. The I M S with S I P and S B C gives VoLTE. It is used in streaming, I or T, M two M and industry four point zero, and the successor is five G."
+   ]
+  }
+ ]
+}

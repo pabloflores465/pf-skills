@@ -1,0 +1,209 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Costs: estimate, reserves and baseline",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 8",
+   "titulo": "Costs: estimate, reserves and baseline",
+   "subtitulo": "From cost per activity to budget and financing",
+   "narracion": [
+    "In this video we see how project costs are estimated, the difference between contingency reserve and management reserve, the cost baseline and financing requirements."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Bottom up cost estimate",
+   "nodos": [
+    {
+     "titulo": "Activity",
+     "texto": "Personnel, materials, equipment, licenses"
+    },
+    {
+     "titulo": "Deliverable",
+     "texto": "Sum of activities"
+    },
+    {
+     "titulo": "Phase",
+     "texto": "Sum of deliverables"
+    },
+    {
+     "titulo": "Total",
+     "texto": "Project estimate"
+    }
+   ],
+   "pie": "The cost of each identified resource is estimated and added upwards, from activity to total.",
+   "narracion": [
+    "The estimate is bottom up. The cost of each activity is estimated according to its resources: personnel, materials, equipment and licenses. Then the activities of each deliverable, the deliverables of each phase, are added, and the total estimate of the project is obtained."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Cost of an activity",
+   "formulas": [
+    {
+     "nombre": "Staff",
+     "expr": "Cost = rate × hours",
+     "nota": "hours of effort for each resource"
+    },
+    {
+     "nombre": "Activity cost",
+     "expr": "Personnel + materials + equipment",
+     "nota": "licenses included if applicable"
+    },
+    {
+     "nombre": "Example",
+     "expr": "40 h × Q150 + Q2,500 + Q1,000 = Q9,500",
+     "nota": "6,000 personnel + 2,500 materials + 1,000 equipment"
+    }
+   ],
+   "narracion": [
+    "The cost of an activity adds personnel, which is the rate for the hours of effort, plus materials, equipment and licenses. For example, forty hours at one hundred and fifty quetzales is six thousand; plus two thousand five hundred materials and one thousand equipment: nine thousand five hundred quetzales."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Reservations",
+   "a": {
+    "tag": "Contingency reserve",
+    "color": "verde",
+    "items": [
+     "For **known risks** and cost variations",
+     "It is defined after **risk analysis**",
+     "This is usually % of the activity (e.g. 5%)",
+     "The team can use it **without** additional authorization"
+    ]
+   },
+   "b": {
+    "tag": "Management reserve",
+    "color": "rojo",
+    "items": [
+     "For the **unknown** (unforeseen events)",
+     "According to the finance management plan",
+     "Typically 5%–10% of **baseline**",
+     "Requires **authorization** to use"
+    ]
+   },
+   "narracion": [
+    "The contingency reserve covers known risks and cost variations. It is defined after risk analysis, is usually a percentage of the activity, and can be used by the team without additional authorization.",
+    "The management reserve covers the unknown. It is defined by the financial management plan, is usually between five and ten percent of the baseline, and requires authorization to use."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "From estimates to budget",
+   "formulas": [
+    {
+     "nombre": "Cost Baseline",
+     "expr": "Estimaciones + contingencia",
+     "nota": "It is what is controlled with the schedule"
+    },
+    {
+     "nombre": "Project budget",
+     "expr": "Baseline + management reserve",
+     "nota": "total amount approved"
+    },
+    {
+     "nombre": "Authorization",
+     "expr": "Budget + authorization = baseline",
+     "nota": "it is not changed without change control"
+    }
+   ],
+   "narracion": [
+    "The cost baseline is the sum of the estimates plus the contingency. The project budget is the baseline plus the management reserve: the total amount. And the budget, along with the authorization, becomes the approved baseline, which only changes with change control."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Financing requirements",
+   "pasos": [
+    {
+     "titulo": "Export tasks and schedule dates",
+     "texto": ""
+    },
+    {
+     "titulo": "Assign cost and payment method (start, close or accumulated)",
+     "texto": ""
+    },
+    {
+     "titulo": "Sort by payment date and accumulate",
+     "texto": ""
+    },
+    {
+     "titulo": "Graph the cost curve and financing",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To build the funding requirements: first, export the tasks and dates from the schedule. Second, assign the cost of each task and its payment method: at the beginning, at closing or accumulated. Third, sort by payment date and calculate the accumulated cost. And fourth, graph the cost curve and financing requirements by period."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The contingency reserve is used to:",
+   "opciones": [
+    "The unknown",
+    "Scope changes",
+    "Known risks and cost variations",
+    "Pay bonuses"
+   ],
+   "correcta": "c",
+   "explicacion": "Covers identified risks; the unknown is the management reserve.",
+   "explicacion_voz": "Covers identified risks; the unknown is the management reserve."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Baseline of Q52,500 and management reserve of 10%. The total budget is:",
+   "opciones": [
+    "Q57,750",
+    "Q52,510",
+    "Q5,250",
+    "Q47,250"
+   ],
+   "correcta": "a",
+   "explicacion": "52,500 + 5,250 = Q57,750.",
+   "explicacion_voz": "52,500 + 5,250 = 57,750 quetzales."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The bottom up estimate is calculated:",
+   "opciones": [
+    "With a previous project",
+    "With a percentage of the total",
+    "With the customer's opinion",
+    "Adding activities, deliverables and phases"
+   ],
+   "correcta": "d",
+   "explicacion": "Each activity is estimated and added upwards.",
+   "explicacion_voz": "Each activity is estimated and added upwards."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Three activities cost A = Q10,000, B = Q25,000 and C = Q15,000. The contingency is 5% of each activity and the management reserve is 5% of the baseline. (a) Baseline. (b) Management reserve. (c) Total budget.",
+   "narracion_enunciado": "Three activities cost ten thousand, twenty-five thousand and fifteen thousand quetzales. The contingency is five percent of each activity and the management reserve is five percent of the baseline. Calculates the baseline, management reserve and total budget.",
+   "solucion": [
+    "Estimaciones = 10,000 + 25,000 + 15,000 = **Q50,000**",
+    "Contingencia = 5 % × 50,000 = **Q2,500**",
+    "Baseline = 50,000 + 2,500 = **Q52,500**",
+    "Management reserve = 5% × 52,500 = **Q2,625**",
+    "Presupuesto = 52,500 + 2,625 = **Q55,125**"
+   ],
+   "narracion_solucion": [
+    "Estimates add up to fifty thousand quetzales. The contingency is five percent: two thousand five hundred. The baseline is fifty-two thousand five hundred. The management reserve is five percent of the baseline: two thousand six hundred and twenty-five. And the total budget is fifty-five thousand one hundred twenty-five quetzales."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Activity cost = **personnel + materials + equipment**",
+    "Estimation **bottom up**: activity → deliverable → phase",
+    "**Contingency**: known risks · team uses it",
+    "**Management reserve**: the unknown · requires authorization",
+    "**Baseline** = estimates + contingency · **budget** = baseline + management reserve"
+   ],
+   "narracion": [
+    "Takeaway for the exam: The cost of an activity is personnel plus materials plus equipment, and is estimated from the bottom up. The contingency covers known risks and the team uses it. The management reserve covers the unknown and requires authorization. The baseline is the estimates plus the contingency, and the budget is the baseline plus the management reserve."
+   ]
+  }
+ ]
+}

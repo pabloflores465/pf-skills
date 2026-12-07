@@ -1,0 +1,216 @@
+{
+ "curso": "Security",
+ "tema": "Access control",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 3",
+   "titulo": "==Access control==",
+   "subtitulo": "Types · AAA services · categories · factors · DAC, MAC and RBAC models",
+   "narracion": [
+    "Security review. Topic three: access control. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is access control?",
+   "items": [
+    "The ability to **allow or deny** the use of an **object** (resource or system) to a **subject** (user, process, service)",
+    "Answers **who**, **what** and **when** (**who, what, when**); here the **when** matters most",
+    "It can be applied by **object** or by **activity**",
+    "Its goal is to **reduce risk**"
+   ],
+   "narracion": [
+    "Access control is the ability to allow or deny the use of an object, such as a resource or system, to a subject, which can be a user, a process or a service. It answers who, what and when; here the when matters most. It can be applied by object or by activity. And its goal is to reduce risk."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of access control (by function)",
+   "columnas": [
+    "Type",
+    "What it does"
+   ],
+   "filas": [
+    [
+     "**Preventive**",
+     "**Prevents** the incident (roles, restrictions)"
+    ],
+    [
+     "**Detective**",
+     "**Detects** the suspicious (logs, cameras)"
+    ],
+    [
+     "**Corrective**",
+     "**Remediates**; mitigates **temporarily**"
+    ],
+    [
+     "**Deterrent**",
+     "**Discourages** the attacker (warnings)"
+    ],
+    [
+     "**Recovery**",
+     "**Restors**; takes time (affects **availability**)"
+    ],
+    [
+     "**Compensating**",
+     "**Alternative path** to the same end"
+    ]
+   ],
+   "nota": "All seek to reduce risk; the corrective one only temporarily mitigates",
+   "narracion": [
+    "The types of access control by function. The preventive one prevents the incident: roles and restrictions. The detective one detects suspicious behavior: logs, alerts and cameras. The corrective one remediates the violation and only mitigates temporarily: for example, blocking a user. The deterrent one discourages the attacker: warnings and sanctions. The recovery one restores systems or data; it takes time and affects availability: backups. And the compensating one offers an alternative path to the same end, and reduces recovery time."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Access control services (AAA)",
+   "pasos": [
+    {
+     "titulo": "1. Identification",
+     "texto": "The subject states who it is (user)"
+    },
+    {
+     "titulo": "2. Authentication",
+     "texto": "It proves it is who it claims to be (password, token, biometrics)"
+    },
+    {
+     "titulo": "3. Authorization",
+     "texto": "Permissions are granted by user or role (whitelist / blacklist)"
+    },
+    {
+     "titulo": "4. Auditing (accountability)",
+     "texto": "Actions are recorded: responsibility and legal evidence"
+    }
+   ],
+   "narracion": [
+    "Access control services, A A A. One: identification; the subject states who it is. Two: authentication; it proves it is who it claims to be, with a password, token or biometrics. Three: authorization; Permissions are granted by user or role, with whitelists or blacklists. And four: auditing or accountability; actions are recorded, to provide responsibility and legal evidence."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Control categories and authentication factors",
+   "a": {
+    "tag": "Categories",
+    "color": "verde",
+    "items": [
+     "**Administrative:** policies, **account** management, **logs** and records",
+     "**Technical:** **authentication (LDAP)**, encryption, firewalls",
+     "**Physical:** doors, locks, guards, fences",
+     "With **SLAs**, a provider can be required to provide physical control"
+    ]
+   },
+   "b": {
+    "tag": "Authentication factors",
+    "items": [
+     "**Something I know:** password or PIN (**1 factor**)",
+     "**Something I have:** token, card, phone (**2 factors**)",
+     "**Something I am:** fingerprint, face (**3 factors**)",
+     "**More factors = more security** · **SSO**: a single authentication for several systems"
+    ]
+   },
+   "narracion": [
+    "The control categories. Administrative: policies, account management, logs and records. Technical: authentication, with L D A P, encryption and firewalls. Physical: doors, locks, guards and fences. With S L A, a provider can be required to provide physical control.",
+    "The authentication factors. Something I know: password or P I N, one factor. Something I have: token, card or phone, two factors. Something I am: fingerprint or face, three factors. More factors means more security. And S S O allows a single authentication for several systems."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Access control models",
+   "columnas": [
+    "model",
+    "Who decides",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "**DAC** (discretionary)",
+     "The **owner** of the object",
+     "Grants permissions to users or groups (**rwx**)"
+    ],
+    [
+     "**MAC** (mandatory)",
+     "The **system** (central policies)",
+     "**Classification labels** (secret, confidential…)"
+    ],
+    [
+     "**RBAC** (role-based)",
+     "The **organization**",
+     "Permissions by **role** (e.g. finance, administrator)"
+    ],
+    [
+     "**ABAC** (attribute-based)",
+     "A **dynamic policy**",
+     "User, resource, time, location"
+    ]
+   ],
+   "nota": "Linux: r = 4, w = 2, x = 1 · example 640 → owner rw-, group r--, others ---. Directory: Active Directory and LDAP",
+   "narracion": [
+    "In the D A C model, discretionary, the owner of the object decides and grants permissions to users or groups, with read, write and execute. In M A C, mandatory, the system decides with central policies and classification labels. In R B A C, role-based, the organization grants permissions by role, such as finance or administrator. And in A B A C, attribute-based, a dynamic policy uses user, resource, time and location. In Linux, r is four, w is two and x is one; for example, six hundred forty is owner read and write, group read and others nothing. And the directories are Active Directory and L D A P."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A fingerprint is an authentication factor of the type:",
+   "opciones": [
+    "Something I know",
+    "Something I have",
+    "Something I am",
+    "Something I wrote"
+   ],
+   "correcta": "c",
+   "explicacion": "Biometrics are inherent to the person: something I am.",
+   "explicacion_voz": "Biometrics are inherent to the person: something I am."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the RBAC model, permissions are assigned according to:",
+   "opciones": [
+    "The user's role",
+    "The time of day only",
+    "The password",
+    "The file name"
+   ],
+   "correcta": "a",
+   "explicacion": "Permissions are grouped by role and assigned to users.",
+   "explicacion_voz": "Permissions are grouped by role and assigned to users."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A sign reading \"authorized personnel only\" is a control of type:",
+   "opciones": [
+    "Corrective",
+    "Detective",
+    "Recovery",
+    "Deterrent"
+   ],
+   "correcta": "d",
+   "explicacion": "It seeks to discourage the attacker.",
+   "explicacion_voz": "It seeks to discourage the attacker."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank requires a password and a code on the phone to log in. (1) How many factors and of what type? (2) A file has permissions 750: what can each one do? (3) A camera in the vault, what type of control is it? (4) After an attack, the compromised account is blocked: what type? ==Solve.==",
+   "narracion_enunciado": "Applied case. A bank requires a password and a code on the phone to log in. One: how many factors and of what type. Two: a file has permissions seven hundred fifty; what can each one do. Three: a camera in the vault, what type of control is it. Four: after an attack, the compromised account is blocked; what type. Solve.",
+   "solucion": [
+    "(1) **2 factors**: **something I know** (password) + **something I have** (phone)",
+    "(2) **750 = rwxr-x---**: owner **rwx**, group **r-x**, others **nothing**",
+    "(3) **Detective** (and also **deterrent**), **physical** category",
+    "(4) **Corrective**: it temporarily mitigates the violation"
+   ],
+   "narracion_solucion": "Proposal. One: two factors; something I know, the password, and something I have, the phone. Two: seven hundred fifty is r w x, r dash x, dash dash dash: the owner reads, writes and executes; the group reads and executes; and others do nothing. Three: the camera is a detective control, and also deterrent, of the physical category. And four: blocking the account is a corrective control, because it temporarily mitigates the violation."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Access control:** allow or deny a subject the use of an object (who, what, when)",
+    "**Types:** preventive, detective, corrective, deterrent, recovery, compensating",
+    "**AAA:** identification, authentication, authorization, auditing · **3 factors:** know, have, am",
+    "**Models:** DAC (owner) · MAC (system) · RBAC (roles) · ABAC (attributes)"
+   ],
+   "narracion": [
+    "For the exam. Access control allows or denies a subject the use of an object: who, what and when. The types are preventive, detective, corrective, deterrent, recovery and compensating. A A A is identification, authentication, authorization and auditing, and the three factors are something I know, something I have and something I am. And the models are D A C, by the owner; M A C, by the system; R B A C, by roles; and A B A C, by attributes."
+   ]
+  }
+ ]
+}

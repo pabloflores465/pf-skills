@@ -1,0 +1,197 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Continuous integration and delivery (CI/CD) and distributed applications",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 11",
+   "titulo": "==CI/CD== and distributed applications",
+   "subtitulo": "Continuous integration · continuous delivery · characteristics of distributed systems",
+   "narracion": [
+    "Systems architecture review. Topic eleven: integration and continuous delivery, and distributed applications. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Continuous Integration (CI)",
+   "items": [
+    "Developers **merge their changes regularly** into a central repository; **automated builds and tests** are then executed",
+    "Born from **agile methodologies** and continuous delivery",
+    "It has an **automation** component and a **cultural** component",
+    "Goals: **find bugs faster**, improve quality and reduce time to validate and release"
+   ],
+   "narracion": [
+    "In continuous integration, developers merge their changes regularly into a central repository, and then automated builds and tests are run. It was born from agile methodologies, and has an automation component and a cultural component. Your goals are to find bugs faster, improve quality, and reduce time to validate and release."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "How CI/CD works",
+   "nodos": [
+    {
+     "titulo": "Commit",
+     "texto": "changes to the shared repository (Git)"
+    },
+    {
+     "titulo": "CI",
+     "texto": "compile and run unit tests automatically"
+    },
+    {
+     "titulo": "Continuous delivery",
+     "texto": "test and prepare for launch"
+    },
+    {
+     "titulo": "Production",
+     "texto": "deployment"
+    }
+   ],
+   "pie": "**Continuous delivery:** changes are created, tested, and **ready** for production. CI expands into delivery.",
+   "narracion": [
+    "Developers make frequent commits to a shared repository, such as Git. The continuous integration service builds and runs unit tests automatically to detect errors immediately.",
+    "Continuous delivery expands continuous integration: changes are automatically created, tested, and prepared for release to production."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Benefits of continuous integration",
+   "a": {
+    "tag": "Benefits",
+    "color": "verde",
+    "items": [
+     "**Bugs** found and fixed **faster**",
+     "**Faster** and frequent updates",
+     "Greater **productivity**: fewer manual tasks and fewer errors for clients"
+    ]
+   },
+   "b": {
+    "tag": "Before CI",
+    "color": "rojo",
+    "items": [
+     "Working **isolated** for long periods",
+     "Fusions **difficult and slow**",
+     "Errors **accumulated** without correction"
+    ]
+   },
+   "narracion": [
+    "The benefits: bugs found and fixed faster, faster and more frequent updates, and greater productivity because manual tasks are eliminated. Previously, developers worked in isolation for long periods, mergers were difficult, and bugs piled up unfixed."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Distributed applications",
+   "items": [
+    "They run on **several computers on a network at the same time**, on servers or in the cloud",
+    "Two programs: **client software** (accesses the data) and **server software** or cloud (processes it)",
+    "If one component goes down, it can **failover** to another",
+    "They are usually deployed in the **cloud** and with **containers** (Docker)"
+   ],
+   "narracion": [
+    "Distributed applications run on multiple computers on a network at the same time, on servers or in the cloud. They are divided into client software, which accesses the data, and server or cloud software, which processes it. If one component goes down, it can fail over to another. They are usually deployed in the cloud and with containers such as Docker."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Six characteristics of distributed systems",
+   "columnas": [
+    "Features",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Resource sharing",
+     "Shared hardware and software, with a **resource manager**"
+    ],
+    [
+     "Openness",
+     "Standard protocols and **public interfaces**; hardware and software from different manufacturers"
+    ],
+    [
+     "Concurrence",
+     "Several processes in parallel: **M computers, up to M processes**"
+    ],
+    [
+     "Scalability",
+     "Grow by adding resources"
+    ],
+    [
+     "fault tolerance",
+     "Continue operating if a component fails"
+    ],
+    [
+     "Transparency",
+     "Hide the distribution from the user"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Six features: resource sharing, with a resource manager; openness, with standard protocols and public interfaces; concurrency, several processes in parallel; scalability; fault tolerance; and transparency, which hides the distribution from the user."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a key objective of continuous integration?",
+   "opciones": [
+    "Remove version control",
+    "Find and fix bugs faster",
+    "Avoid automated tests",
+    "Working in isolation for months"
+   ],
+   "correcta": "b",
+   "explicacion": "CI seeks to find bugs quickly, improve quality, and shorten release.",
+   "explicacion_voz": "Continuous integration seeks to find errors quickly, improve quality, and shorten release time."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What does continuous delivery add over continuous integration?",
+   "opciones": [
+    "Nothing",
+    "Compilation only",
+    "Automatically prepare changes for release to production",
+    "Eliminate unit tests"
+   ],
+   "correcta": "c",
+   "explicacion": "Continuous delivery creates, tests, and prepares changes for production.",
+   "explicacion_voz": "Continuous delivery automatically creates, tests, and prepares changes for production."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A system uses standard protocols and published interfaces to combine hardware from different manufacturers. What feature is it?",
+   "opciones": [
+    "Transparency",
+    "Concurrence",
+    "Opening",
+    "Scalability"
+   ],
+   "correcta": "c",
+   "explicacion": "Openness: standard protocols and public interfaces.",
+   "explicacion_voz": "Openness: standard protocols and public interfaces that allow heterogeneous components to be combined."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team merges its changes once a month and there are always conflicts and bugs accumulating. (1) What practice to adopt? (2) What happens in each commit? (3) What does continuous delivery add? (4) The app runs on several servers and a node goes down: what feature keeps it alive? ==Solve.==",
+   "narracion_enunciado": "Applied case. A team merges its changes once a month and there are always conflicts and bugs accumulating. One: what practice to adopt. Two: what happens in each commit. Three: what continuous delivery adds. And four: the application runs on several servers and one node goes down, what feature keeps it alive. Solve.",
+   "solucion": [
+    "(1) **Continuous Integration**: Merge changes frequently into a central repository",
+    "(2) Automatically **compiles and runs tests** to detect errors immediately",
+    "(3) Changes are automatically **tested and prepared** for production",
+    "(4) **Fault Tolerance**: Failover to another component",
+    "Result: faster errors, more frequent deliveries"
+   ],
+   "narracion_solucion": "Proposal. One: continuous integration, frequently merging changes into a central repository. Two: with each commit it is compiled and tests are executed automatically. Three: Continuous delivery tests and prepares changes for production. And four: fault tolerance, with failover to another component. The result is finding bugs faster and delivering more frequently."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**CI:** merge followed, compile and test automatically",
+    "**CD:** the changes are ready for production",
+    "**Benefits:** Fast errors, frequent deliveries, more productivity",
+    "**Distributed:** client and server on multiple machines; failover",
+    "**6 characteristics:** resources, openness, concurrency, scalability, fault tolerance, transparency"
+   ],
+   "narracion": [
+    "To take the exam. Continuous integration: merge followed, build and test automatically. Continuous delivery: changes are ready for production. Benefits: fast errors, frequent deliveries and more productivity. Distributed applications have client and server on multiple machines, with failover. And six characteristics: resources, openness, concurrency, scalability, fault tolerance and transparency."
+   ]
+  }
+ ]
+}

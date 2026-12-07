@@ -1,0 +1,200 @@
+{
+ "curso": "Operating Systems",
+ "tema": "Processes: concept, states and CPU planning",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 2",
+   "titulo": "Processes: CPU states and scheduling",
+   "subtitulo": "From process to scheduling algorithm and waiting time",
+   "narracion": [
+    "In this video we see what a process is, its states, and the C P U scheduling algorithms: first come, shortest job first, Round Robin and priorities, with a calculation of the average waiting time."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Program vs process",
+   "a": {
+    "tag": "process",
+    "color": "verde",
+    "items": [
+     "**Program running**",
+     "It has **code, data, stack and heap**",
+     "Registers and **program counter**",
+     "It is described on a **PCB** (process control block)"
+    ]
+   },
+   "b": {
+    "tag": "program",
+    "color": "rojo",
+    "items": [
+     "**passive** entity: file on disk",
+     "Becomes **process** when loaded into memory",
+     "A program can have **several processes**",
+     "The OS creates processes with `fork` and terminates them with `exit`"
+    ]
+   },
+   "narracion": [
+    "A process is a running program. It has code, data, stack and heap, registers and program counter, and is described in a P C B, the process control block.",
+    "A program is a passive entity: a file on disk. It becomes a process when loaded into memory. A program can originate several processes, and the operating system creates them with fork and terminates them with exit."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "States of a process",
+   "nodos": [
+    {
+     "titulo": "New",
+     "texto": "It is created"
+    },
+    {
+     "titulo": "Ready",
+     "texto": "CPU Wait"
+    },
+    {
+     "titulo": "execution",
+     "texto": "Use the CPU"
+    },
+    {
+     "titulo": "wait",
+     "texto": "Blocked by I/O"
+    },
+    {
+     "titulo": "Finished",
+     "texto": "Ends"
+    }
+   ],
+   "pie": "Ready → execution (dispatcher) · execution → ready (quantum runs out) · execution → wait (requests I/O) · wait → ready (I/O ends)",
+   "narracion": [
+    "The states of a process: new, when it is created; ready, waiting for the C P U; running, using the C P U; waiting, blocked by input output; and finished. From ready it goes to execution by the dispatcher; execution returns to ready if its quantum ends; goes to wait if it requests entry exit; and from standby it returns to ready when the operation is finished."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Planning algorithms",
+   "columnas": [
+    "Algorithm",
+    "Idea",
+    "Features"
+   ],
+   "filas": [
+    [
+     "**FCFS**",
+     "First come, first serve",
+     "Simple; convoy effect"
+    ],
+    [
+     "**SJF**",
+     "Shortest job first",
+     "Minimum average wait"
+    ],
+    [
+     "**Round Robin**",
+     "Time quantum per turn",
+     "Fair; good for timeshare"
+    ],
+    [
+     "**Prioridades**",
+     "The one with the highest priority wins",
+     "Risk of starvation; aging is used"
+    ]
+   ],
+   "nota": "Ejective (preemptive) vs non-expulsive: whether the OS can remove the CPU before the process terminates",
+   "narracion": [
+    "The algorithms. F C F S: first come, first served; It's simple, but it produces the convoy effect. S J F: shortest job first; gives the minimum average waiting time. Round Robin: each process receives a quantum of time per turn; It is fair and good for timeshare. And priorities: the one with the highest priority wins, with the risk of starvation, which is avoided with aging. They may or may not be ejective, depending on whether the operating system can remove the CPU before the process completes."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Planning metrics",
+   "formulas": [
+    {
+     "nombre": "Waiting time",
+     "expr": "Wait = Return − Burst",
+     "nota": "time in ready queue"
+    },
+    {
+     "nombre": "Return time",
+     "expr": "Retorno = Fin − Llegada",
+     "nota": "from what you eat until it ends"
+    },
+    {
+     "nombre": "Example: P1 = 5, P2 = 3, P3 = 8 (they arrive at 0)",
+     "expr": "FCFS: 0 + 5 + 8 = 13 → 13 / 3 = 4.33",
+     "nota": "SJF: 0 + 3 + 8 = 11 → 11 / 3 = 3.67 · RR (q = 4): 7 + 4 + 8 = 19 → 6.33"
+    }
+   ],
+   "narracion": [
+    "The wait time is the return minus the CPU burst. With three burst processes five, three and eight, which arrive at zero: in F C F S the waits are zero, five and eight, average four point thirty-three. In S J F, zero, three and eight, average three point sixty-seven. And in Round Robin with a quantum of four, the waits are seven, four and eight, average six point thirty-three."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which algorithm gives the shortest average wait time?",
+   "opciones": [
+    "FCFS",
+    "Round Robin",
+    "SJF (shortest job first)",
+    "Priorities"
+   ],
+   "correcta": "c",
+   "explicacion": "It is optimal in average hold if the tastes are known.",
+   "explicacion_voz": "It is optimal in average hold if the tastes are known."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A process that requests an I/O operation goes from execution to:",
+   "opciones": [
+    "Finished",
+    "Ready",
+    "New",
+    "Wait (locked)"
+   ],
+   "correcta": "d",
+   "explicacion": "Wait until the I/O operation finishes.",
+   "explicacion_voz": "Wait until the I/O operation finishes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The main risk of priority planning is:",
+   "opciones": [
+    "Starvation of low priority processes",
+    "The very short quantum",
+    "The fragmentation",
+    "The convoy effect"
+   ],
+   "correcta": "a",
+   "explicacion": "It is mitigated with aging.",
+   "explicacion_voz": "It is mitigated with aging."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Three processes arrive at t = 0 with bursts P1 = 5, P2 = 3 and P3 = 8. (a) Calculate the average wait with FCFS in order P1, P2, P3. (b) With SJF. (c) Which one is best and why? (d) What is the problem with FCFS if P3 arrives first?",
+   "narracion_enunciado": "Three processes arrive at zero with bursts P1 five, P2 three and P3 eight. Calculate the average wait with F C F S in order P1, P2, P3. Calculate with S J F. Say which one is best and why. And what's the problem with F C F S if P3 arrives first.",
+   "solucion": [
+    "FCFS: esperas **0, 5, 8** → 13 / 3 = **4.33**",
+    "SJF (order P2, P1, P3): waits **0, 3, 8** → 11 / 3 = **3.67**",
+    "**SJF** suitable: shorter average wait",
+    "With FCFS if P3 arrives first, P1 and P2 wait 8 → **convoy effect**",
+    "SJF Disadvantage: Needs **to know the burst** and can cause **starvation**"
+   ],
+   "narracion_solucion": [
+    "With F C F S the waits are zero, five and eight: thirteen divided by three, four point thirty-three. With S J F, in order P2, P1, P3, the waits are zero, three and eight: eleven between three, three point sixty-seven. S J F is suitable for its lower average wait. With F C F S, if P3 arrives first, P1 and P2 wait eight: it is the convoy effect. The disadvantage of S J F is that you need to know the taste and can cause starvation."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Process** = running program, described by the **PCB**",
+    "Statuses: **new, ready, running, waiting, finished**",
+    "**FCFS** simple · **SJF** minimum wait · **RR** quantum · **priorities**",
+    "**Wait = return − burst**",
+    "Priorities: **starvation** → **aging**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: A process is a running program, described by the P C B. Its states are new, ready, running, waiting, and finished. F C F S is simple, S J F gives the minimum wait, Round Robin uses a quantum and priorities the most important wins. The wait is the return minus the burst. And starvation of priorities is avoided with aging."
+   ]
+  }
+ ]
+}

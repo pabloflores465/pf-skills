@@ -1,0 +1,231 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Advanced sensors and sensory fusion (Kalman, SLAM)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 6",
+   "titulo": "Advanced sensors and sensory fusion (Kalman, SLAM)",
+   "subtitulo": "LIDAR, cameras, IMU, GPS and how to combine them",
+   "narracion": [
+    "In this video we see the advanced sensors of a robot, how they are combined with the Kalman filter, and what S L A M is, simultaneous localization and mapping."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Sensors in robotics",
+   "columnas": [
+    "Sensor",
+    "Measure",
+    "advantage",
+    "Limitation"
+   ],
+   "filas": [
+    [
+     "LIDAR",
+     "Laser distances (2D/3D)",
+     "Accurate maps",
+     "Cost; reflective surfaces"
+    ],
+    [
+     "RGB camera",
+     "Color and texture",
+     "Lots of information, cheap",
+     "No direct depth"
+    ],
+    [
+     "stereo camera",
+     "Disparity Depth",
+     "Passive depth",
+     "Calibration; little texture"
+    ],
+    [
+     "IMU",
+     "Acceleration and turning",
+     "High frequency",
+     "Drifts over time"
+    ],
+    [
+     "GPS",
+     "global position",
+     "No drift",
+     "Exteriors only; make mistake"
+    ]
+   ],
+   "nota": "No sensor is perfect: they are combined by sensory fusion",
+   "narracion": [
+    "LIDAR measures distances with lasers and provides accurate maps, but it is expensive. The R G B camera gives color and texture, but not direct depth. Stereo obtains depth by disparity, and requires calibration. The I M U measures acceleration and rotation with high frequency, but has drift. And the G P S gives global position without drift, but only outdoors and with an error of meters. No sensor is perfect, that's why they are combined."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Depth with stereo camera",
+   "formulas": [
+    {
+     "nombre": "Disparity Depth",
+     "expr": "Z = f · B / d",
+     "nota": "f: focal (px) · B: baseline (m) · d: disparity (px)"
+    },
+    {
+     "nombre": "Example",
+     "expr": "Z = 700 · 0.12 / 20 = 4.2 m",
+     "nota": "The greater the disparity, the shorter the distance"
+    },
+    {
+     "nombre": "sensory fusion",
+     "expr": "Kalman · particles · complementary",
+     "nota": "Combine noisy sensors to better estimate status"
+    }
+   ],
+   "narracion": [
+    "In a stereo camera, the Z depth is the focal times the baseline between disparity. With a focal length of seven hundred pixels, a baseline of twelve centimeters and a disparity of twenty pixels, Z is four point two meters. The greater the disparity, the shorter the distance. And sensory fusion combines noisy sensors with Kalman, particle or complementary filters."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Kalman filter (1 dimension)",
+   "formulas": [
+    {
+     "nombre": "Prediction",
+     "expr": "x̂⁻ = x̂ · P⁻ = P + Q",
+     "nota": "Q: process noise (model uncertainty)"
+    },
+    {
+     "nombre": "Kalman gain",
+     "expr": "K = P⁻ / (P⁻ + R)",
+     "nota": "R: measurement noise · 0 ≤ K ≤ 1"
+    },
+    {
+     "nombre": "Correction",
+     "expr": "x̂ = x̂⁻ + K·(z − x̂⁻) · P = (1 − K)·P⁻",
+     "nota": "z: measurement · (z − x̂⁻): innovation"
+    }
+   ],
+   "narracion": [
+    "The Kalman filter predicts and corrects. In prediction, the state is maintained and the uncertainty P rises with the process noise Q. The Kalman gain is P minus P minus P plus R, with R the measurement noise. In the correction, the state is updated by adding K times the innovation, which is the measurement minus the prediction, and the uncertainty drops to one minus K times P minus."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Kalman numerical example",
+   "columnas": [
+    "Passed",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Previous state",
+     "x̂ = 10, P = 4, Q = 1, R = 5",
+     "—"
+    ],
+    [
+     "Prediction",
+     "P⁻ = 4 + 1",
+     "5"
+    ],
+    [
+     "Revenue",
+     "K = 5 / (5 + 5)",
+     "0.5"
+    ],
+    [
+     "Correction (z = 12)",
+     "x̂ = 10 + 0.5·(12 − 10)",
+     "11"
+    ],
+    [
+     "Uncertainty",
+     "P = (1 − 0.5)·5",
+     "2.5"
+    ]
+   ],
+   "nota": "The uncertainty drops from 5 to 2.5 after incorporating the measurement",
+   "narracion": [
+    "With previous state ten, P of four, Q of one and R of five: the prediction gives P of five, the gain is five out of ten, zero point five. With a measurement of twelve, the correct state is ten plus zero point five times two, eleven. And the uncertainty drops from five to two point five."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "SLAM",
+   "items": [
+    "**S**imultaneous **L**ocalization **A**nd **M**apping",
+    "The robot **builds the map** and **locates** itself on it at the same time",
+    "Variants: **EKF-SLAM**, **FastSLAM** (particles), **graph-SLAM**",
+    "**Loop closure**: recognizing a place already visited reduces the error",
+    "In ROS: **gmapping**, **Cartographer** with LIDAR"
+   ],
+   "narracion": [
+    "S L A M stands for simultaneous localization and mapping: the robot builds the map and localizes it at the same time. There are variants such as E K F S L A M, Fast S L A M with particles, and graph S L A M. Loop closure, recognizing a place already visited, reduces the accumulated error. Packages such as gmapping and Cartographer with LIDAR are used in R O S."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a stereo camera, depth is calculated with:",
+   "opciones": [
+    "Z = d / (f·B)",
+    "Z = f + B + d",
+    "Z = f·d / B",
+    "Z = f·B / d"
+   ],
+   "correcta": "d",
+   "explicacion": "Z = f·B/d: focal per baseline between disparity.",
+   "explicacion_voz": "Z = f·B/d: focal per baseline between disparity."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If the measurement noise R is very large, the Kalman gain K tends to:",
+   "opciones": [
+    "0: prediction is trusted",
+    "1: measurement is trusted",
+    "∞",
+    "Q"
+   ],
+   "correcta": "a",
+   "explicacion": "K = P⁻/(P⁻ + R) → 0 when R is large.",
+   "explicacion_voz": "K = P⁻/(P⁻ + R) → 0 when R is large."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "SLAM means:",
+   "opciones": [
+    "Sensor Link and Mapping",
+    "Servo Logic and Motion",
+    "Simultaneous Localization and Mapping",
+    "Simple Laser Arrangement Model"
+   ],
+   "correcta": "c",
+   "explicacion": "Simultaneous localization and mapping.",
+   "explicacion_voz": "Simultaneous localization and mapping."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A robot estimates its position with x̂ = 8 m and P = 3 m². The model adds Q = 1 m², and a sensor measures z = 9 m with R = 4 m². Calculate the new estimate and its uncertainty. What sensors would you use for outdoors and indoors?",
+   "narracion_enunciado": "A robot estimates its position with x hat of eight meters and P of three. The model adds Q of one, and a sensor measures nine meters with R of four. Calculate the new estimate and its uncertainty. What sensors would you use for outdoors and indoors?",
+   "solucion": [
+    "Prediction: **P⁻ = 3 + 1 = 4**; x̂⁻ = 8",
+    "**K = 4 / (4 + 4) = 0.5**",
+    "**x̂ = 8 + 0.5·(9 − 8) = 8.5 m**",
+    "**P = (1 − 0.5)·4 = 2 m²**",
+    "Outdoors: **GPS + IMU**; interiors: **LIDAR + IMU** (SLAM)"
+   ],
+   "narracion_solucion": [
+    "The prediction gives P minus three plus one, four. The profit is four over four plus four, zero point five. The new estimate is eight plus zero point five times one, eight point five meters. And uncertainty is half of four, two. For outdoors, G P S plus I M U would be used, and for indoors LIDAR plus I M U with S L A M."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**LIDAR**, **cameras**, **IMU**, **GPS**: none are perfect",
+    "Stereo: **Z = f·B/d**",
+    "**Kalman**: prediction + correction with **K = P⁻/(P⁻+R)**",
+    "**SLAM**: map and locate at the same time",
+    "**Loop closure** reduces error"
+   ],
+   "narracion": [
+    "Takeaway to the exam: LIDAR, cameras, I M U and G P S have advantages and limits. Stereo depth is focal by baseline between disparity. The Kalman filter predicts and corrects with the gain P minus between P minus plus R. S L A M maps and localizes at the same time, and loop closure reduces the error."
+   ]
+  }
+ ]
+}

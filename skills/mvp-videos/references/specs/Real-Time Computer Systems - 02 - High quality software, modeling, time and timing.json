@@ -1,0 +1,201 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "High quality software, modeling, time and timing",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 2",
+   "titulo": "High quality software, ==time== and timing",
+   "subtitulo": "Tasks · modeling · period · deadline · jitter",
+   "narracion": [
+    "Review of computer systems in real time. Topic two: high quality software, modeling, time and timing. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "How an RTOS improves software quality",
+   "items": [
+    "Divide the system into **independent concurrent tasks**",
+    "Each task has **single responsibility**",
+    "The design is **modular** and easier to **test**",
+    "Functions are added **without breaking** existing ones"
+   ],
+   "narracion": [
+    "An RTOS improves software quality because it divides the system into concurrent and independent tasks. Each task has only one responsibility. The design is modular and easier to test, and features are added without breaking existing ones."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "modeling software",
+   "nodos": [
+    {
+     "titulo": "Tasks",
+     "texto": "What jobs exist"
+    },
+    {
+     "titulo": "States",
+     "texto": "Ready, running, blocked"
+    },
+    {
+     "titulo": "Events",
+     "texto": "What triggers them?"
+    },
+    {
+     "titulo": "Flows",
+     "texto": "How they communicate"
+    }
+   ],
+   "pie": "It is modeled with task, state and event flow diagrams.",
+   "narracion": [
+    "To model the software, the tasks, their states, the events that trigger them and the communication flows between them are identified. Task, state and event flow diagrams are used."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Time vs timing",
+   "a": {
+    "tag": "time",
+    "color": "verde",
+    "items": [
+     "**Time",
+     "**Clocks** and **timers**",
+     "Answer: **what time** or how long did it take?"
+    ]
+   },
+   "b": {
+    "tag": "Timing",
+    "items": [
+     "**Restricciones** temporales",
+     "**Period**, **deadline**, **jitter**, **latency**",
+     "Answer: **is it fulfilled** on time?"
+    ]
+   },
+   "narracion": [
+    "Time is measuring time: clocks and timers. Answer what time it is or how much time passed.",
+    "Timing are the temporal restrictions: period, deadline, jitter and latency. Respond if the system delivers on time."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Parameters of a task",
+   "columnas": [
+    "symbol",
+    "Yam",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "**T**",
+     "Period",
+     "How often is the task **activated**"
+    ],
+    [
+     "**C**",
+     "Execution time",
+     "How much **CPU** do you need (worst case)"
+    ],
+    [
+     "**D**",
+     "deadline",
+     "**maximum** deadline to finish"
+    ],
+    [
+     "**R**",
+     "Response time",
+     "From activation to **completion**"
+    ]
+   ],
+   "nota": "Condition to meet: R ≤ D",
+   "narracion": [
+    "Parameters of a task. T is the period: how often it is activated. C is the worst case execution time. D is the deadline, the maximum period to finish. And R is the response time, from activation to completion. The task completes if R is less than or equal to D."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Jitter and utilization",
+   "formulas": [
+    {
+     "nombre": "Compliance with the deadline",
+     "expr": "R ≤ D"
+    },
+    {
+     "nombre": "Using a task",
+     "expr": "U = C / T",
+     "nota": "Fraction of CPU consumed"
+    },
+    {
+     "nombre": "Jitter",
+     "expr": "variation of the start or response instant between activations",
+     "nota": "Ideally close to zero"
+    }
+   ],
+   "narracion": [
+    "The fulfillment condition is R less than or equal to D. The utilization of a task is C divided by T, the fraction of the processor it consumes. And jitter is the variation in the start or response instant between one activation and another. Ideally it is close to zero."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What does the term “timing” describe in real time?",
+   "opciones": [
+    "System clock time",
+    "Temporary restrictions such as period and deadline",
+    "Memory size",
+    "bus speed"
+   ],
+   "correcta": "b",
+   "explicacion": "Timing = temporal restrictions; time = measure time.",
+   "explicacion_voz": "Timing are temporary restrictions; time is measuring time."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A task meets its deadline when:",
+   "opciones": [
+    "C > T",
+    "R > D",
+    "D = 0",
+    "R ≤ D"
+   ],
+   "correcta": "d",
+   "explicacion": "The response time must not exceed the deadline.",
+   "explicacion_voz": "The response time must not exceed the deadline."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The jitter is:",
+   "opciones": [
+    "The variation of the execution time between activations",
+    "The task period",
+    "Worst case execution time",
+    "The maximum term"
+   ],
+   "correcta": "a",
+   "explicacion": "Measures how much the time of execution or response varies.",
+   "explicacion_voz": "Measures how much the execution or response time varies."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A task has T = 50 ms, C = 10 ms, and D = 40 ms. Measured in the worst case, R = 35 ms. (1) What is its use? (2) Does it meet its deadline? (3) If R goes up to 45 ms, what happens? (4) What is the advantage of dividing the system into tasks? ==Solve.==",
+   "narracion_enunciado": "Applied case. A task has a period of fifty milliseconds, an execution time of ten, and a deadline of forty. Measured in the worst case, the response time is thirty-five. One: what is its use. Two: meet your deadline. Three: if the answer goes up to forty-five, what happens. Four: what advantage does it give to divide the system into tasks. Solve.",
+   "solucion": [
+    "(1) **U = C/T = 10/50 = 0.2** → uses **20%** of the CPU",
+    "(2) **Yes**: R = 35 ≤ D = 40",
+    "(3) **Does not comply**: 45 > 40, deadline is **missed**",
+    "(4) **modular** design, easier to **test** and expand"
+   ],
+   "narracion_solucion": "Proposal. One: utilization of ten out of fifty, zero point two, that is, twenty percent of the processor. Two: yes it does, because thirty-five is less than forty. Three: it does not comply, because forty-five exceeds forty and the deadline is missed. And four: dividing into tasks gives a modular design, easier to test and expand."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**RTOS:** concurrent and independent tasks → modular software",
+    "Modeling: **tasks, states, events and flows**",
+    "**Time** measures time; **timing** are the restrictions",
+    "**T, C, D, R**; meets if **R ≤ D**; **U = C/T**"
+   ],
+   "narracion": [
+    "To take the exam. An RTOS divides the system into concurrent and independent tasks, giving modular software. It is modeled with tasks, states, events and flows. Time measures time; timing are the restrictions. And remember T, C, D, and R: the task completes if R is less than or equal to D, and the utilization is C over T."
+   ]
+  }
+ ]
+}

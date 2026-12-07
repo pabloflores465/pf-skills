@@ -1,0 +1,198 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Communication and synchronization between tasks",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 8",
+   "titulo": "==Communication== and synchronization between tasks",
+   "subtitulo": "Queues mailbox event flags producer-consumer",
+   "narracion": [
+    "Review of computer systems in real time. Topic eight: communication and synchronization between tasks. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Coordination, synchronization and communication",
+   "columnas": [
+    "concept",
+    "What solves",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Communication**",
+     "**Pass data** from one task to another",
+     "Sensor sends a reading"
+    ],
+    [
+     "**Synchronization**",
+     "**Sort in time**: wait for an event",
+     "The task waits for data to arrive"
+    ],
+    [
+     "**Coordination**",
+     "**Organize** who does what and when",
+     "Steps of a process in order"
+    ]
+   ],
+   "nota": "Tasks rarely work alone: they interact",
+   "narracion": [
+    "Communication is passing data from one task to another, for example a sensor sending a reading. Synchronization is ordering in time, waiting for an event. And coordination is organizing who does what and when. Tasks rarely work alone: they interact."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Communication mechanisms",
+   "columnas": [
+    "Mechanism",
+    "What does it transport?",
+    "Features"
+   ],
+   "filas": [
+    [
+     "**Message queue**",
+     "Various messages",
+     "**FIFO**, with limited capacity"
+    ],
+    [
+     "**Mailbox**",
+     "a message",
+     "**overwritten** or waiting"
+    ],
+    [
+     "**Pipe**",
+     "Byte stream",
+     "Continuous reading and writing"
+    ],
+    [
+     "**Event flags**",
+     "Bit flags",
+     "They indicate **events**, without data"
+    ],
+    [
+     "**Sign**",
+     "Simple notification",
+     "Notify that something happened"
+    ]
+   ],
+   "nota": "Data → queues, mailbox, pipes · Notify only → event flags and signals",
+   "narracion": [
+    "The message queue carries multiple messages in FIFO order, with limited capacity. The mailbox or mailbox stores a message. The pipe transports a stream of bytes. Event flags are bit flags that signal events, without data. And the signal is a simple notification. Queues, mailboxes and pipes are used for data; to only warn, event flags and signals."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Synchronous vs asynchronous",
+   "a": {
+    "tag": "Synchronous (rendezvous)",
+    "color": "verde",
+    "items": [
+     "Sender and receiver **expect** each other",
+     "**No intermediate buffer**",
+     "Guarantee that the data **was received**",
+     "You can **block** the sender"
+    ]
+   },
+   "b": {
+    "tag": "Asynchronous (buffered)",
+    "items": [
+     "The sender **leaves the message** and continues",
+     "Use **queue or buffer**",
+     "**Decouples** task rhythms",
+     "Risk of **overflow** if the buffer is full"
+    ]
+   },
+   "narracion": [
+    "In synchronous communication, or rendezvous, sender and receiver wait for each other, without an intermediate buffer. It guarantees that the data was received, but can block the sender.",
+    "In asynchronous, the sender leaves the message and continues, using a queue or buffer. It decouples task rhythms, but there is a risk of overflow if the buffer fills."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Producer-consumer with ISR",
+   "nodos": [
+    {
+     "titulo": "ISR (producer)",
+     "texto": "Receives the data and queues it"
+    },
+    {
+     "titulo": "line",
+     "texto": "FIFO buffer"
+    },
+    {
+     "titulo": "Task (consumer)",
+     "texto": "Wake up and process"
+    }
+   ],
+   "pie": "ISR is non-blocking: it uses non-blocking operations and the task processes calmly",
+   "narracion": [
+    "In consumer producer, the I S R receives the data and queues it. The queue is a FIFO buffer. And the consuming task wakes up and processes. I S R is non-blocking: it uses non-blocking operations, and the task processes calmly."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What mechanism is used to signal an event without transporting data?",
+   "opciones": [
+    "message queue",
+    "Pipe",
+    "Event flags",
+    "mailbox"
+   ],
+   "correcta": "c",
+   "explicacion": "Event flags are flags that indicate that something has occurred.",
+   "explicacion_voz": "Event flags are flags that indicate that something has occurred."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In rendezvous (synchronous communication):",
+   "opciones": [
+    "There is a large intermediate buffer",
+    "The sender never waits",
+    "Sender and receiver wait for each other",
+    "Only interruptions are used"
+   ],
+   "correcta": "c",
+   "explicacion": "Both must meet to exchange data.",
+   "explicacion_voz": "Both must meet to exchange data."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A message queue delivers data in order:",
+   "opciones": [
+    "Random",
+    "LIFO",
+    "By size",
+    "FIFO"
+   ],
+   "correcta": "d",
+   "explicacion": "The first one in is the first one out.",
+   "explicacion_voz": "The first one in is the first one out."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An ISR receives bytes from a sensor every 2 ms; a task processes them in 5 ms per message. (1) What mechanism would you use between the two? (2) What happens to the long-term buffer? (3) How to avoid overflow? (4) What event flag would you use to report “batch complete”? ==Solve.==",
+   "narracion_enunciado": "Applied case. An I S R receives bytes from a sensor every two milliseconds; a task processes them in five milliseconds per message. One: what mechanism would you use between the two. Two: what happens to the long-term buffer. Three: how to avoid overflow. Four: what event flag would you use to notify the complete batch. Solve.",
+   "solucion": [
+    "(1) **Message queue** asynchronous (ISR producer → task consumer)",
+    "(2) They arrive **every 2 ms** but are processed **every 5 ms** → the queue **fills**",
+    "(3) **Speed up** the consumer, **group** messages, or **discard/warn** when full",
+    "(4) A **bit of the event flag** that the task expects, activated upon completion of the batch"
+   ],
+   "narracion_solucion": "Proposal. One: an asynchronous message queue, with the I S R as the producer and the task as the consumer. Two: they arrive every two milliseconds but are processed every five, so the queue fills up. Three: speed up the consumer, group messages, or discard and warn when it is full. And four: a bit of the event flag, which the task waits for and which is activated when the batch is completed."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Communication** = data · **synchronization** = waiting for events · **coordination** = organizing",
+    "Mechanisms: **queue, mailbox, pipe, event flags, signals**",
+    "**Synchronous (rendezvous)** without buffer · **asynchronous** with buffer",
+    "**Producer–consumer:** ISR queue, task processes"
+   ],
+   "narracion": [
+    "To take the exam. Communication is passing data, synchronization is waiting for events, and coordination is organizing. The mechanisms are queue, mailbox, pipe, event flags and signals. Synchronous, or rendezvous, does not use a buffer; the asynchronous one does. And in consumer producer, the I S R queues and the task processes."
+   ]
+  }
+ ]
+}

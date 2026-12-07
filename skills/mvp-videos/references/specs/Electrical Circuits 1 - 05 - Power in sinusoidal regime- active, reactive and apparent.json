@@ -1,0 +1,169 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Power in sinusoidal regime: active, reactive and apparent",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 5",
+   "titulo": "Power in sinusoidal regime",
+   "subtitulo": "Active, reactive, apparent power and power factor",
+   "narracion": [
+    "In this video we see the power in sinusoidal steady state: active, reactive and apparent power, the power triangle, the power factor and its correction."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The three types of power",
+   "columnas": [
+    "power",
+    "Formula",
+    "unit",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "**Activa P**",
+     "V·I·cos φ = I²·R",
+     "W",
+     "Power that does useful work"
+    ],
+    [
+     "**Reactiva Q**",
+     "V·I·sin φ = I²·X",
+     "var",
+     "It is exchanged with L and C, without net work"
+    ],
+    [
+     "**Aparente S**",
+     "V·I = √(P² + Q²)",
+     "VA",
+     "Total power delivered by the source"
+    ]
+   ],
+   "nota": "With rms values · φ = impedance angle · Complex power: S = V · I* = P + jQ",
+   "narracion": [
+    "The three types of power, with effective values. The active power P is V times I times the cosine of fi, or I squared times R; It is measured in watts and is what does useful work. The reactant Q is V times I times sine of fi, or I squared times X; It is measured in vars, exchanges with inductors and capacitors and produces no net work. And the apparent S is V times I, the root of P squared plus Q squared, in voltampere; is the total power delivered by the source. The complex power is V times the conjugate of I, equal to P plus j Q."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "power factor",
+   "a": {
+    "tag": "Definition",
+    "color": "verde",
+    "items": [
+     "**fp = cos φ = P / S**",
+     "Goes from **0 to 1**",
+     "**Lagging** if the load is **inductive** (I lags V)",
+     "**Advanced** if the load is **capacitive**"
+    ]
+   },
+   "b": {
+    "tag": "Why it matters and its correction",
+    "color": "rojo",
+    "items": [
+     "A **low fp** requires more **current** for the same P",
+     "Increases **losses** and conductor size",
+     "It is corrected with a **parallel capacitor** that provides negative Q",
+     "**Q_C = Q_load** to bring the fp to **1**"
+    ]
+   },
+   "narracion": [
+    "The power factor is the cosine of fi, equal to P divided by S. It goes from zero to one. It is lagging if the load is inductive, because the current lags the voltage, and it is leading if the load is capacitive.",
+    "A low power factor requires more current for the same active power, which increases losses and conductor size. It is corrected with a parallel capacitor that provides negative reactive power. To bring the power factor to one, the reactive value of the capacitor must equal that of the load."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Example: V = 120 V rms, Z = 30 + j20 Ω",
+   "formulas": [
+    {
+     "nombre": "Current",
+     "expr": "I = 120 / (30 + j20) = 3.33 ∠ −33.69° A",
+     "nota": "|Z| = 36.06 Ω"
+    },
+    {
+     "nombre": "Powers",
+     "expr": "P = I²·R = 332.3 W · Q = I²·X = 221.5 var · S = 399.4 VA",
+     "nota": "S = V·I = 120 × 3.328 = 399.4 VA"
+    },
+    {
+     "nombre": "power factor",
+     "expr": "fp = P / S = cos 33.69° = 0.832 (atrasado)",
+     "nota": "correction at fp = 1: C = Q / (ω·V²) = 15.4 µF at 1000 rad/s"
+    }
+   ],
+   "narracion": [
+    "With one hundred and twenty effective volts and Z of thirty plus j twenty ohms, the current is three point thirty-three amperes with an angle of minus thirty-three point sixty-nine. Active power is current squared times R: three hundred thirty-two point three watts; the reactive, two hundred twenty-one point five vares; and the apparent, three hundred ninety-nine point four voltampere. The power factor is P divided by S: zero point eight hundred thirty-two, lagging. And to correct one you need a capacitor of Q between omega V square: fifteen point four microfarads to one thousand radians per second."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The power that does useful work is:",
+   "opciones": [
+    "Reactive",
+    "Activate",
+    "Apparent",
+    "Complex"
+   ],
+   "correcta": "b",
+   "explicacion": "It is measured in watts (W).",
+   "explicacion_voz": "It is measured in watts (W)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If P = 800 W and S = 1000 VA, the power factor is:",
+   "opciones": [
+    "0.6",
+    "1.25",
+    "0.8",
+    "0.2"
+   ],
+   "correcta": "c",
+   "explicacion": "fp = P/S = 0.8; furthermore Q = 600 var.",
+   "explicacion_voz": "fp = P/S = 0.8; furthermore Q = 600 var."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A capacitor in parallel with an inductive load serves to:",
+   "opciones": [
+    "Increase reactive power",
+    "Decrease the source voltage",
+    "Convert AC to CD",
+    "Improve (correct) power factor"
+   ],
+   "correcta": "d",
+   "explicacion": "It provides capacitive Q that compensates for the inductive one.",
+   "explicacion_voz": "It provides capacitive Q that compensates for the inductive one."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A load with Z = 30 + j20 Ω is supplied with 120 V rms. (a) Calculate P, Q, and S. (b) What is the power factor and is it lagging or leading? (c) What reactive power must a capacitor provide to bring the fp to 1? (d) If P = 800 W and S = 1000 VA at another load, what is Q?",
+   "narracion_enunciado": "A load with Z of thirty plus j twenty ohms is supplied with one hundred and twenty effective volts. Calculate P, Q and S. What is the power factor and if it is lagging or leading. What reactive power must a capacitor provide to bring the power factor to one. And if in another load P is eight hundred watts and S is one thousand volt-ampere, how much is Q?",
+   "solucion": [
+    "I = 120 / 36.06 = **3.328 A** · P = I²·R = 11.08 × 30 = **332.3 W**",
+    "Q = I²·X = 11.08 × 20 = **221.5 var** · S = V·I = **399.4 VA**",
+    "fp = P/S = **0.832 lagging** (inductive load)",
+    "Capacitor: must provide **Q_C = 221.5 var** → fp = 1; with ω = 1000 rad/s, **C = 15.4 µF**",
+    "Other charge: Q = √(S² − P²) = √(1000² − 800²) = **600 var** (fp = 0.8)"
+   ],
+   "narracion_solucion": [
+    "The current is one hundred twenty times thirty-six point zero six: three point three hundred twenty-eight amperes. P is current squared times R: three hundred thirty-two point three watts. Q is current squared times X: two hundred twenty-one point five vars. And S is V times I: three hundred ninety-nine point four voltampere. The power factor is zero point eight hundred thirty-two, lagging, because the load is inductive. The capacitor must provide two hundred twenty-one point five vars; with omega of one thousand radians per second, that's fifteen point four microfarads. And in the other load, Q is the root of a thousand squared minus eight hundred squared: six hundred vars, with a power factor of zero point eight."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P** (W) useful work · **Q** (var) exchange · **S** (VA) total",
+    "**S² = P² + Q²** · **S = V · I\\***",
+    "**fp = cos φ = P / S**",
+    "Inductive → **lagging** · capacitive → **leading**",
+    "Correction: **parallel capacitor**, **Q_C = Q_charge**"
+   ],
+   "narracion": [
+    "To take to the exam: P, in watts, is the useful work; Q, in vars, is the exchange; and S, in voltampere, is the total. S squared is P squared plus Q squared. The power factor is the cosine of fi, equal to P divided by S. Inductive is lagging and capacitive is leading. And the correction is made with a parallel capacitor that provides the Q of the load."
+   ]
+  }
+ ]
+}

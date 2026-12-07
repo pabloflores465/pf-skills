@@ -1,0 +1,194 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "First-order RL and RC circuits: time constant and step function",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 2",
+   "titulo": "First order RL and RC circuits",
+   "subtitulo": "Time constant, natural response and step response",
+   "narracion": [
+    "In this video we see the first order circuits R L and R C: the time constant, the natural response, the unit step response and the most forced natural response."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Elements that store energy",
+   "a": {
+    "tag": "Capacitor (C)",
+    "color": "verde",
+    "items": [
+     "Stores energy in an **electric field**",
+     "i = C · dv/dt",
+     "The **voltage cannot change abruptly**",
+     "In stable CD it behaves like an **open circuit**"
+    ]
+   },
+   "b": {
+    "tag": "Inductor (L)",
+    "color": "rojo",
+    "items": [
+     "Stores energy in a **magnetic field**",
+     "v = L · di/dt",
+     "The **current cannot change abruptly**",
+     "In stable CD it behaves like a **short circuit**"
+    ]
+   },
+   "narracion": [
+    "The capacitor stores energy in an electric field. Its current is C times the derivative of the voltage, the voltage cannot change abruptly, and in stable direct current it behaves like an open circuit.",
+    "The inductor stores energy in a magnetic field. Its voltage is L times the derivative of the current, the current cannot change abruptly, and in stable direct current it behaves like a short circuit."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Time constant and natural response",
+   "formulas": [
+    {
+     "nombre": "time constant",
+     "expr": "τ = R · C (circuito RC) · τ = L / R (circuito RL)",
+     "nota": "in seconds"
+    },
+    {
+     "nombre": "Natural response (non-source)",
+     "expr": "x(t) = x(0) · e^(−t / τ)",
+     "nota": "decays to 36.8% at t = τ"
+    },
+    {
+     "nombre": "Rule of thumb",
+     "expr": "at 5τ the circuit reaches steady state",
+     "nota": "99.3% change completed"
+    }
+   ],
+   "narracion": [
+    "The time constant is R times C in an R C circuit, and L times R in an R L circuit. The natural response, without a source, is the initial value times e at minus t over tau: it decays to thirty-six point eight percent at t equals tau. As a rule of thumb, at five tau the circuit reaches steady state, with ninety-nine point three percent of the change completed."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Unit step response",
+   "formulas": [
+    {
+     "nombre": "General form",
+     "expr": "x(t) = x_final + (x_inicial − x_final) · e^(−t / τ)",
+     "nota": "natural response + forced response"
+    },
+    {
+     "nombre": "Loading an RC from 0",
+     "expr": "v(t) = V · (1 − e^(−t / τ))",
+     "nota": "tends to V"
+    },
+    {
+     "nombre": "Current of an RL from 0",
+     "expr": "i(t) = (V / R) · (1 − e^(−t / τ))",
+     "nota": "tends to V/R"
+    }
+   ],
+   "narracion": [
+    "The general form of the step response is the final value plus the difference between the initial and the final, for e to the minus t between tau. It is the sum of the natural and forced response. In charging an R C from zero, the voltage is V times one minus e to the minus t across tau, and tends to V. In an R L, the current is V times R times one minus e to the minus t across tau, and tends to V across R."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Key Values of the Exponential",
+   "columnas": [
+    "time",
+    "Load (% of final)",
+    "Download (% of initial)"
+   ],
+   "filas": [
+    [
+     "**1 τ**",
+     "63.2 %",
+     "36.8 %"
+    ],
+    [
+     "**2 τ**",
+     "86.5 %",
+     "13.5 %"
+    ],
+    [
+     "**3 τ**",
+     "95.0 %",
+     "5.0 %"
+    ],
+    [
+     "**5 τ**",
+     "99.3 %",
+     "0.7 %"
+    ]
+   ],
+   "nota": "Example: RC with τ = 1 s and 12 V → at 1 τ: 7.59 V · at 5 τ: 11.92 V",
+   "narracion": [
+    "Key values of the exponential. In a tau, the charge reaches sixty-three point two percent and the discharge drops to thirty-six point eight. In two tau, eighty-six point five and thirteen point five. In three tau, ninety-five and five. And in five tau, ninety-nine point three and zero point seven. For example, an R C with tau of one second and twelve volts reaches seven point fifty-nine volts in one tau, and eleven point ninety-two in five tau."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The time constant of an RL circuit is:",
+   "opciones": [
+    "R · L",
+    "R / L",
+    "L / R",
+    "L · C"
+   ],
+   "correcta": "c",
+   "explicacion": "τ = L/R; in an RC it is τ = R · C.",
+   "explicacion_voz": "τ = L/R; in an RC it is τ = R · C."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "After a time equal to τ, a charging capacitor reaches approximately:",
+   "opciones": [
+    "63% of final voltage",
+    "37% of final voltage",
+    "100% of final voltage",
+    "10% of final voltage"
+   ],
+   "correcta": "a",
+   "explicacion": "1 − e⁻¹ = 0.632.",
+   "explicacion_voz": "1 − e⁻¹ = 0.632."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an inductor, it cannot change abruptly:",
+   "opciones": [
+    "The voltage",
+    "The resistance",
+    "The capacitance",
+    "The current"
+   ],
+   "correcta": "d",
+   "explicacion": "A sudden change in current would imply infinite voltage.",
+   "explicacion_voz": "A sudden change in current would imply infinite voltage."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "RC with R = 10 kΩ, C = 100 µF and 12 V source (capacitor initially discharged). (a) Calculate τ. (b) What is v(t) at 1 s and 5 s? (c) In an RL with L = 0.5 H and R = 100 Ω, calculate τ and the final current with 12 V. (d) What is i(t) at t = τ?",
+   "narracion_enunciado": "R C with R of ten kiloohms, C of one hundred microfarads and source of twelve volts, with the capacitor initially discharged. Calculate tau. What is v of t at one second and five seconds? In an R L with L of zero point five henries and R of one hundred ohms, calculate tau and the final current with twelve volts. And how much is i of t in t equal to tau.",
+   "solucion": [
+    "τ = R·C = 10,000 × 100×10⁻⁶ = **1 s**",
+    "v(1 s) = 12 · (1 − e⁻¹) = **7.59 V** · v(5 s) = 12 · (1 − e⁻⁵) = **11.92 V**",
+    "RL: τ = L / R = 0.5 / 100 = **5 ms** · i(∞) = 12 / 100 = **0.12 A**",
+    "i(τ) = 0.12 · (1 − e⁻¹) = **75.9 mA**",
+    "At 5τ (25 ms) the current already reaches **99.3%** of 0.12 A"
+   ],
+   "narracion_solucion": [
+    "Tau is R times C: ten thousand times one hundred microfarads, one second. To one second, v is twelve times one minus e to the minus one: seven point fifty-nine volts. At five seconds, eleven point ninety-two. In the R L, tau is zero point five in one hundred: five milliseconds, and the final current is twelve in one hundred: zero point twelve amperes. At t equals tau, the current is zero point twelve times one minus e to the minus one: seventy-five point nine milliamps. And at five tau, twenty-five milliseconds, it already reaches ninety-nine point three percent."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**τ = RC** · **τ = L / R**",
+    "Natural: **x(0) · e^(−t/τ)**",
+    "Step: **x_f + (x_0 − x_f) · e^(−t/τ)**",
+    "**1 τ**: 63.2 % · **5 τ**: estado estable",
+    "**C**: continuous voltage **L**: direct current"
+   ],
+   "narracion": [
+    "To take to the exam: tau is R times C, or L times R. The natural answer is the initial value times e to the minus t times tau. That of the step is the final value plus the difference by e to the minus t between tau. In one tau you reach sixty-three point two percent, and at five tau, you reach the stable state. The capacitor keeps the voltage continuous and the inductor keeps the current."
+   ]
+  }
+ ]
+}

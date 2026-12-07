@@ -1,0 +1,224 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "Agile product development and growth",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 7",
+   "titulo": "Agile product development and growth",
+   "subtitulo": "Scrum, Kanban, growth hacking and scalability",
+   "narracion": [
+    "In this video we see how to develop products with agile methods such as Scrum and Kanban, how to grow with growth hacking and hacking metrics, and how to scale the business according to Scaling Up."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Product life cycle",
+   "nodos": [
+    {
+     "titulo": "Introduction",
+     "texto": "Low sales, high investment"
+    },
+    {
+     "titulo": "Growth",
+     "texto": "Sales rise fast"
+    },
+    {
+     "titulo": "Maturity",
+     "texto": "Stable market"
+    },
+    {
+     "titulo": "slope",
+     "texto": "Sales fail"
+    }
+   ],
+   "pie": "Innovating in time allows you to relaunch or replace the product before decline",
+   "narracion": [
+    "The product life cycle has four stages. Introduction: low sales and high investment. Growth: sales rise quickly. Maturity: the market stabilizes. And decline: sales fail. Innovating in time allows you to relaunch or replace the product before it declines."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Scrum: roles, events and artifacts",
+   "columnas": [
+    "elements",
+    "What is"
+   ],
+   "filas": [
+    [
+     "Product Owner",
+     "Define and prioritize the backlog"
+    ],
+    [
+     "Scrum Master",
+     "Facilitates and removes obstacles"
+    ],
+    [
+     "development team",
+     "Build the increase"
+    ],
+    [
+     "Sprint",
+     "Short cycle from 1 to 4 weeks"
+    ],
+    [
+     "Events",
+     "Planning, daily, review and retrospective"
+    ]
+   ],
+   "nota": "Artifacts: product backlog, sprint backlog, and increment",
+   "narracion": [
+    "In Scrum there are three roles. The Product Owner defines and prioritizes the backlog. The Scrum Master facilitates and removes obstacles. And the development team builds the increase. Work is done in sprints, short cycles of one to four weeks, with four events: planning, daily meeting, review and retrospective. The artifacts are the product backlog, sprint backlog, and increment."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Scrum vs Kanban",
+   "a": {
+    "tag": "Scrum",
+    "color": "verde",
+    "items": [
+     "I work in fixed-time **sprints**",
+     "**Roles** definidos",
+     "What will be done in the sprint is **planned**"
+    ]
+   },
+   "b": {
+    "tag": "Kanban",
+    "color": "rojo",
+    "items": [
+     "**Continuous** flow, without sprints",
+     "**Board**: to be done, in progress, done",
+     "**work in process (WIP)** limit"
+    ]
+   },
+   "narracion": [
+    "Scrum works in fixed-time sprints, with defined roles, and what will be done in each sprint is planned.",
+    "Kanban has a continuous flow, without sprints, with a to-do, in-process, and done board, and a work-in-process boundary, called W I P."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "AARRR Pirate Metrics",
+   "nodos": [
+    {
+     "titulo": "Acquisition",
+     "texto": "They reach the product"
+    },
+    {
+     "titulo": "Activation",
+     "texto": "First good experience"
+    },
+    {
+     "titulo": "Retention",
+     "texto": "They use it again"
+    },
+    {
+     "titulo": "Reference",
+     "texto": "They recommend it"
+    },
+    {
+     "titulo": "Income",
+     "texto": "They pay"
+    }
+   ],
+   "pie": "Growth hacking: quick experiments at each stage of the funnel",
+   "narracion": [
+    "Pirate metrics, A A R R R, follow the customer funnel. Acquisition: they reach the product. Activation: they have a good first experience. Retention: they use it again. Reference: they recommend it. And income: they pay. Growth hacking does quick experiments at each stage of the funnel."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Traction and scalability",
+   "columnas": [
+    "book",
+    "central idea"
+   ],
+   "filas": [
+    [
+     "Traction (Weinberg and Mares)",
+     "Test acquisition channels and focus on the best"
+    ],
+    [
+     "Scaling Up (Harnish)",
+     "Scale with four decisions: people, strategy, execution and cash"
+    ],
+    [
+     "Branding",
+     "The brand builds trust and difference"
+    ]
+   ],
+   "nota": "Scaling = growing revenue without costs growing at the same rate",
+   "narracion": [
+    "In the book Traction, by Weinberg and Mares, the idea is to try different acquisition channels and focus on the best one. In Harnish's Scaling Up, you scale with four decisions: people, strategy, execution, and cash. And branding builds trust and difference. Scaling is growing revenue without growing costs at the same rate."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In Scrum, who defines and prioritizes the product backlog?",
+   "opciones": [
+    "The Scrum Master",
+    "The Product Owner",
+    "The sales team",
+    "The end customer only"
+   ],
+   "correcta": "b",
+   "explicacion": "The Product Owner prioritizes the backlog.",
+   "explicacion_voz": "The Product Owner prioritizes the backlog."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the AARRR pirate metrics, the second A corresponds to:",
+   "opciones": [
+    "Saving",
+    "Acquisition",
+    "Analysis",
+    "Activation"
+   ],
+   "correcta": "d",
+   "explicacion": "Acquisition, Activation, Retention, Referral, Revenue.",
+   "explicacion_voz": "Acquisition, Activation, Retention, Referral, Revenue."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a feature of Kanban?",
+   "opciones": [
+    "Mandatory 4-week sprints",
+    "Fixed Scrum Master Roles",
+    "Work in Process (WIP) Limit",
+    "Closed annual plans"
+   ],
+   "correcta": "c",
+   "explicacion": "Kanban uses a board and WIP limits in a continuous flow.",
+   "explicacion_voz": "Kanban uses a board and WIP limits in a continuous flow."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An app has 1,000 visits per month, 200 sign up, 100 complete their first order, and 40 return the following week. (a) Calculate the rates for each stage. (b) Where is the bottleneck? (c) What experiment do you propose?",
+   "narracion_enunciado": "An app has a thousand visits a month, two hundred register, one hundred complete their first order, and forty return the following week. Calculate the rates for each stage. Tell where the bottleneck is. And what experiment do you propose?",
+   "solucion": [
+    "Registration: 200 / 1,000 = **20%** · Activation: 100 / 200 = **50%**",
+    "Retention: 40 / 100 = **40%** (they return after a week)",
+    "Greater relative drop in **retention** (60% does not return) and in **acquisition→registration**",
+    "Experiment: **repurchase notification** with incentive and measuring the change in retention"
+   ],
+   "narracion_solucion": [
+    "The record is two hundred out of a thousand: twenty percent. Activation is one hundred out of two hundred: fifty percent. The retention is forty out of one hundred: forty percent. The biggest loss is in retention, where sixty percent do not return, and also in the transition from visit to registration. An experiment: send a buyback notification with an incentive and measure the change in retention."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Life cycle: **introduction, growth, maturity, decline**",
+    "**Scrum**: PO, Scrum Master, team, sprints · **Kanban**: flow and WIP",
+    "**AARRR**: Acquisition, Activation, Retention, Referral, Revenue",
+    "**Traction**: test channels · **Scaling Up**: people, strategy, execution, cash",
+    "Scaling: growing without costs growing the same"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The life cycle has introduction, growth, maturity and decline. Scrum uses Product Owner, Scrum Master, team, and sprints, and Kanban uses continuous flow with W I P limit. Pirate metrics are acquisition, activation, retention, referral, and revenue. Traction proposes testing channels, and Scaling Up, people, strategy, execution and cash. And to scale is to grow without costs growing at the same rate."
+   ]
+  }
+ ]
+}

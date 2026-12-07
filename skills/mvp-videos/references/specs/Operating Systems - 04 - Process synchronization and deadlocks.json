@@ -1,0 +1,195 @@
+{
+ "curso": "Operating Systems",
+ "tema": "Process synchronization and deadlocks",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 4",
+   "titulo": "Process synchronization and deadlocks",
+   "subtitulo": "Race conditions, traffic lights, monitors and interlocks",
+   "narracion": [
+    "In this video we see the race conditions and the critical section, the traffic lights and monitors, and the deadlocks with their four conditions and how to handle them, including the banker's algorithm."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Race condition and critical section",
+   "a": {
+    "tag": "problem",
+    "color": "rojo",
+    "items": [
+     "**Race condition**: the result depends on the **order** in which the processes are executed",
+     "Occurs when accessing **shared data** without control",
+     "**Critical section**: code that accesses the share"
+    ]
+   },
+   "b": {
+    "tag": "Solution requirements",
+    "color": "verde",
+    "items": [
+     "**Mutual exclusion**: only one in the critical section",
+     "**Progress**: whoever wants to enter is not blocked for no reason",
+     "**Limited wait**: no one waits indefinitely"
+    ]
+   },
+   "narracion": [
+    "A race condition occurs when the outcome depends on the order in which processes are executed when accessing shared data without control. The critical section is the code that accesses the shared resource.",
+    "A solution must satisfy mutual exclusion, that only one is in the critical section; progress, that whoever wants to enter is not blocked for no reason; and limited waiting, that no one waits indefinitely."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Traffic lights and monitors",
+   "a": {
+    "tag": "traffic lights",
+    "color": "verde",
+    "items": [
+     "Integer variable with atomic operations **wait (P)** and **signal (V)**",
+     "**Binary** (mutex, 0 or 1) or **counter** (n resources)",
+     "`wait`: decrements and **blocks** if negative",
+     "`signal`: increment and **wake up** a process"
+    ]
+   },
+   "b": {
+    "tag": "Monitor",
+    "color": "rojo",
+    "items": [
+     "**high level** abstraction",
+     "Only **one active process** within the monitor at a time",
+     "Use **condition variables**: `wait` and `signal`",
+     "Safer than semaphores: compiler enforces exclusion"
+    ]
+   },
+   "narracion": [
+    "A semaphore is an integer variable with atomic operations wait, or P, and signal, or V. It can be binary, like a mutex, or counter, for various resources. Wait decrements and blocks if negative; signal increases and wakes up a process.",
+    "A monitor is a high-level abstraction: only one process is active within the monitor at a time. Use condition variables with wait and signal. It is safer than semaphores because the exclusion is enforced by the compiler."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Deadlock: Coffman's conditions",
+   "columnas": [
+    "Condition",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "**Mutual exclusion**",
+     "A resource is used by only one process at a time"
+    ],
+    [
+     "**Hold and wait**",
+     "Holds resources while waiting for others"
+    ],
+    [
+     "**No expropriation**",
+     "A resource is not taken away from force"
+    ],
+    [
+     "**Espera circular**",
+     "Closed chain of processes waiting"
+    ]
+   ],
+   "nota": "A deadlock requires all four conditions at once - breaking one prevents it",
+   "narracion": [
+    "A deadlock requires four conditions at the same time. Mutual exclusion: A resource is used by only one process. Hold and wait: Holds resources while waiting for others. Without expropriation: a resource is not taken away by force. And circular waiting: a closed chain of processes waiting for each other. Breaking one of them prevents deadlock."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Handling deadlocks",
+   "a": {
+    "tag": "Strategies",
+    "color": "verde",
+    "items": [
+     "**Prevention**: Denying a Coffman Condition",
+     "**Avoidance**: **banker** algorithm, only **safe** states",
+     "**Detection and recovery**: waiting graph; terminate processes or expropriate",
+     "**Ignore** (ostrich algorithm): many OSes do it"
+    ]
+   },
+   "b": {
+    "tag": "Safe status (banker)",
+    "color": "rojo",
+    "items": [
+     "There is a **safe sequence** in which everyone ends",
+     "Need = **Maximum − Assigned**",
+     "Granted if **available ≥ need**",
+     "Example: total 10; assigned 3, 2, 2 → available **3**"
+    ]
+   },
+   "narracion": [
+    "The strategies: prevention, which denies a Coffman condition; avoidance, with the banker's algorithm, which only allows safe states; detection and recovery, with a waiting graph and ending processes or expropriating; and ignore the problem, the ostrich algorithm, which many systems use.",
+    "A state is safe if there exists a sequence in which everyone ends. The need is the maximum minus what is allocated, and is granted if what is available is greater than or equal to the need. For example, with ten resources and three, two and two assigned, there are three available."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which is NOT a necessary Coffman condition?",
+   "opciones": [
+    "Mutual exclusion",
+    "circular wait",
+    "Holding and waiting",
+    "Round Robin Planning"
+   ],
+   "correcta": "d",
+   "explicacion": "The four are: mutual exclusion, retention and waiting, without expropriation and circular waiting.",
+   "explicacion_voz": "The four are: mutual exclusion, retention and waiting, without expropriation and circular waiting."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A binary semaphore is mainly used as:",
+   "opciones": [
+    "Print queue",
+    "Mutex for mutual exclusion",
+    "virtual memory",
+    "system clock"
+   ],
+   "correcta": "b",
+   "explicacion": "It is worth 0 or 1 and protects the critical section.",
+   "explicacion_voz": "It is worth 0 or 1 and protects the critical section."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to the banker, the need for a process is calculated as:",
+   "opciones": [
+    "Asignado + Disponible",
+    "Maximum + Allocated",
+    "Maximum − Assigned",
+    "Disponible − Asignado"
+   ],
+   "correcta": "c",
+   "explicacion": "Need = Maximum − Assigned.",
+   "explicacion_voz": "Need = Maximum − Assigned."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Total resources = 10. P0: maximum 7, allocated 3. P1: maximum 4, allocated 2. P2: maximum 9, allocated 2. (a) How many resources are available? (b) Calculate the need for each process. (c) Is the state safe? Give a sequence. (d) Which Coffman condition is broken by requiring all resources to be requested at once?",
+   "narracion_enunciado": "Total resources, here. P0: maximum seven, assigned three. P1: maximum four, assigned two. P2: maximum nine, assigned two. How many resources are available. Calculate the need for each process. If the state is safe and gives a sequence. And what Coffman's condition is broken by demanding to ask for all the resources at once.",
+   "solucion": [
+    "Disponibles = 10 − (3 + 2 + 2) = **3**",
+    "Need: P0 = 7 − 3 = **4** · P1 = 4 − 2 = **2** · P2 = 9 − 2 = **7**",
+    "P1 (2 ≤ 3) ends → available **5**; P0 (4 ≤ 5) → **8**; P2 (7 ≤ 8)",
+    "Safe sequence: **P1, P0, P2** → state **safe**",
+    "Ordering everything at once breaks **hold and wait**"
+   ],
+   "narracion_solucion": [
+    "The available ones are ten minus seven: three. The needs: P0, four; P1, two; P2, seven. P1 needs two and there are three: he finishes and five remain. P0 needs four: finishes and eight left. P2 needs seven: finish. The safe sequence is P1, P0, P2, so the state is safe. And requiring to request all resources at once breaks the hold and wait condition."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Race condition**: result depends on order",
+    "Critical section: **mutual exclusion, progress, limited waiting**",
+    "**Traffic lights** (wait/signal) and **monitors**",
+    "**Coffman**: mutual exclusion, hold and wait, no expropriation, circular wait",
+    "Management: **prevent, avoid (banker), detect, ignore**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The race condition depends on the order of execution. The critical section requires mutual exclusion, progress, and limited waiting. It is solved with traffic lights and monitors. Deadlock requires Coffman's four conditions: mutual exclusion, hold and wait, no expropriation, and circular wait. And it is managed by preventing, avoiding with the banker, detecting or ignoring."
+   ]
+  }
+ ]
+}

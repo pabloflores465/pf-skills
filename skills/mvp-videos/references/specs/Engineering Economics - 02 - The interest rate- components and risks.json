@@ -1,0 +1,185 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "The interest rate: components and risks",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 2",
+   "titulo": "The interest rate: components and risks",
+   "subtitulo": "How it is determined and what affects it",
+   "narracion": [
+    "In this video we see what the interest rate is, how it is determined based on its components and risks, and what factors affect it, such as inflation and monetary policy."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Definition of interest rate",
+   "formulas": [
+    {
+     "nombre": "Interest rate",
+     "expr": "i = (Y − X) / X",
+     "nota": "X = money borrowed today Y = money received later"
+    },
+    {
+     "nombre": "Example",
+     "expr": "Q10,000 → Q10,700: i = 700 / 10,000 = 7 %",
+     "nota": "future value greater than present value"
+    }
+   ],
+   "narracion": [
+    "The interest rate measures how much more is received compared to what is slow. It is equal to Y minus X, divided by X, where X is the money borrowed today and Y is the money received later. For example, a loan of ten thousand quetzales with payment of ten thousand seven hundred gives a rate of seven hundred out of ten thousand: seven percent. The future value is greater than the present value."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "How is the interest rate determined?",
+   "formulas": [
+    {
+     "nombre": "Interest rate",
+     "expr": "r = k* + π + Ri + Rl + Rv",
+     "nota": "how much we sacrifice today for the future"
+    },
+    {
+     "nombre": "Components",
+     "expr": "k* risk-free · π expected inflation",
+     "nota": "Ri default · Rl liquidity · Rv maturity"
+    }
+   ],
+   "narracion": [
+    "The interest rate is determined as r equal to k asterisk, plus expected inflation, plus default risk, plus liquidity risk, plus maturity risk. It reflects how much we are willing to sacrifice today for the future."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Rate components",
+   "columnas": [
+    "components",
+    "What is",
+    "Effect on rate"
+   ],
+   "filas": [
+    [
+     "k* risk free",
+     "Safer debtor rate (US)",
+     "Rate basis"
+    ],
+    [
+     "π expected inflation",
+     "Loss of purchasing power",
+     "If it goes up, the rate goes up"
+    ],
+    [
+     "Ri breach",
+     "Risk of non-payment",
+     "More risk, more rate"
+    ],
+    [
+     "Rl liquidity",
+     "How easy to get back what you borrowed",
+     "Less liquidity, more rate"
+    ],
+    [
+     "Rv expiration",
+     "Term risk",
+     "More term, more rate"
+    ]
+   ],
+   "nota": "Class example: rate ≈ 6% and inflation ≈ 9% in Guatemala",
+   "narracion": [
+    "The components. The risk-free rate is that of the safest debtor, the United States, and is the base. Expected inflation: if it rises, the rate rises. The risk of non-compliance: the greater the risk of non-payment, the higher the rate. Liquidity risk: the less easy it is to recover what is slow, the higher the rate. And the maturity risk: the longer the term, the higher the rate. In class, a rate of six percent and an inflation of nine percent in Guatemala was used as an example."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What affects the interest rate",
+   "a": {
+    "tag": "Monetary policy",
+    "color": "verde",
+    "items": [
+     "**Money supply**: less liquidity, more rate",
+     "**Leading rate** of the central bank",
+     "Who **governs** the country's economy"
+    ]
+   },
+   "b": {
+    "tag": "Other factors",
+    "color": "rojo",
+    "items": [
+     "**Inflation** expected",
+     "**Risk** of the debtor and the term",
+     "**Recession** and global conditions"
+    ]
+   },
+   "narracion": [
+    "Monetary policy affects the rate: with less liquidity in the economy, the rate rises. The leading monetary policy rate is set by the central bank, which governs the country's economy.",
+    "Expected inflation, debtor and term risk, and recession with global conditions also influence."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the formula r = k* + π + Ri + Rl + Rv, what does π represent?",
+   "opciones": [
+    "Liquidity risk",
+    "Expected inflation",
+    "Risk free rate",
+    "Maturity risk"
+   ],
+   "correcta": "b",
+   "explicacion": "π is the expected inflation.",
+   "explicacion_voz": "π is the expected inflation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If the loan term is longer, the interest rate tends to:",
+   "opciones": [
+    "Lower",
+    "Always stay the same",
+    "Get rid of",
+    "Go up, due to expiration risk"
+   ],
+   "correcta": "d",
+   "explicacion": "The longer the term, the greater the risk of maturity and the higher the rate.",
+   "explicacion_voz": "The longer the term, the greater the risk of maturity and the higher the rate."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A loan of Q10,000 is paid with Q10,700. What is the interest rate?",
+   "opciones": [
+    "7 %",
+    "10 %",
+    "0.7 %",
+    "70 %"
+   ],
+   "correcta": "a",
+   "explicacion": "i = 700 / 10,000 = 7 %.",
+   "explicacion_voz": "i = 700 / 10,000 = 7 %."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank calculates the rate for a loan with: k* = 2%, expected inflation = 4%, default risk = 1%, liquidity risk = 0.5%, and maturity risk = 1.5%. (a) What is the rate? (b) If expected inflation rises to 6%, what is the new rate? (c) If the customer offers an easy-to-sell guarantee, what risk does it lower?",
+   "narracion_enunciado": "A bank calculates the rate for a loan with: k asterisk of two percent, expected inflation of four percent, default risk of one percent, liquidity risk of zero point five percent, and maturity risk of one point five percent. What is the rate. If expected inflation rises to six percent, what is the new rate. And if the client offers an easy-to-sell guarantee, what lowers the risk.",
+   "solucion": [
+    "r = 2 + 4 + 1 + 0.5 + 1.5 = **9 %**",
+    "With π = 6%: r = 2 + 6 + 1 + 0.5 + 1.5 = **11%** (+2 points)",
+    "An easy-to-sell collateral reduces **liquidity risk** (and default risk)",
+    "Inflation is **transferred** to the rate charged by the bank"
+   ],
+   "narracion_solucion": [
+    "The rate is two plus four plus one plus zero point five plus one point five: nine percent. With inflation at six percent, the rate goes to eleven percent, two points more. An easy-to-sell collateral reduces liquidity risk, as well as default risk. And inflation is transferred to the rate charged by the bank."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**i = (Y − X) / X**: profit between what was lent",
+    "**r = k* + π + Ri + Rl + Rv**",
+    "k* risk-free · π inflation · three risks",
+    "More **term**, **inflation** or **risk** → more rate",
+    "**monetary policy** and the leading rate influence"
+   ],
+   "narracion": [
+    "To take the exam: the rate is the profit between what was slow. It is determined with k asterisk plus inflation plus three risks: default, liquidity and maturity. More term, more inflation or more risk means more rate. And monetary policy and the leading rate also influence."
+   ]
+  }
+ ]
+}

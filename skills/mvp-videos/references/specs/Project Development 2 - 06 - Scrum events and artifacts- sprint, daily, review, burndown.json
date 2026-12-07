@@ -1,0 +1,223 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Scrum events and artifacts: sprint, daily, review, burndown",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 6",
+   "titulo": "Scrum Events and Artifacts",
+   "subtitulo": "Sprint, daily, review, retrospective, scrumboard and burndown",
+   "narracion": [
+    "In this video we see the Scrum time-box events, the daily standup, the scrumboard, the burndown chart, and how user stories are written."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Time-boxes of a 4-week sprint",
+   "columnas": [
+    "Event",
+    "Maximum duration"
+   ],
+   "filas": [
+    [
+     "**Sprint**",
+     "1 to 4 weeks"
+    ],
+    [
+     "**Sprint Planning**",
+     "8 hours"
+    ],
+    [
+     "**Daily Standup**",
+     "15 minutes per day"
+    ],
+    [
+     "**Sprint Review**",
+     "4 hours"
+    ],
+    [
+     "**Sprint Retrospective**",
+     "4 hours"
+    ]
+   ],
+   "nota": "Time-boxing: setting a time for each process and activity → focused and high-speed teams",
+   "narracion": [
+    "Scrum events have a maximum time, a time-box. The sprint lasts from one to four weeks. For a four-week sprint, sprint planning lasts up to eight hours, daily standup fifteen minutes each day, sprint review up to four hours, and sprint retrospective up to four hours. Time-boxing produces more focused, high-velocity teams."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Daily Standup",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "**15 minute** daily meeting",
+     "Each member answers: what did I do? what **will I**? What **impairments** do I have?",
+     "Allows you to **self-organize** and engage with each other"
+    ]
+   },
+   "b": {
+    "tag": "What it is NOT",
+    "color": "rojo",
+    "items": [
+     "A **status** meeting for the manager",
+     "A **problem solving** meeting",
+     "Problems are addressed **later**, with the necessary people"
+    ]
+   },
+   "narracion": [
+    "The daily standup is a fifteen-minute daily meeting. Each member answers three questions: what I did since the last meeting, what I will do before the next one, and what impediments I have. It allows the team to self-organize and engage with each other.",
+    "It is not a status meeting for the manager, nor a problem-solving meeting: problems are addressed later, with the necessary people."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Scrumboard",
+   "nodos": [
+    {
+     "titulo": "Stories",
+     "texto": "Sprint User Stories"
+    },
+    {
+     "titulo": "all",
+     "texto": "All"
+    },
+    {
+     "titulo": "In progress",
+     "texto": "In progress"
+    },
+    {
+     "titulo": "Evidence",
+     "texto": "Testing (optional)"
+    },
+    {
+     "titulo": "Complete",
+     "texto": "Complete"
+    }
+   ],
+   "pie": "Progress dashboard showing where the team is on stories and tasks updated on the daily",
+   "narracion": [
+    "The scrumboard, also called the task board, is a visual tracker of progress during the sprint. The rows are the user stories and the columns are to do, in progress, sometimes testing, and complete. It shows where the team is in completing stories and tasks, and is updated on the daily."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Burndown chart",
+   "formulas": [
+    {
+     "nombre": "What shows",
+     "expr": "Remaining work vs remaining time",
+     "nota": "Y axis: story points or hours"
+    },
+    {
+     "nombre": "ideal line",
+     "expr": "Remaining = total − (total / days) × day",
+     "nota": "on the last day there should be no work left"
+    },
+    {
+     "nombre": "Example: 20 points, 10 days",
+     "expr": "Ideal day 5 = 20 − 2 × 5 = 10 points",
+     "nota": "If the real is 14, the team is behind"
+    }
+   ],
+   "narracion": [
+    "The burndown chart is a graph of the remaining work in relation to the remaining time, in story points or hours, against the days of the sprint. It is updated daily. The ideal line goes down steadily, and on the last day there should be no work left. For example, with twenty points and ten days, the ideal on day five is twenty minus two times five: ten points. If the real is fourteen, the team is behind."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "User Stories and Retrospective",
+   "a": {
+    "tag": "User story",
+    "color": "verde",
+    "items": [
+     "**As** <role> **want** <function> **for** <benefit>",
+     "You have **acceptance criteria**",
+     "It is estimated in **story points**"
+    ]
+   },
+   "b": {
+    "tag": "Retrospective",
+    "color": "rojo",
+    "items": [
+     "Team reflection to **improve**",
+     "**Qualitative and quantitative** data",
+     "Few actionable **actions** (Kaizen)",
+     "Without **looking for blame**"
+    ]
+   },
+   "narracion": [
+    "A user story is written: like a role, I want a feature, to get a benefit. It has acceptance criteria and is estimated in story points.",
+    "The retrospective is a reflection of the team to improve. Use qualitative and quantitative data, limit actions to a few, and avoid looking for blame: responsibility is shared."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "For a 4-week sprint, Sprint Planning lasts at most:",
+   "opciones": [
+    "4 hours",
+    "8 hours",
+    "15 minutes",
+    "2 days"
+   ],
+   "correcta": "b",
+   "explicacion": "Planning 8 hours; review and retrospective 4 hours; daily 15 min.",
+   "explicacion_voz": "Planning, eight hours. Review and retrospective, four hours. Daily, fifteen minutes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT answered in the daily standup?",
+   "opciones": [
+    "What have I done since the last meeting?",
+    "What will I do until next time?",
+    "What impediments do I have?",
+    "How much does the project cost"
+   ],
+   "correcta": "d",
+   "explicacion": "The daily is not a status or cost meeting.",
+   "explicacion_voz": "The daily is not a status or cost meeting."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "20-point, 10-day sprint. The ideal remaining work on day 5 is:",
+   "opciones": [
+    "10 points",
+    "5 points",
+    "15 points",
+    "20 points"
+   ],
+   "correcta": "a",
+   "explicacion": "20 − 2 × 5 = 10 puntos.",
+   "explicacion_voz": "20 minus 2 times 5, equals 10 points."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "10-day sprint with 20 story points. On day 5 there are 14 points left. (a) How much should be left according to the ideal line? (b) Is the team ahead or behind? (c) Write a user story for “recover password” and (d) say in which event the cause of the delay is reviewed.",
+   "narracion_enunciado": "Ten-day sprint with twenty story points. On day five there are fourteen points left. How much should be left according to the ideal line. If the team is ahead or behind. Write a user story to recover password. And say in what event the cause of the delay is reviewed.",
+   "solucion": [
+    "Ideal on day 5 = 20 − (20 / 10) × 5 = **10 points**",
+    "14 left: **4 points behind** → team **late**",
+    "Story: **As** a user **I want** to recover my password **to** re-enter my account",
+    "Acceptance criterion: a link arrives in the registered email",
+    "Causes and improvements: **retrospective** of the sprint (impediments, in the **daily**)"
+   ],
+   "narracion_solucion": [
+    "The ideal on day five is twenty minus two times five: ten points. There are fourteen left, four points behind: the team is behind. A story: as a user I want to recover my password to re-enter my account, with the acceptance criterion that a link arrives at the registered email. Causes and improvements are reviewed in the sprint retrospective, and impediments are reported in the daily."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Time-boxes (4-week sprint): **planning 8 h** · **daily 15 min** · **review 4 h** · **retro 4 h**",
+    "Daily: **I did · I will · impediments **",
+    "**Scrumboard**: stories × to be done / in progress / complete",
+    "**Burndown**: remaining work vs days · ideal vs current",
+    "Story: **As… I want… for…** + acceptance criteria"
+   ],
+   "narracion": [
+    "Takeaway to the exam: in a four-week sprint, the planning lasts eight hours, the daily fifteen minutes, the review four hours, and the retrospective four hours. The daily answers what I did, what I will do and what impediments I have. The scrumboard shows stories against to be done, in progress, and complete. Burndown shows remaining work versus days, ideal versus current. And a story is: like, want, for, with acceptance criteria."
+   ]
+  }
+ ]
+}

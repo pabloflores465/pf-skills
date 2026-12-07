@@ -1,0 +1,230 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Schedule I: estimation of durations and dependencies",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 5",
+   "titulo": "Schedule I: estimation of durations and dependencies",
+   "subtitulo": "From the list of activities to the duration of each task",
+   "narracion": [
+    "In this video we see the first part of the schedule: the basic process to build it, the dependency relationships between activities, the techniques to estimate durations including P E R T estimation, and the difference between duration and effort."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Basic process to build the schedule",
+   "nodos": [
+    {
+     "titulo": "Activities",
+     "texto": "Verbs and actions per deliverable"
+    },
+    {
+     "titulo": "sequence",
+     "texto": "Logical dependencies"
+    },
+    {
+     "titulo": "Duration",
+     "texto": "Estimate each activity"
+    },
+    {
+     "titulo": "Build",
+     "texto": "Resource and calendar conflicts"
+    },
+    {
+     "titulo": "Optimize",
+     "texto": "critical path"
+    }
+   ],
+   "pie": "Each WBS deliverable is broken down into activities: just verbs and actions, with all the steps",
+   "narracion": [
+    "The basic process. First, the list of activities: for each E D T deliverable, only verbs and actions, with all the necessary steps. Second, the sequence, establishing logical dependencies. Third, estimate the duration of each activity. Fourth, build the schedule, identifying resources and calendar conflicts. And fifth, optimize, identifying the critical path."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Dependency relationships between activities",
+   "columnas": [
+    "Relationship",
+    "Meaning",
+    "Example"
+   ],
+   "filas": [
+    [
+     "End to start (FS/FC)",
+     "A ends so B starts",
+     "Cast the slab, then remove the formwork"
+    ],
+    [
+     "Start to start (SS/CC)",
+     "When A starts, B starts",
+     "Dig and lay pipe in parallel"
+    ],
+    [
+     "End to end (FF)",
+     "When A ends, B ends",
+     "Schedule and document"
+    ],
+    [
+     "Start to finish (SF/CF)",
+     "B doesn't finish until A starts",
+     "Outgoing and incoming shift"
+    ]
+   ],
+   "nota": "The most common relationship is FS · sequence logically, without forcing by preference · all tasks with at least one predecessor or successor",
+   "narracion": [
+    "Dependence relationships. End to beginning: A ends so that B begins; It is the most common. Start to start: when A starts, B starts. End to end: when A ends, B ends. And beginning to end: B does not end until A begins. The sequence should be logical, not forced by preference, and all tasks should have at least one predecessor or successor."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Techniques for estimating duration",
+   "columnas": [
+    "Technique",
+    "What does it consist of?"
+   ],
+   "filas": [
+    [
+     "Expert judgment",
+     "Opinion of those who know the activity"
+    ],
+    [
+     "Analogous estimation",
+     "Historical data of a similar project; gross value"
+    ],
+    [
+     "Parametric estimation",
+     "Formula with statistical relationship between historical data and variables"
+    ],
+    [
+     "Three values (triangular)",
+     "Optimistic, most likely and pessimistic: simple average"
+    ],
+    [
+     "PERT (beta)",
+     "Weighted average: more weight to the most probable"
+    ]
+   ],
+   "nota": "The three values: most probable (M), optimistic (O) and pessimistic (P)",
+   "narracion": [
+    "Techniques to estimate duration. Expert judgment: the opinion of those who know the activity. The analogous estimate: historical data from a similar project, a gross value. The parametric: a formula with a statistical relationship between historical data and variables. The three values, or triangular: optimistic, most probable and pessimistic, with a simple average. And the P E R T estimate, or beta: a weighted average that gives more weight to the most probable value."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Triangular vs PERT",
+   "formulas": [
+    {
+     "nombre": "Triangular",
+     "expr": "t_{e} = (O + M + P) / 3",
+     "nota": "simple average of the three values"
+    },
+    {
+     "nombre": "PERT (beta)",
+     "expr": "t_{e} = (O + 4M + P) / 6",
+     "nota": "the most probable value weighs 4 times"
+    },
+    {
+     "nombre": "Example: O = 4, M = 6, P = 14 days",
+     "expr": "Triangular = 8 · PERT = (4 + 24 + 14)/6 = 7",
+     "nota": "the pessimist further distances the triangular"
+    }
+   ],
+   "narracion": [
+    "The triangular estimate is the simple average: optimistic plus most likely plus pessimistic, among three. The P E R T is optimistic plus four times the most probable plus pessimistic, among six: the most probable weighs four times. For example, with an optimistic of four days, a more probable of six and a pessimistic of fourteen: the triangular gives eight days, and the P E R T gives forty-two out of six: seven days."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Duration vs effort",
+   "a": {
+    "tag": "Effort (work)",
+    "color": "verde",
+    "items": [
+     "**Hours or days of work**",
+     "= resources × hours per day × days",
+     "Ex.: 2 resources × 8 h × 5 days = **80 h**"
+    ]
+   },
+   "b": {
+    "tag": "Duration",
+    "color": "rojo",
+    "items": [
+     "**Calendar time** (translates to dates)",
+     "**Effort-driven**: more resources reduce duration (crashing)",
+     "**Duration-driven**: does not reduce (setting, customs)"
+    ]
+   },
+   "narracion": [
+    "The effort is the hours or days of work: resources per hour per day per day. For example, two resources, eight hours, five days: eighty hours.",
+    "Duration is calendar time, and is translated into dates. In an effort driven task, more resources reduce the duration, which is called crashing. In a duration driven, it cannot be reduced, such as cement setting or customs clearance. Milestones have zero duration."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The PERT (beta) estimate of the expected time is:",
+   "opciones": [
+    "(O + 4M + P) / 6",
+    "(O + M + P) / 3",
+    "(O + P) / 2",
+    "O × P"
+   ],
+   "correcta": "a",
+   "explicacion": "PERT weights the most probable value with weight 4.",
+   "explicacion_voz": "PERT weights the most probable value with weight 4."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The end-to-start (FS) relationship means:",
+   "opciones": [
+    "When A starts, B starts",
+    "When A ends, B ends",
+    "B doesn't finish until A starts",
+    "A ends so B starts"
+   ],
+   "correcta": "d",
+   "explicacion": "In FS the successor does not start until the predecessor finishes.",
+   "explicacion_voz": "In FS the successor does not start until the predecessor finishes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An effort-driven task of 80 hours with 2 resources of 8 hours a day lasts:",
+   "opciones": [
+    "10 days",
+    "5 days",
+    "2.5 days",
+    "40 days"
+   ],
+   "correcta": "b",
+   "explicacion": "80 / (2 × 8) = 5 days.",
+   "explicacion_voz": "80 / (2 × 8) = 5 days."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Estimates of an activity: O = 6 days, M = 9 days, P = 18 days. (a) Calculate the triangular duration and the PERT. (b) An effort-driven task needs 120 hours: how many days does it last with 3 resources of 8 hours a day? (c) Cement setting last 7 days: is it effort-driven?",
+   "narracion_enunciado": "Estimates of an activity: optimistic for six days, most probable for nine and pessimistic for eighteen. Calculate the triangular duration and the P E R T. An effort driven task needs one hundred and twenty hours: how many days does it last with three resources of eight hours a day. And the cement setting last seven days: it is effort driven.",
+   "solucion": [
+    "Triangular = (6 + 9 + 18) / 3 = **11 days** · PERT = (6 + 4×9 + 18) / 6 = 60 / 6 = **10 days**",
+    "Duration = 120 / (3 × 8) = 120 / 24 = **5 days**",
+    "Setting is **duration-driven**: more resources **do not** shorten it",
+    "The PERT weighs more the most probable value, that is why it is **less** than the triangular one here"
+   ],
+   "narracion_solucion": [
+    "The triangular one is six plus nine plus eighteen, between three: eleven days. The P E R T is six plus four times nine plus eighteen, divided by six: sixty divided by six, ten days. The one hundred and twenty-hour task with three eight-hour resources lasts one hundred and twenty out of twenty-four: five days. Setting is duration driven: more resources do not shorten it. And the P E R T is lower here because the most probable value weighs more."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Process: **activities → sequence → duration → build → optimize**",
+    "Relationships: **FS, SS, FF, SF** (most common: FS)",
+    "**Triangular** (O+M+P)/3 **PERT** (O+4M+P)/6",
+    "**Effort** = resources × hours × days · **duration** = calendar",
+    "**Effort-driven** (crashing) vs **duration-driven**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The process goes from activities to sequence, duration, construction and optimization. Relationships are end to beginning, beginning to beginning, end to end and beginning to end. The triangular is the simple average, and the P E R T weighs four the most probable. The effort is resources per hour per day, and the duration is calendar. And the tasks can be effort driven, with crashing, or duration driven."
+   ]
+  }
+ ]
+}

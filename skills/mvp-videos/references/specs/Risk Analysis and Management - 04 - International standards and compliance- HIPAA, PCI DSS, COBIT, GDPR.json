@@ -1,0 +1,200 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "International standards and compliance: HIPAA, PCI DSS, COBIT, GDPR",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 4",
+   "titulo": "International standards and compliance",
+   "subtitulo": "HIPAA, PCI DSS, COBIT and GDPR",
+   "narracion": [
+    "In this video we see four compliance frameworks: H I P A A, P C I D S S, COBIT and G D P R. Each one affects different company objectives."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Panorama",
+   "columnas": [
+    "Frame",
+    "What protects",
+    "Origin"
+   ],
+   "filas": [
+    [
+     "HIPAA",
+     "Patient data",
+     "US Law"
+    ],
+    [
+     "PCI DSS",
+     "Credit cards",
+     "payment industry"
+    ],
+    [
+     "COBIT",
+     "IT Governance",
+     "ISACA"
+    ],
+    [
+     "GDPR",
+     "Data of European citizens",
+     "European Union"
+    ]
+   ],
+   "nota": "Each one covers a different area of the company",
+   "narracion": [
+    "H I P A A is a United States law that protects patient data. P C I D S S is the payments industry standard for protecting credit cards. COBIT is ISACA's framework for technology governance. And G D P R is the law of the European Union to protect the data of its citizens. Each one covers a different area."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "HIPAA: patient data",
+   "pasos": [
+    {
+     "titulo": "Correct incorrect information",
+     "texto": ""
+    },
+    {
+     "titulo": "Isolate the architecture that manages it",
+     "texto": ""
+    },
+    {
+     "titulo": "train workers",
+     "texto": ""
+    },
+    {
+     "titulo": "Control the disclosure of information",
+     "texto": ""
+    },
+    {
+     "titulo": "Train at all levels",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "H I P A A protects the personal data of hospital patients. The infrastructure that manages them must be independent: normal information is not mixed with that of the standard. It calls for correcting incorrect information, isolating the architecture, training workers on how to handle the information, controlling its dissemination, and training all employees at all levels. When, how and what is shared is crucial."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "PCI DSS: credit cards",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "**Payment Card Industry**",
+     "Protects the **cardholder** and the beneficiary bank",
+     "Guidelines that came from **HIPAA**"
+    ]
+   },
+   "b": {
+    "tag": "Example",
+    "color": "rojo",
+    "items": [
+     "**Do not show** all card digits",
+     "Show only the **last four**",
+     "Protect data in storage and in transit"
+    ]
+   },
+   "narracion": [
+    "P C I D S S, Payment Card Industry, protects both the cardholder and the beneficiary bank, with guidelines that came from H I P A A.",
+    "A classic example is not showing all card digits, only the last four, and protecting data in storage and in transit."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "COBIT (ISACA)",
+   "items": [
+    "**ISACA** is an institute that provides practices to manage technology",
+    "COBIT is a **framework** with good IT governance guidelines",
+    "Allows you to **rate areas** of the company",
+    "It is decided **what to improve** and what not",
+    "Better administration → better **budget** the following year"
+   ],
+   "narracion": [
+    "ISACA is an institute that provides practices to manage technology. COBIT is its framework, with good guidelines for IT governance. It allows you to qualify areas of the company and decide what to improve and what not. The better administration, the better budget can be invested the following year."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "GDPR and the role of the SIEM",
+   "items": [
+    "Law promoted by the **European Union**",
+    "Applies to **any system** that handles data of European citizens",
+    "It can be seen in the **cookies** of the websites",
+    "The **SIEM** is the brain: it monitors everything and produces reports",
+    "These reports help the **audit** of the four frameworks"
+   ],
+   "narracion": [
+    "G D P R is a law promoted by the European Union. Any system that handles data from European citizens must follow its rules, and this is noted in the cookie notices. The S I E M is the brain of the network: it monitors everything and produces reports that help the audit of these four frameworks."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What framework protects the personal data of hospital patients?",
+   "opciones": [
+    "PCI DSS",
+    "COBIT",
+    "HIPAA",
+    "GDPR"
+   ],
+   "correcta": "c",
+   "explicacion": "H I P A A protects patient data.",
+   "explicacion_voz": "H I P A A protects patient data."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The payments industry standard for protecting credit cards is:",
+   "opciones": [
+    "PCI DSS",
+    "HIPAA",
+    "COBIT",
+    "ISO 27001"
+   ],
+   "correcta": "a",
+   "explicacion": "It is P C I D S S, Payment Card Industry Data Security Standard.",
+   "explicacion_voz": "It is P C I D S S, Payment Card Industry Data Security Standard."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A Guatemalan company handles data of European citizens. What rule should you follow?",
+   "opciones": [
+    "HIPAA",
+    "COBIT",
+    "PCI DSS",
+    "GDPR"
+   ],
+   "correcta": "d",
+   "explicacion": "G D P R applies to any system that handles data of European citizens.",
+   "explicacion_voz": "G D P R applies to any system that handles data of European citizens."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An online store stores complete card numbers, sells to customers in Spain and has a medical history module for your health insurance. Management wants to measure how well it manages its IT to decide budget. What frameworks apply?",
+   "narracion_enunciado": "An online store stores complete card numbers, sells to customers in Spain and has a medical history module for your health insurance. Management wants to measure how well it manages its IT to decide budget. What frameworks apply?",
+   "solucion": [
+    "Full cards visible: **PCI DSS** (show only last 4)",
+    "Customers in Spain: **GDPR** (European data, cookies)",
+    "Medical History: **HIPAA** (isolate architecture)",
+    "Measure IT management: **COBIT** (rate areas)",
+    "The **SIEM** helps monitor and generate audit reports"
+   ],
+   "narracion_solucion": [
+    "Saving full cards violates P C I D S S: only the last four digits are displayed. Selling to clients in Spain requires compliance with G D P R. The medical history requires H I P A A, isolating its architecture. COBIT is used to measure IT management and decide budget. And the S I E M helps monitor and generate audit reports."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**HIPAA**: pacientes",
+    "**PCI DSS**: credit cards",
+    "**COBIT**: IT governance (ISACA)",
+    "**GDPR**: European data",
+    "**SIEM**: monitoring and audit reports"
+   ],
+   "narracion": [
+    "To take to the exam: H I P A A protects patients, P C I D S S protects cards, COBIT is ISACA's IT governance framework, and G D P R protects data of European citizens. The S I E M monitors and generates reports for the audit."
+   ]
+  }
+ ]
+}

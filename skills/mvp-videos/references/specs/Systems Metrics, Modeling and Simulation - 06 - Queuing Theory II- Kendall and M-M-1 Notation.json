@@ -1,0 +1,204 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Queuing Theory II: Kendall and M/M/1 Notation",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 6",
+   "titulo": "Theory of ==tails== II: Kendall and M/M/1",
+   "subtitulo": "Kendall notation · utilization factor · performance measures",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic six: queuing theory, part two, with Kendall's notation and the M M model one. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Kendall Notation: A/B/s/K/N/D",
+   "columnas": [
+    "symbol",
+    "Means",
+    "Common values"
+   ],
+   "filas": [
+    [
+     "**A**",
+     "Distribution of **arrivals**",
+     "**M** (Markovian: Poisson or exponential), **D** (deterministic), **G** (general)"
+    ],
+    [
+     "**B**",
+     "Distribution of **service**",
+     "M, D, G"
+    ],
+    [
+     "**s**",
+     "Number of **servers**",
+     "1, 2, …"
+    ],
+    [
+     "**K**",
+     "System **Capacity**",
+     "Finite or infinite"
+    ],
+    [
+     "**N**",
+     "**Population** source",
+     "Finite or infinite"
+    ],
+    [
+     "**D**",
+     "**Discipline** of service",
+     "**FIFO**, LIFO, priority"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "**M/M/1** = Poisson arrivals, exponential service, **one** server, infinite capacity and population, **FIFO**.",
+   "narracion": [
+    "Kendall's notation describes a queue with six symbols: A, the distribution of arrivals; B, that of the service; s, the number of servers; K, the system capacity; N, the source population; and D, service discipline.",
+    "M stands for Markovian, that is, Poisson or exponential; D, deterministic; and G, general. An M M one has Poisson arrivals, exponential service, one server, infinite capacity and population, and F I F O discipline."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Parameters and stability of M/M/s",
+   "a": {
+    "tag": "Parameters",
+    "color": "verde",
+    "items": [
+     "**λ:** arrival rate (**1/λ** = average time between arrivals)",
+     "**μ:** service rate (**1/μ** = average service time)",
+     "**Policy:** FIFO"
+    ]
+   },
+   "b": {
+    "tag": "Utilization factor",
+    "items": [
+     "**M/M/1:** **ρ = λ / μ**",
+     "**M/M/s:** **ρ = λ / (s·μ)**",
+     "The system is **stable** if **ρ < 1**",
+     "If **ρ ≥ 1**, the queue **grows without limit**"
+    ]
+   },
+   "narracion": [
+    "The parameters are lambda, the arrival rate, and mu, the service rate, with policy F I F O. The utilization factor is rho equal to lambda over mu for one server, and lambda over s times mu for s servers. The system is stable if rho is less than one; If not, the queue grows without limit."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "M/M/1: performance measures (ρ < 1)",
+   "formulas": [
+    {
+     "nombre": "Utilization",
+     "expr": "ρ = λ / μ"
+    },
+    {
+     "nombre": "Customers in the system (L) and in the queue (Lq)",
+     "expr": "L = ρ / (1 − ρ)   ·   Lq = ρ² / (1 − ρ)"
+    },
+    {
+     "nombre": "Time in system (W) and in queue (Wq)",
+     "expr": "W = 1 / (μ − λ)   ·   Wq = ρ / (μ − λ)"
+    },
+    {
+     "nombre": "Little's Law",
+     "expr": "L = λ · W   ·   Lq = λ · Wq"
+    }
+   ],
+   "narracion": [
+    "For M M one with rho less than one: the average number of customers in the system is L equals rho over one minus rho, and in the queue, Lq equals rho squared over one minus rho. The mean time in the system is W equal to one over mu minus lambda, and in the tail, Wq equal to rho over mu minus lambda. And Little's law: L equals lambda times W, and Lq equals lambda times Wq."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Example: ATM",
+   "formulas": [
+    {
+     "nombre": "Data: arrivals every 8 min, service 5 min",
+     "expr": "λ = 1/8 = 7.5 per hour   ·   μ = 1/5 = 12 per hour"
+    },
+    {
+     "nombre": "Utilization",
+     "expr": "ρ = 7,5 / 12 = 0,625  (estable)"
+    },
+    {
+     "nombre": "Queue: customers and time",
+     "expr": "Lq = 0,625² / 0,375 ≈ 1,04   ·   Wq = 0,625 / 4,5 h ≈ 8,3 min"
+    },
+    {
+     "nombre": "Probability that there is someone in the queue",
+     "expr": "P(n ≥ 2) = ρ² ≈ 0,39"
+    }
+   ],
+   "narracion": [
+    "Cashier example: arrivals every eight minutes and service every five minutes. Lambda is seven point five per hour and mu is twelve per hour. Rho is seven point five times twelve, zero point six hundred twenty-five: the system is stable.",
+    "There are, on average, one point zero four customers in the queue, and each customer waits eight point three minutes. The probability that there is someone in the queue is rho squared, close to zero point thirty-nine."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the notation M/M/1, the first M indicates that the arrivals are:",
+   "opciones": [
+    "Determinists",
+    "Markovian (Poisson/exponential)",
+    "General",
+    "By priority"
+   ],
+   "correcta": "b",
+   "explicacion": "M = Markovian: Poisson arrivals or exponential interarrival times.",
+   "explicacion_voz": "M stands for Markovian: Poisson arrivals, or exponential interarrival times."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An M/M/1 system is stable when the utilization factor meets:",
+   "opciones": [
+    "ρ > 1",
+    "ρ = 1",
+    "ρ < 1",
+    "ρ < 0"
+   ],
+   "correcta": "c",
+   "explicacion": "It is stable if ρ < 1; If not, the queue grows without limit.",
+   "explicacion_voz": "It is stable if rho is less than one; If not, the queue grows without limit."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If λ = 6 per hour and μ = 10 per hour in an M/M/1 queue, what is ρ?",
+   "opciones": [
+    "0,40",
+    "0,60",
+    "1,67",
+    "4,00"
+   ],
+   "correcta": "b",
+   "explicacion": "ρ = λ / μ = 6 / 10 = 0,60.",
+   "explicacion_voz": "Rho is lambda over mu: six over ten, zero point sixty."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A window receives 10 customers per hour (Poisson) and serves 15 per hour (exponential), with only one employee. (1) What Kendall model is it? (2) Calculate ρ. (3) Calculate L. (4) Calculate W in minutes. (5) What happens if λ rises to 15? ==Solve.==",
+   "narracion_enunciado": "Applied case. A window receives ten customers per hour, Poisson, and serves fifteen per hour, exponentially, with a single employee. One: what Kendall model it is. Two: calculate rho. Three: calculate L. Four: calculate W in minutes. Five: what happens if lambda goes up to fifteen. Solve.",
+   "solucion": [
+    "(1) **M/M/1** with FIFO discipline",
+    "(2) **ρ = 10 / 15 ≈ 0,67** (estable)",
+    "(3) **L = ρ/(1−ρ) = 0,67/0,33 = 2** customers",
+    "(4) **W = 1/(μ−λ) = 1/5 h = 12 minutes**",
+    "(5) **ρ = 1**: **unstable** system, the queue grows without limit"
+   ],
+   "narracion_solucion": "Proposal. One: M M one with discipline F I F O. Two: rho is ten out of fifteen, close to zero point sixty-seven, stable. Three: L is rho divided by one minus rho, equal to two clients. Four: W is one in m minus lambda, one fifth of an hour, twelve minutes. And five: with lambda fifteen, rho is one, the system is unstable and the tail grows without limit."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Kendall:** A/B/s/K/N/D; **M** = Markovian",
+    "**M/M/1:** Poisson, exponential, 1 server, FIFO",
+    "**ρ = λ/μ** (M/M/s: λ/sμ); **stable if ρ < 1**",
+    "**L = ρ/(1−ρ); Lq = ρ²/(1−ρ); W = 1/(μ−λ); Wq = ρ/(μ−λ)**",
+    "**Little's Law:** L = λW"
+   ],
+   "narracion": [
+    "To take the exam. Kendall: A, B, s, K, N, D, with M for Markovian. M M one: Poisson, exponential, a server and F I F O. Rho is lambda between mu, and is stable if it is less than one. L, Lq, W and Wq with their formulas, and Little's law: L equal to lambda times W."
+   ]
+  }
+ ]
+}

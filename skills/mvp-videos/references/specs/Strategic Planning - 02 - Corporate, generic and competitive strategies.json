@@ -1,0 +1,262 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Corporate, generic and competitive strategies",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 2",
+   "titulo": "Corporate, generic and competitive strategies",
+   "subtitulo": "Ansoff, Porter and competitive positions in the market",
+   "narracion": [
+    "In this video we see corporate strategies for growth, stability and reduction, the Ansoff matrix, Porter's generic strategies, and competitive strategies according to market position."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Corporate strategies",
+   "columnas": [
+    "guy",
+    "Idea",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "Growth",
+     "Grow in sales, markets or businesses",
+     "Penetration, expansion, diversification, mergers"
+    ],
+    [
+     "Integration",
+     "Control the value chain",
+     "Vertical (suppliers/customers) horizontal (competitors)"
+    ],
+    [
+     "Stability",
+     "Maintain current position",
+     "Consolidate, reap margins"
+    ],
+    [
+     "Reduction",
+     "Cut to regain profitability",
+     "Restructuring, divestment, liquidation"
+    ]
+   ],
+   "nota": "Corporate strategy decides which businesses to compete in and how to allocate resources",
+   "narracion": [
+    "Corporate strategies decide which businesses to compete in and how to allocate resources. Growth seeks more sales, markets or businesses, with penetration, expansion, diversification or mergers. Integration controls the value chain: vertical, with suppliers or customers, and horizontal, with competitors. Stability maintains the current position. And the reduction cuts to recover profitability, with restructuring, divestment or liquidation."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ansoff matrix (growth)",
+   "columnas": [
+    "",
+    "Current market",
+    "new market"
+   ],
+   "filas": [
+    [
+     "Current product",
+     "Market penetration (low risk)",
+     "Market development (medium risk)"
+    ],
+    [
+     "new product",
+     "Product development (medium risk)",
+     "Diversification (high risk)"
+    ]
+   ],
+   "nota": "Example: current sales of 10M; penetration +5% → 10.5 M; new line in new market = diversification",
+   "narracion": [
+    "The Ansoff matrix crosses product and market. With current product and market, market penetration, low risk. With current product in new market, market development. With new product in current market, product development. And with new product and market, diversification, high risk. For example, with current sales of ten million, a five percent penetration takes them to ten point five million."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Porter's Generic Strategies",
+   "columnas": [
+    "",
+    "Advantage: low cost",
+    "Advantage: differentiation"
+   ],
+   "filas": [
+    [
+     "Wide reach",
+     "Cost leadership",
+     "Differentiation"
+    ],
+    [
+     "Narrow scope (niche)",
+     "Focus on costs",
+     "Focus on differentiation"
+    ]
+   ],
+   "nota": "'Stuck in the middle': no low costs or differentiation → no competitive advantage",
+   "narracion": [
+    "Porter proposes generic strategies according to two dimensions: the source of advantage, low cost or differentiation, and the scope, broad or narrow. With broad scope there is cost leadership or differentiation. With narrow scope, or niche, there is a focus on costs or a focus on differentiation. Those who do not achieve anything are stuck in the middle, without a competitive advantage."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Cost leadership and differentiation",
+   "a": {
+    "tag": "Cost leadership",
+    "color": "verde",
+    "items": [
+     "**Lowest unit cost** in the industry",
+     "Economies of scale, efficiency, standardization",
+     "Compete on **price** or earn **higher margin**",
+     "Risk: another competitor **copies or lowers the cost further**"
+    ]
+   },
+   "b": {
+    "tag": "Differentiation",
+    "color": "rojo",
+    "items": [
+     "**unique** product (quality, brand, design, service)",
+     "Charge a **premium price**",
+     "Requires **innovation** and strong branding",
+     "Risk: Customers **do not appreciate** the difference or imitate it"
+    ]
+   },
+   "narracion": [
+    "Cost leadership seeks the lowest unit cost in the sector, with economies of scale, efficiency and standardization. Compete on price or earn a higher margin. Your risk is that another competitor will copy or lower the cost further.",
+    "Differentiation offers a unique product, by quality, brand, design or service, and charges at a premium price. It requires innovation and a strong brand. Your risk is that customers do not appreciate the difference or imitate it."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Competitive strategies according to market position",
+   "columnas": [
+    "Role",
+    "Typical fee",
+    "Strategy"
+   ],
+   "filas": [
+    [
+     "leader",
+     "≈ 40 %",
+     "Defend share, expand the market"
+    ],
+    [
+     "Challenging",
+     "≈ 25 %",
+     "Attack the leader (front, flank)"
+    ],
+    [
+     "Follower",
+     "≈ 20 %",
+     "Imitate with low risk and low cost"
+    ],
+    [
+     "Niche (specialist)",
+     "≈ 15 %",
+     "Specialize in a segment"
+    ]
+   ],
+   "nota": "Offensive: frontal, flank, encirclement, guerrilla Defensive: positional, flank, preventive, counteroffensive",
+   "narracion": [
+    "Depending on its position in the market, the leader, with about forty percent share, defends its share and expands the market. The challenger, with about twenty-five percent, attacks the leader, from the front or from the flank. The follower, at twenty percent, imitates with low risk and low cost. And the niche specialist, with about fifteen, specializes in a segment. Offensive strategies can be frontal, flank, encirclement or guerrilla, and defensive strategies can be positional, flank, preventive or counteroffensive."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical example: costs vs differentiation",
+   "columnas": [
+    "Company",
+    "Cost",
+    "Price",
+    "Margin",
+    "Margen / precio"
+   ],
+   "filas": [
+    [
+     "A: cost leadership",
+     "60",
+     "80",
+     "20",
+     "25 %"
+    ],
+    [
+     "B: differentiation",
+     "90",
+     "130",
+     "40",
+     "30.8 %"
+    ]
+   ],
+   "nota": "Different routes: A wins by volume and efficiency; B for premium price",
+   "narracion": [
+    "An example: Company A, with cost leadership, has a cost of sixty, sells at eighty, and earns a margin of twenty: twenty-five percent of the price. Company B, with differentiation, has a cost of ninety, sells for one hundred and thirty, and earns a margin of forty: thirty point eight percent. They are different routes: A wins by volume and efficiency, and B by premium price."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A new product in a new market, according to Ansoff, is:",
+   "opciones": [
+    "Market penetration",
+    "Diversification",
+    "Market development",
+    "Product development"
+   ],
+   "correcta": "b",
+   "explicacion": "New product + new market = diversification (high risk).",
+   "explicacion_voz": "New product + new market = diversification (high risk)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Porter's generic strategies are:",
+   "opciones": [
+    "Penetration, development and diversification",
+    "Leader, challenger and follower",
+    "Stability, growth and reduction",
+    "Cost leadership, differentiation and focus"
+   ],
+   "correcta": "d",
+   "explicacion": "Costs, differentiation and focus (on costs or differentiation).",
+   "explicacion_voz": "Costs, differentiation and focus (on costs or differentiation)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "'Stuck in the middle' means that the company:",
+   "opciones": [
+    "It achieves neither low costs nor differentiation, and lacks advantage",
+    "Dominate the market",
+    "Focuses on a niche",
+    "It has the greatest margin"
+   ],
+   "correcta": "a",
+   "explicacion": "Without a clear generic strategy, there is no competitive advantage.",
+   "explicacion_voz": "Without a clear generic strategy, there is no competitive advantage."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A craft brewery with sales of 8M wants to: (a) sell more in its current market with its current products, (b) launch a line of non-alcoholic beverages in its current market, (c) export its current beer to another country. Classify each option in Ansoff and order them by risk. Also, if (a) you achieve +5%, how much do you sell?",
+   "narracion_enunciado": "A craft brewery with sales of eight million wants to: sell more in its current market with its current products; launch a line of non-alcoholic beverages in your current market; and export your current beer to another country. Classify each option in Ansoff and order them by risk. Furthermore, if the first one achieves five percent more, how much does it sell.",
+   "solucion": [
+    "(a) Current product + current market = **penetration** (**low risk**)",
+    "(b) New product + current market = **product development** (**medium** risk)",
+    "(c) Current product + new market = **market development** (**medium** risk)",
+    "Risk order: **(a) < (b) ≈ (c)** · Diversification would be new product and market",
+    "(a): 8 M × 1.05 = **8.4 M**"
+   ],
+   "narracion_solucion": [
+    "Selling more with current products and market is penetration, low risk. Launching non-alcoholic beverages in today's market is product development, medium risk. Exporting current beer to another country is market development, also of medium risk. The risk order is penetration less than product development, approximately equal to market development; diversification would be new product and market. And with five percent more, eight million times one point zero five is eight point four million."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Corporate: **growth, integration, stability, reduction**",
+    "**Ansoff**: penetration, market/product development, **diversification**",
+    "**Porter**: **costs**, **differentiation**, **focus**; avoid 'stuck in the middle'",
+    "Roles: **leader, challenger, follower, niche**",
+    "Margin = **price − cost** (margin/price)"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Corporate strategies are growth, integration, stability, and downsizing. Ansoff crosses product and market: penetration, market development, product development and diversification. Porter proposes costs, differentiation and focus, and we must avoid getting stuck in the middle. Competitive roles are leader, challenger, follower, and niche. And the margin is price minus cost."
+   ]
+  }
+ ]
+}

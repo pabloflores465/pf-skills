@@ -1,0 +1,241 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Hierarchical databases, JCR and Adobe Experience Manager (AEM)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 9",
+   "titulo": "==Hierarchical== databases, JCR and AEM",
+   "subtitulo": "Content trees and Adobe Experience Manager · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: hierarchical databases, J C R and Adobe Experience Manager, or A E M. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The hierarchical model",
+   "items": [
+    "Data with a natural **tree** structure: websites, org charts, files",
+    "Nodes with properties and more child nodes: **1 to N** relationship",
+    "Each child has **a single parent**; it is accessed by a **path** from the root",
+    "History: **IBM IMS** (1960s, Apollo program), before the relational model",
+    "Products: Windows registry, **JCR** (Jahia, Jackrabbit, AEM), LDAP, XML"
+   ],
+   "narracion": [
+    "A hierarchical database serves data with a natural tree structure: websites, org charts, file systems and configurations. They are nodes with properties and more child nodes, with one to many relationships. Each child has a single parent, and it is accessed by navigating a path from the root.",
+    "Its history begins with I B M I M S, in the sixties, for the Apollo program: the first commercial model, before the relational one. Today there are the Windows registry, J C R repositories such as Jahia, Jackrabbit and A E M, plus L D A P and X M L."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and disadvantages",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "Very fast with tree data",
+     "Intuitive navigation: the **path** says where the data is",
+     "Integrity given by the hierarchy",
+     "URL = path = content: good for SEO"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "N to M or cross-branch relationships: difficult",
+     "Usually requires a lot of memory",
+     "High loads: clustering and replication",
+     "Queries outside the hierarchy: costly"
+    ]
+   },
+   "pie": "Integrity: a child does not exist without its parent; **deleting a parent deletes its subtree**.",
+   "narracion": [
+    "Advantages: very fast with tree data, intuitive navigation because the path says where the data is, and integrity given by the hierarchy: a child does not exist without a parent, and deleting a parent deletes its subtree. Also, the U R L is the path, which gives readable addresses that are good for S E O.",
+    "Disadvantages: many to many or cross-branch relationships are difficult, it usually requires a lot of memory, it needs clustering and replication for high loads, and queries outside the hierarchy are costly."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "JCR: key concepts",
+   "columnas": [
+    "concept",
+    "What it is"
+   ],
+   "filas": [
+    [
+     "JCR",
+     "Java Content Repository: repository standard (JSR-170, JSR-283)"
+    ],
+    [
+     "Queries",
+     "JCR-SQL2 and XPath"
+    ],
+    [
+     "Property types",
+     "String, Long, Date, Binary, Boolean, Reference, Path"
+    ],
+    [
+     "Indexing",
+     "Lucene, Solr, Elasticsearch"
+    ],
+    [
+     "Observation",
+     "Listeners: equivalent to \"triggers\""
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "J C R is the Java Content Repository, a content repository standard: J S R one hundred seventy is version one, and J S R two hundred eighty-three, version two.",
+    "It is queried with J C R S Q L two or with XPath, and supports types like string, long, date, binary, boolean, reference and path. For indexing, Lucene, Solr or Elasticsearch are used. And the equivalent of triggers is observation: listeners that react to events on nodes, such as adding, changing or deleting."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "David's modeling rules (JCR)",
+   "pasos": [
+    {
+     "titulo": "Data first, structure later",
+     "texto": "start with nodes without a strict type"
+    },
+    {
+     "titulo": "Drive the hierarchy",
+     "texto": "design the tree on purpose"
+    },
+    {
+     "titulo": "Beware of same name siblings",
+     "texto": "siblings with the same name"
+    },
+    {
+     "titulo": "References considered harmful",
+     "texto": "better to use paths"
+    },
+    {
+     "titulo": "IDs are evil",
+     "texto": "the path is the natural identifier"
+    }
+   ],
+   "narracion": [
+    "Some modeling rules by David Nuescheler for J C R. Data first, structure later: start with nodes without a strict type. Drive the hierarchy: design the tree on purpose, because it is the application's A P I and affects access and permissions.",
+    "Beware of siblings with the same name. References are considered harmful: better to use paths. And identifiers are evil: the path is the natural identifier. There are others, such as using nt file for files."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "AEM stack (Adobe Experience Manager)",
+   "nodos": [
+    {
+     "titulo": "Apache Felix",
+     "texto": "OSGi container: bundles"
+    },
+    {
+     "titulo": "Apache Sling",
+     "texto": "URL → resource → script"
+    },
+    {
+     "titulo": "Jackrabbit Oak",
+     "texto": "implements JCR (CRX)"
+    },
+    {
+     "titulo": "TarMK or MongoMK",
+     "texto": "physical storage"
+    }
+   ],
+   "pie": "Everything is **content in the tree**: /content, /apps, /libs, /conf, /content/dam.",
+   "narracion": [
+    "AEM is an enterprise CMS where everything is content in the tree: code, images, texts and configurations, in paths like content, apps, libs, conf and content dam.",
+    "Its open source stack: Apache Felix, an O S G i container of modules; Apache Sling, which maps the U R L to a repository resource and to a script that renders it; and Jackrabbit Oak, which implements J C R. C R X is Adobe's commercial repository. Oak stores in TarMK, tar files, or in MongoMK, on top of Mongo D B: same logical tree, different physical storage."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Author, Publish and cache levels",
+   "nodos": [
+    {
+     "titulo": "Author",
+     "texto": "editing, on the intranet"
+    },
+    {
+     "titulo": "Replication",
+     "texto": "the content is activated"
+    },
+    {
+     "titulo": "publish",
+     "texto": "serves the public"
+    }
+   ],
+   "pie": "Cache: **browser → application → Dispatcher (web server) → CDN**. Other CMS: Magnolia, Jahia, Bloomreach.",
+   "narracion": [
+    "AEM separates editing from publishing. In Author you edit, usually on the intranet. When the content is activated, it is replicated to Publish, which serves the public.",
+    "For performance there are several cache levels: the browser, the application, the web server, which in AEM is the Dispatcher, and the C D N. Load balancers and clustering are also used."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An institutional portal organizes pages as sections and subsections, and wants readable URLs that reflect the structure. Which model suits it?",
+   "opciones": [
+    "Hierarchical: the path is the URL",
+    "Key-value without structure",
+    "Columnar",
+    "A flat relational table"
+   ],
+   "correcta": "a",
+   "explicacion": "Tree content: URL = path = node; readable and good for SEO.",
+   "explicacion_voz": "It is tree content: the U R L is the path and it is the node, readable and good for S E O."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the content tree, the node of a section is deleted. What happens to its child pages?",
+   "opciones": [
+    "They are left orphaned",
+    "They move to the root",
+    "They are deleted with the subtree",
+    "They become references"
+   ],
+   "correcta": "c",
+   "explicacion": "Hierarchical integrity: a child does not exist without a parent; deleting the parent deletes the subtree.",
+   "explicacion_voz": "Because of hierarchical integrity, a child does not exist without a parent; when the parent is deleted, the subtree is deleted."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In AEM, which component translates the requested URL to a repository resource and to the script that renders it?",
+   "opciones": [
+    "Apache Felix",
+    "dispatcher",
+    "Jackrabbit Oak",
+    "Apache Sling"
+   ],
+   "opciones_voz": "to: Apache Felix. b: Dispatcher. c: Jackrabbit Oak. d: Apache Sling.",
+   "correcta": "d",
+   "explicacion": "Sling maps URL → resource → script (REST over content).",
+   "explicacion_voz": "Sling maps the U R L to a resource and to a script. It is REST over content."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Guatemalan bank uses AEM for its website. Editors work on the intranet and the public visits from all over the country; during campaigns the site **gets saturated** and editors don't want the public to see drafts. ==What architecture do you propose?==",
+   "narracion_enunciado": "Applied case. A Guatemalan bank uses A E M for its website. Editors work on the intranet and the public visits from all over the country. During campaigns the site gets saturated, and editors don't want the public to see drafts. What architecture do you propose?",
+   "solucion": [
+    "Separate **Author** (intranet, editing) from **Publish** (public)",
+    "Activate the content: it is **replicated** from Author to Publish",
+    "Several Publish instances with a **load balancer** and cluster",
+    "Layered caches: **Dispatcher** and **CDN**",
+    "Indexes (Lucene or Solr) for the most wanted properties"
+   ],
+   "narracion_solucion": "Proposal. Separate Author, on the intranet, from Publish, for the public. The content is activated and replicated from Author to Publish, so drafts are never seen. For the campaigns, several Publish instances with a load balancer and cluster. Layered caches, with the Dispatcher and a C D N. And indexes with Lucene or Solr for the most queried properties."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Hierarchical: **tree** of nodes, 1 to N, access by **path**; IBM IMS was the first",
+    "Strong with tree data and URLs; weak in **N to M** and queries outside the hierarchy",
+    "**JCR**: JCR-SQL2/XPath, Observation (triggers), indexes with Lucene/Solr",
+    "AEM: **Felix** (OSGi) · **Sling** (URL → resource) · **Oak** (JCR; TarMK or MongoMK)",
+    "**Author → Publish**; cache: browser, app, Dispatcher, CDN"
+   ],
+   "narracion": [
+    "For the exam: a hierarchical database is a tree of nodes, one to many, with access by path, and I B M I M S was the first. It is strong with tree data and U R L, and weak in many to many relationships. J C R is queried with S Q L two or XPath, and observation acts as a trigger. AEM uses Felix, Sling and Oak, with Author and Publish, and layered caches. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Linear modulation techniques",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 4",
+   "titulo": "==linear modulation techniques==",
+   "subtitulo": "ASK · PSK · QAM · constellations · Gray code",
+   "narracion": [
+    "Review of wireless systems. Topic four: linear modulation techniques. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Linear Modulation Families",
+   "columnas": [
+    "Technique",
+    "What varies",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "**ASK**",
+     "The **amplitude** of the carrier",
+     "2-ASK (OOK), 4-ASK"
+    ],
+    [
+     "**PSK**",
+     "The carrier **phase**",
+     "**BPSK**, **QPSK**, 8-PSK"
+    ],
+    [
+     "**QAM**",
+     "**Amplitude and phase** at the same time",
+     "**16-QAM**, **64-QAM**, 256-QAM"
+    ]
+   ],
+   "nota": "They can all be seen as a mapping of bits to points (I, Q) of a constellation",
+   "narracion": [
+    "ASK varies the carrier amplitude; for example, two A S K, or O O K, and four A S K. PSK varies the phase: B P S K, Q P S K and eight P S K. And Q A M varies amplitude and phase at the same time: sixteen Q A M, sixty-four Q A M and two hundred and fifty-six Q A M. They are all seen as a mapping of bits to points I, Q of a constellation."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Bits per symbol",
+   "columnas": [
+    "Modulation",
+    "M (symbols)",
+    "Bits per symbol = log2(M)"
+   ],
+   "filas": [
+    [
+     "**BPSK**",
+     "2",
+     "**1**"
+    ],
+    [
+     "**QPSK**",
+     "4",
+     "**2**"
+    ],
+    [
+     "**8-PSK**",
+     "8",
+     "**3**"
+    ],
+    [
+     "**16-QAM**",
+     "16",
+     "**4**"
+    ],
+    [
+     "**64-QAM**",
+     "64",
+     "**6**"
+    ],
+    [
+     "**256-QAM**",
+     "256",
+     "**8**"
+    ]
+   ],
+   "nota": "Rb = Rs · log2(M): equal to Rs, more bits per symbol = more speed",
+   "narracion": [
+    "The bits per symbol are log base two of M. B P S K, with two symbols, transmits one bit. Q P S K, four symbols, two bits. Eight P S K, three bits. Sixteen Q A M, four bits. Sixty-four Q A M, six bits. And two hundred fifty-six Q A M, eight bits. At the same Rs, more bits per symbol means more speed."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "QPSK example with Gray code",
+   "pasos": [
+    {
+     "titulo": "Bit pairs",
+     "texto": "00, 01, 11, 10"
+    },
+    {
+     "titulo": "Assigned phases",
+     "texto": "45°, 135°, 225°, 315°"
+    },
+    {
+     "titulo": "Gray Code",
+     "texto": "Neighboring symbols differ by a single bit"
+    },
+    {
+     "titulo": "advantage",
+     "texto": "An error to a neighboring symbol produces only 1 bit error"
+    }
+   ],
+   "narracion": [
+    "Example of Q P S K with Gray code. The bit pairs are zero zero, zero one, one one and one zero. They are assigned to the phases of forty-five, one hundred thirty-five, two hundred twenty-five and three hundred fifteen degrees. With Gray code, neighboring symbols differ by a single bit. The advantage: an error to a neighboring symbol produces only one bit error."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Constellation, minimum distance and commitment",
+   "a": {
+    "tag": "Minimum distance",
+    "color": "verde",
+    "items": [
+     "It is the **shortest separation** between two points in the constellation",
+     "**Greater distance** → more **noise robustness**",
+     "With more symbols and **same power**, the points are **closer together**"
+    ]
+   },
+   "b": {
+    "tag": "Efficiency vs power",
+    "items": [
+     "**Large M** (64-QAM): more **bits per symbol** and higher **spectral efficiency**",
+     "But it requires **higher SNR** and has **higher BER**",
+     "**M small** (BPSK): robust, but **less speed**"
+    ]
+   },
+   "narracion": [
+    "The minimum distance is the shortest separation between two points in the constellation. The greater the distance, the more robustness to noise. With more symbols and the same power, the points are closer together.",
+    "The commitment: with large M, such as sixty-four Q A M, there are more bits per symbol and greater spectral efficiency, but higher S N R is required and there is greater B E R. With small M, such as B P S K, it is robust, but with less speed."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many bits per symbol does 16-QAM transmit?",
+   "opciones": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "correcta": "c",
+   "explicacion": "log2(16) = 4 bits per symbol.",
+   "explicacion_voz": "Log base two of sixteen is four bits per symbol."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What modulation varies amplitude and phase at the same time?",
+   "opciones": [
+    "ASK",
+    "QAM",
+    "BPSK",
+    "FSK"
+   ],
+   "correcta": "b",
+   "explicacion": "QAM combines amplitude and phase.",
+   "explicacion_voz": "Q A M combines amplitude and phase."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The advantage of Gray code is that:",
+   "opciones": [
+    "Double the speed",
+    "Eliminate noise",
+    "Neighboring symbols differ by a single bit",
+    "Cut bandwidth in half"
+   ],
+   "correcta": "c",
+   "explicacion": "An error to a neighbor causes only 1 bit error.",
+   "explicacion_voz": "An error to a neighbor causes only one bit error."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "One link uses Rs = 5 Mbaud. (1) Rb with QPSK. (2) Rb with 16-QAM. (3) Rb with 64-QAM. (4) If the SNR of the channel drops too much, what modulation is appropriate and why? ==Solve.==",
+   "narracion_enunciado": "Applied case. A link uses five megabauds. One: Rb with Q P S K. Two: Rb with sixteen Q A M. Three: Rb with sixty-four Q A M. Four: if the S N R of the channel drops a lot, what modulation is appropriate and why. Solve.",
+   "solucion": [
+    "(1) **5 × 2 = 10 Mbps**",
+    "(2) **5 × 4 = 20 Mbps**",
+    "(3) **5 × 6 = 30 Mbps**",
+    "(4) A **low order** (**BPSK/QPSK**): greater **minimum distance**, more robust to noise, although **less speed**"
+   ],
+   "narracion_solucion": "Proposal. One: five times two, ten megabits per second. Two: five times four, twenty megabits. Three: five times six, thirty megabits. And four: a low order modulation is advisable, such as B P S K or Q P S K, because it has a greater minimum distance and is more robust to noise, although with less speed."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**ASK** (amplitude) · **PSK** (phase) · **QAM** (amplitude and phase)",
+    "**Bits per symbol = log2(M)**; **Rb = Rs·log2(M)**",
+    "Large **minimum distance** = more robust to noise",
+    "**Large M:** more speed, more SNR and BER · **Gray:** neighbors differ by 1 bit"
+   ],
+   "narracion": [
+    "To take the exam. A S K varies the amplitude, P S K the phase and Q A M both. The bits per symbol are log base two of M, and Rb is Rs times log base two of M. A large minimum distance gives more robustness to noise. With a large M there is more speed, but more S N R is required and there is more B E R. And in Gray code the neighbors differ by one bit."
+   ]
+  }
+ ]
+}

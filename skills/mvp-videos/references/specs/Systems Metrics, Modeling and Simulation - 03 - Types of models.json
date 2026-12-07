@@ -1,0 +1,174 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Types of models",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 3",
+   "titulo": "Types of ==models==",
+   "subtitulo": "Mental · verbal · physical · mathematical · deterministic, stochastic, static, dynamic",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic three: types of models. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Models in everyday life",
+   "items": [
+    "We continually use **models** to **understand and predict** the behavior of systems (Urquía)",
+    "A system can be modeled **in multiple ways**, depending on the **purpose**",
+    "The purpose of the simulation: **check or answer a hypothesis**"
+   ],
+   "narracion": [
+    "In everyday life we continually use models to understand and predict the behavior of systems. A system can be modeled in multiple ways, depending on the purpose. And the purpose of simulation is to verify or respond to a hypothesis."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "General classification of models",
+   "columnas": [
+    "model",
+    "Features",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Mental**",
+     "Based on **experience, intuition** or known behaviors",
+     "Anticipate traffic"
+    ],
+    [
+     "**Verbal**",
+     "The behavior is **described in words**; requires a description",
+     "A manual or instructions"
+    ],
+    [
+     "**Physical**",
+     "**Scale model**; allows you to check **physical or aesthetic** properties",
+     "Model or prototype of a building"
+    ],
+    [
+     "**Mathematical**",
+     "Relationships **described mathematically**; is solved **analytically** or by **simulation**",
+     "One-tailed equations"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The mental model is based on experience, intuition or known behaviors. Verbal describes behavior in words and requires a description. The physical is a scale model that allows you to check physical or aesthetic properties, like a mock-up. And the mathematician describes the relationships mathematically and is solved analytically or by simulation."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Deterministic and stochastic",
+   "a": {
+    "tag": "Deterministic",
+    "color": "verde",
+    "items": [
+     "**All** input variables are **deterministic**: their value is known at every moment",
+     "Example: service with **appointments** and **pre-established** service times",
+     "**There is no uncertainty**"
+    ]
+   },
+   "b": {
+    "tag": "Stochastic",
+    "items": [
+     "**Some** input variable is **random**; the variables calculated from it also",
+     "Example: **parking** with entries and exits at random times",
+     "It is studied **probabilistically**: multiple experiments and **statistical techniques**"
+    ]
+   },
+   "narracion": [
+    "In a deterministic model, all input variables are deterministic, that is, their value is known at each moment; for example, a service with pre-established appointments and service times. There is no uncertainty.",
+    "In a stochastic model, some input variable is random, and the variables calculated from it are random. For example, a parking lot with entrances and exits at random times. It is studied in probabilistic terms, with multiple experiments and statistical techniques."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Static and dynamic",
+   "a": {
+    "tag": "static",
+    "color": "verde",
+    "items": [
+     "Represents a system **at a particular instant**",
+     "Or a system where **time plays no role**"
+    ]
+   },
+   "b": {
+    "tag": "dynamic",
+    "items": [
+     "Represents a system that **evolves over time**",
+     "This is the typical case of **simulation**"
+    ]
+   },
+   "pie": "Simulation is the logical-mathematical development of a system that **imitates the operation** of a real process **over time**.",
+   "narracion": [
+    "A static model represents a system at a particular instant, or a system where time plays no role. A dynamic model represents a system that evolves over time, and is the typical case of simulation, which imitates the operation of a real process over time."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A service with fixed appointments and service times, without uncertainty, is represented with a model:",
+   "opciones": [
+    "Stochastic",
+    "Deterministic",
+    "Mental",
+    "physical"
+   ],
+   "correcta": "b",
+   "explicacion": "Deterministic: all inputs are known.",
+   "explicacion_voz": "Deterministic: all input variables are known."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A scale model of a building is a model:",
+   "opciones": [
+    "Verbal",
+    "Mental",
+    "physical",
+    "Mathematical"
+   ],
+   "correcta": "c",
+   "explicacion": "Physical: scale model to check physical or aesthetic properties.",
+   "explicacion_voz": "Physical: a scale model to check physical or aesthetic properties."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A model that represents a system that evolves over time is:",
+   "opciones": [
+    "static",
+    "dynamic",
+    "Verbal",
+    "Deterministic"
+   ],
+   "correcta": "b",
+   "explicacion": "Dynamic: the system evolves over time.",
+   "explicacion_voz": "Dynamic: represents a system that evolves over time."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank studies its checkout queue. (1) If customers arrive at random times, deterministic or stochastic model? (2) Static or dynamic? (3) A manager decides \"from experience\" to open another box: what kind of model did he use? (4) Why are multiple replicas needed? ==Solve.==",
+   "narracion_enunciado": "Applied case. A bank studies its checkout queue. One: if customers arrive at random times, deterministic or stochastic model. Two: static or dynamic. Three: a manager decides from experience to open another box, what kind of model he used. Four: why multiple replicas are needed. Solve.",
+   "solucion": [
+    "(1) **Stochastic**: there are random inputs",
+    "(2) **Dynamic**: the system evolves over time",
+    "(3) **Mental model** (experience and intuition)",
+    "(4) Results **vary** between runs: you have to use **statistics** on several replicates"
+   ],
+   "narracion_solucion": "Proposal. One: stochastic, because there are random inputs. Two: dynamic, because the system evolves over time. Three: a mental model, based on experience and intuition. And four: the results vary between runs, which is why statistics are used on several replicates."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Mental, verbal, physical, mathematical**",
+    "**Deterministic:** without uncertainty; **stochastic:** random inputs",
+    "**Static:** an instant; **dynamic:** evolves over time",
+    "Stochastic → **multiple replications** and statistics"
+   ],
+   "narracion": [
+    "To take the exam. Mental, verbal, physical and mathematical models. Deterministic, without uncertainty; stochastic, with random inputs. Static, in an instant; dynamic, evolves over time. And in stochastics multiple replications and statistics are needed."
+   ]
+  }
+ ]
+}

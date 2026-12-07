@@ -1,0 +1,209 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Memory management in real-time systems",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 9",
+   "titulo": "==memory== real-time management",
+   "subtitulo": "RAM and Flash · stack · malloc · pools · MPU",
+   "narracion": [
+    "Review of computer systems in real time. Topic nine: memory management in real-time systems. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of memory in an embedded system",
+   "columnas": [
+    "Memory",
+    "Features",
+    "What does it keep"
+   ],
+   "filas": [
+    [
+     "**RAM**",
+     "**Volatile**, fast",
+     "Variables, stacks, buffers"
+    ],
+    [
+     "**ROM / Flash**",
+     "**Non-volatile**",
+     "Code and constants"
+    ],
+    [
+     "**Pila (stack)**",
+     "One **per task**",
+     "Local variables and context"
+    ],
+    [
+     "**Heap**",
+     "**dynamic** memory",
+     "Blocks ordered in execution"
+    ]
+   ],
+   "nota": "Microcontrollers are low on RAM - plan carefully",
+   "narracion": [
+    "RAM is volatile and fast, and stores variables, stacks and buffers. The ROM or Flash is non-volatile and saves the code and constants. Each task has its own stack, with local variables and context. And the heap is dynamic memory, with requested blocks in execution. Microcontrollers have little RAM, so plan carefully."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Static vs dynamic memory",
+   "a": {
+    "tag": "static",
+    "color": "verde",
+    "items": [
+     "Reserved **in compilation**",
+     "**Deterministic** time",
+     "**No fragmentation**",
+     "Recommended in **hard real time**"
+    ]
+   },
+   "b": {
+    "tag": "Dynamic (malloc/free)",
+    "items": [
+     "Requested **in execution**",
+     "**non-deterministic** time",
+     "Can **fragment** and fail",
+     "Avoid in **critical** sections"
+    ]
+   },
+   "narracion": [
+    "Static memory is reserved at compilation, has deterministic timing, is not fragmented, and is recommended in hard real time.",
+    "The dynamic, with malloc and free, is requested in execution. Its timing is not deterministic, it can fragment and fail, and should be avoided in critical sections."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How the heap is fragmented",
+   "pasos": [
+    {
+     "titulo": "1. Blocks A, B and C are assigned",
+     "texto": ""
+    },
+    {
+     "titulo": "2. B is released",
+     "texto": "There is a gap in the middle"
+    },
+    {
+     "titulo": "3. A large block is requested",
+     "texto": ""
+    },
+    {
+     "titulo": "4. It doesn't fit in the hole",
+     "texto": "There is free memory, but not contiguous"
+    },
+    {
+     "titulo": "Result: malloc fails",
+     "texto": "External fragmentation"
+    }
+   ],
+   "narracion": [
+    "How the heap is fragmented. Blocks A, B and C are assigned. B is released and there is a gap in the middle. A large block is ordered, and it does not fit in the space. There is free memory, but not contiguous. The result is that malloc fails: it is external fragmentation."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Fixed size block pools",
+   "nodos": [
+    {
+     "titulo": "Pool",
+     "texto": "N blocks of the same size"
+    },
+    {
+     "titulo": "Ask",
+     "texto": "Take a free block"
+    },
+    {
+     "titulo": "Wear",
+     "texto": "The task uses it"
+    },
+    {
+     "titulo": "return",
+     "texto": "Return to the pool"
+    }
+   ],
+   "pie": "Allocate and release takes a constant time and does not fragment: it is deterministic",
+   "narracion": [
+    "A pool has N blocks of the same size. The task requests a free block, uses it, and returns it to the pool. Allocate and release takes a constant time and does not fragment, so it is deterministic."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Memory protection and control",
+   "items": [
+    "**MPU:** memory protection unit that **isolates** regions per task",
+    "A task that invades foreign memory causes a **controlled failure**",
+    "**Stack overflow:** the stack grows larger than reserved",
+    "It is prevented with **well-sized batteries** and **running verification**"
+   ],
+   "narracion": [
+    "The M P U, memory protection unit, isolates regions per task. A task that invades foreign memory causes a controlled failure. Stack overflow occurs when the stack grows larger than reserved. It is prevented with well-sized piles and running verification."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Why is malloc avoided in hard realtime?",
+   "opciones": [
+    "Use too much Flash",
+    "Its time is not deterministic and can fragment",
+    "Does not work with tasks",
+    "Only works for ROM"
+   ],
+   "correcta": "b",
+   "explicacion": "Allocation time varies and may fail due to fragmentation.",
+   "explicacion_voz": "Allocation time varies and may fail due to fragmentation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A fixed size block pool offers:",
+   "opciones": [
+    "Allocation with constant time and without fragmentation",
+    "Infinite memory",
+    "Blocks of any size",
+    "Less speed than malloc"
+   ],
+   "correcta": "a",
+   "explicacion": "A block of the same size is always delivered in constant time.",
+   "explicacion_voz": "A block of the same size is always delivered in constant time."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Where are a task's local variables typically stored?",
+   "opciones": [
+    "in the flash",
+    "In the ROM",
+    "In the interrupt log",
+    "In the homework pile"
+   ],
+   "correcta": "d",
+   "explicacion": "Each task has its own stack for local variables and context.",
+   "explicacion_voz": "Each task has its own stack for local variables and context."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A system with 20 KB of RAM runs 4 tasks with stacks of 2 KB each and a heap with malloc for messages of different sizes. After hours of use, malloc fails despite having free memory. (1) How much RAM do the batteries take up? (2) What causes the failure? (3) What solution do you propose? (4) How would you detect a stack overflow? ==Solve.==",
+   "narracion_enunciado": "Applied case. A system with twenty kilobytes of RAM runs four tasks with stacks of two kilobytes each, and a heap with malloc for messages of different sizes. After hours of use, malloc fails despite having free memory. One: how much RAM the batteries take up. Two: what causes the failure. Three: what solution do you propose. Four: How would you detect a stack overflow. Solve.",
+   "solucion": [
+    "(1) **4 × 2 KB = 8 KB** of the 20 KB (12 KB left for the rest)",
+    "(2) **Fragmentation** of the heap: there is free memory, but **not contiguous**",
+    "(3) **Pools** of fixed size blocks for messages",
+    "(4) **Mark (canary)** at the bottom of the stack or **MPU** that detects the invasion"
+   ],
+   "narracion_solucion": "Proposal. One: four times two kilobytes, eight kilobytes of the twenty; There are twelve left for the rest. Two: heap fragmentation: there is free memory, but not contiguous. Three: use fixed-size block pools for messages. And four: put a mark, called a canary, at the bottom of the pile, or use the M P U to detect the invasion."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Volatile RAM** · **Flash/ROM** saves code · **stack per task**",
+    "**Static:** deterministic · **dynamic (malloc):** non-deterministic and fragments",
+    "**Fixed size pools:** constant time allocation",
+    "**MPU** protect regions · watch for **stack overflow**"
+   ],
+   "narracion": [
+    "To take the exam. RAM is volatile, Flash stores the code and each task has its stack. Static memory is deterministic; the dynamic with malloc is not and fragments. Fixed size pools allocated in constant time. And the M P U protects regions, while monitoring stack overflow."
+   ]
+  }
+ ]
+}

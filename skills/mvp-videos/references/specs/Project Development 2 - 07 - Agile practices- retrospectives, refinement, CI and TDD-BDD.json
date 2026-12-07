@@ -1,0 +1,204 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Agile practices: retrospectives, refinement, CI and TDD/BDD",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 7",
+   "titulo": "Agile execution practices",
+   "subtitulo": "Retrospectives, refinement, continuous integration, TDD, BDD, ATDD and spikes",
+   "narracion": [
+    "In this video we see the agile practices that help deliver value: retrospectives, backlog refinement, daily and demos, continuous integration, testing at all levels, T D D, B D D, A T D D and spikes."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Retrospectives",
+   "a": {
+    "tag": "When to do them",
+    "color": "verde",
+    "items": [
+     "When completing a **delivery**, even a small one",
+     "If **a few weeks** have passed since the previous",
+     "If your computer seems **stuck**",
+     "Upon reaching any other **milestone**"
+    ]
+   },
+   "b": {
+    "tag": "How to make them",
+    "color": "rojo",
+    "items": [
+     "Focus on **small improvements**",
+     "**Qualitative and quantitative** data",
+     "Root causes and **action plans** (few, Kaizen)",
+     "**No blame**: responsibility is shared"
+    ]
+   },
+   "narracion": [
+    "Retrospectives are not necessarily part of iterations. It's a good idea to do them when completing a deliverable, even a small one, when a few weeks have passed, when the team seems stuck, or when reaching another milestone.",
+    "They focus on small improvements, use qualitative and quantitative data, identify root causes, limit actions, and avoid looking for blame."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Refinement, daily and demonstrations",
+   "columnas": [
+    "practice",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "**Backlog**",
+     "Sorted list of stories; just the work for the next delivery"
+    ],
+    [
+     "**Refinamiento**",
+     "Just-in-time (flow) or with time-box (iterations)"
+    ],
+    [
+     "**Daily (flujo)**",
+     "What is missing to move forward? Bottlenecks or blockages?"
+    ],
+    [
+     "**Demostraciones**",
+     "Periodically show the functional product"
+    ]
+   ],
+   "nota": "The backlog is similar to the WBS in predictive management · the daily is not a status meeting",
+   "narracion": [
+    "The backlog is an ordered list of all work in the form of stories, similar to E D T in predictive management; You just have to have enough work for the next delivery. Refinement can be just-in-time in flow-based agility, or time-bound in iteration-based. The flow daily asks what is missing to move forward and if there are bottlenecks. And we periodically show the working product, allowing for frequent deliveries."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Continuous integration and testing at all levels",
+   "columnas": [
+    "practice",
+    "What is"
+   ],
+   "filas": [
+    [
+     "**Continuous integration**",
+     "Add work to the product frequently"
+    ],
+    [
+     "**Pruebas unitarias**",
+     "They verify individual blocks"
+    ],
+    [
+     "**Smoke test**",
+     "Smoke test: do the basics work?"
+    ],
+    [
+     "**Regression**",
+     "Retest everything after each integration"
+    ],
+    [
+     "**End to end**",
+     "At the system level, end to end"
+    ]
+   ],
+   "nota": "It is understood if integration tests are required and where",
+   "narracion": [
+    "Continuous integration is adding work to the product frequently. After each integration you have to test the functions again. Tests are done at all levels: unitary, for individual blocks; smoke testing, to verify the basics; regression, to retest everything after each integration; and end to end, at the system level, from end to end."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Test-oriented practices",
+   "columnas": [
+    "practice",
+    "work order"
+   ],
+   "filas": [
+    [
+     "**TDD**",
+     "1. Write automated tests · 2. Create the product"
+    ],
+    [
+     "**BDD**",
+     "Same as TDD, described as expected behavior"
+    ],
+    [
+     "**ATDD**",
+     "1. Acceptance Criteria · 2. Test · 3. Fair Code"
+    ],
+    [
+     "**Spike**",
+     "Research or experiment with time-box"
+    ]
+   ],
+   "nota": "Spikes are used to estimate, define acceptance criteria and understand the user flow",
+   "narracion": [
+    "In T D D, the automated tests are written first and then the product is created; Helps design error-proof products. B D D is similar, but describes the expected behavior. In A T D D, first there is the acceptance criteria, then the test, and then the fair code. And a spike is a time-limited investigation or experiment, useful for estimating, defining acceptance criteria and understanding user flow."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In TDD, the first thing you do is:",
+   "opciones": [
+    "Write the complete product",
+    "Deploy to production",
+    "Write automated tests",
+    "Do the retrospective"
+   ],
+   "correcta": "c",
+   "explicacion": "First the tests, then the product.",
+   "explicacion_voz": "First the tests, then the product."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Retesting all features after each integration is:",
+   "opciones": [
+    "to spike",
+    "smoke test",
+    "TDD",
+    "A regression test"
+   ],
+   "correcta": "d",
+   "explicacion": "The regression verifies that the above still works.",
+   "explicacion_voz": "The regression verifies that the above still works."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A spike is:",
+   "opciones": [
+    "An investigation or experiment with time-box",
+    "A type of daily meeting",
+    "A burndown report",
+    "A Scrum role"
+   ],
+   "correcta": "a",
+   "explicacion": "It is used to learn: estimate, acceptance criteria or user flow.",
+   "explicacion_voz": "It is used to learn: estimate, define acceptance criteria or understand the user flow."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An agile team has a history of recurring errors when integrating code, and doesn't know how to estimate a story that uses an unknown API. (a) What testing practices reduce errors when integrating? (b) What practice helps estimate unknown history? (c) When is a retrospective appropriate?",
+   "narracion_enunciado": "An agile team has a history of recurring errors when integrating code, and doesn't know how to estimate a story that uses an unknown API. What testing practices reduce errors when integrating. What practice helps to estimate the unknown history. And when a retrospective is appropriate.",
+   "solucion": [
+    "**Continuous integration** with automated and **regression** testing after each integration",
+    "Tests at all levels: **unitary, smoke and end to end**",
+    "Unknown story: a **spike** with time-box to learn and estimate",
+    "Retrospective: after completing a **delivery** or if the team is **stuck**",
+    "Actions: **few**, with data, without looking for culprits"
+   ],
+   "narracion_solucion": [
+    "To reduce errors when integrating: continuous integration with automated and regression testing after each integration, and testing at all levels: unit, smoke and end to end. For the unknown story: a spike with time-box, to learn and estimate. The retrospective is convenient after completing a delivery or when the team is stagnant, with few actions, based on data and without looking for blame."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Retrospective**: after a delivery, after weeks or if there is stagnation · few actions · no culprits",
+    "**Backlog** refined just-in-time or with time-box",
+    "**CI** + tests: unit, smoke, regression, end to end",
+    "**TDD / BDD**: tests first **ATDD**: criteria → test → code",
+    "**Spike**: experiment with time-box to learn"
+   ],
+   "narracion": [
+    "To take the exam: the retrospective is done after a delivery, after several weeks or in the face of stagnation, with few actions and no culprits. The backlog is refined just in time or with time-box. Continuous integration is supported by unit, smoke, regression and end-to-end testing. T D D and B D D write the tests first, and A T D D goes from acceptance criteria to test to code. And a spike is an experiment with a time-box to learn."
+   ]
+  }
+ ]
+}

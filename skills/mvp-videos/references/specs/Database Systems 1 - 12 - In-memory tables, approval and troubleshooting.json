@@ -1,0 +1,259 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "In-memory tables, approval and troubleshooting",
+ "aviso": "Based on course syllabus (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 12",
+   "titulo": "==in-memory== tables, approval and troubleshooting",
+   "subtitulo": "Memory speed, equal environments and how to diagnose failures · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Last topic of the course: tables in memory, homologation between environments and troubleshooting. This video is based on the course syllabus. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "In-memory tables: the MEMORY engine",
+   "a": {
+    "tag": "MEMORY · RAM",
+    "titulo": "Fast but volatile",
+    "items": [
+     "Data in RAM: very fast reads and writes",
+     "Default hash indexes",
+     "They are lost when the server is restarted",
+     "No transactions or foreign keys"
+    ]
+   },
+   "b": {
+    "tag": "InnoDB · disco",
+    "color": "verde",
+    "titulo": "Persistent and transactional",
+    "items": [
+     "Data survives a reboot",
+     "Slower than memory",
+     "Supports FK, ACID and row locking"
+    ]
+   },
+   "pie": "Typical use of MEMORY: cache, sessions and temporary tables.",
+   "narracion": [
+    "In MySQL, the MEMORY engine saves data in RAM. Reads and writes are very fast, and indexes are hashed by default.",
+    "But it is volatile: data is lost when the server is restarted, and it has no transactions or foreign keys.",
+    "InnoDB, on the other hand, saves to disk: it is slower, but persistent, with A C I D and row locking. The MEMORY engine is used for cache, sessions and temporary tables."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Create an in-memory table and a temporary table",
+   "codigo": "CREATE TABLE sesiones_activas (\n  token      CHAR(32) PRIMARY KEY,\n  id_usuario INT,\n  expira     DATETIME\n) ENGINE = MEMORY;\n\nCREATE TEMPORARY TABLE resultados_tmp\n  ENGINE = MEMORY\n  SELECT emp_no, salary FROM salaries\n  WHERE to_date = '9999-01-01';",
+   "nota": "After a restart, the MEMORY table is **empty**: the structure is preserved, the data is not. The **TEMPORARY** table lives only during the session.",
+   "narracion": [
+    "To create a table in memory, simply indicate engine equal to memory. Here, a table of active sessions.",
+    "Temporary tables can also be created, which live only during the session. And remember: after a reboot, the memory table is empty; The structure is preserved, but the data is not."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "When to use an in-memory table?",
+   "columnas": [
+    "case",
+    "In memory?",
+    "Because"
+   ],
+   "filas": [
+    [
+     "User sessions",
+     "Yeah",
+     "Ephemeral and highly consulted data"
+    ],
+    [
+     "Results cache",
+     "Yeah",
+     "Can be rebuilt if lost"
+    ],
+    [
+     "Intermediate calculation of a procedure",
+     "Yeah",
+     "Session Temporary Table"
+    ],
+    [
+     "Salary history",
+     "No",
+     "It must be durable and is bulky"
+    ],
+    [
+     "Payments and invoices",
+     "No",
+     "Requires transactions and durability"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Memory is used for the ephemeral and the highly consulted: user sessions, caches of results that can be reconstructed, and intermediate calculations within a procedure.",
+    "It is not used for data that must be durable, such as salary history, or for data that requires transactions, such as payments and invoices."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Homologation: align environments and systems",
+   "pasos": [
+    {
+     "titulo": "Inventory",
+     "texto": "differences in tables, columns, types, indexes and names between environments"
+    },
+    {
+     "titulo": "Define the standard",
+     "texto": "nomenclature and common types (for example DECIMAL for money)"
+    },
+    {
+     "titulo": "Versioned scripts",
+     "texto": "Migration ALTER and INSERT, reviewed and saved in version control"
+    },
+    {
+     "titulo": "Apply in stages",
+     "texto": "first development and QA, and finally production"
+    },
+    {
+     "titulo": "Validate yourself",
+     "texto": "counts, keys and data match between environments"
+    }
+   ],
+   "narracion": [
+    "Homologation is aligning structures, data types, nomenclature and data between environments, such as development, QA and production, or between different systems.",
+    "It begins by inventorying the differences, and defining a common standard, for example, decimal for money.",
+    "Versioned migration scripts are then written, applied first in development and QA, and finally in production. And it is validated that the counts, keys and data match."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Troubleshooting: what tool do I use?",
+   "columnas": [
+    "Symptom",
+    "Tool or command"
+   ],
+   "filas": [
+    [
+     "Slow query",
+     "Slow query log and EXPLAIN"
+    ],
+    [
+     "Long queries or hung connections",
+     "SHOW PROCESSLIST"
+    ],
+    [
+     "Locks and deadlocks",
+     "SHOW ENGINE INNODB STATUS"
+    ],
+    [
+     "Crashes or failures when starting",
+     "The server log error"
+    ],
+    [
+     "Integrity errors",
+     "Check FK, UNIQUE and error codes (1062, 1213)"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "To diagnose a slow query, use the slow query log and explain. To view long queries or hung connections, use show processlist.",
+    "For locks and deadlocks, show engine innodb status shows the last deadlock detected. Crashes are checked in the error log, and integrity errors are resolved by checking foreign keys, unique constraints, and error codes, such as 162 and 1213."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Troubleshooting methodology",
+   "nodos": [
+    {
+     "titulo": "Play",
+     "texto": "with the same data and the same load"
+    },
+    {
+     "titulo": "Measure",
+     "texto": "slow log, EXPLAIN, PROCESSLIST"
+    },
+    {
+     "titulo": "Isolate the cause",
+     "texto": "network, application or database?"
+    },
+    {
+     "titulo": "Correct",
+     "texto": "index, rewrite or configuration"
+    }
+   ],
+   "pie": "And always **verify** that the problem disappeared and another one did not appear.",
+   "narracion": [
+    "The methodology is always the same. First reproduce the problem, with the same data and the same load. Then measure, with the slow log, explain and process list.",
+    "Then isolate the cause: is it the network, the application or the database? Then correct, with an index, a rewrite or a configuration change. And at the end, verify that the problem disappeared."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A website saves user sessions with constant readings, and can lose them when restarting. What is appropriate?",
+   "opciones": [
+    "InnoDB with foreign keys",
+    "A board with a MEMORY engine",
+    "A LONGBLOB column",
+    "A materialized view"
+   ],
+   "opciones_voz": "a: InnoDB with foreign keys. b: a table with a memory engine. c: a long blob column. d: a materialized view.",
+   "correcta": "b",
+   "explicacion": "Ephemeral and widely read fact: MEMORY gives speed; if lost, the user logs in again.",
+   "explicacion_voz": "It is ephemeral and widely read data, so memory gives speed. If it is lost on reboot, the user just logs in again."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A deadlock is suspected. Which command shows the last deadlock detected by InnoDB?",
+   "opciones": [
+    "SHOW TABLES",
+    "EXPLAIN",
+    "SHOW ENGINE INNODB STATUS",
+    "SHOW INDEX"
+   ],
+   "opciones_voz": "a: show tables. b: explain. c: show engine innodb status. d: show index.",
+   "correcta": "c",
+   "explicacion": "SHOW ENGINE INNODB STATUS includes the last deadlock section.",
+   "explicacion_voz": "Show engine innodb status includes a section with the last deadlock detected. Explain shows the plan of a query, and show index lists the indexes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Development uses DOUBLE for prices and production DECIMAL(10,2). What process corrects the difference?",
+   "pregunta_voz": "Development uses double for prices and production uses ten point two decimal. What process corrects the difference between environments?",
+   "opciones": [
+    "Approval with versioned migration scripts",
+    "Truncate table in production",
+    "Change development only, no script",
+    "Create a view with CAST"
+   ],
+   "opciones_voz": "a: approval with versioned migration scripts. b: truncate the table in production. c: switch development only, no script. d: create a view with cast.",
+   "correcta": "a",
+   "explicacion": "Homologate = align environments with versioned scripts, tested before production.",
+   "explicacion_voz": "Homologating is aligning the environments with versioned migration scripts, tested before reaching production. Truncating would delete data."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In an insurance company, QA stores 'amount' as DOUBLE and production as DECIMAL(10,2). A weekly report takes 40 s in production alone, and the portal sessions table, in InnoDB, makes it slow. ==Propose the plan.==",
+   "narracion_enunciado": "Applied case. In an insurance company, QA saves the amount as a double, and production as a decimal of ten point two. A weekly report takes forty seconds in production alone, and the portal sessions table, which is in InnoDB, makes it slow. Propose the plan.",
+   "solucion": [
+    "Support **DECIMAL(10,2)** with a **versioned** migration script, tested first in QA",
+    "Slow report: **slow query log** and **EXPLAIN** to search for `type: ALL` and missing index",
+    "Correct with an **index** or rewrite and remeasure with EXPLAIN",
+    "Sessions: table **MEMORY** (or cache); it is acceptable to lose them when restarting",
+    "Check in production: times, row counts and errors"
+   ],
+   "narracion_solucion": "Proposal. First, the amount is homologated to ten point two decimal in both environments, with a versioned migration script, previously tested in QA. For the slow report, the slow query log is reviewed and explained is used to look for an all type, that is, a full scan due to lack of index. It is corrected with an index or by rewriting the query, and measured again with explain. The portal sessions are transferred to a memory table, or a cache, because they are ephemeral and widely read data, accepting that they are lost when restarting. And at the end the times, row counts and errors are verified in production."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**MEMORY:** data in RAM, hash indexes, **volatile**; no transactions or FK",
+    "Use it for **sessions, cache and temporary tables**; not for payments or histories",
+    "**Approval:** inventory → standard → **versioned scripts** → QA → production",
+    "Tools: **slow log, EXPLAIN, PROCESSLIST, INNODB STATUS, error log**",
+    "Method: **reproduce → measure → isolate → correct → verify**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: the memory engine stores in RAM, uses hash indexes, and is volatile. It is used for sessions, cache and temporary tables, but not for payments or histories. Certification aligns environments with versioned migration scripts, first in QA and finally in production. To diagnose, use the slow log, explain, processlist, innodb status and the error log. And always follow the method: reproduce, measure, isolate, correct and verify. With this you finish databases one. Success in your private life!"
+   ]
+  }
+ ]
+}

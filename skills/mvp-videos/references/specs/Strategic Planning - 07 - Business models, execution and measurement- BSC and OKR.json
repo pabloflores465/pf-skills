@@ -1,0 +1,237 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Business models, execution and measurement: BSC and OKR",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 7",
+   "titulo": "Business models, execution and measurement: BSC and OKR",
+   "subtitulo": "From strategy to results",
+   "narracion": [
+    "In this video we see how to take the strategy to execution: the business model and plan, the Balanced Scorecard with its four perspectives, the O K R, and monitoring with indicators."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "From business model to business plan",
+   "pasos": [
+    {
+     "titulo": "business model",
+     "texto": ""
+    },
+    {
+     "titulo": "Validated value proposition",
+     "texto": ""
+    },
+    {
+     "titulo": "business plan",
+     "texto": ""
+    },
+    {
+     "titulo": "Financial projections",
+     "texto": ""
+    },
+    {
+     "titulo": "Execution and control",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The business model describes how the company creates, delivers and captures value.",
+    "The value proposition is validated with clients.",
+    "The business plan details market, operation, team and strategy.",
+    "Includes financial projections.",
+    "And it ends in execution and control, because the key is execution."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Balanced Scorecard: four perspectives",
+   "columnas": [
+    "Perspective",
+    "Ask",
+    "Typical indicator"
+   ],
+   "filas": [
+    [
+     "Finance",
+     "How do shareholders see us?",
+     "Profitability, income"
+    ],
+    [
+     "customer",
+     "How do customers see us?",
+     "Satisfaction, retention"
+    ],
+    [
+     "Internal processes",
+     "What should we be excellent at?",
+     "Cycle time, quality"
+    ],
+    [
+     "Learning and growth",
+     "Can we continue to improve?",
+     "Training, innovation"
+    ]
+   ],
+   "nota": "Kaplan and Norton: financial and non-financial indicators",
+   "narracion": [
+    "The Balanced Scorecard, by Kaplan and Norton, has four perspectives. The financial company asks how shareholders see us, with indicators such as profitability and income. That of customer, satisfaction and retention. That of internal processes, in which we must be excellent, with cycle time and quality. And that of learning and growth, if we can continue to improve, with training and innovation. Combines financial and non-financial indicators."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Strategic map: cause-effect relationships",
+   "nodos": [
+    {
+     "titulo": "Learning",
+     "texto": "People and culture"
+    },
+    {
+     "titulo": "Processes",
+     "texto": "Operational excellence"
+    },
+    {
+     "titulo": "customer",
+     "texto": "Perceived value"
+    },
+    {
+     "titulo": "Finance",
+     "texto": "Results"
+    }
+   ],
+   "pie": "It is built from the bottom up: capabilities → processes → customers → finances",
+   "narracion": [
+    "The strategy map shows cause and effect relationships between perspectives. Learning and people improve processes. Excellent processes generate value perceived by the customer. And satisfied customers produce financial results. It is read from bottom to top."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "OKR: objectives and key results",
+   "a": {
+    "tag": "Objective (O)",
+    "color": "verde",
+    "items": [
+     "**Qualitative** and inspiring",
+     "**Ambitious** and with a deadline",
+     "Answer **what** we want to achieve"
+    ]
+   },
+   "b": {
+    "tag": "Key results (KR)",
+    "color": "rojo",
+    "items": [
+     "**3 to 5** per objective",
+     "**Measurable** with number and goal",
+     "They answer **how do we know** that we achieved it"
+    ]
+   },
+   "narracion": [
+    "In the O K R, the objective is qualitative and inspiring, ambitious and with a deadline. Answer what we want to achieve.",
+    "Key results are three to five per objective, measurable with a number and a goal. They answer how we know we achieved it. The cycles are usually quarterly."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "BSC vs OKR",
+   "columnas": [
+    "Aspect",
+    "BSC",
+    "OKR"
+   ],
+   "filas": [
+    [
+     "Purpose",
+     "Measure comprehensive performance",
+     "Focus and align ambitious goals"
+    ],
+    [
+     "horizon",
+     "Annual or long term",
+     "Quarterly"
+    ],
+    [
+     "scope",
+     "Four perspectives",
+     "Few priority objectives"
+    ],
+    [
+     "approach",
+     "Continuous monitoring with KPI",
+     "Challenging goal (~70% is already good)"
+    ]
+   ],
+   "nota": "They complement each other: BSC measures the system, OKR focuses the change",
+   "narracion": [
+    "Comparing: the B S C measures comprehensive performance, with an annual or long-term horizon, and four perspectives, with continuous monitoring of K P I. The O K R focus and align ambitious goals, with quarterly cycles and few priority objectives, where reaching close to seventy percent is already good. They complement each other: the B S C measures the system and the O K R focus on the change."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT one perspective of the Balanced Scorecard?",
+   "opciones": [
+    "Finance",
+    "customer",
+    "Learning and growth",
+    "Legal and politics"
+   ],
+   "correcta": "d",
+   "explicacion": "The four: financial, customer, internal processes, learning and growth.",
+   "explicacion_voz": "The four: financial, customer, internal processes, learning and growth."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an OKR, the key results should be:",
+   "opciones": [
+    "Measurable, 3 to 5 per objective",
+    "Vague and inspiring",
+    "Annual and fixed",
+    "Only financial"
+   ],
+   "correcta": "a",
+   "explicacion": "KR = measurable, three to five per objective.",
+   "explicacion_voz": "KR = measurable, three to five per objective."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the strategy map, which perspective serves as the basis for the others?",
+   "opciones": [
+    "Finance",
+    "customer",
+    "Learning and growth",
+    "Internal processes"
+   ],
+   "correcta": "c",
+   "explicacion": "Learning and growth is the basis: improve processes, clients and finances.",
+   "explicacion_voz": "Learning and growth is the basis: improve processes, clients and finances."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A coffee shop chain wants to grow. (a) Come up with an OKR objective with three measurable key results. (b) Assign a BSC indicator to each of the four perspectives.",
+   "narracion_enunciado": "A coffee shop chain wants to grow. Come up with an O K R objective with three measurable key results. And assigns a B S C indicator to each of the four perspectives.",
+   "solucion": [
+    "**OR**: be the neighborhood's favorite coffee shop this quarter",
+    "**KR1**: NPS from 40 to 60 · **KR2**: sales per store +15% · **KR3**: delivery time < 3 min",
+    "**Financial**: profit margin **Customer**: customer retention",
+    "**Processes**: service time · **Learning**: hours of training per barista"
+   ],
+   "narracion_solucion": [
+    "One goal: to be the neighborhood's favorite coffee shop this quarter. With three key results: increase the N P S from forty to sixty, increase sales per store by fifteen percent, and deliver in less than three minutes. In the B S C: profit margin in the financial perspective, customer retention, service time in processes, and hours of training per barista in learning."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Business model** → business plan → **execution**",
+    "**BSC**: financial, customer, processes, learning and growth",
+    "**Strategic map**: cause-effect from the bottom up",
+    "**OKR**: qualitative objective + **3 to 5 measurable KR**, quarterly",
+    "BSC measures the system OKR focuses change"
+   ],
+   "narracion": [
+    "Takeaway to the exam: from business model to business plan to execution. The B S C has four perspectives: financial, customer, processes, and learning and growth. The strategy map shows cause and effect from the bottom up. O K R's are a qualitative objective with three to five key measurable results, in quarterly cycles. The B S C measures the system, and the O K R focuses on change."
+   ]
+  }
+ ]
+}

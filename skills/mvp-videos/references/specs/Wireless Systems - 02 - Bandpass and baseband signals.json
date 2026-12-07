@@ -1,0 +1,183 @@
+{
+ "curso": "Wireless Systems",
+ "tema": "Bandpass and baseband signals",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Wireless Systems · Topic 2",
+   "titulo": "Signals ==pass-band== and base-band",
+   "subtitulo": "Carrier bandwidth I/Q conversion",
+   "narracion": [
+    "Review of wireless systems. Topic two: pass-band and baseband signals. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Baseband vs bandpass",
+   "a": {
+    "tag": "Baseband",
+    "color": "verde",
+    "items": [
+     "Spectrum **around 0 Hz**",
+     "It is the **information** signal, before modulating",
+     "Easily processed **digitally**",
+     "Does not **radiate** well through the air"
+    ]
+   },
+   "b": {
+    "tag": "band pass",
+    "items": [
+     "Spectrum **around the carrier fc**",
+     "It is the **modulated** signal, ready for the channel",
+     "Use an assigned **RF band**",
+     "It is transmitted by **antennas**"
+    ]
+   },
+   "narracion": [
+    "The baseband signal has its spectrum around zero hertz. It is the information signal, before modulation, it is easily digitally processed and does not radiate well through the air.",
+    "The band-pass signal has its spectrum around the carrier f c. It is the modulated signal, ready for the channel, uses an assigned radio frequency band and is transmitted by antennas."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Bandwidth",
+   "formulas": [
+    {
+     "nombre": "Band-pass signal band",
+     "expr": "de fc − B/2 a fc + B/2",
+     "nota": "B = signal bandwidth around the carrier"
+    },
+    {
+     "nombre": "Equivalent baseband",
+     "expr": "de −B/2 a +B/2",
+     "nota": "The spectrum moves to zero hertz"
+    },
+    {
+     "nombre": "Rule of thumb",
+     "expr": "B ≪ fc",
+     "nota": "Narrow band: the width is much smaller than the carrier"
+    }
+   ],
+   "narracion": [
+    "The band of a bandpass signal goes from f c minus B half to f c plus B half, where B is the bandwidth around the carrier. The equivalent baseband goes from minus half B to plus half B: the spectrum moves to zero hertz. And the rule of thumb is that B is much smaller than f c: narrow band."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Baseband representation (I/Q)",
+   "formulas": [
+    {
+     "nombre": "True bandpass signal",
+     "expr": "x(t) = Re{ xb(t) · e^(j2π fc t) }",
+     "nota": "xb(t) = complex envelope (base-band)"
+    },
+    {
+     "nombre": "Components",
+     "expr": "xb(t) = I(t) + j·Q(t)",
+     "nota": "I = in phase · Q = in quadrature"
+    },
+    {
+     "nombre": "Form in cosines",
+     "expr": "x(t) = I(t)·cos(2π fc t) − Q(t)·sin(2π fc t)"
+    }
+   ],
+   "narracion": [
+    "The real bandpass signal is x of t equal to the real part of x b of t times e to the power of j two pi f c t, where x b is the baseband complex envelope. This envelope is decomposed into I of t plus j Q of t: I is the in-phase component and Q the quadrature component. In cosine form, x of t is I times the cos of two pi f c t, minus Q times the sin of two pi f c t."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Up and down conversion",
+   "nodos": [
+    {
+     "titulo": "Baseband",
+     "texto": "Digital I(t) and Q(t)"
+    },
+    {
+     "titulo": "Up-conversion",
+     "texto": "Mixture with the fc carrier"
+    },
+    {
+     "titulo": "RF Channel",
+     "texto": "Antenna and propagation"
+    },
+    {
+     "titulo": "Down-conversion",
+     "texto": "Transfer fc to 0 Hz"
+    },
+    {
+     "titulo": "Baseband",
+     "texto": "I and Q are recovered"
+    }
+   ],
+   "pie": "Transmitter: baseband → bandpass · Receiver: bandpass → baseband",
+   "narracion": [
+    "The upward conversion, or up conversion, mixes the baseband, with I and Q, with the carrier f c to take it to radio frequency. It then travels down the canal. At the receiver, down conversion translates f c to zero hertz and I and Q are recovered. The transmitter goes from baseband to passband; the receiver, from pass-band to base-band."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A band-pass signal has its spectrum concentrated around:",
+   "opciones": [
+    "0Hz",
+    "The carrier frequency fc",
+    "Infinite",
+    "Sampling frequency"
+   ],
+   "correcta": "b",
+   "explicacion": "Band-pass = spectrum around fc.",
+   "explicacion_voz": "Band-pass is spectrum around f c."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the I/Q representation, the Q component is:",
+   "opciones": [
+    "The amplitude envelope",
+    "The phase component",
+    "The carrier",
+    "The quadrature component"
+   ],
+   "correcta": "d",
+   "explicacion": "I = in phase; Q = quadrature (90° out of phase).",
+   "explicacion_voz": "I is in phase; Q is quadrature, ninety degrees out of phase."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Down-conversion at the receiver:",
+   "opciones": [
+    "Transfers the fc signal to baseband",
+    "Amplifies the carrier",
+    "Raise the frequency to RF",
+    "Encrypt the information"
+   ],
+   "correcta": "a",
+   "explicacion": "It takes the spectrum from fc to zero hertz.",
+   "explicacion_voz": "It takes the spectrum from f c to zero hertz."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Wi-Fi system uses fc = 2.4 GHz and a signal of B = 20 MHz. (1) What frequencies does the bandpass signal fall between? (2) What is the range of its equivalent baseband? (3) Does B ≪ fc hold? (4) What does down-conversion do at the receiver? ==Solve.==",
+   "narracion_enunciado": "Applied case. A Wi Fi system uses a two point four gigahertz carrier and a twenty megahertz signal bandwidth. One: between what frequencies the band-pass signal is. Two: what range does its equivalent baseband have. Three: it is true that B is much smaller than f c. Four: what the down conversion does to the receiver. Solve.",
+   "solucion": [
+    "(1) **2.4 GHz ± 10 MHz** → **2.390 GHz to 2.410 GHz**",
+    "(2) **−10 MHz to +10 MHz**, centered at **0 Hz**",
+    "(3) **Yes**: 20 MHz ≪ 2 400 MHz (less than 1%)",
+    "(4) **Transfers the 2.4 GHz signal to baseband**, recovering I and Q"
+   ],
+   "narracion_solucion": "Proposal. One: two point four gigahertz plus or minus ten megahertz: two point three hundred ninety to two point four hundred ten gigahertz. Two: from minus ten to plus ten megahertz, centered on zero hertz. Three: yes, twenty megahertz is much smaller than two thousand four hundred, less than one percent. And four: transfers the two point four gigahertz signal to baseband, recovering I and Q."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Base-band:** around 0 Hz · **band-pass:** around fc",
+    "**Band:** fc ± B/2 · narrow band: **B ≪ fc**",
+    "**x(t) = Re{xb(t)·e^(j2πfct)}** with **xb = I + jQ**",
+    "**Up-conversion** (TX) and **down-conversion** (RX)"
+   ],
+   "narracion": [
+    "To take the exam. Baseband is around zero hertz; bandpass, around f c. The f c band is roughly half B, and the narrow band meets B much smaller than f c. x of t is the real part of x b times e to the power of j two pi f c t, with x b equal to I plus j Q. And the upconversion is done at the transmitter and the downconversion is done at the receiver."
+   ]
+  }
+ ]
+}

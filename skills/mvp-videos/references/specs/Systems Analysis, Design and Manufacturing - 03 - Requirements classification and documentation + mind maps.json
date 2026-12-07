@@ -1,0 +1,228 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Requirements classification and documentation + mind maps",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 3",
+   "titulo": "Classify and ==document== requirements",
+   "subtitulo": "User and system · functional and non-functional · requirements document · mind maps",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: requirements classification and documentation, and mind maps. We will look at user and system requirements, functional and non-functional, the requirements document and how to rely on a mind map. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "User requirements vs. system requirements",
+   "a": {
+    "tag": "User",
+    "titulo": "What the user expects",
+    "items": [
+     "Statements in natural language, tables and diagrams",
+     "Any user understands them",
+     "They include operational constraints"
+    ]
+   },
+   "b": {
+    "tag": "System",
+    "color": "verde",
+    "titulo": "Detailed specifications",
+    "items": [
+     "More detail: functions, services and constraints",
+     "They are the basis for designing the system",
+     "They can be incorporated into the contract",
+     "They are divided into functional and non-functional"
+    ]
+   },
+   "narracion": [
+    "Requirements are classified, first, into user and system requirements. User requirements are statements, in natural language, tables and diagrams, of the services expected from the system and the constraints under which it must operate. Any user understands them.",
+    "System requirements are more detailed specifications, and they are the basis for designing the system. They can be incorporated into the contract, and they are divided into functional and non-functional."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Functional vs. non-functional",
+   "a": {
+    "tag": "Functional",
+    "titulo": "What the system must do",
+    "items": [
+     "An interaction of the system with its environment in response to a stimulus",
+     "Also what it must NOT do",
+     "Independent of the implementation"
+    ]
+   },
+   "b": {
+    "tag": "Non-functional",
+    "color": "verde",
+    "titulo": "Properties and constraints",
+    "items": [
+     "Reliability, response time, storage",
+     "They can be **more critical** than functional ones",
+     "Conflicts between them are frequent"
+    ]
+   },
+   "pie": "If non-functional requirements are not met, the system may be useless. Example of a conflict: a space robot needs few chips because of weight, but low-power chips, which may be more numerous.",
+   "narracion": [
+    "Functional requirements describe what the system must do in response to a given stimulus, and even what it must not do.",
+    "Non-functional requirements define properties and constraints, such as reliability, response time and storage. Note: they can be more critical than functional ones, because if they are not met, the system may be useless.",
+    "Conflicts between them are common. In the class example, a space robot needs a few chips to reduce weight, but low-power chips, which may be more numerous."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Classification of non-functional requirements",
+   "columnas": [
+    "Type",
+    "They originate in",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "Product",
+     "How the final product must behave",
+     "Usability, efficiency, performance, space, reliability, portability"
+    ],
+    [
+     "Organizational",
+     "Organizational policies and procedures",
+     "Standards, methodology, delivery, implementation"
+    ],
+    [
+     "external",
+     "Factors outside the system and its development",
+     "Interoperability, legal, privacy, security, ethical"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Non-functional requirements are classified into three types. Product requirements specify how the final product must behave: usability, efficiency, performance, space, reliability and portability.",
+    "Organizational requirements are a consequence of the organization's policies and procedures, such as standards, methodology and delivery. And external requirements arise from factors outside the system and its development: interoperability, legal requirements, privacy and ethical requirements."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Verifiable and domain requirements",
+   "a": {
+    "tag": "Verifiable non-functional",
+    "titulo": "From “easy to use” to a measure",
+    "texto": "Goal: easy to use and with few errors. Verifiable: After 2 hours of training, experienced operators use all the functions and errors are reduced by half."
+   },
+   "b": {
+    "tag": "Domain",
+    "color": "verde",
+    "titulo": "They come from the application domain",
+    "texto": "Constraints on existing requirements or specific calculations. Example: for privacy, credit card numbers are not stored. If they are not met, the system may not work."
+   },
+   "narracion": [
+    "One problem with non-functional requirements is that they are sometimes hard to verify. A goal such as making the system easy to use becomes verifiable with a measure: after two hours of training, operators use all the functions, and errors are reduced by half.",
+    "Domain requirements are derived from the application domain. For example, for privacy, credit card numbers must not be stored. If they are not satisfied, the system may not work."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The requirements document",
+   "items": [
+    "It is the **official** statement of what is required from the developers",
+    "It includes the **user** requirements and the specification of the **system** ones",
+    "It states **WHAT** the system must do, not **HOW**: it is not a design document"
+   ],
+   "pie": "IEEE standard: introduction · table of contents · general description · specific requirements · appendices.",
+   "narracion": [
+    "The requirements document is the official statement of what is required from the developers. It includes both the user requirements and the specification of the system ones.",
+    "It is not a design document: it must state what the system must do, not how to do it. The I E E E standard defines a generic structure: introduction, table of contents, general description, specific requirements and appendices."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Mind map: organizing the project's ideas",
+   "nodos": [
+    {
+     "titulo": "Central idea",
+     "texto": "the main concept in the center"
+    },
+    {
+     "titulo": "Secondary ideas",
+     "texto": "the topics, joined by branches with a keyword"
+    },
+    {
+     "titulo": "Subtopics",
+     "texto": "as many layers as needed"
+    }
+   ],
+   "pie": "It is used for brainstorming and to map a project in its early phases. Tools: XMind, MindMeister, Lucidchart and OmniGraffle.",
+   "narracion": [
+    "A mind map is a way of taking notes that captures ideas in a non-linear diagram. It has a central main idea, supported by secondary ideas, and as many layers of subtopics as needed.",
+    "Branches connect the ideas, and they usually carry a keyword that explains the connection. It is used for brainstorming and to start mapping a project in its early phases. It can be done with X Mind, Mind Meister, Lucidchart or Omni Graffle."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "“The system must respond to any query in less than 2 seconds with 500 concurrent users.” What type of requirement is this?",
+   "pregunta_voz": "The system must respond to any query in less than two seconds with five hundred concurrent users. What type of requirement is this?",
+   "opciones": [
+    "Non-functional product requirement (performance)",
+    "Functional",
+    "Non-functional organizational",
+    "User requirement, without constraints"
+   ],
+   "correcta": "a",
+   "explicacion": "Response time under load is a product property: non-functional performance.",
+   "explicacion_voz": "Response time under load is a property of the finished product, so it is a non-functional performance requirement. A functional one would state what the system does."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A requirement says “the system must be easy to use”. How does it become verifiable?",
+   "opciones": [
+    "By adding the word “very”",
+    "By drawing it in a diagram",
+    "By turning it into a functional requirement",
+    "With a measure: 2 hours of training and half the errors"
+   ],
+   "opciones_voz": "a: by adding the word very. b: by drawing it in a diagram. c: by turning it into a functional requirement. d: with a measure, two hours of training and half the errors.",
+   "correcta": "d",
+   "explicacion": "A verifiable non-functional requirement is expressed with a measurable value.",
+   "explicacion_voz": "A non-functional requirement becomes verifiable when it is expressed with a measurable value, such as training time and error reduction."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A developer proposes including the class diagram and the database engine in the requirements document. Is that correct?",
+   "opciones": [
+    "Yes: the requirements document is the design one",
+    "No: it states WHAT the system must do, not HOW",
+    "Yes, as long as it follows the IEEE standard",
+    "No: it must only include non-functional requirements"
+   ],
+   "opciones_voz": "a: yes, the requirements document is the design one. b: no, the document states what the system must do, not how. c: yes, as long as it follows the I E E E standard. d: no, it must only include non-functional requirements.",
+   "correcta": "b",
+   "explicacion": "The requirements document is not a design document: it states WHAT, not HOW.",
+   "explicacion_voz": "The requirements document states what the system must do, not how to do it. The class diagram and the database engine belong to the design."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A clinic requests an appointments system and receives: (1) “patients schedule appointments online”, (2) “the system must be fast”, (3) “card numbers are not stored”, (4) “it must follow the clinic's security policy”. ==Classify them and make (2) verifiable.==",
+   "narracion_enunciado": "Applied case. A clinical requests an appointments system and receives four requirements. One: patients schedule appointments online. Two: the system must be fast. Three: card numbers are not stored. Four: it must follow the clinic's security policy. Classify them and make number two verifiable.",
+   "solucion": [
+    "(1) **Functional**: what the system must do",
+    "(2) **Non-functional product** (performance): as stated, it is not verifiable",
+    "(3) **Domain / external** requirement (privacy): it restricts what is stored",
+    "(4) **Non-functional organizational**: it comes from the clinic's policies",
+    "Fix (2): “with 50 simultaneous users, each appointment search responds in less than 2 seconds”"
+   ],
+   "narracion_solucion": "Proposal. Number one is functional, because it states what the system must do. Number two is non-functional product, performance, and as stated it is not verifiable. Number three is a domain, or external, privacy requirement, because it restricts what is stored. Number four is non-functional organizational, because it comes from the clinic's policies. To make number two verifiable, it is written with a measure: with fifty simultaneous users, each appointment search responds in less than two seconds."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**User:** natural language, any user understands it · **System:** detailed, basis of the design",
+    "**Functional:** what it does · **Non-functional:** properties and constraints, they can be more critical",
+    "Non-functional: **product**, **organizational** and **external** · they must be **verifiable**",
+    "**Requirements document:** WHAT, not HOW · IEEE structure",
+    "**Mind map:** central idea → topics → subtopics, with branches and keywords"
+   ],
+   "narracion": [
+    "For the exam: user requirements are written in natural language, and system requirements are detailed and are the basis of the design. Functional ones state what the system does, and non-functional ones are properties and constraints, which can be more critical. They are classified as product, organizational and external, and they must be verifiable. The requirements document states what, not how, and follows the I E E E structure. And the mind map organizes ideas from a central idea."
+   ]
+  }
+ ]
+}

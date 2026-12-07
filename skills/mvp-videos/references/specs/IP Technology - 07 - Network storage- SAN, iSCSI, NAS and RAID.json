@@ -1,0 +1,235 @@
+{
+ "curso": "IP Technology",
+ "tema": "Network storage: SAN, iSCSI, NAS and RAID",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 7",
+   "titulo": "Network storage: ==SAN, iSCSI, NAS and RAID==",
+   "subtitulo": "Blocks vs files · RAID levels · service continuity",
+   "narracion": [
+    "Technology Review I P. Topic Seven: Network Storage, with S A N, i S C S I, N A S, and R A I D. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "NAS vs SAN",
+   "a": {
+    "tag": "NAS (Network Attached Storage)",
+    "color": "verde",
+    "items": [
+     "Deliver **files** over the **LAN** (Ethernet/IP)",
+     "Protocols: **NFS** (Linux/Unix) and **SMB/CIFS** (Windows)",
+     "The **device manages** the file system",
+     "**Easy and economical**; ideal for sharing documents"
+    ]
+   },
+   "b": {
+    "tag": "SAN (Storage Area Network)",
+    "items": [
+     "Deliver **blocks** (raw disks) over a **dedicated network**",
+     "Technologies: **Fibre Channel** or **iSCSI**",
+     "The **server** creates its own file system",
+     "**High performance**; databases and virtualization"
+    ]
+   },
+   "narracion": [
+    "The N A S delivers files over the L A N. It uses the N F S protocols, for Linux and Unix, and S M B or C I F S, for Windows. The device manages the file system. It is easy and economical, ideal for sharing documents.",
+    "The S A N delivers blocks, that is, raw disks, over a dedicated network, with Fiber Channel or i S C S I. The server creates its own file system. Offers high performance: databases and virtualization."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "iSCSI: SCSI over TCP/IP",
+   "nodos": [
+    {
+     "titulo": "Initiator",
+     "texto": "Server requesting the disk"
+    },
+    {
+     "titulo": "IP Network",
+     "texto": "Ethernet, TCP port 3260"
+    },
+    {
+     "titulo": "target",
+     "texto": "Storage offered by LUN"
+    },
+    {
+     "titulo": "LUN",
+     "texto": "It looks like local disk"
+    }
+   ],
+   "pie": "Advantage: uses existing Ethernet/IP infrastructure, cheaper than Fiber Channel",
+   "narracion": [
+    "i S C S I transports S C S I commands over TCP I P. The initiator is the server that requests the disk. The IP network uses Ethernet and TCP port 3260. The target is storage, which offers logical drives, L U N. And the L U N is seen as a local disk. Your advantage: uses existing Ethernet and IP infrastructure, cheaper than Fiber Channel."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "RAID levels",
+   "columnas": [
+    "level",
+    "Technique",
+    "Useful capacity (n S disks)",
+    "Tolerated"
+   ],
+   "filas": [
+    [
+     "**RAID 0**",
+     "**Striping** (distributes data)",
+     "**n × S**",
+     "**No** errors"
+    ],
+    [
+     "**RAID 1**",
+     "**Espejo** (copia)",
+     "**S** (with 2 discs)",
+     "**1** disco"
+    ],
+    [
+     "**RAID 5**",
+     "**Paridad distribuida**",
+     "**(n − 1) × S** (min. 3)",
+     "**1** disco"
+    ],
+    [
+     "**RAID 6**",
+     "**Doble paridad**",
+     "**(n − 2) × S** (min. 4)",
+     "**2** discos"
+    ],
+    [
+     "**RAID 10**",
+     "**Espejos + striping**",
+     "**n × S / 2** (min. 4)",
+     "**1** for each mirror"
+    ]
+   ],
+   "nota": "RAID 0 = performance RAID 1 = redundancy RAID 5 = balance",
+   "narracion": [
+    "RAID zero uses striping, spreads data: n-by-S capacity, and is not fault tolerant. RAID one is a mirror: S capacity with two disks, and tolerates one disk. RAID five uses distributed parity: capacity n minus one per S, with a minimum of three disks, and tolerates one disk. RAID six uses double parity: n minus two times S, and supports two disks. And RAID ten combines mirrors with striping: n by S between two, with a minimum of four disks, and tolerates one for each mirror. RAID zero is performance, RAID one is redundancy and RAID five is balance."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Software RAID in GNU/Linux (mdadm)",
+   "columnas": [
+    "Task",
+    "Example command"
+   ],
+   "filas": [
+    [
+     "**Create** a RAID 5 with 3 disks",
+     "`mdadm --create /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd`"
+    ],
+    [
+     "**See status**",
+     "`cat /proc/mdstat` · `mdadm --detail /dev/md0`"
+    ],
+    [
+     "**Format and mount**",
+     "`mkfs.ext4 /dev/md0` → `mount /dev/md0 /data`"
+    ],
+    [
+     "**Simulate a fault** and replace",
+     "`mdadm /dev/md0 --fail /dev/sdc` → `--remove` → `--add /dev/sde`"
+    ]
+   ],
+   "nota": "Course task 4: RAID storage with GNU/Linux",
+   "narracion": [
+    "Software RAID in GNU Linux, with m d a d m. To create a RAID five with three disks, use mdadm create, with level equal to five and the devices. To view the status, cat slash proc slash m d stat or mdadm detail. Then it is formatted with mkfs and mounted. And to simulate a failure, use fail, then remove and add with the replacement disk. It is task four of the course."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Security, integrity and continuity of service",
+   "a": {
+    "tag": "Data protection",
+    "color": "verde",
+    "items": [
+     "**RAID is not a backup**: protects against disk failure, not deletions or ransomware",
+     "**3-2-1 Rule:** **3** copies, on **2** different media, **1** offsite",
+     "**Encryption** of data and backups",
+     "Access control and **integrity verification** (hash)"
+    ]
+   },
+   "b": {
+    "tag": "Service continuity",
+    "items": [
+     "**High Availability (HA):** **redundant** components (sources, routes, nodes)",
+     "**RPO:** acceptable data loss (time)",
+     "**RTO:** maximum time to **recover service**",
+     "**Disaster recovery plan** and periodic testing"
+    ]
+   },
+   "narracion": [
+    "RAID is not a backup: it protects against disk failure, not deletions or ransomware. The three two one rule: three copies, on two different media, one off site. Plus, data encryption and backups, access control, and hashing integrity verification.",
+    "For continuity: high availability with redundant components such as sources, routes and nodes. The R P O is the acceptable data loss, in time. The R T O is the maximum time to recover service. And a disaster recovery plan, with periodic testing."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the main difference between NAS and SAN?",
+   "opciones": [
+    "NAS delivers files; SAN delivers blocks",
+    "NAS uses only Fiber Channel",
+    "SAN does not use network",
+    "NAS delivers blocks; SAN delivers files"
+   ],
+   "correcta": "a",
+   "explicacion": "NAS = file level; SAN = block level.",
+   "explicacion_voz": "N A S is file level; S A N is block level."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With 5 1TB drives in RAID 5, the usable capacity is:",
+   "opciones": [
+    "5 TB",
+    "3 TB",
+    "2,5 TB",
+    "4 TB"
+   ],
+   "correcta": "d",
+   "explicacion": "(n − 1) × S = 4 × 1 TB = 4 TB.",
+   "explicacion_voz": "n minus one times S: four times a terabyte, four terabytes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What RAID level distributes data without any redundancy?",
+   "opciones": [
+    "RAID 1",
+    "RAID 0",
+    "RAID 5",
+    "RAID 10"
+   ],
+   "correcta": "b",
+   "explicacion": "RAID 0 is pure striping: more speed, no fault tolerance.",
+   "explicacion_voz": "RAID zero is pure striping: more speed, no fault tolerance."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company has 4 2 TB disks. (1) Usable capacity with RAID 0, RAID 5 and RAID 10. (2) Which one tolerates a failed disk without losing data? (3) What protocol and components would you use to offer the disk over the existing IP network? (4) Is RAID enough to protect against ransomware? ==Solve.==",
+   "narracion_enunciado": "Applied case. A company has four two-terabyte disks. One: usable capacity with RAID zero, RAID five and RAID ten. Two: which ones tolerate a failed disk without losing data. Three: what protocol and components would you use to offer the disk over the existing IP network. Four: RAID is enough to protect against ransomware. Solve.",
+   "solucion": [
+    "(1) **RAID 0:** 4 × 2 = **8 TB** · **RAID 5:** 3 × 2 = **6 TB** · **RAID 10:** 4 × 2 / 2 = **4 TB**",
+    "(2) **RAID 5** and **RAID 10** (RAID 0 tolerates neither)",
+    "(3) **iSCSI**: server **initiator** and storage **target** with a **LUN**",
+    "(4) **No**: **3-2-1 backup** required, ideally **offline**"
+   ],
+   "narracion_solucion": "Proposal. One: RAID zero, four by two, eight terabytes; RAID five, three by two, six terabytes; RAID ten, four by two by two, four terabytes. Two: RAID five and RAID ten; RAID zero tolerates none. Three: i S C S I, with the server as initiator and storage as target, with a L U N. And four: no, a three two one backup is required, ideally offline."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**NAS:** files (NFS/SMB) · **SAN:** blocks, dedicated network (FC/iSCSI)",
+    "**iSCSI:** SCSI over TCP/IP · initiator ↔ target · LUN",
+    "**RAID 0** n·S · **RAID 1** S · **RAID 5** (n−1)·S · **RAID 10** n·S/2",
+    "**RAID ≠ backup** (3-2-1) · HA, RPO and RTO"
+   ],
+   "narracion": [
+    "To take the exam. N A S delivers files, with N F S and S M B; S A N delivers blocks, over a dedicated network, with Fiber Channel or i S C S I. i S C S I is S C S I over TCP I P, with initiator, target and L U N. RAID zero gives n for S; RAID one, S; RAID five, n minus one times S; and RAID ten, n by S between two. And RAID is not a backup: use the three two one rule, and think about high availability, R P O and R T O."
+   ]
+  }
+ ]
+}

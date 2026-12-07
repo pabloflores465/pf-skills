@@ -1,0 +1,171 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Econometrics and econometric models",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 10",
+   "titulo": "==Econometrics== and econometric models",
+   "subtitulo": "Linear regression · least squares · R² · forecast",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic ten: econometrics and econometric models. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is econometrics?",
+   "items": [
+    "Combine **economics, mathematics and statistics** to **estimate relationships** between variables",
+    "Apply **mathematical models** to real data",
+    "Used to **forecast** and **evaluate policies**",
+    "It is related to **simulation**: both use models to answer questions"
+   ],
+   "narracion": [
+    "Econometrics combines economics, mathematics and statistics to estimate relationships between variables. It applies mathematical models to real data, and is used to forecast and evaluate policies. It is related to simulation, because both use models to answer questions."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Simple linear regression model",
+   "formulas": [
+    {
+     "nombre": "model",
+     "expr": "Y = β0 + β1·X + ε",
+     "nota": "Y: dependent variable · X: independent · ε: error"
+    },
+    {
+     "nombre": "Interpretation",
+     "expr": "β1 = expected change in Y per unit of X"
+    },
+    {
+     "nombre": "Least squares estimate",
+     "expr": "minimizar Σ (Yi − β0 − β1·Xi)²"
+    },
+    {
+     "nombre": "Goodness of fit",
+     "expr": "R² = proportion of Y variation explained by X (0 to 1)"
+    }
+   ],
+   "narracion": [
+    "The simple linear regression model is Y equals beta zero plus beta one times X plus one epsilon error. Y is the dependent variable, X is the independent variable and epsilon is the error. Beta one is the expected change in Y for each unit of X. It is estimated by least squares, minimizing the sum of the squared errors. Y R square indicates the proportion of the variation in Y explained by X, between zero and one."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Variables and assumptions",
+   "a": {
+    "tag": "Variables",
+    "color": "verde",
+    "items": [
+     "**Dependent (Y):** the one that is **explained or predicted**",
+     "**Independent (X):** the one that **explains**",
+     "In multiple regression there are **several X**"
+    ]
+   },
+   "b": {
+    "tag": "Classic assumptions",
+    "items": [
+     "**Linearity** of the relationship",
+     "Errors with **zero mean** and **constant variance**",
+     "**Independent** and normal errors",
+     "**No strong multicollinearity** between the Xs"
+    ]
+   },
+   "narracion": [
+    "The dependent variable is the one that is explained or predicted, and the independent variable is the one that explains. In multiple regression there are several independent variables.",
+    "The classic assumptions are: linearity of the relationship, errors with zero mean and constant variance, independent and normal errors, and no strong multicollinearity between the independent variables."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Example: sales and advertising",
+   "formulas": [
+    {
+     "nombre": "Estimated model",
+     "expr": "Ventas = 20 + 3·Publicidad  (miles de Q)"
+    },
+    {
+     "nombre": "Interpretation of β1 = 3",
+     "expr": "each Q1,000 more in advertising → +Q3,000 in sales"
+    },
+    {
+     "nombre": "Forecast with Advertising = 10",
+     "expr": "Ventas = 20 + 3·10 = 50  (miles de Q)"
+    },
+    {
+     "nombre": "Si R² = 0,85",
+     "expr": "advertising explains 85 % of sales variation"
+    }
+   ],
+   "narracion": [
+    "An example: sales equal to twenty plus three for advertising, in thousands of quetzales. Beta one is three: every thousand more quetzales in advertising increases sales by three thousand. With advertising of ten, the sales forecast is twenty plus thirty, fifty thousand. And if R squared is zero point eighty-five, advertising explains eighty-five percent of the variation in sales."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At Y = β0 + β1X + ε, the variable Y is:",
+   "opciones": [
+    "Independent",
+    "Dependent",
+    "Mistake",
+    "constant"
+   ],
+   "correcta": "b",
+   "explicacion": "Y is the dependent variable; X, the independent.",
+   "explicacion_voz": "Y is the dependent variable; X is the independent one."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The most used method to estimate the coefficients of a linear regression is:",
+   "opciones": [
+    "least squares",
+    "Inverse transformation",
+    "linear congruential",
+    "Histogram"
+   ],
+   "correcta": "a",
+   "explicacion": "Least squares: minimizes the sum of squared errors.",
+   "explicacion_voz": "Least squares: minimizes the sum of the squared errors."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An R² of 0.90 means that:",
+   "opciones": [
+    "The model is 90% wrong.",
+    "X explains 90% of the variation in Y",
+    "The error is 0.90",
+    "β1 is worth 0.90"
+   ],
+   "correcta": "b",
+   "explicacion": "R² is the proportion of the variation in Y explained by the model.",
+   "explicacion_voz": "R squared is the proportion of the variation in Y explained by the model."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A store estimates: Sales = 40 + 2 Visits (sales in thousands of Q, visits in hundreds). (1) What is the dependent variable? (2) Interpret β1 = 2. (3) Predict with 15 hundreds of views. (4) With R² = 0.60, what do you conclude? (5) How is it related to simulation? ==Solve.==",
+   "narracion_enunciado": "Applied case. A store estimates: sales equal to forty plus two per visits, with sales in thousands of quetzales and visits in hundreds. One: what is the dependent variable. Two: interpret beta one equals two. Three: predict with fifteen hundred views. Four: with R squared zero point sixty, what do you conclude. Five: how it relates to simulation. Solve.",
+   "solucion": [
+    "(1) **Sales** (dependent); **visits** are independent",
+    "(2) Every **100 more visits** → **+Q2,000** in sales",
+    "(3) **40 + 2·15 = 70** → Q70.000",
+    "(4) Visits explain **60%** of the variation; 40% depends on **other factors**",
+    "(5) The estimated model can be **input to a simulation** to evaluate scenarios"
+   ],
+   "narracion_solucion": "Proposal. One: sales is the clerk; visits, the independent. Two: every hundred more visits increase sales by two thousand quetzales. Three: forty plus two times fifteen, seventy, that is, seventy thousand quetzales. Four: visits explain sixty percent of the variation; Forty percent depends on other factors. And five: the estimated model can be input to a simulation to evaluate scenarios."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Econometrics:** economics + mathematics + statistics",
+    "**Y = β0 + β1X + ε** (dependent and independent)",
+    "**Least squares** estimates the coefficients",
+    "**R²:** proportion of variation explained",
+    "Used to **forecast** and **evaluate policies**"
+   ],
+   "narracion": [
+    "To take the exam. Econometrics combines economics, mathematics and statistics. The model is Y equal to beta zero plus beta one X plus error, with dependent and independent variable. Least squares estimates the coefficients. R squared is the proportion of variation explained. And it serves to forecast and evaluate policies."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "Economic systems and development of towns",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 2",
+   "titulo": "Economic systems and development of towns",
+   "subtitulo": "Capitalism, socialism, mercantilism and why countries emerge from poverty",
+   "narracion": [
+    "In this video we compare three currents of economic thought: capitalism, socialism and mercantilism. Then we see why many countries managed to escape poverty."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Three schools of thought",
+   "columnas": [
+    "Features",
+    "Capitalism",
+    "Socialism",
+    "Mercantilism"
+   ],
+   "filas": [
+    [
+     "Property",
+     "Private",
+     "Collective or state",
+     "Private with state control"
+    ],
+    [
+     "Assign resources",
+     "Market and prices",
+     "central planning",
+     "State, to accumulate wealth"
+    ],
+    [
+     "Goal",
+     "Profit and efficiency",
+     "Equality",
+     "Accumulate metals; export more than import"
+    ],
+    [
+     "Trade",
+     "Free",
+     "State-run",
+     "Protectionism"
+    ]
+   ],
+   "nota": "None exists in pure form: countries combine elements",
+   "narracion": [
+    "Let's compare the three currents. In capitalism, property is private, the market and prices allocate resources, the goal is profit and efficiency, and trade is free.",
+    "In socialism, property is collective or state, there is central planning, the goal is equality, and commerce is directed by the State.",
+    "In mercantilism, property is private but with State control, the goal is to accumulate metals and export more than it is imported, and protectionism is applied. None exists in pure form: countries combine elements."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Advantages and risks of each system",
+   "a": {
+    "tag": "Capitalism",
+    "color": "verde",
+    "items": [
+     "**Incentives** to innovate and produce",
+     "**Efficiency** due to competition",
+     "Risk: **inequality** and market failures"
+    ]
+   },
+   "b": {
+    "tag": "Socialism",
+    "color": "rojo",
+    "items": [
+     "**Redistribution** and social equality",
+     "**Universal coverage** of services",
+     "Risk: **low incentives** and scarcity"
+    ]
+   },
+   "narracion": [
+    "Capitalism gives incentives to innovate and produce, and efficiency through competition. Its risk is inequality and market failures.",
+    "Socialism seeks redistribution and equality, and universal coverage of services. Its risk is low incentives and scarcity."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Apply the three systems to the same situation",
+   "pasos": [
+    {
+     "titulo": "Situation: shortage of formal employment",
+     "texto": ""
+    },
+    {
+     "titulo": "Capitalism: attracting investment and creating companies",
+     "texto": ""
+    },
+    {
+     "titulo": "Socialism: public employment and planning",
+     "texto": ""
+    },
+    {
+     "titulo": "Mercantilism: protect industry and export",
+     "texto": ""
+    },
+    {
+     "titulo": "Conclusion: evaluate consequences and combine",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "Let's take a situation in the country: the shortage of formal employment.",
+    "Capitalism proposes to attract investment and create companies.",
+    "Socialism proposes public employment and planning.",
+    "Mercantilism proposes to protect the national industry and export.",
+    "The bottom line is to evaluate the consequences of each approach and combine the best of each."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Why did many countries get out of poverty?",
+   "columnas": [
+    "Factor",
+    "How it helps"
+   ],
+   "filas": [
+    [
+     "Strong institutions",
+     "Clear rules and confidence to invest"
+    ],
+    [
+     "Commercial opening",
+     "Larger markets and technology"
+    ],
+    [
+     "Education",
+     "Productive workforce and innovation"
+    ],
+    [
+     "rule of law",
+     "Protected contracts and property"
+    ],
+    [
+     "Investment and savings",
+     "Capital to grow"
+    ]
+   ],
+   "nota": "Examples cited: South Korea, Singapore, Chile",
+   "narracion": [
+    "Why did many countries get out of poverty? First, solid institutions, which provide clear rules and confidence to invest. Second, trade openness, which gives access to larger markets and technology. Third, education, which forms a productive workforce and innovation. Fourth, rule of law, which protects contracts and property. And fifth, investment and savings, which provide capital to grow. Examples cited are South Korea, Singapore and Chile."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the central goal of mercantilism?",
+   "opciones": [
+    "Total equality",
+    "Free trade without rules",
+    "Accumulate wealth by exporting more than what is imported",
+    "Collective property"
+   ],
+   "correcta": "c",
+   "explicacion": "Mercantilism = accumulating wealth (metals) with a favorable trade balance and protectionism.",
+   "explicacion_voz": "Mercantilism = accumulating wealth (metals) with a favorable trade balance and protectionism."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In socialism, resources are allocated primarily by:",
+   "opciones": [
+    "central planning",
+    "Market prices",
+    "Free competition",
+    "Duty"
+   ],
+   "correcta": "a",
+   "explicacion": "In socialism the allocation is by central planning.",
+   "explicacion_voz": "In socialism the allocation is by central planning."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is NOT a factor that helped countries escape poverty?",
+   "opciones": [
+    "Education",
+    "rule of law",
+    "Commercial opening",
+    "Weaken institutions"
+   ],
+   "correcta": "d",
+   "explicacion": "Strong institutions, education, openness and rule of law help; weaken them no.",
+   "explicacion_voz": "Strong institutions, education, openness and rule of law help; weaken them no."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A small country has low productivity, few exports and distrust in its institutions. (a) What system puts the market and prices at the center? (b) Name two measures based on the factors that lifted other countries out of poverty. (c) What risk should you watch out for if you apply only capitalism?",
+   "narracion_enunciado": "A small country has low productivity, few exports and distrust in its institutions. What system puts the market and prices at the center. Mention two measures based on the factors that lifted other countries out of poverty. And what risk should you watch out for if you apply only capitalism.",
+   "solucion": [
+    "**Capitalism**: the market and prices allocate resources",
+    "Measure 1: **strengthen institutions** and the rule of law to give confidence",
+    "Measure 2: **invest in education** and open trade to export more",
+    "Risk: **inequality** and market failures; Complementary social policies are appropriate"
+   ],
+   "narracion_solucion": [
+    "The system that puts the market and prices at the center is capitalism. As measures: strengthen institutions and the rule of law to give confidence, and invest in education and open trade to export more. The risk of applying capitalism alone is inequality and market failures, so it is advisable to complement it with social policies."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Capitalism**: private property, market and prices",
+    "**Socialism**: collective property, central planning",
+    "**Mercantilism**: accumulate wealth, protectionism",
+    "Getting out of poverty: **institutions, openness, education, rule of law**",
+    "Real countries combine elements"
+   ],
+   "narracion": [
+    "Takeaway to the exam: capitalism is based on private property, market and prices. Socialism, in collective property and central planning. Mercantilism seeks to accumulate wealth with protectionism. Institutions, commercial openness, education and the rule of law helped to get out of poverty. And real countries combine elements of the different systems."
+   ]
+  }
+ ]
+}

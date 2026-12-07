@@ -1,0 +1,200 @@
+{
+ "curso": "Operating Systems",
+ "tema": "I/O and mass storage",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 7",
+   "titulo": "I/O and mass storage",
+   "subtitulo": "I/O Techniques, Disk Structure, and Disk Planning",
+   "narracion": [
+    "In this video we see the input output techniques: polling, interruptions and D M A; the structure of a disk, access time, and disk scheduling algorithms."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Entry/exit techniques",
+   "columnas": [
+    "Technique",
+    "How it works",
+    "Features"
+   ],
+   "filas": [
+    [
+     "**Polling (sondeo)**",
+     "CPU queries device status again and again",
+     "Simple; CPU waste"
+    ],
+    [
+     "**Interrupciones**",
+     "The device notifies the CPU when finished",
+     "Free the CPU while waiting"
+    ],
+    [
+     "**DMA**",
+     "The controller transfers blocks directly to memory",
+     "Ideal for large volumes; CPU only starts and ends"
+    ]
+   ],
+   "nota": "The driver hides the differences between devices from the rest of the OS",
+   "narracion": [
+    "Entry-exit techniques. Polling: the CPU queries the status of the device over and over again; It's simple, but it wastes C P U. Interrupts: the device notifies the C P U when it is finished, and releases it while it waits. Y D M A: the controller transfers blocks directly to memory; It is ideal for large volumes, and the C P U only starts and ends. The driver hides the differences between devices from the rest of the system."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Disc structure",
+   "a": {
+    "tag": "geometry",
+    "color": "verde",
+    "items": [
+     "**Plates** with concentric **tracks**",
+     "Each track is divided into **sectors**",
+     "The **cylinder** groups tracks of equal radius",
+     "Read/write heads on an **arm**"
+    ]
+   },
+   "b": {
+    "tag": "Access time",
+    "color": "rojo",
+    "items": [
+     "**Seek**: move your head to the track",
+     "**Rotational latency**: wait for the sector (≈ half a turn)",
+     "**Transfer**: read the data",
+     "Access = seek + latency + transfer"
+    ]
+   },
+   "narracion": [
+    "A disc has platters with concentric tracks, and each track is divided into sectors. The cylinder groups tracks of equal radius, and the reading and writing heads move on an arm.",
+    "The access time is made up of the seek, which moves the head to the track; the rotational latency, which waits for the sector, on average half a turn; and the transfer, which reads the data. Access is the sum of the three."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Calculation of access time",
+   "formulas": [
+    {
+     "nombre": "Average rotational latency",
+     "expr": "Latencia = ½ × (60 000 ms / RPM)",
+     "nota": "half turn of the disk"
+    },
+    {
+     "nombre": "7200 RPM disc",
+     "expr": "60 000 / 7200 = 8.33 ms per revolution → latency = 4.17 ms",
+     "nota": "full turn and half turn"
+    },
+    {
+     "nombre": "Example: seek 4 ms + 4.17 ms + 0.1 ms",
+     "expr": "Acceso ≈ 8.27 ms",
+     "nota": "most of it is mechanical"
+    }
+   ],
+   "narracion": [
+    "The average rotational latency is half a revolution: one half per sixty thousand milliseconds between revolutions per minute. On a seven thousand two hundred R P M disk, one revolution lasts eight point thirty-three milliseconds, and the latency is four point seventeen. With a search of four milliseconds and a transfer of zero point one, access is about eight point twenty-seven milliseconds: most of it is mechanical."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Disk planning (head at 53)",
+   "columnas": [
+    "Algorithm",
+    "Idea",
+    "Total movements"
+   ],
+   "filas": [
+    [
+     "**FCFS**",
+     "In order of arrival",
+     "640 cylinders"
+    ],
+    [
+     "**SSTF**",
+     "Closest first",
+     "236 cylinders"
+    ],
+    [
+     "**SCAN (ascensor)**",
+     "Sweep to one end and return",
+     "236 cylinders"
+    ],
+    [
+     "**C-SCAN**",
+     "Sweep in one direction and return to the beginning",
+     "More consistent wait times"
+    ]
+   ],
+   "nota": "Queue: 98, 183, 37, 122, 14, 124, 65, 67 SSTF can cause starvation",
+   "narracion": [
+    "For the tail ninety-eight, one hundred eighty-three, thirty-seven, one hundred twenty-two, fourteen, one hundred twenty-four, sixty-five and sixty-seven, with the head at fifty-three. F C F S serves in order of arrival: six hundred and forty cylinders. S S T F serves the closest first: two hundred and thirty-six, but it can cause starvation. SCAN, or elevator, sweeps to one end and back: two hundred and thirty-six. And C SCAN scans in one direction and returns to the beginning, with more uniform waiting times."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The I/O technique in which the controller transfers blocks directly to memory is:",
+   "opciones": [
+    "Polling",
+    "Simple interrupt",
+    "DMA",
+    "Spooling"
+   ],
+   "correcta": "c",
+   "explicacion": "The CPU only starts and ends the transfer.",
+   "explicacion_voz": "The CPU only starts and ends the transfer."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Disk access time includes:",
+   "opciones": [
+    "Seek + rotational latency + transfer",
+    "Transfer only",
+    "Just seek",
+    "Planning + pagination"
+   ],
+   "correcta": "a",
+   "explicacion": "The three components add up.",
+   "explicacion_voz": "The three components add up."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The disk algorithm that serves the closest request first is:",
+   "opciones": [
+    "FCFS",
+    "SCAN",
+    "C-SCAN",
+    "SSTF"
+   ],
+   "correcta": "d",
+   "explicacion": "SSTF minimizes movement, but can cause starvation.",
+   "explicacion_voz": "SSTF minimizes movement, but can cause starvation."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Head on cylinder 53 and tail: 98, 183, 37, 122, 14, 124, 65, 67. (a) How many cylinders does FCFS run through? (b) What about SSTF? (c) What is the average rotational latency of a 7200 RPM disk? (d) What I/O technique would you use to copy a large file?",
+   "narracion_enunciado": "Head on the cylinder fifty-three and tail ninety-eight, one hundred eighty-three, thirty-seven, one hundred twenty-two, fourteen, one hundred twenty-four, sixty-five and sixty-seven. How many cylinders does F C F S run, how many S S T F, what is the average rotational latency of a seven thousand two hundred R P M disk, and what input/output technique would you use to copy a large file.",
+   "solucion": [
+    "**FCFS**: 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = **640** cilindros",
+    "**SSTF** (65, 67, 37, 14, 98, 122, 124, 183): 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = **236**",
+    "Rotational latency = ½ × 8.33 ms = **4.17 ms**",
+    "For a large file: **DMA** (block transfer without occupying the CPU)",
+    "SSTF greatly improves FCFS (**236 vs 640**), but can cause **starvation**"
+   ],
+   "narracion_solucion": [
+    "F C F S: forty-five, plus eighty-five, one hundred forty-six, eighty-five, one hundred eight, one hundred ten, fifty-nine and two: six hundred and forty cylinders. S S T F, in the order sixty-five, sixty-seven, thirty-seven, fourteen, ninety-eight, one hundred twenty-two, one hundred twenty-four and one hundred eighty-three: twelve, two, thirty, twenty-three, eighty-four, twenty-four, two and fifty-nine: two thirty hundred-six. The rotational latency is half of eight point thirty-three: four point seventeen milliseconds. For a large file D M A is used. And S S T F improves greatly on F C F S, but can cause starvation."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Polling** spends CPU · **interrupts** free · **DMA** transfers blocks",
+    "Disk: **tracks, sectors, cylinders**",
+    "**Access = seek + rotational latency + transfer**",
+    "Average latency = **½ turn**",
+    "**FCFS, SSTF, SCAN, C-SCAN**: Less head movement"
+   ],
+   "narracion": [
+    "To bring to the exam: polling spends CPU, interrupts release it, and DM A transfers blocks. The disk is organized into tracks, sectors and cylinders. Access is seek plus rotational latency plus transfer, and the average latency is half a turn. And the F C F S, S S T F, SCAN and C SCAN algorithms seek to reduce head movement."
+   ]
+  }
+ ]
+}

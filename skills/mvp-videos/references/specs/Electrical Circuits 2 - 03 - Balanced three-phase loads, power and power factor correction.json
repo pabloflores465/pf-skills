@@ -1,0 +1,207 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Balanced three-phase loads, power and power factor correction",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 3",
+   "titulo": "Balanced loads, power and power factor",
+   "subtitulo": "Three-phase power, wattmeters and correction with capacitors",
+   "narracion": [
+    "In this video we see balanced three-phase loads, the calculation of three-phase power, measurement with wattmeters and how to correct the power factor with capacitors."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Star balanced load",
+   "items": [
+    "**Z_AN = Z_BN = Z_CN**: same impedances",
+    "Neutral current **I_N = 0**",
+    "**I_A = V_AN / Z_AN**, 120° out of phase with each other",
+    "It can be reduced to single-phase: one phase with neutral",
+    "A delta is equivalent to a Y with **Z_Y = Z_Δ / 3**"
+   ],
+   "narracion": [
+    "In a star balanced load the three impedances are equal, the neutral current is zero, and each line current is the phase voltage across the impedance, one hundred and twenty degrees out of phase. It can be reduced to a single-phase circuit, with one phase and neutral, and a delta is equivalent to a star with impedance equal to that of the delta divided by three."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Three-phase power",
+   "formulas": [
+    {
+     "nombre": "active power",
+     "expr": "P_T = 3 V_F I_F cosθ = √3 V_L I_L cosθ",
+     "nota": "θ = impedance angle in W"
+    },
+    {
+     "nombre": "Reactive power",
+     "expr": "Q_T = √3 V_L I_L sinθ",
+     "nota": "in VAR"
+    },
+    {
+     "nombre": "Apparent and power factor",
+     "expr": "S_T = √3 V_L I_L · Fp = cosθ = P_T / S_T",
+     "nota": "in VA"
+    }
+   ],
+   "narracion": [
+    "Three-phase active power is three times the phase voltage times the phase current times the cosine of theta, which is equal to root three times the line voltage, times the line current, times the cosine of theta. The reactive uses the sine, and the apparent is root three times V L times I L. The power factor is the cosine of theta, the active power divided by the apparent."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: Balanced Y, Z = 30∠45° Ω, V_L = 208 V",
+   "columnas": [
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "V_F = 208 / √3",
+     "120 V"
+    ],
+    [
+     "I = 120 / 30",
+     "4 A"
+    ],
+    [
+     "P per phase = 120 · 4 · cos 45°",
+     "339.4 W"
+    ],
+    [
+     "P_T = 3 × 339.4",
+     "≈ 1019 W"
+    ]
+   ],
+   "nota": "Also: P_T = √3 · 208 · 4 · cos 45° ≈ 1019 W",
+   "narracion": [
+    "With a star load of thirty ohms at forty-five degrees and two hundred and eight line volts, the phase voltage is one hundred and twenty volts and the current is four amperes. The power per phase is one hundred twenty times four times the cosine of forty-five, three hundred thirty-nine point four watts. The total is three times that, about one thousand nineteen watts, the same result as the formula with line voltage."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Measurement with wattmeters",
+   "a": {
+    "tag": "two wattmeters",
+    "color": "verde",
+    "items": [
+     "Reference on one line (ex. B)",
+     "**W_T = W_A + W_C**",
+     "Serves with loads **balanced or not**",
+     "Without neutral: 3 wires"
+    ]
+   },
+   "b": {
+    "tag": "three wattmeters",
+    "color": "rojo",
+    "items": [
+     "One for **each phase**",
+     "**W_T = W_A + W_B + W_C**",
+     "Also works **unbalanced**",
+     "With neutral: 4 wires"
+    ]
+   },
+   "narracion": [
+    "With the two-wattmeter method, one line is taken as a reference and the total power is the sum of the two readings. Serves with balanced or unbalanced loads, without neutral.",
+    "With three wattmeters, one is measured for each phase and they are added. It also works with unbalanced loads, in systems with neutral."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Improve power factor",
+   "pasos": [
+    {
+     "titulo": "Calculate current P, Q and angle",
+     "texto": ""
+    },
+    {
+     "titulo": "Set the new Fp: Q_new = P · tan θ_new",
+     "texto": ""
+    },
+    {
+     "titulo": "Capacitors: Q_C = Q_old − Q_new",
+     "texto": ""
+    },
+    {
+     "titulo": "Divide by 3: Q_C per phase",
+     "texto": ""
+    },
+    {
+     "titulo": "X_C = V_F² / Q_C1 and C = 1 / (ω X_C)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To improve the power factor, the current active power, reactive power and angle are calculated first. The new power factor is then set, with new Q equal to P times the tangent of the new angle. The capacitors provide Q C equal to the previous Q minus the new Q, it is divided by three for each phase, and the capacitive reactance and capacitance are calculated."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The three-phase active power of a balanced load is:",
+   "opciones": [
+    "√3 V_L I_L sinθ",
+    "3 V_L I_L",
+    "√3 V_L I_L cosθ",
+    "V_L I_L cosθ"
+   ],
+   "correcta": "c",
+   "explicacion": "P_T = √3 · V_L · I_L · cosθ.",
+   "explicacion_voz": "P_T = √3 · V_L · I_L · cosθ."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A load in Δ of 30 Ω per phase is equivalent to a Y of:",
+   "opciones": [
+    "10 Ω",
+    "30 Ω",
+    "90 Ω",
+    "3 Ω"
+   ],
+   "correcta": "a",
+   "explicacion": "Z_Y = Z_Δ / 3 = 10 Ω.",
+   "explicacion_voz": "Z_Y = Z_Δ / 3 = 10 Ω."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To correct the power factor of an inductive load, add:",
+   "opciones": [
+    "Series inductors",
+    "Parallel Capacitors",
+    "Resistors",
+    "More inductive charging"
+   ],
+   "correcta": "b",
+   "explicacion": "The capacitors provide reactive and compensate for the inductive.",
+   "explicacion_voz": "The capacitors provide reactive and compensate for the inductive."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A three-phase plant consumes P = 100 kW with Fp = 0.8 lagging. We want to raise the Fp to 0.95 lagging with capacitors. Calculate the reactive power that the capacitors must provide.",
+   "narracion_enunciado": "A three-phase plant consumes one hundred kilowatts with a power factor of zero point eight lagging. We want to raise the power factor to zero point ninety-five lagging with capacitors. Calculate the reactive power that the capacitors must provide.",
+   "solucion": [
+    "Fp = 0.8 → θ = 36.87° → **Q_ant = 100 · tan 36.87° = 75 kVAR**",
+    "Fp new = 0.95 → θ = 18.19° → **Q_new = 100 · tan 18.19° ≈ 32.9 kVAR**",
+    "**Q_C = 75 − 32.9 ≈ 42.1 kVAR**",
+    "Per phase: Q_C1 ≈ 14 kVAR",
+    "With V_F: X_C = V_F² / Q_C1 and C = 1 / (ω X_C)"
+   ],
+   "narracion_solucion": [
+    "With power factor zero point eight, theta is thirty-six point eighty-seven degrees, and the previous reactive is one hundred times the tangent: seventy-five kilovars. With zero point ninety-five, theta is eighteen point nineteen degrees, and the new reactant is about thirty-two point nine kilovars. The capacitors should make the difference: about forty-two point one kilovars, or about fourteen per phase."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Balanced: **I_N = 0**, reduction to single phase",
+    "**P_T = √3 V_L I_L cosθ**",
+    "**Z_Y = Z_Δ / 3**",
+    "Wattmeters: **two or three**",
+    "Correct Fp: **Q_C = Q_old − Q_new**"
+   ],
+   "narracion": [
+    "To take to the exam: in a balanced load the neutral current is zero and is reduced to single phase. Active power is root three times V L times I L times cosine of theta. A delta is equivalent to a star with impedance out of three. They are measured with two or three wattmeters. And to correct the power factor, the capacitors provide previous Q minus new Q."
+   ]
+  }
+ ]
+}

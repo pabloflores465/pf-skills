@@ -1,0 +1,259 @@
+{
+ "curso": "Project Development 2",
+ "tema": "Agile Manifesto: 4 values and 12 principles",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 2 · Topic 2",
+   "titulo": "Agile Manifesto: 4 values and 12 principles",
+   "subtitulo": "The agile mindset and how to recognize when you don't follow",
+   "narracion": [
+    "In this video we see the four values of the Agile Manifesto, its errors of interpretation, the twelve principles with their indicators of non-compliance, and the relationship between mentality and practices."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The 4 values of the Agile Manifesto",
+   "columnas": [
+    "We value more",
+    "About"
+   ],
+   "filas": [
+    [
+     "**Individuals and interactions**",
+     "Processes and tools"
+    ],
+    [
+     "**Software funcionando**",
+     "Extensive documentation"
+    ],
+    [
+     "**Collaboration with the client**",
+     "Contract negotiation"
+    ],
+    [
+     "**Response to change**",
+     "follow a plan"
+    ]
+   ],
+   "nota": "Although we value the elements on the right, we value those on the left more",
+   "narracion": [
+    "The four values. Individuals and interactions over processes and tools. Software running on extensive documentation. Collaboration with the client on contractual negotiation. And response to change about following a plan. Although we value the elements on the right, we value those on the left more."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Errors when interpreting values",
+   "columnas": [
+    "Worth",
+    "Overcompensation",
+    "Minimization"
+   ],
+   "filas": [
+    [
+     "Singles",
+     "Create constant exceptions to processes",
+     "Blindly follow processes"
+    ],
+    [
+     "Software",
+     "Do not document anything",
+     "Update all reports instantly"
+    ],
+    [
+     "customer",
+     "Accept ALL changes",
+     "Reject ALL change; the contract mandates"
+    ],
+    [
+     "change",
+     "Do not make plans or predictions",
+     "Demand certainty and a fixed schedule"
+    ]
+   ],
+   "nota": "Values seek balance: neither ignore what is on the right nor cling to it",
+   "narracion": [
+    "Values can be misinterpreted in two ways. Overcompensation is overdoing it: creating constant exceptions to processes, not documenting anything, accepting every change from the client, or not making plans. Minimization is the opposite: blindly following processes, updating every report instantly, rejecting all changes and using the contract as the only truth, or demanding certainty and a fixed schedule."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Principles 1 to 6",
+   "a": {
+    "tag": "Value and change",
+    "color": "verde",
+    "items": [
+     "**1** Early and continuous delivery of valuable software",
+     "**2** Accept changes, even late ones",
+     "**3** Functional software between **2 weeks and 2 months**"
+    ]
+   },
+   "b": {
+    "tag": "People and communication",
+    "color": "rojo",
+    "items": [
+     "**4** Business and developers **together daily**",
+     "**5** **motivated** individuals; give them environment and confidence",
+     "**6** The best communication is **face to face**"
+    ]
+   },
+   "narracion": [
+    "Principles one to three. One: early and continuous delivery of software with value. Two: accept the changes, even in late stages. Three: deliver working software frequently, between two weeks and two months.",
+    "Principles four to six. Four: business and developers work together daily. Five: projects around motivated individuals, with an environment and trust. Six: Face-to-face conversation is the most efficient method of communicating."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Principles 7 to 12",
+   "a": {
+    "tag": "Rhythm and quality",
+    "color": "verde",
+    "items": [
+     "**7** Working software is the measure of **progress**",
+     "**8** Rhythm **sustainable** indefinitely",
+     "**9** Attention to **technical excellence** and good design"
+    ]
+   },
+   "b": {
+    "tag": "Simplicity and improvement",
+    "color": "rojo",
+    "items": [
+     "**10** **Simplicity**: Maximize undone work",
+     "**11** Self-organizing **teams**",
+     "**12** **Periodic reflection** to improve"
+    ]
+   },
+   "narracion": [
+    "Principles seven to nine. Seven: Working software is the primary measure of progress. Eight: pace of sustainable development indefinitely. Nine: Continuous attention to technical excellence and good design.",
+    "Principles ten to twelve. Ten: simplicity, the art of maximizing undone work. Eleven: The best architectures emerge from self-organizing teams. And twelve: at regular intervals the team reflects to adjust its behavior."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Indicators that a principle is NOT being followed",
+   "columnas": [
+    "principle",
+    "indicator"
+   ],
+   "filas": [
+    [
+     "Accept changes",
+     "They are rejected due to the proximity of the closing date"
+    ],
+    [
+     "Progreso = software",
+     "It is reported by hours worked or with a required %"
+    ],
+    [
+     "Sustainable rhythm",
+     "Constant overtime and frequent resignations"
+    ],
+    [
+     "Self-organization",
+     "Rigid hierarchies; a single point of contact"
+    ],
+    [
+     "reflection",
+     "Errors are repeated or covered up without documentation"
+    ]
+   ],
+   "nota": "They are signals to detect which principle is being violated.",
+   "narracion": [
+    "Some indicators that a principle is not followed. If changes are rejected due to the proximity of the closing date, changes are not accepted. If progress is reported by hours worked or with a required percentage, it is not measured with working software. Constant overtime and frequent resignations indicate that a sustainable rhythm is missing. Rigid hierarchies or a single point of contact go against self-organization. And if errors are repeated or covered without documentation, reflection for improvement is lacking."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Agile is a mindset",
+   "nodos": [
+    {
+     "titulo": "Mindset",
+     "texto": "Agile"
+    },
+    {
+     "titulo": "Values",
+     "texto": "4 values"
+    },
+    {
+     "titulo": "Beginning",
+     "texto": "12 principles"
+    },
+    {
+     "titulo": "Internships",
+     "texto": "They are chosen according to need"
+    }
+   ],
+   "pie": "Practices and approaches: Scrum, Kanban, XP, Lean, Crystal, FDD, DSDM, AUP, ScrumBan",
+   "narracion": [
+    "Agile is a mindset defined by values, guided by principles, and manifested through many practices. Practitioners select practices according to their needs: Scrum, Kanban, X P, Lean, Crystal, F D D, D S D M, A U P and ScrumBan. Agile is an umbrella term for many approaches."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Rejecting changes because the closing date is approaching violates the principle of:",
+   "opciones": [
+    "Early and continuous delivery",
+    "Accept changes in requirements",
+    "Simplicity",
+    "Sustainable rhythm"
+   ],
+   "correcta": "b",
+   "explicacion": "Agile accepts changes, even in late stages.",
+   "explicacion_voz": "Agile accepts changes, even in late stages."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Agile is:",
+   "opciones": [
+    "A unique framework",
+    "A methodology with fixed steps",
+    "To software tool",
+    "A mentality with values and principles"
+   ],
+   "correcta": "d",
+   "explicacion": "It manifests itself in practices such as Scrum or Kanban.",
+   "explicacion_voz": "It manifests itself in practices such as Scrum or Kanban."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Constantly asking the team for overtime violates the principle of:",
+   "opciones": [
+    "Sustainable development pace",
+    "Face to face communication",
+    "Simplicity",
+    "Technical excellence"
+   ],
+   "correcta": "a",
+   "explicacion": "A constant rhythm must be maintained indefinitely.",
+   "explicacion_voz": "A constant rhythm must be maintained indefinitely."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "On a project: (1) progress is reported by hours worked; (2) management requires a single point of contact and there are rigid hierarchies; (3) the same errors are repeated in each iteration and are not documented; (4) the team says “in agile we don't document.” What principle does each situation violate and what error of interpretation appears in (4)?",
+   "narracion_enunciado": "In a project: one, progress is reported by hours worked. Two, management requires a single point of contact and there are rigid hierarchies. Three, the same errors are repeated in each iteration and are not documented. Four, the team says: in agile we don't document. What principle makes each situation fail to comply with and what error of interpretation appears in situation four.",
+   "solucion": [
+    "(1) Failure to comply with **software functioning as a measure of progress**",
+    "(2) Failure to comply with **self-organized teams**",
+    "(3) Failure to comply with **periodic reflection to improve**",
+    "(4) It is **overcompensation** of software value over documentation",
+    "The software is valued more, but what is necessary is also documented"
+   ],
+   "narracion_solucion": [
+    "One violates the principle of software functioning as a measure of progress. Two breaches self-organized teams. Three fails to comply with periodic reflection to improve. And four is an overcompensation of the value of software over documentation: software is valued more, but what is necessary is also documented."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 values**: individuals · software · client · change (about processes, documentation, contract, plan)",
+    "Errors: **overcompensation** and **minimization**",
+    "**12 principles** + non-compliance indicators",
+    "Progress = **software working**",
+    "Agile = **mindset** that manifests itself in practices"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The four values prioritize individuals, software, customer, and change over processes, documentation, contract, and plan. Values are misinterpreted due to overcompensation or minimization. The twelve principles have indicators that show when they are not followed. Progress is measured with running software. And agile is a mindset that manifests itself in practices."
+   ]
+  }
+ ]
+}

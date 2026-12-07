@@ -1,0 +1,20 @@
+# Copied as .dockerignore in every build context (root, backend/, frontend/…).
+# Keeps host files out of the build: on Windows, node_modules or .venv from the host break the build
+# (long paths, binaries from another platform) and make it slow.
+.git
+**/node_modules
+**/dist
+**/.venv
+**/venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/coverage
+.env
+.env.*
+!.env.example
+**/.DS_Store
+**/Thumbs.db
+backups
+business-case
+docs/screenshots

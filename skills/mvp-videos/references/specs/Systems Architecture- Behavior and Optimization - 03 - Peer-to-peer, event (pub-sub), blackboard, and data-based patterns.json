@@ -1,0 +1,215 @@
+{
+ "curso": "Systems Architecture: Behavior and Optimization",
+ "tema": "Peer-to-peer, event (pub-sub), blackboard, and data-based patterns",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Architecture: Behavior and Optimization · Topic 3",
+   "titulo": "Peer-to-peer, ==events==, and blackboard",
+   "subtitulo": "P2P · publish-subscribe · blackboard · data-based",
+   "narracion": [
+    "A review of systems architecture. Topic three: peer-to-peer, events, and blackboard patterns, and data-based architectures. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Peer-to-peer (P2P)",
+   "a": {
+    "tag": "Idea",
+    "color": "verde",
+    "items": [
+     "**Peer-to-peer** network: each node has the **same capabilities and responsibilities**",
+     "**Resources and requests** are shared",
+     "Common use: **distributing content**"
+    ]
+   },
+   "b": {
+    "tag": "Characteristics",
+    "items": [
+     "**Decentralized**: no global view",
+     "**Scalable**: unlimited nodes",
+     "**Ad-hoc** connectivity",
+     "**Distributed** storage"
+    ]
+   },
+   "narracion": [
+    "In peer-to-peer, or a peer-to-peer network, each node has the same capabilities and responsibilities. Resources and requests are shared, and its most common use is distributing content.",
+    "It is decentralized, with no global view of the resources. It is scalable, allows an unlimited number of nodes, and has ad-hoc connectivity and distributed storage."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Types of nodes",
+   "a": {
+    "tag": "Simple peers",
+    "color": "verde",
+    "items": [
+     "Nodes connected to the network, each with its own resources",
+     "They connect **dynamically**",
+     "**Different** capabilities"
+    ]
+   },
+   "b": {
+    "tag": "Super peers",
+    "items": [
+     "Nodes with a **special role** and large capacity",
+     "They control a number of **simple peers**",
+     "They **cache** recent or frequent searches"
+    ]
+   },
+   "narracion": [
+    "There are two types of nodes. Simple peers connect dynamically and can have different capabilities. Super peers have a special role and large capacity, control several simple peers, and cache the most recent or frequent searches."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of P2P",
+   "columnas": [
+    "Type",
+    "Characteristics"
+   ],
+   "filas": [
+    [
+     "Pure or decentralized",
+     "Everyone knows the connections; not central server; slow search if the resource is not popular"
+    ],
+    [
+     "Centralized",
+     "Central server with a DB of peers and addresses; it stores the **reference**, not the content; **scalability and security** problems"
+    ],
+    [
+     "Hybrid",
+     "Some nodes are **super peers**; each node is associated with one, which decides whether to share the information"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Pure or decentralized P2P needs no central server; everyone knows the connections, and search is slow for unpopular resources.",
+    "The centralized one has a server with a database of peers and addresses. It stores only the reference, not the content, and it presents scalability and security problems. The hybrid one uses super peers, and each node is associated with one of them."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Events: publish-subscribe",
+   "nodos": [
+    {
+     "titulo": "Publisher component",
+     "texto": "announces an event"
+    },
+    {
+     "titulo": "event bus",
+     "texto": "connects all the components"
+    },
+    {
+     "titulo": "Subscribed components",
+     "texto": "receive the event and react"
+    }
+   ],
+   "pie": "Interaction through **events or asynchronous messages**; **loosely coupled** components. It can be point-to-point or pub-sub.",
+   "narracion": [
+    "In event architecture, components interact through events or asynchronous messages. In publish-subscribe, connectors subscribe to events, there is a bus that connects all the components, the components announce events to the bus, and the bus delivers them to the subscribers."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "blackboard",
+   "nodos": [
+    {
+     "titulo": "Knowledge sources",
+     "texto": "independent algorithms"
+    },
+    {
+     "titulo": "blackboard",
+     "texto": "central data and control store"
+    },
+    {
+     "titulo": "component control",
+     "texto": "loop that monitors the changes"
+    }
+   ],
+   "pie": "Useful when **there is no deterministic solution strategy**: image analysis, expert systems. Disadvantage: **bottleneck** and low efficiency.",
+   "narracion": [
+    "The blackboard is useful when deterministic solution strategies are not known, as in image analysis or expert systems. It has three parts: the blackboard, a central data store; the knowledge sources, which are independent algorithms; and the control component, which runs a loop monitoring the changes.",
+    "Its disadvantage is that it can be a bottleneck, with low efficiency if the algorithms are poorly designed."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Data-based architecture",
+   "items": [
+    "**Centralized or distributed** data",
+    "**Clients modify** the data they require",
+    "**The clients own the information**",
+    "Data is accessed **independently** of other clients' actions",
+    "Example: **Dropbox**. Disadvantage: **overwriting**"
+   ],
+   "narracion": [
+    "In data-based architecture, the data can be centralized or distributed. Clients modify the data they need, and they own the information. Data is accessed independently of other clients' actions. The example is Dropbox, and its disadvantage is overwriting."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a network where all nodes have the same capabilities and there is no central server, what type of architecture is it?",
+   "opciones": [
+    "Client-server",
+    "Pure peer-to-peer",
+    "blackboard",
+    "Master-slave"
+   ],
+   "correcta": "b",
+   "explicacion": "Equal nodes and no central server: pure or decentralized P2P.",
+   "explicacion_voz": "Equal nodes and no central server is pure peer-to-peer, or decentralized."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A problem with no deterministic solution strategy is solved with independent algorithms that read from and write to a common repository. Which pattern is it?",
+   "opciones": [
+    "Data-based",
+    "Events",
+    "Peer-to-peer",
+    "blackboard"
+   ],
+   "correcta": "d",
+   "explicacion": "Knowledge sources on a central blackboard: blackboard.",
+   "explicacion_voz": "Knowledge sources that work on a central blackboard are the blackboard pattern."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Components subscribe to a bus that delivers the events announced by others. Which pattern is it?",
+   "opciones": [
+    "Publish-subscribe",
+    "blackboard",
+    "Centralized P2P",
+    "Layers"
+   ],
+   "correcta": "a",
+   "explicacion": "Event bus with subscribers: publish-subscribe.",
+   "explicacion_voz": "An event bus with subscribers is publish-subscribe."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A cloud file app: (1) clients own their files and modify them, (2) they share content directly between devices, with powerful nodes that cache searches, (3) each change is announced and notified to the subscribed devices. ==Identify the architecture of each point and one risk.==",
+   "narracion_enunciado": "Applied case. A cloud file application: one, clients own their files and modify them. Two, they share content directly between devices, with powerful nodes that cache searches. Three, each change is announced and notified to the subscribed devices. Identify the architecture of each point and one risk.",
+   "solucion": [
+    "(1) **Data-based** (Dropbox type): the clients own the data",
+    "(2) **Hybrid P2P**: **super peers** with search caching",
+    "(3) **Events (pub-sub)**: the bus delivers the change to the subscribers",
+    "Risk: **overwriting** of data modified by several clients"
+   ],
+   "narracion_solucion": "Proposal. One: data-based architecture, like Dropbox, where the clients own the data. Two: hybrid P2P, with super peers that cache searches. Three: events with publish-subscribe, where the bus delivers the change to the subscribed devices. And the main risk is overwriting when several clients modify the same data."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**P2P:** equal nodes; pure, centralized, or hybrid (super peers)",
+    "**Events:** asynchronous messages; bus and subscribers",
+    "**Blackboard:** blackboard + knowledge sources + control",
+    "**Data-based:** clients are the owners; risk of overwriting"
+   ],
+   "narracion": [
+    "To take the exam. P2P: equal nodes, which can be pure, centralized, or hybrid with super peers. Events: asynchronous messages with a bus and subscribers. Blackboard: blackboard, knowledge sources, and control. And data-based: clients own the data, with risk of overwriting."
+   ]
+  }
+ ]
+}

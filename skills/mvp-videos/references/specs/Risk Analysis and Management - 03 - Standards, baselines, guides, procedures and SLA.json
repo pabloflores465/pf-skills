@@ -1,0 +1,219 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Standards, baselines, guides, procedures and SLA",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 3",
+   "titulo": "Standards, baselines, guides, procedures and SLA",
+   "subtitulo": "The documents that bring policy into practice",
+   "narracion": [
+    "In this video we see the documents that translate a policy into practice: standards, baselines, guides and procedures, and the service level agreement, or S L A."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Documentary hierarchy",
+   "nodos": [
+    {
+     "titulo": "Policy",
+     "texto": "General rules"
+    },
+    {
+     "titulo": "standard",
+     "texto": "Mandatory"
+    },
+    {
+     "titulo": "Baseline",
+     "texto": "Minimum"
+    },
+    {
+     "titulo": "Guide",
+     "texto": "Recommended"
+    },
+    {
+     "titulo": "steps",
+     "texto": "Procedure"
+    }
+   ],
+   "pie": "From the general and obligatory to the specific and operational",
+   "narracion": [
+    "The policy establishes the general rules. The standard defines how to comply with it and is mandatory. The baseline is the minimum necessary. The guide is a recommendation. And the procedure details the steps. We go from the general and obligatory to the specific and operational."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Comparison",
+   "columnas": [
+    "Document",
+    "What is",
+    "Mandatory?"
+   ],
+   "filas": [
+    [
+     "standard",
+     "Publications or year books, such as ISO",
+     "Yeah"
+    ],
+    [
+     "Baseline",
+     "Foundation and prerequisite of the standard",
+     "No"
+    ],
+    [
+     "Guide",
+     "Preparation of the company; recommended",
+     "No"
+    ],
+    [
+     "Procedure",
+     "Steps to comply with policy and standard",
+     "Yeah"
+    ]
+   ],
+   "nota": "If you follow the guide, you reach the objective, but it is not mandatory",
+   "narracion": [
+    "Standards are publications or books that have been around for years, like I S O, and are mandatory. The baseline is the foundation and prerequisite to meet a standard, and is not mandatory. The guide is prepared by companies, and if you follow it you reach the objective, but it is not mandatory, like a study guide. The procedure is the steps to comply with the policy and standard, and it is mandatory."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Policy vs procedure",
+   "a": {
+    "tag": "Policy",
+    "color": "verde",
+    "items": [
+     "**Reglas establecidas**",
+     "They are like **user manuals**",
+     "They say **what** should be done",
+     "High level"
+    ]
+   },
+   "b": {
+    "tag": "Procedure",
+    "color": "rojo",
+    "items": [
+     "**Algorithm**: sequence of steps",
+     "Solve a specific problem",
+     "Tells **how** to do it",
+     "Low level and detailed"
+    ]
+   },
+   "narracion": [
+    "The policy is established rules, like user manuals. It tells what needs to be done, at a high level.",
+    "The procedure is an algorithm, a succession of steps to solve a specific problem. It tells how to do it, in great detail."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "SLA: service level agreement",
+   "items": [
+    "Agreement between **IT provider** and **customer**",
+    "It is used to **manage third parties** who manage it for me",
+    "Defines minimum **performance and reaction times**",
+    "Risk example: **misuse of resources**",
+    "It is measured with metrics such as **availability** and response time"
+   ],
+   "narracion": [
+    "The S L A is an agreement between the IT provider and the client. It is used to manage third parties who manage it for me. You define performance and minimum reaction times. An example of the risk it covers is the misuse of resources. It is measured with metrics such as availability and response time."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example of SLA metrics",
+   "columnas": [
+    "Metrics",
+    "Commitment"
+   ],
+   "filas": [
+    [
+     "Availability",
+     "99.9% monthly"
+    ],
+    [
+     "Critical incident response",
+     "Maximum 1 hour"
+    ],
+    [
+     "Resolution",
+     "Maximum 8 hours"
+    ],
+    [
+     "Penalty",
+     "Credit if defaulted"
+    ]
+   ],
+   "nota": "SLA turns expectations into measurable commitments",
+   "narracion": [
+    "A typical S L A sets an availability, for example ninety-nine point nine percent monthly, a maximum response time to a critical incident, a maximum resolution time, and a penalty, such as a credit, if not met. The S L A turns expectations into measurable commitments."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Mandatory documents that come from years-old publications, such as ISO, are:",
+   "opciones": [
+    "Guides",
+    "Baselines",
+    "Procedures",
+    "Standards"
+   ],
+   "correcta": "d",
+   "explicacion": "The standards are consolidated and mandatory publications.",
+   "explicacion_voz": "The standards are consolidated and mandatory publications."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A recommended but NOT mandatory document, prepared by the company, is:",
+   "opciones": [
+    "Guide",
+    "standard",
+    "Procedure",
+    "Regulatory policy"
+   ],
+   "correcta": "a",
+   "explicacion": "The guide is recommended, but not required.",
+   "explicacion_voz": "The guide is recommended, but not required."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An agreement between the IT provider and the customer that sets minimum service levels is:",
+   "opciones": [
+    "To baseline",
+    "An SLA",
+    "A senior politician",
+    "A procedure"
+   ],
+   "correcta": "b",
+   "explicacion": "That's the S L A, or service level agreement.",
+   "explicacion_voz": "That's the S L A, or service level agreement."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company hires a hosting provider. You want to ensure 99.9% availability, response to critical failures within 1 hour, and a manual step-by-step to restore the server. Additionally, it has a list of optional good practices. Indicate which document corresponds to each need.",
+   "narracion_enunciado": "A company hires a hosting provider. You want to guarantee ninety-nine point nine percent availability, response to critical failures within an hour, and a step-by-step guide to restoring the server. Additionally, it has a list of optional good practices. Indicate which document corresponds to each need.",
+   "solucion": [
+    "Availability and response with the provider: **SLA**",
+    "Step-by-step manual to restore: **Procedure**",
+    "List of optional good practices: **Guide**",
+    "Minimum server configuration: **Baseline**",
+    "Mandatory criteria adopted (e.g. ISO): **Standard**"
+   ],
+   "narracion_solucion": [
+    "The availability and response agreed with the supplier are an S L A. The step-by-step manual to restore is a procedure. The list of optional good practices is a guide. The minimum server configuration is a baseline. And the adopted mandatory criteria, such as I S O, are a standard."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Standard**: mandatory, publications such as ISO",
+    "**Baseline**: minimum, prerequisite",
+    "**Guide**: recommended, not mandatory",
+    "**Procedure**: steps, algorithm",
+    "**SLA**: supplier-customer agreement"
+   ],
+   "narracion": [
+    "To take to the exam: the standard is mandatory, like I S O. The baseline is the minimum and prerequisite. The guide is recommended and not mandatory. The procedure is a succession of steps. And the S L A is the service level agreement between provider and customer."
+   ]
+  }
+ ]
+}

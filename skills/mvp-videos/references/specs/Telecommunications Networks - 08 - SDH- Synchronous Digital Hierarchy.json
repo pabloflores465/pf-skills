@@ -1,0 +1,213 @@
+{
+ "curso": "Telecommunications Networks",
+ "tema": "SDH: Synchronous Digital Hierarchy",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Telecommunications Networks · Topic 8",
+   "titulo": "==SDH==: synchronous digital hierarchy",
+   "subtitulo": "Synchrony · STM levels · protection · management",
+   "narracion": [
+    "Review of telecommunications networks. Topic eight: S D H, synchronous digital hierarchy. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is SDH?",
+   "items": [
+    "**Synchronous Digital Hierarchy**: high-speed **optical** transmission",
+    "All devices synchronize with **a single clock source**",
+    "Based on **Synchronized TDM**; transports large volumes of data **reliably and efficiently**",
+    "Compatible with **other transmission technologies**, including PDH"
+   ],
+   "narracion": [
+    "S D H stands for synchronous digital hierarchy. It is a high speed optical transmission. All devices are synchronized with a single clock source. It is based on synchronized time division multiplexing and transports large volumes of data reliably and efficiently. It is compatible with other transmission technologies, including P D H."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "STM levels",
+   "columnas": [
+    "level",
+    "speed",
+    "Relationship"
+   ],
+   "filas": [
+    [
+     "**STM-1**",
+     "**155 Mbps** (155,52)",
+     "Base level"
+    ],
+    [
+     "**STM-4**",
+     "**622 Mbps**",
+     "4 × STM-1"
+    ],
+    [
+     "**STM-16**",
+     "**2,5 Gbps**",
+     "4 × STM-4 = 16 × STM-1"
+    ],
+    [
+     "**STM-64**",
+     "**10 Gbps**",
+     "4 × STM-16 = 64 × STM-1"
+    ]
+   ],
+   "nota": "STM = Synchronous Transport Module. Each level is a multiple of the previous one",
+   "narracion": [
+    "The levels are called S T M, synchronous transport module. S T M one: one hundred and fifty-five megabits, the base level. S T M four: six hundred twenty-two megabits, four times S T M one. S T M sixteen: two point five gigabits, four times S T M four. And S T M sixty-four: ten gigabits, four times S T M sixteen. Each level is a multiple of the previous one."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SDH vs. PDH",
+   "columnas": [
+    "Aspect",
+    "PDH",
+    "SDH"
+   ],
+   "filas": [
+    [
+     "**Synchronization**",
+     "**Plesiochrone**: almost equal clocks",
+     "**Synchronous**: a single clock"
+    ],
+    [
+     "**Capacidad**",
+     "Limited",
+     "**Much greater**"
+    ],
+    [
+     "**Error rate**",
+     "Relatively high",
+     "**Lower**"
+    ],
+    [
+     "**Flexibilidad**",
+     "less flexible",
+     "**Dynamic configuration**, node ups and downs without interrupting"
+    ],
+    [
+     "**Protection and management**",
+     "Limited",
+     "**Backup, fault management and real-time monitoring**"
+    ]
+   ],
+   "nota": "SDH gradually replaced PDH since the 90s",
+   "narracion": [
+    "In synchronization, P D H is plesiochronous, with nearly equal clocks; S D H is synchronous, with a single clock. In capacity, P D H is limited and S D H is much larger. The error rate is lower in S D H. In flexibility, S D H allows dynamic configuration and adding or removing nodes without interruption. And S D H offers backup, fault management and real-time monitoring. S D H gradually replaced P D H since the 1990s."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "SDH architecture layers",
+   "nodos": [
+    {
+     "titulo": "physics",
+     "texto": "Optical fiber; electrical to optical signal"
+    },
+    {
+     "titulo": "Transportation",
+     "texto": "Multiplexes streams into one high speed"
+    },
+    {
+     "titulo": "Services",
+     "texto": "Voice, data, video with QoS"
+    }
+   ],
+   "pie": "In the internal structure: containers (C) → virtual containers → multiplexing → line",
+   "narracion": [
+    "The architecture has three layers. Physics uses fiber optics and converts the electrical signal into optical. The transport multiplexes several flows into one high-speed one, with a hierarchical structure. And the services sector offers voice, data and video with quality of service. In the internal structure, data is grouped into containers, then virtual containers, and then multiplexed and assembled at the line layer."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "SDH Applications",
+   "a": {
+    "tag": "Transportation",
+    "color": "verde",
+    "items": [
+     "**Voice:** calls, video conference",
+     "**Data:** databases, business applications, cloud",
+     "**Transport networks:** interconnect nodes and switches"
+    ]
+   },
+   "b": {
+    "tag": "Mobile and access networks",
+    "items": [
+     "**Backhaul** of base stations **3G and 4G**",
+     "**Access networks:** carry client traffic to the **core**",
+     "Equipment: **multiplexers, demultiplexers and regenerators**"
+    ]
+   },
+   "narracion": [
+    "In transportation, S D H carries voice, such as calls and video conferencing; data, such as databases, enterprise applications, and cloud; and serves as a transport network that interconnects nodes and switches.",
+    "In mobile networks, it is used as backhaul for three G and four G base stations. In access networks, it carries client traffic to the core. The equipment is multiplexers, demultiplexers and regenerators."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the speed of an STM-1?",
+   "opciones": [
+    "622Mbps",
+    "2.5Gbps",
+    "155Mbps",
+    "10Gbps"
+   ],
+   "correcta": "c",
+   "explicacion": "STM-1 = 155Mbps; is the base level of SDH.",
+   "explicacion_voz": "S T M one is one hundred fifty-five megabits; is the base level of S D H."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the fundamental difference between SDH and PDH?",
+   "opciones": [
+    "SDH is synchronous with a single clock",
+    "SDH uses only copper",
+    "SDH has no levels",
+    "SDH has lower capacity"
+   ],
+   "correcta": "a",
+   "explicacion": "SDH synchronizes all devices with a single clock source.",
+   "explicacion_voz": "S D H synchronizes all devices with a single clock source."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An STM-16 is equivalent to:",
+   "opciones": [
+    "4 × STM-1",
+    "8 × STM-1",
+    "32 × STM-1",
+    "16 × STM-1"
+   ],
+   "correcta": "d",
+   "explicacion": "STM-n = n × 155 Mbps; STM-16 ≈ 2.5 Gbps.",
+   "explicacion_voz": "S T M n is n times one hundred fifty-five megabits; S T M sixteen is about two point five gigabits."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A mobile operator carries the backhaul of 4 base stations with links of 100 Mbps each towards the core. (1) How much traffic does it add? (2) Is an STM-1 enough? (3) What advantage does SDH give for service continuity? (4) If you grow to 20 stations, what STM level is the minimum? ==Solve.==",
+   "narracion_enunciado": "Applied case. A mobile operator carries the backhaul of four base stations with links of one hundred megabits each towards the core. One: how much traffic it adds. Two: just one S T M one. Three: what advantage S D H gives for the continuity of service. Four: If it grows to twenty stations, what S T M level is the minimum. Solve.",
+   "solucion": [
+    "(1) **4 × 100 = 400 Mbps**",
+    "(2) **No**: 400 Mbps > 155 Mbps; **STM-4 (622 Mbps) is required**",
+    "(3) **Backup and protection mechanisms** and **fault management**",
+    "(4) **20 × 100 = 2000 Mbps** → **STM-16 (2.5 Gbps)**"
+   ],
+   "narracion_solucion": "Proposal. One: four times one hundred, four hundred megabits. Two: one S T M one is not enough, because four hundred exceeds one hundred and fifty-five; S T M four are needed, six hundred and twenty-two megabits. Three: backup and protection mechanisms, and failure management. And four: twenty percent is two thousand megabits, so the minimum is S T M sixteen, two point five gigabits."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SDH:** **synchronous** optical transmission with **a single clock**",
+    "**STM-1 155 Mbps · STM-4 622 Mbps · STM-16 2.5 Gbps · STM-64 10 Gbps **",
+    "**Advantages over PDH:** capacity, fewer errors, **backup, fault management**",
+    "**Uses:** voice and data transport, **3G/4G backhaul**, access and trunks"
+   ],
+   "narracion": [
+    "To take the exam. S D H is synchronous optical transmission with a single clock. The levels are S T M one, one hundred fifty-five megabits; S T M four, six hundred and twenty-two; S T M sixteen, two point five gigabits; and S T M sixty-four, ten gigabits. Compared to P D H it offers more capacity, fewer errors, backup and fault management. And it is used in voice and data transport, three G and four G backhaul, access and trunks."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Initiation: articles of incorporation and interested parties",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 3",
+   "titulo": "Initiation: articles of incorporation and interested parties",
+   "subtitulo": "How a project formally starts and how stakeholders are managed",
+   "narracion": [
+    "In this video we see how a project begins: the charter, the identification of stakeholders, the analysis of power and interest, the levels of involvement, and the calculation of communication channels."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "At the beginning of the project",
+   "a": {
+    "tag": "what we do",
+    "color": "verde",
+    "items": [
+     "**We formalize** the creation of the project and appoint the director",
+     "**We identify** the interested parties (stakeholders)",
+     "We **obtain** high-level requirements",
+     "We document **what we know and what we don't know**"
+    ]
+   },
+   "b": {
+    "tag": "Charter of incorporation (Project Charter)",
+    "color": "rojo",
+    "items": [
+     "Document of **initiator or sponsor**",
+     "**Formally authorizes** the existence of the project",
+     "Gives **project manager authority** to apply resources",
+     "**High-level** information about the product or result"
+    ]
+   },
+   "narracion": [
+    "At the beginning of the project we formalize its creation and name the director, identify the stakeholders, obtain the high-level requirements, and document what we know and what we do not know.",
+    "The charter, or project charter, is the initiator or sponsor's document that formally authorizes the existence of the project and gives the director the authority to apply the organization's resources. Documents high-level information."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Content of the articles of incorporation",
+   "columnas": [
+    "elements",
+    "What documents"
+   ],
+   "filas": [
+    [
+     "Purpose and objectives",
+     "Measurable objectives and success criteria"
+    ],
+    [
+     "High level reach",
+     "Description, limits and key deliverables"
+    ],
+    [
+     "Risk and schedule",
+     "General risk and milestone summary"
+    ],
+    [
+     "Resources and approval",
+     "Pre-approved financial resources; who approves and signs"
+    ],
+    [
+     "Closure and authority",
+     "Exit criteria; director and sponsor with their level of authority"
+    ]
+   ],
+   "nota": "Also includes: high-level requirements and list of key stakeholders",
+   "narracion": [
+    "The minutes document the purpose and measurable objectives with their success criteria; the high-level scope, with limits and key deliverables; overall risk and milestone summary; pre-approved financial resources and who approves and signs; and the exit and closing criteria, with the director and the sponsor and their level of authority. It also includes high-level requirements and the list of key stakeholders."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Power and interest matrix: strategy by quadrant",
+   "columnas": [
+    "Dog",
+    "Interest",
+    "Strategy",
+    "action example"
+   ],
+   "filas": [
+    [
+     "Low",
+     "Low",
+     "Monitor",
+     "Check mentions on networks"
+    ],
+    [
+     "Low",
+     "High",
+     "Keep informed",
+     "Bulletins and minutes"
+    ],
+    [
+     "High",
+     "Low",
+     "Keep satisfied",
+     "Regular 1:1 meetings"
+    ],
+    [
+     "High",
+     "High",
+     "Actively engage and engage",
+     "Co-create the plan; Steering Committee"
+    ]
+   ],
+   "nota": "From lowest to highest: frequency, level of detail and participation",
+   "narracion": [
+    "The power and interest matrix defines the strategy by quadrant. Low power and low interest: monitor, for example by checking mentions on networks. Low power and high interest: stay informed, with bulletins and minutes. High power and low interest: keep satisfied, with regular one-on-one meetings. And high power and high interest: actively involve and attract, co-creating the plan and incorporating them into the steering committee. From lowest to highest, frequency, level of detail and participation increase."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Levels of involvement: current (C) vs. desired (D)",
+   "columnas": [
+    "level",
+    "Description"
+   ],
+   "filas": [
+    [
+     "unknown",
+     "Don't know the project and its impacts"
+    ],
+    [
+     "Reticent",
+     "Resist any change"
+    ],
+    [
+     "Neutral",
+     "Get to know the project; neither supports nor rejects it"
+    ],
+    [
+     "Supportive",
+     "Support the work and its results"
+    ],
+    [
+     "leader",
+     "Actively involved in ensuring success"
+    ]
+   ],
+   "nota": "The gap between C and D defines the strategy (e.g. Reluctant → Neutral: listen and disarm objections)",
+   "narracion": [
+    "The levels of involvement, comparing the current one with the desired one. Unaware: unaware of the project and its impacts. Reticent: resist any change. Neutral: knows the project and neither supports nor rejects it. Supportive: supports the work and its results. And leader: actively involved in ensuring success. The gap between the current and desired level defines the strategy; For example, from reticent to neutral the aim is to listen to and disarm objections."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Communication channels between interested parties",
+   "formulas": [
+    {
+     "nombre": "Number of channels",
+     "expr": "n(n − 1) / 2",
+     "nota": "n = number of interested parties (each peer is a channel)"
+    },
+    {
+     "nombre": "Example",
+     "expr": "10 stakeholders → 10 × 9 / 2 = 45 channels",
+     "nota": "grows fast: that's why communications are planned"
+    }
+   ],
+   "narracion": [
+    "The number of communication channels between interested parties is n times n minus one, divided by two, where n is the number of interested parties. Each pair is a channel. With ten interested parties it is ten times nine between two: forty-five channels. It grows fast, and that's why communications are planned."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The project's charter:",
+   "opciones": [
+    "List the team's daily tasks",
+    "It is the detailed schedule",
+    "Formally authorizes the project and gives authority to the director",
+    "It is the final report"
+   ],
+   "correcta": "c",
+   "explicacion": "The minutes authorize the existence of the project and give authority to the director.",
+   "explicacion_voz": "The minutes authorize the existence of the project and give authority to the director."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A stakeholder with high power and high interest is managed:",
+   "opciones": [
+    "Just monitoring it",
+    "Actively engaging and engaging him",
+    "With occasional newsletters",
+    "Ignoring it"
+   ],
+   "correcta": "b",
+   "explicacion": "High power and high interest: actively engage and attract.",
+   "explicacion_voz": "High power and high interest: actively engage and attract."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With 8 interested parties, how many communication channels are there?",
+   "opciones": [
+    "16",
+    "56",
+    "8",
+    "28"
+   ],
+   "correcta": "d",
+   "explicacion": "8 × 7 / 2 = 28.",
+   "explicacion_voz": "8 × 7 / 2 = 28."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Project for a recycling plant with 12 interested parties. (a) The municipality has high power and low interest: what strategy? (b) Neighbors have low power and high interest, but they are reticent and are desired to be neutral: strategy and action? (c) How many communication channels are there?",
+   "narracion_enunciado": "Project for a recycling plant with twelve interested parties. The municipality has high power and low interest: what a strategy. The neighbors have low power and high interest, but they are reticent and are desired to be neutral: what a strategy and action. And how many communication channels there are.",
+   "solucion": [
+    "(a) High power, low interest → **keep satisfied**: regular 1:1 meetings and drafts before key decisions",
+    "(b) Low power, high interest → **keep informed**; **Reluctant → Neutral** gap: **listen and disarm objections** (focus group, listening meetings)",
+    "(c) n(n − 1)/2 = 12 × 11 / 2 = **66 channels**",
+    "Everything is documented in the **engagement plan** and the **register of interested parties**"
+   ],
+   "narracion_solucion": [
+    "The high-power, low-interest municipality is kept complacent, with regular one-on-one meetings and drafts before key decisions. Neighbors, with low power and high interest, are kept informed, and for the gap from reticent to neutral, we seek to listen and disarm objections, with focus groups and listening meetings. The channels are twelve by eleven divided by two: sixty-six. Everything is documented in the engagement plan and in the stakeholder registry."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Minutes**: authorizes the project and gives **authority** to the director",
+    "Initiation: **interested parties**, **high level requirements**, assumptions",
+    "**Power × interest** → monitor, inform, satisfy, involve",
+    "Levels: **unaware, reluctant, neutral, supportive, leader**",
+    "**Channels = n(n − 1)/2**"
+   ],
+   "narracion": [
+    "To take the exam: the minutes authorize the project and give authority to the director. In initiation, stakeholders, high-level requirements, and assumptions are identified. The power and interest matrix defines whether to monitor, report, satisfy, or engage. The levels are unaware, reticent, neutral, supportive and leader. And the channels are n by n minus one, between two."
+   ]
+  }
+ ]
+}

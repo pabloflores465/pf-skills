@@ -1,0 +1,34 @@
+{
+ "orden": -5,
+ "id": "problemas",
+ "nav": "Problems",
+ "titulo": "Problems",
+ "lead": "Five things today prevent changing a price without stopping the operation.",
+ "bloques": [
+  {
+   "tipo": "puntos",
+   "items": [
+    {
+     "titulo": "Everything is in a single application",
+     "md": "Orders, inventory, billing and collections are released together. Touching one means **releasing all four**."
+    },
+    {
+     "titulo": "Changing a price for the warehouse",
+     "md": "Every price change requires deploying the whole application and **stopping dispatch** in the meantime."
+    },
+    {
+     "titulo": "The modules share tables",
+     "md": "All of them read and write the same tables; stock is modified by **orders and inventory at the same time**. Separating a module carelessly breaks another."
+    },
+    {
+     "titulo": "Some rules exist only in the code",
+     "md": "Volume discounts, a wholesale surcharge, a 10 % cap and rounding to Q0.05 are not documented. If they are rewritten without discovering them, **prices change without anyone noticing**."
+    },
+    {
+     "titulo": "Little time and no ability to stop",
+     "md": "There are 6 months and sales cannot be suspended: **the system cannot be shut down to rewrite it** in one go."
+    }
+   ]
+  }
+ ]
+}

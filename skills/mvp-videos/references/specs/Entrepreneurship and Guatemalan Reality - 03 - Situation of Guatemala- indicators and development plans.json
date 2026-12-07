@@ -1,0 +1,213 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "Situation of Guatemala: indicators and development plans",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 3",
+   "titulo": "Situation of Guatemala: indicators and development plans",
+   "subtitulo": "HDI, poverty, FUNDESA, public-private alliances and SDGs",
+   "narracion": [
+    "In this video we see how the development of Guatemala is measured with indicators such as the HDI, what structural problems they show, and what plans seek to solve them: Fundesa, public-private alliances and the nation's plan with sustainable development objectives."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Human Development Index (HDI)",
+   "columnas": [
+    "Dimension",
+    "What does it measure?",
+    "indicator"
+   ],
+   "filas": [
+    [
+     "Health",
+     "long and healthy life",
+     "Life expectancy at birth"
+    ],
+    [
+     "Education",
+     "Access to knowledge",
+     "Years of schooling"
+    ],
+    [
+     "Income",
+     "Decent standard of living",
+     "Gross national income per capita"
+    ]
+   ],
+   "nota": "HDI between 0 and 1 · calculated by the UNDP · Guatemala is at a medium level, below the average for the region",
+   "narracion": [
+    "The Human Development Index combines three dimensions. Health, with life expectancy at birth. Education, with years of schooling. And income, with the gross national income per capita. It goes from zero to one and is calculated by the UNDP. Guatemala is at a medium level, below the average for the region."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Key indicators of the national reality",
+   "columnas": [
+    "indicator",
+    "What shows",
+    "order of magnitude"
+   ],
+   "filas": [
+    [
+     "Poverty",
+     "Population below the poverty line",
+     "More than half"
+    ],
+    [
+     "Chronic malnutrition",
+     "Height delay in children under 5 years of age",
+     "About half"
+    ],
+    [
+     "Informality",
+     "Employment without social security",
+     "About 70%"
+    ],
+    [
+     "Remittances",
+     "Money sent by migrants",
+     "Close to 1 in every 5 quetzales of GDP"
+    ]
+   ],
+   "nota": "Approximate figures: consult World Bank, Banguat and INE for current data",
+   "narracion": [
+    "Key indicators. Poverty affects more than half of the population. Chronic malnutrition, stunting in children under five years of age, is around half. Informality, employment without social security, is around seventy percent. And remittances are equivalent to about one in five quetzales of gross domestic product. These are approximate figures: you must consult the World Bank, Banguat and I N E for current data."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Plans for the development of the country",
+   "a": {
+    "tag": "FUNDESA and alliances",
+    "color": "verde",
+    "items": [
+     "**FUNDESA**: Let's improve Guate, indicators and proposals",
+     "**APP**: public-private alliances for infrastructure",
+     "**ANADIE**: agency that structures them"
+    ]
+   },
+   "b": {
+    "tag": "nation plan",
+    "color": "rojo",
+    "items": [
+     "**K'atun 2032**: national development plan",
+     "It is aligned with the **SDGs** of the 2030 Agenda",
+     "Seek **sustainable** and inclusive development"
+    ]
+   },
+   "narracion": [
+    "Fundesa is the Foundation for the Development of Guatemala, with its Mejoremos Guate initiative that measures and proposes. Public-private alliances allow infrastructure to be financed with private investment, and the agency that structures them is ANADIE.",
+    "The nation plan, Katun two thousand thirty-two, is the national development plan. It is aligned with the sustainable development objectives of the Agenda 2030, and seeks sustainable and inclusive development."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Relevant Sustainable Development Goals (SDGs)",
+   "columnas": [
+    "ODS",
+    "Issue",
+    "Relationship with Guatemala"
+   ],
+   "filas": [
+    [
+     "1",
+     "End of poverty",
+     "Poverty and inequality"
+    ],
+    [
+     "2",
+     "zero hunger",
+     "Chronic malnutrition"
+    ],
+    [
+     "4",
+     "Quality education",
+     "Educational gap"
+    ],
+    [
+     "8",
+     "Decent work and growth",
+     "Informality and employment"
+    ],
+    [
+     "9",
+     "Industry and infrastructure",
+     "Public-private partnerships"
+    ]
+   ],
+   "nota": "There are 17 SDGs in the United Nations 2030 Agenda",
+   "narracion": [
+    "Some relevant sustainable development goals. One, end of poverty, is related to poverty and inequality. Two, zero hunger, with chronic malnutrition. Number four, quality education, with the educational gap. The eight, decent work and growth, with informality. And number nine, industry and infrastructure, with public-private alliances. In total there are seventeen objectives in the 2030 Agenda."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What are the three dimensions of the HDI?",
+   "opciones": [
+    "Poverty, employment and inflation",
+    "Health, education and income",
+    "Exports, remittances and investment",
+    "Security, justice and transparency"
+   ],
+   "correcta": "b",
+   "explicacion": "The HDI combines health, education and income.",
+   "explicacion_voz": "The HDI combines health, education and income."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Public-private alliances mainly serve to:",
+   "opciones": [
+    "Increase tariffs",
+    "Reduce education",
+    "Collect remittances",
+    "Financing infrastructure with private investment"
+   ],
+   "correcta": "d",
+   "explicacion": "PPPs allow infrastructure to be developed by combining public and private resources.",
+   "explicacion_voz": "PPPs allow infrastructure to be developed by combining public and private resources."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many Sustainable Development Goals does the 2030 Agenda have?",
+   "opciones": [
+    "10",
+    "15",
+    "17",
+    "20"
+   ],
+   "correcta": "c",
+   "explicacion": "The 2030 Agenda has 17 SDGs.",
+   "explicacion_voz": "The 2030 Agenda has 17 SDGs."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An entrepreneur wants to create a low-cost nutritious food company for rural schools. (a) What national indicator do you attack? (b) Which SDG does it align with? (c) Which dimension of the HDI does it indirectly improve?",
+   "narracion_enunciado": "An entrepreneur wants to create a low-cost nutritious food company for rural schools. What national indicator attacks. What sustainable development goal does it align with? And what dimension of I D H improves indirectly.",
+   "solucion": [
+    "Attacks **chronic malnutrition** in children",
+    "Aligns with **SDG 2: zero hunger** (and SDG 4 for school)",
+    "Improves **health and education**, dimensions of the HDI",
+    "You can seek **alliances** with FUNDESA and cooperation to scale"
+   ],
+   "narracion_solucion": [
+    "Attacks chronic childhood malnutrition. It aligns with goal two, zero hunger, and also with goal four, due to the link with the school. It indirectly improves health and education, dimensions of the I D H. And it can seek alliances with Fundesa and cooperation to scale."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**HDI**: health, education and income (0 to 1)",
+    "Challenges: **poverty, malnutrition, informality**, remittances",
+    "**FUNDESA** and **APP/ANADIE**: plans and alliances",
+    "**Nation Plan** (K'atun 2032) aligned with the **17 SDGs**",
+    "Sources: World Bank, Banguat, INE"
+   ],
+   "narracion": [
+    "To take to the exam: the I D H measures health, education and income, from zero to one. The challenges are poverty, malnutrition, informality and dependence on remittances. Fundesa and the public-private alliances, with ANADIE, are plans and mechanisms. The nation's plan, Katun 2032, is aligned with the sustainable seventeen development goals. And the sources are World Bank, Banguat and I N E."
+   ]
+  }
+ ]
+}

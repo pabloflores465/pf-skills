@@ -1,0 +1,192 @@
+{
+ "curso": "Electrical Circuits 1",
+ "tema": "Second-order RLC circuits: overdamped, underdamped and critical response",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 1 · Topic 3",
+   "titulo": "RLC Second Order Circuits",
+   "subtitulo": "Overdamped, critically damped and underdamped",
+   "narracion": [
+    "In this video we see the second-order R L C circuits: the characteristic equation, the damping coefficient, the natural frequency and the three types of response, with their analogy with damped motion."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Serial RLC Parameters",
+   "formulas": [
+    {
+     "nombre": "Damping coefficient",
+     "expr": "α = R / (2L)",
+     "nota": "in nepers per second"
+    },
+    {
+     "nombre": "Undamped natural frequency",
+     "expr": "ω₀ = 1 / √(L·C)",
+     "nota": "in radians per second"
+    },
+    {
+     "nombre": "Characteristic equation",
+     "expr": "s² + 2α·s + ω₀² = 0",
+     "nota": "roots: s = −α ± √(α² − ω₀²)"
+    }
+   ],
+   "narracion": [
+    "In an R L C series, the damping coefficient alpha is R over two L. The undamped natural frequency omega zero is one over the root of L times C. The characteristic equation is s squared plus two alpha s plus omega zero squared, equal to zero, and its roots are minus alpha plus or minus the root of alpha squared minus omega zero squared."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of natural responses",
+   "columnas": [
+    "case",
+    "Condition",
+    "roots",
+    "Response form"
+   ],
+   "filas": [
+    [
+     "**Sobreamortiguado**",
+     "α > ω₀",
+     "different reals",
+     "Sum of two decreasing exponentials"
+    ],
+    [
+     "**Critical**",
+     "α = ω₀",
+     "royal double",
+     "(A + B·t)·e^(−α·t)"
+    ],
+    [
+     "**Subamortiguado**",
+     "α < ω₀",
+     "Conjugated complexes",
+     "e^(−α·t)·(A·cos ω_d·t + B·sin ω_d·t)"
+    ]
+   ],
+   "nota": "ω_d = √(ω₀² − α²) is the damped oscillation frequency",
+   "narracion": [
+    "The types of natural responses. Overdamped: alpha greater than omega zero; different real roots; sum of two decreasing exponentials. Critical: alpha equals omega zero; a double royal root; The answer is A plus B t, for e to the minus alpha t. And underdamped: alpha less than omega zero; complex conjugate roots; the answer ranges with e to the minus alpha t times cosine and sine of omega d t, where omega d is the root of omega zero squared minus alpha squared."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Mechanical analogy and parallel circuit",
+   "a": {
+    "tag": "Analogy with damped movement",
+    "color": "verde",
+    "items": [
+     "**Mass** ↔ inductance **L**",
+     "**Shock absorber** ↔ resistance **R**",
+     "**Spring** ↔ inverse of capacitance (**1/C**)",
+     "Underdamped = **swing off**; overdamped = **slow return without oscillation**"
+    ]
+   },
+   "b": {
+    "tag": "Parallel RLC (comparison)",
+    "color": "rojo",
+    "items": [
+     "α = **1 / (2·R·C)**",
+     "ω₀ = **1 / √(L·C)** (same as series)",
+     "Same **three conditions** (α vs ω₀)",
+     "**Critical damping** gives **faster return without oscillation**"
+    ]
+   },
+   "narracion": [
+    "The analogy with damped movement: the mass corresponds to the inductance, the damper to the resistance, and the spring to the inverse of the capacitance. Underdamped is an oscillation that is turned off; overdamped, a slow return without oscillation.",
+    "In a parallel R L C, alpha is one between two R Cs, and omega zero is the same as in series. All three conditions are the same, alpha versus omega zero. Critical damping gives the fastest return without oscillation."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Numerical example with L and C",
+   "formulas": [
+    {
+     "nombre": "natural frequency",
+     "expr": "ω₀ = 1 / √(0.1 × 10×10⁻⁶) = 1000 rad/s",
+     "nota": "Critical R = 2·√(L/C) = 200 Ω"
+    },
+    {
+     "nombre": "R = 40 Ω → subamortiguado",
+     "expr": "α = 200 < 1000 · ω_d = √(1000² − 200²) = 979.8 rad/s",
+     "nota": "oscillates at ≈ 156 Hz and turns off"
+    },
+    {
+     "nombre": "R = 400 Ω → sobreamortiguado",
+     "expr": "α = 2000 > 1000 · s = −2000 ± 1732 = −268 y −3732 s⁻¹",
+     "nota": "no oscillation; two time constants"
+    }
+   ],
+   "narracion": [
+    "With L of zero point one henry and C of ten microfarads, zero omega is one thousand radians per second, and the critical resistance is two times the root of L divided by C: two hundred ohms. With R of forty ohms, alpha is two hundred, less than a thousand: underdamped, with omega d of nine hundred and seventy-nine point eight radians per second, about one hundred and fifty-six hertz. With R of four hundred ohms, alpha is two thousand, greater than one thousand: overdamped, with roots minus two thousand plus or minus one thousand seven hundred thirty-two, that is, minus two hundred sixty-eight and minus three thousand seven hundred thirty-two."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If α > ω₀, the RLC circuit is:",
+   "opciones": [
+    "Underdamped",
+    "Critically damped",
+    "Overdamped",
+    "Lossless Oscillating"
+   ],
+   "correcta": "c",
+   "explicacion": "The roots are real and distinct: without oscillation.",
+   "explicacion_voz": "The roots are real and distinct: without oscillation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The natural frequency of an RLC is:",
+   "opciones": [
+    "R / (2L)",
+    "1 / √(L·C)",
+    "L / R",
+    "R · C"
+   ],
+   "correcta": "b",
+   "explicacion": "ω₀ = 1 / √(LC).",
+   "explicacion_voz": "ω₀ = 1 / √(LC)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The response that oscillates with decreasing amplitude is:",
+   "opciones": [
+    "Overdamped",
+    "Underdamped",
+    "Criticism",
+    "Forced"
+   ],
+   "correcta": "b",
+   "explicacion": "Complex conjugated roots.",
+   "explicacion_voz": "Complex conjugated roots."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "RLC series with L = 0.1 H and C = 10 µF. (a) Calculate ω₀ and the critical resistance. (b) With R = 40 Ω, what type of response is there and what is ω_d? (c) With R = 400 Ω, what type of response and what are the roots? (d) What R achieves the fastest return without oscillation?",
+   "narracion_enunciado": "R L C series with L of zero point one henry and C of ten microfarads. Calculate omega zero and critical resistance. With R of forty ohms, what kind of response is there and how much omega d is worth. With R of four hundred ohms, what kind of response and what are the roots. And with which R the fastest return is achieved without oscillating.",
+   "solucion": [
+    "ω₀ = 1 / √(0.1 × 10⁻⁵) = **1000 rad/s** · Critical R = 2·√(0.1 / 10⁻⁵) = **200 Ω**",
+    "R = 40 Ω → α = 200 < 1000: **underdamped**, ω_d = **979.8 rad/s**",
+    "R = 400 Ω → α = 2000 > 1000: **overdamped**, roots **−268 and −3732 s⁻¹**",
+    "Fastest return without oscillation: **R = 200 Ω** (critical damping, α = ω₀)"
+   ],
+   "narracion_solucion": [
+    "Omega zero is one times the root of zero point one times ten to the minus five: one thousand radians per second, and the critical resistance is two times the root of zero point one times ten to the minus five: two hundred ohms. With R of forty, alpha is two hundred, less than a thousand: underdamped, with omega d of nine hundred and seventy-nine point eight. With R of four hundred, alpha is two thousand, greater than one thousand: overdamped, with roots minus two hundred sixty-eight and minus three thousand seven hundred thirty-two. And the fastest return without oscillation is achieved with R of two hundred ohms: critical damping."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**α = R / 2L** · **ω₀ = 1 / √LC**",
+    "**α > ω₀** overdamped · **α = ω₀** critical · **α < ω₀** underdamped",
+    "**ω_d = √(ω₀² − α²)**",
+    "**Critical R = 2·√(L/C)** (series)",
+    "Analogy: mass ↔ L · shock absorb ↔ R · spring ↔ 1/C"
+   ],
+   "narracion": [
+    "To take to the exam: alpha is R between two L and omega zero is one between the root of L C. Alpha greater than omega zero is overdamped, equal is critical and less is underdamped. Omega d is the root of omega zero squared minus alpha squared. The critical resistance is two times the root of L over C. And in the mechanical analogy, the mass is L, the damper is R, and the spring is one over C."
+   ]
+  }
+ ]
+}

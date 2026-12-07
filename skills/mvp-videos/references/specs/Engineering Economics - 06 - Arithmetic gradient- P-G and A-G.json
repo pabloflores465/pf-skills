@@ -1,0 +1,206 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "Arithmetic gradient: P/G and A/G",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 6",
+   "titulo": "Arithmetic gradient: P/G and A/G",
+   "subtitulo": "Flows that change by a constant amount",
+   "narracion": [
+    "In this video we see the arithmetic gradient: flows that increase or decrease by a constant amount each period, and how to calculate its present value and its annual equivalent."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class example: sales of a new business",
+   "columnas": [
+    "Month",
+    "Sales (Q)",
+    "Decomposition"
+   ],
+   "filas": [
+    [
+     "1",
+     "10,000",
+     "b"
+    ],
+    [
+     "2",
+     "11,000",
+     "b + G"
+    ],
+    [
+     "3",
+     "12,000",
+     "b + 2G"
+    ],
+    [
+     "…",
+     "…",
+     "…"
+    ],
+    [
+     "12",
+     "21,000",
+     "b + 11G"
+    ]
+   ],
+   "nota": "b = 10,000 is the base · G = 1,000 is the gradient (increases every month)",
+   "narracion": [
+    "Class example: a new business expects to sell ten thousand quetzales the first month, and each month a thousand more. Month two is eleven thousand, month three twelve thousand, and so on until month twelve, with twenty-one thousand. Each flow is decomposed into a base b of ten thousand, plus a multiple of the gradient G, of one thousand: b, b plus G, b plus two G, up to b plus eleven G."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Definition and decomposition",
+   "a": {
+    "tag": "Arithmetic gradient",
+    "color": "verde",
+    "items": [
+     "Flow that **increases or decreases** by a constant amount",
+     "That quantity is the **gradient G**",
+     "Appears **since period 2**: G, 2G, … (n−1)G"
+    ]
+   },
+   "b": {
+    "tag": "total series",
+    "color": "rojo",
+    "items": [
+     "**Basis b**: an annuity (uniform series)",
+     "**Gradient G**: what is added or subtracted",
+     "**Always** consider both sides"
+    ]
+   },
+   "narracion": [
+    "An arithmetic gradient is a flow that increases or decreases by a constant amount, called the gradient G. It appears from period two: G, two G, and so on up to n minus one times G.",
+    "The total series has a base b, which is an annuity, and the gradient G. Both parts must always be considered."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Arithmetic gradient factors",
+   "formulas": [
+    {
+     "nombre": "(P/G, i, n)",
+     "expr": "P_{g} = G · [(1 + i)^{n} − i·n − 1] / [i^{2}(1 + i)^{n}]",
+     "nota": "present value of gradient"
+    },
+    {
+     "nombre": "(A/G, i, n)",
+     "expr": "A_{g} = G · [1/i − n / ((1 + i)^{n} − 1)]",
+     "nota": "gradient converted to uniform series"
+    },
+    {
+     "nombre": "total series",
+     "expr": "P_{t} = P_{b} + P_{g}  (creciente) · P_{t} = P_{b} − P_{g}  (decreciente)",
+     "nota": "P_{b} = b(P/A, i, n)"
+    }
+   ],
+   "narracion": [
+    "The factor P over G gives the present value of the gradient: G times one plus i to the power of n, minus i times n, minus one, between i squared times one plus i to the power of n. The factor A over G converts the gradient into a smooth series: G times one over i, minus n over one plus i to the n, minus one. And the total series is the present value of the base plus the gradient if it increases, or the base minus the gradient if it decreases. The present value of the base is b times the factor P over A."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example solution with i = 1% monthly, n = 12",
+   "columnas": [
+    "Part",
+    "Factor",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Base: 10,000",
+     "(P/A, 1 %, 12) = 11.2551",
+     "P {b} = Q112,551"
+    ],
+    [
+     "Gradient: 1,000",
+     "(P/G, 1 %, 12) = 60.5667",
+     "Pg = Q60,567"
+    ],
+    [
+     "Total",
+     "Pb + Pg",
+     "Pt = Q173,117"
+    ],
+    [
+     "Annual equivalent",
+     "(A/G, 1 %, 12) = 5.3815",
+     "A = 10,000 + 5,382 = Q15,382"
+    ]
+   ],
+   "nota": "The rate i = 1% per month is an assumption to illustrate the calculation",
+   "narracion": [
+    "We solve with an assumed rate of one percent per month and twelve months. The base of ten thousand times eleven point two five five one equals one hundred twelve thousand five hundred fifty-one. The gradient of one thousand times sixty point five six six seven gives sixty thousand five hundred sixty-seven. The total present value is one hundred seventy-three thousand one hundred and seventeen. And the uniform equivalent is ten thousand plus five thousand three hundred eighty-two: fifteen thousand three hundred eighty-two per month."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an arithmetic gradient, G represents:",
+   "opciones": [
+    "The flow of the first period",
+    "The interest rate",
+    "The total present value",
+    "The constant amount by which the flow increases or decreases"
+   ],
+   "correcta": "d",
+   "explicacion": "G is the constant change per period.",
+   "explicacion_voz": "G is the constant change per period."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "For flow 10,000, 11,000, 12,000, …, what are b and G?",
+   "opciones": [
+    "b = 10,000 and G = 1,000",
+    "b = 1,000 and G = 10,000",
+    "b = 11,000 and G = 1,000",
+    "b = 10,000 and G = 11,000"
+   ],
+   "correcta": "a",
+   "explicacion": "The base is the first flow and the gradient is the constant increase.",
+   "explicacion_voz": "The base is the first flow and the gradient is the constant increase."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If the flow decreases each period, the total present value is:",
+   "opciones": [
+    "Pb + Pg",
+    "P_{b} × P_{g}",
+    "Pb − Pg",
+    "Pg − Pb"
+   ],
+   "correcta": "c",
+   "explicacion": "In a decreasing gradient the present value of the gradient is subtracted.",
+   "explicacion_voz": "In a decreasing gradient the present value of the gradient is subtracted."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A machine has a maintenance cost of Q2,000 in year 1, which increases by Q500 each year for 5 years. With i = 10%: (a) Identify b and G. (b) Calculate maintenance P. (c) What factor do you use for the gradient part?",
+   "narracion_enunciado": "A machine has a maintenance cost of two thousand quetzales in year one, which increases five hundred each year for five years. With a rate of ten percent. Identify b and G. Calculate the present value of maintenance. And what factor do you use for the gradient part.",
+   "solucion": [
+    "**b = 2,000** · **G = 500** · n = 5 · i = 10%",
+    "P_{b} = 2,000 × (P/A, 10%, 5) = 2,000 × 3.7908 = **Q7,581.57**",
+    "P_{g} = 500 × (P/G, 10%, 5) = 500 × 6.8618 = **Q3,430.90**",
+    "**P_{t} = Q11,012.47** · gradient factor: **(P/G, i, n)**"
+   ],
+   "narracion_solucion": [
+    "The base is two thousand, the gradient five hundred, with five years and ten percent. The present value of the base is two thousand times three point seven nine zero eight: seven thousand five hundred eighty-one and fifty-seven. The gradient is five hundred times six point eight six one eight: three thousand four hundred thirty and ninety. The total is eleven thousand twelve and forty-seven. And the gradient factor is P over G."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Gradient**: constant change G per period (from period 2)",
+    "Total series = **base b** + **gradient G**",
+    "**P_{t} = b(P/A) ± G(P/G)** (increasing +, decreasing −)",
+    "**A/G** converts the gradient into a uniform series",
+    "Ex: b = 10,000, G = 1,000, n = 12"
+   ],
+   "narracion": [
+    "To take to the exam: the gradient is a constant change G per period, from period two. The total series is the base plus the gradient. The total present value is b times P over A, plus or minus G times P over G: more if it increases and less if it decreases. The factor A over G converts the gradient into a uniform series. And the class example has b for ten thousand, G for one thousand and twelve periods."
+   ]
+  }
+ ]
+}

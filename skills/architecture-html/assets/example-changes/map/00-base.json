@@ -1,0 +1,243 @@
+{
+ "_parte": "base",
+ "_seccion": {
+  "orden": 20,
+  "id": "arquitectura",
+  "nav": "Architecture",
+  "titulo": "Architecture"
+ },
+ "_bloques_despues": [],
+ "tipo": "mapa",
+ "id": "arq",
+ "titulo": "Test",
+ "interaccion": "detalle",
+ "columnas": 4,
+ "filas": 3,
+ "zonas": [
+  {
+   "titulo": "Single server",
+   "col": [
+    0,
+    1
+   ],
+   "fila": [
+    0,
+    2
+   ],
+   "detalle": "Today everything runs on a single machine."
+  }
+ ],
+ "nodos": [
+  {
+   "id": "web",
+   "tipo": "cliente",
+   "titulo": "Web form",
+   "sub": "PHP",
+   "col": 0,
+   "fila": 0,
+   "detalle": "Server-rendered pages.",
+   "porque": "It is what exists today.",
+   "legacy": true
+  },
+  {
+   "id": "app",
+   "tipo": "servicio",
+   "titulo": "PHP application",
+   "sub": "all in one",
+   "col": 0,
+   "fila": 1,
+   "detalle": "Does everything.",
+   "porque": "It is what exists today.",
+   "legacy": true
+  },
+  {
+   "id": "db",
+   "tipo": "bd",
+   "titulo": "Shared MySQL",
+   "sub": "undocumented",
+   "col": 1,
+   "fila": 1,
+   "detalle": "One database for everything.",
+   "porque": "It is what exists today.",
+   "legacy": true
+  }
+ ],
+ "enlaces": [
+  {
+   "de": "web",
+   "a": "app",
+   "etiqueta": "HTTP"
+  },
+  {
+   "de": "app",
+   "a": "db",
+   "etiqueta": "SQL"
+  }
+ ],
+ "fronteras": [
+  {
+   "titulo": "System",
+   "nodos": [
+    "web",
+    "app",
+    "db"
+   ]
+  }
+ ],
+ "evolucion": {
+  "inicial": 0,
+  "etapas": [
+   {
+    "titulo": "Current situation",
+    "corto": "Start",
+    "nota": "Everything on one server."
+   },
+   {
+    "titulo": "Phase 1: separate channels",
+    "corto": "F1",
+    "nota": "The mobile app and an API are born.",
+    "cambios": {
+     "zonas": {
+      "Single server": {
+       "col": [
+        0,
+        0
+       ],
+       "titulo": "Legacy"
+      },
+      "Channels": {
+       "col": [
+        1,
+        1
+       ],
+       "fila": [
+        0,
+        2
+       ],
+       "detalle": "How people come in."
+      },
+      "Cloud": {
+       "col": [
+        2,
+        3
+       ],
+       "fila": [
+        0,
+        2
+       ],
+       "detalle": "New services."
+      }
+     },
+     "nodos": {
+      "web": {
+       "col": 1,
+       "fila": 0,
+       "titulo": "Mobile app",
+       "tipo": "cliente",
+       "sub": "native",
+       "legacy": false,
+       "detalle": "Replaces the form.",
+       "porque": "Users are on their phones."
+      },
+      "api": {
+       "tipo": "servicio",
+       "titulo": "Orders API",
+       "sub": "functions",
+       "col": 2,
+       "fila": 0,
+       "detalle": "Receives orders.",
+       "porque": "Separates the channel from the core."
+      },
+      "db": {
+       "col": 0,
+       "fila": 2
+      }
+     },
+     "enlaces": {
+      "web>app": null,
+      "web>api": {
+       "etiqueta": "HTTPS"
+      },
+      "api>app": {
+       "etiqueta": "adapter"
+      }
+     },
+     "fronteras": {
+      "System": {
+       "nodos": [
+        "web",
+        "api",
+        "app",
+        "db"
+       ]
+      },
+      "Cloud": {
+       "nodos": [
+        "api"
+       ],
+       "estilo": "comp"
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Phase 2: own data",
+    "corto": "F2",
+    "nota": "The API gets its own database and the legacy system is shut down.",
+    "cambios": {
+     "nodos": {
+      "pedidos-db": {
+       "tipo": "bd",
+       "titulo": "Orders (documents)",
+       "sub": "collection per customer",
+       "col": 2,
+       "fila": 2,
+       "detalle": "The API's own database.",
+       "porque": "A single owner of the data."
+      },
+      "app": null,
+      "api": {
+       "tipo": "servicio",
+       "sub": "functions + queue",
+       "detalle": "Receives and processes orders with a queue."
+      }
+     },
+     "enlaces": {
+      "api>pedidos-db": {
+       "etiqueta": "writes"
+      }
+     },
+     "zonas": {
+      "Cloud": {
+       "titulo": "Cloud (region 1)"
+      }
+     },
+     "fronteras": {
+      "Cloud": null,
+      "System": {
+       "nodos": [
+        "web",
+        "api",
+        "pedidos-db",
+        "db"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "titulo": "Final state",
+    "corto": "End",
+    "nota": "No legacy.",
+    "ocultar_zonas": [
+     "Legacy"
+    ],
+    "ocultar": [
+     "db"
+    ]
+   }
+  ]
+ },
+ "sin_red_fisica": "Minimal example of changes per phase; the physical view is in the full example (assets/ejemplo).",
+ "sin_front_back": "Minimal example of changes per phase; the complete Frontend and Backend are in the full example (assets/ejemplo)."
+}

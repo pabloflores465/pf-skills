@@ -1,0 +1,201 @@
+{
+ "curso": "IP Technology",
+ "tema": "Security in IP networks: ACL, VLAN and VPN",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 4",
+   "titulo": "Security in IP networks: ==ACL, VLAN and VPN==",
+   "subtitulo": "Traffic filtering · logical segmentation · tunnels",
+   "narracion": [
+    "I P technology review. Topic four: security in I P networks with A C L, V LAN and V P N. This video is based on the course program, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Access Control Lists (ACLs)",
+   "a": {
+    "tag": "Standard ACL",
+    "color": "verde",
+    "items": [
+     "Filter only by **source IP**",
+     "Numbering **1–99** (and 1300–1999)",
+     "It is placed **close to the destination**",
+     "Simple, but not very granular"
+    ]
+   },
+   "b": {
+    "tag": "extended ACL",
+    "items": [
+     "Filter by **origin, destination, protocol and port**",
+     "Numbering **100–199** (and 2000–2699)",
+     "It is placed **close to the origin**",
+     "**granular** traffic control"
+    ]
+   },
+   "narracion": [
+    "The standard A C L filters only by source I P, numbered from one to ninety-nine, and placed near the destination. It's simple, but not very granular.",
+    "The extended A C L filters by origin, destination, protocol, and port, numbered from one hundred to one hundred and ninety-nine, and is placed near the origin. Gives granular control of traffic."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Rules of operation of an ACL",
+   "items": [
+    "It is evaluated **top down**; **first match** applies",
+    "At the end there is an **implicit deny** (deny any): what is not allowed is **blocked**",
+    "It is applied by **interface and direction** (**in** or **out**)",
+    "Use **wildcard mask** (reverse): **/24 → 0.0.0.255**; to computer: **host**"
+   ],
+   "narracion": [
+    "An A C L is evaluated from top to bottom and the first match is applied. At the end there is an implicit deny: what is not allowed is blocked. It is applied per interface and in one direction, input or output. And it uses a wildcard mask, the reverse: a bar twenty-four is zero dot zero dot zero dot two hundred and fifty-five, and a single team is indicated by the word host."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Extended ACL Example (Cisco Style)",
+   "columnas": [
+    "line",
+    "effect"
+   ],
+   "filas": [
+    [
+     "access-list 101 **permit tcp** 192.168.10.0 0.0.0.255 any **eq 80**",
+     "Allows **HTTP** from network 192.168.10.0/24"
+    ],
+    [
+     "access-list 101 **permit tcp** 192.168.10.0 0.0.0.255 any **eq 443**",
+     "Allow **HTTPS** from that network"
+    ],
+    [
+     "*(deny ip any any implicit)*",
+     "Everything else is **locked**"
+    ],
+    [
+     "interface g0/0 → **ip access-group 101 in**",
+     "**Applies** to the interface, input direction"
+    ]
+   ],
+   "nota": "Important order: most specific rules first",
+   "narracion": [
+    "Example of extended A C L. The first line allows H T T P, port eighty, from the network one hundred ninety two point one hundred sixty eight point ten point zero slash twenty four. The second allows H T T P S, port four hundred and forty-three. Everything else is blocked by the implicit deny. And it is applied in the interface with ip access group one hundred and one in. Order matters: the most specific rules go first."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "VLAN: logical segmentation",
+   "a": {
+    "tag": "What is a VLAN?",
+    "color": "verde",
+    "items": [
+     "Splits **a physical switch** into **several logical networks**",
+     "Each VLAN is its own **broadcast domain**",
+     "Improves **security** and **performance**",
+     "Between VLANs **routing** is needed (router or layer 3 switch)"
+    ]
+   },
+   "b": {
+    "tag": "802.1Q and trunking",
+    "items": [
+     "**Access port:** one VLAN, untagged",
+     "**Trunk port:** multiple VLANs on a link",
+     "**802.1Q** inserts a **4-byte tag**",
+     "**12-bit VID** → **4,094** Usable VLANs"
+    ]
+   },
+   "narracion": [
+    "A LAN V divides a physical switch into several logical networks. Each LAN V is its own broadcast domain, improving security and performance, and between LAN Vs routing is needed, with a router or a layer three switch.",
+    "With 802 point 1 Q: An access port belongs to a LAN V, untagged; A trunk port carries multiple LAN Vs on one link. 802 dot 1 Q inserts a four-byte tag, with a twelve-bit V I D: four thousand ninety-four usable LAN Vs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "VPN: virtual private network",
+   "columnas": [
+    "guy",
+    "Join",
+    "Characteristics"
+   ],
+   "filas": [
+    [
+     "**Site-to-site**",
+     "**Two networks** (site to site), between routers or firewalls",
+     "**permanent** tunnel; users **do not install** anything"
+    ],
+    [
+     "**Acceso remoto**",
+     "**A user** with their equipment on the company network",
+     "Tunnel **on demand** with **VPN client** or browser"
+    ]
+   ],
+   "nota": "The tunnel encapsulates the traffic and protects it (confidentiality and integrity) over a public network",
+   "narracion": [
+    "The V P N, virtual private network, can be site to site, which joins two networks from headquarters to headquarters, between routers or firewalls, with a permanent tunnel and without users installing anything. Or remote access, which joins a user to the company network, with an on-demand tunnel, with a VPN client or a browser. The tunnel encapsulates the traffic and protects it, with confidentiality and integrity, over a public network."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A standard ACL filters traffic based on:",
+   "opciones": [
+    "destination IP",
+    "IP source",
+    "TCP port",
+    "Application protocol"
+   ],
+   "correcta": "b",
+   "explicacion": "The standard only considers the source IP.",
+   "explicacion_voz": "The standard only considers the source IP."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If no rules in an ACL match a packet, this is:",
+   "opciones": [
+    "Permitted",
+    "Forwarded via another route",
+    "Blocked by implicit deny",
+    "Fragmented"
+   ],
+   "correcta": "c",
+   "explicacion": "Every ACL ends with an implicit deny.",
+   "explicacion_voz": "Every A C L ends with an implicit deny."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What standard labels frames to carry multiple VLANs over a trunk?",
+   "opciones": [
+    "802.3",
+    "802.11",
+    "802.1Q",
+    "802.1X"
+   ],
+   "correcta": "c",
+   "explicacion": "802.1Q adds the VLAN tag.",
+   "explicacion_voz": "802 point 1 Q adds the LAN V tag."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "There are two VLANs: Sales (192.168.10.0/24) and Systems (192.168.20.0/24). Telnet (TCP 23) from Sales to server 10.0.0.5 should be blocked and the rest allowed. (1) What wildcard does 192.168.10.0/24 use? (2) Write the ACL. (3) Where is it placed? (4) How many VLANs does the 12-bit VID support? ==Solve.==",
+   "narracion_enunciado": "Applied case. There are two LAN Vs: Sales, one hundred ninety-two point one hundred sixty-eight point ten point zero slash twenty-four, and Systems, point twenty. You should block Telnet, TCP twenty-three, from Sales to server ten dot zero dot zero dot five, and allow the rest. One: what wildcard does the Sales network use. Two: write the A C L. Three: where it is placed. Four: How many LAN Vs the twelve-bit V I D supports. Solve.",
+   "solucion": [
+    "(1) **0.0.0.255**",
+    "(2) **deny tcp 192.168.10.0 0.0.0.255 host 10.0.0.5 eq 23** → **permit ip any any**",
+    "(3) **Extended, near origin** (Sales VLAN interface, in direction)",
+    "(4) **2¹² = 4 096** valores → **4 094** utilizables"
+   ],
+   "narracion_solucion": "Proposal. One: zero point zero point zero point two hundred fifty-five. Two: first deny tcp from the Sales network with its wildcard, to host ten dot zero dot zero dot five, port twenty-three; and then allow ip any any, so as not to block the rest. Three: an extended A C L, near the origin, on the Sales V LAN interface, inbound. And four: two to the power of twelve is four thousand ninety-six, of which four thousand ninety-four are usable."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**ACL:** standard (source) vs extended (source, destination, port) · **implicit deny**",
+    "**Wildcard** = reverse mask (/24 → 0.0.0.255)",
+    "**VLAN:** logical broadcast domain · **802.1Q** trunk · VID 12 bits",
+    "**VPN:** site-to-site vs remote access, with tunnels"
+   ],
+   "narracion": [
+    "To take the exam. A C Ls can be standard, per origin, or extended, per origin, destination, and port, and end with an implicit deny. The wildcard is the reverse mask. A LAN V is a logical broadcast domain, with trunk 802 point 1 Q and twelve-bit V I D. And the V P N can be site to site or remote access, with tunnels."
+   ]
+  }
+ ]
+}

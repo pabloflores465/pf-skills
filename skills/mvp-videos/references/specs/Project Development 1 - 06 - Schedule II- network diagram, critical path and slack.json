@@ -1,0 +1,245 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Schedule II: network diagram, critical path and slack",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 6",
+   "titulo": "Schedule II: network diagram, critical path and slack",
+   "subtitulo": "How to know how long the project takes and which tasks cannot be delayed",
+   "narracion": [
+    "In this video we see how the minimum duration of a project is calculated with the network diagram: the paths, the critical path, the earliest and latest times, and the slack."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "network diagram",
+   "nodos": [
+    {
+     "titulo": "start",
+     "texto": "Tasks without predecessor"
+    },
+    {
+     "titulo": "Tasks",
+     "texto": "Sorted by dependencies"
+    },
+    {
+     "titulo": "Routes",
+     "texto": "Paths from start to finish"
+    },
+    {
+     "titulo": "Duration",
+     "texto": "Add each route"
+    },
+    {
+     "titulo": "End",
+     "texto": "Termination"
+    }
+   ],
+   "pie": "Each possible path from start to finish is a route · a task can be on multiple routes",
+   "narracion": [
+    "The network diagram orders the tasks according to their dependencies. It starts at the beginning, where the tasks without a predecessor are, and goes to the completion. Each possible path from start to finish is a route, and to know the duration of each one, the durations of its tasks are included."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: four routes",
+   "columnas": [
+    "Route",
+    "Calculation",
+    "days"
+   ],
+   "filas": [
+    [
+     "A, E, F, G, I",
+     "5 + 1 + 4 + 14 + 2",
+     "**26**"
+    ],
+    [
+     "A, D, G, I",
+     "5 + 3 + 14 + 2",
+     "24"
+    ],
+    [
+     "A, C, H, I",
+     "5 + 4 + 12 + 2",
+     "23"
+    ],
+    [
+     "B, H, I",
+     "6 + 12 + 2",
+     "20"
+    ]
+   ],
+   "nota": "Critical path = longest duration path = A, E, F, G, I = 26 days",
+   "narracion": [
+    "An example with nine tasks and four routes. Route A, E, F, G, I adds five plus one plus four plus fourteen plus two: twenty-six days. Route A, D, G, I adds up to twenty-four. The A, C, H, I add up to twenty-three. And the B, H, I add up to twenty. The longest path is the critical path: twenty-six days, which is the minimum time to complete the project."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Critical path vs non-critical paths",
+   "a": {
+    "tag": "critical path",
+    "color": "rojo",
+    "items": [
+     "**Longer duration** of the diagram",
+     "Defines the **minimum duration** of the project",
+     "Holgura = **0**",
+     "If a task is delayed, the **project is delayed**"
+    ]
+   },
+   "b": {
+    "tag": "Non-critical routes",
+    "color": "verde",
+    "items": [
+     "Duration **shorter** than the review",
+     "Your tasks have **slack**",
+     "They can start or finish late without affecting the end date",
+     "If the delay **exceeds the slack**, the critical path changes"
+    ]
+   },
+   "narracion": [
+    "The critical path is the one with the longest duration, it defines the minimum time of the project and its slack is zero. If a critical task is delayed, the entire project is delayed.",
+    "Non-critical paths are shorter and their tasks have slack: they can start or finish late without affecting the end date. But if the delay exceeds the slack, the critical path changes."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Early, late and slack times",
+   "formulas": [
+    {
+     "nombre": "Pass forward",
+     "expr": "EF = ES + d",
+     "nota": "ES = earliest start · EF = earliest end · d = duration"
+    },
+    {
+     "nombre": "Pass back",
+     "expr": "LS = LF − d",
+     "nota": "LS = latest start LF = latest finish"
+    },
+    {
+     "nombre": "Clearance",
+     "expr": "Holgura = LS − ES = LF − EF",
+     "nota": "on the critical path is zero"
+    }
+   ],
+   "narracion": [
+    "Four times are calculated for each task. In the forward pass, the earliest end is the earliest start plus the duration. In the backward pass, the latest start is the latest finish minus the duration. Slack is the latest start minus the earliest start, or the latest finish minus the earliest finish. On the critical path the slack is zero."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Slack in example",
+   "columnas": [
+    "Task",
+    "ES – EF",
+    "LS – LF",
+    "Clearance"
+   ],
+   "filas": [
+    [
+     "A, E, F, G, I",
+     "criticism",
+     "criticism",
+     "**0**"
+    ],
+    [
+     "D",
+     "5 – 8",
+     "7 – 10",
+     "2"
+    ],
+    [
+     "C",
+     "5 – 9",
+     "8 – 12",
+     "3"
+    ],
+    [
+     "H",
+     "9 – 21",
+     "12 – 24",
+     "3"
+    ],
+    [
+     "B",
+     "0 – 6",
+     "6 – 12",
+     "6"
+    ]
+   ],
+   "nota": "Route A, D, G, I: 26 − 24 = 2 days of slack · critical tasks have 0 slack",
+   "narracion": [
+    "Let's calculate the clearance in the example. Critical path tasks have zero slack. Task D starts earliest on day five and latest on day seven: two days of slack. C and H are three days old. And B is six days old. Note that the path A, D, G, I lasts twenty-four, and twenty-six minus twenty-four is two: the slack of D."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The critical path is the path that:",
+   "opciones": [
+    "Has fewer tasks",
+    "It lasts longer",
+    "Have more resources",
+    "Has greater clearance"
+   ],
+   "correcta": "b",
+   "explicacion": "It is the longest route and defines the minimum time of the project.",
+   "explicacion_voz": "It is the longest route and defines the minimum time of the project."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The critical path lasts 26 days and another path lasts 20. The slack of that other path is:",
+   "opciones": [
+    "20 days",
+    "26 days",
+    "46 days",
+    "6 days"
+   ],
+   "correcta": "d",
+   "explicacion": "26 − 20 = 6 days of slack.",
+   "explicacion_voz": "26 − 20 = 6 days of slack."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A non-critical task is delayed more than its slack. What's happening?",
+   "opciones": [
+    "The critical path changes and the project is delayed",
+    "No problem",
+    "Slack becomes negative and is ignored",
+    "The project ends early"
+   ],
+   "correcta": "a",
+   "explicacion": "When the slack is overcome, that route becomes the longest.",
+   "explicacion_voz": "When the slack is overcome, that route becomes the longest."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Tasks: A = 3 days (without predecessor), B = 5 (after A), C = 2 (after A), D = 4 (after B and C). (a) Find the paths and the critical path. (b) What is the slack of C? (c) If C is late by 5 days, how long will the project take?",
+   "narracion_enunciado": "Tasks: A last three days and has no predecessor. B lasts five, after A. C lasts two, after A. D lasts four, after B and C. Find the paths and the critical path. What is the slack of C. And if C is late for five days, how long does the project last?",
+   "solucion": [
+    "A, B, D = 3 + 5 + 4 = **12 days** ← critical path",
+    "A, C, D = 3 + 2 + 4 = 9 days",
+    "C clearance = 12 − 9 = **3 days**",
+    "If C is 5 days late: A, C, D = 3 + 7 + 4 = 14 days",
+    "Backlog exceeds slack by 2 days: **critical path changes** and project lasts **14 days**"
+   ],
+   "narracion_solucion": [
+    "Route A, B, D totals twelve days and is the critical one. Route A, C, D adds up to nine. The clearance of C is twelve minus nine: three days. If C is five days late, route A, C, D adds three plus seven plus four: fourteen days. The delay exceeds the slack by two days, so the critical path changes to A, C, D and the project lasts fourteen days."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Route** = path from start to finish · durations are added",
+    "**Critical path** = longest duration = minimum project time",
+    "**EF = ES + d** · **LS = LF − d**",
+    "**Clearance = LS − ES = LF − EF** · critical = **0**",
+    "Delay **greater than slack** → changes the critical path"
+   ],
+   "narracion": [
+    "To take the exam: a route is a path from start to finish, and its durations are included. The critical path is the longest and sets the minimum time for the project. Earliest end is earliest start plus duration, and latest start is latest end minus duration. The slack is late start minus early start, and on the critical path it is zero. And if a delay exceeds the slack, the critical path changes."
+   ]
+  }
+ ]
+}

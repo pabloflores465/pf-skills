@@ -1,0 +1,243 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Systems, software life cycle and project concepts",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 1",
+   "titulo": "Systems, the software ==life cycle== and projects",
+   "subtitulo": "Phases, traditional vs. agile, stakeholders and retrospective · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: what a system is, the software life cycle, the difference between the traditional and agile approaches, what a project is, stakeholders and the retrospective. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a system?",
+   "items": [
+    "RAE: a set of things related to one another **in an orderly way** that contribute to a given object",
+    "**Computer system** = hardware + software + people",
+    "**Hardware:** electronic components · **Software:** programs and procedures · **People:** end users"
+   ],
+   "pie": "The class cartoon: what the client explained is almost never what they really needed.",
+   "narracion": [
+    "According to the Royal Academy, a system is a set of things that, related to one another in an orderly way, contribute to a given object.",
+    "A computer system is a set of hardware, software and people. Hardware is the electronic components, software is the programs and the procedures to use them, and people are the end users.",
+    "Remember the class cartoon: what the client explained is almost never what they really needed. That is why you analyze before building."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Software development life cycle (ISO/IEC 12207): 6 processes",
+   "columnas": [
+    "process",
+    "What is done",
+    "Output"
+   ],
+   "filas": [
+    [
+     "1 · Analysis",
+     "Requirements, feasibility, risks and quality",
+     "Requirements documentation"
+    ],
+    [
+     "2 · Design",
+     "Internal structure and architecture",
+     "Diagrams and technical documentation"
+    ],
+    [
+     "3 · Implementation",
+     "The code is developed and integrated",
+     "Code and technical documentation"
+    ],
+    [
+     "4 · Integration",
+     "Components are combined into the final product",
+     "Integrated product parts"
+    ],
+    [
+     "5 · Testing",
+     "Validate that it does not fail and meets quality",
+     "Tested product and reports"
+    ],
+    [
+     "6 · Delivery",
+     "Final delivery, with customer acceptance",
+     "Product in production"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The software development life cycle has six well-defined processes, and the I S O I E C twelve thousand two hundred seven standards seeks to standardize their quality.",
+    "Analysis is the initial step: requirements are met, and feasibility, risk and quality analysis is done. Its result is the documentation. In design, architects define the internal structure and the architecture, and produce diagrams.",
+    "In implementation the code is developed. In integration the components are combined into the final product. In testing, the team validates that it does not fail and meets the quality defined in analysis. And in delivery, the product goes to production, with customer acceptance."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Traditional vs. agile approach",
+   "a": {
+    "tag": "Traditional · Waterfall",
+    "titulo": "Sequential phases",
+    "items": [
+     "One phase ends before the next begins",
+     "Everything is planned at the start",
+     "The client sees the product at the end",
+     "Changing a requirement is expensive"
+    ]
+   },
+   "b": {
+    "tag": "Agile",
+    "color": "verde",
+    "titulo": "Iterative and incremental",
+    "items": [
+     "Short, frequent deliveries",
+     "The client participates throughout the project",
+     "It adapts to changes"
+    ]
+   },
+   "pie": "Both go through the same activities; what changes is how and when they repeat.",
+   "narracion": [
+    "In the traditional approach, or waterfall, phases are sequential: one ends before the next begins. Everything is planned at the start, the client sees the product at the end, and changing a requirement is expensive.",
+    "In the agile approach, development is iterative and incremental: there are short, frequent deliveries, the client participates throughout the project, and the team adapts to changes. Both go through the same activities; what changes is how and when they repeat."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "What is a project?",
+   "columnas": [
+    "Source",
+    "A project is…"
+   ],
+   "filas": [
+    [
+     "PMBOK",
+     "A temporary effort to create a unique product, service or result"
+    ],
+    [
+     "ICB (IPMA)",
+     "An operation limited in time and cost to produce defined deliverables"
+    ],
+    [
+     "PRINCE2",
+     "A temporary organization created to deliver products based on a business case"
+    ]
+   ],
+   "nota": "What they have in common: it is **temporary** and delivers a **unique** result.",
+   "revelar_filas": true,
+   "narracion": [
+    "A project, according to the P M B O K, is a temporary effort carried out to create a unique product, service or result.",
+    "According to the I C B, from I P M A, it is an operation limited in time and cost to produce defined deliverables. And according to PRINCE two, it is a temporary organization created to deliver products based on a business case. What they have in common is that it is temporary and delivers a unique result."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Stakeholders: power/interest matrix",
+   "columnas": [
+    "Power / Interest",
+    "Low interest",
+    "High interest"
+   ],
+   "filas": [
+    [
+     "High power",
+     "Keep satisfied",
+     "Manage closely"
+    ],
+    [
+     "Low power",
+     "Monitor",
+     "Keep informed"
+    ]
+   ],
+   "nota": "**Stakeholder:** anyone who can affect, be affected by, or perceive themselves to be affected by a project decision, activity or result.",
+   "narracion": [
+    "A stakeholder is an individual, group or organization that can affect, be affected by, or perceive itself to be affected by a project decision, activity or result.",
+    "All of them are recorded and prioritized with the power–interest matrix. High power and high interest: manage closely. High power and low interest: keep satisfied. Low power and high interest: stay informed. And low power and low interest: just monitor."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Retrospective: learning as a team",
+   "items": [
+    "**What went well**",
+    "**What needs improvement**",
+    "**What was learned**",
+    "**Problems** that arose or may block progress"
+   ],
+   "pie": "Result: improvement actions, best practices, team agreements and impediments to escalation.",
+   "narracion": [
+    "The retrospective is a meeting to improve productivity and product quality, team motivation and interaction among members. The team analyzes what went well, what needs improvement, what was learned, and what problems arose or may block progress.",
+    "The result is improvement actions, best practices, team agreements, and impediments that must be escalated."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A team delivers everything once at the end, and if the client changes a requirement, doing it is very expensive. Which approach does this describe?",
+   "opciones": [
+    "Agile and incremental",
+    "Evolutionary prototyping",
+    "Retrospective",
+    "Traditional (waterfall)"
+   ],
+   "correcta": "d",
+   "explicacion": "Sequential phases and delivery at the end: traditional (waterfall) approach.",
+   "explicacion_voz": "Sequential phases and a single delivery at the end describes the traditional, or waterfall, approach. Agile delivers in short, frequent cycles."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The general manager decides the budget but is barely involved; the warehouse manager is very involved but does not decide. How does the matrix classify them?",
+   "pregunta_voz": "The general manager decides the budget but is barely involved; the warehouse manager is very involved but does not decide. How does the power–interest matrix classify them?",
+   "opciones": [
+    "Manager: keep satisfied · Warehouse: keep informed",
+    "Manager: manage closely · Warehouse: monitor",
+    "Both: manage closely",
+    "Both: monitor"
+   ],
+   "correcta": "a",
+   "explicacion": "High power and low interest = stay satisfied. Low power and high interest = keep informed.",
+   "explicacion_voz": "High power with low interest is satisfied, and low power with high interest is kept informed."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The modules have already been combined into the final product and cases are now run to validate that it does not fail and meets the defined quality. Which process is this?",
+   "pregunta_voz": "The modules have already been combined into the final product and cases are now run to validate that it does not fail and meets the quality defined in analysis. Which life-cycle process is the team in?",
+   "opciones": [
+    "Design",
+    "Integration",
+    "Testing",
+    "Delivery"
+   ],
+   "correcta": "c",
+   "explicacion": "Validating that it does not fail and meets the quality defined in analysis is the testing process.",
+   "explicacion_voz": "Evaluating performance to validate that it does not fail and meets the standards defined in analysis is the testing process. Integration is already finished."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A university requests an enrollment system. The director only said “I want it fast”; the team programmed without meeting anyone else, and on delivery, coordination rejected the system: it does not cover summer courses or online payment. ==Diagnose what failed and how to avoid it.==",
+   "narracion_enunciado": "Applied case. A university requests an enrollment system. The director only said, I want it fast. The team programmed without meeting anyone else, and on delivery, coordination rejected the system, because it does not cover summer courses or online payment. Diagnose what failed and how to avoid it.",
+   "solucion": [
+    "The **analysis** failed: requirements were not met with the stakeholders",
+    "Identify the stakeholders and prioritize them with the **power/interest matrix**",
+    "Document each requirement: stakeholder, description, category, priority and **acceptance criterion**",
+    "Short **agile** deliveries, so the client validates before the end",
+    "Close each iteration with a **retrospective** and improvement actions"
+   ],
+   "narracion_solucion": "Proposal. The analysis failed: requirements were not met with the stakeholders. Coordination, students and the treasury office must be identified and prioritized with the power–interest matrix. Each requirement must be documented with its stakeholder, description, category, priority and acceptance criteria. It is better to work with short agile deliveries, so the client validates before the end. And close each iteration with a retrospective, with improvement actions."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Computer system** = hardware + software + people",
+    "**Life cycle (ISO/IEC 12207):** analysis → design → implementation → integration → testing → delivery",
+    "**Traditional** = sequential · **agile** = iterative and incremental",
+    "**Project:** a **temporary** effort with a **unique** result · stakeholders: power/interest matrix",
+    "**Retrospective:** what worked, what to improve, what was learned, impediments"
+   ],
+   "narracion": [
+    "For the exam: a computer system is hardware, software and people. The development life cycle has six processes: analysis, design, implementation, integration, testing and delivery. The traditional approach is sequential, and agile is iterative and incremental. A project is a temporary effort with a unique result, and stakeholders are prioritized with the power–interest matrix. And the retrospective reviews what worked, what to improve, what was learned and what impediments there are."
+   ]
+  }
+ ]
+}

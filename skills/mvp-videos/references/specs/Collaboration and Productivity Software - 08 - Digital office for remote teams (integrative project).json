@@ -1,0 +1,210 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "Digital office for remote teams (integrative project)",
+ "aviso": "Based on course syllabus, case exam and final project (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 8",
+   "titulo": "Digital office for remote teams",
+   "subtitulo": "Integrative project: ecosystem, SharePoint, agile flows and rubric",
+   "narracion": [
+    "In this video we see the integrative project of the course: designing a digital office for remote teams, what tools it integrates, the role of SharePoint, agile flows and how it is evaluated."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The digital office ecosystem",
+   "columnas": [
+    "layer",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "**Communication**",
+     "Teams, Slack, Zoom"
+    ],
+    [
+     "**Task management**",
+     "Jira, Trello, Project"
+    ],
+    [
+     "**Repositorio**",
+     "SharePoint, OneDrive, Google Drive"
+    ],
+    [
+     "**Automation**",
+     "Power Automate, Zapier"
+    ],
+    [
+     "**Analysis**",
+     "Power BI, Looker Studio"
+    ]
+   ],
+   "nota": "The value is in integrating them: a remote team works efficiently, collaboratively and organized",
+   "narracion": [
+    "The ecosystem has five layers. Communication: Teams, Slack or Zoom. Task management: Jira, Trello or Project. Repository: SharePoint, OneDrive or Google Drive. Automation: Power Automate or Zapier. And analysis: Power B I or Looker Studio. The value lies in integrating them, so that a remote team works efficiently, collaboratively and organized."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "SharePoint required in the project",
+   "pasos": [
+    {
+     "titulo": "Site with home page: objectives, members, vision",
+     "texto": ""
+    },
+    {
+     "titulo": "Libraries organized with version control",
+     "texto": ""
+    },
+    {
+     "titulo": "Change log with approval flow (Power Automate)",
+     "texto": ""
+    },
+    {
+     "titulo": "Collaborative documentation: manual and FAQs wiki",
+     "texto": ""
+    },
+    {
+     "titulo": "Task tracking and dashboard in Power BI",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "SharePoint is a required component of the project. It should include: a site with a home page that shows objectives, members and vision; organized libraries with version control; a change log with approval flow in Power Automate; collaborative documentation, with manual and frequently asked questions wiki; and task tracking with a dashboard in Power B I."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Agile flow within the digital office",
+   "nodos": [
+    {
+     "titulo": "Backlog",
+     "texto": "Prioritized tasks in Jira or Trello"
+    },
+    {
+     "titulo": "Sprint",
+     "texto": "Plan and daily in Teams"
+    },
+    {
+     "titulo": "Delivery",
+     "texto": "Files in SharePoint"
+    },
+    {
+     "titulo": "Revision",
+     "texto": "Approval with flow"
+    },
+    {
+     "titulo": "Metrics",
+     "texto": "Dashboard in Power BI"
+    }
+   ],
+   "pie": "Each tool covers one step of the flow and the data journeys without rework",
+   "narracion": [
+    "An agile flow within the digital office: the backlog with prioritized tasks in Jira or Trello; the sprint, with plan and daily in Teams; delivery, with files in SharePoint; the review, with approval through a flow; and the metrics, in a Power B I dashboard. Each tool covers a step and the data travels without rework."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Final project rubric (20 points)",
+   "columnas": [
+    "Criterion",
+    "Points"
+   ],
+   "filas": [
+    [
+     "Digital office structure",
+     "4"
+    ],
+    [
+     "Tool integration",
+     "4"
+    ],
+    [
+     "Using SharePoint",
+     "4"
+    ],
+    [
+     "Project documentation",
+     "4"
+    ],
+    [
+     "Final presentation",
+     "4"
+    ]
+   ],
+   "nota": "Deliverables: complete ecosystem, SharePoint site, PDF report with justification and presentation with flow simulation",
+   "narracion": [
+    "The final project rubric is worth twenty points: digital office structure, tool integration, use of SharePoint, project documentation and final presentation, four points each. The deliverables are the complete ecosystem, the SharePoint site, a PDF report with the justification of the tools, and a presentation that simulates workflows."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many points is the final project worth?",
+   "opciones": [
+    "10",
+    "15",
+    "20",
+    "25"
+   ],
+   "correcta": "c",
+   "explicacion": "20 points: 5 criteria of 4 points.",
+   "explicacion_voz": "Twenty points: five four-point criteria."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What component is mandatory within the digital office?",
+   "opciones": [
+    "To game server",
+    "SharePoint",
+    "A complete ERP",
+    "An LMS"
+   ],
+   "correcta": "b",
+   "explicacion": "SharePoint centralizes the project and is part of the evaluation.",
+   "explicacion_voz": "SharePoint centralizes the project and is part of the evaluation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Approving a change record in SharePoint is automated with:",
+   "opciones": [
+    "I look",
+    "Zoom",
+    "Excel",
+    "Power Automate"
+   ],
+   "correcta": "d",
+   "explicacion": "A Power Automate flow handles approval.",
+   "explicacion_voz": "A Power Automate flow handles approval."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company with 15 people in 4 countries needs a digital office. (a) Propose a tool per ecosystem layer. (b) Describe the use of SharePoint. (c) Give two measurable benefits that justify the design.",
+   "narracion_enunciado": "A company with fifteen people in four countries needs a digital office. Propose one tool per layer of the ecosystem, describe the use of SharePoint, and give two measurable benefits that justify the design.",
+   "solucion": [
+    "**Teams** (communication) · **Jira/Trello** (tasks) · **SharePoint** (repository)",
+    "**Power Automate** (automation) **Power BI** (analysis)",
+    "SharePoint: **site** with vision, **libraries with versions**, **changelog with approval**, **wiki**",
+    "Benefit 1: **less time** searching for documents and in status meetings",
+    "Benefit 2: **fewer** version errors and **faster** approvals"
+   ],
+   "narracion_solucion": [
+    "Teams for communication, Jira or Trello for tasks, SharePoint as a repository, Power Automate for automation and Power B I for analysis. SharePoint would have a site with the team's vision, libraries with version control, a change log with approval, and a wiki. Two measurable benefits: less time searching for documents and in status meetings, and fewer release errors with faster approvals."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Ecosystem: **communication, tasks, repository, automation, analysis**",
+    "**SharePoint** required: site, versions, changes with approval, wiki, dashboard",
+    "Agile flow: **backlog → sprint → delivery → review → metrics**",
+    "Rubric: **5 criteria × 4 = 20 points**",
+    "Always justify with **measurable benefits**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The ecosystem integrates communication, tasks, repository, automation, and analytics. SharePoint is mandatory, with site, versions, changes with approval, wiki and dashboard. The agile flow goes from backlog to sprint, delivery, review and metrics. The rubric is five four-point criteria, twenty in total. And it is always justified with measurable benefits."
+   ]
+  }
+ ]
+}

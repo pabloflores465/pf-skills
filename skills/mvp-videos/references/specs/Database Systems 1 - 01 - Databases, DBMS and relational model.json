@@ -1,0 +1,291 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Databases, DBMS and relational model",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 1",
+   "titulo": "Databases, ==DBMS== and relational model",
+   "subtitulo": "Codd's rules · keys · explanation, 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: what is a database, what is a D B M S, and how the relational model works with Codd's rules. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Two concepts that are confused",
+   "a": {
+    "tag": "Database",
+    "titulo": "Organized **data**",
+    "items": [
+     "Organized set of related data",
+     "It is stored digitally",
+     "Makes it easy to search, consult and retrieve"
+    ]
+   },
+   "b": {
+    "tag": "DBMS / SGBD",
+    "color": "verde",
+    "titulo": "The **software** that manages it",
+    "items": [
+     "Insert, update and delete data",
+     "Security and access control",
+     "Examples: MySQL, Oracle, SQL Server"
+    ]
+   },
+   "pie": "Installing MySQL is installing a **DBMS**; The database is the tables you create with it.",
+   "narracion": [
+    "First, two concepts that are confused. A database is an organized set of related data, stored digitally for quick searching, querying and retrieval of information.",
+    "The D B M S, or database management system, is the software that manages it: it allows you to insert, update and delete data, and also provides security. MySQL, Oracle and SQL Server are D B M S.",
+    "Therefore, installing MySQL is installing a D B M S. The database is the tables and data that you create with it."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Relational model: vocabulary",
+   "columnas": [
+    "In practice",
+    "formal term",
+    "What is"
+   ],
+   "filas": [
+    [
+     "board",
+     "Relationship",
+     "Set of tuples"
+    ],
+    [
+     "Fila / registro",
+     "Tuple",
+     "A complete data, without order or duplicates"
+    ],
+    [
+     "Columna / campo",
+     "Attribute",
+     "A property with its data type"
+    ],
+    [
+     "Primary key (PK)",
+     "Identifier",
+     "Unique and not null in each row"
+    ],
+    [
+     "Foreign key (FK)",
+     "Reference",
+     "Point to the PK of another table"
+    ]
+   ],
+   "resaltar": [
+    {
+     "segmento": 1,
+     "offset": 0.5,
+     "celdas": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    }
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "A relational database organizes information in tables. Its mathematical foundation is set theory: a table is a relation, and a relation is a set of tuples, that is, without order and without duplicates. Each row is a tuple and each column is an attribute.",
+    "The tables are connected with braces. The primary key identifies each row and is unique and not null. The foreign key points to the primary key of another table, thus maintaining referential integrity."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Cardinality in an entity-relationship diagram",
+   "nodos": [
+    {
+     "titulo": "customer",
+     "texto": "PK client_id"
+    },
+    {
+     "titulo": "1 to many",
+     "texto": "a client has several pets"
+    },
+    {
+     "titulo": "Pet",
+     "texto": "FK client_id (*)"
+    }
+   ],
+   "pie": "One to one · one to many · many to many (with intermediate table). In the diagram: entities in a box, relationships in a diamond, FK with an asterisk.",
+   "narracion": [
+    "To design, the entity-relationship diagram is used: the entities are in a box with their name, the relationships in a rhombus, the attributes within each entity, and the foreign keys with an asterisk.",
+    "Cardinality says how many on one side relate to how many on the other: one to one, one to many, and many to many. A client with multiple pets is one to many, and the foreign key is on the many side. A many-to-many relationship needs an intermediate table."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Codd's rules (most asked)",
+   "items": [
+    "**Information:** all data is represented as values in tables",
+    "**Guaranteed access:** table + primary key + column name",
+    "**Systematic NULL:** unknown or not applicable, not 0 or empty",
+    "**Online catalog:** the metadata is also in tables",
+    "**Physical and logical independence** of data",
+    "**No subversion:** integrity cannot be bypassed by any other means"
+   ],
+   "pie": "They serve to measure how relational a DBMS is: there are 12 rules plus rule zero.",
+   "narracion": [
+    "Codd's rules are used to measure how relational a D B M S is. There are twelve rules plus rule zero. The information one says that everything is represented as values in tables, and the guaranteed access one says that each data is reached with a table, primary key and column name.",
+    "The systematic treatment of NULL says that NULL means unknown or not applicable, and that it is neither zero nor an empty string. The one in the online catalog says that the metadata is also saved in tables and consulted with the same language.",
+    "There are also the physical and logical independence of the data, and the rule of non-subversion: no one can bypass integrity by another means."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of databases",
+   "columnas": [
+    "guy",
+    "central idea",
+    "Example of use"
+   ],
+   "filas": [
+    [
+     "Relational",
+     "Tables related by keys",
+     "Billing, banks"
+    ],
+    [
+     "Non-relational",
+     "Flexible scheme",
+     "Catalogs, cache"
+    ],
+    [
+     "Hierarchical",
+     "father-son tree",
+     "Websites, registration"
+    ],
+    [
+     "Object oriented",
+     "They store objects",
+     "OOP applications"
+    ],
+    [
+     "Multidimensional",
+     "Cubes with dimensions",
+     "business intelligence"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "There are several types of databases. Relational ones use tables and keys, and are normal in billing and banking. Non-relational ones, such as documents or key values, have a flexible scheme.",
+    "Hierarchical ones store a tree of parents and children, object-oriented ones store objects, and multidimensional ones organize cubes for business intelligence."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Relational model: advantages and disadvantages",
+   "a": {
+    "tag": "Advantages",
+    "color": "verde",
+    "items": [
+     "Less data redundancy",
+     "Better integrity and consistency",
+     "SQL: standard language for complex queries"
+    ]
+   },
+   "b": {
+    "tag": "Disadvantages",
+    "color": "rojo",
+    "items": [
+     "Rigid scheme: changing it costs",
+     "Scaling horizontally is difficult",
+     "Joins with huge volumes are expensive"
+    ]
+   },
+   "narracion": [
+    "Advantages of the relational model: reduces redundancy, improves completeness and consistency, and allows complex queries with S Q L, which is a standard language.",
+    "Disadvantages: the schema is rigid, scaling horizontally is difficult, and joins over huge volumes are expensive."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A hardware store wants to make it impossible to record an order for a customer that does not exist. What do you use?",
+   "opciones": [
+    "An index on the order table",
+    "A foreign key to the client's primary key",
+    "A view with active clients",
+    "A daily backup of the database"
+   ],
+   "correcta": "b",
+   "explicacion": "The FK guarantees referential integrity: it cannot point to a non-existent PK.",
+   "explicacion_voz": "The foreign key guarantees referential integrity: it cannot point to a primary key that does not exist. The index only speeds up searches."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A colleague says: I installed MySQL, I already have my database. What is necessary?",
+   "opciones": [
+    "MySQL is the database and the tables are the DBMS",
+    "Database and DBMS are exactly the same",
+    "MySQL is the language with which queries are made",
+    "MySQL is the DBMS; the database is the data you create with it"
+   ],
+   "correcta": "d",
+   "explicacion": "DBMS = managing software; database = organized data.",
+   "explicacion_voz": "MySQL is the D B M S, the software. The database is the organized data that you then create and manage with it. The language is S Q L."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In employees, leave_date is empty for those who are still active. According to Codd, how is it treated?",
+   "opciones": [
+    "As NULL: unknown or not applicable, non-zero and empty",
+    "With the value zero",
+    "With an empty string",
+    "The column is removed from those rows"
+   ],
+   "correcta": "a",
+   "explicacion": "Codd's rule: systematic treatment of NULL, other than 0 and ''.",
+   "explicacion_voz": "According to Codd, NULL is a systematic value that means unknown or not applicable, and is different from zero and the empty string. You cannot remove columns from some rows."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A veterinarian keeps clients, pets and appointments in Excel sheets. An owner's phone number appears different on several pages, and there are appointments for pets that no longer exist. ==How do you solve it with the relational model?==",
+   "narracion_enunciado": "Applied case. A veterinarian keeps clients, pets and appointments in Excel sheets. An owner's phone number appears different on several pages, and there are appointments for pets that no longer exist. How do you solve it with the relational model?",
+   "solucion": [
+    "**Customer**, **Pet** and **Appointment** tables, each with its primary key",
+    "The phone is saved **one time**, in Client: less redundancy",
+    "FK Pet → Customer (1 to many) and FK Appointment → Pet (1 to many)",
+    "**Referential integrity** prevents appointments of non-existent pets",
+    "The DBMS (for example MySQL) allows you to query everything with SQL"
+   ],
+   "narracion_solucion": "Proposal: create three tables, client, pet and appointment, each with its primary key. The phone is saved only once in the client, thus reducing redundancy and inconsistency disappears. Pet carries a foreign key to client, and quotes a foreign key to pet, both from one to many. With referential integrity, the system no longer allows appointments to be recorded for pets that do not exist. And with a D B M S like MySQL, everything is queried with S Q L."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Database = organized data; **DBMS** = software that manages it",
+    "Relational: tables (relations), rows (tuples), columns (attributes)",
+    "**PK** unique and not null · **FK** points to the PK of another table",
+    "Codd: information, guaranteed access, NULL, online catalog",
+    "Cardinality: 1:1 · 1:N · N:M (with intermediate table)"
+   ],
+   "narracion": [
+    "To take to the exam: the database is the data, the D B M S is the software that manages it. In the relational model, tables are relations, rows are tuples, and columns are attributes. The primary key is unique and not null, and the foreign key points to the primary of another table. Remember Codd's rules, especially NULL and the online catalog, and cardinalities. Success in your private life!"
+   ]
+  }
+ ]
+}

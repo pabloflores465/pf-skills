@@ -1,0 +1,189 @@
+{
+ "curso": "Operating Systems",
+ "tema": "Main memory management",
+ "aviso": "Based on course syllabus, SOSM project and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Operating Systems · Topic 5",
+   "titulo": "Main memory management",
+   "subtitulo": "Contiguous allocation, chunking, pagination and segmentation",
+   "narracion": [
+    "In this video we see how the operating system manages main memory: contiguous allocation with First-Fit and Best-Fit, fragmentation, paging and segmentation."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Contiguous assignment: adjustment algorithms",
+   "columnas": [
+    "Algorithm",
+    "Choose the space…"
+   ],
+   "filas": [
+    [
+     "**First-Fit**",
+     "The first one is enough"
+    ],
+    [
+     "**Best-Fit**",
+     "The smallest that is enough"
+    ],
+    [
+     "**Worst-Fit**",
+     "The largest available"
+    ]
+   ],
+   "nota": "First-Fit is fast · Best-Fit makes better use of space but leaves tiny gaps",
+   "narracion": [
+    "Contiguous assignment uses adjustment algorithms. First-Fit chooses the first space that is sufficient. Best-Fit, the smallest gap that is sufficient. And Worst-Fit, the largest gap available. First-Fit is fast; Best-Fit makes better use of space, but leaves tiny gaps."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Fragmentation",
+   "a": {
+    "tag": "external",
+    "color": "rojo",
+    "items": [
+     "There is **enough total free memory**, but in **separate slots**",
+     "Occurs with **contiguous assignment**",
+     "Reduces with **compaction**",
+     "Avoided with **pagination**"
+    ]
+   },
+   "b": {
+    "tag": "Internal",
+    "color": "verde",
+    "items": [
+     "**more** memory is allocated than requested",
+     "The **waste remains within** the assigned block",
+     "Typical **pagination** (incomplete last page)",
+     "Reduces with **smaller pages**"
+    ]
+   },
+   "narracion": [
+    "External fragmentation occurs when there is enough free memory in total, but in separate pockets. It is specific to the adjacent assignment. It is reduced with compaction and avoided with pagination.",
+    "Internal fragmentation occurs when more memory is allocated than requested and the waste remains within the block. It is typical of pagination, due to the incomplete last page, and is reduced with smaller pages."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Pagination and segmentation",
+   "a": {
+    "tag": "Pagination",
+    "color": "verde",
+    "items": [
+     "Physical memory in **frames** and logical memory in **pages** of the same size",
+     "**Page table**: page → frame",
+     "Logical address = **page + offset (offset)**",
+     "**No external fragmentation**"
+    ]
+   },
+   "b": {
+    "tag": "Segmentation",
+    "color": "rojo",
+    "items": [
+     "Splits based on **program view**: code, data, stack",
+     "**Variable Size** Segments",
+     "Direction = **(segment, offset)**",
+     "May suffer **external fragmentation**"
+    ]
+   },
+   "narracion": [
+    "In paging, physical memory is divided into frames and logical memory into pages of the same size. A page table translates page to frame. The logical direction is page plus scroll. There is no external fragmentation.",
+    "Segmentation divides according to the view of the program: code, data and stack, into segments of variable size. The address is segment and offset, and may suffer from external fragmentation."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Address Translation",
+   "formulas": [
+    {
+     "nombre": "Page and offset",
+     "expr": "page = addr ÷ page size",
+     "nota": "offset = dir mod page size"
+    },
+    {
+     "nombre": "physical address",
+     "expr": "physical = frame × size + offset",
+     "nota": "the page table is consulted"
+    },
+    {
+     "nombre": "Example: 4 KB page (4096), address 10000",
+     "expr": "page = 2 · offset = 10000 − 8192 = 1808",
+     "nota": "if page 2 is in frame 3 → 3 × 4096 + 1808 = 14096"
+    }
+   ],
+   "narracion": [
+    "The logical address is divided into page number, which is the integer division by the page size, and offset, which is the remainder. The physical address is the frame times the size, plus the offset. For example, with pages of four kilobytes, or four thousand ninety-six, the address ten thousand gives page two and offset one thousand eight hundred eight. If page two is in frame three, the physical address is three times four thousand ninety-six, plus one thousand eight hundred eight: fourteen thousand ninety-six."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The algorithm that chooses the smallest sufficient gap is:",
+   "opciones": [
+    "First-Fit",
+    "Best-Fit",
+    "Worst-Fit",
+    "Round Robin"
+   ],
+   "correcta": "b",
+   "explicacion": "Best-Fit minimizes the excess gap in each assignment.",
+   "explicacion_voz": "Best-Fit minimizes the excess gap in each assignment."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Pagination eliminates fragmentation:",
+   "opciones": [
+    "Internal",
+    "disk",
+    "external",
+    "cache"
+   ],
+   "correcta": "c",
+   "explicacion": "But it can produce internal fragmentation.",
+   "explicacion_voz": "But it can produce internal fragmentation."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With 4096-byte pages, logical address 10000 corresponds to the page:",
+   "opciones": [
+    "2",
+    "3",
+    "1",
+    "0"
+   ],
+   "correcta": "a",
+   "explicacion": "10000 ÷ 4096 = 2, con offset 1808.",
+   "explicacion_voz": "10000 ÷ 4096 = 2, con offset 1808."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Free memory spaces (in KB): 100, 500, 200, 300 and 600. Processes of 212, 417, 112 and 426 KB arrive. (a) What about First-Fit? (b) What about Best-Fit? (c) Which one makes better use of memory? (d) With pages of 4096 bytes, what page and offset is at address 10000?",
+   "narracion_enunciado": "Free memory slots, in kilobytes: one hundred, five hundred, two hundred, three hundred and six hundred. Processes of two hundred twelve, four hundred seventeen, one hundred twelve and four hundred twenty-six arrive. What happens with First-Fit, what happens with Best-Fit, which one makes the best use of memory, and with pages of four thousand ninety-six bytes, what page and offset has the address ten thousand.",
+   "solucion": [
+    "**First-Fit**: 212 → 500 · 417 → 600 · 112 → 288 · **426 does not fit** (waiting)",
+    "**Best-Fit**: 212 → 300 · 417 → 500 · 112 → 200 · 426 → 600: **all four fit**",
+    "Here **Best-Fit** makes better use of memory",
+    "External fragmentation: excess gaps of **100, 83, 88, 88 and 174** KB",
+    "Address 10000 with pages of 4096: **page 2, offset 1808**"
+   ],
+   "narracion_solucion": [
+    "With First-Fit, the two-hundred-twelve goes to the five-hundred slot, the four-hundred-seventeen to the six-hundred slot, the one-hundred-twelve to the two-hundred-eighty-eight leftover, and the four-hundred-twenty-six doesn't fit: it's left waiting. With Best-Fit, the 212 goes to the 300, the 417 goes to the 500, the 112 goes to the 200, and the 426 goes to the 600: all four fit. Here Best-Fit makes better use of memory, although it leaves small gaps. And the address ten thousand, with pages of four thousand ninety-six, is page two with offset one thousand eight hundred and eight."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**First-Fit** first that fits · **Best-Fit** the tightest · **Worst-Fit** the largest",
+    "**External**: separate spaces · **internal**: waste inside the block",
+    "**Pagination**: fixed frames and pages, page table",
+    "**Segmentation**: variable segments (segment, offset)",
+    "**Page = dir ÷ size** · **offset = dir mod size**"
+   ],
+   "narracion": [
+    "To take the exam: First-Fit chooses the first gap that fits, Best-Fit the tightest and Worst-Fit the largest. External fragmentation is separate holes and internal fragmentation is waste within the block. Pagination uses fixed frames and pages with page table. Segmentation uses variable segments. And the page is the direction between the size, and the offset is the remainder."
+   ]
+  }
+ ]
+}

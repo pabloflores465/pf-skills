@@ -1,0 +1,245 @@
+{
+ "curso": "Data Analysis",
+ "tema": "Central limit theorem and pseudorandom numbers",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 3",
+   "titulo": "Central limit theorem and pseudorandom numbers",
+   "subtitulo": "Why the average is normal and how chance is simulated",
+   "narracion": [
+    "In this video we see the central limit theorem and its usefulness in statistics, the law of large numbers, and how computers simulate chance with pseudorandom generators like the Mersenne Twister."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Central limit theorem (CLT)",
+   "formulas": [
+    {
+     "nombre": "Statement",
+     "expr": "X₁, …, Xₙ i.i.d. with mean μ and variance σ²   →   X̄ ≈ N( μ, σ²/n )",
+     "nota": "For large n, regardless of the original distribution (with finite variance)"
+    },
+    {
+     "nombre": "standard error of the mean",
+     "expr": "EE = σ / √n",
+     "nota": "Quadrupling n reduces the error by half"
+    },
+    {
+     "nombre": "Standardization",
+     "expr": "Z = ( X̄ − μ ) / ( σ / √n )  ~  N(0, 1)",
+     "nota": "Rule of thumb: n ≥ 30 (more if the distribution is very asymmetric)"
+    }
+   ],
+   "narracion": [
+    "The central limit theorem says that if we take n independently and identically distributed variables, with mean mu and variance sigma squared, the average is approximately normal, with mean mu and variance sigma squared between n, for large n and regardless of the original distribution, as long as it has finite variance. The standard error of the mean is sigma over root n: quadrupling n reduces the error by half. It is standardized with Z equal to X bar minus mu between sigma over root of n. As a rule of thumb, n greater than or equal to thirty."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Law of large numbers and TLC",
+   "columnas": [
+    "",
+    "Law of large numbers",
+    "central limit theorem"
+   ],
+   "filas": [
+    [
+     "He says that",
+     "X̄ₙ → μ when n → ∞",
+     "The distribution of X̄ₙ → normal"
+    ],
+    [
+     "Talk about",
+     "The value to which the average converges",
+     "The shape and dispersion of the average distribution"
+    ],
+    [
+     "utility",
+     "Estimate the mean with a lot of data",
+     "Confidence intervals and hypothesis testing"
+    ]
+   ],
+   "nota": "LGN: the average is close to μ TLC: how much and how it spreads around μ",
+   "narracion": [
+    "The law of large numbers says that the average converges to mu as n increases; talks about the value to which it converges. The central limit theorem says that the average distribution converges to a normal one; speaks of its shape and its dispersion. The first is used to estimate the mean with a lot of data, and the second is used to construct confidence intervals and hypothesis tests."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: mean 50, deviation 20, sample of 100",
+   "columnas": [
+    "Ask",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "standard error",
+     "20 / √100",
+     "2"
+    ],
+    [
+     "Distribution of X̄",
+     "N(50, 2²)",
+     "mean 50, deviation 2"
+    ],
+    [
+     "P(X̄ > 54)",
+     "z = (54 − 50)/2 = 2 → 1 − Φ(2)",
+     "≈ 0.0228"
+    ],
+    [
+     "95% interval for μ (with x̄ = 50)",
+     "50 ± 1.96·2",
+     "(46.08, 53.92)"
+    ],
+    [
+     "6-sided dice: μ = 3.5, σ = 1.71, n = 50",
+     "EE = 1.71/√50",
+     "≈ 0.242"
+    ]
+   ],
+   "nota": "The average of 100 data is almost never more than 4 units (±2 SE) away from the mean",
+   "narracion": [
+    "With a population of mean fifty, deviation twenty and a sample of one hundred, the standard error is twenty over the root of one hundred: two. The sample mean is approximately normal with mean fifty and deviation two. The probability of it exceeding fifty-four is one minus fi of two, close to zero point zero two hundred twenty-eight. The ninety-five percent interval is fifty plus or minus one point ninety-six times two: from forty-six point zero eight to fifty-three point ninety-two. And for a six-sided die, with mean three point five and deviation one point seventy-one, with n equal to fifty, the standard error is close to zero point two hundred forty-two."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Pseudorandom numbers",
+   "items": [
+    "A computer is **deterministic**: it generates sequences that **appear** random",
+    "A **PRNG** starts from a **seed** (seed): same seed → **same sequence**",
+    "**Period**: length before repeating; must be huge",
+    "Quality: **uniformity**, **apparent independence**, passes batteries of statistical tests",
+    "Reproducibility: setting the seed in experiments and projects"
+   ],
+   "narracion": [
+    "A computer is deterministic: it generates sequences that appear random. A pseudorandom number generator starts from a seed: the same seed produces the same sequence. The period is the length before repeating, and it must be enormous. Quality is measured by uniformity, apparent independence, and passing batteries of statistical tests. And for reproducibility, the seed is fixed in the experiments."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Generators: linear congruential and Mersenne Twister",
+   "columnas": [
+    "generator",
+    "Formula/idea",
+    "Features"
+   ],
+   "filas": [
+    [
+     "Linear Congruent (LCG)",
+     "X_{n+1} = (a·Xₙ + c) mod m · U = Xₙ/m",
+     "Simple and fast; period ≤ m; visible patterns"
+    ],
+    [
+     "LCG example: a = 5, c = 3, m = 16, X₀ = 7",
+     "X₁ = 38 mod 16 = 6 · X₂ = 33 mod 16 = 1 · X₃ = 8 ·",
+     "U₁ = 6/16 = 0.375"
+    ],
+    [
+     "Mersenne Twister (MT19937)",
+     "624 32-bit word state, linear recurrence and 'tempering'",
+     "Period 2^19937 − 1; very good uniformity; It is NOT cryptographically secure"
+    ]
+   ],
+   "nota": "Secure generators (CSPRNG) are used for cryptography, not Mersenne Twister",
+   "narracion": [
+    "The linear congruent generator computes X next as a times X n plus c, modulo m, and the smooth is X n over m. It is simple and fast, but with a period of at most m and visible patterns. For example, with a equals five, c equals three, m equals sixteen, and X zero equals seven: X three is eight; and X four is forty-three modulo sixteen, eleven. The first uniform is six times sixteen, zero point three hundred and seventy-five. The Mersenne Twister, M T nineteen thousand nine hundred thirty-seven, has a state of six hundred twenty-four thirty-two bit words, period two to nineteen thousand nine hundred thirty-seven minus one and very good uniformity, but is not cryptographically secure."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "From uniforms to other distributions",
+   "formulas": [
+    {
+     "nombre": "Inverse transformation",
+     "expr": "X = F⁻¹(U),  U ~ U(0,1)",
+     "nota": "Exponential(λ): X = −ln(1 − U) / λ"
+    },
+    {
+     "nombre": "exponential example",
+     "expr": "λ = 2, U = 0.375  →  X = −ln(0.625) / 2 = 0.470 / 2 ≈ 0.235",
+     "nota": "Generate many X and their mean ≈ 1/λ = 0.5 (law of large numbers)"
+    },
+    {
+     "nombre": "Box–Muller (normal)",
+     "expr": "Z = √(−2 ln U₁) · cos(2π U₂)   ~ N(0, 1)",
+     "nota": "Ex.: U₁ = 0.5, U₂ = 0 → Z = √(−2 ln 0.5) = √1.386 ≈ 1.177"
+    }
+   ],
+   "narracion": [
+    "Other distributions are generated from uniforms. With the inverse transform, X is the inverse of the cumulative function evaluated at U. For the exponential, If we generate many, their average approaches one in lambda, zero point five, due to the law of large numbers. And with Box Muller, Z is the root of negative two ln of U one, times cosine of two pi U two, which is standard normal."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The standard error of the mean of n data with deviation σ is:",
+   "opciones": [
+    "σ · √n",
+    "σ / √n",
+    "σ / n",
+    "σ²"
+   ],
+   "correcta": "b",
+   "explicacion": "EE = σ/√n.",
+   "explicacion_voz": "EE = σ/√n."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The period of the Mersenne Twister MT19937 generator is:",
+   "opciones": [
+    "2³²",
+    "10⁶",
+    "624",
+    "2^19937 − 1"
+   ],
+   "correcta": "d",
+   "explicacion": "A huge period: 2^19937 − 1.",
+   "explicacion_voz": "A huge period: 2^19937 − 1."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A pseudorandom generator initialized with the same seed:",
+   "opciones": [
+    "Always produce the same sequence",
+    "Produces a different sequence each time",
+    "Becomes cryptographically secure",
+    "you have not period"
+   ],
+   "correcta": "a",
+   "explicacion": "It is deterministic: same seed, same sequence.",
+   "explicacion_voz": "It is deterministic: same seed, same sequence."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Page loading times have μ = 3 s and σ = 1.2 s (not normal). 64 charges are measured. (a) What is the approximate distribution of the mean? (b) P(X̄ > 3.3)? (c) With a LCG a = 5, c = 3, m = 16 and X₀ = 7, give the 1st uniform and its exponential transformation with λ = 2.",
+   "narracion_enunciado": "The loading times of a page have an average of three seconds and a deviation of one point two, and are not normal. Sixty-four charges are measured. What is the approximate distribution of the average. What is the probability that the average exceeds three point three. And with a congruential generator with a equals five, c equals three, m equals sixteen and X zero equals seven, gives the first uniform and its exponential transformation with lambda two.",
+   "solucion": [
+    "**EE** = 1.2 / √64 = 1.2 / 8 = **0.15** → **X̄ ≈ N(3, 0.15²)** (TLC, n = 64 ≥ 30)",
+    "z = (3.3 − 3) / 0.15 = **2** → **P ≈ 1 − 0.9772 = 0.0228**",
+    "LCG:",
+    "Exponential:",
+    "Regardless of the shape of the data, **the average is ≈ normal**"
+   ],
+   "narracion_solucion": [
+    "The standard error is one point two out of eight, zero point fifteen, so the average is approximately normal with mean three and deviation zero point fifteen, by the central limit theorem, with n equal to sixty-four. Z is three point three minus three over zero point fifteen: two, and the probability is one minus zero point nine hundred seventy-two, close to zero point zero two hundred twenty-eight. For the generator, X one is five times seven plus three, thirty-eight, modulo sixteen, six, so the first uniform is six times sixteen, zero point three hundred and seventy-five. The exponential transformation is negative ln of zero point six hundred twenty-five by two, near zero point two hundred thirty-five. Regardless of the shape of the data, the average is approximately normal."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**TLC**: X̄ ≈ N(μ, σ²/n) · **EE = σ/√n**",
+    "**LGN**: X̄ → μ · TLC: shape of the distribution",
+    "**PRNG**: deterministic, **seed**, **period**",
+    "**LCG**: X_{n+1} = (aXₙ + c) mod m · **MT19937**: period 2^19937 − 1",
+    "**Inverse transform**: X = F⁻¹(U); Box–Muller for normals"
+   ],
+   "narracion": [
+    "To take to the exam: the central limit theorem says that the average is approximately normal, with standard error sigma between roots of n. The law of large numbers says that the average converges to mu. A pseudorandom generator is deterministic, with seed and period. The linear congruential uses a times X n plus c modulo m, and the Mersenne Twister has period two to nineteen thousand nine hundred thirty-seven minus one. And with the inverse transform and Box Muller, other distributions are obtained from uniforms."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Integrative case: CTO applying ITIL to a digital wallet",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 8",
+   "titulo": "Integrative case: CTO applying ITIL to a digital wallet",
+   "subtitulo": "Structure, ITIL phases, change management and artifacts",
+   "narracion": [
+    "In this video we integrate the entire course with the final case: a C T O that must apply ITIL to a digital wallet. We see the tasks, the organizational structure, how each phase of ITIL is applied, the change management, and the artifacts of each stage."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "The case: the 5 tasks of the CTO (8 to 12 months)",
+   "pasos": [
+    {
+     "titulo": "Establish the services of the software development process",
+     "texto": ""
+    },
+    {
+     "titulo": "Identify how and why to apply ITIL",
+     "texto": ""
+    },
+    {
+     "titulo": "Prepare service for demand: availability and metrics",
+     "texto": ""
+    },
+    {
+     "titulo": "Manage changes and configurations",
+     "texto": ""
+    },
+    {
+     "titulo": "Generate the artifacts of all ITIL stages",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The five tasks of the C T O, in eight to twelve months.",
+    "Establish the services of the software development process.",
+    "Identify how and why to apply ITIL.",
+    "Prepare the service for demand, with availability and metrics.",
+    "Manage changes and configurations.",
+    "And generate the artifacts of all the stages of ITIL. Costs, savings, structure, roles, processes and services must be considered."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Organizational structure and roles",
+   "columnas": [
+    "Area",
+    "Responsibility"
+   ],
+   "filas": [
+    [
+     "Board of Directors and CTO",
+     "Approve processes; The CTO leads technology and delivers products"
+    ],
+    [
+     "Finance",
+     "Financial PBA, budget, expenses, costs and benefits"
+    ],
+    [
+     "Development (with QA)",
+     "Develop the product and manage changes and improvements"
+    ],
+    [
+     "Sales and marketing",
+     "Manage demand with PBA and profiles; get specs"
+    ],
+    [
+     "Customer service",
+     "Incidents, problems and continuous improvement; change requests"
+    ]
+   ],
+   "nota": "Customer service reports bugs and changes to Development through a change request",
+   "narracion": [
+    "The structure and roles. The Board of Directors approves the processes, and the C T O leads the technological and delivers the products. Finance manages the financial P B A and the budget: expenses, costs and benefits. Development, with Q A engineers, builds the product and manages changes and improvements. Sales and marketing manage demand with P B A and user profiles, and obtain customer specifications. And customer service covers incidents, problems and continuous improvement, and reports bugs and changes to development through a change request."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "How each phase of ITIL is applied",
+   "columnas": [
+    "Phase",
+    "Application in digital wallet"
+   ],
+   "filas": [
+    [
+     "Strategy",
+     "Roles, needs covered by the product, demand strategy"
+    ],
+    [
+     "Design",
+     "Design, availability, capacity, continuity and SLA"
+    ],
+    [
+     "Transition",
+     "Plan and manage change; change and configuration management"
+    ],
+    [
+     "operation",
+     "Operate daily effectively and efficiently; incidents"
+    ],
+    [
+     "CSI",
+     "Continuous improvement with monitoring and feedback surveys"
+    ]
+   ],
+   "nota": "ITIL provides best practices, efficiency, quality, scalability and risk management",
+   "narracion": [
+    "How each phase is applied. In strategy: the roles, the needs covered by the product and the demand strategy. In design: product design, availability, capacity, continuity and S L A. In transition: plan and manage change, with change and configuration management. In operation: operate daily with effectiveness and efficiency, and respond to incidents. And in continuous improvement: monitoring and feedback surveys. ITIL provides best practices, efficiency, quality, scalability and risk management."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Change management",
+   "nodos": [
+    {
+     "titulo": "Application",
+     "texto": "Sales or customer service"
+    },
+    {
+     "titulo": "Assess",
+     "texto": "Impact of change"
+    },
+    {
+     "titulo": "Approve",
+     "texto": "Board and CTO"
+    },
+    {
+     "titulo": "Risks",
+     "texto": "How to handle them"
+    },
+    {
+     "titulo": "Apply",
+     "texto": "and register"
+    }
+   ],
+   "pie": "A database of changes and configurations is maintained",
+   "narracion": [
+    "Change management is a formal process. First, the change request, from sales or customer service. The impact is evaluated. The board of directors and the C T O approve or reject. If approved, the risks and how to manage them are analyzed. And the change is implemented. A database of changes and configurations is maintained."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Artifacts by stage",
+   "columnas": [
+    "stage",
+    "Artifacts"
+   ],
+   "filas": [
+    [
+     "Strategy",
+     "Vision and mission, market analysis, portfolio, financial documents, PBA"
+    ],
+    [
+     "Design",
+     "Specifications, tools, SLA, security policies"
+    ],
+    [
+     "Transition",
+     "Change plans, impact analysis, configuration reports"
+    ],
+    [
+     "operation",
+     "Procedures and incident reports; proactive and reactive activities"
+    ],
+    [
+     "Continuous improvement",
+     "Performance reports, improvement plans, incident records, monitoring"
+    ]
+   ],
+   "nota": "Demand example: more account movement at the beginning and end of each month",
+   "narracion": [
+    "Artifacts by stage. Strategy: vision and mission, market analysis, portfolio, financial documents and P B A. Design: specifications, tools, S L A and security policies. Transition: change plans, impact analysis and configuration reports. Operation: procedures and incident reports, with proactive and reactive activities. And continuous improvement: performance reports, improvement plans, incident records and monitoring. An example of demand: more account movement at the beginning and end of each month."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If so, who approves or rejects a change request?",
+   "opciones": [
+    "The sales department",
+    "The Board of Directors and the CTO",
+    "Customer service",
+    "The end customer"
+   ],
+   "correcta": "b",
+   "explicacion": "The board of directors and the CTO approve or reject the changes.",
+   "explicacion_voz": "The board of directors and the CTO approve or reject the changes."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which department manages demand through PBA and user profiles?",
+   "opciones": [
+    "Finance",
+    "Development",
+    "Customer service",
+    "Salts"
+   ],
+   "correcta": "d",
+   "explicacion": "Sales manages demand with PBA and user profiles.",
+   "explicacion_voz": "Sales manages demand with PBA and user profiles."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In which phase are SLAs defined and availability, capacity and continuity managed?",
+   "opciones": [
+    "Strategy",
+    "operation",
+    "Design",
+    "Transition"
+   ],
+   "correcta": "c",
+   "explicacion": "Service Design defines SLA, availability, capacity and continuity.",
+   "explicacion_voz": "Service Design defines SLA, availability, capacity and continuity."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "The wallet has already been delivered and a customer asks to add 'scheduled withdrawals'. (a) Which area receives the request and what does it do with it? (b) Describe the steps of change management. (c) Which phase of ITIL and what artifacts are involved?",
+   "narracion_enunciado": "The wallet has already been delivered and a customer asks to add scheduled withdrawals. Which area receives the request and what does it do with it. Describe the steps of change management. And what phase of ITIL and what artifacts are involved.",
+   "solucion": [
+    "**Customer Service** receives the order and generates a **change request** to Development",
+    "**Steps**: request → evaluate impact → approve (Board and CTO) → analyze risks → implement → register",
+    "Phase: **Service Transition** (change and configuration management)",
+    "Artifacts: **change plan, impact analysis, configuration report**; then **CSI** measures satisfaction"
+   ],
+   "narracion_solucion": [
+    "Customer service receives the order and generates a change request towards development. The steps: request, assess impact, approve by board and C T O, analyze risks, implement, and record the change. The phase is Service Transition, with change and configuration management. The artifacts are the change plan, impact analysis, and configuration report. And then, continuous improvement measures customer satisfaction."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Clear roles: **Board, CTO, Finance, Development, Sales, Support**",
+    "ITIL by phase: **strategy, design, transition, operation, CSI**",
+    "**Change**: request → evaluate → approve → risks → implement",
+    "**Demand**: PBA and profiles; peaks at the beginning and end of the month",
+    "**Artifacts** at each stage; change database"
+   ],
+   "narracion": [
+    "Takeaway to the exam: clear roles, from board and C T O to sales and service. ITIL by phase: strategy, design, transition, operation and continuous improvement. The change follows application, evaluation, approval, risks and implementation. The demand is studied with P B A and profiles. And each stage generates its artifacts, with a database of changes."
+   ]
+  }
+ ]
+}

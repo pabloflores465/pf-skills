@@ -1,0 +1,244 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "NoSQL: why, types, CAP-BASE and document databases (+ self-study REST-SOAP-GraphQL-MEAN)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 6",
+   "titulo": "==NoSQL==, CAP, BASE and document databases",
+   "subtitulo": "Plus REST, SOAP, GraphQL and MEAN · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: No S Q L, the CAP theorem, BASE, and document databases. We also review REST, SOAP, GraphQL and the MEAN stack. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Why does NoSQL exist?",
+   "items": [
+    "Huge **volume** of data (big data) and **velocity**",
+    "**Variety:** semi-structured or unstructured data",
+    "**Flexible schema** that changes without heavy migrations",
+    "**Horizontal scalability:** many cheap servers",
+    "Global **high availability**"
+   ],
+   "pie": "Types: document, key-value, columnar, hierarchical, graph, time series.",
+   "narracion": [
+    "NoSQL arises from needs that the relational model solves poorly or expensively: huge data volume, velocity, variety of semi-structured data, flexible schema, horizontal scalability with many cheap servers, and global high availability.",
+    "The types are: document, key value, columnar, hierarchical, graph and time series."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "ACID versus BASE and the CAP theorem",
+   "a": {
+    "tag": "ACID (relational)",
+    "titulo": "Strict consistency",
+    "items": [
+     "Atomicity, Consistency, Isolation, Durability",
+     "Vertical scaling",
+     "Fixed schema, joins"
+    ]
+   },
+   "b": {
+    "tag": "BASE (NoSQL)",
+    "color": "verde",
+    "titulo": "Availability first",
+    "items": [
+     "Basically Available",
+     "soft state",
+     "eventual consistency",
+     "Horizontal scaling"
+    ]
+   },
+   "pie": "**CAP:** when there is a network partition (P), you choose between **Consistency** and **Availability**.",
+   "narracion": [
+    "Many NoSQL databases relax ACID in favor of availability and scalability. Their model is called BASE: basically available, soft state and eventual consistency.",
+    "The CAP theorem says that, in a distributed system, when a network partition occurs, you have to choose between consistency and availability.",
+    "With nuances: Mongo, for example, already has transactions."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SQL versus NoSQL",
+   "columnas": [
+    "Aspect",
+    "Relational",
+    "NoSQL"
+   ],
+   "filas": [
+    [
+     "Scheme",
+     "Fixed",
+     "Flexible"
+    ],
+    [
+     "Scaling",
+     "Vertical",
+     "Horizontal"
+    ],
+    [
+     "Relationships",
+     "Joins",
+     "Embedded or aggregated data"
+    ],
+    [
+     "Consistency",
+     "ACID",
+     "BASE (with nuances)"
+    ],
+    [
+     "Ad hoc queries",
+     "Very powerful",
+     "More limited"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "There is no \"best\" one: **polyglot persistence** (Amazon uses several at once) or **hybrid** systems.",
+   "narracion": [
+    "Comparing: the relational one has a fixed schema, scales vertically, uses joins and guarantees A C I D, with very powerful ad hoc queries. NoSQL has a flexible schema, scales horizontally, embeds data, uses BASE with nuances and has more limited queries.",
+    "Neither is the best overall. Amazon, for example, uses several at once: that is called polyglot persistence. There are also hybrid systems."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Documents versus key-value",
+   "a": {
+    "tag": "Documents",
+    "color": "verde",
+    "titulo": "The DB understands the content",
+    "items": [
+     "JSON, BSON, XML, YAML",
+     "Queries and indexes by field",
+     "A unique _id per document",
+     "MongoDB, CouchDB"
+    ]
+   },
+   "b": {
+    "tag": "Key-value",
+    "titulo": "The value is opaque",
+    "items": [
+     "Search is only by key",
+     "You didn't want to over the value",
+     "Very fast and simple",
+     "Redis, DynamoDB"
+    ]
+   },
+   "pie": "In document databases **there is no FK** with integrity enforced by the engine: the application maintains the reference.",
+   "narracion": [
+    "A document database stores complete, self-describing documents, in J S O N, B S O N, X M L or Y A M L. The database understands the structure, so it can be queried and indexed by fields. Each document has a unique identifier, but there are no foreign keys with integrity enforced by the engine: the application maintains the references.",
+    "In key value, on the other hand, the value is opaque: the database does not know what it contains, and search is only by key."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Relational versus documents: comments",
+   "codigo": "-- Relational: table + recursive joins\ncomment(id, post_id, parent_id,\n        user, text)\n\n// Documents: a single document per post\n{ _id: 1, title: \"Hello\",\n  comments: [\n    { user: \"ana\", text: \"Good\",\n      replies: [ { user: \"luis\", text: \"Yes\" } ] }\n  ] }",
+   "nota": "Documents: **a single read**. Cost: duplication and harder cross-collection queries.",
+   "narracion": [
+    "The comments example. In relational, a table is used with a key to the post and to the parent comment, and they are read with recursive joins.",
+    "In documents, the post carries an array of nested comments, with their replies, and everything is obtained in a single read. The cost is duplication and the fact that cross-collection queries are difficult."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Self-study: web services and MEAN",
+   "columnas": [
+    "Topic",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "REST",
+     "Stateless architectural style; HTTP verbs = CRUD; JSON"
+    ],
+    [
+     "SOAP",
+     "XML protocol: Envelope, Header, Body; WSDL contract"
+    ],
+    [
+     "GraphQL",
+     "A single endpoint; the client requests only the fields it needs"
+    ],
+    [
+     "MEAN",
+     "MongoDB + Express + Angular + Node.js: JSON end to end"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "REST: GET read, POST create, PUT replace, PATCH modify, DELETE delete. SOAP fits banking and government because of security and formal contracts.",
+   "narracion": [
+    "From self-study. REST is an architectural style, not a protocol: stateless, with HTTP verbs for crud, and usually J S O N. SOAP is a protocol based on X M L, with envelope, header and body, and a mandatory contract called W S D L; it is used in banking and government.",
+    "GraphQL has a single endpoint, and the client requests exactly the fields it needs, avoiding fetching too much or too little.",
+    "The MEAN stack is MongoDB, Express, Angular and Node dot J S: J S O N end to end, with a single language."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A global shopping cart system must keep accepting writes even if there is a network failure between data centers. What does it prioritize according to CAP?",
+   "opciones": [
+    "Immediate consistency, even if the service stops",
+    "Availability, accepting eventual consistency",
+    "Fixed schema with joins",
+    "ACID transactions on a single server"
+   ],
+   "correcta": "b",
+   "explicacion": "With a network partition, it prioritizes availability (BASE, eventual consistency).",
+   "explicacion_voz": "With a network partition, availability is prioritized, with eventual consistency, as in the BASE model."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An app stores user profiles with different fields each and needs to search by any field in the profile. Which type of DB is suitable?",
+   "opciones": [
+    "Pure key-value, with the profile as an opaque value",
+    "A relational table with 200 columns",
+    "A shared spreadsheet",
+    "Document, such as MongoDB"
+   ],
+   "opciones_voz": "a: pure key value, with the profile as an opaque value. b: a relational table with two hundred columns. c: a shared spreadsheet. d: document, such as Mongo D B.",
+   "correcta": "d",
+   "explicacion": "Flexible schema + queries and indexes by field = document database.",
+   "explicacion_voz": "Flexible schema plus queries and indexes by field: a document database."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A bank integrates systems with formal contracts, security and transactions between companies. Which web service style fits best?",
+   "opciones": [
+    "GraphQL with one endpoint",
+    "REST without a contract",
+    "SOAP with WSDL",
+    "CSV files by email"
+   ],
+   "opciones_voz": "a: GraphQL with one endpoint. b: REST without a contract. c: SOAP with W S D L. d: C S V files by email.",
+   "correcta": "c",
+   "explicacion": "SOAP provides a WSDL contract, WS-* security and transactions: typical in banking and government.",
+   "explicacion_voz": "SOAP provides a W S D L contract, security standards and transactions, typical in banking and government."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Guatemalan e-commerce startup wants to store a **catalog** with different attributes per product, very fast **carts**, and **billing** with strict integrity. ==What architecture do you propose?==",
+   "narracion_enunciado": "Applied case. A Guatemalan e-commerce startup wants to store a catalog with different attributes per product, very fast shopping carts, and billing with strict integrity. What architecture do you propose?",
+   "solucion": [
+    "**Catalog:** **document** database (flexible schema, indexes by field)",
+    "**Carts and sessions:** **key-value** (fast response by key)",
+    "**Billing:** **relational** database (ACID, FK, SQL)",
+    "It is **polyglot persistence** or a hybrid system, like Amazon",
+    "API with **REST** and JSON; the team can use the **MEAN** stack"
+   ],
+   "narracion_solucion": "Proposal. The catalog goes in a document database, because of its flexible schema and indexes by field. Carts and sessions go in key value, because of fast response by key. Billing stays in a relational database, because of A C I D, foreign keys and S Q L. That is polyglot persistence, as Amazon does. And it is exposed with a REST A P I in J S O N, possibly using the MEAN stack."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "NoSQL: **volume, velocity, variety**, horizontal scaling, flexible schema",
+    "**CAP:** with a partition you choose consistency or availability · **BASE** vs ACID",
+    "**Documents:** the DB understands the content; **key-value:** opaque value",
+    "Documents: not enforced FK; the application maintains the reference",
+    "**REST** (JSON) · **SOAP** (XML, WSDL) · **GraphQL** · **MEAN**"
+   ],
+   "narracion": [
+    "For the exam: No S Q L arises from volume, velocity and variety, with horizontal scaling and flexible schema. CAP forces a choice between consistency and availability, and BASE opposes A C I D. In documents the database understands the content, and in key value the value is opaque. REST uses J S O N, SOAP uses X M L with W S D L, GraphQL requests only the necessary fields, and MEAN is JavaScript end to end. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

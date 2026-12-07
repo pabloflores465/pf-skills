@@ -1,0 +1,295 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "GoF design patterns - creational, structural and behavioral",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 9",
+   "titulo": "GoF ==design== patterns",
+   "subtitulo": "Creational · structural · behavioral · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: design patterns from the Gang of Four, known as GoF. We will look at the three groups: creational, structural and behavioral, with their most important patterns. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a design pattern?",
+   "items": [
+    "**Pattern:** a model that is taken to reproduce an equal or similar element",
+    "**Design pattern:** a strategy that offers a **solution to a problem**, with a structural scheme",
+    "**Gang of Four** (Gamma, Helm, Johnson, Vlissides, 1994): **23 patterns**",
+    "Three groups: **creation**, **structure** and **behavior**"
+   ],
+   "pie": "They rely on the single responsibility and open/closed principles. Frequent drawback: more classes and interfaces, more complexity.",
+   "narracion": [
+    "A pattern is a model that is taken to reproduce another equal or similar element. A design pattern is a strategy that offers solutions to problems, and is expressed with a structural scheme for building a system.",
+    "The GoF patterns were defined by Gamma, Helm, Johnson and Vlissides in nineteen ninety-four. There are twenty-three, in three groups according to the nature of the problem: creation, structure and behavior.",
+    "They rely on the single responsibility and open/closed principles. And their most frequent drawback is that they add classes and interfaces, and therefore complexity."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Creational patterns: how objects are created",
+   "columnas": [
+    "pattern",
+    "What it does"
+   ],
+   "filas": [
+    [
+     "Factory Method",
+     "You define an interface for creating an object and lets subclasses decide what to instantiate"
+    ],
+    [
+     "Abstract Factory",
+     "Creates families of related objects without specifying their concrete classes"
+    ],
+    [
+     "Builder",
+     "Separates the construction of an object from its representation"
+    ],
+    [
+     "Prototype",
+     "Creates a duplicate object, a clone of another"
+    ],
+    [
+     "Singleton",
+     "Ensures that a class has a single instance"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Creational patterns deal with the mechanisms of object creation, to create them in a controlled way. Factory Method defines an interface for creating an object, and lets subclasses decide which class to instantiate. Abstract Factory creates families of related objects, without specifying their concrete classes, and guarantees that the products of a factory are compatible.",
+    "The builder separates the construction of an object from its representation. The prototype creates a duplicate object, a clone. And the singleton ensures that a class has a single instance."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Singleton: a single instance",
+   "a": {
+    "tag": "Pros",
+    "color": "verde",
+    "items": [
+     "Certainty that the class has a single instance",
+     "A global access point to it",
+     "It is initialized only the first time (lazy initialization)"
+    ]
+   },
+   "b": {
+    "tag": "Cons",
+    "color": "rojo",
+    "items": [
+     "The **multiple threads** problem must be solved",
+     "It violates the **single responsibility** principle: the pattern solves two problems"
+    ]
+   },
+   "pie": "Typical problem: the application needs one, and only one, instance of an object with slow initialization and global access.",
+   "narracion": [
+    "The singleton is used when the application needs one, and only one, instance of an object, with global access and slow initialization. It ensures a single instance, provides a global access point, and is initialized only the first time.",
+    "But the multiple threads problem must be solved, and it also violates the single responsibility principle, because the pattern solves two problems."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Structural patterns: how entities relate",
+   "columnas": [
+    "pattern",
+    "What it does"
+   ],
+   "filas": [
+    [
+     "Adapter",
+     "Converts the interface of a class into another one that the client expects"
+    ],
+    [
+     "Bridge",
+     "Separates the abstraction of an object from its implementation"
+    ],
+    [
+     "Composite",
+     "Tree of simple and composite objects treated uniformly (e.g. directories)"
+    ],
+    [
+     "Decorator",
+     "Adds responsibilities to objects dynamically"
+    ],
+    [
+     "facade",
+     "A single class that simplifies a complete complex subsystem"
+    ],
+    [
+     "Flyweight",
+     "Minimizes memory by sharing data between similar objects"
+    ],
+    [
+     "Proxy",
+     "A substitute object that references another object"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Structural patterns make design easier, by identifying a simple way to relate entities. The adapter converts the interface of a class into another one that the client expects. The bridge separates the abstraction from its implementation. The composite forms a tree of simple and composite objects, which are treated uniformly, like directories.",
+    "The decorator adds responsibilities to objects dynamically. The facade is a single class that simplifies a complex subsystem, although it can become an all-powerful object. Flyweight minimizes memory use by sharing data. And the proxy is a substitute object that references another."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Adapter: its four components",
+   "nodos": [
+    {
+     "titulo": "client",
+     "texto": "use the target interface"
+    },
+    {
+     "titulo": "Target interface",
+     "texto": "the operations the client expectations"
+    },
+    {
+     "titulo": "Adapter",
+     "texto": "implements the target and wraps the adaptee"
+    },
+    {
+     "titulo": "Adapt",
+     "texto": "existing class with an incompatible interface"
+    }
+   ],
+   "pie": "Very useful for integrating **third-party libraries or legacy code**. Drawback: it adds new interfaces and classes, and sometimes it is simpler to change the service class.",
+   "narracion": [
+    "The adapter acts as a bridge between two classes that could not communicate because they have incompatible interfaces. It is very useful for incorporating third-party libraries or legacy code.",
+    "It has four components: the client, which uses the target interface; the target interface, with the operations the client expects; the adaptee, which is the existing class with the incompatible interface; and the adapter, which implements the target and internally uses the adaptee. Its drawback is that it increases complexity."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Behavioral patterns: communication and responsibilities",
+   "columnas": [
+    "pattern",
+    "What it does"
+   ],
+   "filas": [
+    [
+     "Chain of Responsibility",
+     "Passes a request along a chain of objects"
+    ],
+    [
+     "command",
+     "Encapsulates a request as an object and passes it to the invoker"
+    ],
+    [
+     "Iterator",
+     "Traverses a collection sequentially without knowing its structure"
+    ],
+    [
+     "Observer",
+     "Automatically notifies dependents when the subject changes"
+    ],
+    [
+     "State",
+     "Changes an object's behavior when its internal state changes"
+    ],
+    [
+     "Strategy",
+     "Chooses an algorithm from a family at runtime"
+    ]
+   ],
+   "nota": "Also: **Interpreter**, **Mediator**, **Memento**, **Visitor** and **Template Method**: 11 in total.",
+   "revelar_filas": true,
+   "narracion": [
+    "Behavioral patterns deal with communication and responsibilities between objects. There are eleven. The chain of responsibility passes a request along a chain of objects. The command encapsulates a request as an object. The iterator traverses a collection sequentially without knowing its structure.",
+    "The observer automatically notifies dependents when the subject changes. The state changes an object's behavior when its internal state changes. And the strategy chooses an algorithm from a family at runtime. The other five are interpreter, mediator, memento, visitor and template method."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Observer versus Strategy",
+   "a": {
+    "tag": "Observer",
+    "titulo": "One to many, with automatic notification",
+    "items": [
+     "A subject publishes its changes and the observers update themselves",
+     "Open/closed: new subscribers without touching the notifier",
+     "Drawback: subscribers are notified in random order"
+    ]
+   },
+   "b": {
+    "tag": "Strategy",
+    "color": "verde",
+    "titulo": "Interchangeable algorithms",
+    "items": [
+     "The client chooses an algorithm from a family at runtime",
+     "Replaces inheritance with composition",
+     "Drawback: not worth it with few algorithms that rarely change"
+    ]
+   },
+   "narracion": [
+    "In the observer, a subject object publishes the changes of its state, and the observers that depend on it are notified automatically. It allows adding subscribers without touching the notifier, but subscribers are notified in random order.",
+    "In the strategy, the client chooses an algorithm from a family, at runtime. It allows replacing inheritance with composition, but if there are few algorithms that hardly change, it complicates the program unnecessarily."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An app needs exactly one instance of the configuration manager, accessible from all the code. Which pattern is suitable?",
+   "opciones": [
+    "Factory Method",
+    "Adapter",
+    "Singleton",
+    "Observer"
+   ],
+   "correcta": "c",
+   "explicacion": "A single instance with global access: Singleton (creational).",
+   "explicacion_voz": "A single instance with a global access point is the singleton pattern, which is creational."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A third-party payments library whose interface does not match the one the system expects must be integrated, without modifying it. Which pattern do you use?",
+   "opciones": [
+    "Adapter",
+    "facade",
+    "Strategy",
+    "Prototype"
+   ],
+   "correcta": "a",
+   "explicacion": "Adapter: wraps the incompatible class with the interface the client expects.",
+   "explicacion_voz": "The adapter wraps the incompatible class with the interface the client expects. The facade, on the other hand, simplifies a subsystem, and does not convert interfaces."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A sales system must calculate discounts with different algorithms (by season, by customer) and choose them at runtime. Which pattern is suitable?",
+   "opciones": [
+    "Singleton",
+    "Composite",
+    "Observer",
+    "Strategy"
+   ],
+   "correcta": "d",
+   "explicacion": "Interchangeable algorithms at runtime: Strategy (behavioral).",
+   "explicacion_voz": "Choosing an algorithm from a family at runtime is the strategy pattern, which is behavioral."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An online store needs: (1) notify subscribed customers by email and push when a product is back in stock, (2) integrate a shipping service with an incompatible API, (3) choose payment by card, transfer or wallet depending on the customer, (4) a single instance of the log registry. ==Assign the GoF pattern and its category to each need.==",
+   "narracion_enunciado": "Applied case. An online store needs: one, notify subscribed customers by email and push notification when a product is back in stock. Two, integrate a shipping service with an incompatible A P I. Three, choose payment by card, transfer or wallet depending on the customer. And four, a single instance of the log registry. Assign the G-O-F pattern and its category to each need.",
+   "solucion": [
+    "(1) **Observer** (behavioral): subscribed customers are notified automatically",
+    "(2) **Adapter** (structural): wraps the service API with the expected interface",
+    "(3) **Strategy** (behavioral): the payment algorithm is swapped at runtime",
+    "(4) **Singleton** (creational): a single instance with global access; beware of threads",
+    "Common risk: more classes and interfaces = more complexity; apply only if the problem justifies it"
+   ],
+   "narracion_solucion": "Proposal. To notify subscribed customers, the observer pattern, which is behavioral: subscribers are notified automatically when the product is back in stock. To integrate the shipping service with an incompatible A P I, the adapter, which is structural, and wraps the A P I with the interface the system expects. To choose the payment method, the strategy, which is behavioral, and swaps the algorithm at runtime. And for the log registry, the singleton, which is creational, with a single instance and global access, taking care with multiple threads. The common risk is that more classes and interfaces mean more complexity, so they are applied only if the problem justifies it."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**GoF:** 23 patterns in 3 groups: **creation**, **structure**, **behavior**",
+    "**Creational:** Factory Method, Abstract Factory, Builder, Prototype, **Singleton**",
+    "**Structural:** **Adapter**, Bridge, Composite, Decorator, Facade, Flyweight, Proxy",
+    "**Behavioral:** Chain, Command, Iterator, **Observer**, State, **Strategy**, Visitor…",
+    "Common drawback: **more classes and interfaces = more complexity**"
+   ],
+   "narracion": [
+    "To take to the exam: there are twenty-three patterns in three groups. Creational ones include Factory Method, Abstract Factory, Builder, Prototype and Singleton. Structural ones include Adapter, Bridge, Composite, Decorator, Facade, Flyweight and Proxy. And behavioral ones include Chain of Responsibility, Command, Iterator, Observer, State, Strategy and Visitor. The common drawback is that more classes and interfaces mean more complexity. Good luck in your private exam!"
+   ]
+  }
+ ]
+}

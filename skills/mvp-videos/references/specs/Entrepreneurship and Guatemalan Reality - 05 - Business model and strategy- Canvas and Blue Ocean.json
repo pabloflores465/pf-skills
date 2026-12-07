@@ -1,0 +1,198 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "Business model and strategy: Canvas and Blue Ocean",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 5",
+   "titulo": "Business model and strategy: Canvas and Blue Ocean",
+   "subtitulo": "Business Model Canvas, value curve, ERIC and positioning",
+   "narracion": [
+    "In this video we see how to design a business model with Osterwalder and Pigneur's Business Model Canvas, how to differentiate yourself with the blue ocean strategy, and how to define the market strategy and positioning."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Business Model Canvas: the 9 blocks",
+   "columnas": [
+    "block",
+    "Key questions"
+   ],
+   "filas": [
+    [
+     "Customer segments",
+     "Who do we create value for?"
+    ],
+    [
+     "Value proposition",
+     "What problem do we solve and how?"
+    ],
+    [
+     "Channels and relationships",
+     "How do we reach and relate?"
+    ],
+    [
+     "Income sources",
+     "How and how much does the client pay?"
+    ],
+    [
+     "Resources, activities, partners and costs",
+     "How do we operate and how much does it cost?"
+    ]
+   ],
+   "nota": "Course textbook: Business Model Generation, Osterwalder and Pigneur",
+   "narracion": [
+    "The Business Model Canvas has nine blocks, from the course textbook, Business Model Generation. Customer segments: who we create value for. Value proposition: what problem we solve and how. Channels and relationships: how we reach the client and relate. Sources of income: how and how much you pay. And resources, activities, partners and costs, which describes how we operate and how much it costs."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Red ocean vs blue ocean",
+   "a": {
+    "tag": "red ocean",
+    "color": "rojo",
+    "items": [
+     "Mercado **saturado**",
+     "**Compete** for the same customers",
+     "**Cost or differentiation**: choose one"
+    ]
+   },
+   "b": {
+    "tag": "blue ocean",
+    "color": "verde",
+    "items": [
+     "**new** market, without direct competition",
+     "Make the competition **irrelevant**",
+     "**Differentiation and low cost** at the same time"
+    ]
+   },
+   "narracion": [
+    "In the red ocean the market is saturated, there is competition for the same customers and the choice is between cost or differentiation.",
+    "In the blue ocean the market is new, without direct competition, the competition is made irrelevant and differentiation and low cost are achieved at the same time. It is the idea of the book Blue Ocean Strategy, by Kim and Mauborgne."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "ERIC matrix and value curve",
+   "columnas": [
+    "action",
+    "Ask"
+   ],
+   "filas": [
+    [
+     "Eliminate",
+     "What industry factor no longer contributes?"
+    ],
+    [
+     "Reduce",
+     "What to lower below standard?"
+    ],
+    [
+     "Increase",
+     "What to raise above the standard?"
+    ],
+    [
+     "Create",
+     "What factor was never offered?"
+    ]
+   ],
+   "nota": "The value curve compares your offer to the industry on each factor",
+   "narracion": [
+    "The E R I C matrix guides the redesign. Eliminate: what industry factor no longer contributes. Reduce: what to lower below standard. Increase: what to raise above the standard. And create: what factor was never offered. The value curve compares your offering to the industry on each factor, and the new curve should look different."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Market strategy and positioning",
+   "nodos": [
+    {
+     "titulo": "Segment",
+     "texto": "Split the market"
+    },
+    {
+     "titulo": "Choose",
+     "texto": "Target segment"
+    },
+    {
+     "titulo": "position",
+     "texto": "Place in the mind"
+    },
+    {
+     "titulo": "mix",
+     "texto": "Product, price, place, promotion"
+    }
+   ],
+   "pie": "Positioning = what place does your brand occupy in the customer's mind compared to the competition",
+   "narracion": [
+    "The market strategy follows four steps. Segment, dividing the market into groups. Choose the target segment. Position, that is, the place the brand occupies in the customer's mind compared to the competition. And define the marketing mix: product, price, place and promotion."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many blocks does the Business Model Canvas have?",
+   "opciones": [
+    "Nine",
+    "Four",
+    "seven",
+    "Twelve"
+   ],
+   "correcta": "a",
+   "explicacion": "The Canvas has nine blocks.",
+   "explicacion_voz": "The Canvas has nine blocks."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a blue ocean, the company seeks:",
+   "opciones": [
+    "Compete only on price",
+    "Imitate the leader",
+    "Copy the competition's model",
+    "Differentiation and low cost at the same time"
+   ],
+   "correcta": "d",
+   "explicacion": "The blue ocean combines differentiation and low cost in a new market.",
+   "explicacion_voz": "The blue ocean combines differentiation and low cost in a new market."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the ERIC matrix, what does the R stand for?",
+   "opciones": [
+    "Replicate",
+    "Reduce",
+    "Repeat",
+    "Make profitable"
+   ],
+   "correcta": "b",
+   "explicacion": "ERIC = Delete, Reduce, Increase, Create.",
+   "explicacion_voz": "ERIC = Delete, Reduce, Increase, Create."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A startup wants to sell coffee in a market where all coffee shops compete on price and variety. It offers coffees in compostable capsules, without premises, for a monthly subscription. (a) Classify your decisions in ERIC. (b) Is the ocean red or blue? (c) Which Canvas block changes the most?",
+   "narracion_enunciado": "A startup wants to sell coffee in a market where all coffee shops compete on price and variety. It offers coffees in compostable capsules, without premises, for a monthly subscription. Classify your decisions in E R I C. Say if it is a red or blue ocean. And which Canvas block changes the most.",
+   "solucion": [
+    "**Delete**: location and counter service · **Reduce**: menu variety",
+    "**Increase**: convenience and sustainability **Create**: subscription with compostable capsules",
+    "It is **blue ocean**: new space with low cost and differentiation",
+    "**value proposition**, **channels** (home delivery) and **revenue** (subscription) change more"
+   ],
+   "narracion_solucion": [
+    "The premises and counter service are eliminated, and the variety of the menu is reduced. Convenience and sustainability are increased, and a subscription is created with compostable capsules. It is a blue ocean: a new space with low cost and differentiation. In the Canvas, the value proposition, the channels, for home delivery, and the income, for the subscription, change more."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**BMC**: nine blocks, value proposition to the center",
+    "**Red ocean**: compete · **blue**: create new market",
+    "**ERIC**: eliminate, reduce, increase, create",
+    "**Value curve**: your offer vs the industry",
+    "**Positioning**: place in the customer's mind"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The Business Model Canvas has nine blocks, with the value proposition at the center. The red ocean is to compete, and the blue ocean is to create a new market. The E R I C matrix is eliminate, reduce, increase and create. The value curve compares your offer with the industry. And positioning is the place your brand occupies in the customer's mind."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "curso": "Engineering Economics",
+ "tema": "MARR/WACC and present value of alternatives with equal lives",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Engineering Economics · Topic 8",
+   "titulo": "MARR/WACC and present value of alternatives with equal lives",
+   "subtitulo": "Types of projects, minimum rate and comparison by PV",
+   "narracion": [
+    "In this video we see the types of projects, how the minimum attractive rate of return is determined with the weighted average cost of capital, and how to compare alternatives with equal lives using present value."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Project types",
+   "a": {
+    "tag": "Independent",
+    "color": "verde",
+    "items": [
+     "Its execution **does not depend** on others",
+     "One **does not affect** the other",
+     "Only restriction: the **budget**",
+     "**all** those with VP ≥ 0 are accepted"
+    ]
+   },
+   "b": {
+    "tag": "Mutually exclusive",
+    "color": "rojo",
+    "items": [
+     "Choosing one **prevents** from doing others",
+     "They compete for the **same purpose**",
+     "Compare and choose **only one**",
+     "The one with **highest VP** is chosen"
+    ]
+   },
+   "narracion": [
+    "Independent projects do not depend on others, one does not affect the other, and the only restriction is the budget. All those with a present value greater than or equal to zero are accepted.",
+    "Mutually exclusive projects compete for the same purpose: choosing one prevents the others from being realized. Only one is compared and chosen, the one with the highest present value."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "TMAR and CPPC (WACC)",
+   "formulas": [
+    {
+     "nombre": "balance sheets",
+     "expr": "Assets = Liabilities + Equity",
+     "nota": "capital sources finance assets"
+    },
+    {
+     "nombre": "CPPC / WACC",
+     "expr": "WACC = Σ (weight_{j} × cost_{j})",
+     "nota": "weighted average cost of each capital source"
+    },
+    {
+     "nombre": "Example",
+     "expr": "40 % deuda a 10 % + 60 % capital a 15 % = 13 %",
+     "nota": "0.40 × 10 + 0.60 × 15 = 4 + 9 = 13 %"
+    }
+   ],
+   "narracion": [
+    "Before evaluating, the minimum attractive rate of return is determined. It starts from the balance sheet: assets equal liabilities plus capital, that is, the sources of capital finance the assets. The weighted average cost of capital, or W A C C, is the weighted average of the cost of each source. For example, forty percent debt at ten percent and sixty percent equity at fifteen percent equals thirteen percent. This rate is used to evaluate the project."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Present value with equal lives (Chapter 5)",
+   "pasos": [
+    {
+     "titulo": "Draw the flow chart for each alternative",
+     "texto": ""
+    },
+    {
+     "titulo": "Convert each flow to the present with rate i",
+     "texto": ""
+    },
+    {
+     "titulo": "Add: initial cost + operation (P/A) + salvage (P/F)",
+     "texto": ""
+    },
+    {
+     "titulo": "Compare VP: choose the largest (least negative)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "With equal lives, the projects span the same time. First, the flow chart for each alternative is drawn.",
+    "Each flow is passed to the present with rate i.",
+    "Add the initial cost, the operation carried out with P over A, and the salvage carried out with P over F.",
+    "And the present value is compared: the largest is chosen, that is, the least negative when they are costs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Class example: lights of a court (i = 10%, 5 years)",
+   "columnas": [
+    "Alternative",
+    "Cost · Operation · Salvage",
+    "VP"
+   ],
+   "filas": [
+    [
+     "LED",
+     "2,500 · 900/year · 200",
+     "−5,787.52"
+    ],
+    [
+     "Halogen",
+     "3,500 · 700/year · 350",
+     "−5,936.23"
+    ],
+    [
+     "Xenon",
+     "6,000 · 50/year · 100",
+     "−6,127.45"
+    ]
+   ],
+   "nota": "LED: −2,500 − 900(3.7908) + 200(0.6209) · LED is chosen (highest VP)",
+   "narracion": [
+    "Class example: the lights of a court, with a rate of ten percent and five years. The LEDs cost two thousand five hundred, with operation of nine hundred a year and salvage of two hundred: present value of minus five thousand seven hundred eighty-seven and fifty-two. The halogen ones, three thousand five hundred, seven hundred a year and three hundred fifty: minus five thousand nine hundred thirty-six and twenty-three. Xenon, six thousand, fifty a year and one hundred: minus six thousand one hundred twenty-seven and forty-five. LED is chosen, which has the highest present value."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Decision rule",
+   "a": {
+    "tag": "Two or more alternatives",
+    "color": "verde",
+    "items": [
+     "Choose the one with **highest VP**",
+     "With only costs, the **lowest cost** equivalent",
+     "Consider the option of **doing nothing**"
+    ]
+   },
+   "b": {
+    "tag": "Only one alternative",
+    "color": "rojo",
+    "items": [
+     "Accept if **VP ≥ 0**",
+     "If VP < 0, **reject**",
+     "Independent projects: **all** those with VP ≥ 0"
+    ]
+   },
+   "narracion": [
+    "With two or more alternatives, the one with the highest present value is chosen. With only costs, the one with the lowest equivalent cost, and the option of doing nothing must also be considered.",
+    "With a single alternative, it is accepted if the present value is greater than or equal to zero, and it is rejected if it is less. In independent projects, all projects with a present value greater than or equal to zero are accepted."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A project whose execution does not depend on others is called:",
+   "opciones": [
+    "Mutually exclusive",
+    "Dependent",
+    "Independent",
+    "Quota"
+   ],
+   "correcta": "c",
+   "explicacion": "Independent: its execution does not affect or depend on others.",
+   "explicacion_voz": "Independent: its execution does not affect or depend on others."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With alternatives of equal costs and lives, the following is chosen:",
+   "opciones": [
+    "Highest VP (least negative)",
+    "Less wild",
+    "Higher initial cost",
+    "Greater number of periods"
+   ],
+   "correcta": "a",
+   "explicacion": "The highest present value is chosen, that is, the least negative.",
+   "explicacion_voz": "The highest present value is chosen, that is, the least negative."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The CPPC (WACC) is:",
+   "opciones": [
+    "The cost of debt",
+    "The inflation rate",
+    "The risk-free rate",
+    "The weighted average costs of capital sources"
+   ],
+   "correcta": "d",
+   "explicacion": "The WACC weights the cost of each source by its share of capital.",
+   "explicacion_voz": "The WACC weights the cost of each source by its share of capital."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Two machines with a life of 4 years and rate i = 12%. Machine A: cost Q20,000, operation Q3,000/year, salvage Q4,000. Machine B: cost Q15,000, operation Q4,500/year, salvage Q2,000. (a) Calculate the PV of each one. (b) Which one is appropriate? (c) What factors did you use?",
+   "narracion_enunciado": "Two machines with a life of four years and a rate of twelve percent. Machine A costs twenty thousand, with operation of three thousand a year and salvage of four thousand. Machine B costs fifteen thousand, with operation of four thousand five hundred a year and salvage of two thousand. Calculate the present value of each one. Say which one is best. And what factors did you use.",
+   "solucion": [
+    "P/A (12 %, 4) = **3.0373** · P/F (12 %, 4) = **0.6355**",
+    "VP A = −20,000 − 3,000(3.0373) + 4,000(0.6355) = **−Q26,569.98**",
+    "VP B = −15,000 − 4,500(3.0373) + 2,000(0.6355) = **−Q27,397.04**",
+    "**A is suitable**: higher PV (less negative) · **(P/A)** and **(P/F)** factors"
+   ],
+   "narracion_solucion": [
+    "The factor P over A at twelve percent and four years is three point zero three seven three, and P over F is zero point six three five five. The present value of A is minus twenty thousand, minus three thousand times three point zero three seven three, plus four thousand times zero point six three five five: minus twenty-six thousand five hundred sixty-nine and ninety-eight. That of B is minus twenty-seven thousand three hundred ninety-seven point zero four. A is convenient, because it has the highest present value, the least negative. The factors used are P over A and P over F."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Independent**: accept all with VP ≥ 0",
+    "**Exclusive**: choose **one**, the one with the highest VP",
+    "**WACC** = weighted average of capital sources",
+    "PV = initial cost + operation(**P/A**) + salvage(**P/F**)",
+    "Always consider the option of **doing nothing**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: Independent projects are accepted if their present value is greater than or equal to zero. In mutually exclusive ones, one is chosen, the one with the highest present value. The W A C C is the weighted average of the capital sources. The present value is initial cost, plus operation with P over A, plus salvage with P over F. And you always have to consider the option of doing nothing."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "curso": "Security",
+ "tema": "Cryptography and PKI",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 6",
+   "titulo": "==Cryptography== and PKI",
+   "subtitulo": "Symmetric · asymmetric · hash · CA and RA · certificates · attacks",
+   "narracion": [
+    "Security review. Topic six: cryptography and P K I. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Families of cryptographic algorithms",
+   "columnas": [
+    "Family",
+    "Key",
+    "Examples",
+    "Use"
+   ],
+   "filas": [
+    [
+     "**Symmetric**",
+     "**A single** shared key",
+     "AES, 3DES, ChaCha20",
+     "**Encrypt data** (fast)"
+    ],
+    [
+     "**Asymmetric**",
+     "**Pair**: public and private",
+     "RSA, ECC, Diffie-Hellman",
+     "**Keys, signatures**"
+    ],
+    [
+     "**Hash**",
+     "**No key** (one-way)",
+     "SHA-256 (MD5 and SHA-1 broken)",
+     "**Integrity**, passwords"
+    ],
+    [
+     "**Digital signature**",
+     "Private signs, **public verifies**",
+     "RSA, ECDSA",
+     "**Authenticity and non-repudiation**"
+    ]
+   ],
+   "nota": "Kerckhoffs' principle: security must lie in the key, not in hiding the algorithm",
+   "narracion": [
+    "The symmetric family uses a single shared key; examples are A E S, triple D E S and ChaCha twenty; it serves to encrypt data quickly. The asymmetric family uses a key pair, public and private; examples are R S A, E C C and Diffie Hellman; it serves for keys and signatures. The hash uses no key, it is one-way; examples are S H A two hundred fifty-six, and M D five and S H A one are already broken; it serves for integrity and passwords. And the digital signature: the private key signs and the public key verifies; it provides authenticity and non-repudiation. According to Kerckhoffs' principle, security must lie in the key, not in hiding the algorithm."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Symmetric vs asymmetric",
+   "a": {
+    "tag": "Symmetric",
+    "color": "verde",
+    "items": [
+     "**Same key** encrypts and decrypts",
+     "**Very fast**: ideal for large volumes",
+     "Problem: **sharing the key** securely",
+     "With **n** people: **n(n − 1)/2** keys"
+    ]
+   },
+   "b": {
+    "tag": "Asymmetrical",
+    "items": [
+     "**Public** (shared) and **private** (kept)",
+     "**Slower**: uses heavy mathematics",
+     "Solves **key distribution** and **signatures**",
+     "With **n** people: **n pairs** of keys"
+    ]
+   },
+   "narracion": [
+    "In symmetric encryption, the same key encrypts and decrypts. It is very fast, ideal for large volumes. Its problem is sharing the key securely. With n people, n times n minus one over two keys are needed.",
+    "In asymmetric encryption there is a public key, which is shared, and a private key, which is kept. It is slower. It solves key distribution and signatures. With n people, n key pairs are needed."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Hybrid encryption (how TLS works)",
+   "pasos": [
+    {
+     "titulo": "1. The server presents its certificate",
+     "texto": "With its public key, signed by a CA"
+    },
+    {
+     "titulo": "2. The client validates the certificate",
+     "texto": "Chain of trust, dates, domain"
+    },
+    {
+     "titulo": "3. A session key is agreed",
+     "texto": "With asymmetric encryption or Diffie-Hellman"
+    },
+    {
+     "titulo": "4. The data travels encrypted",
+     "texto": "With symmetric encryption (AES) using that session key"
+    }
+   ],
+   "narracion": [
+    "Hybrid encryption, how T L S works. One: the server presents its certificate, with its public key, signed by a C A. Two: the client validates the certificate: chain of trust, dates and domain. Three: a session key is agreed, with asymmetric encryption or Diffie Hellman. And four: the data travels encrypted with symmetric encryption, A E S, using that session key."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PKI: public key infrastructure",
+   "columnas": [
+    "components",
+    "function"
+   ],
+   "filas": [
+    [
+     "**CA** (Certificate Authority)",
+     "**Signs the certificates**: it is the trusted entity"
+    ],
+    [
+     "**RA** (Registration Authority)",
+     "**Verifies the identity** of the applicant before the CA signs"
+    ],
+    [
+     "**X.509 certificate**",
+     "Binds **identity + public key**, with **issuer, validity and signature**"
+    ],
+    [
+     "**CRL / OCSP**",
+     "Indicate which certificates have been **revoked**"
+    ],
+    [
+     "**Chain of trust**",
+     "**Root → intermediate → end certificate**; the root is in the system store"
+    ]
+   ],
+   "nota": "If the CA is trusted, the browser trusts the certificates it signs",
+   "narracion": [
+    "The C A, certificate authority, signs the certificates: it is the trusted entity. The R A, registration authority, verifies the applicant's identity before the C A signs. The X five hundred nine certificate binds identity and public key, with issuer, validity and signature. C R L and O C S P indicate which certificates have been revoked. And the chain of trust goes from the root to the intermediate and to the end certificate; the root is in the system store. If the C A is trusted, the browser trusts the certificates it signs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Certificate types by domain (DNS)",
+   "columnas": [
+    "Type",
+    "Covers",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Single** (one domain)",
+     "**A single** DNS name",
+     "www.tienda.com"
+    ],
+    [
+     "**Multiple** (SAN)",
+     "**Several** different names in one certificate",
+     "Shop.com, api.shop.com, other.net"
+    ],
+    [
+     "**Wildcard**",
+     "**All subdomains** of one level",
+     "*.tienda.com"
+    ]
+   ],
+   "nota": "Validation: DV (domain) OV (organization) EV (extended validation) Key management: generate, distribute, store (HSM), rotate, revoke, destroy",
+   "narracion": [
+    "The single certificate covers a single D N S name, such as www dot store dot com. The multiple one, S A N, covers several different names in one certificate. And the wildcard covers all subdomains of one level, such as asterisk dot Tienda dot com. Validation can be D V, domain; O V, organization; or E V, extended validation. And key management includes generating, distributing, storing, in an H S M, rotating, revoking and destroying."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Methods of attacking cryptography",
+   "columnas": [
+    "attack",
+    "Idea",
+    "Defense"
+   ],
+   "filas": [
+    [
+     "**Brute force**",
+     "Try **all keys**",
+     "**Long keys** (AES-256)"
+    ],
+    [
+     "**Dictionary / rainbow tables**",
+     "Compare **hashes** of common keys",
+     "**Salt** and slow hash (bcrypt)"
+    ],
+    [
+     "**MITM**",
+     "Fake certificate to intercept",
+     "**Validate the chain**, HSTS"
+    ],
+    [
+     "**Hash collision**",
+     "Two messages with the **same hash**",
+     "Do not use **MD5/SHA-1**"
+    ],
+    [
+     "**Implementation**",
+     "Flaws in the **software**, not in the algorithm",
+     "**Patches**, proven libraries"
+    ]
+   ],
+   "nota": "The algorithm is almost never broken: the key, the implementation or the person is attacked",
+   "narracion": [
+    "In brute force, all keys are tried; the defense is long keys, such as A E S two hundred fifty-six. In dictionary and rainbow tables, hashes of common keys are compared; the defense is salt and a slow hash such as bcrypt. In M I T M, a fake certificate is used to intercept; the defense is validating the chain and H S T S. In a hash collision, two messages have the same hash; M D five and S H A one must not be used. And in implementation attacks, the flaws are in the software, not in the algorithm; the defense is patches and proven libraries. The algorithm is almost never broken: the key, the implementation or the person is attacked."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To verify a digital signature, the following is used:",
+   "opciones": [
+    "The recipient's private key",
+    "The signer's public key",
+    "A shared symmetric key",
+    "The password hash"
+   ],
+   "correcta": "b",
+   "explicacion": "It is signed with the private key and verified with the signer's public key.",
+   "explicacion_voz": "It is signed with the private key and verified with the signer's public key."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A wildcard certificate such as *.tienda.com covers:",
+   "opciones": [
+    "All subdomains of one level of Tienda.com",
+    "A single domain",
+    "Any domain on the Internet",
+    "Only the server's IP"
+   ],
+   "correcta": "a",
+   "explicacion": "For example: api.tienda.com, mail.tienda.com, www.tienda.com.",
+   "explicacion_voz": "For example: api dot store dot com, mail dot store dot com and www dot store dot com."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a PKI, who signs the certificates?",
+   "opciones": [
+    "The R.A.",
+    "The end user",
+    "The browser",
+    "The C.A."
+   ],
+   "correcta": "d",
+   "explicacion": "The CA signs; the RA verifies the identity beforehand.",
+   "explicacion_voz": "The C A signs; the R A verifies the identity beforehand."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company of 20 people wants encrypted communications among all of them. Its site uses www.tienda.com, api.tienda.com and mail.tienda.com. (1) How many symmetric keys would be needed among all of them? (2) And asymmetric pairs? (3) Which certificate is suitable for the three names? (4) Who verifies the identity and who signs? ==Solve.==",
+   "narracion_enunciado": "Applied case. A company of twenty people wants encrypted communications among all of them. Its site uses www dot store dot com, api dot store dot com and mail dot store dot com. One: how many symmetric keys would be needed among all of them. Two: and how many asymmetric pairs. Three: which certificate is suitable for the three names. Four: who verifies the identity and who signs. Solve.",
+   "solucion": [
+    "(1) **n(n − 1)/2 = 20 × 19 / 2 = 190 keys**",
+    "(2) **20 pairs** (one public and one private per person)",
+    "(3) **Wildcard** *.tienda.com (or **multiple/SAN** with the three names)",
+    "(4) The **RA verifies** the identity and the **CA signs** the certificate"
+   ],
+   "narracion_solucion": "Proposal. One: n times n minus one over two, twenty times nineteen over two, one hundred ninety keys. Two: twenty pairs, one per person. Three: a wildcard certificate, asterisk dot store dot com, or a multiple one, S A N, with the three names. And four: the R A verifies the identity, and the C A signs the certificate."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Symmetric** (AES, one key) · **asymmetric** (RSA, pair) · **hash** (SHA-256) · **signature** (private signs, public verifies)",
+    "**Hybrid TLS:** asymmetric for the session key, symmetric for the data",
+    "**PKI:** **CA signs**, **RA verifies**, X.509 certificate, CRL/OCSP, chain of trust",
+    "**Certificates:** single, multiple (SAN), wildcard · **Attacks:** brute force, dictionary, MITM, collision"
+   ],
+   "narracion": [
+    "For the exam. Symmetric, such as A E S, with one key; asymmetric, such as R S A, with a pair; hash, such as S H A two hundred fifty-six; and signature, where the private key signs and the public key verifies. T L S is hybrid: asymmetric for the session key and symmetric for the data. In the P K I, the C A signs and the R A verifies, with an X five hundred nine certificate, C R L and O C S P, and a chain of trust. Certificates can be single, multiple or wildcard. And the attacks are brute force, dictionary, M I T M and collision."
+   ]
+  }
+ ]
+}

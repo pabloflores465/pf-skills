@@ -1,0 +1,210 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Support Vector Machines (SVM)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 2",
+   "titulo": "Support Vector Machines (SVM)",
+   "subtitulo": "Dual form, kernels, soft margin and multiclass classification",
+   "narracion": [
+    "In this video we review support vector machines from the perspective of intelligent systems: the maximum margin, the dual form with support vectors, the soft margin, kernels, and how to extend them to various classes."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Maximum margin: primal form and dual form",
+   "formulas": [
+    {
+     "nombre": "Primal (hard margin)",
+     "expr": "min ½‖w‖²   sujeto a   yᵢ(wᵀxᵢ + b) ≥ 1",
+     "nota": "Margin = 2/‖w‖ · y ∈ {+1, −1}"
+    },
+    {
+     "nombre": "Dual",
+     "expr": "max Σαᵢ − ½ ΣΣ αᵢαⱼ yᵢyⱼ (xᵢᵀxⱼ)   with αᵢ ≥ 0,  Σαᵢyᵢ = 0",
+     "nota": "Data appears only as dot products: allows using kernels"
+    },
+    {
+     "nombre": "Recover the model",
+     "expr": "w = Σ αᵢ yᵢ xᵢ   ·   f(x) = Σ αᵢ yᵢ (xᵢᵀx) + b",
+     "nota": "Support vectors: the xᵢ with αᵢ > 0"
+    }
+   ],
+   "narracion": [
+    "In the primal form, one-half the norm of w squared is minimized with the constraint y i times w transposed x i plus b, greater than or equal to one. The margin is two over the norm of w. In the dual form, the sum of the alpha minus one-half of the double sum of alpha i alpha j and i and j times the dot product of x i and x j is maximized, with alpha greater than or equal to zero and the sum of alpha times y equal to zero. The data appears only as dot products, which allows kernels to be used. The model is recovered with w equal to the sum of alpha i and i x i, and the support vectors are the points with alpha greater than zero."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example 1D: x = 1 (y = −1) · x = 3 (y = +1)",
+   "columnas": [
+    "elements",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Dual constraint",
+     "α₁·(−1) + α₂·(+1) = 0",
+     "α₁ = α₂ = α"
+    ],
+    [
+     "Weights",
+     "w = α(+1)(3) + α(−1)(1) = 2α",
+     "w = 2α"
+    ],
+    [
+     "Margin (both active points)",
+     "y(wx + b) = 1 → w·3 + b = 1 and w·1 + b = −1",
+     "w = 1, α = 0.5"
+    ],
+    [
+     "Bias",
+     "b = 1 − w·3",
+     "b = −2"
+    ],
+    [
+     "Border and margin",
+     "f(x) = x − 2 = 0 · margin = 2/|w|",
+     "x = 2 · margen = 2"
+    ]
+   ],
+   "nota": "Both points are support vectors (α > 0)",
+   "narracion": [
+    "With one point in x equal to one of class minus one and another in x equal to three of class plus one: the dual constraint forces alpha one to be equal to alpha two, let's call it alpha. So w is two alpha. Since both points are on the margin, w times three plus b is one and w times one plus b is minus one: w is equal to one, so alpha is zero point five. The bias is one minus three, minus two. The boundary is x equals two, and the margin is two. Both points are support vectors."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Soft margin and kernels",
+   "columnas": [
+    "concept",
+    "Formula/idea",
+    "effect"
+   ],
+   "filas": [
+    [
+     "Soft margin",
+     "min ½‖w‖² + C·Σξᵢ (ξᵢ = max(0, 1 − yᵢf(xᵢ)))",
+     "Large C: narrow margin; Small C: wide range"
+    ],
+    [
+     "Polynomial kernel",
+     "K(x,z) = (xᵀz + c)^d",
+     "Curves of degree d"
+    ],
+    [
+     "RBF Kernel",
+     "K(x,z) = exp(−γ‖x − z‖²)",
+     "large γ: very local boundary (overfitting)"
+    ],
+    [
+     "Example",
+     "K(x,z) = (xᵀz + 1)², x = (1,2), z = (3,1)",
+     "xᵀz = 5 → K = 36"
+    ]
+   ],
+   "nota": "C, γ and the kernel are chosen with cross validation (grid search)",
+   "narracion": [
+    "The soft margin minimizes one-half of the squared norm plus C times the sum of clearances, where the clearance is the hinge loss. A large C gives a narrow margin, and a small C gives a wide margin. The polynomial kernel is x transposed z plus c, to d, and gives curves of degree d. The R B F is e to the minus gamma times the distance squared, and with large gamma the boundary is very local, with the risk of overfitting. For example, with the polynomial of degree two, x equals one, two and z equals three, one, the dot product is five and K is thirty-six. C, gamma and the cross-validated kernel are chosen."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Multiclass SVM (k classes)",
+   "columnas": [
+    "Strategy",
+    "Classifiers",
+    "Decision",
+    "With k = 4 / k = 5"
+   ],
+   "filas": [
+    [
+     "One against all (OvR)",
+     "k (class i vs the rest)",
+     "The class with the largest f(x)",
+     "4 / 5"
+    ],
+    [
+     "One on one (OvO)",
+     "k(k − 1)/2 (one for each pair)",
+     "Majority vote",
+     "6 / 10"
+    ]
+   ],
+   "nota": "OvR: more unbalanced OvO: more classifiers, each with less data",
+   "narracion": [
+    "An SVM is binary, so for k classes there are two strategies. One against all trains k classifiers, each class against the rest, and the class with the highest value of f of x wins. One against one trains k times k minus one between two classifiers, one for each pair of classes, and decides by majority vote. With four classes there are four or six classifiers, and with five classes, five or ten. One against all is more unbalanced, and one against one uses more classifiers, but each with less data."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "With the one-on-one strategy and 5 classes they train:",
+   "opciones": [
+    "5 classifiers",
+    "10 classifiers",
+    "20 classifiers",
+    "4 classifiers"
+   ],
+   "correcta": "b",
+   "explicacion": "k(k − 1)/2 = 5·4/2 = 10.",
+   "explicacion_voz": "k(k − 1)/2 = 5·4/2 = 10."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the dual form, the support vectors are the points with:",
+   "opciones": [
+    "All points",
+    "α = 0",
+    "The misclassified",
+    "αᵢ > 0"
+   ],
+   "correcta": "d",
+   "explicacion": "Only αᵢ > 0 contribute to w = Σαᵢyᵢxᵢ.",
+   "explicacion_voz": "Only αᵢ > 0 contribute to w = Σαᵢyᵢxᵢ."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A very large C in the soft margin produces:",
+   "opciones": [
+    "Narrow margin and risk of overfitting",
+    "Very wide margin",
+    "Does not support vector",
+    "Always linear border"
+   ],
+   "correcta": "a",
+   "explicacion": "Big C penalizes violations a lot: narrow margin.",
+   "explicacion_voz": "Big C penalizes violations a lot: narrow margin."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A system classifies 4 types of faults with SVM. (a) How many binary classifiers do you need with OvR and with OvO? (b) Using Example 1D (x = 1 is −1 and x = 3 is +1), classify x = 2.6 and calculate the margin.",
+   "narracion_enunciado": "A system classifies four types of faults with S V M. How many binary classifiers do you need with one against all and with one against one. Using the one-dimensional example, where x equals one is minus one and x equals three is plus one, classify x equals two point six and calculate the margin.",
+   "solucion": [
+    "**OvR**: k = **4** classifiers · **OvO**: 4·3/2 = **6**",
+    "Example model: **f(x) = x − 2**",
+    "f(2.6) = **0.6** > 0 → **clase +1**",
+    "|f| < 1 → is **within the range** (between x = 1 and x = 3)",
+    "Margin = 2/‖w‖ = **2**; distance to border = 0.6"
+   ],
+   "narracion_solucion": [
+    "With one against all four classifiers are needed, and with one against one, four by three between two, six. In the one-dimensional example, f of x is x minus two. With x equal to two point six, f is equal to zero point six, greater than zero: class plus one. Since the absolute value of f is less than one, the point is inside the range. The margin is two, and the distance to the border is zero point six."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Primal**: min ½‖w‖² · **Dual**: only dot products → **kernels**",
+    "**w = Σαᵢyᵢxᵢ**; support: **αᵢ > 0**",
+    "**C** (soft margin) and **γ** (RBF) with **cross validation**",
+    "**OvR**: k classifiers · **OvO**: k(k−1)/2",
+    "Margen = **2/‖w‖**"
+   ],
+   "narracion": [
+    "To bring to the examination: in the primal form a half of the norm of w squared is minimized, and in the dual the data appear only as dot products, which allows the use of kernels. The vector w is the sum of alpha i and i x i, and the support vectors have alpha greater than zero. C and gamma are chosen with cross validation. For multiple classes, one against all uses k classifiers and one against one uses k times k minus one between two. And the margin is two between the norm of w."
+   ]
+  }
+ ]
+}

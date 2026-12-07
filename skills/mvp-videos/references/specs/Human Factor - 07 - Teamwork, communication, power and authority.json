@@ -1,0 +1,196 @@
+{
+ "curso": "Human Factor",
+ "tema": "Teamwork, communication, power and authority",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 7",
+   "titulo": "Teamwork, communication, power and authority",
+   "subtitulo": "How to build effective teams and how to lead",
+   "narracion": [
+    "In this video we see the difference between a group and a work team, high-performance and self-directed teams, empowerment, assertive communication, and the difference between power and authority."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Group vs work team",
+   "a": {
+    "tag": "working group",
+    "color": "rojo",
+    "items": [
+     "People who **share information**",
+     "Each person is responsible for their **individual result**",
+     "Objetivos **individuales**",
+     "Sum of efforts"
+    ]
+   },
+   "b": {
+    "tag": "Work team",
+    "color": "verde",
+    "items": [
+     "People with **complementary skills**",
+     "**Shared responsibility** for the result",
+     "A **common goal**",
+     "Synergy: the whole exceeds the sum of the parts"
+    ]
+   },
+   "narracion": [
+    "In a work group, people share information, each person is responsible for their individual result, and the objectives are individual. It is a sum of efforts.",
+    "In a work team, people have complementary skills, share responsibility for the result and pursue a common goal. There is synergy: the whole exceeds the sum of the parts."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of teams and empowerment",
+   "columnas": [
+    "concept",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "**High performance team**",
+     "Superior results through trust, clear goals and mutual support"
+    ],
+    [
+     "**Self-directed team**",
+     "Organizes itself: you decide how and who does the work"
+    ],
+    [
+     "**Empowerment**",
+     "Give authority, resources and responsibility to decide"
+    ],
+    [
+     "**Team Leader**",
+     "Facilitate, remove obstacles and develop people"
+    ]
+   ],
+   "nota": "Empowerment increases motivation, response speed and responsibility",
+   "narracion": [
+    "A high-performing team achieves superior results through trust, clear goals and mutual support. A self-directed team organizes itself: it decides how and who does the work. Empowerment is giving authority, resources and responsibility to decide. And the team leader facilitates, removes obstacles and develops people. Empowerment increases motivation, response speed and responsibility."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Communication in the company",
+   "a": {
+    "tag": "Guys",
+    "color": "verde",
+    "items": [
+     "**Formal**: through official channels (reports, memos)",
+     "**Informal**: spontaneous (conversations, internal networks)",
+     "**Vertical**: descending and ascending",
+     "**Horizontal**: between pairs or areas"
+    ]
+   },
+   "b": {
+    "tag": "Assertive communication",
+    "color": "rojo",
+    "items": [
+     "Express ideas and needs with **clarity and respect**",
+     "Neither **passive** (shut up) nor **aggressive** (impose)",
+     "Includes **active listening**",
+     "Reduces **conflicts** and misunderstandings"
+    ]
+   },
+   "narracion": [
+    "Communication can be formal, through official channels such as reports and memoranda; informal, spontaneous; vertical, descending or ascending; and horizontal, between pairs or areas.",
+    "Assertive communication is expressing ideas and needs with clarity and respect: neither passive, which is silent, nor aggressive, which imposes. It includes active listening and reduces conflicts and misunderstandings."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Power vs authority",
+   "a": {
+    "tag": "authority",
+    "color": "verde",
+    "items": [
+     "**Recognized right** to command, by office",
+     "It is **formal** and comes from the organization",
+     "It is exercised within a **limit** of functions"
+    ]
+   },
+   "b": {
+    "tag": "Dog",
+    "color": "rojo",
+    "items": [
+     "**Ability to influence** the behavior of others",
+     "May exist **free of charge**",
+     "Sources: **legitimate, reward, coercion, expert, referent**",
+     "The way you lead affects **motivation** and performance"
+    ]
+   },
+   "narracion": [
+    "Authority is the recognized right to command, which comes from office. It is formal and is exercised within a limit of functions.",
+    "Power is the ability to influence the behavior of others, and it can exist without charge. Its sources are: legitimate, reward, coercion, expert and referent. The way you lead affects motivation and performance."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A self-directed team is characterized by:",
+   "opciones": [
+    "Always depend on a boss",
+    "Organize yourself and decide how to get the job done",
+    "Avoid working together",
+    "Work without objectives"
+   ],
+   "correcta": "b",
+   "explicacion": "Decide how and who does the work.",
+   "explicacion_voz": "Decide how and who does the work."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Expressing ideas clearly and respectfully, without imposing or being silent, is communication:",
+   "opciones": [
+    "aggressive",
+    "Passive",
+    "Informal",
+    "Assertive"
+   ],
+   "correcta": "d",
+   "explicacion": "Assertiveness balances clarity and respect.",
+   "explicacion_voz": "Assertiveness balances clarity and respect."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The ability to influence others, even if you do not have a position, is:",
+   "opciones": [
+    "Dog",
+    "Formal authority",
+    "Delegation",
+    "Supervision"
+   ],
+   "correcta": "a",
+   "explicacion": "Authority comes from position; the power, of influence.",
+   "explicacion_voz": "Authority comes from position; the power, of influence."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A development team is late because each person works on their part without talking to the others; The manager gives orders without listening. A senior engineer, without a position, is the most respected for his knowledge. (a) Is it a group or team and why? (b) What kind of power does the engineer have and what is the authority of the manager? (c) What communication and empowerment actions do you propose?",
+   "narracion_enunciado": "A development team is late because each person works on their part without talking to the others; The manager gives orders without listening. A senior engineer, without a position, is the most respected for his knowledge. Is it a group or team and why? What kind of power does the engineer have and what is the authority of the manager. And what communication and empowerment actions do you propose?",
+   "solucion": [
+    "It is a **group**: individual work, without shared objective or responsibility",
+    "The engineer has **expert power** (and as a reference); The manager has **authority** for the position",
+    "**Assertive** communication: brief meetings, **active listening** and feedback",
+    "**Empowerment**: giving decisions to the team about how to organize work",
+    "Goal: move to **team** with common goal and mutual support"
+   ],
+   "narracion_solucion": [
+    "It is a group: each person works individually, without shared objective or responsibility. The engineer has expert power, and also as a reference; The manager has authority because of the position. Assertive communication is proposed, with short meetings, active listening and feedback, and empowerment, giving the team decisions about how to organize work. The goal is to become a team with a common goal and mutual support."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Group**: sum of efforts **team**: objective and responsibility **shared**",
+    "**Self-directed** and **high performance**; **empowerment** gives authority and resources",
+    "Communication: **formal/informal**, **vertical/horizontal**, **assertive**",
+    "**Authority** = right by position · **power** = ability to influence",
+    "Sources of power: **legitimate, reward, coercion, expert, referent**"
+   ],
+   "narracion": [
+    "To take the exam: a group is the sum of efforts and a team has a shared objective and responsibility. Self-directed, high-performing teams use empowerment. Communication can be formal or informal, vertical or horizontal, and must be assertive. Authority is the right that comes with the position and power is the ability to influence. And the sources of power are legitimate, reward, coercion, expert and referent."
+   ]
+  }
+ ]
+}

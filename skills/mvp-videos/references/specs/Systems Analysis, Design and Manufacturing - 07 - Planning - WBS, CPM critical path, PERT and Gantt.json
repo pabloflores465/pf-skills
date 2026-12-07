@@ -1,0 +1,262 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Planning - WBS, CPM critical path, PERT and Gantt",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 7",
+   "titulo": "==Planning== projects: WBS, CPM, PERT and Gantt",
+   "subtitulo": "Critical path, slack and schedule · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: project planning. We will look at the work breakdown structure, the critical path method, PERT, the Gantt chart and agile planning. Then three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Planning: the action program to achieve the objectives (based on consensus)",
+   "pasos": [
+    {
+     "titulo": "1 · Define the activities",
+     "texto": "with the WBS, the project is divided into manageable parts"
+    },
+    {
+     "titulo": "2 · Order the activities",
+     "texto": "identify the dependencies between them"
+    },
+    {
+     "titulo": "3 · Assign resources and estimate the duration",
+     "texto": "who does each activity and how long it takes"
+    },
+    {
+     "titulo": "4 · Calculate the schedule",
+     "texto": "when each activity must be done"
+    }
+   ],
+   "narracion": [
+    "Planning means producing the action program to achieve previously defined objectives. It is what allows all parties to coordinate, and that is why it must be based on consensus.",
+    "There are four traditional steps. First, define the activities. Second, order them and identify the dependencies between them. Third, assign resources to the activities and estimate their duration. And fourth, calculate the schedule: when each activity has to be done."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Defining activities: the WBS",
+   "a": {
+    "tag": "WBS",
+    "titulo": "Work breakdown structure",
+    "items": [
+     "You divide the project into small, manageable parts",
+     "Allows gaining a higher level of detail",
+     "It is the basis for defining the activities"
+    ]
+   },
+   "b": {
+    "tag": "Types of activities",
+    "color": "verde",
+    "items": [
+     "**Discrete:** interrelated tasks with a well-defined start and end",
+     "**Continuous:** tasks without a well-established start or end"
+    ]
+   },
+   "narracion": [
+    "Activities are defined with the WBS, the work breakdown structure, which divides the project into small, manageable parts to gain a higher level of detail.",
+    "Activities can be discrete, when they have a well-defined start and end, or continuous, when they do not have a well-established start or end."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "CPM: critical path method",
+   "nodos": [
+    {
+     "titulo": "Activities",
+     "texto": "identify them and relate the predecessors"
+    },
+    {
+     "titulo": "Graph",
+     "texto": "build it and define times and costs"
+    },
+    {
+     "titulo": "Slack",
+     "texto": "slack = late − early"
+    },
+    {
+     "titulo": "critical path",
+     "texto": "the activities with slack 0"
+    }
+   ],
+   "pie": "The duration of the **critical path** is the duration of the project: any delay on it delays the final date, because there is no slack.",
+   "narracion": [
+    "CPM allows scheduling the execution and control of projects and establishing the critical path. Its steps are identifying the activities, establishing the relationship between them, building a graph, defining costs and times, determining the slack and determining the critical path.",
+    "Slack is the difference between the late time and the early time of an activity. The critical path is made up of the activities with zero slack, and its duration determines the duration of the whole project. Any delay on it affects the completion date."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "CPM, class example: producing a textbook",
+   "columnas": [
+    "Activity",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "filas": [
+    [
+     "Slack",
+     "0",
+     "1",
+     "7",
+     "5",
+     "0",
+     "0",
+     "0",
+     "5",
+     "0",
+     "0"
+    ]
+   ],
+   "nota": "The **critical path is A-E-F-G-I-J**: the activities with slack 0. You must ensure there are no delays on it; B, C, D and H have margin.",
+   "narracion": [
+    "In the class example, a publisher has a contract with an author to publish a textbook, and the critical path must be found.",
+    "The slack table shows zero for activities A, E, F, G, I and J. That is why the critical path is A, E, F, G, I, J, and you must make sure it has no delays. The other activities have margin, from one to seven."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "PERT: probabilistic method",
+   "formulas": [
+    {
+     "nombre": "Expected time (mean)",
+     "expr": "t_{e} = (a + 4m + b) / 6",
+     "nota": "a = optimistic time · m = most likely time · b = pessimistic time"
+    },
+    {
+     "nombre": "Activity variance",
+     "expr": "σ^{2} = ((b − a) / 6)^{2}",
+     "nota": "Measures uncertainty: it grows when optimistic and pessimistic are far apart"
+    }
+   ],
+   "pie": "PERT assumes that the duration of each activity is a **random variable**, which is why it uses three estimates.",
+   "narracion": [
+    "PERT is a probabilistic method: it assumes that the duration of an activity is a random variable, and therefore takes three time estimates. The optimistic time, a, is the duration under the most favorable conditions. The pessimistic time, b, under the worst conditions. And the most likely time, m, is the most probable value of the duration.",
+    "The expected time is a plus four times m plus b, all divided by six. And the variance is b minus a, divided by six, squared."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Gantt and responsibility matrix",
+   "a": {
+    "tag": "Gantt chart",
+    "titulo": "Bar schedule, by dates",
+    "items": [
+     "Shows the tasks that are done in parallel",
+     "Shows the dependencies between tasks",
+     "Slack can be left at the end"
+    ]
+   },
+   "b": {
+    "tag": "Responsibility matrix",
+    "color": "verde",
+    "titulo": "Who does each task",
+    "items": [
+     "Each task has an assigned resource or talent",
+     "Resources = materials · talent = people",
+     "No one should be overallocated"
+    ]
+   },
+   "pie": "Network-based scheduling: CPM/PERT and ROY. Bar-based: Gantt.",
+   "narracion": [
+    "The Gantt chart provides a date-based schedule, shows the tasks that can be done in parallel, and shows the dependencies between tasks.",
+    "The responsibility matrix assigns each task a resource or a talent: resources are materials, and talent is people. They must not be overallocated. Scheduling can be based on networks, such as CPM, PERT and ROY, or bars on bars, such as Gantt."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Agile planning",
+   "items": [
+    "**Sprint Planning** before starting each sprint, with the list of **prioritized** stories",
+    "The **Sprint Backlog** and the sprint goal are defined",
+    "The team **commits** to completing the stories within the sprint time",
+    "Each member **self-assigns** tasks estimated jointly by the team"
+   ],
+   "pie": "The sprint duration must be defined in advance.",
+   "narracion": [
+    "In agile planning, a session is held before each sprint, called sprint planning. Given a list of prioritized stories, the team defines the stories to be done, which forms the sprint backlog, commits to completing them within the sprint time, and sets the goal.",
+    "Each team member self-assigns the tasks, previously estimated together. And the sprint duration must be established in advance."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Activity C has slack 7 and activity E has slack 0. What can be concluded?",
+   "pregunta_voz": "Activity C has slack seven and activity E has slack zero. What can be concluded?",
+   "opciones": [
+    "C is on the critical path",
+    "E can be delayed 7 units without affecting the project",
+    "Both are critical",
+    "And it is critical; C can be delayed 7 units without affecting the end"
+   ],
+   "correcta": "d",
+   "explicacion": "Slack 0 = critical path; slack 7 = margin of 7 units without delaying the project.",
+   "explicacion_voz": "Slack zero means it is on the critical path, and any delay affects the project. Slack seven gives a margin of seven units without delaying the final date."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An activity has an optimistic time of 4 days, most likely 6 and pessimistic 14. What is its expected time in PERT?",
+   "pregunta_voz": "An activity has an optimistic time of four days, most likely six and pessimistic fourteen. What is its expected time in PERT?",
+   "opciones": [
+    "7 days",
+    "8 days",
+    "6 days",
+    "9 days"
+   ],
+   "correcta": "a",
+   "explicacion": "te = (4 + 4·6 + 14) / 6 = 42 / 6 = 7 days.",
+   "explicacion_voz": "The expected time is four plus four times six, plus fourteen, divided by six. That is forty-two divided by six: seven days."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You want a date-based schedule that shows which tasks can be done in parallel and their dependencies. Which technique do you use?",
+   "opciones": [
+    "Planning Poker",
+    "PERT",
+    "Gantt chart",
+    "Responsibility matrix"
+   ],
+   "correcta": "c",
+   "explicacion": "Gantt: bar schedule by dates, with parallelism and dependencies.",
+   "explicacion_voz": "The Gantt chart is a bar schedule by dates, which shows parallelism and the dependencies between tasks."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An inventory project has 5 activities: A analyze (2 weeks), B design (3, depends on A), C program (5, depends on B), D prepare the server (4, depends on A) and E test (2, depends on C and D). ==Find the critical path, the slack and how you would show the plan.==",
+   "narracion_enunciado": "Applied case. An inventory project has five activities. A, analyze, two weeks. B, design, three weeks, depends on A. C, program, five weeks, depends on B. D, prepare the server, four weeks, depends on A. And E, test, two weeks, depends on C and D. Find the critical path, the slack, and how you would show the plan.",
+   "solucion": [
+    "Paths: **A-B-C-E** = 2 + 3 + 5 + 2 = **12 weeks** · A-D-E = 2 + 4 + 2 = 8 weeks",
+    "**Critical path: A-B-C-E**; the project lasts **12 weeks**",
+    "Slack: A, B, C and E = **0** · D = **4** weeks (it can be delayed without affecting the end)",
+    "Show it in a **Gantt chart**: D in parallel with B and C, with its slack at the end",
+    "Assign owners in the **responsibility matrix**, without overallocating anyone"
+   ],
+   "narracion_solucion": "Proposal. There are two paths. A, B, C, E adds two plus three plus five plus two, twelve weeks. A, D, E adds two plus four plus two, eight weeks. The longest path is the critical one: A, B, C, E, and the project last twelve weeks. The activities on the critical path have zero slack. Activity D ends in week six, but E cannot start until week ten, so D has four weeks of slack. In a Gantt chart, D appears in parallel with B and C, with its slack at the end. And the owners are assigned in the responsibility matrix, without overallocating anyone."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Planning:** define activities (WBS) → order them → assign resources and estimate → calculate",
+    "**CPM:** slack = late − early · **critical path** = slack 0 = project duration",
+    "**PERT:** te = (a + 4m + b) / 6 · probabilistic, with three estimates",
+    "**Gantt:** bars by dates, parallelism and dependencies · **responsibility matrix**",
+    "**Agile:** Sprint Planning → Sprint Backlog, commitment and self-assignment"
+   ],
+   "narracion": [
+    "To take to the exam: you plan by defining activities with the WBS, ordering them, assigning resources and calculating the schedule. In CPM, slack is late minus early, and the critical path is the activities with zero slack: its duration is the project's duration. PERT calculates the expected time as a plus four m plus b, divided by six. Gantt shows bars by dates, with parallelism and dependencies. And in agile, sprint planning defines the sprint backlog with commitment and self-assignment. Good luck in your private exam!"
+   ]
+  }
+ ]
+}

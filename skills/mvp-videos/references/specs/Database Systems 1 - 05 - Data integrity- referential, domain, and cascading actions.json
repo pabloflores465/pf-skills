@@ -1,0 +1,205 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Data integrity: referential, domain, and cascading actions",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 5",
+   "titulo": "==Data integrity==: referential, domain and waterfall",
+   "subtitulo": "What happens to the children when the parent is deleted · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: data integrity. We will look at integrity types and what happens to child records when the parent is deleted or changed. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Three types of integrity",
+   "columnas": [
+    "guy",
+    "What guarantees",
+    "Mechanism"
+   ],
+   "filas": [
+    [
+     "Of entity",
+     "Each row is unique and identifiable",
+     "PRIMARY KEY: unique and not null"
+    ],
+    [
+     "Referential",
+     "Every FK points to a PK that exists, or is NULL",
+     "FOREIGN KEY ... REFERENCES"
+    ],
+    [
+     "Domain",
+     "Each column only accepts valid values",
+     "Data type, NOT NULL, CHECK, DEFAULT"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Data integrity has three types. The entity guarantees that each row is unique and identifiable, and is achieved with the primary key, which is unique and not null.",
+    "The referential guarantees that every foreign key points to a primary key that exists, or is null. And the domain guarantees that each column only accepts valid values, with the data type, not null, check and default."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Referential integrity: foreign key with actions",
+   "codigo": "CREATE TABLE factura (\n  id_factura INT PRIMARY KEY,\n  id_cliente INT,\n  total      DECIMAL(10,2) CHECK (total >= 0),\n  FOREIGN KEY (id_cliente)\n    REFERENCES cliente (id_cliente)\n    ON DELETE RESTRICT\n    ON UPDATE CASCADE\n);",
+   "nota": "**ON DELETE** and **ON UPDATE** define what the DBMS does with the children when the parent is deleted or changes their key.",
+   "narracion": [
+    "In the invoice table, the foreign key points to customer. Look at the final two clauses: on delete and on update.",
+    "They define what the engine does with the invoices, which are the children, when the client, who is the parent, deletes or changes their key. Here, deleting the customer is rejected, and changing its key is propagated to the invoices."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Actions when deleting the parent",
+   "columnas": [
+    "action",
+    "What happens to the children",
+    "use it when"
+   ],
+   "filas": [
+    [
+     "RESTRICT / NO ACTION",
+     "Reject deletion if there are children",
+     "History cannot be lost"
+    ],
+    [
+     "CASCADE",
+     "Also delete the children",
+     "Children have no meaning without the father"
+    ],
+    [
+     "SET NULL",
+     "Leave the FK at NULL",
+     "The children are preserved; the FK accepts NULL"
+    ],
+    [
+     "SET DEFAULT",
+     "Set the default value",
+     "InnoDB does not support it"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Restrict or no action rejects deleting the parent if it still has children. Used when history cannot be lost. Cascade also deletes children, and is used when children are meaningless without the parent.",
+    "Set null leaves the foreign key null, so the children are preserved, but the column must accept nulls. And set default sets a default value, although InnoDB, the MySQL engine, does not support it."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Example: delete a customer that has 3 invoices",
+   "pasos": [
+    {
+     "titulo": "RESTRICT",
+     "texto": "DELETE fails: customer has invoices"
+    },
+    {
+     "titulo": "CASCADE",
+     "texto": "The client is deleted and also his 3 invoices"
+    },
+    {
+     "titulo": "SET NULL",
+     "texto": "the client is deleted; the 3 invoices remain with client_id in NULL"
+    }
+   ],
+   "narracion": [
+    "Let's look at the typical case: deleting a customer who has three invoices. With restrict, the delete fails.",
+    "With cascade, the client is deleted and also its three invoices.",
+    "And with set null, the client is deleted, and the invoices are left without an assigned client, with the foreign key set to null."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Domain integrity and constraints",
+   "a": {
+    "tag": "Domain",
+    "titulo": "The set of valid values",
+    "texto": "For example, an age between 18 and 120, or a status that can only be ACTIVE or INACTIVE."
+   },
+   "b": {
+    "tag": "Constraint",
+    "color": "verde",
+    "titulo": "The mechanism that imposes it",
+    "texto": "CHECK, NOT NULL, DEFAULT, and data type are restrictions enforced by the DBMS."
+   },
+   "pie": "In MySQL, foreign keys are only applied with the InnoDB engine: MyISAM ignores them.",
+   "narracion": [
+    "The domain is the set of valid values in a column, for example, an age between eighteen and one hundred and twenty. The constraints are the mechanism with which the engine imposes that domain: check, not null, default and the data type.",
+    "An important detail: in MySQL foreign keys are only applied with the InnoDB engine. The MyISAM engine ignores them."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You must prevent the deletion of a client that has already issued invoices. What ON DELETE action does it use?",
+   "pregunta_voz": "You must prevent the deletion of a client that has already issued invoices. What on delete action do you use?",
+   "opciones": [
+    "CASCADE",
+    "SET NULL",
+    "RESTRICT",
+    "SET DEFAULT"
+   ],
+   "correcta": "c",
+   "explicacion": "RESTRICT rejects deletion of the parent as long as it has children.",
+   "explicacion_voz": "Restrict rejects deletion of the parent as long as it has children. Cascade would delete the invoices, and set null would leave them without a customer."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "When you delete an order, its detail lines should automatically disappear. What do you configure?",
+   "opciones": [
+    "ON DELETE CASCADE in the FK of the detail towards the order",
+    "ON DELETE RESTRICT in the FK of the detail",
+    "ON DELETE SET NULL in the detail FK",
+    "An index on the order table"
+   ],
+   "opciones_voz": "a: on delete cascade in the foreign key of the detail to the order. b: on delete restrict on the foreign key of the detail. c: on delete set null in the foreign key of the detail. d: an index on the order table.",
+   "correcta": "a",
+   "explicacion": "CASCADE propagates deletion from the parent to the children.",
+   "explicacion_voz": "Cascade propagates the deletion of the parent to all of its children. Restrict would prevent this, set null would leave orphaned rows, and an index only speeds up searches."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In MySQL an FK is declared, but parents who have children can be deleted. What is the most likely cause?",
+   "pregunta_voz": "In MySQL a foreign key is declared, but you can delete parents that have children. What is the most likely cause?",
+   "opciones": [
+    "CASCADE is the default action",
+    "Missing hash index in FK",
+    "Father's PK is not unique",
+    "The table uses MyISAM, which ignores FKs"
+   ],
+   "opciones_voz": "a: cascade is the default action. b: A hash index is missing in the foreign key. c: The parent's primary key is not unique. d: The table uses My I S A M, which ignores foreign keys.",
+   "correcta": "d",
+   "explicacion": "Only InnoDB applies foreign keys; MyISAM ignores them.",
+   "explicacion_voz": "Only the InnoDB engine applies foreign keys. MyISAM accepts the syntax, but ignores them, so it does not protect referential integrity."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A library has members, books, copies, loans and librarians. You cannot delete a partner with loans; When you remove a book, its copies are deleted; If a librarian is removed, their loans remain unassigned. ==Define the ON DELETE actions and the loan status domain.==",
+   "narracion_enunciado": "Applied case. A library has members, books, copies, loans and librarians. You cannot delete a member with loans. When you remove a book, its copies are deleted. And if a librarian is removed, their loans remain unassigned. Defines the on delete actions and the loan status domain.",
+   "solucion": [
+    "**Loan → Member:** ON DELETE **RESTRICT**: history is not lost",
+    "**Copy → Book:** ON DELETE **CASCADE**: without a book there are no copies",
+    "**Loan → Librarian:** ON DELETE **SET NULL** (column accepts NULL)",
+    "Domain: `state VARCHAR(10) CHECK (state IN ('ACTIVE','RETURNED'))`",
+    "All tables with **InnoDB** engine, so that the FKs are applied"
+   ],
+   "narracion_solucion": "Proposal. Loan to partner has on delete restrict, because the history should not be lost. Exemplar towards book leads to on delete cascade, because without a book there are no exemplars. Loan to librarian takes on delete set null, and that column must accept nulls. For the status of the loan, a check is used that only allows active or returned, with the default value active. And all tables must use the InnoDB engine, so that foreign keys are actually applied."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Integrity: **entity** (PK) · **referential** (FK) · **domain** (CHECK, type)",
+    "**RESTRICT** prevents deletion **CASCADE** deletes children · **SET NULL** leaves them orphaned",
+    "**SET DEFAULT** is not supported by InnoDB",
+    "Domain = valid values; **constraint** = mechanism that imposes it",
+    "In MySQL the FKs only work with **InnoDB**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: there is entity, referential, and domain integrity. Restrict prevents deleting the parent, cascade deletes the children, and set null leaves them without a parent. Set default is not supported by InnoDB. The domain is the valid values, and the constraint is the mechanism that enforces them. And in MySQL, foreign keys only work with InnoDB. Success in your private life!"
+   ]
+  }
+ ]
+}

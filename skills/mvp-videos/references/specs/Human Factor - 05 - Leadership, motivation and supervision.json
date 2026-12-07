@@ -1,0 +1,199 @@
+{
+ "curso": "Human Factor",
+ "tema": "Leadership, motivation and supervision",
+ "aviso": "Based on syllabus, course supervision document and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 5",
+   "titulo": "Leadership, motivation and supervision",
+   "subtitulo": "Boss, manager and leader; motivation and supervision theories",
+   "narracion": [
+    "In this video we see the difference between manager, boss and leader, leadership styles, motivation theories, and the concept, objectives and characteristics of supervision."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Manager, boss and leader",
+   "columnas": [
+    "Role",
+    "Main features"
+   ],
+   "filas": [
+    [
+     "**Gestor**",
+     "Plan and manage resources and processes"
+    ],
+    [
+     "**Jefe**",
+     "Command by authority of office"
+    ],
+    [
+     "**Leader**",
+     "Influence and inspire; achieve followers and results"
+    ]
+   ],
+   "nota": "An effective leader achieves objectives by using resources well; a responsible leader is accountable",
+   "narracion": [
+    "The manager plans and administers resources and processes. The boss commands by the authority of his position. And the leader influences and inspires, achieving followers and results. An effective leader achieves objectives by using resources well, and a responsible one is accountable."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Leadership styles",
+   "columnas": [
+    "style",
+    "How to decide"
+   ],
+   "filas": [
+    [
+     "**Autocratic**",
+     "The leader decides alone"
+    ],
+    [
+     "**Democratic**",
+     "It is decided with the team"
+    ],
+    [
+     "**Laissez-faire**",
+     "The team decides with minimal intervention"
+    ],
+    [
+     "**Transformacional**",
+     "Inspire a vision and develop people"
+    ],
+    [
+     "**Situacional**",
+     "Adapts to the level of the team and the situation"
+    ]
+   ],
+   "nota": "There is no best style in all cases: it depends on the situation and the people",
+   "narracion": [
+    "Leadership styles. Autocratic: the leader decides alone. Democratic: it is decided with the team. Laissez faire: the team decides with minimal intervention. Transformational: inspire vision and develop people. And situational: it adapts to the level of the team and the situation. There is no best style in all cases."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Motivation",
+   "a": {
+    "tag": "Intrinsic vs extrinsic",
+    "color": "verde",
+    "items": [
+     "**Intrinsic**: comes from the person (achievement, interest, meaning)",
+     "**Extrinsic**: comes from outside (salary, awards, recognition)",
+     "Both influence work behavior"
+    ]
+   },
+   "b": {
+    "tag": "Classical theories",
+    "color": "rojo",
+    "items": [
+     "**Maslow**: pyramid of 5 needs",
+     "**Herzberg**: hygienic and motivating factors",
+     "**McClelland**: achievement, power and affiliation",
+     "**Vroom**: expectativas"
+    ]
+   },
+   "narracion": [
+    "Intrinsic motivation comes from the person: achievement, interest and meaning. The extrinsic comes from outside: salary, rewards and recognition. Both influence work behavior.",
+    "Classic theories: Maslow, with his pyramid of five needs; Herzberg, with hygienic and motivating factors; McClelland, with achievement, power and affiliation; and Vroom, with expectations."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Supervision",
+   "a": {
+    "tag": "Concept and objectives",
+    "color": "verde",
+    "items": [
+     "«**Look from above**»: global vision of work",
+     "**Inspect** what is delegated according to the plan",
+     "**Support** collaborators",
+     "Improve **productivity** and **profitability**, and **develop** staff"
+    ]
+   },
+   "b": {
+    "tag": "Characteristics",
+    "color": "rojo",
+    "items": [
+     "**Sociological**: people's needs and aspirations",
+     "**Cooperative**: the entire team participates",
+     "**Creator**: stimulates talent and initiative",
+     "**Technical and scientific**: \"he who knows how to do it, knows how to command it\"",
+     "**Productive**: resolve promptly"
+    ]
+   },
+   "narracion": [
+    "Supervision, from the etymology looking from above, has a global vision of the work. It serves to inspect that what is delegated is done according to the plan, and to support collaborators. It seeks to improve productivity and profitability, and develop staff.",
+    "Its characteristics: sociological, because it understands the needs and aspirations of people; cooperative, because the entire team participates; creative, because it stimulates talent and initiative; technical and scientific, because whoever knows how to do, knows how to command; and productive, because it resolves quickly."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The leader who decides alone, without consulting the team, has a style:",
+   "opciones": [
+    "Democratic",
+    "Laissez-faire",
+    "Autocratic",
+    "Transformational"
+   ],
+   "correcta": "c",
+   "explicacion": "Autocratic: the leader concentrates the decision.",
+   "explicacion_voz": "Autocratic: the leader concentrates the decision."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Salary and rewards are examples of motivation:",
+   "opciones": [
+    "Intrinsic",
+    "Extrinsic",
+    "Spiritual",
+    "Situational"
+   ],
+   "correcta": "b",
+   "explicacion": "They come from outside the person.",
+   "explicacion_voz": "They come from outside the person."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The etymology of \"supervision\" means:",
+   "opciones": [
+    "Look from above",
+    "Send with rigor",
+    "Always monitor",
+    "Control the cost"
+   ],
+   "correcta": "a",
+   "explicacion": "It implies a global vision of the work.",
+   "explicacion_voz": "It implies a global vision of the work."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A technical support supervisor reviews each ticket secretly, scolds in public, and does not explain the criteria. There is low motivation and turnover. (a) What objective of supervision does it fail to achieve? (b) What supervisory features are missing? (c) What style and actions do you suggest? (d) Mention a hygienic factor and a motivating factor according to Herzberg.",
+   "narracion_enunciado": "A technical support supervisor reviews each ticket secretly, scolds in public, and does not explain the criteria. There is low motivation and turnover. What supervisory objective is not met, what supervisory characteristics are missing, what style and actions do you suggest, and mention a hygienic factor and a motivating factor according to Herzberg.",
+   "solucion": [
+    "Fails to **support** collaborators and **develop them**",
+    "The **cooperative**, the **creative** and the **sociological** (people's needs) are missing.",
+    "**Democratic or situational** style: explain criteria, give private feedback and recognize achievements",
+    "Hygienic: **salary or conditions**; motivator: **recognition or achievement**",
+    "Goal: more **productivity** and less **turnover**"
+   ],
+   "narracion_solucion": [
+    "It fails to meet the objective of supporting and developing employees. The cooperative, creative and sociological characteristics that meet people's needs are missing. I suggest a democracy or situational style: explain criteria, give feedback privately, and recognize achievements. A Herzberg hygiene factor is salary or conditions; a motivator, recognition or achievement. The goal is more productivity and less turnover."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Manager** administers · **boss** commands by position · **leader** inspires",
+    "Styles: **autocratic, democratic, laissez-faire, transformational, situational**",
+    "**intrinsic** vs **extrinsic** motivation; Maslow, Herzberg",
+    "Supervision = **watch from above**: inspect and **support**",
+    "Characteristics: **sociological, cooperative, creative, technical, productive**"
+   ],
+   "narracion": [
+    "To take the exam: the manager administers, the boss commands by his position and the leader inspires. The styles are autocratic, democratic, laissez faire, transformational and situational. Motivation can be intrinsic or extrinsic, with theories such as Maslow and Herzberg. Supervision is looking from above: inspecting and supporting. And it is sociological, cooperative, creative, technical and productive."
+   ]
+  }
+ ]
+}

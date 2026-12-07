@@ -1,0 +1,202 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Multiple jobs and interruptions",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 3",
+   "titulo": "Multiple jobs and ==interruptions==",
+   "subtitulo": "Concurrency · ISR · latency · polling",
+   "narracion": [
+    "Review of computer systems in real time. Topic three: multiple jobs and interruptions. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of work",
+   "columnas": [
+    "guy",
+    "Description",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Simple**",
+     "Single task in **loop**",
+     "Flash an LED"
+    ],
+    [
+     "**Multiple**",
+     "**Various tasks** with different deadlines",
+     "Read sensor and display on screen"
+    ],
+    [
+     "**Complejo**",
+     "Tasks that **depend** on each other and share resources",
+     "Control of a robot"
+    ]
+   ],
+   "nota": "More tasks with their own deadlines → concurrency is needed",
+   "narracion": [
+    "A simple job is a single task in a loop, such as flashing an LED. A multiple job has several tasks with different deadlines, such as reading a sensor and displaying the value on the screen. And a complex job has tasks that depend on each other and share resources, such as controlling a robot. More tasks with their own deadlines require concurrency."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is an interruption?",
+   "items": [
+    "A **hardware signal** that **stops** what the CPU is doing",
+    "The CPU executes a **service routine**, the **ISR**",
+    "The **interrupt vector** stores the **address** of each ISR",
+    "Each interrupt has a **priority**"
+   ],
+   "narracion": [
+    "An interrupt is a hardware signal that stops what the processor is doing. The processor then executes a service routine, the I S R. The interrupt vector stores the address of each I S R, and each interrupt has a priority."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "What happens when an interruption comes",
+   "nodos": [
+    {
+     "titulo": "Event",
+     "texto": "The signal arrives"
+    },
+    {
+     "titulo": "Save context",
+     "texto": "Records and PC"
+    },
+    {
+     "titulo": "ISR",
+     "texto": "Attend the event"
+    },
+    {
+     "titulo": "Restores",
+     "texto": "Recover the context"
+    },
+    {
+     "titulo": "Continue",
+     "texto": "Follow the task"
+    }
+   ],
+   "pie": "Golden rule: ISR should be short and defer long work to a task",
+   "narracion": [
+    "When an interrupt arrives: the signal is received, the context is saved, the I S R is executed, the context is restored, and the task continues. The golden rule is to keep the I S R short and defer long work to a task."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Interrupt latency",
+   "formulas": [
+    {
+     "nombre": "Interrupt latency",
+     "expr": "time between the event and the first ISR instruction",
+     "nota": "Includes time with interruptions disabled"
+    },
+    {
+     "nombre": "Effect on response",
+     "expr": "R = latencia + ISR + tarea diferida"
+    },
+    {
+     "nombre": "To reduce it",
+     "expr": "short ISR · brief critical sections · well-assigned priorities"
+    }
+   ],
+   "narracion": [
+    "Interrupt latency is the time between the event and the first instruction of the I S R. It includes the time with interrupts disabled. It affects the total response: latency, plus the I S R, plus the delayed task. It is reduced with short I S Rs, short critical sections, and well-assigned priorities."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Polling vs interruptions",
+   "a": {
+    "tag": "Polling",
+    "color": "verde",
+    "items": [
+     "The CPU **asks** over and over again",
+     "**Simple** to program",
+     "**Desperdicia** CPU",
+     "**slow** response if there are many devices"
+    ]
+   },
+   "b": {
+    "tag": "Interruptions",
+    "items": [
+     "The device **notify** when there is an event",
+     "**Quick response**",
+     "Free CPU for other tasks",
+     "More **complex**: context, priorities"
+    ]
+   },
+   "narracion": [
+    "In polling, the processor asks again and again. It is simple to program, but wastes processor and responds slowly if there are many devices.",
+    "With interruptions, the device notifies when there is an event. The response is fast and the processor is free, but it is more complex, due to the context and priorities."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What should a good ISR do?",
+   "opciones": [
+    "Run all long processing",
+    "Be short and defer work to a task",
+    "Always disable interruptions",
+    "Wait with a loop"
+   ],
+   "correcta": "b",
+   "explicacion": "Short ISR: attend to what is urgent and leave the rest to a task.",
+   "explicacion_voz": "The I S R should be short: attend to what is urgent and leave the rest to a task."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Interrupt latency is the time between:",
+   "opciones": [
+    "Two consecutive interruptions",
+    "The beginning and end of the ISR",
+    "The event and the first instruction of the ISR",
+    "Rebooting and booting the CPU"
+   ],
+   "correcta": "c",
+   "explicacion": "Measures how long it takes for event attention to begin.",
+   "explicacion_voz": "Measures how long it takes for event attention to begin."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A disadvantage of polling is that:",
+   "opciones": [
+    "Wastes CPU time",
+    "Need interrupt vector",
+    "Does not work with sensors",
+    "Requires hardware priorities"
+   ],
+   "correcta": "a",
+   "explicacion": "The CPU polls constantly even if there are no events.",
+   "explicacion_voz": "The processor polls constantly even if there are no events."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A system receives a pulse from a sensor every 10 ms. The interrupt latency is 20 µs, the ISR lasts 30 µs, and the deferred task lasts 2 ms. (1) What is the total answer? (2) Does it meet a deadline of 5 ms? (3) What to do if the ISR processed 4 ms of calculation? (4) Polling or interruptions? ==Solve.==",
+   "narracion_enunciado": "Applied case. A system receives a pulse from a sensor every ten milliseconds. The interrupt latency is twenty microseconds, the I S R lasts thirty microseconds, and the deferred task lasts two milliseconds. One: what is the total answer. Two: meet a deadline of five milliseconds. Three: what to do if the I S R did four milliseconds of calculation. Four: polling or interruptions. Solve.",
+   "solucion": [
+    "(1) **20 µs + 30 µs + 2 ms = 2.05 ms**",
+    "(2) **Yes**: 2.05 ms ≤ 5 ms",
+    "(3) **Move the calculation** to a task; ISR falls short",
+    "(4) **Interrupts**: fast response and free CPU"
+   ],
+   "narracion_solucion": "Proposal. One: twenty microseconds, plus thirty microseconds, plus two milliseconds, equals two point zero five milliseconds. Two: yes it does, because two point zero five is less than five. Three: move the calculation to a task, so that the I S R falls short. And four: interruptions, due to their quick response and because they leave the processor free."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**simple, multiple, complex** work: more tasks → **concurrency**",
+    "**Interrupt** → ISR via **vector**, with priority",
+    "**Short ISR**; long work, a **task**",
+    "**Latency** = event → first ISR instruction",
+    "**Polling** wastes CPU; **interruptions** respond quickly"
+   ],
+   "narracion": [
+    "To take the exam. Jobs can be simple, multiple or complex, and more tasks require concurrency. An interrupt executes an I S R through the vector, with priority. The I S R should be short and defer long work to a task. The latency goes from the event to the first instruction of the I S R. And polling wastes processor, while interrupts respond quickly."
+   ]
+  }
+ ]
+}

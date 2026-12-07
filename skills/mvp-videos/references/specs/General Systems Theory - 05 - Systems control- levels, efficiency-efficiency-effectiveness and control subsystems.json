@@ -1,0 +1,179 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Systems control: levels, efficiency/efficiency/effectiveness and control subsystems",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 5",
+   "titulo": "==System Control==",
+   "subtitulo": "Levels · effectiveness, efficiency and effectiveness · control subsystems",
+   "narracion": [
+    "Review of general systems theory. Topic five: control systems, with their levels, effectiveness, efficiency and effectiveness, and control subsystems. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is control",
+   "items": [
+    "**Performance measurement** of what was executed, **compared with objectives and goals**; deviations are detected and corrected",
+    "It is carried out at **all levels**: strategic, tactical and operational",
+    "Internal management control and **external audits**",
+    "A system must **audit its behavior** (producing expected results) and adjust to reduce the difference"
+   ],
+   "narracion": [
+    "Control is the measurement of the performance of what was executed, comparing it with the objectives and goals; Deviations are detected and measures are taken to correct them. It is carried out at all levels: strategic, tactical and operational, with internal management control and external audits. A system must audit its behavior and adjust to reduce the gap."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Control levels in the organization",
+   "columnas": [
+    "level",
+    "function",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "Superior or strategic",
+     "Policies, strategies and **long-term** objectives; decisions that affect the entire organization",
+     "President, board of directors, general manager"
+    ],
+    [
+     "Medium or tactical",
+     "**Coordinates** the activities of the operational level and decisions of an area",
+     "Production manager, sales administration"
+    ],
+    [
+     "Inferior or operational",
+     "Performs **routine tasks** scheduled by the middle level",
+     "Administrative employees, workers"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The higher or strategic level develops long-term policies, strategies and objectives; It is made up of the president, the board of directors and the general manager. The medium or tactical level coordinates the activities of the operational level; They include, for example, the production manager. And the lower or operational level performs the routine tasks scheduled by the middle level; They are the employees and workers."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Effectiveness, efficiency and effectiveness (Drucker)",
+   "columnas": [
+    "indicator",
+    "Definition",
+    "Ask"
+   ],
+   "filas": [
+    [
+     "Effectiveness",
+     "**Do the right things**; measures the achievement of **overall objectives**",
+     "**What** is done"
+    ],
+    [
+     "Efficiency",
+     "**Do things well**; best relationship between **resources and results** (minimum or reasonable costs)",
+     "**How** to do it"
+    ],
+    [
+     "Effectiveness",
+     "**Doing the right things well**: efficient **and** effective; measures the achievement of **specific objectives**",
+     "What **and** how"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Drucker defines three indicators. Effectiveness is doing the right things; It measures the achievement of general objectives and has to do with what is done. Efficiency is doing things well, with the best relationship between resources and results; It has to do with how they are made. And effectiveness is doing the right things well, that is, being efficient and effective, and measures the achievement of specific objectives."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Control subsystems",
+   "nodos": [
+    {
+     "titulo": "Sensitivity",
+     "texto": "measures product changes and compares them to standards"
+    },
+    {
+     "titulo": "Feedback channel",
+     "texto": "carries corrective information"
+    },
+    {
+     "titulo": "Engines",
+     "texto": "plan and process corrective actions"
+    },
+    {
+     "titulo": "energy resources",
+     "texto": "imported energy to correct"
+    }
+   ],
+   "pie": "Example, **thermostat**: sensitivity = thermometer; motors = automatic cooling and shutdown; energy = electricity; channel = roomair.",
+   "narracion": [
+    "There are four control subsystems. The sensitivity subsystem measures product changes and compares them to expected patterns. The feedback channel carries corrective information. The engine subsystems plan and process corrective actions. And energy resources are the energy imported to make the corrections.",
+    "For example, in a thermostat: sensitivity is the thermometer, motors are the cooling and automatic shutdown system, power is electricity, and channel is the room air."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which indicator measures the achievement of overall objectives and is summarized as “doing the right things”?",
+   "opciones": [
+    "Efficiency",
+    "Effectiveness",
+    "Effectiveness",
+    "Legalization"
+   ],
+   "correcta": "c",
+   "explicacion": "Effectiveness: doing the right things; achievement of general objectives.",
+   "explicacion_voz": "Effectiveness is doing the right things, and measures the achievement of overall objectives."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the thermostat, the thermometer that measures the temperature and compares it with the desired one is the subsystem of:",
+   "opciones": [
+    "Engines",
+    "energy resources",
+    "Feedback channel",
+    "Sensitivity"
+   ],
+   "correcta": "d",
+   "explicacion": "Sensitivity: measures changes and compares them to expected patterns.",
+   "explicacion_voz": "The sensitivity subsystem measures changes and compares them to expected patterns."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The control level that performs routine tasks scheduled by the middle level is:",
+   "opciones": [
+    "Strategic",
+    "Tactical",
+    "Operational",
+    "Executive"
+   ],
+   "correcta": "c",
+   "explicacion": "The operational level performs routine scheduled tasks.",
+   "explicacion_voz": "The operational level performs routine tasks scheduled by the middle level."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A factory manages to produce 1,000 pieces a day, but with a lot of waste and high costs, and its products do not include those that the customer requests the most. (1) Is it efficient? Effective? (2) What is missing for effectiveness? (3) Which level decides what to make and which coordinates it? (4) Map the 4 control subsystems to a quality board. ==Solve.==",
+   "narracion_enunciado": "Applied case. A factory manages to produce a thousand pieces a day, but with a lot of waste and high costs, and among its products are not those that the customer requests the most. One: it is efficient, it is effective. Two: what is missing for effectiveness. Three: which level decides what to manufacture and which coordinates it. And four: map the four control subsystems to a quality dashboard. Solve.",
+   "solucion": [
+    "(1) **Inefficient** (waste and high costs) and **ineffective** (does not produce what is requested)",
+    "(2) Do **the right things** well: reduce waste **and** produce what is ordered",
+    "(3) **Strategic** you decide what to do; **tactical** coordinates; **operational** executes",
+    "(4) **Sensitivity:** sensors and inspection; **channel:** reports; **motors:** line settings; **energy:** resources to correct"
+   ],
+   "narracion_solucion": "Proposal. One: it is inefficient, due to waste and costs, and ineffective, because it does not manufacture what is requested. Two: for effectiveness you must do the right things well: reduce waste and produce what is ordered. Three: the strategic level decides what to manufacture, the tactical level coordinates and the operational level executes. Four: on the quality board, sensitivity is the sensors and inspections, the channel is the reports, the motors are the line adjustments, and the energy is the resources to correct."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Control:** measure, compare with objectives, correct deviations",
+    "**Levels:** strategic, tactical, operational",
+    "**Effectiveness** = what; **efficiency** = how; **effectiveness** = both",
+    "**Subsystems:** sensitivity, motors, energy resources, feedback channel"
+   ],
+   "narracion": [
+    "To take the exam. Control: measure, compare with objectives and correct deviations. Levels: strategic, tactical and operational. Efficiency is what, efficiency is how, and effectiveness is both. And the control subsystems are sensitivity, motors, energy resources and feedback channel."
+   ]
+  }
+ ]
+}

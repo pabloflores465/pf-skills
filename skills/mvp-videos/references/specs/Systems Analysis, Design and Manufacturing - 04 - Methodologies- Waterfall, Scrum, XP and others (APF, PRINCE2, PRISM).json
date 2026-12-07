@@ -1,0 +1,256 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Methodologies: Waterfall, Scrum, XP and others (APF, PRINCE2, PRISM)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 4",
+   "titulo": "Project ==methodologies==: Scrum, XP and more",
+   "subtitulo": "Traditional and agile · Agile Manifesto · roles and events · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: project methodologies. We will look at the traditional approach, the Agile Manifesto, Scrum, Extreme Programming and others such as APF, PRINCE2 and PRISM. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a project methodology?",
+   "items": [
+    "Models to **initiate, plan, execute, control and close** a team's work",
+    "They provide **structure**, tools, techniques and standards, and improve collaboration",
+    "**Traditional (waterfall):** sequential; it is governed by the **PMI** with its **PMBOK** book"
+   ],
+   "pie": "Opposite the traditional one are the agile methodologies, which are based on the Agile Manifesto.",
+   "narracion": [
+    "Project methodologies are models to initiate, plan, execute, control and close a team's work. They organize the project into a structure, provide tools, techniques and standards, and improve collaboration.",
+    "The traditional methodology, or waterfall, is sequential, and it is governed by the P M I through the P M B O K book. Opposite it are the agile methodologies, which are based on the Agile Manifesto."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Agile Manifesto: more value is placed on…",
+   "columnas": [
+    "More value is placed on",
+    "Than"
+   ],
+   "filas": [
+    [
+     "Individuals and interactions",
+     "Processes and tools"
+    ],
+    [
+     "Working software",
+     "Extensive documentation"
+    ],
+    [
+     "Customer collaboration",
+     "Contract negotiation"
+    ],
+    [
+     "Responding to change",
+     "Following a plan"
+    ]
+   ],
+   "nota": "The elements on the right are also valued, but **the ones on the left more**.",
+   "revelar_filas": true,
+   "narracion": [
+    "The Agile Manifesto values individuals and their interactions more than processes and tools. It values working software more than extensive documentation.",
+    "It values customer collaboration more than contract negotiation, and responding to change more than following a plan. Although the elements on the right are valued, the ones on the left are valued more."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Scrum: roles, artifacts and events",
+   "columnas": [
+    "elements",
+    "Content"
+   ],
+   "filas": [
+    [
+     "Roles",
+     "Product Owner · Scrum Master · Developers (self-organizing and cross-functional)"
+    ],
+    [
+     "Artifacts",
+     "Product Backlog · Sprint Backlog · Increment · Definition of Done · user stories"
+    ],
+    [
+     "Events",
+     "Sprint (1 to 4 weeks) · Planning · Daily · Refinement · Review · Retrospective"
+    ],
+    [
+     "Pros and cons",
+     "New work is tested and fixed easily · the departure of a member can be fatal and the scope grows easily"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Scrum is an agile methodology whose premise is productivity. It has three roles: the Product Owner, the Scrum Master, and the Developers, who are self-organizing and cross-functional. Scrum does not recognize titles: everyone is a developer.",
+    "Its artifacts are the Product Backlog, the Sprint Backlog, the increment, the definition of done, and user stories. The events are the sprint, from one to four weeks, and the planning, daily, refinement, review and retrospective meetings.",
+    "As an advantage, new work is tested and fixed easily. As a disadvantage, the departure of a member can be fatal, and it is easy to expand the scope."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Scrum events within each Sprint",
+   "pasos": [
+    {
+     "titulo": "Sprint Planning",
+     "texto": "the team chooses the stories it commits to complete and generates the Sprint Backlog"
+    },
+    {
+     "titulo": "Daily",
+     "texto": "15 minutes at most, same place and time: inspect the Sprint Backlog and remove impediments"
+    },
+    {
+     "titulo": "Refinement",
+     "texto": "the Product Owner clarifies doubts and the team estimates the stories"
+    },
+    {
+     "titulo": "Sprint Review",
+     "texto": "the completed stories are presented and the Product Owner approves them"
+    },
+    {
+     "titulo": "Retrospective",
+     "texto": "what worked, what to improve, what was learned: improving actions"
+    }
+   ],
+   "narracion": [
+    "In sprint planning, the team takes the prioritized list, chooses the user stories it commits to complete, and generates the sprint backlog and the sprint goal.",
+    "The daily last fifteen minutes at most, at the same time and in the same place: the sprint backlog is inspected, the plan is adapted and impediments are removed. In refinement, the product owner clarifies doubts and the team estimates the stories.",
+    "In the sprint review, the team presents what was completed and the product owner approves it. And in the retrospective, the team analyzed what worked, what to improve and what was learned, to derive improvement actions."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Extreme Programming (XP): Kent Beck, 1- to 3-week iterations",
+   "columnas": [
+    "XP process",
+    "Practices"
+   ],
+   "filas": [
+    [
+     "Planning",
+     "User stories with story points; if they exceed 3 weeks they are split; project velocity"
+    ],
+    [
+     "Design",
+     "Simple (KIS), CRC cards, spikes (prototypes to reduce risk) and refactoring"
+    ],
+    [
+     "Coding",
+     "Unit tests before the code, pair programming and continuous integration"
+    ],
+    [
+     "Testing",
+     "Daily, automated regression; acceptance tests derived from the stories"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Extreme Programming, or X P, was proposed by Kent Beck, with iterations of one to three weeks. It has four processes. In planning, user stories are created with story points; if one exceeds three weeks, it is split. After the first delivery, the project velocity is calculated.",
+    "In design, the principle of keeping it simple, K I S, is followed, with C R C cards, spikes, which are prototypes to reduce risks, and refactoring. In coding, unit tests are written before the code, pairs program together and integration is continuous.",
+    "And in testing, regression tests are run daily and automatically, and acceptance tests derived from the stories are performed."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Other methodologies",
+   "columnas": [
+    "Methodology",
+    "Premise",
+    "Drawback"
+   ],
+   "filas": [
+    [
+     "APF Adaptive Project Framework",
+     "Learn from experience: the goal is known but not the path; the scope changes at each stage",
+     "Delays and budget increases"
+    ],
+    [
+     "PRINCE2",
+     "Projects in controlled environments, with business justification; the board owns the project",
+     "Lots of documentation; it is hard to adapt to changes"
+    ],
+    [
+     "PRISM",
+     "Learn to be green: planning with sustainable environmental measures",
+     "It fails if sustainability is not a priority at all levels"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The A P F, Adaptive Project Framework, seeks to learn from experience. It is good when the goal is known but not how to get there, and stakeholders can change the scope at the start of each stage. Its drawback is delays and budget increases.",
+    "PRINCE2 is for projects in controlled environments: it requires business justification, and the project belongs to a board responsible for success. It generates a lot of documentation, but it is hard to adapt to changes.",
+    "PRISM seeks to learn to be green: it incorporates sustainable environmental measures into planning. It reduces costs and improves reputation, but it does not work if sustainability is not a priority at all levels."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A team meets every day for 15 minutes, at the same time and place, to inspect the Sprint Backlog and remove impediments. Which Scrum event is this?",
+   "opciones": [
+    "Sprint Review",
+    "Daily Scrum",
+    "Refinement",
+    "Sprint Planning"
+   ],
+   "correcta": "b",
+   "explicacion": "The Daily lasts at most 15 minutes and reviews the Sprint Backlog and impediments.",
+   "explicacion_voz": "The daily lasts at most fifteen minutes and serves to inspect the sprint backlog and remove impediments. The review presents what was completed, and the planning chooses the stories."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A team wants to write unit tests first, program in pairs and integrate the code continuously. Which methodology does this describe?",
+   "opciones": [
+    "Scrum",
+    "PRINCE2",
+    "APF",
+    "Extreme Programming (XP)"
+   ],
+   "opciones_voz": "a: Scrum. b: PRINCE two. c: A P F. d: Extreme Programming, X P.",
+   "correcta": "d",
+   "explicacion": "Tests before the code, pair programming and continuous integration are XP practices.",
+   "explicacion_voz": "Tests before the code, pair programming and continuous integration are Extreme Programming practices. Scrum defines roles and events, not coding practices."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A public entity needs a project in a controlled environment, with business justification and a board responsible for success. Which methodology fits?",
+   "opciones": [
+    "Scrum",
+    "XP",
+    "PRINCE2",
+    "PRISM"
+   ],
+   "opciones_voz": "a: Scrum. b: X P. c: PRINCE two. d: PRISM.",
+   "correcta": "c",
+   "explicacion": "PRINCE2: controlled environments, business case and a board that owns the project.",
+   "explicacion_voz": "PRINCE two is for projects in controlled environments, with business justification, and a board responsible for success. PRISM focuses on environmental sustainability."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A delivery startup develops an app: requirements change every week, the product owner is available daily and they want to deliver value every 2 weeks. A corporate client, by contrast, demands a fixed scope, deadline and budget. ==Recommend a methodology for each case and define roles and events for the startup.==",
+   "narracion_enunciado": "Applied case. A delivery startup develops an application: requirements change every week, the product owner is available daily, and they want to deliver value every two weeks. A corporate client, by contrast, demands a fixed scope, deadline and budget. Recommend a methodology for each case, and define roles and events for the startup.",
+   "solucion": [
+    "Startup: **Scrum** (changing requirements and short deliveries) · corporate client with a fixed scope: **traditional / PMBOK**",
+    "Roles: **Product Owner**, **Scrum Master** and self-organizing **Developers**",
+    "**2-week** sprints: Planning → 15-min Daily → Review → Retrospective",
+    "**Refinement** of the Product Backlog: prioritized and estimated user stories",
+    "**Definition of Done:** a story is finished only if it is tested and approved by the Product Owner"
+   ],
+   "narracion_solucion": "Proposal. For the startup, Scrum is appropriate, because requirements change and the goal is to deliver value in short cycles. For the corporate client with a fixed scope, deadline and budget, the traditional P M B O K methodology is appropriate. In the startup, the roles are the product owner, who is available daily, a scrum master, and the developers, self-organizing. The team works with two-week sprints, with planning at the start, a fifteen-minute daily, a review at the end and a retrospective. Refinement of the product backlog is done, with prioritized and estimated user stories. And a definition of done is agreed: a story is finished only if it is tested and approved by the product owner."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Traditional (waterfall):** sequential, PMI and PMBOK · **agile:** Agile Manifesto, responds to change",
+    "**Scrum:** Product Owner, Scrum Master, Developers · 1- to 4-week sprints · 15-min Daily",
+    "**XP:** stories and story points, KIS, CRC, spikes, tests before the code, pair programming",
+    "**APF:** changing scope · **PRINCE2:** controlled, documented environment · **PRISM:** sustainable",
+    "Choose according to how **stable** the requirements, the client and the contract are"
+   ],
+   "narracion": [
+    "For the exam: the traditional methodology is sequential, and it is governed by the P M I with the P M B O K, while agile ones respond to change, according to the Agile Manifesto. Scrum has three roles, sprints of one to four weeks and a fifteen-minute daily. X P uses stories, story points, simple design, tests before the code and pair programming. A P F allows a changing scope, PRINCE two is for controlled and documented environments, and PRISM is sustainable. And it is chosen according to how stable the requirements, the client and the contract are."
+   ]
+  }
+ ]
+}

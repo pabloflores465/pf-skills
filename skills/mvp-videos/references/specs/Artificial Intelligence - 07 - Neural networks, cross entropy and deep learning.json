@@ -1,0 +1,254 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Neural networks, cross entropy and deep learning",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 7",
+   "titulo": "Neural networks, cross entropy and deep learning",
+   "subtitulo": "Neurons, activations, backpropagation and deep learning",
+   "narracion": [
+    "In this video we see neural networks: the artificial neuron, activation functions, entropy and cross-entropy as a loss function, backpropagation, and an introduction to deep learning."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The artificial neuron",
+   "formulas": [
+    {
+     "nombre": "linear combination",
+     "expr": "z = Σ wⱼ·xⱼ + b = wᵀx + b",
+     "nota": "w: weights b: bias"
+    },
+    {
+     "nombre": "Activation",
+     "expr": "a = f(z)",
+     "nota": "Without nonlinear activation, multiple layers equal to a single layer"
+    },
+    {
+     "nombre": "Multi-Layer Network (MLP)",
+     "expr": "a⁽ˡ⁾ = f( W⁽ˡ⁾ · a⁽ˡ⁻¹⁾ + b⁽ˡ⁾ )",
+     "nota": "Input layer → hidden layers → output layer (forward propagation)"
+    }
+   ],
+   "narracion": [
+    "The artificial neuron calculates a linear combination of the inputs with weights plus a bias, and applies an activation function. Without nonlinear activation, multiple layers would be equivalent to one. In a multi-layer network, each layer applies its weight matrix and bias to the output of the previous layer, and activation is applied: that's forward propagation."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Activation functions",
+   "columnas": [
+    "function",
+    "Formula",
+    "Range / use"
+   ],
+   "filas": [
+    [
+     "Sigmoid",
+     "1 / (1 + e^(−z))",
+     "(0, 1) · salida binaria"
+    ],
+    [
+     "tanh",
+     "(e^z − e^(−z)) / (e^z + e^(−z))",
+     "(−1, 1) · capas ocultas"
+    ],
+    [
+     "ReLU",
+     "max(0, z)",
+     "[0, ∞) · the most used in hidden layers"
+    ],
+    [
+     "softmax",
+     "e^(zᵢ) / Σ e^(zⱼ)",
+     "Probabilities that add up to 1 · multiclass output"
+    ]
+   ],
+   "nota": "ReLU avoids much of the sigmoid and tanh gradient fading",
+   "narracion": [
+    "The sigmoid outputs between zero and one and is used for binary output. The hyperbolic tangent gives values between negative one and one. ReLU is the maximum between zero and z, and is the most used in hidden layers, because it avoids much of the gradient fading. And softmax converts the output values into probabilities that add up to one, for multiclass classification."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Entropy and cross entropy",
+   "formulas": [
+    {
+     "nombre": "Entropy of a p distribution",
+     "expr": "H(p) = − Σ p(x) · log₂ p(x)",
+     "nota": "Average uncertainty fair coin: 1 bit"
+    },
+    {
+     "nombre": "Cross entropy between p (real) and q (predicted)",
+     "expr": "H(p, q) = − Σ p(x) · log q(x)",
+     "nota": "With one-hot label: H = −log q(correct class)"
+    },
+    {
+     "nombre": "Binary",
+     "expr": "L = −[ y·ln(a) + (1 − y)·ln(1 − a) ]",
+     "nota": "H(p, q) ≥ H(p) · the difference is the KL divergence"
+    }
+   ],
+   "narracion": [
+    "The entropy of a distribution measures the average uncertainty: it is minus the sum of p times the logarithm of p. A fair coin has one bit. The cross entropy between the actual distribution p and the predicted distribution q is minus the sum of p times the logarithm of q. With a one hot label, it is minus the log probability of the correct class. In the binary case it is minus and times ln of a, minus one minus and times ln of one minus a. The cross entropy is always greater than or equal to the entropy, and the difference is the K L divergence."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Training: backpropagation",
+   "pasos": [
+    {
+     "titulo": "Forward Propagation: Calculate Output",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate loss (cross entropy)",
+     "texto": ""
+    },
+    {
+     "titulo": "Backpropagate: gradients with the chain rule",
+     "texto": ""
+    },
+    {
+     "titulo": "Update: w ← w − α · ∂L/∂w",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat by epochs (batches / mini-batches)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The training has five steps. First the output is calculated with forward propagation. The loss is then calculated, for example with cross entropy. Backpropagation then calculates the gradients of the loss with respect to each weight with the chain rule. The weights are updated by subtracting alpha times the gradient. And it is repeated periodically, with batches or mini batches."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical example: x = (2, 1), w = (1, −2), b = 0.5",
+   "columnas": [
+    "Passed",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "linear combination",
+     "z = 1·2 + (−2)·1 + 0.5",
+     "0.5"
+    ],
+    [
+     "Activation",
+     "ReLU(0.5) · σ(0.5)",
+     "0.5 · 0.622"
+    ],
+    [
+     "Sigmoid output (y = 1)",
+     "a = σ(0.5)",
+     "0.622"
+    ],
+    [
+     "loss",
+     "−ln(0.622)",
+     "0.474"
+    ],
+    [
+     "Gradient (σ + cross entropy)",
+     "∂L/∂w = (a − y)·x = −0.378·(2, 1)",
+     "(−0.756, −0.378)"
+    ],
+    [
+     "Update (α = 0.1)",
+     "w − α·∇",
+     "(1.076, −1.962)"
+    ]
+   ],
+   "nota": "With σ + cross entropy: ∂L/∂z = a − y",
+   "narracion": [
+    "With x equals two, one, w equals one, minus two, and b equals zero point five, z is two minus two plus zero point five: zero point five. ReLU gives zero point five and the sigmoid gives zero point six hundred and twenty-two. Labeled one, the loss is minus the log of zero point six hundred twenty-two: zero point four hundred seventy-four. With sigmoid and cross entropy, the gradient with respect to z is a minus y, minus zero point three hundred seventy-eight, so the gradient of w is minus zero point seven hundred fifty-six, minus zero point three hundred seventy-eight. With alpha of zero point one, the new weights are one point zero seventy-six and minus one point nine hundred sixty-two."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Deep learning",
+   "items": [
+    "**Many hidden layers**: learn hierarchical representations",
+    "**CNN**: images (convolutions) · **RNN/LSTM/Transformers**: sequences",
+    "Requires **a lot of data** and compute (**GPU**)",
+    "Risk of **overfitting**: **dropout**, L2 regularization, early stopping",
+    "Frameworks: **TensorFlow**, **PyTorch** optimizers: SGD, Adam"
+   ],
+   "narracion": [
+    "Deep learning uses many hidden layers to learn hierarchical representations. Convolutional networks, or C N N, are used for images, and recurrent networks, L S T M and transformers, are for sequences. It requires a lot of data and computation, with G P U. It has the risk of overfitting, which is combated with dropout, L two regularization and early stopping. It is implemented with TensorFlow or PyTorch and optimizers such as stochastic gradient descent and Adam."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "ReLU(−3) es:",
+   "opciones": [
+    "−3",
+    "3",
+    "1",
+    "0"
+   ],
+   "correcta": "d",
+   "explicacion": "ReLU(z) = max(0, z): for negative z gives 0.",
+   "explicacion_voz": "ReLU(z) = max(0, z): for negative z gives 0."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Softmax outputs:",
+   "opciones": [
+    "They add up to 1 and are interpreted as probabilities",
+    "They are between −1 and 1",
+    "They don't add up to anything in particular.",
+    "They are always whole"
+   ],
+   "correcta": "a",
+   "explicacion": "Softmax normalizes the outputs to a probability distribution.",
+   "explicacion_voz": "Softmax normalizes the outputs to a probability distribution."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Backpropagation calculates gradients using:",
+   "opciones": [
+    "L'Hôpital's rule",
+    "Just the last weight",
+    "The chain rules",
+    "Bayes' theorem"
+   ],
+   "correcta": "c",
+   "explicacion": "Apply the chain rule layer by layer, from output to input.",
+   "explicacion_voz": "Apply the chain rule layer by layer, from output to input."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A 3-class network produces the output values (logits) z = (2, 1, 0). Calculate the probabilities with softmax and the cross entropy if the real class is the first. Additionally, it calculates the entropy of a distribution (0.9, 0.1) in bits.",
+   "narracion_enunciado": "A three-class network produces output values z equal to two, one, zero. Calculate the probabilities with softmax and the cross entropy if the real class is the first. Additionally, it calculates the entropy of a distribution of zero point nine and zero point one in bits.",
+   "solucion": [
+    "e² = 7.389 · e¹ = 2.718 · e⁰ = 1 → **sum = 11.107**",
+    "**Softmax** = (7.389, 2.718, 1) / 11.107 = **(0.665, 0.245, 0.090)**",
+    "Real class 1 (one-hot): **H = −ln(0.665) ≈ 0.408**",
+    "**H(0.9, 0.1)** = −0.9 log₂0.9 − 0.1 log₂0.1 = 0.137 + 0.332 ≈ **0.469 bits**",
+    "Less than 1 bit (fair currency): **less uncertainty**"
+   ],
+   "narracion_solucion": [
+    "The exponentials are seven point three hundred eighty-nine, two point seven hundred eighteen and one, with sum eleven point one hundred seven. The softmax probabilities are zero point six hundred sixty-five, zero point two hundred forty-five, and zero point zero ninety. With the first class as real, the cross entropy is minus ln of zero point six hundred sixty-five, close to zero point four hundred eight. The entropy of zero point nine and zero point one is zero point one hundred thirty-seven plus zero point three hundred thirty-two, close to zero point four hundred sixty-nine bits: less than one bit, because there is less uncertainty."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**z = wᵀx + b**, **a = f(z)**: neuron",
+    "Activations: **sigmoid, tanh, ReLU, softmax**",
+    "**Cross entropy**: −Σ p log q (−log of the correct class)",
+    "**Backpropagation**: chain rule + **w ← w − α·∇L**",
+    "**Deep learning**: many layers, CNN/RNN, dropout"
+   ],
+   "narracion": [
+    "Takeaway: The neuron calculates z equal to w transposed x plus b, and applies an activation. The main activations are sigmoid, hyperbolic tangent, ReLU and softmax. The cross entropy is minus the sum of p times the logarithm of q. Backpropagation uses the chain rule and updates the weights with the gradient. And deep learning uses many layers, convolutional and recurrent networks, and techniques like dropout against overfitting."
+   ]
+  }
+ ]
+}

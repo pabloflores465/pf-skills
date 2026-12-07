@@ -1,0 +1,234 @@
+{
+ "curso": "Entrepreneurship and Guatemalan Reality",
+ "tema": "History, SWOT country and political and social actors",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Entrepreneurship and Guatemalan Reality · Topic 1",
+   "titulo": "History, SWOT country and political and social actors",
+   "subtitulo": "Understand the country to undertake in it",
+   "narracion": [
+    "In this video we review the eras of human development, the milestones in the history of Guatemala, the country's F O D A, and the political and social actors that move it."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Eras of human development",
+   "nodos": [
+    {
+     "titulo": "collector",
+     "texto": "Hunting and gathering"
+    },
+    {
+     "titulo": "Agricultural",
+     "texto": "Sedentary lifestyle"
+    },
+    {
+     "titulo": "Industrial",
+     "texto": "Machines and factories"
+    },
+    {
+     "titulo": "Information",
+     "texto": "Data and knowledge"
+    }
+   ],
+   "pie": "Each era changes how society is produced, worked and organized",
+   "narracion": [
+    "The eras of human development go from the gathering era, of hunting and gathering, to the agricultural era, with sedentary lifestyle. Then the industrial, with machines and factories. And the information age, based on data and knowledge. Each era changes how society is produced, worked and organized."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Milestones in the history of Guatemala",
+   "columnas": [
+    "Milestone",
+    "Year",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "Cologne",
+     "1524–1821",
+     "Spanish dominion, encomienda and agro-export economy"
+    ],
+    [
+     "independence",
+     "1821",
+     "End of Spanish rule (September 15)"
+    ],
+    [
+     "Revolution",
+     "1944",
+     "End of the dictatorship; social reforms"
+    ],
+    [
+     "Armed conflict",
+     "1960–1996",
+     "36-year-old internal confrontation"
+    ],
+    [
+     "Peace Agreements",
+     "1996",
+     "Signature that ends the conflict"
+    ]
+   ],
+   "nota": "Many current problems (inequality, exclusion) have historical roots",
+   "narracion": [
+    "The milestones in the history of Guatemala. The colony, from one thousand five hundred and twenty-four to one thousand eight hundred and twenty-one: Spanish rule and agro-export economy. Independence in one thousand eight hundred and twenty-one, on September fifteenth. The revolution of 1944, which ended the dictatorship and promoted social reforms. The internal armed conflict, from 1960 to 1996, thirty-six years. And the Peace Agreements, signed in nineteen ninety-six. Many current problems, such as inequality and exclusion, have historical roots."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "SWOT country: the internal",
+   "a": {
+    "tag": "Strengths",
+    "color": "verde",
+    "items": [
+     "**Strategic location**",
+     "**Cultural and natural diversity**",
+     "**Young population** and remittances"
+    ]
+   },
+   "b": {
+    "tag": "Weaknesses",
+    "color": "rojo",
+    "items": [
+     "**Institutionality** weak",
+     "High **informality** and poverty",
+     "**Gaps** in education and health"
+    ]
+   },
+   "narracion": [
+    "In the country's F O D A, the strengths are the strategic location, cultural and natural diversity, and a young population, in addition to remittances.",
+    "The weaknesses are weak institutions, high informality and poverty, and gaps in education and health."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "SWOT country: the external",
+   "a": {
+    "tag": "Opportunities",
+    "color": "verde",
+    "items": [
+     "**Nearshoring** and foreign trade",
+     "**Tourism** and services",
+     "**Technology** and entrepreneurship"
+    ]
+   },
+   "b": {
+    "tag": "Threats",
+    "color": "rojo",
+    "items": [
+     "**Corruption** and insecurity",
+     "**Natural disasters** and climate change",
+     "**Migration** and external dependency"
+    ]
+   },
+   "narracion": [
+    "The opportunities are nearshoring and foreign trade, tourism and services, and technology and entrepreneurship.",
+    "The threats are corruption and insecurity, natural disasters and climate change, and migration with external dependence."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Political and social actors",
+   "columnas": [
+    "Actor",
+    "paper"
+   ],
+   "filas": [
+    [
+     "State",
+     "Governments, legislators and administers justice"
+    ],
+    [
+     "political parties",
+     "They represent and compete for power"
+    ],
+    [
+     "Private sector (CACIF)",
+     "Generates employment and investment; defends business interests"
+    ],
+    [
+     "Civil society and unions",
+     "They supervise and represent workers and citizens"
+    ],
+    [
+     "indigenous people",
+     "They provide their own identity and authorities; demand participation"
+    ]
+   ],
+   "nota": "CACIF = Coordinating Committee of Agricultural, Commercial, Industrial and Financial Associations",
+   "narracion": [
+    "Political and social actors. The State governs, legislates and administers justice. Political parties represent and compete for power. The private sector, represented by the C A C I F, generates employment and investment. Civil society and unions supervise and represent citizens and workers. And indigenous peoples provide their own identity and authorities, and demand participation. The C A C I F is the Coordinating Committee of Agricultural, Commercial, Industrial and Financial Associations."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In what year were the Peace Accords signed in Guatemala?",
+   "opciones": [
+    "1944",
+    "1986",
+    "1960",
+    "1996"
+   ],
+   "correcta": "d",
+   "explicacion": "The Peace Accords were signed in 1996, after 36 years of armed conflict.",
+   "explicacion_voz": "The Peace Accords were signed in 1996, after 36 years of armed conflict."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these is a weakness within the country's SWOT?",
+   "opciones": [
+    "young population",
+    "Weak institutions",
+    "Nearshoring",
+    "Strategic location"
+   ],
+   "correcta": "b",
+   "explicacion": "The weaknesses are internal: weak institutions, informality, social gaps.",
+   "explicacion_voz": "The weaknesses are internal: weak institutions, informality, social gaps."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "CACIF mainly represents:",
+   "opciones": [
+    "Business private sector",
+    "Unions",
+    "indigenous people",
+    "political parties"
+   ],
+   "correcta": "a",
+   "explicacion": "CACIF brings together private sector associations.",
+   "explicacion_voz": "CACIF brings together private sector associations."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An entrepreneur wants to open a logistics company for export in Guatemala. (a) Identify a strength and a threat of the country that affects you. (b) What external opportunity would you take advantage of? (c) Which actor can help you in your relationship with the State?",
+   "narracion_enunciado": "An entrepreneur wants to open a logistics company for export in Guatemala. Identify a strength and a threat of the country that affects you. Say what external opportunity you would take advantage of. And which actor can help you in your relationship with the State.",
+   "solucion": [
+    "**Strength**: strategic location between two oceans and near the United States",
+    "**Threat**: insecurity and natural disasters that affect routes and cargo",
+    "**Opportunity**: nearshoring and growth of foreign trade",
+    "**Actor**: private sector unions (CACIF and chambers) to influence policies"
+   ],
+   "narracion_solucion": [
+    "As a strength, the strategic location, between two oceans and close to the United States. As a threat, insecurity and natural disasters, which affect routes and cargo. The external opportunity is nearshoring and the growth of foreign trade. And to relate to the State, it can rely on private sector unions, such as the C A C I F and the chambers, to influence policies."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Eras**: gathering, agricultural, industrial, information",
+    "**Milestones**: independence 1821 · revolution 1944 · Peace 1996",
+    "**SWOT country**: Internal F and D · External O and A",
+    "**Actors**: State, parties, CACIF, civil society, indigenous people",
+    "Knowing history explains current problems"
+   ],
+   "narracion": [
+    "To take to the exam: the eras are gathering, agricultural, industrial and information. The key milestones are independence in 1821, the revolution in 1944, and peace in 1996. In the country's SWOT, strengths and weaknesses are internal, and opportunities and threats are external. The actors are the State, the parties, the C A C I F, civil society and indigenous peoples. And knowing history helps explain current problems."
+   ]
+  }
+ ]
+}

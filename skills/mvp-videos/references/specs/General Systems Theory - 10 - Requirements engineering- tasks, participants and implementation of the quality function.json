@@ -1,0 +1,195 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Requirements engineering: tasks, participants and implementation of the quality function",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 10",
+   "titulo": "==requirements engineering==",
+   "subtitulo": "Seven tasks · participants and points of view · implementation of the quality function",
+   "narracion": [
+    "Review of general systems theory. Topic ten: requirements engineering, with its tasks, participants and the implementation of the quality function. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is engineering requirements?",
+   "items": [
+    "A **requirement** is a feature that must be included in a new system",
+    "Set of **tasks and techniques** to understand what the client wants, analyze, evaluate feasibility, negotiate, specify, validate and manage",
+    "**Build a bridge** to design and construction",
+    "The objective of analysis is to **understand situations**, not to solve problems",
+    "Solving the **wrong problem** doesn't satisfy anyone."
+   ],
+   "narracion": [
+    "A requirement is a feature that must be included in a new system. Requirements engineering is the set of tasks and techniques to understand what the client wants, analyze it, evaluate feasibility, negotiate, specify, validate and manage. It bridges the gap between design and construction. Analysis seeks to understand situations, not solve problems, because solving the wrong problem does not satisfy anyone."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The seven tasks",
+   "columnas": [
+    "Task",
+    "What is done"
+   ],
+   "filas": [
+    [
+     "Conception",
+     "Defines **scope** and nature of the problem"
+    ],
+    [
+     "Inquiry",
+     "Helps **define what is required**"
+    ],
+    [
+     "Elaboration",
+     "**Refine** the basic requirements"
+    ],
+    [
+     "Negotiation",
+     "Define **priorities**; resolve conflicts"
+    ],
+    [
+     "Specification",
+     "Document, models, scenarios or prototype"
+    ],
+    [
+     "Validation",
+     "**Technical review**: ambiguities and omissions"
+    ],
+    [
+     "Administration",
+     "**Control** the requirements and their changes"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Some tasks occur **in parallel**.",
+   "narracion": [
+    "The seven tasks are: conception, which defines the scope and nature of the problem; inquiry, which helps define what is required; elaboration, which refines the requirements; negotiation, which defines priorities and resolves conflicts; specification, which documents; validation, through technical review; and administration, which tracks requirements and their changes. Some occur in parallel."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Problems of the inquiry and participants",
+   "a": {
+    "tag": "Problems (Christel and Kang)",
+    "color": "rojo",
+    "items": [
+     "**Scope:** poorly defined border or unnecessary technical details",
+     "**Understanding:** the client does not know what he needs or omits the \"obvious\"",
+     "**Volatility:** requirements **change** over time"
+    ]
+   },
+   "b": {
+    "tag": "Participants",
+    "items": [
+     "Person who **benefits directly or indirectly** from the system (Sommerville and Sawyer)",
+     "Managers, marketing, customers, **end users**, engineers, support",
+     "Each one has **a different point of view**, benefits and risks.",
+     "Even **conflicts** are documented; decides who directs the project"
+    ]
+   },
+   "narracion": [
+    "There are three problems in the investigation: scope, with the border poorly defined; of understanding, when the client does not know what he needs or omits the obvious; and volatility, because requirements change.",
+    "A participant is someone who benefits directly or indirectly from the system: managers, marketing, customers, end users, and engineers. Each one has a different point of view, and conflicts are documented; The final decision is made by whoever directs the project."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Quality Function Deployment (QFD)",
+   "columnas": [
+    "Type of requirement",
+    "Features",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Normales**",
+     "Explicit goals agreed upon with the client; If they are, the customer is **satisfied**",
+     "Specific features, graphics, performance levels"
+    ],
+    [
+     "**Esperados**",
+     "**Implicit**; the client does not mention them; His absence causes **a lot of dissatisfaction**",
+     "Easy to use, reliable, easy to install"
+    ],
+    [
+     "**Emocionantes**",
+     "They go **beyond expectations**; **please** if they are present",
+     "Touch screen or visual voicemail on a mobile"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "The DFC **translates customer needs into technical requirements** and maximizes customer satisfaction.",
+   "narracion": [
+    "The implementation of the quality function translates customer needs into technical requirements, to maximize customer satisfaction. Distinguish three types. Normals are explicit goals; If they are, the customer is satisfied. The expected ones are implicit, such as being easy to use and reliable; Its absence causes much dissatisfaction. And the exciting ones go beyond expectations and please if they are present."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which requirements engineering task defines priorities and resolves conflicts between what customers ask for and available resources?",
+   "opciones": [
+    "Conception",
+    "Negotiation",
+    "Validation",
+    "Specification"
+   ],
+   "correcta": "b",
+   "explicacion": "Negotiation: the client orders their priorities and conflicts are resolved.",
+   "explicacion_voz": "Negotiation: the client orders their priorities and conflicts are resolved."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A requirement so obvious that the client does not mention it, but whose absence leaves him very dissatisfied, is a requirement in the DFC:",
+   "opciones": [
+    "Normal",
+    "expected",
+    "Exciting",
+    "Optional"
+   ],
+   "correcta": "b",
+   "explicacion": "Expected: implicit; Its absence causes much dissatisfaction.",
+   "explicacion_voz": "Expected: It is implicit and its absence causes much dissatisfaction."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The main mechanism to validate the requirements is:",
+   "opciones": [
+    "The technical review",
+    "The disposable prototype",
+    "The negotiation",
+    "Change management"
+   ],
+   "correcta": "a",
+   "explicacion": "The technical review with engineers, clients and users.",
+   "explicacion_voz": "The main validation mechanism is the technical review, with engineers, clients and users."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A delivery app: the customer requested “card payment and order tracking”; no one mentioned that the app should not crash during peak hours; The team adds a live map of the delivery person. (1) Classify each one according to the DFC. (2) Sales requests 20 functions and the budget is enough for 12: what tasks? (3) How do you validate the specification? (4) A problem of inquiry. ==Solve.==",
+   "narracion_enunciado": "Applied case. A delivery application: the customer requested card payment and order tracking; no one mentioned that the app shouldn't crash during peak hours; The team adds a live map of the delivery person. One: classify each one according to D F C. Two: sales requests twenty functions and the budget is enough for twelve, what a task. Three: how they validate the specification. Four: a problem of inquiry. Solve.",
+   "solucion": [
+    "(1) Payment and tracking: **normal**; not to fall: **expected**; live map: **exciting**",
+    "(2) **Negotiation**: prioritizing, resolving conflicts, and evaluating costs and risks",
+    "(3) **Technical review** with engineers, clients and users",
+    "(4) Ex: **volatility** (requirements change) or **scope** or **understanding** problems",
+    "Then **manage** the changes throughout the project"
+   ],
+   "narracion_solucion": "Proposal. One: payment and tracking are normal; that it does not fall is expected; the live map is exciting. Two: negotiation, to prioritize, resolve conflicts and evaluate costs and risks. Three: technical review with engineers, clients and users. Four: for example, volatility, because requirements change, or problems of scope or understanding. And then changes are managed throughout the project."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Seven tasks:** conception, inquiry, elaboration, negotiation, specification, validation, administration",
+    "**Issues:** scope, understanding, volatility",
+    "**Participant:** benefits directly or indirectly; different points of view",
+    "**DFC:** normal, expected, exciting",
+    "**Validation:** technical review"
+   ],
+   "narracion": [
+    "To take the exam. Seven tasks: conception, inquiry, elaboration, negotiation, specification, validation and administration. Problems of inquiry: scope, understanding and volatility. A participant benefits directly or indirectly from the system and has different points of view. The D F C: normal, expected and exciting requirements. And validation is done with technical review."
+   ]
+  }
+ ]
+}

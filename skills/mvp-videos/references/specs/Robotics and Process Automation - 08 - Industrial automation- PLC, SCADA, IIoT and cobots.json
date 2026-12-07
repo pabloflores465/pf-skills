@@ -1,0 +1,237 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Industrial automation: PLC, SCADA, IIoT and cobots",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 8",
+   "titulo": "Industrial automation: PLC, SCADA, IIoT and cobots",
+   "subtitulo": "Plant control, connectivity and security",
+   "narracion": [
+    "In this video we see industrial automation: the P L C and its scan cycle, the SCADA system, the industrial internet of things, cybersecurity, and collaborative robots with their safety standards."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Scan cycle of a PLC",
+   "nodos": [
+    {
+     "titulo": "Read entries",
+     "texto": "Sensors"
+    },
+    {
+     "titulo": "Run program",
+     "texto": "logical"
+    },
+    {
+     "titulo": "Write outputs",
+     "texto": "actuators"
+    },
+    {
+     "titulo": "Communication",
+     "texto": "and diagnosis"
+    }
+   ],
+   "pie": "The cycle repeats itself continually; scan time is usually a few milliseconds",
+   "narracion": [
+    "The P L C executes a scan cycle continuously. It first reads the inputs from the sensors, then executes the logic program, then writes the outputs to the actuators, and finally handles communication and diagnostics. The scan time is usually a few milliseconds."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "IEC 61131-3 programming languages",
+   "columnas": [
+    "Language",
+    "guy",
+    "Typical use"
+   ],
+   "filas": [
+    [
+     "Ladder (LD)",
+     "Graphic, ladder diagram type",
+     "Discrete control logic"
+    ],
+    [
+     "Block Diagram (FBD)",
+     "Graphic, connected blocks",
+     "Continuous control, PID"
+    ],
+    [
+     "Structured Text (ST)",
+     "Text, Pascal type",
+     "Algorithms and calculations"
+    ],
+    [
+     "SFC",
+     "Steps and transitions chart",
+     "Sequences and processes by stages"
+    ]
+   ],
+   "nota": "There is also the Instruction List (IL), now deprecated",
+   "narracion": [
+    "The I E C six one one three one three standard defines the programming languages of a P L C. Ladder is graphical, like a ladder diagram, and is used for discrete logic. The functional block diagram is for continuous control, like P I D. Structured text, similar to Pascal, is for algorithms. And the S F C describes sequences by stages and transitions. There is also the list of instructions, now obsolete."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Ladder example: starting and stopping a motor (self-hold)",
+   "items": [
+    "**Start**: contact normally **open** (NO)",
+    "**Stop**: Normally **closed** (NC) contact, in series",
+    "**Seal contact** of the motor in **parallel** with Start",
+    "The motor **coil** energizes and **maintains** itself",
+    "Pressing **Stop** opens the circuit and turns off"
+   ],
+   "narracion": [
+    "In a ladder motor start and stop, the Start button is a normally open contact and the Stop is a normally closed contact, in series. A signal contact from the engine itself goes in parallel with Start. When you press Start, the coil is energized and remains on its own, by self-retention. Pressing Stop opens the circuit and the motor turns off."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Automation levels (pyramid)",
+   "columnas": [
+    "level",
+    "Teams",
+    "function"
+   ],
+   "filas": [
+    [
+     "field",
+     "Sensors and actuators",
+     "Measure and act on the process"
+    ],
+    [
+     "Control",
+     "PLC and RTU",
+     "Run logic in real time"
+    ],
+    [
+     "Supervision",
+     "SCADA and HMI",
+     "Monitor, alarms, history"
+    ],
+    [
+     "Company",
+     "MES and ERP",
+     "Production, quality and business"
+    ]
+   ],
+   "nota": "SCADA: Supervisory Control And Data Acquisition · HMI: human-machine interface",
+   "narracion": [
+    "Automation is organized in levels. In the field are the sensors and actuators. At the control level, the P L C and R T U execute the logic in real time. In supervision, the S C A D A and the H M I allow monitoring, viewing alarms and history. And at the company level, M E S and E R P systems manage production, quality and business. S C A D A stands for supervisory control and data acquisition."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "IIoT and industrial cybersecurity",
+   "items": [
+    "**IIoT**: sensors and machines connected to **edge and cloud**",
+    "Protocols: **Modbus**, **Profinet**, **OPC UA**, **MQTT** (lightweight publish/subscribe)",
+    "More connectivity → **more attack surface**",
+    "Cybersecurity standard: **IEC 62443**",
+    "Defense: **segmentation** (Purdue model), **DMZ**, patching, access control"
+   ],
+   "narracion": [
+    "The industrial internet of things connects sensors and machines to the edge and cloud, using protocols such as Modbus, Profinet, O P C U A and M Q T T, a lightweight publish-subscribe protocol. More connectivity means more attack surface. The industrial cybersecurity standard is the I E C sixty-two four four three. Defense includes segmentation based on the Purdue model, demilitarized zones, patching, and access control."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Collaborative robots (cobots): ISO 10218 and ISO/TS 15066",
+   "columnas": [
+    "Collaboration mode",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Safety Monitored Shutdown",
+     "The robot stops if a person enters; resumes on exit"
+    ],
+    [
+     "manual guidance",
+     "The person moves the robot with his hand"
+    ],
+    [
+     "Speed and separation monitoring",
+     "Reduce speed based on distance from the person"
+    ],
+    [
+     "Power and force limitation",
+     "Contact permitted with forces below pain/injury limits"
+    ]
+   ],
+   "nota": "Before you operate: risk analysis and validation of the collaborative cell",
+   "narracion": [
+    "Cobots share space with people and are governed by I S O ten thousand eighteen and I S O T S fifteen thousand sixty-six standards. There are four collaboration modes: monitored safety stop, where the robot stops if a person enters; manual guidance, where the person moves the robot; speed and separation monitoring, which reduces speed based on distance; and power and force limitation, which allows contact with forces below injury limits. Before surgery, a risk analysis and validation of the cell is carried out."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The correct order of the scan cycle of a PLC is:",
+   "opciones": [
+    "Write outputs → execute → read inputs",
+    "Execute → read inputs → write outputs",
+    "Read input → run program → write output",
+    "Read outputs → write inputs → execute"
+   ],
+   "correcta": "c",
+   "explicacion": "First the inputs are read, then the logic is executed and at the end the outputs are written.",
+   "explicacion_voz": "First the inputs are read, then the logic is executed and at the end the outputs are written."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which lightweight publish/subscribe protocol is widely used in IIoT?",
+   "opciones": [
+    "MQTT",
+    "HTTP/FTP",
+    "USB",
+    "HDMI"
+   ],
+   "correcta": "a",
+   "explicacion": "MQTT is the typical lightweight IIoT publish/subscribe protocol.",
+   "explicacion_voz": "MQTT is the typical lightweight IIoT publish/subscribe protocol."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The cybersecurity standard for industrial automation systems is:",
+   "opciones": [
+    "ISO 9001",
+    "IEC 61131",
+    "ISO 14001",
+    "IEC 62443"
+   ],
+   "correcta": "d",
+   "explicacion": "IEC 62443 defines cybersecurity of industrial control systems.",
+   "explicacion_voz": "IEC 62443 defines cybersecurity of industrial control systems."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In a collaborative cell, a person approaches at 1.6 m/s and the cobot moves at 0.25 m/s. The reaction time plus braking time is 0.3 s. Calculates the minimum protection distance (without additional margins). Also, indicate which contacts you would use on the ladder to start and stop a motor.",
+   "narracion_enunciado": "In a collaborative cell, a person approaches one point six meters per second and the cobot moves at zero point twenty-five meters per second. The reaction time plus braking time is zero point three seconds. Calculates the minimum protection distance, without additional margins. Also, indicate which contacts you would use on the ladder to start and stop a motor.",
+   "solucion": [
+    "Distance ≈ **(v_person + v_robot) · (T_reaction + T_braking)**",
+    "= (1.6 + 0.25) · 0.3 = **0.555 m** (plus safety margins)",
+    "Applied mode: **speed and separation monitoring**",
+    "Ladder: **Start NO** in parallel with **seal contact**, in series with **Stop NC**",
+    "The motor **coil** maintains the circuit by self-locking"
+   ],
+   "narracion_solucion": [
+    "The protection distance is the sum of the speeds of the person and the robot, times the sum of the reaction and braking times. One point six plus zero point twenty-five, times zero point three, equals zero point five hundred fifty-five meters, plus safety margins. It is the speed and separation monitoring mode. In ladder, a normally open Start is used in parallel with a signal contact, in series with a normally closed Stop, and the motor coil maintains the circuit by self-latch."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PLC scan**: read → execute → write",
+    "**IEC 61131-3**: LD, FBD, ST, SFC",
+    "**SCADA/HMI** monitor; **PLC/RTU** control",
+    "**IIoT**: OPC UA, MQTT · cybersecurity **IEC 62443**",
+    "**Cobots**: ISO 10218 / ISO/TS 15066, 4 modes"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The P L C reads inputs, executes the program, and writes outputs. The I E C standard six one one three one three defines the ladder, blocks, structured text and S F C languages. The S C A D A and the H M I supervise, and the P L C and R T U control. In IIoT, O P C U A and M Q T T are used, cybersecurity with according to the I E C sixty-two four four three. And the cobots follow the I S O ten thousand eighteen and the I S O T S fifteen thousand sixty-six, with four collaboration modes."
+   ]
+  }
+ ]
+}

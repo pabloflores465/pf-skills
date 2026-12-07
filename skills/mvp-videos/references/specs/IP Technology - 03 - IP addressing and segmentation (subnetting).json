@@ -1,0 +1,223 @@
+{
+ "curso": "IP Technology",
+ "tema": "IP addressing and segmentation (subnetting)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 3",
+   "titulo": "IP addressing and ==segmentation==",
+   "subtitulo": "Mask · CIDR · subnetting · VLSM · RFC 1918",
+   "narracion": [
+    "Review of I P technology. Topic three: I P addressing and segmentation, or subnetting. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "IPv4 address and mask",
+   "items": [
+    "An IPv4 has **32 bits**: 4 octets in decimal (e.g. **192.168.10.37**)",
+    "It has a **network** part and a **host** part.",
+    "The **mask** marks how many bits are network: **/24 = 255.255.255.0**",
+    "**CIDR** notation: **address/prefix** (e.g. 192.168.10.0/24)"
+   ],
+   "narracion": [
+    "A version four IP address has thirty-two bits, written as four octets in decimal; for example, one hundred ninety-two point one hundred sixty-eight point ten point thirty-seven. It has a network part and a host part. The mask marks how many network bits are: bar twenty-four is two hundred fifty-five point two hundred fifty-five point two hundred fifty-five point zero. And the notation C I D R is address bar prefix."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Subnet calculation",
+   "formulas": [
+    {
+     "nombre": "Hosts per subnet",
+     "expr": "2^h − 2",
+     "nota": "h = host bits · network address and broadcast address are subtracted"
+    },
+    {
+     "nombre": "Obtained subnets",
+     "expr": "2^n",
+     "nota": "n = bits loaned to the host part"
+    },
+    {
+     "nombre": "block size",
+     "expr": "256 − mask octet value",
+     "nota": "Ex.: mask …192 → blocks of 64"
+    }
+   ],
+   "narracion": [
+    "The hosts per subnet are two to the power of h minus two, where h are the host bits; the network address and the broadcast address are subtracted. The subnets obtained are two to the power of n, where n are the bits provided to the host part. And the block size is two hundred and fifty-six minus the mask octet value; For example, with a mask ending in one hundred ninety-two, the blocks are sixty-four."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Most used prefixes",
+   "columnas": [
+    "Prefix",
+    "mask",
+    "Directions",
+    "Helpful hosts"
+   ],
+   "filas": [
+    [
+     "**/24**",
+     "255.255.255.0",
+     "256",
+     "**254**"
+    ],
+    [
+     "**/25**",
+     "255.255.255.128",
+     "128",
+     "**126**"
+    ],
+    [
+     "**/26**",
+     "255.255.255.192",
+     "64",
+     "**62**"
+    ],
+    [
+     "**/27**",
+     "255.255.255.224",
+     "32",
+     "**30**"
+    ],
+    [
+     "**/28**",
+     "255.255.255.240",
+     "16",
+     "**14**"
+    ],
+    [
+     "**/30**",
+     "255.255.255.252",
+     "4",
+     "**2** (point to point link)"
+    ]
+   ],
+   "nota": "Each additional bit of prefix halves the number of addresses",
+   "narracion": [
+    "The most used prefixes. Bar twenty-four: two hundred fifty-six addresses and two hundred fifty-four hosts. Bar twenty-five: one hundred twenty-eight and one hundred twenty-six. Bar twenty-six: sixty-four and sixty-two. Bar twenty-seven: thirty-two and thirty. Bar twenty-eight: sixteen and fourteen. And slash thirty: four addresses and two hosts, for point-to-point links. Each more bit of prefix halves the addresses."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Private addresses (RFC 1918)",
+   "columnas": [
+    "block",
+    "Range",
+    "Historical class"
+   ],
+   "filas": [
+    [
+     "**10.0.0.0/8**",
+     "10.0.0.0 – 10.255.255.255",
+     "A"
+    ],
+    [
+     "**172.16.0.0/12**",
+     "172.16.0.0 – 172.31.255.255",
+     "B"
+    ],
+    [
+     "**192.168.0.0/16**",
+     "192.168.0.0 – 192.168.255.255",
+     "C"
+    ]
+   ],
+   "nota": "They are not routed on the Internet: NAT is used to exit. Specials: 127.0.0.0/8 (loopback) and 169.254.0.0/16 (APIPA)",
+   "narracion": [
+    "The private addresses of the R F C one thousand nine hundred and eighteen are three: ten dot zero dot zero dot zero slash eight; one hundred seventy-two point sixteen bar twelve, which goes from sixteen to thirty-one; and one hundred ninety-two point one hundred sixty-eight bar sixteen. They are not routed on the Internet, so N A T is used to exit. Specials: one hundred twenty-seven slash eight is loopback, and one hundred sixty-nine point two hundred fifty-four slash sixteen is A P I P A."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "How to segment with VLSM",
+   "pasos": [
+    {
+     "titulo": "1. Sort the subnets from largest to smallest",
+     "texto": "Depending on the number of hosts required"
+    },
+    {
+     "titulo": "2. Choose the minimum prefix",
+     "texto": "Smallest 2^h − 2 that covers the hosts"
+    },
+    {
+     "titulo": "3. Assign consecutive blocks",
+     "texto": "Without overlapping, starting with the largest"
+    },
+    {
+     "titulo": "4. Calculate network, useful range and broadcast",
+     "texto": "For each subnet"
+    }
+   ],
+   "narracion": [
+    "How to segment with V L S M. One: order the subnets from largest to smallest, according to the required hosts. Two: Choose the minimum prefix whose two to the power of h minus two covers the hosts. Three: assign consecutive blocks, without overlapping, starting with the largest. And four: calculate the network, the useful range and the broadcast of each subnet."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "How many useful hosts does a /27 subnet have?",
+   "opciones": [
+    "14",
+    "62",
+    "30",
+    "32"
+   ],
+   "correcta": "c",
+   "explicacion": "2^5 − 2 = 30 useful hosts.",
+   "explicacion_voz": "Two to the power of five minus two is thirty useful hosts."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these addresses is private according to RFC 1918?",
+   "opciones": [
+    "172.20.5.5",
+    "172.32.1.1",
+    "192.169.1.1",
+    "11.0.0.1"
+   ],
+   "correcta": "a",
+   "explicacion": "172.16.0.0/12 covers 172.16 to 172.31.",
+   "explicacion_voz": "Block one hundred and seventy-two point sixteen bar twelve covers from sixteen to thirty-one."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The mask 255.255.255.192 is equivalent to the prefix:",
+   "opciones": [
+    "/24",
+    "/25",
+    "/27",
+    "/26"
+   ],
+   "correcta": "d",
+   "explicacion": "192 = 11000000 → 2 more bits about /24 → /26.",
+   "explicacion_voz": "One hundred ninety-two is two more bits over slash twenty-four: slash twenty-six."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With the 192.168.10.0/24 network, subnets are needed for 100, 50, 20 and 2 hosts (link between routers). (1) What prefix for each one? (2) Allocate the blocks with VLSM. (3) Give the useful range and broadcast of the 100 hosts. (4) What is the network of 192.168.10.130/26? ==Solve.==",
+   "narracion_enunciado": "Applied case. With the network one hundred ninety-two point one hundred sixty-eight point ten point zero slash twenty-four, subnets are needed for one hundred, fifty, twenty-two hosts, the latter a link between routers. One: what prefix for each one. Two: assigns the blocks with V L S M. Three: gives the useful range and broadcast of the one hundred hosts. Four: what is the network of one hundred ninety-two point one hundred sixty-eight point ten point one hundred thirty bar twenty-six. Solve.",
+   "solucion": [
+    "(1) 100 → **/25** (126) · 50 → **/26** (62) · 20 → **/27** (30) · 2 → **/30** (2)",
+    "(2) **.0/25** · **.128/26** · **.192/27** · **.224/30** (all in 192.168.10.x)",
+    "(3) **192.168.10.1 – .126**; broadcast **192.168.10.127**",
+    "(4) Bloques de 64 → **192.168.10.128/26**"
+   ],
+   "narracion_solucion": "Proposal. One: one hundred hosts, bar twenty-five, with one hundred and twenty-six; fifty, bar twenty-six, point sixty-two; twenty, bar twenty-seven, with thirty; and two, bar thirty. Two: point zero slash twenty-five; point one hundred twenty-eight bar twenty-six; point one hundred ninety-two bar twenty-seven; and point two hundred twenty-four slash thirty. Three: useful range from one to one hundred twenty-six, and broadcast one hundred twenty-seven. And four: with blocks of sixty-four, the network is one hundred ninety-two point one hundred sixty-eight point ten point one hundred twenty-eight slash twenty-six."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**IPv4:** 32 bits · **mask/CIDR** (/24 = 255.255.255.0)",
+    "**Hosts = 2^h − 2** · **subnets = 2^n** · block = 256 − mask octet",
+    "**Privadas (RFC 1918):** 10/8, 172.16/12, 192.168/16",
+    "**VLSM:** from highest to lowest, consecutive blocks without overlapping"
+   ],
+   "narracion": [
+    "To take the exam. I P v four is thirty-two bits, with mask and C I D R notation. The hosts are two to the power of h minus two, the subnets are two to the power of n, and the block is two hundred and fifty-six minus the octet of the mask. The private ones are ten bar eight, one hundred seventy-two point sixteen bar twelve and one hundred ninety-two point one hundred sixty-eight bar sixteen. And in V L S M it is assigned from highest to lowest, with consecutive blocks without overlapping."
+   ]
+  }
+ ]
+}

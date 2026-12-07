@@ -1,0 +1,226 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Execution, quality, procurement and closure",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 10",
+   "titulo": "Execution, quality, procurement and closure",
+   "subtitulo": "Latest areas of focus of the project",
+   "narracion": [
+    "In this video we see the focus areas of execution, monitoring and control, and closure, the three quality processes, quality metrics, procurement strategy and the key documents for each area."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "The five areas of focus",
+   "nodos": [
+    {
+     "titulo": "start",
+     "texto": "Minutes and interested parties"
+    },
+    {
+     "titulo": "Plan",
+     "texto": "Plans and baseline"
+    },
+    {
+     "titulo": "Execute",
+     "texto": "Deliverables and equipment"
+    },
+    {
+     "titulo": "Monitor",
+     "texto": "Measurement and control"
+    },
+    {
+     "titulo": "Closing",
+     "texto": "final report"
+    }
+   ],
+   "pie": "Monitoring and control areas accompany execution: they measure performance and evaluate changes",
+   "narracion": [
+    "Let's remember the five areas of focus: initiation, planning, execution, monitoring and control, and closing. Today we see the last three. Monitoring and control accompanies execution: measures performance and evaluates changes."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Quality management processes",
+   "columnas": [
+    "process",
+    "What is done",
+    "Result"
+   ],
+   "filas": [
+    [
+     "**Planificar**",
+     "Identify standards and metrics; document how compliance will be demonstrated",
+     "Metrics and criteria"
+    ],
+    [
+     "**Gestionar**",
+     "Executable quality assurance activities",
+     "Quality report"
+    ],
+    [
+     "**Controlar**",
+     "Measure, inspect, analyze and correct",
+     "Measurements and change requests"
+    ]
+   ],
+   "nota": "Requirements ↔ deliverables · acceptance criteria → traceability matrix → quality metrics",
+   "narracion": [
+    "The three quality processes. Plan: Identify standards and metrics, and document how compliance will be demonstrated. Manage: execute quality assurance activities, which produces quality reports. And control: measure, inspect, analyze and correct, which generates measurements and change requests. Everything starts from the requirements and acceptance criteria, connected by the traceability matrix."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Quality metrics",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "Describes **an attribute** of the product or project",
+     "Indicate **how compliance will be verified**",
+     "Defined when planning quality"
+    ]
+   },
+   "b": {
+    "tag": "Examples",
+    "color": "rojo",
+    "items": [
+     "% of tasks completed **on time**",
+     "**Failure rate** · number of **defects**",
+     "Downtime",
+     "Errors per line of code · customer satisfaction"
+    ]
+   },
+   "narracion": [
+    "A quality metric specifically describes a product or project attribute and how its compliance will be verified. It is defined when planning quality.",
+    "Examples: percentage of tasks completed on time, failure rate, number of defects, downtime, errors per line of code, and customer satisfaction."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Procurement strategy",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "**high level** plan",
+     "How resources will be obtained, internally or externally",
+     "Coordinates with schedule and budget"
+    ]
+   },
+   "b": {
+    "tag": "What's included",
+    "color": "rojo",
+    "items": [
+     "Analysis **make or buy**",
+     "List of **preferred suppliers**",
+     "**Types of contracts** to use",
+     "Procurement timeline and **milestones**"
+    ]
+   },
+   "narracion": [
+    "The procurement strategy is a high-level plan that describes how project resources will be obtained, internally or externally, coordinated with schedule and budget.",
+    "It includes the make-or-buy analysis, preferred supplier list, contract types to use, and procurement timeline and milestones."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Documents by focus area",
+   "columnas": [
+    "Area",
+    "Key documents"
+   ],
+   "filas": [
+    [
+     "**Execution**",
+     "Deliverables, performance data, quality reports, lessons learned, issues log"
+    ],
+    [
+     "**Monitoring and control**",
+     "Performance information, quality measurements, change requests, forecasts"
+    ],
+    [
+     "**Monitoring and control**",
+     "Change requests approved, deliverables accepted (validate scope)"
+    ],
+    [
+     "**Cierre**",
+     "final report"
+    ]
+   ],
+   "nota": "Manage knowledge → lessons learned · implement risk response → issue log",
+   "narracion": [
+    "Documents by area. In execution: deliverables, work performance data, quality reports, lessons learned and issues registry. In monitoring and control: performance information, quality control measurements, change requests and forecasts. Evaluating changes results in approved requests, and validating the scope results in accepted deliverables. And in closing: the final report."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Measuring results, inspecting deliverables and correcting defects is:",
+   "opciones": [
+    "Quality plan",
+    "Manage quality",
+    "Quality control",
+    "Close the project"
+   ],
+   "correcta": "c",
+   "explicacion": "To control is to measure, analyze and correct.",
+   "explicacion_voz": "To control is to measure, analyze and correct."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a quality metric?",
+   "opciones": [
+    "Number of defects per deliverable",
+    "Number of meetings",
+    "Sponsor name",
+    "Minute date"
+   ],
+   "correcta": "a",
+   "explicacion": "You describe a measurable attribute and how it is verified.",
+   "explicacion_voz": "You describe a measurable attribute and how it is verified."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The make or buy analysis belongs to:",
+   "opciones": [
+    "The final report",
+    "The risk register",
+    "The RACI matrix",
+    "The acquisition strategy"
+   ],
+   "correcta": "d",
+   "explicacion": "Defines whether resources are obtained internally or with suppliers.",
+   "explicacion_voz": "Defines whether resources are obtained internally or with suppliers."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In a software project: (1) metrics and acceptance criteria are defined; (2) scheduled audits and tests are executed; (3) deliverables are inspected and defects are corrected. (a) Classify each activity as planning, managing, or controlling quality. (b) Give a metric for (3). (c) What document is generated upon closing?",
+   "narracion_enunciado": "In a software project: one, metrics and acceptance criteria are defined. Two, scheduled audits and tests are executed. Three, deliverables are inspected and defects are corrected. Classify each activity as planning, managing, or quality control, give a metric for the third, and say which document is generated at close.",
+   "solucion": [
+    "(1) Define metrics and criteria = **plan** quality",
+    "(2) Perform scheduled audits and tests = **manage** quality",
+    "(3) Inspect and correct = **control** quality",
+    "Metric for (3): **number of defects** per deliverable or failure rate",
+    "At closing: **final report** (with lessons learned)"
+   ],
+   "narracion_solucion": [
+    "Defining metrics and criteria is quality planning. Running scheduled audits and tests is quality management. Inspecting and correcting is quality control. A metric for the third is the number of defects per deliverable, or the failure rate. And at closing the final report is generated, along with the lessons learned."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Quality: **plan** (metrics) · **manage** (assurance) · **control** (measure and correct)",
+    "**Metric** = attribute + how to verify",
+    "**Acquisitions**: make or buy · suppliers · contracts · milestones",
+    "Monitoring and control: **change requests** and **accepted deliverables**",
+    "Closing: **final report**"
+   ],
+   "narracion": [
+    "To take to the exam: in quality, plan defines the metrics, manage executes the assurance and control measures and corrects. A metric is an attribute and the way to verify it. Procurement strategy includes make or buy, suppliers, contracts, and milestones. Monitoring and control produces change requests and accepted deliverables. And the closing produces the final report."
+   ]
+  }
+ ]
+}

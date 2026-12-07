@@ -1,0 +1,224 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Series and Fourier transform, harmonics and THD",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 12",
+   "titulo": "Series and Fourier transform, harmonics and THD",
+   "subtitulo": "Non-sinusoidal waveforms and their spectrum",
+   "narracion": [
+    "In this video we see the Fourier series, which decomposes a periodic signal into harmonics, the Fourier transform for non-periodic signals, and the total harmonic distortion, T H D."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Fourier series",
+   "formulas": [
+    {
+     "nombre": "Trigonometric shape",
+     "expr": "f(t) = a₀ + Σ [ aₙ cos(nω₀t) + bₙ sin(nω₀t) ]",
+     "nota": "ω₀ = 2π/T · a₀ = average value (DC component)"
+    },
+    {
+     "nombre": "Amplitude–phase form",
+     "expr": "f(t) = a₀ + Σ cₙ cos(nω₀t + φₙ)",
+     "nota": "cₙ = √(aₙ² + bₙ²) · φₙ = −arctan(bₙ/aₙ)"
+    },
+    {
+     "nombre": "Coefficients",
+     "expr": "aₙ = (2/T)∫ f cos(nω₀t) dt  ·  bₙ = (2/T)∫ f sin(nω₀t) dt",
+     "nota": "Integration over a period"
+    }
+   ],
+   "narracion": [
+    "Every periodic signal is decomposed into a constant, the average value, plus a sum of cosines and sines of multiple frequencies of the fundamental omega zero. It is also written as a sum of cosines with amplitude c n and phase phi n. The coefficients are obtained by integrating the signal by the cosine or sine over a period."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Symmetries that simplify",
+   "columnas": [
+    "Symmetry",
+    "Condition",
+    "What does the series contain?"
+   ],
+   "filas": [
+    [
+     "Pair",
+     "f(−t) = f(t)",
+     "Just cosines (bₙ = 0) and a₀"
+    ],
+    [
+     "Odd",
+     "f(−t) = −f(t)",
+     "Only sines (aₙ = 0, a₀ = 0)"
+    ],
+    [
+     "half wave",
+     "f(t + T/2) = −f(t)",
+     "Odd harmonics only"
+    ]
+   ],
+   "nota": "Detecting symmetry saves calculating coefficients",
+   "narracion": [
+    "If the signal is even, it only has cosines and the constant. If it is odd, it only has sines and no constant. And if it has half-wave symmetry, it only contains odd harmonics. Detecting symmetry saves calculating many coefficients."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: square wave of amplitude A (odd, half wave)",
+   "columnas": [
+    "Harmonic",
+    "Amplitude",
+    "With A = 10 V"
+   ],
+   "filas": [
+    [
+     "1 (fundamental)",
+     "4A/π",
+     "12.73 V"
+    ],
+    [
+     "3",
+     "4A/(3π)",
+     "4.24 V"
+    ],
+    [
+     "5",
+     "4A/(5π)",
+     "2.55 V"
+    ],
+    [
+     "7",
+     "4A/(7π)",
+     "1.82 V"
+    ]
+   ],
+   "nota": "Odd harmonics only: amplitude goes down as 1/n",
+   "narracion": [
+    "A square wave of amplitude A is odd and half-wave, so it only has sines of odd harmonics. The amplitude of each one is four A between n pi. With A of ten volts, the fundamental is twelve point seventy-three, the third four point twenty-four, the fifth two point fifty-five, and the seventh one point eighty-two volts. The amplitude goes down as one in n."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "RMS value, THD and response of a circuit",
+   "formulas": [
+    {
+     "nombre": "RMS value",
+     "expr": "V_rms = √( a₀² + Σ cₙ²/2 )",
+     "nota": "With cₙ as peak amplitudes"
+    },
+    {
+     "nombre": "Total harmonic distortion",
+     "expr": "THD = √( V₂² + V₃² + … ) / V₁",
+     "nota": "V₁ = fundamental · Pure sine: THD = 0 %"
+    },
+    {
+     "nombre": "Response of a circuit",
+     "expr": "Superposition: each harmonic is solved with Z(jnω₀)",
+     "nota": "Output = sum of responses over time"
+    }
+   ],
+   "narracion": [
+    "The R M S value is the root of the constant squared plus the sum of the c n squared between two. The total harmonic distortion is the root of the sum of the squares of the higher harmonics, between the fundamental; a pure sinusoid has zero percent. And to find the response of a circuit, superposition is used: each harmonic is resolved with the impedance at n omega zero, and the responses are added over time."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Series vs transformed",
+   "a": {
+    "tag": "Fourier series",
+    "color": "verde",
+    "items": [
+     "For **periodic** signals",
+     "**Discrete** spectrum: lines in nω₀",
+     "Coefficients aₙ, bₙ or cₙ",
+     "Sum of harmonics"
+    ]
+   },
+   "b": {
+    "tag": "Fourier transformation",
+    "color": "rojo",
+    "items": [
+     "For **non-periodic** signals",
+     "Espectro **continuo**",
+     "**F(ω) = ∫ f(t)·e^(−jωt) dt**",
+     "It is obtained as a limit with T → ∞"
+    ]
+   },
+   "narracion": [
+    "The Fourier series is used for periodic signals, it has a discrete spectrum, with lines in multiples of omega zero, and it is a sum of harmonics.",
+    "The Fourier transform is used for non-periodic signals, has a continuous spectrum, and is the integral of f of t times e to the minus j omega t. It is obtained as the limit when the period tends to infinity."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An even function contains in its Fourier series:",
+   "opciones": [
+    "just breasts",
+    "Just things and the constant",
+    "Odd harmonics only",
+    "single phase"
+   ],
+   "correcta": "b",
+   "explicacion": "For f(−t) = f(t), bₙ = 0: a₀ and the cosines remain.",
+   "explicacion_voz": "For f(−t) = f(t), bₙ = 0: a₀ and the cosines remain."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A signal with half-wave symmetry contains:",
+   "opciones": [
+    "Even harmonics",
+    "all harmonics",
+    "None",
+    "Odd harmonics only"
+   ],
+   "correcta": "d",
+   "explicacion": "Half-wave symmetry eliminates even harmonics.",
+   "explicacion_voz": "Half-wave symmetry eliminates even harmonics."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The THD of a pure sinusoidal signal is:",
+   "opciones": [
+    "0 %",
+    "100 %",
+    "50 %",
+    "Infinite"
+   ],
+   "correcta": "a",
+   "explicacion": "It has no higher harmonics, so THD = 0%.",
+   "explicacion_voz": "It has no higher harmonics, so THD = 0%."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A square wave of 10 V amplitude approaches with its first four harmonics (1, 3, 5 and 7). Calculate your THD with those terms.",
+   "narracion_enunciado": "A square wave of ten volts in amplitude approaches with its first four harmonics: one, three, five and seven. Calculate your T H D with those terms.",
+   "solucion": [
+    "V₁ = 4·10/π ≈ **12.73 V**",
+    "V₃ ≈ **4.24 V** · V₅ ≈ **2.55 V** · V₇ ≈ **1.82 V**",
+    "Sum of squares: 4.24² + 2.55² + 1.82² ≈ 18.0 + 6.5 + 3.3 = **27.8**",
+    "√27.8 ≈ **5.27 V**",
+    "**THD ≈ 5.27 / 12.73 ≈ 41 %** (with infinite harmonics: ≈ 48 %)"
+   ],
+   "narracion_solucion": [
+    "The fundamental is twelve point seventy-three volts. The third, fifth and seventh harmonics are four point twenty-four, two point fifty-five and one point eighty-two. The sum of its squares is eighteen plus six point five plus three point three, twenty-seven point eight, and its root is five point twenty-seven. The T H D is five point twenty-seven by twelve point seventy-three, about forty-one percent. With infinite harmonics, it would reach about forty-eight percent."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Fourier series**: a₀ + Σ(aₙ cos + bₙ sin) for periodic signals",
+    "**Even** → cosines · **odd** → sines · **half wave** → odd",
+    "**V_rms = √(a₀² + Σcₙ²/2)**",
+    "**THD = √(ΣVₙ²)/V₁** (n ≥ 2)",
+    "**Transformed**: for non-periodic signals, continuous spectrum"
+   ],
+   "narracion": [
+    "To take to the exam: the Fourier series decomposes a periodic signal into constant, cosines and sines. Even means cosines, odd sines, and half wave only odd harmonics. The R M S value is the root of a zero squared plus the sum of c n squared over two. The T H D is the root of the sum of the harmonics greater than the square of the fundamental. And the Fourier transform is used for non-periodic signals, with a continuous spectrum."
+   ]
+  }
+ ]
+}

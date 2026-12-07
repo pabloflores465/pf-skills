@@ -1,0 +1,263 @@
+{
+ "curso": "Data Analysis",
+ "tema": "Random variables and distributions",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 2",
+   "titulo": "Random variables and distributions",
+   "subtitulo": "Expectancy, variance and the most common distributions",
+   "narracion": [
+    "In this video we see discrete and continuous random variables, expectation and variance, and the most used distributions in data science: Bernoulli, binomial, Poisson, uniform, normal and exponential."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Random variable: discrete and continuous",
+   "columnas": [
+    "",
+    "Discreet",
+    "Continue"
+   ],
+   "filas": [
+    [
+     "Values",
+     "Countable (0, 1, 2, …)",
+     "An interval of real numbers"
+    ],
+    [
+     "Probability function",
+     "PMF: p(x) = P(X = x)",
+     "PDF: f(x) ≥ 0, ∫ f = 1"
+    ],
+    [
+     "Probability of a value",
+     "P(X = x) = p(x)",
+     "P(X = x) = 0 (there is only probability in intervals)"
+    ],
+    [
+     "Probability of an interval",
+     "Σ p(x)",
+     "∫ₐᵇ f(x) dx"
+    ],
+    [
+     "Cumulative function (CDF)",
+     "F(x) = P(X ≤ x) = Σ p",
+     "F(x) = ∫ f to x"
+    ]
+   ],
+   "nota": "The CDF is always non-decreasing, with F(−∞) = 0 and F(+∞) = 1",
+   "narracion": [
+    "A discrete random variable takes countable values and is described by a probability mass function, p of x equals P of X equals x. A continuum takes values on an interval and is described by a density function, greater than or equal to zero, with integral one. In a continuum, the probability of an exact value is zero: there is only probability in intervals, given by the integral of the density. The cumulative function, F of x equal to P of X less than or equal to x, is always non-decreasing, from zero to one."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Expectancy and variance",
+   "formulas": [
+    {
+     "nombre": "Hope (medium)",
+     "expr": "E[X] = Σ x·p(x)   ·   E[X] = ∫ x·f(x) dx",
+     "nota": "Linearity: E[aX + b] = a·E[X] + b"
+    },
+    {
+     "nombre": "Variance and standard deviation",
+     "expr": "Var(X) = E[(X − μ)²] = E[X²] − (E[X])²   ·   σ = √Var(X)",
+     "nota": "Var(aX + b) = a²·Var(X)"
+    },
+    {
+     "nombre": "Sum of independents",
+     "expr": "E[X + Y] = E[X] + E[Y]  ·  Var(X + Y) = Var(X) + Var(Y)",
+     "nota": "Hope always adds up; the variance only if X and Y are independent"
+    }
+   ],
+   "narracion": [
+    "The expectation is the sum of x times p of x, in the discrete case, or the integral of x times the density. It is linear: the expectation of a X plus b is a times the expectation of X, plus b. The variance is the expectation of X minus mu, squared, which is equal to the expectation of X squared minus the expectation of X squared. The standard deviation is its root, and the variance of a X plus b is squared times the variance. The expectation of a sum always adds, but the variance only adds if the variables are independent."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example:",
+   "columnas": [
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "E[X] = 1·0.2 + 2·0.5 + 3·0.3",
+     "2.1"
+    ],
+    [
+     "E[X²] = 1·0.2 + 4·0.5 + 9·0.3",
+     "4.9"
+    ],
+    [
+     "Var(X) = E[X²] − (E[X])² = 4.9 − 2.1²",
+     "0.49"
+    ],
+    [
+     "σ = √0.49",
+     "0.7"
+    ]
+   ],
+   "nota": "The probabilities add up to 1: 0.2 + 0.5 + 0.3",
+   "narracion": [
+    "With X equal to one, two and three, with probabilities zero point two, zero point five and zero point three: the hope is zero point two plus one plus zero point nine, two point one. The expectation of X squared is zero point two, plus two, plus two point seven, four point nine. The variance is four point nine minus two point one squared: zero point forty-nine. And the standard deviation is zero point seven."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Common distributions",
+   "columnas": [
+    "Distribution",
+    "model",
+    "Average",
+    "Variance"
+   ],
+   "filas": [
+    [
+     "Bernoulli",
+     "Success or failure",
+     "p",
+     "p(1 − p)"
+    ],
+    [
+     "Binomial(n, p)",
+     "Successes in n trials",
+     "n.p.",
+     "np(1 − p)"
+    ],
+    [
+     "Poisson(λ)",
+     "Events by interval",
+     "λ",
+     "λ"
+    ],
+    [
+     "Normal(μ, σ²)",
+     "Measurements, sums",
+     "μ",
+     "σ²"
+    ],
+    [
+     "Exponential(λ)",
+     "Time between events",
+     "1/λ",
+     "1/λ²"
+    ]
+   ],
+   "nota": "Binomial: P(X = k) = C(n,k)·pᵏ·(1 − p)ⁿ⁻ᵏ · Poisson: P(X = k) = e^(−λ)·λᵏ / k!",
+   "narracion": [
+    "Bernoulli models a success or failure trial, with mean p and variance p times one minus p. The binomial counts successes in n trials, with mean n p and variance n p times one minus p. The Poisson counts events in an interval with a lambda rate, and its mean and variance are lambda. The normal models measurements and errors, and by the central limit theorem, sums of variables. And the exponential models the time between Poisson events, with mean one over lambda."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Typical calculations",
+   "columnas": [
+    "problem",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "X ~ Bin(10, 0.3): P(X = 3)",
+     "C(10,3)·0.3³·0.7⁷ = 120·0.027·0.0824",
+     "≈ 0.267"
+    ],
+    [
+     "Bin(10, 0.3): mean and deviation",
+     "np = 3 · √(10·0.3·0.7) = √2.1",
+     "3 · 1.45"
+    ],
+    [
+     "X ~ Poisson(4): P(X = 2)",
+     "e⁻⁴·4² / 2! = 0.0183·8",
+     "≈ 0.147"
+    ],
+    [
+     "X ~ N(100, 15²): P(X < 115)",
+     "z = (115 − 100)/15 = 1 → Φ(1)",
+     "≈ 0.841"
+    ],
+    [
+     "N(100, 15²): P(85 < X < 115)",
+     "Φ(1) − Φ(−1)",
+     "≈ 0.683 (68-95-99.7 rule)"
+    ]
+   ],
+   "nota": "Standardization: Z = (X − μ)/σ ~ N(0, 1)",
+   "narracion": [
+    "With a binomial of ten trials and probability zero point three, the probability of three successes is ten combinations three times zero point three cubed times zero point seven to the seventh: about zero point two hundred and sixty-seven. The mean is three and the deviation is the root of two point one, one point forty-five. With a Poisson of lambda four, the probability of two events is e to the minus four times sixteen over two: zero point one hundred forty-seven. With a normal of mean one hundred and deviation fifteen, the probability of being less than one hundred fifteen is fi one, close to zero point eight hundred forty-one, and between eighty-five and one hundred fifteen, close to zero point six hundred eighty-three: the rule sixty-eight, ninety-five, ninety-nine point seven. It is standardized with Z equal to X minus mu between sigma."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The variance of a random variable can be calculated as:",
+   "opciones": [
+    "E[X] − E[X²]",
+    "E[X]²",
+    "E[X²] − (E[X])²",
+    "√E[X]"
+   ],
+   "correcta": "c",
+   "explicacion": "Var(X) = E[X²] − (E[X])².",
+   "explicacion_voz": "Var(X) = E[X²] − (E[X])²."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "For a Poisson variable(λ), it holds that:",
+   "opciones": [
+    "Media = varianza = λ",
+    "Mean = λ and variance = λ²",
+    "Media = 1/λ",
+    "Varianza = λ(1 − λ)"
+   ],
+   "correcta": "a",
+   "explicacion": "In Poisson, the mean and variance coincide: λ.",
+   "explicacion_voz": "In Poisson, the mean and variance coincide: λ."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a normal distribution, approximately what percentage of the data falls within ±1σ of the mean?",
+   "opciones": [
+    "50 %",
+    "95 %",
+    "99.7 %",
+    "68 %"
+   ],
+   "correcta": "d",
+   "explicacion": "Rule 68-95-99.7: ±1σ ≈ 68%, ±2σ ≈ 95%, ±3σ ≈ 99.7%.",
+   "explicacion_voz": "Rule 68-95-99.7: ±1σ ≈ 68%, ±2σ ≈ 95%, ±3σ ≈ 99.7%."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A system receives on average 4 requests per second (Poisson). Furthermore, the response latency follows N(μ = 200 ms, σ = 40 ms). Calculate: (a) P(X = 2) requests in one second; (b) the probability that the latency exceeds 280 ms.",
+   "narracion_enunciado": "A system receives on average four requests per second, with a Poisson distribution. Furthermore, the response latency follows a normal one with a mean of two hundred milliseconds and a deviation of forty. Calculate the probability of receiving exactly two requests in one second, and the probability that the latency exceeds two hundred and eighty milliseconds.",
+   "solucion": [
+    "**(a)** P(X = 2) = e⁻⁴·4² / 2! = 0.0183·16 / 2 ≈ **0.147**",
+    "**(b)** z = (280 − 200) / 40 = **2**",
+    "P(Z > 2) = 1 − Φ(2) = 1 − 0.9772 ≈ **0.0228**",
+    "Only ≈ **2.3%** of responses exceed 280 ms",
+    "Rule of thumb: ≈ 95% between 120 and 280 ms (±2σ)"
+   ],
+   "narracion_solucion": [
+    "For Poisson, the probability of two requests is to the minus four times sixteen over two: zero point zero one hundred eighty-three times eight, close to zero point one hundred forty-seven. For latency, z is two hundred eighty minus two hundred times forty: two. The probability of exceeding that value is one minus fi of two, one minus zero point nine hundred seventy-two: close to zero point zero two hundred twenty-eight. Only about two point three percent of responses exceed two hundred and eighty milliseconds. By rule of thumb, about ninety-five percent falls between one hundred and twenty to two hundred and eighty."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**PMF/PDF/CDF**: discrete vs continuous",
+    "**E[X]** · **Var = E[X²] − (E[X])²**",
+    "**Binomial**: np, np(1−p) · **Poisson**: λ, λ",
+    "**Normal**: Z = (X − μ)/σ · **68-95-99.7**",
+    "**Exponential**: time between events, average 1/λ"
+   ],
+   "narracion": [
+    "Takeaway for the exam: mass, density, and cumulative describe discrete and continuous variables. The expectation is the mean, and the variance is the expectation of X squared minus the expectation squared. The binomial has mean n p and variance n p times one minus p, and the Poisson has mean and variance lambda. The normal is standardized with Z equal to X minus mu between sigma, and follows the rule sixty-eight, ninety-five, ninety-nine point seven. And the exponential models the time between events, with mean one divided by lambda."
+   ]
+  }
+ ]
+}

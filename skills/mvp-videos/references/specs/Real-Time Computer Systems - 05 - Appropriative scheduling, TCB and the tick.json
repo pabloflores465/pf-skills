@@ -1,0 +1,203 @@
+{
+ "curso": "Real-Time Computer Systems",
+ "tema": "Appropriative scheduling, TCB and the tick",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Real-Time Computer Systems · Topic 5",
+   "titulo": "Scheduling ==appropriative==, TCB and the tick",
+   "subtitulo": "Preemptive · queues · states · context · quantum",
+   "narracion": [
+    "Review of computer systems in real time. Topic five: appropriative scheduling, T C B and the tick. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Appropriative vs cooperative",
+   "a": {
+    "tag": "Appropriative (preemptive)",
+    "color": "verde",
+    "items": [
+     "A **higher priority** task **immediately** evicts the one it runs",
+     "The **kernel** decides the change",
+     "**Best response** to urgent events",
+     "Requires **protecting shared data**"
+    ]
+   },
+   "b": {
+    "tag": "Cooperative",
+    "items": [
+     "The task **gives up** the CPU of its own volition",
+     "Change only in **defined points**",
+     "A task that does not yield **blocks** the others"
+    ]
+   },
+   "narracion": [
+    "In preemptive scheduling, a higher priority task immediately evicts the runner. The kernel decides the change, the response to urgent events is better, but the shared data must be protected.",
+    "In the cooperative, the task gives up the processor of its own volition, and a task that does not give up blocks the others."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "States of a task",
+   "nodos": [
+    {
+     "titulo": "List",
+     "texto": "Wait for the CPU"
+    },
+    {
+     "titulo": "Running",
+     "texto": "It has the CPU"
+    },
+    {
+     "titulo": "Locked",
+     "texto": "Wait for event or time"
+    },
+    {
+     "titulo": "Suspend",
+     "texto": "Detained on purpose"
+    }
+   ],
+   "pie": "Ready ↔ Running by scheduler · Running → Blocked while waiting · Blocked → Ready when event arrives",
+   "narracion": [
+    "A task may be ready, waiting for the processor; running, with the processor; blocked, waiting for an event or time; or suspended, stopped on purpose. The scheduler moves tasks between ready and running. When waiting, they become blocked, and when the event arrives, they return to the list."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Using queues",
+   "items": [
+    "**List queue:** sorted by **priority**",
+    "The scheduler takes the **first** of the list queue",
+    "**Blocked queue:** waiting for events or a **delay**",
+    "When the wait is over, the task moves to the **lists** queue."
+   ],
+   "narracion": [
+    "The list queue is sorted by priority, and the scheduler takes the first one. The blocked queue holds tasks that are waiting for events or a delay. When the wait is over, the task moves to the list queue."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Task Control Block (TCB)",
+   "columnas": [
+    "field",
+    "What is it for?"
+   ],
+   "filas": [
+    [
+     "**Identifier and name**",
+     "Distinguish the task"
+    ],
+    [
+     "**Prioridad**",
+     "Planning order"
+    ],
+    [
+     "**Estado**",
+     "Ready, running, blocked or suspended"
+    ],
+    [
+     "**Stack pointer**",
+     "Where did you save your **context**"
+    ],
+    [
+     "**Contexto**",
+     "Registers and program counter"
+    ]
+   ],
+   "nota": "The TCB (descriptor) allows saving and restoring the task on a context switch",
+   "narracion": [
+    "The task control block, or T C B, also called the descriptor, stores the identifier, priority, state, stack pointer, and context, which are the program registers and counter. Thanks to it, the task is saved and restored in a context change."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "The tick and the quantum",
+   "formulas": [
+    {
+     "nombre": "Tick",
+     "expr": "periodic timer interrupt",
+     "nota": "Example: 1 ms. Count time and wake up the planner"
+    },
+    {
+     "nombre": "Quantum",
+     "expr": "quantum = N ticks",
+     "nota": "Maximum time before handling over between tasks of equal priority"
+    },
+    {
+     "nombre": "Answer",
+     "expr": "higher priority → shorter response time",
+     "nota": "Low priority ones wait longer and suffer more interference"
+    }
+   ],
+   "narracion": [
+    "The tick is a periodic interruption of the timer, for example every millisecond. Count time and wake up the planner. The quantum is a number of ticks: the maximum time before handing over between tasks of equal priority. And the higher the priority, the shorter the response time: those with low priority wait longer."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a preemptive scheduler, when a higher priority task becomes ready:",
+   "opciones": [
+    "Wait for the current one to end",
+    "Immediately evict the one who runs",
+    "Puts itself in the blocked queue",
+    "It is suspended"
+   ],
+   "correcta": "b",
+   "explicacion": "Preempt: The one with the highest priority takes the CPU right away.",
+   "explicacion_voz": "Preempt: the one with the highest priority takes the processor right away."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which of these data does the TCB NOT normally store?",
+   "opciones": [
+    "Priority",
+    "stack pointer",
+    "State",
+    "Task source code"
+   ],
+   "correcta": "d",
+   "explicacion": "The TCB stores control data, not the source code.",
+   "explicacion_voz": "The T C B stores control data, not the source code."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The system tick is:",
+   "opciones": [
+    "A periodic timer interruption",
+    "a homework mistake",
+    "The highest priority",
+    "A blocked queue"
+   ],
+   "correcta": "a",
+   "explicacion": "Mark the passage of time and activate the planner.",
+   "explicacion_voz": "Mark the passage of time and activate the planner."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Tick = 1ms. Task A (high priority) calls a 5 tick delay; B (medium) and C (low) are ready. (1) Who runs when A blocks? (2) What happens at 5 ms? (3) What data is saved when evicting B? (4) Where is A during the delay? ==Solve.==",
+   "narracion_enunciado": "Applied case. The tick is one millisecond. Task A, a high priority, calls a delay of five ticks. B, medium priority, and C, low priority, are ready. One: who runs when A blocks. Two: what happens at five milliseconds. Three: what data is saved when evicting B. Four: where A is during the delay. Solve.",
+   "solucion": [
+    "(1) **B**: the one with the highest priority in the list queue",
+    "(2) A **returns to the list** and, being older, **evicts B**",
+    "(3) **Context** of B (records, PC) in its **stack**, referenced by its **TCB**",
+    "(4) In the **blocked queue**, until the delay is met"
+   ],
+   "narracion_solucion": "Proposal. One: run B, the one with the highest priority among the lists. Two: after five milliseconds, A returns to the list queue and, as it has a higher priority, evicts B. Three: B's context, that is, registers and program counter, is saved on its stack, referenced by its T C B. And four: A is in the blocked queue until the delay is met."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Appropriative:** highest priority **evict** immediately",
+    "Statuses: **ready, running, blocked, suspended**",
+    "**TCB:** priority, state, stack pointer, context",
+    "**Tick:** periodic interruption; **quantum** = N ticks",
+    "The higher the priority, the **shorter response time**"
+   ],
+   "narracion": [
+    "To take the exam. In the appropriative, the highest priority immediately displaces. The states are ready, running, blocked, and suspended. The T C B stores priority, state, stack pointer and context. The tick is a periodic interruption and the quantum is N ticks. And the higher the priority, the shorter the response time."
+   ]
+  }
+ ]
+}

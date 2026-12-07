@@ -1,0 +1,202 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Governance: mission, goals, objectives and types of policies",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 2",
+   "titulo": "Governance: mission, goals, objectives and policies",
+   "subtitulo": "The four types of policies",
+   "narracion": [
+    "In this video we see how governance starts from the mission, goals and objectives, and how organizations enforce them with policies: senior, regulatory, consultative and informative."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "From mission to action",
+   "nodos": [
+    {
+     "titulo": "Mission",
+     "texto": "Reason for being"
+    },
+    {
+     "titulo": "Goal",
+     "texto": "Where to get there"
+    },
+    {
+     "titulo": "Goals",
+     "texto": "Measurable"
+    },
+    {
+     "titulo": "Policies",
+     "texto": "Internal rules"
+    },
+    {
+     "titulo": "Standards",
+     "texto": "How to comply"
+    }
+   ],
+   "pie": "The organization enforces compliance through policies and standards",
+   "narracion": [
+    "Everything is part of the mission, the reason for being of the organization. From it comes the goal, where you want to go, and from the goal comes the measurable objectives. Internally, the organization enforces all of this through policies and standards."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Corporate social responsibility",
+   "items": [
+    "**R S E** is important in goals",
+    "Examples: helping the environment, social programs, scholarships",
+    "Improves **word of mouth** (WOM, word of mouth)",
+    "Helps **reduce our share** of incidents"
+   ],
+   "narracion": [
+    "Corporate social responsibility is important in goals. It includes helping the environment or promoting social programs. It serves to improve word of mouth, W O M, and helps reduce our share of incidents."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of policies",
+   "columnas": [
+    "guy",
+    "for whom",
+    "Compliance"
+   ],
+   "filas": [
+    [
+     "Senior",
+     "Management and leadership",
+     "Legal liability"
+    ],
+    [
+     "Regulatory",
+     "Laws and industry",
+     "Mandatory; there are auditors"
+    ],
+    [
+     "Advisory",
+     "Recommendations",
+     "No consequences"
+    ],
+    [
+     "Informative",
+     "Just informed",
+     "No requirements"
+    ]
+   ],
+   "nota": "Policies are not written in stone: they change",
+   "narracion": [
+    "The senior policy is designed for management and leadership, and binds legal responsibility. The regulations follow federal, state or industry laws, it is mandatory and there are auditors. The consultative, or advisory, are recommendations, and if they are not followed there are no consequences. The information only informs, without explicit requirements. Policies are not written in stone: they change with the company."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "real examples",
+   "a": {
+    "tag": "Regulatory",
+    "color": "rojo",
+    "items": [
+     "**Driver license**",
+     "**Circulation card**",
+     "There is always a **consequence**",
+     "Behind there is a law"
+    ]
+   },
+   "b": {
+    "tag": "Advisory",
+    "color": "verde",
+    "items": [
+     "Recommendation: **if you follow it, you will do well**",
+     "A warning, not an order",
+     "If you do not comply **there is no audit**",
+     "No consequences"
+    ]
+   },
+   "narracion": [
+    "An example of regulatory policy is the driver's license or the circulation card: there is always a consequence, because behind it there is a law.",
+    "On the other hand, an advisory policy is a recommendation: if you comply with it you will be fine, but if you don't, there will be no audit or consequence."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Senior policy and standards",
+   "items": [
+    "Senior: management, legal responsibility if the team does not reach the goal",
+    "Example: management policy to access what you need",
+    "The **standards** define criteria for lower levels",
+    "Ex.: **Scrum** and agile meetings",
+    "**Only the guidelines** that apply to the line of business can be followed."
+   ],
+   "narracion": [
+    "The senior policy binds management's legal responsibility when the team does not reach the goal. Standards, on the other hand, define criteria for lower levels, for example Scrum and agile meetings. If a standard is one hundred pages long, only the guidelines that fit the line of business are followed."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A policy that follows laws and always has consequences if it is not followed is:",
+   "opciones": [
+    "Informative",
+    "Advisory",
+    "Regulatory",
+    "Senior"
+   ],
+   "correcta": "c",
+   "explicacion": "It is the regulatory one: mandatory, with laws and auditors.",
+   "explicacion_voz": "It is the regulatory one: mandatory, with laws and auditors."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A policy that only gives recommendations and has no consequences is:",
+   "opciones": [
+    "Advisory",
+    "Regulatory",
+    "Senior",
+    "standard"
+   ],
+   "correcta": "a",
+   "explicacion": "The advisory recommends; Failure to comply does not generate consequences.",
+   "explicacion_voz": "The advisory recommends; Failure to comply does not generate consequences."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What policy is designed for management and binds legal responsibility?",
+   "opciones": [
+    "Informative",
+    "Advisory",
+    "Regulatory",
+    "Senior"
+   ],
+   "correcta": "d",
+   "explicacion": "Senior policy is directed to management and leadership.",
+   "explicacion_voz": "Senior policy is directed to management and leadership."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company publishes: \"It is recommended to use 12-character passwords\", \"Every employee must comply with data protection law\", \"The manager is legally responsible if his area does not meet the goal\" and \"Welcome to the intranet\". Classify each policy.",
+   "narracion_enunciado": "A company publishes four phrases: it is recommended to use passwords of twelve characters; every employee must comply with data protection law; The manager is legally responsible if his area fails to meet the goal; and welcome to the intranet. Classify each policy.",
+   "solucion": [
+    "12-character passwords: **Advisory** (recommended)",
+    "Data protection law: **Regulatory** (law and auditors)",
+    "Manager legally responds: **Senior**",
+    "«Welcome to the intranet»: **Informative**",
+    "Policies may change with the company"
+   ],
+   "narracion_solucion": [
+    "Passwords of twelve characters are advisory, because they are recommended. The data protection law is regulatory, by law and auditors. The manager's legal responsibility is a senior policy. And welcome to the intranet it is informative. Remember that policies can change with the company."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Mission → goal → objectives**",
+    "**policies and standards** are enforced",
+    "**Senior**, **Regulatory**, **Advisory**, **Informative**",
+    "Regulatory = law and auditors; Advisory = no consequence",
+    "CSR improves word of mouth"
+   ],
+   "narracion": [
+    "To take to the exam: from the mission come the goals and objectives, which are enforced with policies and standards. The four types are senior, regulatory, advisory and informative. The regulatory one has law and auditors, the advisory one has no consequence, and social responsibility improves word of mouth."
+   ]
+  }
+ ]
+}

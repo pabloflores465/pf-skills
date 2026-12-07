@@ -1,0 +1,228 @@
+{
+ "curso": "Security",
+ "tema": "Software development security and web attacks",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Security · Topic 2",
+   "titulo": "Security in ==software development== and web attacks",
+   "subtitulo": "Integrity · CVE and 0-day · SQL Injection · XSS · CSRF · OWASP Top 10",
+   "narracion": [
+    "Security review. Topic two: security in software development and web attacks. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Distributed applications: what to protect",
+   "columnas": [
+    "Aspect",
+    "What it means",
+    "Example"
+   ],
+   "filas": [
+    [
+     "**Software integrity**",
+     "The program **is not altered** and does not trust client data",
+     "A **fake GPS** fools the app (Pokémon Go case)"
+    ],
+    [
+     "**Data integrity**",
+     "Data **stays correct and up to date**",
+     "A price or balance **modified** without authorization"
+    ],
+    [
+     "**Access control**",
+     "Only those who **should** access, and **when they should**",
+     "**Expired session**, password change, last login"
+    ]
+   ],
+   "nota": "Evolution: mainframe → client–server → large networks: each step adds more attack points",
+   "narracion": [
+    "In distributed applications, three aspects must be protected. Software integrity: the program is not altered and does not trust client data; for example, a fake G P S that fools the app, as in the Pokémon Go case. Data integrity: data stays correct and up to date; for example, a price or balance modified without authorization. And access control: only those who should access, and when they should; for example, the expired session, the password change and the last login. From mainframe to client–server and to large networks, each step adds more attack points."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Operating system and remote management",
+   "a": {
+    "tag": "What an OS does",
+    "color": "verde",
+    "items": [
+     "**Processes:** start, run and finish",
+     "**Memory:** allocates **CPU, memory and attention** to each process",
+     "**Interrupts and drivers:** connect software with hardware",
+     "**Interface:** **GUI** (graphical) or **CLI** (command line)"
+    ]
+   },
+   "b": {
+    "tag": "Isolation and KVM",
+    "items": [
+     "**Process isolation:** one process must not affect another",
+     "**KVM / remote management** (iDRAC, iLO, IMM): controls the server **without a local GUI or CLI**",
+     "Accessed over **IP**: it must be **protected and segmented**",
+     "**Authentication:** answers the first question: **who?**"
+    ]
+   },
+   "narracion": [
+    "An operating system manages processes, which start, run and finish; memory, allocating C P U, memory and attention to each process; interrupts and drivers, which connect software with hardware; and the interface, graphical or command line.",
+    "Process isolation prevents one process from affecting another. K V M remote management, such as i D R A C, i L O and I M M, controls the server without a local interface; it is accessed over I P, so it must be protected and segmented. And authentication answers the first question: who."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Vulnerabilities, CVE and 0-day",
+   "columnas": [
+    "concept",
+    "Definition"
+   ],
+   "filas": [
+    [
+     "**Vulnerability**",
+     "**Weakness** that can be exploited"
+    ],
+    [
+     "**CVE / CVSS**",
+     "**Public identifier** (CVE-AAAA-NNNN) / **severity from 0 to 10**"
+    ],
+    [
+     "**Antivirus**",
+     "Detects known malware by **signature**, and by **heuristics**"
+    ],
+    [
+     "**0-day**",
+     "Exploits a flaw **without a patch** (0 days to fix)"
+    ],
+    [
+     "**Pentesting**",
+     "**Authorized** penetration test"
+    ]
+   ],
+   "nota": "A signature-based antivirus does NOT detect a 0-day: heuristics, patches and monitoring are needed",
+   "narracion": [
+    "A vulnerability is a weakness in software, hardware or configuration that can be exploited. The C V E is a public identifier for a vulnerability, with the format C V E, year, number. The C V S S is a severity score from zero to ten. Antivirus detects known malware by its signature, and also uses heuristics and behavior. A zero-day attack exploits a vulnerability without a patch: the vendor had zero days to fix it. And pentesting is an authorized penetration test to find flaws before an attacker does. A signature-based antivirus does not detect a zero-day: heuristics, patches and monitoring are needed."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Classic web attacks and their defense",
+   "columnas": [
+    "attack",
+    "How it works",
+    "main defense"
+   ],
+   "filas": [
+    [
+     "**SQL Injection**",
+     "User data is **concatenated** into a SQL query and alters its logic",
+     "**Parameterized queries**, validation and **least privilege**"
+    ],
+    [
+     "**XSS** (Cross-Site Scripting)",
+     "A **malicious script** runs in **another victim's browser** (reflected, stored or DOM)",
+     "**Encode output**, validate input and **CSP**"
+    ],
+    [
+     "**CSRF**",
+     "Forces the victim's **authenticated browser** to send an **unwanted action**",
+     "**Anti-CSRF tokens** and **SameSite** cookies"
+    ]
+   ],
+   "nota": "All three originate in trusting data that is not validated or in sessions that are not verified",
+   "narracion": [
+    "In SQL Injection, user data is concatenated into a S Q L query and alters its logic. The main defense: parameterized queries, validation and least privilege. In X S S, a malicious script runs in another victim's browser; it can be reflected, stored or D O M. The defense: encode output, validate input and C S P. And in C S R F, the victim's authenticated browser is forced to send an unwanted action. The defense: anti-C S R F tokens and SameSite cookies. All three originate in trusting data that is not validated or in sessions that are not verified."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "OWASP Top 10 (2021 edition)",
+   "a": {
+    "tag": "A01 – A05",
+    "color": "verde",
+    "items": [
+     "**A01** Broken access control",
+     "**A02** Cryptographic failures",
+     "**A03** Injection (SQL, commands…)",
+     "**A04** Insecure design",
+     "**A05** Security misconfiguration"
+    ]
+   },
+   "b": {
+    "tag": "A06 – A10",
+    "items": [
+     "**A06** Vulnerable and outdated components",
+     "**A07** Identification and authentication failures",
+     "**A08** Software and data integrity failures",
+     "**A09** Logging and monitoring failures",
+     "**A10** SSRF (server-side request forgery)"
+    ]
+   },
+   "narracion": [
+    "OWASP Top 10, twenty twenty-one edition. A zero one: broken access control. A zero two: cryptographic failures. A zero three: injection. A zero four: insecure design. A zero five: security misconfiguration.",
+    "A zero six: vulnerable and outdated components. A zero seven: identification and authentication failures. A zero eight: software and data integrity failures. A zero nine: logging and monitoring failures. And A ten: S S R F, server-side request forgery."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The most effective defense against SQL injection is:",
+   "opciones": [
+    "Hiding the form",
+    "Using parameterized queries (prepared statements)",
+    "Changing the page color",
+    "Increasing the password length"
+   ],
+   "correcta": "b",
+   "explicacion": "They separate the SQL code from user data.",
+   "explicacion_voz": "They separate the S Q L code from user data."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A zero-day (0-day) attack is one that:",
+   "opciones": [
+    "Lasts zero seconds",
+    "Only happens on the zero day of the month",
+    "Use only antivirus",
+    "Exploits a vulnerability with no available patch"
+   ],
+   "correcta": "d",
+   "explicacion": "The vendor does not yet have a published fix.",
+   "explicacion_voz": "The vendor does not yet have a published fix."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a stored XSS, the malicious script:",
+   "opciones": [
+    "It is saved on the site and runs in other users' browsers",
+    "Runs only on the server",
+    "Delete the database",
+    "Encrypt the disk"
+   ],
+   "correcta": "a",
+   "explicacion": "It affects every user who views the stored content.",
+   "explicacion_voz": "It affects every user who views the stored content."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An app builds its query like this: SELECT … WHERE user='«text»' AND password='«text»', pasting whatever the user types. In addition, the forum stores comments without filtering and shows them to everyone. (1) What vulnerability does the login have? (2) Which CIA pill does it compromise? (3) How is it fixed? (4) What attack does the forum allow and how is it prevented? ==Solve.==",
+   "narracion_enunciado": "Applied case. An app builds its login query by pasting directly whatever the user types, and the forum stores comments without filtering and shows them to everyone. One: what vulnerability does the login have. Two: which C I A pill does it commitment. Three: how is it fixed. Four: what attack does the forum allow and how is it prevented. Solve.",
+   "solucion": [
+    "(1) **SQL Injection** (input concatenated into the query)",
+    "(2) **Confidentiality** (unauthorized access) and data **integrity**",
+    "(3) **Parameterized queries**, input validation and **least privilege** on the DB",
+    "(4) **Stored XSS** → **encode output**, filter input and use **CSP**"
+   ],
+   "narracion_solucion": "Proposal. One: S Q L Injection, because the input is concatenated into the query. Two: it compromises confidentiality, through unauthorized access, and data integrity. Three: it is fixed with parameterized queries, input validation and least privilege on the database. And four: the forum allows stored X S S; it is prevented by encoding output, filtering input and using C S P."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Integrity** of software and data + **access control** in distributed applications",
+    "**CVE** = identifier · **CVSS** 0–10 · **0-day** = no patch",
+    "**SQLi** (parameterized queries) · **XSS** (encode output, CSP) · **CSRF** (tokens, SameSite)",
+    "**OWASP Top 10:** A01 Broken access control, A02 Crypto, A03 Injection…"
+   ],
+   "narracion": [
+    "For the exam. Software and data integrity, and access control, in distributed applications. C V E is the identifier, C V S S ranges from zero to ten, and a zero-day has no patch. S Q L Injection is prevented with parameterized queries; X S S, by encoding output and with C S P; and C S R F, with tokens and SameSite. And in the OWASP Top 10: A zero one, broken access control; A zero two, cryptography; To zero three, injection."
+   ]
+  }
+ ]
+}

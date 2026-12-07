@@ -1,0 +1,210 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "Fundamentals and types of collaboration software",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 1",
+   "titulo": "Fundamentals and types of collaboration software",
+   "subtitulo": "Synchronous vs asynchronous, tool categories and how to choose them",
+   "narracion": [
+    "In this video we see what collaboration software is, the difference between synchronous and asynchronous collaboration, tool categories, business systems, and the criteria for selecting a tool."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Synchronous vs asynchronous",
+   "a": {
+    "tag": "Synchronous (live)",
+    "color": "verde",
+    "items": [
+     "**Video calls** and meetings",
+     "**Chat** in real time",
+     "**Immediate** response",
+     "Requires matching schedule"
+    ]
+   },
+   "b": {
+    "tag": "Asynchronous (delayed)",
+    "color": "rojo",
+    "items": [
+     "**Mail** and shared documents",
+     "**Task and Comment Boards**",
+     "Everyone responds at their **rhythm**",
+     "Ideal with different time zones"
+    ]
+   },
+   "narracion": [
+    "Synchronous collaboration happens live: video calls, meetings, and chat in real time. Gives immediate response, but requires matching time.",
+    "Asynchronous is deferred: mail, shared documents, task boards and comments. Each person responds to their own pace, which is ideal when there are different time zones."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Tool Categories",
+   "columnas": [
+    "Category",
+    "function",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "**Communication**",
+     "Messages and meetings",
+     "Teams, Slack, Zoom"
+    ],
+    [
+     "**Project management**",
+     "Tasks and schedules",
+     "Jira, Trello, Project"
+    ],
+    [
+     "**Repositorio**",
+     "Store and version",
+     "SharePoint, OneDrive, Drive"
+    ],
+    [
+     "**Automation**",
+     "Flows without manual work",
+     "Power Automate, Zapier"
+    ],
+    [
+     "**Analysis**",
+     "Dashboards and indicators",
+     "Power BI, Looker Studio"
+    ]
+   ],
+   "nota": "A digital office integrates a tool from each category",
+   "narracion": [
+    "The main categories. Communication: messages and meetings, with Teams, Slack and Zoom. Project management: tasks and schedules, with Jira, Trello and Project. Repository: store and version documents, with SharePoint, OneDrive and Drive. Automation: flows without manual work, with Power Automate and Zapier. And analysis: dashboards and indicators, with Power B I and Looker Studio. A digital office integrates a tool from each category."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "business systems",
+   "columnas": [
+    "System",
+    "What do you manage?"
+   ],
+   "filas": [
+    [
+     "**ERP**",
+     "Integrated Finance and Operations"
+    ],
+    [
+     "**CRM**",
+     "Relationship with clients and sales"
+    ],
+    [
+     "**HRMS**",
+     "Human Resources: Payroll and Recruitment"
+    ],
+    [
+     "**LMS**",
+     "Learning: courses, assignments and exams"
+    ]
+   ],
+   "nota": "These are the four systems that are applied in the cases of the course, along with project management and BPMN.",
+   "narracion": [
+    "Business systems. The E R P manages finances and operations in an integrated manner. The C R M manages the relationship with customers and sales. The H R M S manages human resources: payroll and recruitment. And the L M S manages learning: courses, assignments and exams."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Criteria for selecting a tool",
+   "pasos": [
+    {
+     "titulo": "Business needs and functionalities",
+     "texto": ""
+    },
+    {
+     "titulo": "Integration with existing tools",
+     "texto": ""
+    },
+    {
+     "titulo": "Cost and licenses",
+     "texto": ""
+    },
+    {
+     "titulo": "Security and compliance",
+     "texto": ""
+    },
+    {
+     "titulo": "Learning curve and scalability",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To select a tool, five criteria are evaluated. First, the business needs and functionalities. Second, integration with existing tools. Third, the cost and licenses. Fourth, security and compliance. And fifth, the learning curve and scalability."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A task board where each person comments when they can is collaboration:",
+   "opciones": [
+    "Synchronous",
+    "Asynchronous",
+    "In person",
+    "Telephone"
+   ],
+   "correcta": "b",
+   "explicacion": "It does not require matching time: it is deferred.",
+   "explicacion_voz": "It does not require matching time: it is deferred."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Power Automate and Zapier fall into the category of:",
+   "opciones": [
+    "Communication",
+    "Repository",
+    "Analysis",
+    "Automation"
+   ],
+   "correcta": "d",
+   "explicacion": "They automate flows to reduce manual work.",
+   "explicacion_voz": "They automate flows to reduce manual work."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What system manages payroll and recruiting?",
+   "opciones": [
+    "HRMS",
+    "CRM",
+    "ERP",
+    "LMS"
+   ],
+   "correcta": "a",
+   "explicacion": "The HRMS centralizes human resources processes.",
+   "explicacion_voz": "The H R M S centralizes human resources processes."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A remote team of 12 people in three countries needs to communicate, distribute tasks, save versioned documents, automate approvals and view indicators. (a) Suggest one tool per category. (b) What type of collaboration does time zones please? (c) Mention two selection criteria.",
+   "narracion_enunciado": "A remote team of twelve people in three countries needs to communicate, distribute tasks, save versioned documents, automate approvals and view indicators. Propose a tool per category, say what type of collaboration you favor by time zones, and mention two selection criteria.",
+   "solucion": [
+    "Communication: **Teams** · tasks: **Jira or Trello**",
+    "Repository with versions: **SharePoint** · automation: **Power Automate**",
+    "Indicators: **Power BI**",
+    "Time zones: favors **asynchronous** collaboration (documents, boards, comments)",
+    "Criteria: **integration** between tools and **cost/licenses**"
+   ],
+   "narracion_solucion": [
+    "Communication with Teams, tasks with Jira or Trello, repository with versions in SharePoint, automation with Power Automate and indicators with Power B I. Due to time zones, asynchronous collaboration is convenient, with documents, boards and comments. And two selection criteria are the integration between tools and the cost of licenses."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Synchronous** (live) vs **asynchronous** (delayed)",
+    "5 categories: **communication, projects, repository, automation, analysis**",
+    "Systems: **ERP, CRM, HRMS, LMS**",
+    "Selection: **need, integration, cost, security, scalability**",
+    "Justify with **measurable benefits**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: Collaboration can be synchronous or asynchronous. The five categories are communication, projects, repository, automation and analysis. The enterprise systems are E R P, C R M, H R M S and L M S. It is selected for need, integration, cost, security and scalability. And it is always justified with measurable benefits."
+   ]
+  }
+ ]
+}

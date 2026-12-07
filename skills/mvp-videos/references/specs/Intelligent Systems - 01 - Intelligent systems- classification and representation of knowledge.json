@@ -1,0 +1,235 @@
+{
+ "curso": "Intelligent Systems",
+ "tema": "Intelligent systems: classification and representation of knowledge",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Intelligent Systems · Topic 1",
+   "titulo": "Intelligent systems: classification and representation of knowledge",
+   "subtitulo": "Types of systems, ways of representing knowledge and rule-based systems",
+   "narracion": [
+    "In this video we see what characterizes an intelligent system, how they are classified, the ways of representing knowledge, and how a rule-based system with forward and backward chaining works."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Characteristics of an intelligent system",
+   "items": [
+    "**Learn** from experience or data",
+    "**Reason**: infers conclusions from knowledge",
+    "**Adapts** to changing environments",
+    "Handles **uncertainty** and incomplete information",
+    "Solve problems where traditional methods **do not give results in reasonable times**"
+   ],
+   "narracion": [
+    "An intelligent system learns from experience or data, reasons and infers conclusions from knowledge, and adapts to changing environments. It also handles uncertainty and incomplete information, and solves problems where traditional methods do not give results in reasonable times."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Classification of intelligent systems",
+   "columnas": [
+    "guy",
+    "Idea",
+    "Examples"
+   ],
+   "filas": [
+    [
+     "Symbolic",
+     "Explicit rules and logic",
+     "Expert systems"
+    ],
+    [
+     "Connectionists",
+     "They learn from data",
+     "Neural networks, SVM"
+    ],
+    [
+     "Evolutionary",
+     "Selection, crossover, mutation",
+     "Genetic algorithms"
+    ],
+    [
+     "Diffuse",
+     "Degrees of truth 0–1",
+     "fuzzy control"
+    ],
+    [
+     "Hybrids",
+     "They combine approaches",
+     "Neuro-diffuse"
+    ]
+   ],
+   "nota": "Key distinction: symbolic (explicit knowledge) vs connectionist (knowledge in learned weights)",
+   "narracion": [
+    "Knowledge-based, or symbolic, systems use explicit rules and logic, like expert systems. Connectionists learn from data with networks of simple units: neural networks, S V M, and deep learning. Evolutionaries optimize with selection, crossover and mutation, like genetic algorithms. The diffuse reason with degrees of truth between zero and one. And hybrids combine approaches, such as neuro-fuzzy. The key distinction is symbolic, with explicit knowledge, versus connectionist, with knowledge in learned weights."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Knowledge representation",
+   "columnas": [
+    "shape",
+    "Description",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Production rules",
+     "IF condition THEN action/conclusion",
+     "IF fever AND cough THEN flu"
+    ],
+    [
+     "logical",
+     "Propositional and first order",
+     "∀x Human(x) → Mortal(x)"
+    ],
+    [
+     "Semantic networks",
+     "Nodes (concepts) and arcs (relationships)",
+     "Canary —is-a→ Bird —has→ Wings"
+    ],
+    [
+     "Frames",
+     "Items with slots and inheritance",
+     "Frame 'Bird': flies = yes, legs = 2"
+    ],
+    [
+     "Ontologies",
+     "Concepts and formal relationships of a domain",
+     "Medical taxonomies"
+    ]
+   ],
+   "nota": "Good representation: expressive, inferable, efficient and maintainable",
+   "narracion": [
+    "Production rules have the form if condition then conclusion. Logic can be propositional or first order. Semantic networks use nodes for concepts and arcs for relationships, for example canary is a bird, and the bird has wings. Frames are objects with slots and inheritance. And ontologies formally define concepts and relationships of a domain. A good representation must be expressive, inferable, efficient and maintainable."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Architecture of a rules-based system",
+   "nodos": [
+    {
+     "titulo": "Rule Base",
+     "texto": "IF-THEN Knowledge"
+    },
+    {
+     "titulo": "working memory",
+     "texto": "Current events"
+    },
+    {
+     "titulo": "inference engine",
+     "texto": "reason"
+    },
+    {
+     "titulo": "Explanation",
+     "texto": "Why?"
+    },
+    {
+     "titulo": "User",
+     "texto": "Interface"
+    }
+   ],
+   "pie": "The inference engine combines rules with facts to derive new conclusions",
+   "narracion": [
+    "A rule-based system has a knowledge base with if-then rules, a working memory with current facts, an inference engine that reasons, an explanation module that tells why a conclusion was reached, and a user interface. The inference engine combines rules with facts to derive new conclusions."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Forward and reverse chaining",
+   "a": {
+    "tag": "Forwards",
+    "color": "verde",
+    "items": [
+     "Guided by **data** (data-driven)",
+     "Start from the **facts** and apply rules",
+     "It stops because there are no **applicable rules**",
+     "Useful for **monitoring and diagnosis**"
+    ]
+   },
+   "b": {
+    "tag": "Backward",
+    "color": "rojo",
+    "items": [
+     "Guided by the **goal** (goal-driven)",
+     "Start from the **hypothesis** and look for its premises",
+     "Ask only what is **necessary**",
+     "Useful for **verifying** a specific conclusion"
+    ]
+   },
+   "narracion": [
+    "In forward chaining, guided by data, you start from the facts and apply the rules whose conditions are met, until there are no more applicable rules. It is useful for monitoring and diagnosis.",
+    "In backward chaining, guided by the goal, we start from the hypothesis and look for the premises that support it, asking only what is necessary. It is useful to verify a specific conclusion."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Forward chaining is reasoning guided by:",
+   "opciones": [
+    "The goal",
+    "The user",
+    "The data (facts)",
+    "chance"
+   ],
+   "correcta": "c",
+   "explicacion": "Start from the facts and derive new conclusions.",
+   "explicacion_voz": "Start from the facts and derive new conclusions."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The two core components of a rules-based expert system are:",
+   "opciones": [
+    "Knowledge base and inference engine",
+    "Database and compiler",
+    "Neural network and GPU",
+    "Sensor and actuator"
+   ],
+   "correcta": "a",
+   "explicacion": "Rules (knowledge) + mechanism that applies them (inference).",
+   "explicacion_voz": "Rules (knowledge) + mechanism that applies them (inference)."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A representation with nodes (concepts) and arcs (relationships) is one:",
+   "opciones": [
+    "Production rule",
+    "Relational database",
+    "Binary ontology",
+    "semantic network"
+   ],
+   "correcta": "d",
+   "explicacion": "Semantic networks represent concepts and their relationships.",
+   "explicacion_voz": "Semantic networks represent concepts and their relationships."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Rules: R1: A ∧ B → C · R2: C → D · R3: D ∧ E → F. Initial facts: A, B, E. (a) Apply forward chaining. (b) Verify goal F with backward chaining.",
+   "narracion_enunciado": "Rules: R one, A and B imply C. R two, C implies D. R three, D and E imply F. Initial facts: A, B and E. Apply forward chaining, and verify goal F with backward chaining.",
+   "solucion": [
+    "**Forward**: R1 fires (A, B) → **C**",
+    "R2 fires (C) → **D** · R3 fires (D, E) → **F**",
+    "Final Facts: **A, B, E, C, D, F**",
+    "**Back**: goal F ← R3 needs **D** and **E**",
+    "E is fact ✓ · D ← R2 needs **C** ← R1 needs **A, B** (facts ✓) → **F verified**"
+   ],
+   "narracion_solucion": [
+    "Forward: rule one is triggered by A and B, and gives C. Rule two is triggered by C, and gives D. Rule three is triggered by D and E, and gives F. The final facts are A, B, E, C, D, and F. Backwards: goal F requires, by rule three, D and E. E is a fact. D, by rule two, needs C, and C, by rule one, needs A and B, which are facts. Then F is verified."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Intelligent system: **learns, reasons, adapts**",
+    "Types: **symbolic, connectionist, evolutionary, diffuse, hybrid**",
+    "Representation: **rules, logic, semantic networks, frameworks, ontologies**",
+    "SBR = **knowledge base + inference engine**",
+    "**Forward** (data) vs **back** (meta)"
+   ],
+   "narracion": [
+    "Takeaway to the exam: an intelligent system learns, reasons and adaptations. They are classified as symbolic, connectionist, evolutionary, diffuse and hybrid. Knowledge is represented with rules, logic, semantic networks, frameworks and ontologies. A rule-based system has a knowledge base and an inference engine. And the chaining can be forward, guided by the data, or backward, guided by the goal."
+   ]
+  }
+ ]
+}

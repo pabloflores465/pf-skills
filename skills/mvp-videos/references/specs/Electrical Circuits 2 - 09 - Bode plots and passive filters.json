@@ -1,0 +1,201 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Bode plots and passive filters",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 9",
+   "titulo": "Bode plots and passive filters",
+   "subtitulo": "Frequency response: magnitude, phase and cutoff frequency",
+   "narracion": [
+    "In this video we see Bode plots and passive filters: how the frequency response is graphed, what the cutoff frequency is, and the four types of filter."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Frequency response",
+   "formulas": [
+    {
+     "nombre": "H(s) is evaluated at s = jω",
+     "expr": "H(jω) = |H(jω)| ∠ φ(ω)",
+     "nota": "Magnitude and phase as a function of frequency"
+    },
+    {
+     "nombre": "Magnitude in decibels",
+     "expr": "|H|_dB = 20 · log₁₀ |H(jω)|",
+     "nota": "Horizontal axis on logarithmic scale (decade)"
+    },
+    {
+     "nombre": "Cutoff frequency",
+     "expr": "|H(jω_c)| = |H|_max / √2   (−3 dB)",
+     "nota": "RC: ω_c = 1/(RC) · RL: ω_c = R/L"
+    }
+   ],
+   "narracion": [
+    "The frequency response is obtained by evaluating H of s in s equal to j omega: it gives a magnitude and a phase as a function of frequency. The magnitude is expressed in decibels, twenty times the logarithm, with the horizontal axis on a logarithmic scale. The cutoff frequency is where the magnitude falls to one root of two of its maximum, or minus three decibels. In an R C it is worth one between R C, and in an R L, R between L."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Bode's rules (asymptotic approximation)",
+   "columnas": [
+    "elements",
+    "Magnitude",
+    "Phase"
+   ],
+   "filas": [
+    [
+     "Pole in ω_c",
+     "0 dB to ω_c and then −20 dB/decade",
+     "0° → −90° (−45° en ω_c)"
+    ],
+    [
+     "Zero in ω_c",
+     "0 dB to ω_c and then +20 dB/decade",
+     "0° → +90° (+45° en ω_c)"
+    ],
+    [
+     "Constant K",
+     "20 log K (horizontal line)",
+     "0°"
+    ],
+    [
+     "Pole at origin (1/s)",
+     "−20 dB/decade along the entire axis",
+     "−90°"
+    ]
+   ],
+   "nota": "With several poles and zeros, the slopes add up",
+   "narracion": [
+    "One pole at the cutoff frequency maintains zero decibels up to that point and then drops twenty decibels per decade; The phase goes from zero to minus ninety degrees, with minus forty-five at the cutoff frequency. A zero does the opposite: it rises twenty decibels per decade and the phase goes to plus ninety. A constant is a horizontal line of twenty log K. And with several poles and zeros, the slopes add up."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The four passive filters",
+   "columnas": [
+    "Filter",
+    "Happens",
+    "Example with R, C"
+   ],
+   "filas": [
+    [
+     "low pass",
+     "Low frequencies",
+     "Output on the capacitor"
+    ],
+    [
+     "Highlights",
+     "High frequencies",
+     "Output on the resistor (with C in series)"
+    ],
+    [
+     "bandpass",
+     "A band around ω₀",
+     "Serial RLC, R output"
+    ],
+    [
+     "reject band",
+     "Everything but a band",
+     "Serial RLC, output on L+C"
+    ]
+   ],
+   "nota": "Passives: R, L and C only; they do not amplify",
+   "narracion": [
+    "The low pass allows low frequencies to pass, for example with the output on the capacitor. The high passthrough lets the highs pass through, with the output at the resistor and capacitor in series. The bandpass passes a band around omega zero, with a series R L C and the output in the resistor. And the band rejecter lets everything pass but one band. They are passive: they use only R, L and C, and do not amplify."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "First order and bandpass filters",
+   "formulas": [
+    {
+     "nombre": "RC Low Pass",
+     "expr": "H(s) = 1 / (1 + sRC)",
+     "nota": "DC gain 1; drops −20 dB/decade after ω_c"
+    },
+    {
+     "nombre": "RC High Passes",
+     "expr": "H(s) = sRC / (1 + sRC)",
+     "nota": "Gain 0 onDC; reaches 1 at high frequency"
+    },
+    {
+     "nombre": "Bandpass RLC series",
+     "expr": "ω₀ = 1/√(LC) · Q = ω₀L/R · BW = R/L",
+     "nota": "BW = bandwidth in rad/s; Q = ω₀ / BW"
+    }
+   ],
+   "narracion": [
+    "The lowpass R C has H of s equal to one over one plus s R C: gain one in direct current, and drops twenty decibels per decade after the cutoff frequency. The high pass has s R C in the numerator: zero gain in direct current and one in high frequency. In a bandpass R L C series, the center frequency is one over root L C, the quality factor is omega zero L over R, and the bandwidth is R over L."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "At the cutoff frequency of a first order filter, the gain is:",
+   "opciones": [
+    "0 dB",
+    "−3 dB",
+    "−20 dB",
+    "−6 dB"
+   ],
+   "correcta": "b",
+   "explicacion": "In ω_c the magnitude is 1/√2, that is, −3 dB.",
+   "explicacion_voz": "In ω_c the magnitude is 1/√2, that is, −3 dB."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An RC filter with the output taken at the capacitor is:",
+   "opciones": [
+    "low pass",
+    "Highlights",
+    "bandpass",
+    "reject band"
+   ],
+   "correcta": "a",
+   "explicacion": "It lets the lows pass and attenuates the highs: pass lows.",
+   "explicacion_voz": "It lets the lows pass and attenuates the highs: pass lows."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "After one pole, the slope of the magnitude in a Bode plot is:",
+   "opciones": [
+    "+20 dB/decade",
+    "−40 dB/decade",
+    "0 dB/decade",
+    "−20 dB/decade"
+   ],
+   "correcta": "d",
+   "explicacion": "Each pole contributes −20 dB per decade.",
+   "explicacion_voz": "Each pole contributes −20 dB per decade."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A low-pass RC filter has R = 1 kΩ and C = 1 microfarad. Find ω_c, f_c, and the magnitude and phase at ω = 10,000 rad/s.",
+   "narracion_enunciado": "A low-pass R C filter has R of one kiloohm and C of one microfarad. Find the cutoff frequency in radians per second and in hertz, and the magnitude and phase at ten thousand radians per second.",
+   "solucion": [
+    "**ω_c = 1/(RC) = 1 / (1000 · 10⁻⁶) = 1000 rad/s**",
+    "**f_c = ω_c / 2π ≈ 159 Hz**",
+    "At ω = 10,000: ω/ω_c = 10 → **|H| = 1/√(1 + 100) ≈ 0.0995**",
+    "**|H|_dB = 20 log(0.0995) ≈ −20 dB** (one decade over ω_c)",
+    "**Fase = −arctan(10) ≈ −84.3°**"
+   ],
+   "narracion_solucion": [
+    "The cutoff frequency is one in R C, one thousand radians per second, which is about one hundred and fifty-nine hertz. At ten thousand radians per second, the ratio is ten, and the magnitude is one over root one plus one hundred, about zero point zero nine nine five. In decibels it is minus twenty, a decade above the cut-off frequency, as predicted by the rule of minus twenty per decade. And the phase is minus arc tangent of ten, about minus eighty-four point three degrees."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**H(jω)**: magnitude in **dB = 20 log|H|** and phase",
+    "**ω_c**: gain **−3 dB**; RC → 1/(RC)",
+    "Pole: **−20 dB/decade**, phase 0° → −90°",
+    "Zero: **+20 dB/decade**, phase 0° → +90°",
+    "Filters: **low pass, high pass, band pass, band reject**"
+   ],
+   "narracion": [
+    "To take to the exam: the frequency response is H of j omega, with magnitude in decibels and phase. At the cutoff frequency the gain is minus three decibels. One pole drops twenty decibels per decade and takes the phase from zero to minus ninety; a zero does the opposite. And the filters are low pass, high pass, band pass and band reject."
+   ]
+  }
+ ]
+}

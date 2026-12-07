@@ -1,0 +1,231 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Management of the services, risks and business case portfolio",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 3",
+   "titulo": "Management of the services, risks and business case portfolio",
+   "subtitulo": "What to offer, what risks to take and how to justify it",
+   "narracion": [
+    "In this video we see the management of the service portfolio, its activities and decisions, risk management, and how to structure a business case to justify an investment."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Services Portfolio",
+   "a": {
+    "tag": "What is",
+    "color": "verde",
+    "items": [
+     "**The complete set** of services managed by the provider",
+     "Answer: **what services?, what's in the pipeline?, where does the money go?**",
+     "It is supported by **tools and databases**"
+    ]
+   },
+   "b": {
+    "tag": "Strategic questions",
+    "color": "rojo",
+    "items": [
+     "**What services** to offer and **to whom**?",
+     "How to **differentiate** ourselves from the competition?",
+     "How to **create and capture value**?",
+     "How to **justify** the investment?"
+    ]
+   },
+   "narracion": [
+    "The service portfolio is the complete set of services managed by the provider. It answers what services there are, what is in the pipeline and where the money goes. It is supported by tools and databases.",
+    "The strategic questions: what services to offer and to whom, how to differentiate yourself from the competition, how to create and capture value, and how to justify the investment. First comes the what, and then the value and for whom."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Portfolio management activities",
+   "pasos": [
+    {
+     "titulo": "Start: strategy, business relations, CSI",
+     "texto": ""
+    },
+    {
+     "titulo": "Define services and investment",
+     "texto": ""
+    },
+    {
+     "titulo": "Analyze: success or failure, demand and finances",
+     "texto": ""
+    },
+    {
+     "titulo": "Approve: retain, replace, streamline, refactor, renew, or retire",
+     "texto": ""
+    },
+    {
+     "titulo": "Approve change proposals and issue the charter",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "First the process begins: service strategy, business relations and continuous improvement.",
+    "Services and investment are defined.",
+    "How the success or failure of the service will be achieved is analyzed, considering demand and finances.",
+    "It is approved, with one of six decisions.",
+    "And the change proposals are approved and the charter is issued, which shapes the project."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Approval decisions (the 6 Rs)",
+   "columnas": [
+    "Decision",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "hold",
+     "Keep the service as is"
+    ],
+    [
+     "Replace",
+     "Replace it with another service or provider"
+    ],
+    [
+     "Rationalize",
+     "Use assets well, consolidate and avoid duplicates"
+    ],
+    [
+     "Re-factor · Renew",
+     "Redesign it · update or renew it"
+    ],
+    [
+     "Remove",
+     "Take the service off the market"
+    ]
+   ],
+   "nota": "Charter = service framework: shapes the project",
+   "narracion": [
+    "Approval decisions. Retain: keep the service as it is. Replace: replace it with another service or provider. Rationalize: use assets well, consolidating and avoiding duplicates. Re-factor and renew: redesign it, or update and renew it. And withdraw: remove the service from the market. The charter is the framework of the service, which shapes the project."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Risk management",
+   "nodos": [
+    {
+     "titulo": "Identify",
+     "texto": "Naming risks, brainstorming"
+    },
+    {
+     "titulo": "Analyze",
+     "texto": "Impact and probability"
+    },
+    {
+     "titulo": "Manage",
+     "texto": "Actions and reviews"
+    }
+   ],
+   "pie": "Qualitative: consequences in words Quantitative: numerical value to order the risk",
+   "narracion": [
+    "Risk management has three steps. Identify: name the risks, brainstorm, without explaining or quantifying them yet, and document the possible consequences. Analyze: quantify the impact and probability. Manage: make periodic reviews to ensure that actions were taken and are working. Qualitative analysis describes consequences in words, and quantitative analysis assigns a numerical value to rank the risk."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Business case structure",
+   "pasos": [
+    {
+     "titulo": "Introduction: problem, what will be done and why",
+     "texto": ""
+    },
+    {
+     "titulo": "Methods and assumptions: how to analyze it (Scrum, etc.)",
+     "texto": ""
+    },
+    {
+     "titulo": "Business impact: cost savings, satisfaction",
+     "texto": ""
+    },
+    {
+     "titulo": "Risks and contingencies: what can fail and how to mitigate it",
+     "texto": ""
+    },
+    {
+     "titulo": "Recommendations (later, project charter)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The business case is a decision support and planning tool that projects the probable consequences of a business action.",
+    "Start with the introduction: the problem, what will be done and why.",
+    "Continue with methods and assumptions: how the analysis will be done.",
+    "Then the business impact, such as cost savings or more customer satisfaction.",
+    "Then risks and contingencies: what can fail and how it is mitigated.",
+    "And ends with the recommendations. The business case is the first step, and the project charter is the continuation."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In portfolio management, 'Retire' means:",
+   "opciones": [
+    "Renew the service",
+    "Reuse assets",
+    "Take the service off the market",
+    "Keep the service the same"
+   ],
+   "correcta": "c",
+   "explicacion": "Retire = remove the service from the market.",
+   "explicacion_voz": "Retire = remove the service from the market."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the quantitative risk analysis:",
+   "opciones": [
+    "Assign a numerical value to sort the risk",
+    "Describe the consequences in words only",
+    "Avoid measuring probability",
+    "Eliminate all risks"
+   ],
+   "correcta": "a",
+   "explicacion": "Quantitative analysis assigns numerical values to impact and probability.",
+   "explicacion_voz": "Quantitative analysis assigns numerical values to impact and probability."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is the suggested order of the sections of a business case?",
+   "opciones": [
+    "Recommendations, introduction, methods, risks, impact",
+    "Risks, introduction, impact, methods, recommendations",
+    "Methods, risks, introduction, recommendations, impact",
+    "Introduction, methods and assumptions, business impact, risks and contingencies, recommendations"
+   ],
+   "correcta": "d",
+   "explicacion": "Introduction, methods and assumptions, impact, risks and contingencies, recommendations.",
+   "explicacion_voz": "Introduction, methods and assumptions, impact, risks and contingencies, recommendations."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "The 'corporate printing' service has little use and high cost; There is a cheaper external supplier. (a) What portfolio decision do you evaluate? (b) A risk has a probability of 40% and an impact of Q50,000: calculate the exposure. (c) In which section of the business case do the cost savings go?",
+   "narracion_enunciado": "The corporate printing service has little use and high cost, and there is a cheaper external provider. What portfolio decision do you evaluate? A risk has a probability of forty percent and an impact of fifty thousand quetzales: calculate the exposure. And in which section of the business case does the cost savings go.",
+   "solucion": [
+    "Decision: **Replace** (change to external provider) or **Remove** if it no longer provides value",
+    "Exposure = probability × impact = 0.40 × 50,000 = **Q20,000**",
+    "Cost savings go into **Business Impact**",
+    "The risk of the external supplier goes into **Risks and contingencies**"
+   ],
+   "narracion_solucion": [
+    "The decision to evaluate is Replace, change to the external provider, or Remove if the service no longer provides value. Risk exposure is probability per impact: zero point forty times fifty thousand, twenty thousand quetzales. The cost savings goes in the business impact section, and the external supplier risk goes in risks and contingencies."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Portfolio**: the complete set of managed services",
+    "Approve: **retain, replace, rationalize, re-factor, renew, retire**",
+    "Risks: **identify → analyze → manage**",
+    "Quantitative: **probability × impact**",
+    "**Business case** first, then **project charter**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The portfolio is the complete set of managed services. The decisions are retain, replace, rationalize, re-factor, renew and retire. Risks are identified, analyzed and managed, and quantitative exposure is probability by impact. And the business case comes first, followed by the project charter."
+   ]
+  }
+ ]
+}

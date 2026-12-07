@@ -1,0 +1,224 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Robot dynamics and PID control",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 4",
+   "titulo": "Robot dynamics and PID control",
+   "subtitulo": "Euler–Lagrange, PID and Ziegler–Nichols tuning",
+   "narracion": [
+    "In this video we see the dynamics of a robot with the Euler Lagrange formulation, P I D control and how to tune it with the Ziegler Nichols method."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Dynamics: Euler–Lagrange formulation",
+   "formulas": [
+    {
+     "nombre": "Lagrangian",
+     "expr": "L = K − P",
+     "nota": "K: kinetic energy P: potential energy"
+    },
+    {
+     "nombre": "Euler–Lagrange equation",
+     "expr": "d/dt (∂L/∂q̇ᵢ) − ∂L/∂qᵢ = τᵢ",
+     "nota": "τᵢ: torque or force at joint i"
+    },
+    {
+     "nombre": "Standard Manipulator Shape",
+     "expr": "M(q)·q̈ + C(q, q̇)·q̇ + g(q) = τ",
+     "nota": "M: inertia · C: Coriolis and centrifuge · g: gravity"
+    }
+   ],
+   "narracion": [
+    "Euler Lagrange's formulation is based on the Lagrangian, kinetic energy minus potential energy. The equation says that the derivative of the Lagrangian with respect to velocity, minus its derivative with respect to position, equals the torque at the joint. The standard form is obtained: M of q times acceleration, plus Coriolis and centrifugal, plus gravity, equals torque."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "PID control",
+   "formulas": [
+    {
+     "nombre": "control law",
+     "expr": "u(t) = K_p·e(t) + K_i·∫e dt + K_d·de/dt",
+     "nota": "e = reference − output"
+    },
+    {
+     "nombre": "Form with times",
+     "expr": "u = K_p [ e + (1/T_i)∫e dt + T_d·de/dt ]",
+     "nota": "K_i = K_p/T_i · K_d = K_p · T_d"
+    },
+    {
+     "nombre": "In Laplace",
+     "expr": "C(s) = K_p + K_i/s + K_d·s",
+     "nota": "PD: without integral · PI: without derivative"
+    }
+   ],
+   "narracion": [
+    "The P I D control law adds three terms: proportional to the error, proportional to its integral, and proportional to its derivative. It is also written with integral and derivative times: K i is K p between T i, and K d is K p times T d. In Laplace it is K p plus K i between s plus K d times s. If the integral is omitted it is a P D, and without a derivative a P I."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Effect of each win",
+   "columnas": [
+    "Revenue",
+    "main effect",
+    "risk"
+   ],
+   "filas": [
+    [
+     "K_p ↑",
+     "Faster response, less error",
+     "Overshoot, instability"
+    ],
+    [
+     "K_i ↑",
+     "Eliminate the error in steady state",
+     "Overshoot, saturation (windup)"
+    ],
+    [
+     "K_d ↑",
+     "Dampens and reduces overshoot",
+     "Amplifies the noise"
+    ]
+   ],
+   "nota": "P → speed · I → accuracy · D → stability",
+   "narracion": [
+    "Increasing K p gives a faster response and lower error, but can cause overshoot and instability. Increasing K i eliminates the error in the stable state, with the risk of overshoot and saturation of the integral, or windup. Raising K d dampens and reduces overshoot, but amplifies noise. In summary: P gives speed, I gives accuracy and D gives stability."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Ziegler–Nichols (closed loop, critical gain K_u and period T_u)",
+   "columnas": [
+    "Controller",
+    "K_p",
+    "You",
+    "T_d"
+   ],
+   "filas": [
+    [
+     "P",
+     "0.5·K_u",
+     "—",
+     "—"
+    ],
+    [
+     "PI",
+     "0.45·K_u",
+     "T_u / 1.2",
+     "—"
+    ],
+    [
+     "PID",
+     "0.6·K_u",
+     "T_u / 2",
+     "T_u / 8"
+    ]
+   ],
+   "nota": "K_p (only P) is until raised sustained oscillation: that is K_u, and its period T_u",
+   "narracion": [
+    "In the Ziegler Nichols method, only proportional action is used and K p is raised until a sustained oscillation is obtained: that is the critical gain K u, with period T u. For a P, K p is zero point five K u. For a P I, zero point forty-five K u and T i equal to T u divided by one point two. And for a P I D, K p is zero point six K u, T i is T u between two and T d is T u between eight."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Control of a manipulator",
+   "pasos": [
+    {
+     "titulo": "Model the dynamics: M q̈ + C q̇ + g = τ",
+     "texto": ""
+    },
+    {
+     "titulo": "Compensate for gravity: τ = g(q) + u",
+     "texto": ""
+    },
+    {
+     "titulo": "Apply joint PID/PD on position error",
+     "texto": ""
+    },
+    {
+     "titulo": "Tune (Ziegler–Nichols or other method)",
+     "texto": ""
+    },
+    {
+     "titulo": "Simulate in MATLAB/Simulink or Python and validate",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "To control a manipulator, you model the dynamics, compensate for gravity by adding g of q to the torque, apply a P I D or joint P D on the position error, tune with Ziegler Nichols or another method, and simulate in MATLAB, Simulink, or Python before validating."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What main effect does the integral action (K_i) have?",
+   "opciones": [
+    "Reduce noise",
+    "Eliminate the error in steady state",
+    "Dampens oscillations",
+    "Speed up the derivative"
+   ],
+   "correcta": "b",
+   "explicacion": "The integral term eliminates the steady state error.",
+   "explicacion_voz": "The integral term eliminates the steady state error."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The derivative action (K_d) is mainly used to:",
+   "opciones": [
+    "Eliminate stationary error",
+    "Increase DC gain",
+    "Gravity offset",
+    "Dampen and reduce overshoot"
+   ],
+   "correcta": "d",
+   "explicacion": "Anticipate the error trend: cushion.",
+   "explicacion_voz": "Anticipate the error trend: cushion."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The Lagrangian of a mechanical system is:",
+   "opciones": [
+    "L = K − P",
+    "L = K + P",
+    "L = K · P",
+    "L = P − K"
+   ],
+   "correcta": "a",
+   "explicacion": "L = kinetic energy minus potential energy.",
+   "explicacion_voz": "L = kinetic energy minus potential energy."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With only proportional action, a motor oscillates steadily with K_u = 10 and T_u = 2 s. Calculates K_p, T_i, T_d, K_i and K_d of a Ziegler–Nichols PID.",
+   "narracion_enunciado": "With only proportional action, a motor oscillates steadily with K u equal to ten and T u equal to two seconds. Calculates K p, T i, T d, K i and K d from a Ziegler Nichols P I D.",
+   "solucion": [
+    "**K_p** = 0.6 · K_u = 0.6 · 10 = **6**",
+    "**T_i** = T_u / 2 = **1 s** → **K_i** = K_p / T_i = **6**",
+    "**T_d** = T_u / 8 = **0.25 s** → **K_d** = K_p · T_d = **1.5**",
+    "Law: **u = 6·e + 6·∫e dt + 1.5·de/dt**",
+    "It is then **tuned** by hand: Z–N usually gives high overshoot"
+   ],
+   "narracion_solucion": [
+    "K p is zero point six times ten, equal to six. T i is T u over two, one second, so K i is K p over T i, six. T d is T u times eight, zero point twenty-five seconds, so K d is K p times T d, one point five. The law is u equals six e, plus six times the integral of e, plus one point five times the derivative of e. It is then tuned by hand, because Ziegler Nichols tends to give high overdrive."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**L = K − P** → **M q̈ + C q̇ + g = τ**",
+    "**PID**: u = K_p e + K_i ∫e + K_d ė",
+    "**P** speed · **I** accuracy · **D** stability",
+    "**Z–N PID**: K_p = 0.6K_u, T_i = T_u/2, T_d = T_u/8",
+    "**Windup** of the integral and noise in D"
+   ],
+   "narracion": [
+    "To bring to the exam: the Lagrangian is kinetic minus potential energy, and gives the dynamics M q double dot plus C q dot plus g equals tau. The P I D adds proportional, integral and derivative: P gives speed, I accuracy and D stability. In Ziegler Nichols for P I D, K p is zero point six K u, T i is T u over two, and T d is T u over eight. You have to take care of the windup of the integral and the noise in the derivative."
+   ]
+  }
+ ]
+}

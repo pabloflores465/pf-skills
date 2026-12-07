@@ -1,0 +1,170 @@
+{
+ "curso": "Electrical Circuits 2",
+ "tema": "Two-port networks: z and y parameters",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Electrical Circuits 2 · Topic 10",
+   "titulo": "Two-port networks: z and y parameters",
+   "subtitulo": "Open circuit impedance, short circuit admittance",
+   "narracion": [
+    "In this video we see two-port networks and two of their descriptions: the z parameters, for impedance, and the y parameters, for admittance."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a two port?",
+   "items": [
+    "Network with **two pairs of terminals**: port 1 (input) and port 2 (output)",
+    "Variables: **V₁, I₁, V₂, I₂** (currents entering the port)",
+    "Only the relationship **between the ports** matters, not the interior",
+    "It is described with a **array of parameters**",
+    "There are **z, y, h and transmission parameters (ABCD)**"
+   ],
+   "narracion": [
+    "A two-port network has two pairs of terminals: port one, input, and port two, output. The variables are the voltages V one and V two, and the currents I one and I two, entering each port. Only the relationship between the ports matters, not the interior, and is described with an array of parameters. There are z, y, h and transmission parameters."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "z parameters (impedance)",
+   "formulas": [
+    {
+     "nombre": "Equations",
+     "expr": "V₁ = z₁₁·I₁ + z₁₂·I₂   ·   V₂ = z₂₁·I₁ + z₂₂·I₂",
+     "nota": "The currents are the independent variables"
+    },
+    {
+     "nombre": "How are they measured (open circuit)",
+     "expr": "z₁₁ = V₁/I₁ |I₂=0  ·  z₂₁ = V₂/I₁ |I₂=0",
+     "nota": "z₂₂ = V₂/I₂ |I₁=0 · z₁₂ = V₁/I₂ |I₁=0"
+    },
+    {
+     "nombre": "Special cases",
+     "expr": "Reciprocal: z₁₂ = z₂₁  ·  Symmetric: z₁₁ = z₂₂",
+     "nota": "No dependent sources → reciprocal"
+    }
+   ],
+   "narracion": [
+    "In the z parameters, the voltages depend on the currents: V one is z eleven I one plus z twelve I two, and V two is z twenty-one I one plus z twenty-two I two. They are measured with an open circuit port: z eleven is V one over I one with I two equal to zero. The network is reciprocal if z twelve is equal to z twenty-one, and symmetrical if z eleven is also equal to z twenty-two."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Parameters and (admitance)",
+   "formulas": [
+    {
+     "nombre": "Equations",
+     "expr": "I₁ = y₁₁·V₁ + y₁₂·V₂   ·   I₂ = y₂₁·V₁ + y₂₂·V₂",
+     "nota": "Voltages are the independent variables"
+    },
+    {
+     "nombre": "How are they measured (short circuit)",
+     "expr": "y₁₁ = I₁/V₁ |V₂=0  ·  y₂₁ = I₂/V₁ |V₂=0",
+     "nota": "y₂₂ = I₂/V₂ |V₁=0 · y₁₂ = I₁/V₂ |V₁=0"
+    },
+    {
+     "nombre": "Relationship with z",
+     "expr": "[y] = [z]⁻¹",
+     "nota": "Reciprocal: y₁₂ = y₂₁ · Symmetric: y₁₁ = y₂₂"
+    }
+   ],
+   "narracion": [
+    "In the y parameters, the currents depend on the voltages: I₁ is y₁₁V₁ + y₁₂V₂, and I₂ is y₂₁V₁ + y₂₂V₂. They are measured with one port shorted: y₁₁ is I₁ over V₁ with V₂ equal to zero. The y matrix is the inverse of the z matrix. The network is reciprocal if y₁₂ equals y₂₁."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "z vs y",
+   "columnas": [
+    "Parameters",
+    "Equations",
+    "Measurement condition"
+   ],
+   "filas": [
+    [
+     "z (impedance)",
+     "V = [z]·I",
+     "Opposite port in open circuit (I = 0)"
+    ],
+    [
+     "and (admitance)",
+     "I = [y]·V",
+     "Opposite port shorted (V = 0)"
+    ]
+   ],
+   "nota": "Not all two ports have z or y: they may not exist",
+   "narracion": [
+    "The z parameters relate voltages to currents and are measured with the other port in open circuit. The parameters and relate currents to voltages and are measured with the other port shorted. Not all two ports have z or y parameters: they may not exist."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To measure z₁₁, port 2 must be left:",
+   "opciones": [
+    "In short circuit (V₂ = 0)",
+    "In open circuit (I₂ = 0)",
+    "Con I₁ = 0",
+    "Con V₁ = 0"
+   ],
+   "correcta": "b",
+   "explicacion": "z₁₁ = V₁/I₁ with I₂ = 0, i.e. port 2 open.",
+   "explicacion_voz": "z₁₁ = V₁/I₁ with I₂ = 0, i.e. port 2 open."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If z₁₂ = z₂₁, the network is:",
+   "opciones": [
+    "Symmetrical",
+    "Activate",
+    "No losses",
+    "Reciprocal"
+   ],
+   "correcta": "d",
+   "explicacion": "That equality defines a reciprocal network.",
+   "explicacion_voz": "That equality defines a reciprocal network."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The relationship between the parameter matrices y and z is:",
+   "opciones": [
+    "[y] = [z]⁻¹",
+    "[y] = [z]ᵀ",
+    "[y] = −[z]",
+    "[y] = [z]"
+   ],
+   "correcta": "a",
+   "explicacion": "The y matrix is the inverse of the z matrix.",
+   "explicacion_voz": "The y matrix is the inverse of the z matrix."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A T network has Z_a = 2 Ω in series at port 1, Z_b = 3 Ω in series at port 2, and Z_c = 4 Ω in shunt. Find the z parameters and the y parameters.",
+   "narracion_enunciado": "A T network has Z a of two ohms in series at port one, Z b of three ohms in series at port two, and Z c of four ohms in shunt. Find the z parameters and the y parameters.",
+   "solucion": [
+    "**z₁₁** = Z_a + Z_c = **6 Ω** · **z₂₂** = Z_b + Z_c = **7 Ω**",
+    "**z₁₂ = z₂₁ = Z_c = 4 Ω** → reciprocal network",
+    "det[z] = 6·7 − 4·4 = **26**",
+    "**y₁₁** = z₂₂/det = **0.269 S** · **y₂₂** = z₁₁/det = **0.231 S**",
+    "**y₁₂ = y₂₁** = −z₁₂/det = **−0.154 S**"
+   ],
+   "narracion_solucion": [
+    "Z eleven is Z a plus Z c, six ohms, and Z twenty-two is Z b plus Z c, seven ohms. Z twelve is equal to Z twenty-one, and equal to Z c, four ohms: it is reciprocal. The determinant is six times seven minus four times four, twenty-six. So y eleven is seven times twenty-six, zero point two hundred sixty-nine siemens, and twenty-two is six times twenty-six, zero point two hundred thirty-one, and y twelve is negative four times twenty-six, minus zero point one hundred fifty-four."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Two ports: **V₁, I₁, V₂, I₂**",
+    "**z**: V = [z]I, measurement with **open** port",
+    "**y**: I = [y]V, measurement with port in **short**",
+    "**[y] = [z]⁻¹**",
+    "**Reciprocal**: z₁₂ = z₂₁; **symmetric**: z₁₁ = z₂₂"
+   ],
+   "narracion": [
+    "To take to the exam: a two port is described by V one, I one, V two and I two. The z parameters are measured with the opposite port open and the y parameters with the opposite port shorted. The matrix y is the inverse of the z. And the network is reciprocal if z twelve is equal to z twenty-one, and symmetric if z eleven is equal to z twenty-two."
+   ]
+  }
+ ]
+}

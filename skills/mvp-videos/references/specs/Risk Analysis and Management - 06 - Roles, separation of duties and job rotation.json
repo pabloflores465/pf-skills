@@ -1,0 +1,180 @@
+{
+ "curso": "Risk Analysis and Management",
+ "tema": "Roles, separation of duties and job rotation",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Risk Analysis and Management · Topic 6",
+   "titulo": "Roles, separation of duties and job rotation",
+   "subtitulo": "Owner, custodian, user and personnel controls",
+   "narracion": [
+    "In this video we see the roles of information security, separation of duties and job rotation, three controls that reduce the risk of fraud and depending on a single person."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Information roles",
+   "columnas": [
+    "Role",
+    "who",
+    "Responsibility"
+   ],
+   "filas": [
+    [
+     "Owner",
+     "Information owner",
+     "Ultimate Responsible; classifies and defines who accesses"
+    ],
+    [
+     "Custodian",
+     "technical guard",
+     "Maintains the functional asset: backups and permissions"
+    ],
+    [
+     "User",
+     "End user",
+     "Use the system following the policies"
+    ]
+   ],
+   "nota": "With few staff, the same person can be the owner and guard",
+   "narracion": [
+    "The owner is the owner of the information. It is ultimately responsible for protecting it, classifying assets into levels and defining who can access it. You may have monetary liability if you do not comply. The custodian is the technical custodian: it maintains the functional asset, makes regular backups and restores data, and configures permissions and directories. The user is the end user. With few staff, the same person can be owner and guard."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The guard in action",
+   "items": [
+    "Perform **regular backups** and restore data",
+    "Check **directories and file permissions**",
+    "Create **users** and assign or **deny permissions**",
+    "Check **defects** in the tools",
+    "Maintains classified documents in **secure infrastructure**"
+   ],
+   "narracion": [
+    "The custodian performs regular backups and restores data when needed. Verify that directories and file permissions are properly implemented. Create users, assign specific permissions, and deny them in any application. Checks for defects in tools and maintains classified documents in a secure infrastructure."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Separation of duties",
+   "nodos": [
+    {
+     "titulo": "Critical task",
+     "texto": "is divided"
+    },
+    {
+     "titulo": "Person",
+     "texto": "start"
+    },
+    {
+     "titulo": "Person B",
+     "texto": "Approve"
+    },
+    {
+     "titulo": "Result",
+     "texto": "Cross control"
+    }
+   ],
+   "pie": "Avoid waste, abuse of resources and fraud",
+   "narracion": [
+    "In separation of duties, a critical task is divided among several people. One person starts, another approves, and the result is cross-checked. This prevents waste, abuse of resources and fraud. This reduces dependency on individuals and avoids single points of failure, something difficult in small companies."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Job rotation",
+   "a": {
+    "tag": "Benefits",
+    "color": "verde",
+    "items": [
+     "Reduce waste, abuse and **fraud**",
+     "Reduces **dependence** on a single person",
+     "Gives **training** and growth",
+     "Reduces **monotony** and fatigue"
+    ]
+   },
+   "b": {
+    "tag": "Requirements",
+    "color": "rojo",
+    "items": [
+     "Requires **separation of duties** done well",
+     "Move key personnel to **other positions**",
+     "Fraud is **harder** to hide",
+     "Can be difficult in **small companies**"
+    ]
+   },
+   "narracion": [
+    "Job rotation reduces waste, abuse and fraud, reduces dependence on a single person, provides training and growth, and reduces monotony and fatigue.",
+    "It requires a well-done separation of duties, moves key personnel to other positions, makes it more difficult to hide fraud, and can be difficult in small companies."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Who is ultimately responsible for protecting the information and defines who can access it?",
+   "opciones": [
+    "Custodian",
+    "User",
+    "Auditor",
+    "Owner"
+   ],
+   "correcta": "d",
+   "explicacion": "The owner, owner of the information, is ultimately responsible.",
+   "explicacion_voz": "The owner, owner of the information, is ultimately responsible."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Making regular backups and assigning file permissions is the responsibility of:",
+   "opciones": [
+    "Custodian",
+    "Owner",
+    "User",
+    "general manager"
+   ],
+   "correcta": "a",
+   "explicacion": "They are technical tasks of the custodian.",
+   "explicacion_voz": "They are technical tasks of the custodian."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The separation of functions mainly seeks to avoid:",
+   "opciones": [
+    "Staff turnover",
+    "Training",
+    "Fraud and dependence on a single person",
+    "Use of standards"
+   ],
+   "correcta": "c",
+   "explicacion": "You reduce fraud, abuse and single points of failure.",
+   "explicacion_voz": "You reduce fraud, abuse and single points of failure."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In a small business, a single accountant creates suppliers, approves invoices, and issues payments. No one else reviews and you have never taken a vacation. A payment to a false supplier is discovered. What principles were violated and what should be done?",
+   "narracion_enunciado": "In a small business, a single accountant creates suppliers, approves invoices, and issues payments. No one else reviews and you have never taken a vacation. A payment to a false supplier is discovered. What principles were violated and what should be done?",
+   "solucion": [
+    "**separation of duties** was violated",
+    "One person concentrates **create, approve and pay**",
+    "Single point of failure: **individual dependency**",
+    "Apply **position rotation** and mandatory vacations",
+    "Separate: who creates suppliers ≠ who approves ≠ who pays"
+   ],
+   "narracion_solucion": [
+    "The separation of functions was violated: a single person concentrates on creating, approving and paying. That's a single point of failure due to individual dependency. Job rotation and mandatory vacations must be applied, and tasks must be separated: whoever creates suppliers is not the one who approves, nor is he who pays."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Owner**: owner, ultimate responsible",
+    "**Custodian**: backups, permissions, infrastructure",
+    "**User**: end user",
+    "**Separation of duties**: avoid fraud",
+    "**Rotation**: reduce dependency and fraud"
+   ],
+   "narracion": [
+    "To take the exam: the owner is the ultimate responsible, the custodian maintains backups, permissions and infrastructure, and the user is the end user. Separation of duties prevents fraud, and job rotation reduces dependence on a single person."
+   ]
+  }
+ ]
+}

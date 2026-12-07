@@ -1,0 +1,215 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Simulation methodology and experimental design",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 7",
+   "titulo": "==simulation== methodology and experimental design",
+   "subtitulo": "Formulation · model · program · validation · experimental design · analysis",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic seven: simulation methodology and experimental design. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Simulation methodology: six stages",
+   "pasos": [
+    {
+     "titulo": "1. Problem formulation",
+     "texto": "questions, hypotheses and results to evaluate"
+    },
+    {
+     "titulo": "2. Design of the mathematical model",
+     "texto": ""
+    },
+    {
+     "titulo": "3. Computer program",
+     "texto": "flowchart, input data and data generation"
+    },
+    {
+     "titulo": "4. Validation",
+     "texto": ""
+    },
+    {
+     "titulo": "5. Experimental design",
+     "texto": "factors and responses"
+    },
+    {
+     "titulo": "6. Data analysis",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The methodology has six stages: problem formulation, mathematical model design, computer program, validation, experimental design and data analysis."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Problem formulation",
+   "items": [
+    "Includes: **questions** to answer, **hypotheses** to test and **results** to evaluate",
+    "Examples: effect of a **discount rate** on prices and unemployment; effect of a **production rule** on costs",
+    "You have to know which variables **can be modified** and their **ranges**",
+    "The objective may be to **test several hypotheses**"
+   ],
+   "narracion": [
+    "The problem formulation includes the questions to answer, the hypotheses to test, and the results to evaluate. For example, the effect of a discount rate on prices and unemployment, or of a production rule on costs. You have to know which variables can be modified and their ranges, and the objective may be to test several hypotheses."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Model and program design",
+   "a": {
+    "tag": "Mathematical model",
+    "color": "verde",
+    "items": [
+     "Relates **endogenous** variables (that we can **control or estimate**) with **exogenous** (**outside** control; random or trends)",
+     "It should be **neither too simple nor too complex**",
+     "You have to **estimate parameters and ranges**"
+    ]
+   },
+   "b": {
+    "tag": "program",
+    "items": [
+     "**Flowchart** of the logical sequence of events",
+     "**Input data and initial conditions** (trial and error)",
+     "**Data generation**: random process for the distribution of exogenous variables"
+    ]
+   },
+   "narracion": [
+    "The mathematical model relates endogenous variables, which we can control or estimate, with exogenous variables, which are beyond our control and may be random. It must be neither too simple nor too complex, and parameters and ranges must be estimated.",
+    "The program requires a flowchart of the logical sequence of events, input data and initial conditions, and data generation, with a random process for the distribution of exogenous variables."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Model validation",
+   "a": {
+    "tag": "Two tests",
+    "color": "verde",
+    "items": [
+     "**Historical data:** good comparison between simulated values and historical data",
+     "**Projection accuracy:** accuracy of predictions versus the real system"
+    ]
+   },
+   "b": {
+    "tag": "Criteria",
+    "items": [
+     "Using **trial and error**",
+     "A **predictive proposition** is defined: its **degree of truth** (probability) is known",
+     "Define **meaningful timing criteria** to not attribute results to **random**"
+    ]
+   },
+   "narracion": [
+    "There are two validation tests: with historical data, comparing the simulated values with the historical ones, and projection accuracy, which evaluates the predictions against the real system.",
+    "Trial and error is used, with a predictive proposition, of which its degree of truth is known as probability. And meaningful time criteria are defined so that results are not attributed to chance."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "experimental design",
+   "columnas": [
+    "concept",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "**Factor** and **response**",
+     "The **factor** is the variable that is manipulated; the **response**, the one that is measured (e.g. utility)"
+    ],
+    [
+     "Factor **controlled / observed**",
+     "Controlled: the researcher sets their levels; observed: only measured and recorded"
+    ],
+    [
+     "**quantitative / qualitative** factor",
+     "Quantitative: numerical levels; qualitative: p. e.g. policy"
+    ],
+    [
+     "**Stochastic convergence**",
+     "More observations, averages closer to those of the population; can be **slow** → **Monte Carlo** type techniques"
+    ],
+    [
+     "**Excess factors**",
+     "Many combinations (e.g. 1,500): analyze **main effects**"
+    ],
+    [
+     "**Reason** and **multiple answers**",
+     "**Optimize** the response or **investigate** relationships; multiple answers → treat as multiple experiments"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "In the experimental design, the factor is the variable that is manipulated and the response is the one that is measured. The factor can be controlled, if the researcher sets its levels, or observed, if it is only measured. It can be quantitative or qualitative.",
+    "Stochastic convergence indicates that with more observations the averages approach those of the population, although it may be slow; Monte Carlo type techniques are used. With excess factors, the main effects are analyzed. The reason may be to optimize the response or investigate relationships, and with multiple responses they are treated as multiple experiments."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The variables that are beyond the control of the modeler and may be random are:",
+   "opciones": [
+    "Endogenous",
+    "Exogenous",
+    "control",
+    "Controlled factors"
+   ],
+   "correcta": "b",
+   "explicacion": "Exogenous ones escape control; endogenous ones can be controlled or estimated.",
+   "explicacion_voz": "Exogenous variables escape control; endogenous ones can be controlled or estimated."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an experiment, the variable that is measured as an outcome (e.g. utility) is:",
+   "opciones": [
+    "Factor",
+    "Answer",
+    "Convergence",
+    "Hypothesis"
+   ],
+   "correcta": "b",
+   "explicacion": "Answer: what is measured; factor: what is manipulated.",
+   "explicacion_voz": "The answer is what is measured; the factor is what is manipulated."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Comparing simulated values to historical data is a test of:",
+   "opciones": [
+    "Formulation",
+    "Validation",
+    "Programming",
+    "Optimization"
+   ],
+   "correcta": "b",
+   "explicacion": "Validation with historical data.",
+   "explicacion_voz": "It is a validation test with historical data."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company simulates the effect of 4 inventory policies on its costs. (1) What is factor and what is response? (2) Is the “politics” factor quantitative or qualitative? (3) How do you validate the model? (4) Why repeat the runs? (5) If there are 1,500 combinations of factors, what do they do? ==Solve.==",
+   "narracion_enunciado": "Applied case. A company simulates the effect of four inventory policies on its costs. One: what is a factor and what is a response. Two: the political factor is quantitative or qualitative. Three: how they validate the model. Four: why repeat the runs. Five: If there are fifteen hundred combinations of factors, what do they do? Solve.",
+   "solucion": [
+    "(1) **Factor:** inventory policy; **answer:** the cost",
+    "(2) **Qualitative** (a policy, not a number)",
+    "(3) Comparing to **historical data** and **projection accuracy**",
+    "(4) There are **random variables**: **stochastic convergence** requires more observations",
+    "(5) A **less complex** analysis, with only **main effects**"
+   ],
+   "narracion_solucion": "Proposal. One: the factor is inventory policy and the answer is cost. Two: qualitative, because a policy is not a number. Three: comparing with historical data and projection accuracy. Four: there are random variables, and stochastic convergence requires more observations. And five: a less complex analysis is done, only with the main effects."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**6 stages:** problem, model, program, validation, experimental design, analysis",
+    "**Endogenous** (controllable) vs **exogenous** (not controllable)",
+    "**Validation:** historical data and projection accuracy",
+    "**Factor** (manipulates) and **response** (measures)",
+    "**Stochastic convergence** and **Monte Carlo techniques**"
+   ],
+   "narracion": [
+    "To take the exam. Six stages: problem, model, program, validation, experimental design and analysis. Endogenous, controllable, and exogenous, non-controllable variables. Validation with historical data and projection accuracy. The factor is manipulated and the response is measured. And stochastic convergence is accelerated with Monte Carlo techniques."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Vision, mission, values and culture",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 3",
+   "titulo": "Vision, mission, values and culture",
+   "subtitulo": "The basis of every strategy: identity, purpose and behavior",
+   "narracion": [
+    "In this video we see the vision, mission, values and organizational culture: what each responds to, how they are written well, and how culture, according to Schein, operates on three levels."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Vision, mission and values",
+   "columnas": [
+    "concept",
+    "Reply",
+    "Characteristics"
+   ],
+   "filas": [
+    [
+     "Vision",
+     "Where do we want to go?",
+     "Desired future; inspiring; 5–10 years or more"
+    ],
+    [
+     "Mission",
+     "What do we exist for?",
+     "Present: what we do, for whom and how"
+    ],
+    [
+     "Values",
+     "How do we behave?",
+     "Principles that guide decisions and behavior"
+    ],
+    [
+     "Goals",
+     "What will we achieve and when?",
+     "Measurable, with a deadline; realize the vision"
+    ]
+   ],
+   "nota": "Logical order: mission (today) → vision (tomorrow) → values (how) → objectives (goals)",
+   "narracion": [
+    "The vision responds to where we want to go: a desired, inspiring future, five or ten years or more away. The mission answers why we exist: in the present, what we do, for whom and how. Values answer how we behave: the principles that guide decisions and behavior. And the objectives answer what we will achieve and when: they are measurable, with a deadline, and they specify the vision. The logical order is mission, vision, values and objectives."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "How to write a good vision",
+   "items": [
+    "**Brief** and easy to remember",
+    "**Inspiring** and ambitious, but **achievable**",
+    "With a clear temporal horizon (e.g. 2030)",
+    "Indicates **scope** (market, scope) and **ambition** (leader, reference)",
+    "**Shared** by the organization, not just management"
+   ],
+   "narracion": [
+    "A good vision is short and easy to remember. It is inspiring and ambitious, but achievable. It has a clear time horizon, for example two thousand thirty. Indicates the scope, market or scope, and the ambition, leader or reference. And it is shared by the organization, not just management."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Elements of a good mission",
+   "columnas": [
+    "elements",
+    "Ask",
+    "Example"
+   ],
+   "filas": [
+    [
+     "what we do",
+     "Product or service",
+     "Logistics solutions"
+    ],
+    [
+     "for whom",
+     "Customers",
+     "Small and medium-sized businesses"
+    ],
+    [
+     "Where",
+     "Market or scope",
+     "Central America"
+    ],
+    [
+     "Ace",
+     "Technology or differential",
+     "With reliable technology"
+    ],
+    [
+     "So that",
+     "Purpose or impact",
+     "Boost your growth"
+    ]
+   ],
+   "nota": "Mission: 'Offer reliable logistics solutions to SMEs in Central America, through technology, to boost their growth'",
+   "narracion": [
+    "A good mission includes what we do, the product or service; for whom, the clients; where, the market or scope; how, the technology or the differential; and for what, the purpose or impact. For example: offering reliable logistics solutions to SMEs in Central America, through technology, to boost their growth."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Organizational culture (Schein model)",
+   "nodos": [
+    {
+     "titulo": "Artifacts",
+     "texto": "The visible"
+    },
+    {
+     "titulo": "Declared values",
+     "texto": "What is said"
+    },
+    {
+     "titulo": "Basic assumptions",
+     "texto": "The unconscious"
+    }
+   ],
+   "pie": "Like an iceberg: the visible (above) is supported by deep beliefs that are almost not questioned",
+   "narracion": [
+    "Schein describes culture on three levels, like an iceberg. Artifacts are the visible: offices, clothing, rituals, symbols. The declared values are what they say: the mission, the values, the strategies. And the basic assumptions are the unconscious: deep, taken-for-granted beliefs that are hardly questioned. The visible is sustained by those deep beliefs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Types of culture (Cameron and Quinn)",
+   "columnas": [
+    "guy",
+    "approach",
+    "Typical values"
+   ],
+   "filas": [
+    [
+     "Clan",
+     "Collaborate · internal and flexible",
+     "People, loyalty, teamwork"
+    ],
+    [
+     "Adhocracy",
+     "Create external and flexible",
+     "Innovation, risk, agility"
+    ],
+    [
+     "market",
+     "Compete external and stable",
+     "Results, goals, competitiveness"
+    ],
+    [
+     "Hierarchy",
+     "Control internal and stable",
+     "Processes, rules, efficiency"
+    ]
+   ],
+   "nota": "Culture must be aligned with strategy: 'culture eats strategy for breakfast'",
+   "narracion": [
+    "Cameron and Quinn describe four types of culture. The clan is collaborative, internal and flexible, and values people and teamwork. Adhocracy creates, is external and flexible, and values innovation and risk. The market competes, is external and stable, and values results and goals. And the hierarchy controls, is internal and stable, and values processes, rules and efficiency. Culture must be aligned with strategy: it is said that culture eats strategy for breakfast."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: Evaluate a Mission with a Checklist",
+   "columnas": [
+    "Criterion (0 = no · 1 = partial · 2 = yes)",
+    "Score"
+   ],
+   "filas": [
+    [
+     "Says what it does (logistics solutions)",
+     "2"
+    ],
+    [
+     "Says for whom (SMEs)",
+     "2"
+    ],
+    [
+     "Says where (Central America)",
+     "2"
+    ],
+    [
+     "Tells how (with technology)",
+     "1"
+    ],
+    [
+     "Say why (promote your growth)",
+     "2"
+    ]
+   ],
+   "nota": "Overall = 9 out of 10 (90%) → strong mission; improve the 'how' (concrete differential)",
+   "narracion": [
+    "A checklist with a score from zero to two can be used to evaluate a mission. He says what he does: two. It says for whom: two. It says where: two. He says how, with technology: one, because it is general. And he says why: two. The total is nine out of ten, ninety percent: a solid mission, and how it can be improved with a specific differential."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The vision of an organization responds to:",
+   "opciones": [
+    "What products do we sell today?",
+    "How much do we earn?",
+    "Where do we want to go in the future?",
+    "Who is our competitor?"
+   ],
+   "correcta": "c",
+   "explicacion": "The vision describes the desired future.",
+   "explicacion_voz": "The vision describes the desired future."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A well-formulated mission mainly indicates:",
+   "opciones": [
+    "What we do, for whom and why we exist",
+    "financial goals",
+    "The organizational chart",
+    "The results of the year"
+   ],
+   "correcta": "a",
+   "explicacion": "The mission is the reason for being: present and purpose.",
+   "explicacion_voz": "The mission is the reason for being: present and purpose."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In Schein's model, the deepest level of culture are:",
+   "opciones": [
+    "The artifacts",
+    "The values declared",
+    "The logo and the slogan",
+    "The basic assumptions"
+   ],
+   "correcta": "d",
+   "explicacion": "They are unconscious beliefs, taken for granted.",
+   "explicacion_voz": "They are unconscious beliefs, taken for granted."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A startup says: 'We want to be the best technology company.' Their mission is: 'Sell software'. Their stated values are 'innovation' and 'transparency', but managers hide mistakes and reward only sales. (a) Evaluate the vision and mission. (b) What cultural problem is there according to Schein?",
+   "narracion_enunciado": "A startup says: we want to be the best technology company. Its mission is: sell software. Their stated values are innovation and transparency, but managers hide mistakes and reward only sales. Evaluate the vision and mission. What cultural problem is there according to Schein.",
+   "solucion": [
+    "**Vision**: vague, without horizon or scope; improve: 'To be the leading software platform in Latin America by 2030'",
+    "**Mission**: just says 'what' (sell software); are missing **for whom, where, how and for what**",
+    "Declared values: **innovation** and **transparency**",
+    "Real behavior: **hide errors** and reward only sales (basic assumptions)",
+    "Problem: **gap** between stated values and basic assumptions → incoherent culture"
+   ],
+   "narracion_solucion": [
+    "The vision is vague: it has no horizon or scope. It would be improved with something like being the leading software platform in Latin America in 2030. The mission only says what, to sell software, and what is missing is who, where, how and for what. The stated values are innovation and transparency, but current behavior—hiding errors and rewarding only sales—shows the basic assumptions. The problem according to Schein is the gap between stated values and basic assumptions: an incoherent culture."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Vision**: where to go · **Mission**: why we exist",
+    "**Values**: how we behave · **Objectives**: measurable goals",
+    "Mission: **what, for whom, where, how, for what**",
+    "**Schein**: artifacts → declared values → **basic assumptions**",
+    "Culture: **clan, adhocracy, market, hierarchy**; align with strategy"
+   ],
+   "narracion": [
+    "Takeaway to the exam: vision is where to go and mission is why we exist. Values are how we behave and objectives are measurable goals. A good mission indicates what we do, for whom, where, how and why. According to Schein, culture has artifacts, stated values, and basic assumptions. The types of culture are clan, adhocracy, market and hierarchy. And culture must align with strategy."
+   ]
+  }
+ ]
+}

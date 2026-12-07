@@ -1,0 +1,244 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "DB1 review and relational algebra",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 1",
+   "titulo": "DB1 review and ==relational algebra==",
+   "subtitulo": "The behind operators SQL · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: database one review and relational algebra. We will look at the operators behind every S Q L query. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Quick DB1 review",
+   "items": [
+    "**DBMS:** software that manages the database and protects integrity",
+    "**Keys:** primary, foreign and unique guarantee identity and relationships",
+    "**Transactions:** ACID properties: atomicity, consistency, isolation, durability",
+    "**Normalization:** remove redundancy · **Indexes:** speed up searches",
+    "**Trigger, procedure and function:** logic stored inside the database"
+   ],
+   "pie": "These ideas are the foundation of all of DB2.",
+   "narracion": [
+    "First, a review of what we saw in database one. The D B M S is the software that manages the database and protects integrity. Keys, primary, foreign and unique, provide identity and relationships.",
+    "Transactions meet the A C I D properties. Normalization removes redundancy, indexes speed up searches, and triggers, procedures and functions store logic inside the database. All of this is the foundation of DB2."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is relational algebra?",
+   "items": [
+    "A **formal and procedural** language proposed by Codd",
+    "Each operation takes relations and returns **another relationship**",
+    "That is why operations can be **chained** (closure)",
+    "SQL is internally translated into relational algebra",
+    "The **optimizer** rewrites that expression to make it cheaper"
+   ],
+   "narracion": [
+    "Relational algebra is a formal and procedural language proposed by Codd. Each operation takes relations and returns another relation, and that is why they can be chained.",
+    "When you write S Q L, the manager translates it into relational algebra, and the optimizer rewrites that expression so it is cheaper to execute."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Basic operators and their SQL",
+   "columnas": [
+    "Operator",
+    "symbol",
+    "What it does",
+    "SQL"
+   ],
+   "filas": [
+    [
+     "Selection",
+     "σ",
+     "Filter rows",
+     "WHERE"
+    ],
+    [
+     "projection",
+     "π",
+     "Choose columns",
+     "SELECT DISTINCT"
+    ],
+    [
+     "Rename",
+     "ρ",
+     "Changes names",
+     "AS"
+    ],
+    [
+     "Union",
+     "∪",
+     "Rows from A or B",
+     "UNION"
+    ],
+    [
+     "Difference",
+     "−",
+     "In A and not in B",
+     "EXCEPT"
+    ],
+    [
+     "Cartesian product",
+     "×",
+     "All combinations",
+     "CROSS JOIN"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "There are six **basic** ones: all the others are derived from them.",
+   "narracion": [
+    "There are six basic operators. Selection, sigma, filters rows, like where. Projection, pi, chooses columns and removes duplicates.",
+    "Rename, rho, is equivalent to as. Union joins rows from A or B, and difference keeps those from A that are not in B. The Cartesian product generates all combinations.",
+    "With these six, all the others can be derived."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Derived operators",
+   "columnas": [
+    "Operator",
+    "What it does",
+    "SQL Equivalent"
+   ],
+   "filas": [
+    [
+     "Intersection ∩",
+     "Rows in both relations",
+     "INTERSECT"
+    ],
+    [
+     "Natural join ⋈",
+     "Joins by attributes with the same name",
+     "JOIN ... ON"
+    ],
+    [
+     "Theta-join",
+     "Selection over a Cartesian product",
+     "JOIN ... ON cond"
+    ],
+    [
+     "Semijoin ⋉ / Antijoin ▷",
+     "Rows of A with or without a match in B",
+     "EXISTS / NOT EXISTS"
+    ],
+    [
+     "Division ÷",
+     "Those related to ALL",
+     "Double NOT EXISTS"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Derived operators are built from the basic ones. Intersection: rows in both. Natural join joins by attributes with the same name. Theta join is a selection over a Cartesian product.",
+    "Semijoin and antijoin return rows of A that do, or do not, have a match in B, and they are equivalent to exists and not exists.",
+    "And division answers all-questions: for example, students who take every subject in a degree."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "From SQL to algebra",
+   "codigo": "-- SQL\nSELECT nombre_alumno, nombre_apoderado\nFROM Alumno a JOIN Apoderado p\n  ON a.id_apod = p.id\nWHERE a.grado = 5;\n\n-- Relational algebra\nπ nombre_alumno, nombre_apoderado (\n  σ grado=5 ( Alumno ⋈ id_apod=id Apoderado )\n)",
+   "nota": "A JOIN is a **selection over a Cartesian product**; the SELECT is the projection.",
+   "narracion": [
+    "Let's look at the class example: students with their guardians. In S Q L, a join with a condition and a where.",
+    "In algebra, it is a projection of names over a selection of grade five, over the join of student with guardian. Remember: a join is a selection over a Cartesian product."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "How algebra optimizes",
+   "a": {
+    "tag": "Optimizer rules",
+    "color": "verde",
+    "items": [
+     "Push the selection before the join",
+     "Project early: fewer columns",
+     "Join is commutative and associative: pick the best order",
+     "Cascaded selections can be split"
+    ]
+   },
+   "b": {
+    "tag": "Why it matters",
+    "titulo": "Filter before joining",
+    "texto": "A join over **1 000 000** rows is expensive. If you first filter to **500**, the join works with very few rows."
+   },
+   "pie": "The result is the same: only the cost changes.",
+   "narracion": [
+    "The optimizer uses algebraic properties. It pushes the selection before the join, projects early to carry fewer columns, and takes advantage of the join being commutative and associative to choose the cheapest order.",
+    "The key idea: filter before joining. A join over a million rows is expensive, but if you first filter to five hundred, it works with very little. The result is the same, only the cost changes."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "You need the students enrolled in ALL the courses of the degree. Which operator would you use?",
+   "opciones": [
+    "Union",
+    "intersection",
+    "Division",
+    "Cartesian product"
+   ],
+   "correcta": "c",
+   "explicacion": "Division answers ALL-questions; in SQL it is a double NOT EXISTS.",
+   "explicacion_voz": "Division answers all-questions. In S Q L it is written with a double not exists."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which expression is equivalent to SELECT name FROM Employee WHERE salary > 5000?",
+   "pregunta_voz": "Which expression is equivalent to select name from employee where salary greater than five thousand?",
+   "opciones": [
+    "π name (σ salary>5000 (Employee))",
+    "σ name (π salary>5000 (Employee))",
+    "π salary>5000 (Employee) ∪ name",
+    "ρ name (Employee × salary)"
+   ],
+   "opciones_voz": "a: pi of name, over sigma of salary greater than five thousand, over employee. b: sigma of name, over pi of salary greater than five thousand. c: pi of salary, union name. d: rho of name, over employee by salary.",
+   "correcta": "a",
+   "explicacion": "First σ filters rows (WHERE) and then π chooses columns (SELECT).",
+   "explicacion_voz": "First sigma filters the rows, which is the where, and then pi chooses the columns, which is the select."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which optimization produces the same result but is more efficient?",
+   "opciones": [
+    "Run the full Cartesian product and filter at the end",
+    "Filter each relation with σ before doing the join",
+    "Project all columns before filtering",
+    "Remove the join condition"
+   ],
+   "correcta": "b",
+   "explicacion": "Pushing the selection before the join reduces the rows that get joined.",
+   "explicacion_voz": "Pushing the selection before the join reduces the rows that get joined, and the result does not change."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A school in Guatemala has Student(id, name, grade, id_apod), Representative(id, name, tel) and Course. They ask for the **names of 5th grade students with their guardian's phone number**, and the students **with no registered guardian**. ==How do you express it in algebra?==",
+   "narracion_enunciado": "Applied case. A school in Guatemala has the relations student, guardian and course. They ask for the names of fifth grade students with their guardian's phone number, and also the students who have no registered guardian. How do you express it in relational algebra?",
+   "solucion": [
+    "Filter first: `σ grade=5 (Student)` reduces the rows",
+    "Join with proxy: `⋈ apod_id = id` and then `π name, tel`",
+    "No guardian: **antijoin** `Student ▷ Guardian` (in SQL, NOT EXISTS)",
+    "The optimizer reorders: selection before the join, projection early"
+   ],
+   "narracion_solucion": "Proposal. First, sigma filters the fifth grade students, to work with fewer rows. Then the join with proxy is done by the id_apod key, and nombre and tel are projected. For students without a guardian, an antijoin is used, which in S Q L is equivalent to not exists. And the optimizer, on its own, already pushes the selection before the join and projects early."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Relational algebra: **closed** operations; SQL is translated into it",
+    "Basics: **σ, π, ρ, ∪, −, ×**; the rest are derived",
+    "**Join** = selection over a Cartesian product; **÷** = ALL-questions",
+    "Optimize: **filter before joining** and project early",
+    "Join is commutative and associative: the optimizer chooses the order"
+   ],
+   "narracion": [
+    "For the exam: relational algebra has closed operations, and S Q L is translated into it. The basics are sigma, pi, rho, union, difference and product. Join is a selection over a Cartesian product, and division answers all-questions. Optimizing means filtering before joining and projecting early. Good luck on your private exam!"
+   ]
+  }
+ ]
+}

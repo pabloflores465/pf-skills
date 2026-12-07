@@ -1,0 +1,219 @@
+{
+ "curso": "IP Technology",
+ "tema": "Cryptography in networks, secure protocols and firewalls",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "IP Technology · Topic 5",
+   "titulo": "==Cryptography== in networks, secure protocols and firewalls",
+   "subtitulo": "AES · RSA · hash · TLS · SSH · IPsec · firewall · DMZ",
+   "narracion": [
+    "Technology review I P. Topic five: cryptography in networks, secure protocols and firewalls. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Security services",
+   "columnas": [
+    "Service",
+    "What guarantees",
+    "Typical mechanism"
+   ],
+   "filas": [
+    [
+     "**Confidencialidad**",
+     "Only the recipient **reads** the message",
+     "**Cifrado**"
+    ],
+    [
+     "**Integridad**",
+     "The message was **not altered**",
+     "**Hash**, HMAC"
+    ],
+    [
+     "**Authentication**",
+     "**Who is** the issuer is verified",
+     "**Certificates**, signature, passwords"
+    ],
+    [
+     "**No repudio**",
+     "The sender **cannot deny** having sent",
+     "**Firma digital**"
+    ]
+   ],
+   "nota": "They are complemented by availability (the service remains accessible)",
+   "narracion": [
+    "Confidentiality ensures that only the recipient reads the message, with encryption. Integrity, that the message was not altered, with hash or H M A C. Authentication verifies who the sender is, with certificates, signatures or passwords. And non-repudiation prevents the issuer from denying having sent, with a digital signature. They are complemented by availability."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Symmetric vs asymmetric encryption",
+   "a": {
+    "tag": "Symmetric (AES)",
+    "color": "verde",
+    "items": [
+     "**A single shared key** to encrypt and decrypt",
+     "**Very fast**: suitable for large volumes",
+     "**AES:** **128-bit** blocks, **128, 192 or 256-bit keys**",
+     "Problem: **distribute key** securely"
+    ]
+   },
+   "b": {
+    "tag": "Asymmetric (RSA)",
+    "items": [
+     "**Key pair:** **public** and **private**",
+     "**Slower**: used for **keys and signatures**",
+     "Encrypt with the recipient's **public** → only he decrypts with his **private**",
+     "**Signature:** it is signed with the **private**, it is verified with the **public**"
+    ]
+   },
+   "narracion": [
+    "Symmetric encryption, like A E S, uses a single shared key to encrypt and decrypt. It is very fast and is suitable for large volumes. A E S works with blocks of one hundred and twenty-eight bits and keys of one hundred twenty-eight, one hundred ninety-two or two hundred and fifty-six bits. Your problem is distributing the key securely.",
+    "Asymmetric, like R S A, uses a pair of keys, public and private. It is slower, and is used for keys and signatures. It is encrypted with the recipient's public and only he decrypts with his private. And to sign, you sign with the private one and verify it with the public one."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Hash and integrity",
+   "items": [
+    "A **hash** function converts any message into a **fixed size digest**",
+    "It is **one-way**: it cannot be reversed",
+    "A minor change to the message produces a **completely different hash**",
+    "**SHA-256** → **256-bit** summary; **MD5** and **SHA-1** are no longer safe"
+   ],
+   "narracion": [
+    "A hash function converts any message into a fixed-size digest. It is one-way: it cannot be reversed. A minor change to the message produces a completely different hash. S H A two hundred and fifty-six gives a summary of two hundred and fifty-six bits; M D five and S H A one are no longer safe."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Secure protocols",
+   "columnas": [
+    "protocol",
+    "Capa / puerto",
+    "function"
+   ],
+   "filas": [
+    [
+     "**TLS / HTTPS**",
+     "Transport-application · **443**",
+     "Encrypt the website: **authenticates the server** with **certificate** and negotiates a **session key**"
+    ],
+    [
+     "**SSH**",
+     "Application · **22**",
+     "**Secure Remote Access** (replaces Telnet)"
+    ],
+    [
+     "**IPsec**",
+     "**network** layer",
+     "**AH:** integrity and authentication · **ESP:** encryption + integrity"
+    ]
+   ],
+   "nota": "IPsec – transport mode: protects only the payload · tunnel mode: encapsulates the entire packet (VPN)",
+   "narracion": [
+    "T L S, in H T T P S, uses port four hundred and forty-three: it encrypts the web, authenticates the server with a certificate and negotiates a session key. S S H, port twenty-two, is secure remote access and replaces Telnet. I P sec works at the network layer: A H gives integrity and authentication; E S P gives encryption more integrity. In transport mode it protects only the payload; In tunnel mode it encapsulates the entire packet, and is the one used by VPNs."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Firewall and DMZ",
+   "columnas": [
+    "guy",
+    "How to filter",
+    "Features"
+   ],
+   "filas": [
+    [
+     "**Packet filtering**",
+     "By **IP, port and protocol** (stateless)",
+     "Fast, but **limited**"
+    ],
+    [
+     "**Stateful**",
+     "Track the **status of each connection**",
+     "Allow legitimate responses automatically"
+    ],
+    [
+     "**Proxy / application**",
+     "Inspect the **content (layer 7)**",
+     "Safer, **slower**"
+    ],
+    [
+     "**DMZ**",
+     "**intermediate** zone for public servers (web, mail)",
+     "If a server goes down, the **internal network is still protected**"
+    ]
+   ],
+   "nota": "Typically: Internet → firewall → DMZ → firewall → internal network",
+   "narracion": [
+    "Packet filtering decides by I P, port and protocol, stateless: it is fast, but limited. Stateful tracks the state of each connection and allows legitimate responses automatically. The proxy, or application, inspects the content at layer seven: it is more secure, but slower. And the D M Z is an intermediate zone for public servers, such as web and email: if a server goes down, the internal network is still protected. Typical: Internet, firewall, D M Z, firewall and internal network."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which algorithm is symmetric?",
+   "opciones": [
+    "RSA",
+    "SHA-256",
+    "Diffie Hellman",
+    "AES"
+   ],
+   "correcta": "d",
+   "explicacion": "AES uses a single shared key.",
+   "explicacion_voz": "A E S uses a single shared key."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To digitally sign a message, the sender uses:",
+   "opciones": [
+    "Your private key",
+    "Your public key",
+    "The receiver's public key",
+    "a symmetric key"
+   ],
+   "correcta": "a",
+   "explicacion": "It is signed with the private one and verified with the public one.",
+   "explicacion_voz": "It is signed with the private one and verified with the public one."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Which IPsec mode encapsulates the entire original packet (typical for VPN)?",
+   "opciones": [
+    "tunnel mode",
+    "Transport mode",
+    "AH mode",
+    "Hash mode"
+   ],
+   "correcta": "a",
+   "explicacion": "Tunnel mode creates a new IP header and protects the entire packet.",
+   "explicacion_voz": "Tunnel mode creates a new IP header and protects the entire packet."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company with 10 employees wants encryption between all peers. (1) How many symmetric keys are needed? (2) And how many asymmetric keys (pairs)? (3) Which protocol to use to manage a remote server, and which for a site-to-site VPN? (4) Where to locate the public web server? ==Solve.==",
+   "narracion_enunciado": "Applied case. A company with ten employees wants encryption between all peers. One: how many symmetric keys are needed. Two: and how many asymmetric keys, in pairs. Three: which protocol to use to manage a remote server, and which for a VPN from headquarters to headquarters. Four: where to locate the public web server. Solve.",
+   "solucion": [
+    "(1) **n(n − 1)/2 = 10 × 9 / 2 = 45 keys**",
+    "(2) **n = 10 pairs** (20 keys: one public and one private per person)",
+    "(3) **SSH** for administration · **IPsec in tunnel mode** for site-to-site VPN",
+    "(4) In the **DMZ**, isolated from the internal network"
+   ],
+   "narracion_solucion": "Proposal. One: n times n minus one over two, ten times nine over two, forty-five keys. Two: ten pairs, twenty keys, one public and one private per person. Three: S S H to manage the server, and I P sec in tunnel mode for the VPN from headquarters to headquarters. And four: in the D M Z, isolated from the internal network."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Services:** confidentiality, integrity, authentication, non-repudiation",
+    "**AES** (symmetric, fast) · **RSA** (asymmetric, keys and signatures) · **SHA-256** (hash)",
+    "**TLS/HTTPS 443 · SSH 22 · IPsec** (AH, ESP; transport and tunnel)",
+    "**Firewall:** packets, stateful, proxy · **DMZ** for public servers"
+   ],
+   "narracion": [
+    "To take the exam. The services are confidentiality, integrity, authentication and non-repudiation. A E S is symmetrical and fast; R S A is asymmetric, for keys and signatures; S H A two hundred fifty-six is hash. T L S, in H T T P S, uses port four hundred and forty-three; S S H, the twenty-second; and I P sec has A H and E S P, with transport and tunnel modes. And the firewall can be packet, stateful or proxy, with D M Z for public servers."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Indexes: B-Tree vs Hash and index optimization",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 6",
+   "titulo": "==Indices==: B-Tree, Hash and how to optimize them",
+   "subtitulo": "What they speed up, what they cost and when to use them · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: indexes. We will see what they are, the difference between B Tree and hash, the index types and how to optimize them. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is an index?",
+   "items": [
+    "Auxiliary structure that **speeds up searches**: avoids traversing the entire table",
+    "Costs **extra space** on disk and memory",
+    "Makes **INSERT, UPDATE and DELETE** slower: the index must be updated"
+   ],
+   "pie": "You win in reading and you pay in writing.",
+   "narracion": [
+    "An index is an auxiliary structure that speeds up searches, because it avoids traversing the entire table row by row.",
+    "But it has a cost: it takes up extra space, and it makes writes slower, because each insert, update or delete must also update the index. You win in reading and you pay in writing."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "B-Tree vs. Hash",
+   "a": {
+    "tag": "B-Tree",
+    "titulo": "Balanced and orderly tree",
+    "items": [
+     "Logarithmic search",
+     "Used for =, <, >, BETWEEN and ORDER BY",
+     "Also to LIKE 'abc%' (prefix)",
+     "It is the default type"
+    ]
+   },
+   "b": {
+    "tag": "Hash",
+    "color": "verde",
+    "titulo": "Hash function towards a bucket",
+    "items": [
+     "Constant time search",
+     "It only works for equality (=)",
+     "Does not work for ranges or ordering",
+     "Typical MEMORY engine"
+    ]
+   },
+   "pie": "In InnoDB, the B-Tree index is actually a B+Tree.",
+   "narracion": [
+    "The B Tree is a balanced and ordered tree. The search is logarithmic, and is used for equality, comparisons, between, order by, and also for like when the pattern begins with fixed text. It is the default type.",
+    "The hash applies a function that takes the value to a bucket. The search is in constant time, but it only works for equality: it does not work for ranges or ordering. It is typical of the MEMORY engine.",
+    "And in InnoDB, the B Tree is actually a B plus Tree."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Create and review indexes",
+   "codigo": "CREATE INDEX idx_apellido\n  ON empleados (apellido);\n\nCREATE UNIQUE INDEX idx_correo\n  ON empleados (correo);\n\nCREATE INDEX idx_depto_fecha\n  ON empleados (id_depto, fecha_ingreso);\n\nSHOW INDEX FROM empleados;",
+   "nota": "The composite index follows the **left prefix rule**: it works for (dept_id) and (dept_id, entry_date), but not for entry_date alone.",
+   "narracion": [
+    "This is how indexes are created. Create index on last name speeds up searches for that field, and create unique index also prevents repeated emails. Show index lists the indexes of a table.",
+    "The composite index follows the left prefix rule. This department and date index is used to search by department, or by department and date together, but it is not used to search by date alone."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Index types",
+   "columnas": [
+    "guy",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "Primario / clustered",
+     "InnoDB physically sorts the table by PK; there is only one"
+    ],
+    [
+     "Secondary",
+     "Separate structure that points to the row; in InnoDB points to the PK"
+    ],
+    [
+     "Only",
+     "Like the secondary one, but without repeated values"
+    ],
+    [
+     "Compound",
+     "Multiple columns; applies the left prefix rule"
+    ],
+    [
+     "Full-text",
+     "Search for words within long texts"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The primary, or clustered, index causes InnoDB to physically sort the table by the primary key, and that is why there can only be one. The secondary is a separate structure that points to the row, and in InnoDB it points to the primary key.",
+    "The only one avoids repeated ones. The compound covers several columns, with the left prefix rule. And full text is used to search for words within long texts."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Optimize indexes: what to do and what to avoid",
+   "a": {
+    "tag": "Index",
+    "color": "verde",
+    "items": [
+     "WHERE, JOIN and ORDER BY columns",
+     "High selectivity: many different values",
+     "In compounds: equality first, rank after"
+    ]
+   },
+   "b": {
+    "tag": "Avoid",
+    "color": "rojo",
+    "items": [
+     "Redundant or never used indexes",
+     "Functions on the column: WHERE YEAR(date) = 2025",
+     "Columns with few values, such as gender",
+     "Tables with many writes and almost no reads"
+    ]
+   },
+   "narracion": [
+    "To optimize, index the columns you use in where, join and order by, especially if they have high selectivity, that is, many different values. In a composite index, put the columns with equality first and then the range column.",
+    "Avoid redundant indexes that are never used. Avoid applying functions on the indexed column, such as date year, because the engine can no longer use the index. Avoid indexing columns with few values, such as gender. And don't over-index tables with lots of writes and almost no reads."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Verify with EXPLAIN",
+   "columnas": [
+    "field",
+    "What does it indicate?"
+   ],
+   "filas": [
+    [
+     "type: ALL",
+     "Scans the entire table (full table scan): bad signal"
+    ],
+    [
+     "type: ref/range",
+     "Use an index to search"
+    ],
+    [
+     "key",
+     "The index that the engine chose"
+    ],
+    [
+     "rows",
+     "Rows you plan to review: the fewer, the better"
+    ]
+   ],
+   "nota": "**EXPLAIN** is written before the SELECT to see the plan without executing it.",
+   "revelar_filas": true,
+   "narracion": [
+    "To check if an index is used, type explain before the select. If the type is there, the motor runs through the entire table, and it is a bad sign. If it is ref or range, you are using an index.",
+    "The key column indicates which index you chose, and rows, how many rows you plan to review: the fewer, the better."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A query searches for orders with totals between 100 and 500, sorted by total. What index is appropriate?",
+   "pregunta_voz": "A query looks for orders with totals between one hundred and five hundred, sorted by total. What index is appropriate?",
+   "opciones": [
+    "Total hash over",
+    "B-Tree over total",
+    "Full-text over total",
+    "no one can help"
+   ],
+   "opciones_voz": "a: hash over total. b: B Tree over total. c: full text over total. d: none can help.",
+   "correcta": "b",
+   "explicacion": "B-Tree maintains the order: it is used for ranges and ORDER BY.",
+   "explicacion_voz": "The B Tree keeps the values ordered, so it is used for ranges and order by. The hash is only for equality, and the full text is for searching words."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "There is a composite index (dept_id, entry_date). What query does NOT take advantage of it efficiently?",
+   "pregunta_voz": "There is an index composed of department identifier and entry date. What query does not take advantage of it efficiently?",
+   "opciones": [
+    "WHERE dept_id = 5",
+    "WHERE dept_id = 5 AND entry_date > '2025-01-01'",
+    "WHERE entry_date > '2025-01-01'",
+    "ORDER BY dept_id, entry_date"
+   ],
+   "opciones_voz": "a: where department equal to five. b: where department equal to five and entry date greater than January 1, two thousand twenty-five. c: where only the entry date greater than January 1, two thousand twenty-five. d: order by department and date of entry.",
+   "correcta": "c",
+   "explicacion": "Left prefix rule: without dept_id the index is useless.",
+   "explicacion_voz": "By the left prefix rule, the index is only useful if the query uses the first column. A query only by entry date cannot take advantage of it."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A blog receives thousands of entries per second, is hardly consulted and has 8 indexes. What do you recommend?",
+   "pregunta_voz": "A blog receives thousands of entries per second, is hardly consulted, and has eight indexes. What do you recommend?",
+   "opciones": [
+    "Remove unnecessary indexes: each index makes each INSERT more expensive",
+    "Add more indexes to query better",
+    "Make all indexes unique",
+    "Change all to hash"
+   ],
+   "opciones_voz": "a: remove unnecessary indexes, because each index makes each insert more expensive. b: add more indexes to query better. c: make all indexes unique. d: change all to hash.",
+   "correcta": "a",
+   "explicacion": "Each index is updated on each INSERT: with few reads, there are plenty.",
+   "explicacion_voz": "Each index must be updated on each insert. With so many writes and almost no reads, unnecessary indexes only slow down the system."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "An online store has orders(order_id, customer_id, date, status, total) with 5 million rows. The most frequent query: orders from a customer in a range of dates, sorted by date. A report with WHERE YEAR(date) = 2025 is very slow. ==What indexes do you create and how do you correct the report?==",
+   "narracion_enunciado": "Applied case. An online store has the orders table, with identifier, customer, date, status and total, and five million rows. The most common query searches for a customer's orders in a range of dates, sorted by date. Furthermore, a report with where year of date equal to two thousand twenty-five is very slow. What indexes do you create and how do you correct the report?",
+   "solucion": [
+    "The PK order_id is already the **clustered** index in InnoDB",
+    "`CREATE INDEX idx_cli_fecha ON orders (customer_id, date)`: equality first, range later",
+    "That index also resolves the **ORDER BY date** of each customer",
+    "Report: `WHERE date >= '2025-01-01' AND date < '2026-01-01'`, no function on column",
+    "Do not index **state** (few values); check with **EXPLAIN**"
+   ],
+   "narracion_solucion": "Proposal. The primary key already works as a clustered index in InnoDB. For frequent queries, a composite index is created, first by customer, which is an equality, and then by date, which is a range. That same index resolves the order by date of each client. For the report, the filter is rewritten as a date range, greater than or equal to January 1, two thousand twenty-five and less than January 1, two thousand twenty-six, so as not to apply a function on the indexed column. It is not advisable to index the state, because it has few values. And everything is verified with explain."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Index = faster searches, but more space and **slower writes**",
+    "**B-Tree:** equality, ranges and ORDER BY · **Hash:** equality only",
+    "**Clustered:** physical order by PK, one per table · composite: **left prefix**",
+    "Indexes WHERE, JOIN and ORDER BY with high selectivity; don't use functions on the column",
+    "Check with **EXPLAIN**: type ALL = iterates through the entire table"
+   ],
+   "narracion": [
+    "Takeaway for the exam: An index speeds up searches, but it takes up space and slows down writes. The B Tree is used for equality, ranges and order by, and the hash only for equality. Clustered sorts the table by the primary key, and compound follows the left prefix. Index the where, join and order by columns, and do not apply functions on them. And always check with explain. Success in your private life!"
+   ]
+  }
+ ]
+}

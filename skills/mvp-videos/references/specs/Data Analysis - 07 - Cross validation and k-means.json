@@ -1,0 +1,245 @@
+{
+ "curso": "Data Analysis",
+ "tema": "Cross validation and k-means",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 7",
+   "titulo": "Cross validation and k-means",
+   "subtitulo": "Evaluate and tune models, and group data without labels",
+   "narracion": [
+    "In this video we see cross validation to estimate the performance of a model and adjust hyperparameters, and the k means clustering algorithm with its criteria to choose the number of groups."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "K-fold cross validation",
+   "formulas": [
+    {
+     "nombre": "Procedure",
+     "expr": "Split the data into k blocks · train with k − 1 · validate with 1 · repeat k times",
+     "nota": "Each observation is used to validate exactly once"
+    },
+    {
+     "nombre": "error estimate",
+     "expr": "CV_k = (1/k) · Σ Errorᵢ     EE ≈ s / √k",
+     "nota": "s: deviation between block errors"
+    },
+    {
+     "nombre": "Cost",
+     "expr": "Grid search: (# combinations) × k trainings",
+     "nota": "Ex: 4 λ values × 5 blocks = 20 settings"
+    }
+   ],
+   "narracion": [
+    "In k-block cross-validation, the data is divided into k parts, trained with k minus one, validated with one, and repeated k times. Each observation is used to validate exactly once. The estimated error is the average of the errors of the k blocks, with a standard error close to s between the root of k. The cost of a grid search is the number of combinations times k: four lambda values times five blocks is twenty fits."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Variants and good practices",
+   "columnas": [
+    "Variant / practice",
+    "Idea",
+    "When"
+   ],
+   "filas": [
+    [
+     "k-fold (k = 5 or 10)",
+     "k blocks; good bias-variance balance",
+     "general use"
+    ],
+    [
+     "Layered",
+     "Maintains class proportion",
+     "Unbalanced classification"
+    ],
+    [
+     "Leave-one-out (LOOCV)",
+     "k = n: n models",
+     "Few data; expensive"
+    ],
+    [
+     "time series",
+     "Train with the past, validate with the future",
+     "Temporary data"
+    ],
+    [
+     "Avoid data leaks",
+     "Preprocess within each block",
+     "Always"
+    ]
+   ],
+   "nota": "Final test set: touched once, at the end of the selection",
+   "narracion": [
+    "K-fold validation with k of five or ten gives a good balance between bias and variance. The stratified maintains the proportion of classes, useful with unbalanced classification. Leave one out uses k equal to n, with n models: it is expensive and used with little data. With time series you train with the past and validate it with the future. And data leakage must always be avoided by preprocessing within each block. The final test set is played only once."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: n = 100, k = 5 (blocks of 20, training with 80)",
+   "columnas": [
+    "block",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "filas": [
+    [
+     "MSE",
+     "4.0",
+     "5.0",
+     "4.5",
+     "5.5",
+     "6.0"
+    ],
+    [
+     "Deviation vs mean",
+     "−1.0",
+     "0",
+     "−0.5",
+     "+0.5",
+     "+1.0"
+    ]
+   ],
+   "nota": "Mean = 5.0 · s = √(2.5/4) ≈ 0.79 · EE ≈ 0.79/√5 ≈ 0.35 → MSE_CV ≈ 5.0 ± 0.35",
+   "narracion": [
+    "With n equal to one hundred and k equal to five, each block has twenty observations and is trained with eighty. The root mean square errors of the five blocks are four, five, four point five, five point five, and six. The mean is five, and the deviations are minus one, zero, minus zero point five, zero point five and one. The standard deviation is the root of two point five over four, near zero point seventy-nine, and the standard error is zero point seventy-nine over root five, near zero point thirty-five. So the cross-validation error is about five, plus or minus zero point thirty-five."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "K-means algorithm (clustering)",
+   "pasos": [
+    {
+     "titulo": "Choose k and initialize k centroids (k-means++)",
+     "texto": ""
+    },
+    {
+     "titulo": "Assign each point to the nearest centroid",
+     "texto": ""
+    },
+    {
+     "titulo": "Recalculate each centroid as the mean of its group",
+     "texto": ""
+    },
+    {
+     "titulo": "Repeat until assignments do not change",
+     "texto": ""
+    },
+    {
+     "titulo": "Minimizes the inertia J = ΣΣ ‖x − μ_k‖²",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "K means chooses k, initializes k centroids, preferably with k means plus plus, assigns each point to the nearest centroid, recalculates each centroid as the mean of its group, and repeats until the assignments do not change. Minimizes inertia: the sum of the squared distances of each point to its centroid."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example and criteria for choosing k",
+   "columnas": [
+    "concept",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Puntos 1, 2, 6, 7 · k = 2 · μ = (1, 7)",
+     "Assignment: {1, 2} and {6, 7}",
+     "μ = 1.5 y 6.5"
+    ],
+    [
+     "Inertia",
+     "0.25 + 0.25 + 0.25 + 0.25",
+     "J = 1.0"
+    ],
+    [
+     "Elbow method: J(k) = 100, 40, 20, 17, 15",
+     "Falls: 60, 20, 3, 2",
+     "Elbow at k = 3"
+    ],
+    [
+     "Silhouette: a = 1, b = 3",
+     "s = (b − a) / max(a, b) = 2/3",
+     "s ≈ 0.67 (good group)"
+    ]
+   ],
+   "nota": "Silhouette: close to 1 = well grouped · close to 0 = on the border · negative = poorly assigned",
+   "narracion": [
+    "With points one, two, six and seven, k equal to two and initial centroids one and seven: the assignment forms groups one and two, and six and seven, and the centroids become one point five and six point five. Inertia is four times zero point twenty-five: one. With the elbow method, if the inertia for k from one to five is one hundred, forty, twenty, seventeen, and fifteen, the falls are sixty, twenty, three, and two, so the elbow is at k equals three. The silhouette is b minus a between the maximum of a and b: with a equal to one and b equal to three, two thirds, near zero point sixty-seven, a good group."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In k-fold cross validation, each observation is used to validate:",
+   "opciones": [
+    "Never once",
+    "exactly once",
+    "k times",
+    "Only in the last block"
+   ],
+   "correcta": "b",
+   "explicacion": "Each block serves as validation only once.",
+   "explicacion_voz": "Each block serves as validation only once."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A data leak occurs, for example, when:",
+   "opciones": [
+    "Separates before preprocessing",
+    "Trains with more data",
+    "Cross validation is used",
+    "Normalization is calculated with data that is then used to validate"
+   ],
+   "correcta": "d",
+   "explicacion": "Preprocessing should be fine-tuned only with the training data of each block.",
+   "explicacion_voz": "Preprocessing should be fine-tuned only with the training data of each block."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The elbow method for choosing k looks for:",
+   "opciones": [
+    "The k where the reduction in inertia flattens out",
+    "The k with the greatest inertia",
+    "k equals n",
+    "The k with negative silhouette"
+   ],
+   "correcta": "a",
+   "explicacion": "The elbow marks when more groups no longer improve much.",
+   "explicacion_voz": "The elbow marks when more groups no longer improve much."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A model is evaluated with 5-fold: MSE = 3, 4, 5, 4, 4. Calculate the cross-validation MSE and its approximate standard error. Then group the points 1, 2, 6, 7 with k = 2 and initial μ (2, 6): what are the groups and the inertia?",
+   "narracion_enunciado": "A model is evaluated with five block validation: root mean square errors of three, four, five, four, and four. Calculate the cross-validation error and its approximate standard error. Then group points one, two, six and seven with k equal to two and initial centroids two and six: what are the groups and the inertia.",
+   "solucion": [
+    "**MSE_CV** = (3 + 4 + 5 + 4 + 4) / 5 = **4.0**",
+    "Desviaciones: −1, 0, +1, 0, 0 → Σ² = 2 → s = √(2/4) ≈ **0.71**",
+    "**EE** ≈ 0.71 / √5 ≈ **0.32** → **4.0 ± 0.32**",
+    "k-means: 1, 2 → centroid 2 · 6, 7 → centroid 6 → groups **{1, 2}** and **{6, 7}**",
+    "New centroids **1.5** and **6.5** · **J = 4·0.25 = 1.0**"
+   ],
+   "narracion_solucion": [
+    "The cross-validation error is the mean: three plus four plus five plus four plus four, out of five, four. The deviations are minus one, zero, one, zero and zero, with sum of squares two, so s is the root of two over four, near zero point seventy-one. The standard error is zero point seventy-one over root five, about zero point thirty-two: four plus or minus zero point thirty-two. In k means, points one and two are with centroid two, and six and seven with six, so the groups are one and two, and six and seven. The new centroids are one point five and six point five, and the inertia is four times zero point twenty-five: one."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**k-fold**: train with k−1, validate with 1; **CV = average of the k errors**",
+    "**Stratified**, **LOOCV**, time series; avoid **data leak**",
+    "**Grid**: combinations × k settings; final test **one time only**",
+    "**k-means**: assign → mean → repeat; minimizes **J = ΣΣ‖x−μ‖²**",
+    "**k**: **elbow** and **silhouette index** s = (b−a)/max(a,b)"
+   ],
+   "narracion": [
+    "Takeaway: k-block cross-validation trains with k minus one, validates with one, and the error is the average of the k errors. There are stratified, leave one out and time series variants, and data leakage must be avoided. The grid search costs combinations per k fits, and the final test is used only once. K means assigns, recalculates averages and repeats, minimizing inertia. And to choose k, the elbow and the silhouette are used, b minus a between the maximum of a and b."
+   ]
+  }
+ ]
+}

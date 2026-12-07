@@ -1,0 +1,210 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Support Vector Machines (SVM)",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 5",
+   "titulo": "Support Vector Machines (SVM)",
+   "subtitulo": "Maximum margin, support vectors and kernels",
+   "narracion": [
+    "In this video we see the support vector machines: the maximum margin hyperplane, the support vectors, the soft margin with the C parameter, and the kernel trick."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Hard Margin Linear SVM",
+   "formulas": [
+    {
+     "nombre": "Hyperplane and classification",
+     "expr": "f(x) = wᵀx + b  ·  ŷ = signo(f(x))",
+     "nota": "Boundary: f(x) = 0 · classes y ∈ {+1, −1}"
+    },
+    {
+     "nombre": "Margin",
+     "expr": "margen = 2 / ‖w‖",
+     "nota": "The lines f = +1 and f = −1 pass through the closest points"
+    },
+    {
+     "nombre": "Optimization problem",
+     "expr": "min ½‖w‖²   sujeto a   yᵢ(wᵀxᵢ + b) ≥ 1",
+     "nota": "Maximize margin ≡ minimize ‖w‖"
+    }
+   ],
+   "narracion": [
+    "The linear SVM classifies with the sign of f of x, equal to w transposed x plus b. The boundary is where f is zero, and the classes are plus one and minus one. The margin is two over the norm of w: the lines f equal to plus one and minus one pass through the closest points. The problem is to minimize one-half of the norm of w squared, subject to each point satisfying y i times f of x i, greater than or equal to one. Maximizing the margin is equivalent to minimizing the norm of w."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "support vectors",
+   "items": [
+    "They are the points **on the margin** (yᵢ·f(xᵢ) = 1)",
+    "They are the **closest** to the border",
+    "**Only they** determine the hyperplane",
+    "Removing other points **does not change** the solution",
+    "In the dual form: they only have **αᵢ > 0**"
+   ],
+   "narracion": [
+    "The support vectors are the points on the margin, those closest to the border. Only they determine the hyperplane: if other points are removed, the solution does not change. In the dual form, they only have alpha multiplier greater than zero."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Soft margin and hinge loss",
+   "formulas": [
+    {
+     "nombre": "Soft margin",
+     "expr": "min ½‖w‖² + C · Σ ξᵢ   with   yᵢ f(xᵢ) ≥ 1 − ξᵢ,  ξᵢ ≥ 0",
+     "nota": "ξᵢ: slack (margin violation) C: penalty"
+    },
+    {
+     "nombre": "Hinge loss",
+     "expr": "ξᵢ = max(0, 1 − yᵢ · f(xᵢ))",
+     "nota": "0 if the point is well classified outside the margin · > 1 if it is misclassified"
+    },
+    {
+     "nombre": "Effect of C",
+     "expr": "Large C → narrow margin, few errors   ·   small C → wide margin, more tolerance",
+     "nota": "Large C: risk of overfitting Small C: risk of underfitting"
+    }
+   ],
+   "narracion": [
+    "With data that are not perfectly separable, a soft margin is used: a slack ξ i is added for each point, penalized with the parameter C. The slack is the hinge loss: the maximum between zero and one minus y i times f of x i. It is zero if the point is well classified outside the margin, and greater than one if it is misclassified. A large C gives a narrow margin and few errors, with the risk of overfitting; a small C gives a wide margin and more tolerance, with the risk of underfitting."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The kernel trick (non-linear data)",
+   "columnas": [
+    "Kernel",
+    "Formula K(x, z)",
+    "Features"
+   ],
+   "filas": [
+    [
+     "Linear",
+     "xᵀz",
+     "linear border"
+    ],
+    [
+     "Polynomial",
+     "(xᵀz + c)^d",
+     "Curves of degree d"
+    ],
+    [
+     "RBF (Gaussian)",
+     "exp(−γ‖x − z‖²)",
+     "Very flexible borders; γ controls the range"
+    ]
+   ],
+   "nota": "RBF example: x = (0,0), z = (1,0), γ = 1 → K = e⁻¹ ≈ 0.37 · f(x) = Σ αᵢ yᵢ K(xᵢ, x) + b",
+   "narracion": [
+    "The kernel trick allows you to separate nonlinear data without explicitly computing the feature space: you replace the dot product with a kernel function K of x and z. The linear kernel gives a linear boundary. The polynomial uses x transposed z plus c, to the d, and gives curves of degree d. And the R B F, or Gaussian, uses e to the minus gamma times the distance squared, and gives very flexible boundaries, with gamma controlling the range. With x equal to zero zero, z equal to one zero and gamma one, K is e to the minus one, near zero point thirty-seven."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: w = (1, 1), b = −3 → boundary x₁ + x₂ = 3",
+   "columnas": [
+    "spot",
+    "f(x) = x₁ + x₂ − 3",
+    "Result"
+   ],
+   "filas": [
+    [
+     "(2, 2)",
+     "1",
+     "Class +1, **over margin** (support vector)"
+    ],
+    [
+     "(1, 1)",
+     "−1",
+     "Class −1, **over the margin** (support vector)"
+    ],
+    [
+     "(3, 2)",
+     "2",
+     "Class +1, out of range"
+    ],
+    [
+     "Margin",
+     "2 / ‖w‖ = 2 / √2",
+     "≈ 1.414"
+    ]
+   ],
+   "nota": "Distance from a point to the border = |f(x)| /‖w‖",
+   "narracion": [
+    "With w equal to one, one and b equal to negative three, the boundary is x one plus x two equals three. The point two, two gives f equals one: class plus one and on the margin, a support vector. The point one, one gives f equals negative one: class minus one, also over the margin. The point three, two equals f equals two: class plus one, outside the margin. The margin is two over root two, about one point four hundred fourteen."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The margin of a linear SVM is:",
+   "opciones": [
+    "‖w‖ / 2",
+    "2 / ‖w‖",
+    "‖w‖²",
+    "1 / b"
+   ],
+   "correcta": "b",
+   "explicacion": "margin = 2/‖w‖: maximizing margin is minimizing ‖w‖.",
+   "explicacion_voz": "margin = 2/‖w‖: maximizing margin is minimizing ‖w‖."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The support vectors are:",
+   "opciones": [
+    "The furthest points",
+    "All training points",
+    "Mislabeled points",
+    "The points on the margin, those closest to the border"
+   ],
+   "correcta": "d",
+   "explicacion": "Only they determine the hyperplane.",
+   "explicacion_voz": "Only they determine the hyperplane."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The kernel hack allows:",
+   "opciones": [
+    "Separate nonlinear data without explicitly calculating feature space",
+    "Remove parameter C",
+    "Make SVM slower",
+    "Use only linear data"
+   ],
+   "correcta": "a",
+   "explicacion": "The dot product is replaced by K(x, z).",
+   "explicacion_voz": "The dot product is replaced by K(x, z)."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With w = (1, 1) and b = −3, classify (3, 2) and (2, 0.5), calculate the distance of (3, 2) from the boundary and the slack of (2, 0.5) if its actual label is +1.",
+   "narracion_enunciado": "With w equal to one, one and b equal to negative three, classify points three, two and two, zero point five, calculate the distance of point three, two to the boundary and the clearance of point two, zero point five if its current label is plus one.",
+   "solucion": [
+    "(3, 2): f = 3 + 2 − 3 = **2** → **clase +1**",
+    "Distance = |f| / ‖w‖ = 2 / √2 ≈ **1.414** (outside the range)",
+    "(2, 0.5): f = 2 + 0.5 − 3 = **−0.5** → predice **−1**",
+    "With y = +1: ξ = max(0, 1 − (+1)(−0.5)) = **1.5**",
+    "**ξ > 1** → is **misclassified**; a big C would penalize you heavily"
+   ],
+   "narracion_solucion": [
+    "For three, two, f is three plus two minus three, two: class plus one, with distance two between root two, about one point four hundred fourteen, outside the margin. For two, zero point five, f is negative zero point five: negative one is predicted. If the actual label is plus one, the clearance is the maximum between zero and one minus minus zero point five, one point five. Since it is greater than one, it is poorly classified, and a large C would penalize it heavily."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**f(x) = wᵀx + b** · margin **2/‖w‖**",
+    "Min **½‖w‖²** with **yᵢ f(xᵢ) ≥ 1**",
+    "**Support vectors** define the hyperplane",
+    "Soft margin: **ξ = max(0, 1 − y f(x))**, parameter **C**",
+    "**Kernel** linear, polynomial, **RBF**"
+   ],
+   "narracion": [
+    "To take to the exam: the SVM classifies with the sign of w transposed x plus b, with a margin of two between the norm of w. A half of the squared norm is minimized with the constraint y i by f of x i, greater than or equal to one. The support vectors define the hyperplane. In soft margin, slack is the hinge loss and C controls the penalty. And with the kernel trick, linear, polynomial or R B F, non-linear data is separated."
+   ]
+  }
+ ]
+}

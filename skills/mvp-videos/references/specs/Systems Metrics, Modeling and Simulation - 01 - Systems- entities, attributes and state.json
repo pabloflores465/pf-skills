@@ -1,0 +1,174 @@
+{
+ "curso": "Systems Metrics, Modeling and Simulation",
+ "tema": "Systems: entities, attributes and state",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Metrics, Modeling and Simulation · Topic 1",
+   "titulo": "Systems: ==entities==, attributes and state",
+   "subtitulo": "Simulation as a methodology and technique · systemic approach · system state",
+   "narracion": [
+    "Review of metrics, modeling and simulation of systems. Topic one: systems, with entities, attributes and state. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Simulation: two perspectives",
+   "a": {
+    "tag": "As a methodology",
+    "color": "verde",
+    "items": [
+     "Understanding a **phenomenon or problem** by building a computer **simulation model**",
+     "The model is a **research instrument** that is continually **refined**"
+    ]
+   },
+   "b": {
+    "tag": "As a technique",
+    "items": [
+     "Establishes the **correspondence** between the **real system** and the **model** that represents it",
+     "Generalizes scientific **experimentation**: it is experimented on a **dynamic model**, not on the real system"
+    ]
+   },
+   "pie": "It is used to **make decisions**, evaluate **performance before building** the system and estimate the impact of changes.",
+   "narracion": [
+    "The simulation is approached from two perspectives. As a methodology, it allows us to understand a phenomenon by building a computer simulation model, which is a research instrument that is continually refined. As a technique, it establishes the correspondence between the real system and the model that represents it, and generalizes scientific experimentation: it is experimented on a dynamic model and not on the real system.",
+    "It is used to make decisions, evaluate performance before building the system and estimate the impact of changes."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is a system?",
+   "items": [
+    "**Puleo:** set of **entities** with **attributes**, which have **relationships** with each other, in an **environment**, according to a **objective**",
+    "Organized set of **interacting and interdependent** parts that form a whole",
+    "Basic functions: **inputs, processes and outputs**",
+    "**Systemic approach:** passage from **reductionist** to **holistic** philosophy: the whole **is not reduced** to the sum of its parts"
+   ],
+   "narracion": [
+    "According to Puleo, a system is a set of entities with attributes, with relationships among themselves, in an environment and according to an objective. It is an organized set of interacting and interdependent parts, with inputs, processes and outputs. The systemic approach is the move from reductionist to holistic philosophy: the whole is not reduced to the sum of its parts."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Entities, attributes, relationships and state",
+   "columnas": [
+    "concept",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "**Entidad**",
+     "**Object of interest** that constitutes the system; **concrete** (measurable) or **abstract**"
+    ],
+    [
+     "**Atributo**",
+     "**Property** that characterizes an entity (structural or functional)"
+    ],
+    [
+     "**Relationship**",
+     "**Internal or external**; reciprocal (circular) or unidirectional; network **input/output**"
+    ],
+    [
+     "**System Status**",
+     "Characterization of entities and their attributes **at a given moment**"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "In simulation, we are interested in the **dynamic character**: the **state changes over time** and what produces them.",
+   "narracion": [
+    "The entity is an object of interest that constitutes the system, concrete if it is measurable or abstract. The attribute is a property that characterizes an entity. The relationship can be internal or external, reciprocal or unidirectional. And the state of the system is the characterization of the entities and their attributes at a given instant.",
+    "In simulation, the dynamic nature is of interest: state changes over time and what produces them."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Example: a bank",
+   "a": {
+    "tag": "Entities and attributes",
+    "color": "verde",
+    "items": [
+     "**Entity:** client → attributes: type of procedure, arrival time",
+     "**Entity:** cashier → attributes: busy or free, service speed",
+     "**Entity:** queue → attribute: number of customers waiting"
+    ]
+   },
+   "b": {
+    "tag": "Status and changes",
+    "items": [
+     "**Status** in an instant: 3 customers in queue, 2 cashiers busy, 1 free",
+     "Changes when a customer **arrives** or **ends** a service",
+     "Those **events** are what are simulated"
+    ]
+   },
+   "narracion": [
+    "For example, in a bank: the client entity has attributes such as the type of procedure and the arrival time; the cashier, whether he is busy or free; and the queue, the number of customers waiting.",
+    "The status at a moment's notice could be three customers in line, two cashiers busy and one free. It changes when a customer arrives or a service ends, and those events are what is simulated."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In a system, the characterization of its entities and attributes at a given instant is called:",
+   "opciones": [
+    "Relationship",
+    "System status",
+    "Border",
+    "model"
+   ],
+   "correcta": "b",
+   "explicacion": "System state: entities and attributes at a given moment.",
+   "explicacion_voz": "The state of the system is the characterization of the entities and their attributes at a given instant."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The properties that characterize the entities of a system are called:",
+   "opciones": [
+    "Attributes",
+    "Events",
+    "States",
+    "Tickets"
+   ],
+   "correcta": "a",
+   "explicacion": "Attributes are the properties that characterize entities.",
+   "explicacion_voz": "Attributes are the properties that characterize entities."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In modeling and simulation, what is especially interesting about the system?",
+   "opciones": [
+    "Make it static",
+    "Its dynamic character: changes of state over time",
+    "That has no entities",
+    "That has no atmosphere"
+   ],
+   "correcta": "b",
+   "explicacion": "The dynamic character is of interest: the changes of state over time and their causes.",
+   "explicacion_voz": "Its dynamic nature is of interest: the changes in state over time and what produces them."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A clinic wants to simulate its emergency room. (1) Name two entities and one attribute of each. (2) Describe a possible state of the system. (3) What events change the state? (4) Why simulate instead of experimenting in the real clinic? ==Solve.==",
+   "narracion_enunciado": "Applied case. A clinic wants to simulate its emergency room. One: name two entities and an attribute of each. Two: describes a possible state of the system. Three: what events change the state. Four: why simulate instead of experimenting in the real clinic. Solve.",
+   "solucion": [
+    "(1) **Patient** (severity level) and **doctor** (free or busy)",
+    "(2) Ex.: **4 patients** waiting, **2 doctors busy**, **1 free**",
+    "(3) **Arrival** of a patient and **end of care**",
+    "(4) Experimenting in the real is **risky, costly or harmful**; The model allows you to test changes **without risk**"
+   ],
+   "narracion_solucion": "Proposal. One: patient, with the level of severity, and doctor, who is free or busy. Two: for example, four patients waiting, two doctors busy and one free. Three: the arrival of a patient and the end of care. And four: experimenting in the real clinic is risky, expensive or harmful; The model allows you to test changes without risk."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Simulation:** methodology (build models) and technique (model ↔ real system)",
+    "**System:** entities, attributes, relationships, environment and objective",
+    "**State:** entities and attributes in an instant",
+    "**Interesting** dynamics: changes of state over time",
+    "**holistic** approach, non-reductionist"
+   ],
+   "narracion": [
+    "To take the exam. Simulation is methodology, when building models, and technique, when relating the model to the real system. A system has entities, attributes, relationships, environment and objective. State is the entities and attributes at an instant. The dynamics are interesting: the changes of state over time. And the approach is holistic, not reductionist."
+   ]
+  }
+ ]
+}

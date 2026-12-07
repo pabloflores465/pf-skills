@@ -1,0 +1,250 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Basic SQL: DDL, CRUD, constraints and relational algebra",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 4",
+   "titulo": "==SQL== basic: create, query and the theory behind",
+   "subtitulo": "DDL · CRUD · constraints · relational algebra · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Theme: S Q L basic. We will see how tables with constraints are created, the complete query cycle, and the relational algebra theory behind it. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SQL is declarative: you say what, not how",
+   "columnas": [
+    "Sublanguage",
+    "What is it for?",
+    "Commands"
+   ],
+   "filas": [
+    [
+     "DDL",
+     "Define the structure",
+     "CREATE, ALTER, DROP"
+    ],
+    [
+     "DML",
+     "Manipulate data",
+     "INSERT, SELECT, UPDATE, DELETE"
+    ],
+    [
+     "DCL",
+     "Control permissions",
+     "GRANT, REVOKE"
+    ],
+    [
+     "TCL",
+     "Control transactions",
+     "COMMIT, ROLLBACK"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "S Q L is a declarative language: you say what you want, and the engine decides how to get it. It is divided into sublanguages.",
+    "D D L defines the structure, with create, alter and drop. D M L manipulates the data, with insert, select, update and delete, and that's where the acronym CRUD comes from. D C L controls the permissions, with grant and revoke. And T C L controls the transactions, with commit and rollback."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "DDL: Create a table with constraints (example class)",
+   "codigo": "CREATE TABLE usuarios (\n  id_usuario INT PRIMARY KEY,\n  nombre     VARCHAR(100) NOT NULL,\n  correo     VARCHAR(100) UNIQUE,\n  edad       INT CHECK (edad >= 18),\n  estado     VARCHAR(20) DEFAULT 'ACTIVO'\n);",
+   "nota": "**PRIMARY KEY** unique and not null · **NOT NULL** required · **UNIQUE** without repetitions · **CHECK** value rule · **DEFAULT** default value.",
+   "narracion": [
+    "This is the class example. The primary key is unique and not null. Not null makes the name mandatory. Unique prevents repeated emails.",
+    "Check forces the age to be greater than or equal to eighteen, and default assigns the active status when no other status is indicated. Foreign keys are declared with foreign key, for referential integrity."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "DML: the CRUD cycle",
+   "codigo": "INSERT INTO usuarios (id_usuario, nombre, correo, edad)\nVALUES (1, 'Ana', 'ana@mail.com', 25);\n\nSELECT nombre, edad FROM usuarios WHERE estado = 'ACTIVO';\n\nUPDATE usuarios SET edad = 26 WHERE id_usuario = 1;\n\nDELETE FROM usuarios WHERE id_usuario = 1;",
+   "nota": "Note: UPDATE and DELETE **without WHERE** affect **all** the rows in the table.",
+   "narracion": [
+    "Insert into adds a record. Select queries the columns you request, and where filters the rows.",
+    "Update modifies existing records and deletes them. Be careful: if you forget the where clause, update and delete affect all rows in the table."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Filter, sort and paginate",
+   "columnas": [
+    "Clause",
+    "Example",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "BETWEEN",
+     "age BETWEEN 18 AND 30",
+     "Range, includes extremes"
+    ],
+    [
+     "IN",
+     "state IN ('ACTIVE','PENDING')",
+     "Any from a list"
+    ],
+    [
+     "LIKE",
+     "name LIKE 'A%'",
+     "Pattern: % multiple characters, _ one"
+    ],
+    [
+     "ORDER BY",
+     "ORDER BY age DESC",
+     "Order; ascending by default"
+    ],
+    [
+     "LIMIT / OFFSET",
+     "LIMIT 10 OFFSET 20",
+     "Page: omit 20 and bring 10"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "To filter, between takes a range and includes the extremes. In accepts any value from a list. Like looks for patterns: the percentage replaces multiple characters and the underscore replaces a single character.",
+    "Order by orders, and by default is ascending. Limit and offset are used for pagination: offset twenty skips the first twenty records and limit ten brings in the next ten."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Relational algebra: the theoretical basis of SQL",
+   "columnas": [
+    "Operator",
+    "Yam",
+    "In SQL"
+   ],
+   "filas": [
+    [
+     "σ",
+     "Selection",
+     "WHERE"
+    ],
+    [
+     "π",
+     "projection",
+     "SELECT columns"
+    ],
+    [
+     "×",
+     "Cartesian product",
+     "CROSS JOIN"
+    ],
+    [
+     "∪ ∩ −",
+     "Union, intersection, difference",
+     "UNION, INTERSECT, EXCEPT"
+    ],
+    [
+     "⋈",
+     "Join",
+     "JOIN … ON"
+    ],
+    [
+     "ρ",
+     "Rename",
+     "AS"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Relational algebra is the theoretical basis of S Q L. Selection, sigma, is equivalent to where: filters rows. The projection, pi, is equivalent to the columns of the select.",
+    "The Cartesian product generates all the combinations, which is the cross join. Union, intersection, and difference work with sets of rows. Join combines related tables, and rename is equivalent to as."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Set theory applied to joins",
+   "a": {
+    "tag": "INNER JOIN",
+    "titulo": "Just the coincidences",
+    "texto": "It's like the intersection: only the rows that exist in both tables."
+   },
+   "b": {
+    "tag": "LEFT JOIN",
+    "color": "verde",
+    "titulo": "Everything on the left",
+    "texto": "Plus the matches on the right; if there is no pair, it remains NULL."
+   },
+   "pie": "RIGHT JOIN is the same, but preserving everything in the right table.",
+   "narracion": [
+    "Joins are understood with set theory. The inner join returns only matches, like an intersection.",
+    "The left join keeps everything in the left table and adds the matches from the right; If there is no pair, null remains. The right join does the same from the right side."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The age must never be less than 18 and the status must be 'ACTIVE' if not indicated. What restrictions do you use?",
+   "pregunta_voz": "The age must never be less than eighteen and the status must be active if not indicated. What constraints do you use in the create table?",
+   "opciones": [
+    "CHECK (age >= 18) and DEFAULT 'ACTIVE'",
+    "UNIQUE and PRIMARY KEY",
+    "NOT NULL and FOREIGN KEY",
+    "INDEX and VIEW"
+   ],
+   "opciones_voz": "a: age check greater than or equal to eighteen, and activate default. b: unique and primary key. c: not null and foreign key. d: index and view.",
+   "correcta": "a",
+   "explicacion": "CHECK validates the age rule; DEFAULT gives the default value.",
+   "explicacion_voz": "Check validates the rule that the age is at least eighteen, and default assigns the default value. Unique avoids repetition, primary key identifies the row, and foreign key relates tables."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A screen shows 10 users per page, sorted by name. How do you check page 3?",
+   "pregunta_voz": "A screen shows ten users per page, sorted by name. How do you check page three?",
+   "opciones": [
+    "ORDER BY name LIMIT 3",
+    "WHERE pagina = 3",
+    "ORDER BY name LIMIT 10 OFFSET 20",
+    "GROUP BY name LIMIT 30"
+   ],
+   "opciones_voz": "a: order by name, limit three. b: where page equals three. c: order by name, limit ten, offset twenty. d: group by name, limit thirty.",
+   "correcta": "c",
+   "explicacion": "Page 3 = skip 20 (pages 1 and 2) and bring in 10.",
+   "explicacion_voz": "Page three is obtained by omitting the twenty rows of pages one and two, with offset twenty, and bringing in ten with limit ten."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The expression σ age>=18 (Users) from relational algebra is equivalent in SQL to:",
+   "pregunta_voz": "The expression sigma, age greater than or equal to eighteen, applied to users, in relational algebra, is equivalent in S Q L to:",
+   "opciones": [
+    "SELECT age FROM users",
+    "SELECT * FROM users WHERE age >= 18",
+    "SELECT * FROM users ORDER BY age",
+    "DELETE FROM users WHERE age >= 18"
+   ],
+   "opciones_voz": "a: select age from users. b: select all from users where age greater than or equal to eighteen. c: select all from users order by age. d: delete from users where age greater than or equal to eighteen.",
+   "correcta": "b",
+   "explicacion": "σ (selection) = WHERE: Filters rows and does not change columns.",
+   "explicacion_voz": "The selection, sigma, filters rows and is equivalent to the where clause. Option a would be a projection, which chooses columns."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bookstore stores books and their authors (one author per book). ==Write the restrictions of the book table== (id, required title, unique ISBN, price greater than 0, author) ==and the query of the 5 most expensive books between Q50 and Q200.==",
+   "narracion_enunciado": "Applied case. A bookstore stores books and their authors, with one author per book. Write the constraints of the book table: identifier, required title, unique I S B N, price greater than zero and author. And then the consultation of the five most expensive books between fifty and two hundred quetzales.",
+   "solucion": [
+    "**id** INT PRIMARY KEY · **title** VARCHAR(150) NOT NULL",
+    "**isbn** VARCHAR(20) UNIQUE · **price** DECIMAL(8,2) CHECK (price > 0)",
+    "**author_id** INT with FOREIGN KEY to author(author_id)",
+    "`SELECT * FROM book WHERE price BETWEEN 50 AND 200`",
+    "`ORDER BY price DESC LIMIT 5`"
+   ],
+   "narracion_solucion": "Proposal. The identifier is primary key and the title is not null. The I S B N is unique, and the price is decimal with a check that requires it to be greater than zero. The author is saved as a foreign key to the author table. The query filters with where price between fifty and two hundred, sorts with order by descending price, and limits the result to five records with limit five."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**DDL** structure · **DML** data · **DCL** permissions · **TCL** transactions",
+    "Constraints: PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT, FOREIGN KEY",
+    "UPDATE and DELETE **without WHERE** affect all rows",
+    "BETWEEN · IN · LIKE · ORDER BY · LIMIT + OFFSET to paginate",
+    "σ = WHERE · π = SELECT columns · ⋈ = JOIN"
+   ],
+   "narracion": [
+    "Takeaway for the exam: D D L defines the structure and D M L handles the data. The restrictions are primary key, not null, unique, check, default and foreign key. Update and delete without where affect all rows. To paginate, limit with offset is used. And in relational algebra, sigma is where, pi is the columns of the select, and join joins tables. Success in your private life!"
+   ]
+  }
+ ]
+}

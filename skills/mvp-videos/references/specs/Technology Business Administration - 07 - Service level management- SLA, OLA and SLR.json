@@ -1,0 +1,238 @@
+{
+ "curso": "Technology Business Administration",
+ "tema": "Service level management: SLA, OLA and SLR",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Technology Business Administration · Topic 7",
+   "titulo": "Service level management: SLA, OLA and SLR",
+   "subtitulo": "Agree, measure and improve service levels",
+   "narracion": [
+    "In this video we see service level management: what the S L A, the O L A and the S L R are, what an example S L A contains, the S L A frameworks, and how it is monitored with reports."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Service level management",
+   "a": {
+    "tag": "Purpose",
+    "color": "verde",
+    "items": [
+     "Ensure **all current and planned services** are delivered",
+     "To **agreed upon and achievable goals**",
+     "**Define, agree and document** levels"
+    ]
+   },
+   "b": {
+    "tag": "What are you doing",
+    "color": "rojo",
+    "items": [
+     "**Monitor, report and review** levels",
+     "**Improve** service levels",
+     "Identify the **capacity** that can be delivered with what was planned"
+    ]
+   },
+   "narracion": [
+    "The purpose of service level management is to ensure that all current and planned services are delivered to agreed and achievable goals. Define, agree and document levels.",
+    "It also monitors, reports and reviews levels, improves them, and identifies the capacity that can actually be delivered as planned."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SLA, OLA, SLR and support contracts",
+   "columnas": [
+    "Term",
+    "What is",
+    "between whom"
+   ],
+   "filas": [
+    [
+     "SLA (Service Level Agreement)",
+     "You describe the service, goals and responsibilities",
+     "IT provider and customer"
+    ],
+    [
+     "OLA (Operational Level Agreement)",
+     "Agreement with another part of the same organization",
+     "IT provider and internal area"
+    ],
+    [
+     "SLR (Service Level Requirements)",
+     "Customer requirements for a new service",
+     "Client and level manager"
+    ],
+    [
+     "Support contract (underpinning)",
+     "Support SLA with external providers",
+     "IT provider and third party"
+    ]
+   ],
+   "nota": "SLA = master agreement · measures performance and establishes service guarantee",
+   "narracion": [
+    "The terms. The S L A, service level agreement: describes the service, documents the goals and specifies the responsibilities, between the IT provider and the customer. The O L A, operational level agreement: an agreement with another part of the same organization. The S L R, service level requirements: what the customer needs from a new service. And support contracts support the S L A with third-party providers. The S L A is the main agreement, it measures performance and establishes the service guarantee."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SLA Example: Production Planning System",
+   "columnas": [
+    "Section",
+    "Agreed goal"
+   ],
+   "filas": [
+    [
+     "Service hours",
+     "24/7; maintenance 2–5 a.m. weekdays, max. 5 hours per week"
+    ],
+    [
+     "Availability",
+     "Restore in 2 hours; max. 3 unplanned falls per week"
+    ],
+    [
+     "Incidents",
+     "P1: 2 h · P2: 8 h · P3: 48 h · P4: planned work"
+    ],
+    [
+     "Ability",
+     "Max. 100 concurrent users; response ≤ 2s"
+    ],
+    [
+     "Continuity and support",
+     "Disaster: restore in 2 hours · service desk 8 a.m.–6 p.m."
+    ]
+   ],
+   "nota": "Reports: monthly report of levels vs goals; review on second monday",
+   "narracion": [
+    "Example of S L A for the production planning system. Schedule: twenty-four seven, with planned maintenance from two to five in the morning on weekdays, up to five hours per week. Availability: restore in two hours, with a maximum of three unplanned outages per week. Incidents: P one in two hours, P two in eight hours, P three in forty-eight hours, and P four is planned work. Capacity: up to one hundred concurrent users and response time of maximum two seconds. Continuity: in a disaster, restore in two hours, and the service desk is open from eight in the morning to six in the afternoon. The reports are monthly, comparing levels against goals."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SLA frameworks",
+   "columnas": [
+    "guy",
+    "Features"
+   ],
+   "filas": [
+    [
+     "Service based",
+     "A fixed service for everyone: the customer takes it or leaves it"
+    ],
+    [
+     "Client-based",
+     "The SLA is created according to what each client requests"
+    ],
+    [
+     "corporate level",
+     "Applies to the entire organization"
+    ],
+    [
+     "Client level",
+     "Adjusts to each client or client level"
+    ],
+    [
+     "Service level",
+     "The same service in different sizes according to demand and patterns"
+    ]
+   ],
+   "nota": "Other terms: support contracts, SLR, customer satisfaction, service improvement plan",
+   "narracion": [
+    "The S L A frameworks. Service based: a fixed service for all, the customer takes it or leaves it. Client-based: the S L A is put together according to what each client requests. Corporate level: applies to the entire organization. Client level: adjusts to each client. And level of service: the same service in different sizes, depending on demand and patterns."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "SLR (Service Level Requirements) Activity",
+   "pasos": [
+    {
+     "titulo": "The manager understands the client's activities",
+     "texto": ""
+    },
+    {
+     "titulo": "Check with the IT provider if the requirements are achievable",
+     "texto": ""
+    },
+    {
+     "titulo": "Negotiate with the client at an achievable and affordable level",
+     "texto": ""
+    },
+    {
+     "titulo": "Document SLA and monitor with traffic light",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The activity of S L R. The level manager understands the client's business activities.",
+    "Return to the IT provider to establish whether the requirements are achievable.",
+    "Negotiate with the client the level that is achievable and affordable.",
+    "And the S L A is documented, and monitored with a traffic light of measures, which makes it easier to see the execution of the service and can measure customer satisfaction."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An OLA is an agreement between the IT provider and:",
+   "opciones": [
+    "The external client",
+    "An external provider",
+    "Another part of the same organization",
+    "the bank"
+   ],
+   "correcta": "c",
+   "explicacion": "The OLA is internal: with another part of the same organization.",
+   "explicacion_voz": "The OLA is internal: with another part of the same organization."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is an SLR?",
+   "opciones": [
+    "Customer service level requirements",
+    "A contract with an external provider",
+    "A financial report",
+    "A type of incident"
+   ],
+   "correcta": "a",
+   "explicacion": "SLR = Service Level Requirements: what the customer needs.",
+   "explicacion_voz": "SLR = Service Level Requirements: what the customer needs."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the example SLA, a P1 incident (critical service interruption) must be restored to:",
+   "opciones": [
+    "48 hours",
+    "8 hours",
+    "24 hours",
+    "2 hours"
+   ],
+   "correcta": "d",
+   "explicacion": "P1 = 2 hours; P2 = 8 hours; P3 = 48 hours.",
+   "explicacion_voz": "P1 = 2 hours; P2 = 8 hours; P3 = 48 hours."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A 24/7 SLA allows for planned maintenance of 5 hours per week. One week there was an unplanned 2 hour crash. (a) How many hours of service are there in the week? (b) Calculate the availability for that week. (c) Which agreement would you use with the internal networking area and which with a cloud provider?",
+   "narracion_enunciado": "An S L A of twenty-four seven allows for planned maintenance of five hours per week. One week there was an unplanned two-hour crash. How many hours of service are there in the week. Calculate availability for that week. And which agreement would you use with the internal networking area and which with a cloud provider.",
+   "solucion": [
+    "Week = 24 × 7 = 168 hours · minus 5 planned hours → **163 hours of service**",
+    "Disponibilidad = (163 − 2) / 163 = **98.77 %**",
+    "With the internal network area → **OLA**",
+    "With the cloud provider → **support contract (underpinning)**"
+   ],
+   "narracion_solucion": [
+    "The week is twenty-four times seven: one hundred and sixty-eight hours, minus five planned: one hundred and sixty-three hours of service. The availability is one hundred sixty-three minus two, between one hundred sixty-three: ninety-eight point seventy-seven percent. With the internal networking area, an O L A is used, and with the cloud provider, a support contract, or underpinning contract."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**SLA**: supplier-customer agreement, goals and responsibilities",
+    "**OLA**: agreement with another **internal** area",
+    "**SLR**: customer requirements for a new service",
+    "Marcos: **service, client, corporate, level**",
+    "Monitoring with **traffic light** and monthly reports"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The S L A is the agreement between supplier and customer, with goals and responsibilities. The O L A is an agreement with another internal area. The S L R are the customer's requirements for a new service. The frameworks are by service, by client, corporate and by level. And it is monitored with a traffic light and monthly reports."
+   ]
+  }
+ ]
+}

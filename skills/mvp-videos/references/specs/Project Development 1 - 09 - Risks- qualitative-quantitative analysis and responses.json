@@ -1,0 +1,268 @@
+{
+ "curso": "Project Development 1",
+ "tema": "Risks: qualitative/quantitative analysis and responses",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Project Development 1 · Topic 9",
+   "titulo": "Risks: analysis and responses",
+   "subtitulo": "How project risks are identified, qualified and responded to",
+   "narracion": [
+    "In this video we see what a risk is, how it is written, how it is analyzed qualitatively and quantitatively, how the rating and risk score are calculated, and the response strategies."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "What is a risk?",
+   "a": {
+    "tag": "Threat (negative effect)",
+    "color": "rojo",
+    "items": [
+     "Event or condition **uncertain**",
+     "Affects at least one objective: time, cost, scope or quality",
+     "If it happens, it becomes a **problem**"
+    ]
+   },
+   "b": {
+    "tag": "Opportunity (positive effect)",
+    "color": "verde",
+    "items": [
+     "Event or condition **uncertain**",
+     "Same scope: time, cost, scope or quality",
+     "If it happens, it becomes a **benefit**",
+     "If the risk has already occurred, it is an **issue** (fact)"
+    ]
+   },
+   "narracion": [
+    "A risk is an uncertain event or condition that, if it occurs, affects at least one objective: time, cost, scope, or quality. If the effect is negative it is a threat, and if it occurs it becomes a problem.",
+    "If the effect is positive it is an opportunity, and if it occurs it becomes a benefit. And when the risk has already occurred, it stops being a risk and becomes an issue or fact, an issue."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "How to write at risk",
+   "a": {
+    "tag": "Correct",
+    "color": "verde",
+    "items": [
+     "**If** <uncertain event> occurs, **task may** <impact>",
+     "Ex: If the supplier delivers late, the task may finish late",
+     "Indicate **what** the risk is and its effect"
+    ]
+   },
+   "b": {
+    "tag": "Incorrect",
+    "color": "rojo",
+    "items": [
+     "“There is a risk of finishing late”",
+     "“There is a risk that it will be more expensive”",
+     "Only mention the **impact**, not the cause"
+    ]
+   },
+   "narracion": [
+    "The correct wording is: if such an uncertain event occurs, the task can have such an impact. For example, if the supplier delivers late, the task may finish late. Indicates what the risk is and its effect.",
+    "It is incorrect to say there is a risk of finishing late, or of it being more expensive: they only mention the impact, not the cause."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Qualitative vs quantitative analysis",
+   "a": {
+    "tag": "Qualitative",
+    "color": "verde",
+    "items": [
+     "**Probability** (cannot be 0)",
+     "**Impact** on agreed scale (high/medium/low, 1–5…)",
+     "Used to create categories"
+    ]
+   },
+   "b": {
+    "tag": "Quantitative",
+    "color": "rojo",
+    "items": [
+     "Impact on **days** of the schedule",
+     "Impact on **money** of the budget",
+     "It must be **coherent** with the qualitative",
+     "High impact → significant delay or cost"
+    ]
+   },
+   "narracion": [
+    "Qualitative analysis assigns probability, which cannot be zero, and impact, on a scale agreed upon by the team. It is used to create categories.",
+    "Quantitative analysis measures the impact in days of the schedule and in dollars of the budget, and must be consistent with the qualitative analysis: a high impact implies a significant delay or cost, or affecting the critical path."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "P × I rating (example 1–5 scale)",
+   "columnas": [
+    "risk",
+    "P",
+    "I",
+    "P × I",
+    "Category"
+   ],
+   "filas": [
+    [
+     "R1 threatens",
+     "4",
+     "5",
+     "20",
+     "Extreme"
+    ],
+    [
+     "R2 threatens",
+     "3",
+     "3",
+     "9",
+     "High"
+    ],
+    [
+     "R3 threatens",
+     "2",
+     "2",
+     "4",
+     "Moderate"
+    ],
+    [
+     "R4 opportunity",
+     "3",
+     "2",
+     "−6",
+     "Moderate"
+    ]
+   ],
+   "nota": "Example categories: low 1–3 · moderate 4–6 · high 8–12 · extreme 15–25 · risk score = 20 + 9 + 4 − 6 = 27",
+   "narracion": [
+    "The rating is probability by impact. In this example with a scale of one to five: R1, four times five, twenty, extreme. R2, three times three, nine, stop. R3, two for two, four, moderate. And R4 is an opportunity: three times two, six, with a negative sign; To classify, the absolute, moderate value is used. The project risk score adds the threats and subtracts the opportunities: twenty plus nine plus four minus six, twenty-seven."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Response strategies",
+   "columnas": [
+    "Answer",
+    "What are you doing"
+   ],
+   "filas": [
+    [
+     "**Escalar**",
+     "Passes the risk to a higher level (program or organization)"
+    ],
+    [
+     "**Evitar**",
+     "Change the process or deliverable to eliminate the risk"
+    ],
+    [
+     "**Transferir**",
+     "Passes it on to someone else: insurance or provider"
+    ],
+    [
+     "**Mitigar**",
+     "Add actions that reduce probability, impact, or both"
+    ],
+    [
+     "**Aceptar**",
+     "Active (contingency reserve) or passive (no action)"
+    ]
+   ],
+   "nota": "Opportunities: exploit · improve · share · scale · accept",
+   "narracion": [
+    "Responses to a threat. Escalate: Moving the risk to a higher level, such as the program or organization. Avoid: Change the process or deliverable to eliminate the risk. Transfer: Pass it to another entity, such as an insurer or provider. Mitigate: Add actions that reduce the probability, the impact, or both. And accept: actively, with a contingency reserve, or passively, without any action. For opportunities it is exploited, improved, shared, scaled or accepted."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "After answering",
+   "a": {
+    "tag": "Derived risks",
+    "color": "rojo",
+    "items": [
+     "**Residual**: what remains after mitigating",
+     "**Secondary**: new risk caused by mitigation",
+     "They are recorded and monitored"
+    ]
+   },
+   "b": {
+    "tag": "Not everything is answered",
+    "color": "verde",
+    "items": [
+     "Reply adds **tasks and costs**",
+     "There may be a lack of time or resources",
+     "Sometimes responding costs **more** than the impact",
+     "An **owner** monitors and updates the registry"
+    ]
+   },
+   "narracion": [
+    "Residual risk is what remains after mitigation. Secondary risk is a new risk that arises from implementing mitigation. Both are recorded and monitored.",
+    "Nor are all risks responded to: responding adds tasks and costs, time or resources may be lacking, and sometimes responding costs more than the impact. Each risk has an owner who monitors it and updates the registry."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is a correct wording of a risk?",
+   "opciones": [
+    "There is a risk of finishing late",
+    "The project will be more expensive",
+    "There will be delays",
+    "If the supplier delivers late, the task may finish late"
+   ],
+   "correcta": "d",
+   "explicacion": "Includes the uncertain event and its impact on the task.",
+   "explicacion_voz": "Includes the uncertain event and its impact on the task."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Taking out insurance for a risk is a response to:",
+   "opciones": [
+    "Avoid",
+    "Transfer",
+    "Mitigate",
+    "passively accept"
+   ],
+   "correcta": "b",
+   "explicacion": "Transfer passes the risk to another entity, such as an insurer.",
+   "explicacion_voz": "Transfer passes the risk to another entity, such as an insurer."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Threats with a rating of 20 and 9, and an opportunity with a rating of 4. The risk score is:",
+   "opciones": [
+    "25",
+    "33",
+    "17",
+    "29"
+   ],
+   "correcta": "a",
+   "explicacion": "The chances remain: 20 + 9 − 4 = 25.",
+   "explicacion_voz": "The chances remain: 20 + 9 − 4 = 25."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "Scale 1–5. R1 threat: P = 3, I = 4. R2 threat: P = 2, I = 5. R3 opportunity: P = 4, I = 2. (a) Rating of each risk. (b) Risk score. (c) R1 is mitigated and its probability drops to 1: new risk score?",
+   "narracion_enunciado": "Scale from one to five. R1 is a threat with probability three and impact four. R2 is a threat with probability two and impact five. R3 is an opportunity with probability four and impact two. Calculate the rating of each risk, the risk score, and the new risk score if R1 is mitigated and its probability drops to one.",
+   "solucion": [
+    "R1 = 3 × 4 = **12** · R2 = 2 × 5 = **10** · R3 = 4 × 2 = 8, with negative sign = **−8**",
+    "Risk score = 12 + 10 − 8 = **14**",
+    "Mitigando R1: 1 × 4 = **4**",
+    "New risk score = 4 + 10 − 8 = **6**",
+    "Review if the mitigation creates a **secondary risk** and what remains as **residual**"
+   ],
+   "narracion_solucion": [
+    "R1 is three times four: twelve. R2 is two times five: ten. R3 is four times two: eight, but since it is opportunity it counts negative. The risk score is twelve plus ten minus eight: fourteen. By mitigating R1, the probability drops to one and the score is one out of four: four. The new risk score is four plus ten minus eight: six. In addition, it is necessary to review whether the mitigation creates a secondary risk and what residual risk remains."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Risk = **uncertain** event; if it happens it is an **issue**",
+    "Wording: **If** <event> **task can** <impact>",
+    "Grade = **P × I** · opportunities subtract from **risk score**",
+    "Answers: **escalate, avoid, transfer, mitigate, accept**",
+    "**Residual** (remains) · **secondary** (new) · not everything is answered"
+   ],
+   "narracion": [
+    "Takeaway to the exam: a risk is an uncertain event, and if it occurs it is an issue. It is worded: if such an event occurs, the task can have such an impact. The rating is probability by impact, and the opportunities subtract from the risk score. The answers are escalate, avoid, transfer, mitigate and accept. The residual risk is what remains, the secondary risk is new, and not all risks are responded to."
+   ]
+  }
+ ]
+}

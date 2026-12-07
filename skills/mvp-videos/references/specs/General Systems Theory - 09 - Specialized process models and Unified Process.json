@@ -1,0 +1,176 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Specialized process models and Unified Process",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 9",
+   "titulo": "==specialized== Models and Unified Process",
+   "subtitulo": "Prototypes · spiral · components · formal methods · aspects · Unified Process",
+   "narracion": [
+    "Review of general systems theory. Topic nine: specialized process models and the Unified Process. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Evolutionary models: prototypes and spiral",
+   "a": {
+    "tag": "Prototypes",
+    "color": "verde",
+    "items": [
+     "The client defines **general objectives**, but not detailed requirements",
+     "**Quick design** of what is visible to the user (interface, screens)",
+     "Requirements are evaluated and **refined**",
+     "**Risk:** the prototype becomes a low quality product"
+    ]
+   },
+   "b": {
+    "tag": "Spiral (Boehm)",
+    "items": [
+     "Combine the **iteration of prototypes** with the **systematic nature of the waterfall**",
+     "**cyclical** growth: more definition and **less risk**",
+     "**Anchor reference points** to ensure participant engagement",
+     "Increasingly complete **evolutionary** deliveries"
+    ]
+   },
+   "narracion": [
+    "In prototypes, the client defines general objectives but not detailed requirements. A quick design is made of what the user sees, the requirements are evaluated and refined. The risk is that the prototype becomes the product, with low quality.",
+    "Boehm's spiral model combines the iteration of prototypes with the systematic nature of the waterfall. It has a cyclical approach that increases definition and reduces risk, with anchoring reference points to ensure participant commitment."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Specialized process models",
+   "columnas": [
+    "model",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Component Based",
+     "Evolutionary and iterative, like the spiral; build with **premade fragments**; look for **reuse** (less time and cost)"
+    ],
+    [
+     "Formal methods",
+     "**Rigorous mathematical specification**; eliminates ambiguity and inconsistency; looks for **defect-free** software; expensive and requires training"
+    ],
+    [
+     "Aspect-oriented",
+     "Defines **global concerns** (security, fault tolerance, concurrency) that cut across the architecture; better **separation of responsibilities**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Component-based development is evolutionary and iterative, like spiral, but it builds with prefabricated fragments, seeking reuse, which reduces time and cost.",
+    "Formal methods use a rigorous mathematical specification; They eliminate ambiguity and inconsistency and seek defect-free software, but they are expensive and require training. And aspect-oriented development defines overarching concerns, such as security or fault tolerance, that cut through the architecture, to better separate responsibilities."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "The Unified Process (Jacobson, Booch, Rumbaugh)",
+   "items": [
+    "Process **use case driven**, **architecture centric**, **iterative and incremental**",
+    "Take the best of traditional models and **agile principles**",
+    "Highlights communication with the client (**use case**) and the importance of **architecture**"
+   ],
+   "narracion": [
+    "The Unified Process, by Jacobson, Booch, and Rumbaugh, is a use case-driven, architecture-focused, iterative, and incremental process. It takes the best of traditional models and agile principles, highlighting customer communication through use cases and the importance of architecture."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "The five phases of the Unified Process",
+   "pasos": [
+    {
+     "titulo": "1.Conception",
+     "texto": "communication and planning: preliminary use cases, tentative architecture, resources and risks"
+    },
+    {
+     "titulo": "2. Preparation",
+     "texto": "planning and modeling: refine use cases and architecture (5 views); architecture baseline"
+    },
+    {
+     "titulo": "3. Construction",
+     "texto": "components are manufactured or acquired; code, unit testing, integration and acceptance testing"
+    },
+    {
+     "titulo": "4. Transition",
+     "texto": "end users test and report defects; manuals and guides for launching"
+    },
+    {
+     "titulo": "5. Production",
+     "texto": "use is monitored, operation is supported and defects and changes are evaluated"
+    }
+   ],
+   "narracion": [
+    "The five phases. Conception: communication and planning, with preliminary use cases, tentative architecture, resources and risks. Elaboration: planning and modeling, which refines the use cases and architecture with five views.",
+    "Construction: components are created or acquired, with code, unit tests, integration and acceptance tests. Transition: End users test and report defects, and manuals are prepared for release. And production: use is monitored, operation is supported and defects and changes are evaluated."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What evolutionary model, proposed by Boehm, combines prototyping with the systematic nature of the waterfall and reduces risk in each cycle?",
+   "opciones": [
+    "waterfall",
+    "Incremental",
+    "Spiral",
+    "Formal methods"
+   ],
+   "correcta": "c",
+   "explicacion": "Boehm's spiral model: cycles that grow in definition and reduce risk.",
+   "explicacion_voz": "Boehm's spiral model grows in definition and reduces risk with each cycle."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The model that uses rigorous mathematical notation to specify and verify, searching for defect-free software, is:",
+   "opciones": [
+    "Component Based",
+    "Aspect-oriented",
+    "Prototypes",
+    "Formal methods"
+   ],
+   "correcta": "d",
+   "explicacion": "Formal methods: mathematical specification; expensive and requires training.",
+   "explicacion_voz": "Formal methods use a rigorous mathematical specification to search for defect-free software."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A characteristic of the Unified Process is to be:",
+   "opciones": [
+    "Linear and without iterations",
+    "Use case driven and architecture focused",
+    "Only for embedded software",
+    "No transition phase"
+   ],
+   "correcta": "b",
+   "explicacion": "The Unified Process is use case driven, architecture focused, iterative and incremental.",
+   "explicacion_voz": "The Unified Process is use case driven, architecture focused, iterative and incremental."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A company builds a banking system where errors are very costly and security cuts across all modules. (1) What specialized model is suitable to guarantee correctness? (2) What about modularizing security and logging? (3) They want to reuse a ready-made authentication module: what model? (4) In the Unified Process, in which phase is the architecture baseline established? ==Solve.==",
+   "narracion_enunciado": "Applied case. A company builds a banking system where errors are very costly and security cuts across all modules. One: what specialized model is best to guarantee correctness. Two: and to modularize security and logging. Three: they want to reuse a ready-made authentication module, what a model. And four: in the Unified Process, in which phase the baseline of the architecture is established. Solve.",
+   "solucion": [
+    "(1) **Formal methods**: mathematical specification for almost defect-free software",
+    "(2) **Aspect-oriented development**: security is a global concern",
+    "(3) **Component-based**: Reuse pre-made fragments",
+    "(4) **Elaboration**: the baseline demonstrates the feasibility of the architecture"
+   ],
+   "narracion_solucion": "Proposal. One: formal methods, with mathematical specification. Two: aspect-oriented development, because security is a global concern. Three: component-based development, which reuses pre-made fragments. And four: the development phase, where the baseline demonstrates the viability of the architecture."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Prototypes:** refine requirements; quality risk",
+    "**Spiral:** cycles that reduce risk, with anchor points",
+    "**Specialized:** components (reuse), formal (rigor), aspects (global concerns)",
+    "**Unified Process:** use cases, architecture, iterative and incremental",
+    "**5 phases:** conception, elaboration, construction, transition, production"
+   ],
+   "narracion": [
+    "To take the exam. Prototypes refine requirements, with quality risk. Spiral: cycles that reduce risk, with anchor points. Specialized: components, for reuse; formal, by rigor; and aspects, for global concerns. The Unified Process is use case driven, architecture focused, iterative and incremental. And its five phases are conception, elaboration, construction, transition and production."
+   ]
+  }
+ ]
+}

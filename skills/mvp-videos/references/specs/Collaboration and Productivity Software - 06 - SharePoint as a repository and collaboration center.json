@@ -1,0 +1,175 @@
+{
+ "curso": "Collaboration and Productivity Software",
+ "tema": "SharePoint as a repository and collaboration center",
+ "aviso": "Based on course syllabus, case exam and general knowledge (no lecture slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Collaboration and Productivity Software · Topic 6",
+   "titulo": "SharePoint as a repository and collaboration center",
+   "subtitulo": "Sites, libraries, lists and their integration with other tools",
+   "narracion": [
+    "In this video we see how SharePoint is used as a central repository and collaboration center: sites, version controlled libraries, lists, collaborative documentation and integrations."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "SharePoint components in the project",
+   "columnas": [
+    "components",
+    "What is it for?"
+   ],
+   "filas": [
+    [
+     "**Project site**",
+     "Home page: objectives, members and vision"
+    ],
+    [
+     "**Bibliotecas**",
+     "Documents with version control and permissions"
+    ],
+    [
+     "**Listas**",
+     "Change logging and task tracking"
+    ],
+    [
+     "**Wiki / manual**",
+     "Collaborative documentation and FAQs"
+    ],
+    [
+     "**Views and dashboards**",
+     "Visible progress for the entire team"
+    ]
+   ],
+   "nota": "SharePoint acts as a project centralizer and knowledge base for the virtual office",
+   "narracion": [
+    "The SharePoint components in the project. The project site, with a home page that shows objectives, members and vision. Libraries, with documents, version control and permissions. Lists, for recording changes and tracking tasks. The wiki and manual, for collaborative documentation and frequently asked questions. And the views and dashboards, which show the progress. SharePoint centralizes the project and functions as the knowledge base of the virtual office."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Libraries and lists",
+   "a": {
+    "tag": "Document Library",
+    "color": "verde",
+    "items": [
+     "Keep **files** organized",
+     "**Version control**: change history",
+     "**Metadata** for sorting and searching",
+     "**Permits** per person or group"
+    ]
+   },
+   "b": {
+    "tag": "List",
+    "color": "rojo",
+    "items": [
+     "Stores structured **records** (columns)",
+     "Ex: **changelog** or tasks",
+     "**Filtered and graphical views**",
+     "Can trigger an **approval flow**"
+    ]
+   },
+   "narracion": [
+    "A document library keeps files organized, with version control that preserves the history of changes, metadata for sorting and searching, and permissions by person or group.",
+    "A list stores column-structured records, such as a change log or task log, with filtered and graphical views, and can trigger an approval flow."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Ecosystem integrations",
+   "nodos": [
+    {
+     "titulo": "Teams",
+     "texto": "Chat and site meetings"
+    },
+    {
+     "titulo": "OneDrive",
+     "texto": "Sync files"
+    },
+    {
+     "titulo": "SharePoint",
+     "texto": "Central repository"
+    },
+    {
+     "titulo": "Power Automate",
+     "texto": "Approval flows"
+    },
+    {
+     "titulo": "Power BI",
+     "texto": "Dashboards"
+    }
+   ],
+   "pie": "SharePoint connects communication, files, automation and analytics in a single ecosystem",
+   "narracion": [
+    "SharePoint integrates with other tools. With Teams, for site chat and meetings. With OneDrive, which syncs files. With Power Automate, for approval flows. And with Power B I, for dashboards. This connects communication, files, automation and analysis in a single ecosystem."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Version control of a library allows:",
+   "opciones": [
+    "Send mass emails",
+    "Preserve history and recover previous versions",
+    "Create automatic charts",
+    "Calculate payroll"
+   ],
+   "correcta": "b",
+   "explicacion": "Saves every change to the document.",
+   "explicacion_voz": "Saves every change to the document."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "To register change requests with approval, in SharePoint you use:",
+   "opciones": [
+    "to wiki",
+    "An image library",
+    "An empty place",
+    "A list with Power Automate flow"
+   ],
+   "correcta": "d",
+   "explicacion": "The list saves the record; Power Automate manages approval.",
+   "explicacion_voz": "The list saves the record; Power Automate manages approval."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What tool integrates with SharePoint for dashboards?",
+   "opciones": [
+    "Power BI",
+    "Zoom",
+    "Trello",
+    "I look"
+   ],
+   "correcta": "a",
+   "explicacion": "Power BI shows indicators for lists and libraries.",
+   "explicacion_voz": "Power B I shows indicators for lists and libraries."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A remote team should use SharePoint as the hub of their digital office. (a) What should the project site have? (b) How would you organize documents and what feature prevents losing versions? (c) How would you manage changes with approval and how would you show progress?",
+   "narracion_enunciado": "A remote team should use SharePoint as the hub of their digital office. What the project site should have. How would you organize the documents and what feature prevents losing versions. And how you would manage changes with approval and how you would show progress.",
+   "solucion": [
+    "Site: **home page** with objectives, members and vision",
+    "Documents: **libraries** organized with **permissions** and **metadata**",
+    "Avoid losing versions: **version control**",
+    "Changes: **changelog list** + **approval flow** in Power Automate",
+    "Preview: **task list** with views and **dashboard in Power BI**"
+   ],
+   "narracion_solucion": [
+    "The site must have a home page with objectives, members and vision. Documents are organized into libraries with permissions and metadata, and version control prevents losing versions. Changes are managed with a changelog list and approval flow in Power Automate. And the progress is shown with a list of tasks with views and a dashboard in Power B I."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Site**: home page with objectives, members, vision",
+    "**Libraries**: versions, metadata, permissions",
+    "**Lists**: changes and tasks, with views",
+    "Integrates **Teams, OneDrive, Power Automate, Power BI**",
+    "Centralize the project: **knowledge base**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: The SharePoint site has a home page with objectives, members, and vision. Libraries provide versions, metadata, and permissions. Lists manage changes and tasks with views. It integrates with Teams, OneDrive, Power Automate and Power B I. And it centralizes the project as a knowledge base."
+   ]
+  }
+ ]
+}

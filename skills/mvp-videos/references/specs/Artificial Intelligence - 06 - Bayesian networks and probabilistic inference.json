@@ -1,0 +1,216 @@
+{
+ "curso": "Artificial Intelligence",
+ "tema": "Bayesian networks and probabilistic inference",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Artificial Intelligence · Topic 6",
+   "titulo": "Bayesian networks and probabilistic inference",
+   "subtitulo": "Reasoning under uncertainty with graphs and probabilities",
+   "narracion": [
+    "In this video we see Bayesian networks: Bayes' theorem, graph structure and conditional probability tables, conditional independence, and inference by enumeration with a numerical example."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Probability bases",
+   "formulas": [
+    {
+     "nombre": "Bayes theorem",
+     "expr": "P(A | B) = P(B | A) · P(A) / P(B)",
+     "nota": "posterior = plausibility × a priori / evidence"
+    },
+    {
+     "nombre": "Total probability",
+     "expr": "P(B) = Σ P(B | Aᵢ) · P(Aᵢ)",
+     "nota": "Aᵢ: mutually exclusive and exhaustive events"
+    },
+    {
+     "nombre": "chain rule",
+     "expr": "P(x₁, …, xₙ) = Π P(xᵢ | x₁, …, xᵢ₋₁)",
+     "nota": "Always valid; Bayesian networks simplify it"
+    }
+   ],
+   "narracion": [
+    "Bayes' theorem says that the probability of A given B is the probability of B given A, times that of A, between that of B: the posterior is the likelihood times the a priori, between the evidence. Total probability sums over exclusive and exhaustive events. And the chain rule factors a joint as the product of conditional probabilities. Bayesian networks simplify this factorization."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Bayesian network",
+   "items": [
+    "**Directed Acyclic Graph (DAG)**: nodes = variables, arrows = direct influence",
+    "Each node has a **conditional probability table (CPT)** given its parents",
+    "**Factorization**: P(x₁,…,xₙ) = Π P(xᵢ | parents(xᵢ))",
+    "Each variable is **independent of its non-descendants** given its parents",
+    "Saves parameters: **O(n·2^k)** instead of **2ⁿ**"
+   ],
+   "narracion": [
+    "A Bayesian network is an acyclic directed graph, where the nodes are variables and the arrows indicate direct influence. Each node has a conditional probability table given its parents. The joint is factored as the product of the probability of each variable given its parents. Each variable is independent of its non-descendants given its parents, and that saves parameters: n times two to the k, with k parents, instead of two to the n."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Three basic structures",
+   "columnas": [
+    "Structure",
+    "shape",
+    "independence"
+   ],
+   "filas": [
+    [
+     "chain",
+     "X → Y → Z",
+     "X ⊥ Z | And (note Y blocks the way)"
+    ],
+    [
+     "Bifurcation (common cause)",
+     "X ← Y → Z",
+     "X ⊥ Z | Y"
+    ],
+    [
+     "Collider (common effect)",
+     "X → Y ← Z",
+     "X ⊥ Z, but observing Y makes them dependent"
+    ]
+   ],
+   "nota": "Collider: 'explaining away' (explaining the effect with one cause rules out the other)",
+   "narracion": [
+    "There are three basic structures. In the chain, X to Y to Z, notice Y blocks the path. At the fork, with common cause, too. In the collider, X to Y and Z to Y, X and Z are independent, but if Y, or a descendant, is observed, they become dependent. It is the effect of explaining: explaining the effect with one causes rules out the other."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: theft (B) → alarm (A) ← earthquake (E)",
+   "columnas": [
+    "Variable",
+    "Probability"
+   ],
+   "filas": [
+    [
+     "P(B) · P(E)",
+     "0.01 · 0.02"
+    ],
+    [
+     "P(A | B, E) · P(A | B, ¬E)",
+     "0.95 · 0.94"
+    ],
+    [
+     "P(A | ¬B, E) · P(A | ¬B, ¬E)",
+     "0.29 · 0.001"
+    ],
+    [
+     "Joint",
+     "P(B,E,A) = P(B)·P(E)·P(A | B,E)"
+    ]
+   ],
+   "nota": "Question: If the alarm goes off, what is P(B | A)?",
+   "narracion": [
+    "In the example, a burglary B and an earthquake E cause alarm A. The probability of theft is zero point zero one, and the probability of an earthquake is zero point zero two. The alarm sounds with probability zero point ninety-five if there is a robbery and an earthquake, zero point ninety-four with a robbery without an earthquake, zero point twenty-nine with an earthquake without theft, and zero point zero zero one without any. The joint is the product of P of B, P of E and P of A given B and E. The question is: if the alarm sounds, what is the probability of theft?"
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Inference by enumeration",
+   "columnas": [
+    "Term",
+    "Calculation",
+    "Worth"
+   ],
+   "filas": [
+    [
+     "P(A, B)",
+     "0.01·[0.02·0.95 + 0.98·0.94]",
+     "0.009402"
+    ],
+    [
+     "P(A, ¬B)",
+     "0.99·[0.02·0.29 + 0.98·0.001]",
+     "0.006712"
+    ],
+    [
+     "P(A)",
+     "0.009402 + 0.006712",
+     "0.016114"
+    ],
+    [
+     "P(B | A)",
+     "0.009402 / 0.016114",
+     "≈ 0.583"
+    ]
+   ],
+   "nota": "Normalize: P(B | A) = P(A, B) / [P(A, B) + P(A, ¬B)]",
+   "narracion": [
+    "By enumeration, it is added over the hidden variables. P of A and B is zero point zero one times the sum over earthquake: zero point zero two times zero point ninety-five plus zero point ninety-eight times zero point ninety-four, which gives zero point zero zero nine four zero two. P of A and not B is zero point ninety-nine times zero point zero two times zero point twenty-nine, plus zero point ninety-eight times zero point zero zero one, zero point zero zero six seven one two. The sum is zero point zero one six one one four, and the probability of theft given the alarm is zero point zero zero nine four zero two between that, about zero point five eighty-three."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The factorization of a Bayesian network is:",
+   "opciones": [
+    "P(x₁,…,xₙ) = Σ P(xᵢ)",
+    "P(x₁,…,xₙ) = P(x₁)",
+    "P(x₁,…,xₙ) = Π P(xᵢ | parents(xᵢ))",
+    "P(x₁,…,xₙ) = Π P(xᵢ)² "
+   ],
+   "correcta": "c",
+   "explicacion": "The joint is the product of each variable given its parents.",
+   "explicacion_voz": "The joint is the product of each variable given its parents."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The graph of a Bayesian network is:",
+   "opciones": [
+    "Directed and Acyclic (DAG)",
+    "Undirected and cyclical",
+    "always a tree",
+    "Complete and bidirectional"
+   ],
+   "correcta": "a",
+   "explicacion": "Nodes = variables; arrows = direct influence, no cycles.",
+   "explicacion_voz": "Nodes = variables; arrows = direct influence, no cycles."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In an X → Y ← Z collider, if Y is observed, then X and Z:",
+   "opciones": [
+    "They remain independent",
+    "They become dependent",
+    "They disappear",
+    "They become the same"
+   ],
+   "correcta": "b",
+   "explicacion": "Observing the common effect makes the causes dependent.",
+   "explicacion_voz": "Observing the common effect makes the causes dependent."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "With the example network, we already know that P(B | A) ≈ 0.583. If it is also known that there was an earthquake (E = true), calculate P(B | A, E) and explain the result.",
+   "narracion_enunciado": "With the example network, we already know that the probability of theft given the alarm is close to zero point five eighty-three. If it is also known that there was an earthquake, calculate the probability of theft given the alarm and the earthquake, and explain the result.",
+   "solucion": [
+    "P(A, B, E) = 0.01 · 0.02 · 0.95 = **0.00019**",
+    "P(A, ¬B, E) = 0.99 · 0.02 · 0.29 = **0.005742**",
+    "**P(B | A, E)** = 0.00019 / (0.00019 + 0.005742) ≈ **0.032**",
+    "Theft probability **drops from 0.58 to 0.03**",
+    "**Explaining away**: the earthquake explains the alarm, rules out the robbery"
+   ],
+   "narracion_solucion": [
+    "P of A, B and E is zero point zero one times zero point zero two times zero point ninety-five, zero point zero zero zero one nine. P of A, not B and E is zero point ninety-nine times zero point zero two times zero point twenty-nine, zero point zero zero five seven four two. So the probability of theft given the alarm and the earthquake is zero point zero zero zero one nine divided by the sum, close to zero point zero three two. The probability of theft drops from zero point fifty-eight to zero point zero three: it is the effect of explaining, because the earthquake explains the alarm and rules out the robbery."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Bayes**: posterior = plausibility × a priori / evidence",
+    "Bayesian network = **DAG + CPT**",
+    "**P(x₁,…,xₙ) = Π P(xᵢ | parents)**",
+    "Chain, fork and **collider (explaining away)**",
+    "Inference: **enumeration** and normalization"
+   ],
+   "narracion": [
+    "To bring to the exam: Bayes' theorem gives the posterior as likelihood by a priori between evidence. A Bayesian network is an acyclic directed graph with conditional probability tables, and the joint is the product of each variable given its parents. There are three structures, chain, fork and collider, for the purpose of explanation. And the inference is made by enumeration and normalization."
+   ]
+  }
+ ]
+}

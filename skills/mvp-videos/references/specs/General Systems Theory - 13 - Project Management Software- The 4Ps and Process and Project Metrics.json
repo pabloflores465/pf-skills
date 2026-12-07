@@ -1,0 +1,206 @@
+{
+ "curso": "General Systems Theory",
+ "tema": "Project Management Software: The 4Ps and Process and Project Metrics",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "General Systems Theory · Topic 13",
+   "titulo": "Project Management: The ==4 P== and Metrics",
+   "subtitulo": "Personnel · product · process · project · process and project metrics",
+   "narracion": [
+    "Review of general systems theory. Topic thirteen: software project management, the four Ps and process and project metrics. This video is based on the course syllabus, without class slides. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "The 4 P's of project management",
+   "columnas": [
+    "P",
+    "What it covers"
+   ],
+   "filas": [
+    [
+     "**Personal**",
+     "The **most important factor**: people, equipment and communication"
+    ],
+    [
+     "**Producto**",
+     "Scope and objectives: **what** will be built"
+    ],
+    [
+     "**Process**",
+     "Framework activities and process model to follow"
+    ],
+    [
+     "**Project**",
+     "Planning, monitoring and control: **time, cost and risks**"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The four Ps: personnel, the most important factor, with people, equipment and communication. Product, which defines scope and objectives. Process, which defines the framework activities and the model to follow. And project, which covers planning, monitoring and control of time, cost and risks."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Manage the project",
+   "items": [
+    "The scope, schedule and **resources** are **planned**",
+    "Progress against the plan is **monitored** and **correctives** are applied",
+    "**risks** and **changes** are managed",
+    "Good project: **clear objectives**, motivated team, communication and **measurements** to decide with data"
+   ],
+   "narracion": [
+    "Managing a project is planning the scope, schedule and resources; monitor progress against the plan and apply correctives; and manage risks and changes. A good project has clear objectives, a motivated team, communication and measurements to decide with data."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Measurements, metrics and indicators",
+   "columnas": [
+    "concept",
+    "Meaning"
+   ],
+   "filas": [
+    [
+     "**Medida**",
+     "**point** value of an attribute (e.g. 120 errors)"
+    ],
+    [
+     "**Metrics**",
+     "**quantitative** measure of the degree to which a system, component, or process has an attribute"
+    ],
+    [
+     "**Indicador**",
+     "Metric or combination that gives a **vision** of the process, project or product"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "Metrics allow you to **improve the process** and **control the project**.",
+   "narracion": [
+    "A measure is a point value of an attribute, such as one hundred and twenty errors. A metric is a quantitative measure of the degree to which a system, component, or process has an attribute. And an indicator is a metric or combination that gives a vision of the process, project or product. Metrics allow you to improve the process and control the project."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Process and project metrics",
+   "a": {
+    "tag": "Of process",
+    "color": "verde",
+    "items": [
+     "They are **strategic**: collected from **many projects** over time",
+     "They seek to **improve the process** of the organization",
+     "Example: errors found before delivering, **defects delivered**, effort, schedule"
+    ]
+   },
+   "b": {
+    "tag": "Project",
+    "items": [
+     "They are **tactics**: they help the manager to **adapt** the flow and tasks",
+     "They estimate **effort and cost**, track progress and **evaluate quality**",
+     "Example: **function points** and **lines of code**"
+    ]
+   },
+   "narracion": [
+    "Process metrics are strategic: they are collected from many projects over time to improve the organization's process, such as errors found before delivery and defects delivered.",
+    "Project metrics are tactical: they help the manager adapt flow and tasks, estimate effort and cost, track progress, and evaluate quality. For example, function points and lines of code."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Size and quality metrics",
+   "columnas": [
+    "Metrics",
+    "Idea"
+   ],
+   "filas": [
+    [
+     "Lines of code (LOC)",
+     "Measure **size** by lines; easy, but depends on the language"
+    ],
+    [
+     "Function Points (PF)",
+     "Measures the **functionality** delivered to the user; **language independent**"
+    ],
+    [
+     "Errors and defects",
+     "**Error:** found before delivering; **defect:** found **after** delivering"
+    ],
+    [
+     "DRE",
+     "**Defect removal efficiency** = E / (E + D); close to 1 is better"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The lines of code measure the size; They are easy to obtain, but depend on the language. Function points measure the functionality delivered to the user and are language independent.",
+    "An error is found before the software is delivered, and a defect is found after it is delivered. Defect removal efficiency, D R E, is errors over errors plus defects; The closer to you, the better."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What is, according to software project management, the most important factor of the 4 Ps?",
+   "opciones": [
+    "Product",
+    "process",
+    "Staff",
+    "Project"
+   ],
+   "correcta": "c",
+   "explicacion": "The staff is the most important factor.",
+   "explicacion_voz": "Staff is the most important factor of the four Ps."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A metric collected from many projects to improve the organization's process is a metric:",
+   "opciones": [
+    "Project",
+    "Of process",
+    "line of code",
+    "Tactical"
+   ],
+   "correcta": "b",
+   "explicacion": "Process metrics: strategic, from many projects, to improve the process.",
+   "explicacion_voz": "A process metric is strategic, and is collected from many projects to improve the process."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "If 90 errors are found before delivery and 10 defects afterwards, the DRE is:",
+   "opciones": [
+    "0,10",
+    "0,90",
+    "1,00",
+    "9,00"
+   ],
+   "correcta": "b",
+   "explicacion": "DRE = E / (E + D) = 90 / 100 = 0,90.",
+   "explicacion_voz": "The D R E is errors upon errors plus defects: ninety out of one hundred, that is, zero point ninety."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team delivers a system: they found 180 errors in testing and, once in production, users reported 20 defects. (1) Calculate the DRE. (2) Which of the 4 P's takes care of schedule and cost? (3) To estimate effort without relying on language, what size metric would you use? (4) Is tracking weekly progress a process or project metric? ==Solve.==",
+   "narracion_enunciado": "Applied case. A team delivers a system: they found one hundred and eighty errors in testing and, once in production, users reported twenty defects. One: calculate the D R E. Two: which of the four Ps takes care of schedule and cost. Three: to estimate effort without depending on language, what size metric would you use. Four: monitoring weekly progress is a process or project metric. Solve.",
+   "solucion": [
+    "(1) **DRE = 180 / (180 + 20) = 0,90**",
+    "(2) **Project**: planning, monitoring and control of time, cost and risks",
+    "(3) **Function points**: language independent",
+    "(4) **Project** (tactical): follows progress and allows correctives"
+   ],
+   "narracion_solucion": "Proposal. One: D R E is one hundred eighty divided by one hundred eighty plus twenty, equal to zero point ninety. Two: the P of project, which takes care of planning, monitoring and control of time, cost and risks. Three: function points, which are language independent. And four: it is a project, tactical metric, because it follows progress and allows for correctives."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**4 P:** personnel (the most important), product, process, project",
+    "**Measurement, metric, indicator**",
+    "**Process:** strategic, various projects; **project:** tactics, effort and progress",
+    "**LOC** (size) and **function points** (functionality)",
+    "**DRE = E / (E + D)**"
+   ],
+   "narracion": [
+    "To take the exam. The four Ps: personnel, which is the most important, product, process and project. Measurement, metric and indicator. Process metrics are strategic and multi-project; Those of project are tactics and effort and progress. Lines of code measure size, and function points measure functionality. And D R E is errors upon errors plus defects."
+   ]
+  }
+ ]
+}

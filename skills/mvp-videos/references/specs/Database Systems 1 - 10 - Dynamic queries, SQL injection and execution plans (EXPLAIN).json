@@ -1,0 +1,195 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Dynamic queries, SQL injection and execution plans (EXPLAIN)",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 10",
+   "titulo": "Queries ==dynamic==, SQL injection and EXPLAIN",
+   "subtitulo": "Build queries at runtime without opening the door to attacks · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: dynamic queries. We will see how queries are put together at runtime, the risk of S Q L injection, how to avoid it with prepared statements, and how to read an execution plan with explain. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Dynamic query in MySQL (class example)",
+   "codigo": "CREATE PROCEDURE sp_test_dynamic_sql(_min INT, _max INT)\nBEGIN\n  SET @s = CONCAT('SELECT * FROM authors WHERE id BETWEEN ',\n                  _min, ' AND ', _max);\n  PREPARE stmt1 FROM @s;\n  EXECUTE stmt1;\n  DEALLOCATE PREPARE stmt1;\nEND",
+   "nota": "**PREPARE** compiles the text · **EXECUTE** runs it · **DEALLOCATE PREPARE** releases. Useful when filters, tables or order changes.",
+   "narracion": [
+    "A dynamic query is a query whose text is assembled at runtime. In this class example, set assembles the text with concat, using the minimum and maximum parameters.",
+    "Prepare then compiles that text, execute executes it, and deallocate prepare releases the statement. It is useful when filters, tables or order changes depending on what the user requests."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Where is the SQL executed?",
+   "a": {
+    "tag": "in the database",
+    "titulo": "Stored procedure",
+    "items": [
+     "Less network traffic",
+     "Permissions by procedure",
+     "Logic reusable by various applications"
+    ]
+   },
+   "b": {
+    "tag": "in the app",
+    "color": "verde",
+    "titulo": "Model Layer (MVC)",
+    "items": [
+     "Easier to version and test",
+     "The SQL lives in the **Model**, separate from the view",
+     "Use prepared language statements"
+    ]
+   },
+   "pie": "Both options exist: it is decided by security, maintenance and performance.",
+   "narracion": [
+    "Dynamic SQL can be executed within the database, in a stored procedure, or in the application. There is less network traffic in the database and permissions can be given by procedure.",
+    "In the application, the S Q L lives in the model layer of the M V C pattern, and is easier to version and test. It is decided based on safety, maintenance and performance."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "The risk: SQL injection",
+   "codigo": "-- Unsafe code: user input is concatenated\n\"SELECT * FROM usuarios WHERE correo = '\" + entrada + \"'\"\n\n-- The attacker writes:   ' OR '1'='1\nSELECT * FROM users WHERE email = '' OR '1'='1'\n\n-- The condition is always true: it returns ALL users",
+   "nota": "User input is interpreted as **SQL code**, not data.",
+   "narracion": [
+    "The risk of concatenating is S Q L injection. Here the code joins the text that the user types into the query.",
+    "If the attacker types quote, or, quote one quote equals quote one, the condition is always true and the query returns all users. The input was interpreted as code S Q L, not as data."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "The solution: prepared statements with parameters",
+   "codigo": "PREPARE stmt FROM\n  'SELECT * FROM usuarios WHERE correo = ?';\nSET @c = 'ana@mail.com';\nEXECUTE stmt USING @c;\nDEALLOCATE PREPARE stmt;",
+   "nota": "The value travels as **data**, never as code. Complements with **validation** of the input and **least privilege** for the application user.",
+   "narracion": [
+    "The solution is prepared statements with parameters. The question mark marks the place of the value, and execute using it gives you the data separately.",
+    "Thus, even if the user writes quotes or reserved words, the value travels as data and never as code. It is complemented by validating the input and giving minimum privilege to the application user."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Read an execution plan with EXPLAIN",
+   "columnas": [
+    "field",
+    "What does it indicate?"
+   ],
+   "filas": [
+    [
+     "type: ALL",
+     "Full scan: scan the entire table"
+    ],
+    [
+     "type: const/ref/range",
+     "Use an index to search"
+    ],
+    [
+     "key",
+     "The index that the optimizer chose"
+    ],
+    [
+     "rows",
+     "Rows you plan to review"
+    ],
+    [
+     "Extra: Using filesort / temporary",
+     "Sort or use temporary table: expensive"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "Explain shows how the optimizer will execute a query. If the type is all, it is a full scan: it scans the entire table. If it is const, ref, or range, you are using an index.",
+    "The key column indicates which index you chose, and rows, how many rows you plan to review. And on top of that, using filesort or using temporary indicates that you sort or create a temporary table, and that's expensive."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Query optimization",
+   "items": [
+    "Avoid **SELECT ***: request only necessary columns",
+    "Filter early and use **indexes** in WHERE and in JOIN",
+    "Do not apply **functions** on indexed columns",
+    "Prefer **JOIN** over expensive correlated subqueries"
+   ],
+   "pie": "Always measure with EXPLAIN before and after changing a query.",
+   "narracion": [
+    "To optimize queries: avoid select asterisk and request only the necessary columns. Filter early and use indexes in where and joins.",
+    "Don't apply functions on indexed columns, and prefer a join to an expensive correlated subquery. And always measure with explain before and after changing a query."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A search engine creates the SQL by concatenating what the user writes. What is the main risk and its solution?",
+   "pregunta_voz": "A search engine creates the S Q L by concatenating what the user writes. What is the main risk and its solution?",
+   "opciones": [
+    "Slowness; add more indexes",
+    "SQLinjection; use prepared with statements parameters",
+    "Deadlocks; increase the isolation level",
+    "There is no risk if the table is small"
+   ],
+   "opciones_voz": "a: slow, and the solution is to add more indexes. b: S Q L injection, and the solution is to use prepared statements with parameters. c: deadlocks, and the solution is to raise the isolation level. d: there is no risk if the table is small.",
+   "correcta": "b",
+   "explicacion": "The input is executed as SQL code. The parameters treat it as data.",
+   "explicacion_voz": "When concatenating, the input is executed as S Q L code, and that is an injection. Prepared statements with parameters treat it as data."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An EXPLAIN shows type: ALL and rows: 2,844,047. What does it mean?",
+   "pregunta_voz": "An explain shows type equal to all and rows equal to two million eight hundred forty-four thousand forty-seven. What does it mean?",
+   "opciones": [
+    "Use a unique index",
+    "The result has exactly 2.8 million rows",
+    "There is a syntax error",
+    "Scan the entire table (full scan)"
+   ],
+   "opciones_voz": "a: Use a unique index. b: the result has exactly two point eight million rows. c: there is a syntax error. d: scans the entire table, that is, a full scan.",
+   "correcta": "d",
+   "explicacion": "type ALL = full scan; rows is the estimate of rows to review.",
+   "explicacion_voz": "The type all means full scan: the engine scans the entire table. And rows is just an estimate of the rows you will check, not the size of the result."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The user chooses which column to sort a report by. How do you set the ORDER BY safely?",
+   "pregunta_voz": "The user chooses which column to sort a report by. How is the order set up safely?",
+   "opciones": [
+    "Validating against a whitelist of allowed columns",
+    "Directly concatenating the received text",
+    "With a parameter? for column name",
+    "With SELECT * and sorting in the app"
+   ],
+   "opciones_voz": "a: validating against a whitelist of allowed columns. b: directly concatenating the received text. c: with a question parameter for the column name. d: with select asterisk and sorting in the application.",
+   "correcta": "a",
+   "explicacion": "The parameters? They are for values, not column names: use a whitelist.",
+   "explicacion_voz": "Parameters are for values, not column names. For order by, the text is validated against a white list of allowed columns."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A product finder has optional filters (name, category, price) and order chosen by the user. Concatenate everything, and with the name ' OR '1'='1 list all the products. Also it takes 8 s: EXPLAIN shows type ALL. ==Correct the layout.==",
+   "narracion_enunciado": "Applied case. A product finder has optional filters, by name, category and price, and the order is chosen by the user. The code concatenates everything, and with the name quote or quote one quote equals quote one it lists all the products. Plus it takes eight seconds, and explain shows type all. Correct the design.",
+   "solucion": [
+    "**Prepared statements:** values with `?` and `EXECUTE ... USING`, without concatenating",
+    "Order and columns: **whitelist** (e.g. `name`, `price`), never free text",
+    "Optional filters: each condition is added **with its `?`** only if the filter comes",
+    "Application user with **least privilege**: only SELECT on products",
+    "Performance: index in category and price and confirm with **EXPLAIN** that it is no longer ALL"
+   ],
+   "narracion_solucion": "Proposal. First, use prepared statements: the values are with a question mark and execute using, without concatenating. The order and columns are validated against a white list, for example name and price, never with free text. Optional filters are added to the query text one by one, each with its parameter, only when the filter comes. The application user must have minimum privilege, only select on products. And for performance, an index is created on category and price, and it is confirmed with explain that there is no longer a full scan."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Dynamic query:** CONCAT + PREPARE → EXECUTE → DEALLOCATE",
+    "Concatenate user input = **SQL injection**",
+    "Solution: **prepared statements** (`?` + EXECUTE USING), validation and least privilege",
+    "Column names: **whitelist**, not parameters",
+    "**EXPLAIN:** type ALL = full scan · key = used index · rows = estimated rows"
+   ],
+   "narracion": [
+    "To bring to the exam: a dynamic query is assembled with concat, and executed with prepare, execute and deallocate. Concatenating user input allows S Q L injection. The solution is prepared statements with parameters, more input validation and least privilege. Column names are not passed as parameters: they are validated against a whitelist. And explain shows the plan: type all is a full scan, key is the index used and rows are the estimated rows. Success in your private life!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "curso": "Strategic Planning",
+ "tema": "Strategy origin: classic vs modern",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Strategic Planning · Topic 1",
+   "titulo": "Strategy origin: classic vs modern",
+   "subtitulo": "From Greek generals to emerging strategy",
+   "narracion": [
+    "In this video we see the origin of strategy, from the military field to the company, and we compare the classic school of formal planning with the modern, adaptive and emerging vision."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "From war to business",
+   "columnas": [
+    "Input",
+    "Key idea"
+   ],
+   "filas": [
+    [
+     "Strategos (Greece)",
+     "'General': the art of leading an army"
+    ],
+    [
+     "Sun Tzu The art of war",
+     "Know yourself and know your rival; win without fighting"
+    ],
+    [
+     "Clausewitz · Of War (1832)",
+     "War as a continuation of politics; the uncertainty"
+    ],
+    [
+     "Chandler (1962) and Ansoff (1965)",
+     "Strategy = long-term goals + resource allocation"
+    ],
+    [
+     "Porter (1980) and Mintzberg (1994)",
+     "Competitive advantage emerging strategy"
+    ]
+   ],
+   "nota": "The word 'strategy' passes from the military to the business sphere in the mid-20th century",
+   "narracion": [
+    "The word strategy comes from the Greek strategos, general: the art of leading an army. Sun Tzu, in The Art of War, proposes knowing oneself and one's rival, and winning without fighting. Clausewitz, in On War, 1832, presents war as a continuation of politics and highlights uncertainty. In business, Chandler in 1962 and Ansoff in 1965 define strategy as long-term goals and resource allocation. Then come Porter, with the competitive advantage, and Mintzberg, with the emerging strategy."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Classical school and modern vision",
+   "a": {
+    "tag": "Classic (planning)",
+    "color": "verde",
+    "items": [
+     "**formal and deliberate** planning",
+     "**Top-down**: top management formulas, lower levels execute",
+     "Rational analysis: **SWOT**, **3–5 year plans**",
+     "**Stable and predictable** environment",
+     "References: **Ansoff**, **Chandler**, Andrews"
+    ]
+   },
+   "b": {
+    "tag": "Modern (adaptive)",
+    "color": "rojo",
+    "items": [
+     "**emerging** strategy and continuous learning",
+     "Participation of **the entire organization**",
+     "**Agility** and experimentation; short cycles",
+     "**Volatile and ambiguous** environment (VUCA)",
+     "References: **Mintzberg**, Prahalad and Hamel, Kim and Mauborgne"
+    ]
+   },
+   "narracion": [
+    "The classical school is formal and deliberate planning, from the top down: top management formulas and lower levels execution. Use rational analysis, such as SWOT, with three or five year plans, for stable and predictable environments. His references are Ansoff and Chandler.",
+    "The modern vision is adaptive: the strategy is emerging and continuously learned, with participation of the entire organization, agility and experimentation, for volatile and ambiguous environments. His references are Mintzberg, Prahalad and Hamel, and Kim and Mauborgne."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Mintzberg: deliberate and emergent strategy",
+   "formulas": [
+    {
+     "nombre": "Intended strategy",
+     "expr": "Pretendida = Deliberada + No realizada",
+     "nota": "What was planned: part is executed, part is not"
+    },
+    {
+     "nombre": "Strategy realized",
+     "expr": "Realizada = Deliberada + Emergente",
+     "nota": "Emergent: patterns that emerge from actions and learning, without a prior plan"
+    },
+    {
+     "nombre": "The 5 P's of strategy",
+     "expr": "Plan · Ploy · Pattern · Position · Perspective",
+     "nota": "Strategy as a plan, maneuver, pattern of behavior, location in the market and way of seeing the world"
+    }
+   ],
+   "narracion": [
+    "For Mintzberg, the intended strategy is the deliberate plus the unrealized: what was planned and part of it is not executed. The strategy carried out is the deliberate plus the emergent, which are patterns that arise from actions and learning, without a prior plan. He also proposes the five Ps of strategy: plan, pattern or maneuver, pattern, position and perspective."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Numerical example: 10 planned initiatives",
+   "columnas": [
+    "concept",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Intended",
+     "10 initiatives",
+     "10"
+    ],
+    [
+     "Deliberately executed",
+     "6 out of 10",
+     "6"
+    ],
+    [
+     "Not carried out",
+     "10 − 6",
+     "4"
+    ],
+    [
+     "Emerging (emerged without plan)",
+     "3 new",
+     "3"
+    ],
+    [
+     "Realized and deliberate",
+     "6 + 3 = 9 · 6 / 9",
+     "9 · ≈ 67 %"
+    ]
+   ],
+   "nota": "A third of what was done was emergent: the adaptation completed the plan",
+   "narracion": [
+    "If ten initiatives were planned and six were executed, those are the deliberate ones; four were left unrealized. Three new initiatives also emerged, without a prior plan: the emerging ones. The strategy carried out adds up to six plus three, nine initiatives, of which six out of nine, about sixty-seven percent, were deliberate. A third of what was done was emergent: the adaptation completed the plan."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Strategy levels (up-to-down)",
+   "columnas": [
+    "level",
+    "Question that answers",
+    "Example"
+   ],
+   "filas": [
+    [
+     "Corporate",
+     "What businesses to compete in?",
+     "Diversify, acquire, exit"
+    ],
+    [
+     "business",
+     "How to compete in each business?",
+     "Cost leadership, differentiation"
+    ],
+    [
+     "Functional",
+     "How to support the business strategy?",
+     "Marketing, operations, finance, IT"
+    ]
+   ],
+   "nota": "The strategy descends by levels and each one must be aligned with the higher one",
+   "narracion": [
+    "The strategy is deployed in levels, from top to bottom. The corporate answers in which businesses to compete, for example diversify, acquire or exit. The business question answers how to compete in each business: with cost leadership or differentiation. And the functional answers how to support the business strategy from marketing, operations, finance or technology. Each level must be aligned with the higher one."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The classical school of strategic planning is characterized by:",
+   "opciones": [
+    "Be totally emergent",
+    "Reject environmental analysis",
+    "Formal, deliberate, top-down planning",
+    "Work only in small companies"
+   ],
+   "correcta": "c",
+   "explicacion": "Formal, top-down and long-term plan.",
+   "explicacion_voz": "Formal, top-down and long-term plan."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to Mintzberg, an emerging strategy is one that:",
+   "opciones": [
+    "It arises from actions and learning without a prior plan",
+    "It was planned and executed as is.",
+    "Define the mission",
+    "Only exists at the corporate level"
+   ],
+   "correcta": "a",
+   "explicacion": "Patterns that form in practice.",
+   "explicacion_voz": "Patterns that form in practice."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The level of strategy that defines how to compete in each business is:",
+   "opciones": [
+    "Corporate",
+    "Functional",
+    "Operational",
+    "business"
+   ],
+   "correcta": "d",
+   "explicacion": "Business strategy chooses how to compete: costs or differentiation.",
+   "explicacion_voz": "Business strategy chooses how to compete: costs or differentiation."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "One company planned 12 initiatives; It executed 9 and abandoned 3. During the year, 4 new initiatives emerged without a prior plan that were implemented. Calculate the strategy carried out and the % deliberate. Then classify: (a) 'open a new line of business' and (b) 'lower logistics costs'.",
+   "narracion_enunciado": "One company planned twelve initiatives; He executed nine and abandoned three. During the year, four new initiatives emerged without a prior plan that were implemented. Calculate the strategy carried out and the percentage deliberate. Then classify opening a new line of business and lowering logistics costs.",
+   "solucion": [
+    "**Deliberate** executed = 9 · **Not carried out** = 3 (9 + 3 = 12 ✓)",
+    "**Emergentes** = 4",
+    "**Realizada** = 9 + 4 = **13** iniciativas",
+    "**% deliberado** = 9 / 13 ≈ **69 %** · % emergente ≈ 31 %",
+    "(a) new line of business: **corporate** · (b) logistics costs: **functional** (supports business strategy)"
+   ],
+   "narracion_solucion": [
+    "The deliberate ones executed are nine and the ones not carried out are three, which adds up to the twelve planned. The emerging ones are four. The strategy carried out is nine plus four: thirteen initiatives. The deliberate percentage is nine out of thirteen, about sixty-nine percent, and the emerging one, about thirty-one. Opening a new line of business is a corporate decision, and lowering logistics costs is a functional decision that supports the business strategy."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Military** origin: strategos, **Sun Tzu**, **Clausewitz**",
+    "**Classic**: formal plan, top-down · **Modern**: adaptive, emergent",
+    "**Realized = Deliberate + Emergent** (Mintzberg)",
+    "The **5 P**: plan, guideline, pattern, position, perspective",
+    "Levels: **corporate → business → functional**"
+   ],
+   "narracion": [
+    "To take to the exam: strategy has military origins, with strategos, Sun Tzu and Clausewitz. The classical school is formal top-down planning, and the modern school is adaptive and emergent. For Mintzberg, the realized strategy is the deliberate plus the emergent one. The five Ps are plan, pattern, pattern, position and perspective. And the levels are corporate, business and functional."
+   ]
+  }
+ ]
+}

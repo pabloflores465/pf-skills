@@ -1,0 +1,218 @@
+{
+ "curso": "Database Systems 1",
+ "tema": "Views, sessions and transactions: ACID, COMMIT and ROLLBACK, deadlocks",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 1 · Topic 8",
+   "titulo": "Views, ==transactions== and deadlocks",
+   "subtitulo": "ACID · COMMIT and ROLLBACK · Coffman conditions · 3 questions and an applied case",
+   "narracion": [
+    "Database review one. Topic: views, transactions and deadlocks. We will see what a view is for, the A C I D, commit and rollback properties, and why a deadlock occurs. Then, three exam-type questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "View: a named saved query",
+   "codigo": "CREATE VIEW v_directorio AS\nSELECT e.emp_no, e.first_name, e.last_name, d.dept_name\nFROM employees e\nJOIN dept_emp de ON de.emp_no = e.emp_no\n AND de.to_date = '9999-01-01'\nJOIN departments d ON d.dept_no = de.dept_no;\n\nSELECT * FROM v_directorio WHERE dept_name = 'Sales';",
+   "nota": "Does not save data: runs every time. It serves to **simplify** queries, provide **security** (hide columns, such as salary) and **abstract** the schema.",
+   "narracion": [
+    "A view is a named stored query, used as if it were a virtual table. Here, the directory view links employees to their current department.",
+    "The view does not save data: it runs the query every time it is used. It serves to simplify repeated queries, to provide security, hiding columns such as salary, and to abstract the schema."
+   ]
+  },
+  {
+   "tipo": "code",
+   "kicker": "Transaction: a logical unit of work",
+   "codigo": "START TRANSACTION;\n\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\n\nCOMMIT;      -- confirms everything\n-- ROLLBACK; -- undoes everything",
+   "nota": "**All or nothing.** Each connection to the base is a **session**; its locks are released upon completion of the transaction.",
+   "narracion": [
+    "A transaction is a logical unit of work. Start transaction opens it. Here one account is debited and another is credited.",
+    "Commit commits everything, and rollback undoes everything. It's all or nothing. Each connection to the database is a session, and the locks taken by a transaction are released when it ends."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "ACID Properties",
+   "columnas": [
+    "Property",
+    "Means",
+    "Mechanism"
+   ],
+   "filas": [
+    [
+     "Atomicity",
+     "all or nothing",
+     "Undo / rollback"
+    ],
+    [
+     "Consistency",
+     "From a valid state to a valid state",
+     "Restrictions: PK, FK, CHECK"
+    ],
+    [
+     "Isolation",
+     "Concurrent transactions do not interfere",
+     "Locks and isolation levels"
+    ],
+    [
+     "Durability",
+     "The confirmed survives to fall",
+     "Redo log, write to disk"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The A C I D properties are four. Atomicity: all or nothing, and is achieved with undo and rollback. Consistency: the base goes from one valid state to another valid state, respecting the constraints.",
+    "Isolation: Concurrent transactions do not interfere with each other, with locks and isolation levels. And durability: what is confirmed survives a fall, thanks to the redo log."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Deadlock: Coffman's 4 Conditions",
+   "columnas": [
+    "Condition",
+    "in a database"
+   ],
+   "filas": [
+    [
+     "Mutual exclusion",
+     "An exclusive lock: a single transaction at a time"
+    ],
+    [
+     "Holding and waiting",
+     "Holds a lock while waiting for another"
+    ],
+    [
+     "Non-appropriation",
+     "The lock cannot be removed by force"
+    ],
+    [
+     "circular wait",
+     "A waits for B and B waits for A"
+    ]
+   ],
+   "nota": "**Four** must be met at the same time for there to be a deadlock.",
+   "revelar_filas": true,
+   "narracion": [
+    "A deadlock occurs when two transactions wait for each other and neither can move forward. For this to happen, Coffman's four conditions must be met.",
+    "Mutual exclusion: An exclusive lock is held by a single transaction. Hold and wait: Holds one lock while waiting for another. Non-appropriation: The lock cannot be forcibly removed. And circular waiting: A waits for B, and B waits for A."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Class demo: how a deadlock occurs",
+   "pasos": [
+    {
+     "titulo": "Session 1",
+     "texto": "update account 1 and lock that row"
+    },
+    {
+     "titulo": "Session 2",
+     "texto": "update account 2 and lock that row"
+    },
+    {
+     "titulo": "Session 1",
+     "texto": "ask for row 2 and wait for session 2"
+    },
+    {
+     "titulo": "Session 2",
+     "texto": "ask for row 1 and wait for session 1: circular wait"
+    },
+    {
+     "titulo": "InnoDB",
+     "texto": "detects deadlock and ROLLBACK a victim (error 1213)"
+    }
+   ],
+   "narracion": [
+    "In the demo class there is a table of accounts. Session one updates account one, and session two updates account two. Each one blocks their row.",
+    "Then session one orders row two and waits, and session two orders row one and also waits. It's a circular wait.",
+    "InnoDB detects the deadlock and rolls back one of the transactions, the victim, with error one thousand two hundred and thirteen."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "How to prevent deadlocks",
+   "items": [
+    "Access the rows **always in the same order**",
+    "Keep transactions **short**",
+    "Use proper **indexes**: they lock fewer rows",
+    "Retry the transaction that was chosen as a victim"
+   ],
+   "pie": "Breaking the circular wait is the most practical way to avoid them.",
+   "narracion": [
+    "To prevent deadlocks: always access rows in the same order, keep transactions short, and use appropriate indexes, because fewer rows are locked this way.",
+    "And if it happens anyway, have the application retry the victim transaction. The most practical thing is to break the circular wait."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "HR HH. You should check the name and department of the employees, but not see the salaries. What is the most appropriate?",
+   "pregunta_voz": "Human Resources should see employees' names and departments, but not salaries. What is the most appropriate?",
+   "opciones": [
+    "Give them access to all tables",
+    "A view with the columns allowed, with permission only on it",
+    "Duplicate the tables for them",
+    "A trigger that hides salaries"
+   ],
+   "correcta": "b",
+   "explicacion": "A view exposes only allowed columns - security and abstraction.",
+   "explicacion_voz": "A view exposes only the allowed columns, and permission is given only on the view. This achieves security without duplicating data."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A transfer debits account A and the server goes down before crediting account B. Upon restart, the debit was undone. Which ACID property was satisfied?",
+   "pregunta_voz": "A transfer debits account A and the server goes down before crediting account B. Upon reboot, the debit was undone. Which property A C I D was satisfied?",
+   "opciones": [
+    "Atomicity",
+    "Durability",
+    "Isolation",
+    "Consistency"
+   ],
+   "correcta": "a",
+   "explicacion": "Atomicity: all or nothing. If it was not completed, it is completely undone.",
+   "explicacion_voz": "Atomicity means all or nothing. Since the transfer was not completed, the debit was completely undone."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Session 1 has row 1 and requests row 2; session 2 has row 2 and asks for 1. What Coffman's condition is and how is it prevented?",
+   "pregunta_voz": "Session one has row one and orders row two; session two has row two and orders one. What Coffman's condition is and how is it prevented?",
+   "opciones": [
+    "Mutual exclusion; remove all locks",
+    "Non-appropriation; remove blockages by force",
+    "Circular wait; access rows always in the same order",
+    "Holding and waiting; add more memory"
+   ],
+   "correcta": "c",
+   "explicacion": "A waits for B and B waits for A: circular wait. It is avoided with a fixed order.",
+   "explicacion_voz": "Each session waits for the other, and that is a circular wait. It is prevented by always accessing the rows in the same order."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A bank keeps accounts (id, balance). Two nightly processes transfer between the same accounts in opposite directions and sometimes fail with error 1213. Additionally, audit must see the movements without seeing the balances. ==Diagnose the error and propose the solution.==",
+   "narracion_enunciado": "Applied case. A bank keeps accounts with identifier and balance. Two nightly processes transfer between the same accounts in opposite directions, sometimes failing with error 1213. Additionally, audit must see the movements without seeing the balances. Diagnose the error and propose the solution.",
+   "solucion": [
+    "Error 1213 is a **deadlock**: circular wait between two transactions",
+    "Always block accounts in the **same order** (first the one with the lowest ID)",
+    "**Short** transactions: START TRANSACTION … COMMIT without unnecessary steps",
+    "The application **retries** the transaction that InnoDB chose as a victim",
+    "Audit: a **view** with the movements and without balances, with permission only on it"
+   ],
+   "narracion_solucion": "Proposal. Error 1213 is a deadlock, caused by a circular wait between the two transactions, because they transfer in opposite directions and block the accounts in a different order. The solution is to always block the accounts in the same order, for example, the one with the lowest identifier first. Also, keep transactions short, and have the application retry the transaction that InnoDB chose as the victim. For auditing, a view is created with the movements and without balances, and permission is given only to the view."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**View** = saved query: simplifies, secures and abstracts",
+    "**Transaction:** START TRANSACTION → **COMMIT** confirm · **ROLLBACK** undo",
+    "**ACID:** atomicity · consistency · insulation · durability",
+    "**Deadlock:** Coffman = mutex, hold and wait, non-preemption, circular wait",
+    "Prevention: **same order**, short transactions, good indexes, retry"
+   ],
+   "narracion": [
+    "Takeaway for the exam: A view is a saved query that simplifies, secures, and abstracts. A transaction is committed with commit and rolled back with rollback. The A C I D properties are atomicity, consistency, isolation and durability. Deadlock requires Coffman's four conditions, and is prevented by always accessing in the same order, with short transactions and good indexes. Success in your private life!"
+   ]
+  }
+ ]
+}

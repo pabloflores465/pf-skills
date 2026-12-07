@@ -1,0 +1,280 @@
+{
+ "curso": "Data Analysis",
+ "tema": "Matrix factorization and PCA",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Data Analysis · Topic 8",
+   "titulo": "Matrix factorization and PCA",
+   "subtitulo": "LU, QR and principal component analysis",
+   "narracion": [
+    "In this video we look at matrix factorization, L U and Q R, and principal component analysis, or P C A: how it is derived from the covariance matrix, how it is interpreted, and how many components to keep."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Matrix factorization",
+   "columnas": [
+    "Factoring",
+    "shape",
+    "Main use"
+   ],
+   "filas": [
+    [
+     "LU",
+     "A = L·U",
+     "Solve Ax = b; determinant"
+    ],
+    [
+     "QR",
+     "A = Q·R (Q orthogonal)",
+     "Stable least squares"
+    ],
+    [
+     "Autodecomp.",
+     "A = V·Λ·V⁻¹",
+     "PCA (covariance)"
+    ],
+    [
+     "SVD",
+     "A = U·Σ·Vᵀ",
+     "PCA, compression, recommendation"
+    ]
+   ],
+   "nota": "Decomposing a matrix into simple factors makes it easier to calculate, solve and reduce dimension",
+   "narracion": [
+    "L U factorization writes A as a lower triangular matrix by an upper triangular matrix: it is used to solve systems quickly and calculate determinants. The Q R writes A as an orthogonal matrix by an upper triangular one: it gives stable least squares. The self-decomposition writes A as V times lambda times inverse V, and in symmetric matrices V is orthogonal: basis of P C A. And the S V D writes A as U times sigma times V transposed: it is used for P C A, compression and recommendation systems."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "LU example: A = [[2, 1], [4, 3]], b = (3, 7)",
+   "columnas": [
+    "Passed",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Elimination: factor 4/2",
+     "L = [[1, 0], [2, 1]]  ·  U = [[2, 1], [0, 1]]",
+     "A = L·U ✓"
+    ],
+    [
+     "Forward substitution: L·y = b",
+     "y₁ = 3 · y₂ = 7 − 2·3",
+     "y = (3, 1)"
+    ],
+    [
+     "Backward substitution: U x = y",
+     "x₂ = 1 · 2x₁ + 1 = 3",
+     "x = (1, 1)"
+    ],
+    [
+     "Determinant",
+     "det A = 2·1",
+     "2"
+    ]
+   ],
+   "nota": "Factor once and reuse L and U for many vectors b",
+   "narracion": [
+    "For A equals two, one, four, three, and b equals three, seven: elimination with a factor of four between two gives L equals one, zero, two, one, and U equals two, one, zero, one. Forward substitution solves L times y equals b: and one is three, and two is seven minus two times three, one. Backward substitution solves U for x equals y: x two is one, and two x one plus one is three, so x one is one. The determinant is two times one, two. Factor once and reuse L and U for many vectors b."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Gram–Schmidt QR example: columns a₁ = (3, 4), a₂ = (1, 2)",
+   "columnas": [
+    "Passed",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "q₁ = a₁ / ‖a₁‖",
+     "‖a₁‖ = 5",
+     "q₁ = (0.6, 0.8), r₁₁ = 5"
+    ],
+    [
+     "r₁₂ = q₁ · a₂",
+     "0.6·1 + 0.8·2",
+     "2.2"
+    ],
+    [
+     "u₂ = a₂ − r₁₂·q₁",
+     "(1, 2) − 2.2·(0.6, 0.8) = (−0.32, 0.24)",
+     "‖u₂‖ = 0.4 = r₂₂"
+    ],
+    [
+     "q₂ = u₂ / ‖u₂‖",
+     "(−0.32, 0.24) / 0.4",
+     "q₂ = (−0.8, 0.6)"
+    ],
+    [
+     "Result",
+     "R = [[5, 2.2], [0, 0.4]]",
+     "Q = [q₁ q₂], QᵀQ = I"
+    ]
+   ],
+   "nota": "Q has orthonormal columns; R is upper triangular",
+   "narracion": [
+    "In the Q R by Gram Schmidt, with columns three, four and one, two: q one is to one between its norm, five, so q one is zero point six, zero point eight. The product of q one with a two is zero point six plus one point six, two point two. This component is subtracted by two: there remains minus zero point thirty-two, zero point twenty-four, of the norm zero point four. Normalizing, q two is minus zero point eight, zero point six. So R is five, two point two, zero, zero point four, and Q has orthonormal columns."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "PCA: principal component analysis",
+   "pasos": [
+    {
+     "titulo": "Center (and standardize) variables",
+     "texto": ""
+    },
+    {
+     "titulo": "Calculate the covariance matrix C = XᵀX/(n − 1)",
+     "texto": ""
+    },
+    {
+     "titulo": "Find values and eigenvectors of C",
+     "texto": ""
+    },
+    {
+     "titulo": "Sort by eigenvalue: PC₁ = greatest variance",
+     "texto": ""
+    },
+    {
+     "titulo": "Project: Z = X·W (columns of W = chosen eigenvectors)",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The P C A has five steps. Variables are focused, and almost always standardized. The covariance matrix, X transposed X between n minus one, is calculated. Their values and eigenvectors are found. They are ordered by eigenvalue: the first component has the greatest variance. And the data is projected with Z equal to X times W, where the columns of W are the chosen eigenvectors."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "Derivation and interpretation",
+   "formulas": [
+    {
+     "nombre": "Idea",
+     "expr": "max_w Var(Xw) = wᵀ C w   sujeto a   ‖w‖ = 1   →   C w = λ w",
+     "nota": "The direction of maximum variance is the eigenvector with the largest eigenvalue"
+    },
+    {
+     "nombre": "Explained variance",
+     "expr": "VE_k = λ_k / Σ λ_j      acumulada: Σ_{i≤k} λ_i / Σ λ_j",
+     "nota": "Keep components up to ≈ 80–95% cumulative, or by the elbow of the scree plot"
+    },
+    {
+     "nombre": "Relationship with SVD",
+     "expr": "X = U Σ Vᵀ   →   λ_k = σ_k² / (n − 1);  V = vectores propios",
+     "nota": "In practice PCA is calculated with SVD (more stable)"
+    }
+   ],
+   "narracion": [
+    "The derivation searches for the direction w of norm one that maximizes the variance of X by w, which is w transposed C w. The solution satisfies C w equal to lambda w: the eigenvector with the largest eigenvalue. The explained variance of each component is its eigenvalue among the sum of all, and components are retained up to about eighty to ninety-five percent cumulatively, or by the elbow of the scree plot. And in practice the P C A is calculated with the S V D, where lambda is sigma squared between n minus one and V contains the eigenvectors."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "PCA example: C = [[3, 1], [1, 3]]",
+   "columnas": [
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Eigenvalues: det(C − λI) = (3 − λ)² − 1 = 0",
+     "λ₁ = 4, λ₂ = 2"
+    ],
+    [
+     "Eigenvectors (normalized)",
+     "v₁ = (1, 1)/√2 · v₂ = (1, −1)/√2"
+    ],
+    [
+     "Explained variance",
+     "PC₁: 4/6 = 66.7 % · PC₂: 33.3 %"
+    ],
+    [
+     "Projection of x = (2, 0) onto PC₁: (2·1 + 0·1)/√2",
+     "z₁ ≈ 1.414"
+    ],
+    [
+     "Reconstruction with PC₁ only: z₁·v₁",
+     "(1, 1)"
+    ]
+   ],
+   "nota": "Reducing from 2 to 1 dimension preserves 66.7% of the variance",
+   "narracion": [
+    "With the covariance matrix three, one, one, three: the determinant of C minus lambda I is three minus lambda, squared, minus one, equals zero, with eigenvalues four and two. The normalized eigenvectors are one, one over root two, and one, minus one over root two. The explained variance of the first component is four out of six, sixty-six point seven percent, and that of the second, thirty-three point three. The centered point two, zero is projected onto the first component in two times one plus zero, between root two: one point four hundred fourteen. Rebuilding with just that component gives you one, one. Reducing from two to one dimension preserves sixty-six point seven percent of the variance."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The first principal component (PC₁) corresponds to:",
+   "opciones": [
+    "The eigenvector with the smallest eigenvalue",
+    "The meaning of the data",
+    "The eigenvector with the largest eigenvalue of the covariance matrix",
+    "The first original variable"
+   ],
+   "correcta": "c",
+   "explicacion": "PC₁ is the direction of maximum variance.",
+   "explicacion_voz": "PC₁ is the direction of maximum variance."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "LU factorization is mainly used for:",
+   "opciones": [
+    "Solve linear systems efficiently",
+    "Calculate the mean",
+    "Group data",
+    "Normalize variables"
+   ],
+   "correcta": "a",
+   "explicacion": "Factor once and solve many systems Ax = b.",
+   "explicacion_voz": "Factor once and solve many systems Ax = b."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In QR factorization:",
+   "opciones": [
+    "Q is triangular and R is orthogonal",
+    "Q is diagonal",
+    "R is the inverse of Q",
+    "Q has orthonormal columns and R is upper triangular"
+   ],
+   "correcta": "d",
+   "explicacion": "A = Q·R with QᵀQ = I and R upper triangular.",
+   "explicacion_voz": "A = Q·R with QᵀQ = I and R upper triangular."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A covariance matrix is C = [[3, 1], [1, 3]]. (a) Find the cumulative explained variance of PC₁. (b) How many components to keep for ≥ 90%? (c) Solve with LU the system 2x₁ + x₂ = 3, 4x₁ + 3x₂ = 7.",
+   "narracion_enunciado": "A covariance matrix is C equals three, one, one, three. Find the cumulative explained variance of the first component. How many components to keep for at least ninety percent. And solve with L U the system two x one plus x two equals three, four x one plus three x two equals seven.",
+   "solucion": [
+    "Eigenvalues **λ₁ = 4, λ₂ = 2** · sum = **6**",
+    "**PC₁**: 4/6 = **66.7 %** (acumulada)",
+    "≥ 90% → **2 components** are required (PC₁ + PC₂ = 100%)",
+    "LU: L = [[1,0],[2,1]], U = [[2,1],[0,1]] → L·y = (3, 7) → **y = (3, 1)**",
+    "U x = y → x₂ = 1, 2x₁ + 1 = 3 → **x = (1, 1)**"
+   ],
+   "narracion_solucion": [
+    "The eigenvalues are four and two, with sum six. The first component explains four between six, sixty-six point seven percent. To reach ninety percent, both components are needed, which add up to one hundred percent. With L U, L is one, zero, two, one and U is two, one, zero, one. Solving L for y equal to three, seven, gives y equal to three, one. Solving U for x equals y, x two is one, and two x one plus one is three, so x one is one: the solution is one, one."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**LU**: A = LU · **QR**: A = QR (Q orthogonal)",
+    "**PCA**: center → covariance → **eigenvalues/vectors** → project",
+    "**PC₁** = eigenvector of **largest λ**; **VE = λₖ/Σλ**",
+    "**SVD**: λ = σ²/(n − 1); This is how it is calculated in practice",
+    "Keep components by **cumulative variance** (≈ 90%) or **elbow**"
+   ],
+   "narracion": [
+    "Takeaway for the exam: A equals L U and A equals Q R are factorizations, with Q orthogonal. The P C A centers the data, calculates the covariance, finds values and eigenvectors, and projects. The first component is the eigenvector with the largest eigenvalue, and the explained variance is lambda k divided by the sum. In practice it is calculated with S V D, where lambda is sigma squared over n minus one. And components are preserved by accumulated variance, about ninety percent, or by the elbow."
+   ]
+  }
+ ]
+}

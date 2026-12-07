@@ -1,0 +1,229 @@
+{
+ "curso": "Robotics and Process Automation",
+ "tema": "Computer vision and AI applied to robotics",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Robotics and Process Automation · Topic 7",
+   "titulo": "Computer vision and AI applied to robotics",
+   "subtitulo": "OpenCV, object detection, neural networks and Q-learning",
+   "narracion": [
+    "In this video we see the fundamentals of image processing with OpenCV, an object detection pipeline, and artificial intelligence applied to robotics: supervised learning, neural networks and Q learning."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Image processing",
+   "columnas": [
+    "stage",
+    "Technique",
+    "Result"
+   ],
+   "filas": [
+    [
+     "Filtered",
+     "Average, Gaussian, median",
+     "Reduce noise"
+    ],
+    [
+     "borders",
+     "Sobel, Canny",
+     "Outlines of objects"
+    ],
+    [
+     "Segmentation",
+     "Threshold, color HSV, Otsu",
+     "Separate object and background"
+    ],
+    [
+     "Characteristics",
+     "Corners (Harris), ORB, SIFT",
+     "Points to recognize and follow"
+    ]
+   ],
+   "nota": "An image is an array of pixels; filters are convolutions with a kernel",
+   "narracion": [
+    "An image is an array of pixels, and filters are convolutions with a kernel. Filtering reduces noise, with average, Gaussian or median. Edges are detected with Sobel or Canny. Segmentation separates the object from the background with thresholds, color in H S V or Otsu. And features, such as Harris corners, O R B or S I F T, give points for recognizing and tracking objects."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Object detection pipeline with OpenCV",
+   "pasos": [
+    {
+     "titulo": "Capture the frame from the camera",
+     "texto": ""
+    },
+    {
+     "titulo": "Preprocess: gray + blur",
+     "texto": ""
+    },
+    {
+     "titulo": "Segment: threshold or edges (Canny)",
+     "texto": ""
+    },
+    {
+     "titulo": "Find contours and filter by area",
+     "texto": ""
+    },
+    {
+     "titulo": "Draw box and send position to control",
+     "texto": ""
+    }
+   ],
+   "narracion": [
+    "The simple detection pipeline with OpenCV captures a frame from the camera, preprocesses it to grayscale with blur, segments it with threshold or Canny edges, finds contours and filters by area, and finally draws a box and sends the position of the object to the control system."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Example: 3×3 averaging filter",
+   "columnas": [
+    "pixel neighborhood",
+    "Calculation",
+    "Result"
+   ],
+   "filas": [
+    [
+     "10  20  30 / 40  50  60 / 70  80  90",
+     "(10+20+…+90) / 9",
+     "New center pixel = 50"
+    ],
+    [
+     "average core",
+     "Each weight = 1/9",
+     "Softens the image"
+    ],
+    [
+     "Sobel nucleus (horizontal)",
+     "[−1 0 1; −2 0 2; −1 0 1]",
+     "Highlight vertical edges"
+    ]
+   ],
+   "nota": "Convolution: slides the kernel over the entire image",
+   "narracion": [
+    "With a three by three neighborhood with values from ten to ninety, the averaging filter calculates the sum over nine and gives fifty as the new center pixel. Each core weight is one-ninth, and softens the image. The horizontal Sobel kernel has minus one, zero and one, with double weights at the center, and highlights vertical edges. Convolution slides the kernel over the entire image."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Machine learning",
+   "a": {
+    "tag": "Supervised",
+    "color": "verde",
+    "items": [
+     "Data **with labels**",
+     "Learn input → output",
+     "Ex: **classify** objects, regression",
+     "Neural networks (CNN)"
+    ]
+   },
+   "b": {
+    "tag": "Unsupervised",
+    "color": "rojo",
+    "items": [
+     "Data **without labels**",
+     "Busca **estructura**",
+     "Ex: **clustering** (k-means), dimension reduction",
+     "Useful for exploring sensor data"
+    ]
+   },
+   "narracion": [
+    "Supervised learning uses labeled data and learns the relationship between input and output, for example to classify objects, with convolutional neural networks.",
+    "Unsupervised uses unlabeled data and looks for structure, such as k-means clustering. It is useful for exploring sensor data."
+   ]
+  },
+  {
+   "tipo": "formula",
+   "kicker": "AI in robotics: Q-learning (reinforcement)",
+   "formulas": [
+    {
+     "nombre": "Q update",
+     "expr": "Q(s,a) ← Q(s,a) + α·[ r + γ·max Q(s′,a′) − Q(s,a) ]",
+     "nota": "α: learning rate · γ: discount factor · r: reward"
+    },
+    {
+     "nombre": "Numerical examples",
+     "expr": "Q = 0.5 + 0.1·[1 + 0.9·2 − 0.5] = 0.73",
+     "nota": "α = 0.1, γ = 0.9, r = 1, max Q′ = 2"
+    },
+    {
+     "nombre": "Frameworks",
+     "expr": "TensorFlow · PyTorch · scikit-learn · OpenCV",
+     "nota": "Applications: autonomous navigation, intelligent control, pattern recognition"
+    }
+   ],
+   "narracion": [
+    "In Q learning, the Q value of a state and action is updated by adding alpha times the reward plus gamma times the next best Q, minus the current Q. With alpha of zero point one, gamma of zero point nine, reward one and next best Q two, Q goes from zero point five to zero point seventy-three. It is implemented with frameworks such as TensorFlow and PyTorch, and is used for autonomous navigation, intelligent control and pattern recognition."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "What technique detects edges in an image?",
+   "opciones": [
+    "Average",
+    "Sobel",
+    "Binary threshold",
+    "Color histogram"
+   ],
+   "correcta": "b",
+   "explicacion": "Sobel (and Canny) detect edges.",
+   "explicacion_voz": "Sobel (and Canny) detect edges."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Q-learning is an example of learning:",
+   "opciones": [
+    "Supervised",
+    "Unsupervised",
+    "By clustering",
+    "For reinforcement"
+   ],
+   "correcta": "d",
+   "explicacion": "Learn from rewards for interaction with the environment.",
+   "explicacion_voz": "Learn from rewards for interaction with the environment."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "OpenCV is:",
+   "opciones": [
+    "A computer vision library",
+    "One type of sensor",
+    "To PLC controller",
+    "An industrial protocol"
+   ],
+   "correcta": "a",
+   "explicacion": "OpenCV is the most used computer vision library.",
+   "explicacion_voz": "OpenCV is the most used computer vision library."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A sorting robot must detect red pieces on a belt and move toward them. Describe a pipeline with OpenCV and calculate the Q-learning update with Q = 1.0, α = 0.2, γ = 0.8, r = 2 and max Q′ = 3.",
+   "narracion_enunciado": "A sorting robot must detect red pieces on a belt and move toward them. Describe a pipeline with OpenCV and calculate the Q learning update with Q equal to one, alpha zero point two, gamma zero point eight, reward two and best next Q three.",
+   "solucion": [
+    "Capture frame → convert to **HSV** and blur",
+    "**Segment red** with color threshold (inRange)",
+    "Find **contours**, filter by area, calculate **centroid**",
+    "Send the centroid to **control** to orient the robot",
+    "**Q = 1.0 + 0.2·[2 + 0.8·3 − 1.0] = 1.0 + 0.2·3.4 = 1.68**"
+   ],
+   "narracion_solucion": [
+    "The frame is captured, converted to H S V and blurred. The network is segmented with a color threshold, the contours are found, filtered by area and the centroid is calculated, which is sent to the control to orient the robot. For Q learning: two plus zero point eight times three is four point four, minus one is three point four, times zero point two is zero point sixty-eight, and Q becomes one point sixty-eight."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Image = **array**; filters = **convolution**",
+    "**Sobel/Canny** edges · **threshold/HSV** segmentation",
+    "Pipeline: **capture → preprocess → segment → contours**",
+    "**Supervised** (tags) vs **unsupervised**",
+    "**Q-learning**: reinforcement with **Q ← Q + α[r + γ·maxQ′ − Q]**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: an image is a matrix and filters are convolutions. Sobel and Canny detect edges, and threshold or color H S V segment. The pipeline is to capture, preprocess, segment and find contours. Supervised learning uses labels and unsupervised learning does not. And Q learning is reinforcement learning with the Q update rule."
+   ]
+  }
+ ]
+}

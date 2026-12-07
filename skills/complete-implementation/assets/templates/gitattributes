@@ -1,0 +1,28 @@
+# Copied as .gitattributes at the project root (before the first commit).
+# Everything that enters a Linux container uses LF even when cloned on Windows (core.autocrlf=true):
+# a script with CRLF fails inside the container with "/bin/sh^M: not found" or "exec format error".
+* text=auto eol=lf
+
+# Only the scripts run by Windows use CRLF
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binaries: never convert
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+*.gz binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.joblib binary
+*.pkl binary
+*.onnx binary

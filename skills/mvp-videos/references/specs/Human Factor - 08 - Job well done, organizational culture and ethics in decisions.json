@@ -1,0 +1,202 @@
+{
+ "curso": "Human Factor",
+ "tema": "Job well done, organizational culture and ethics in decisions",
+ "aviso": "Based on course syllabus and general knowledge (no class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 8",
+   "titulo": "Job well done, organizational culture and ethics",
+   "subtitulo": "The meaning of work, company culture and ethical decisions",
+   "narracion": [
+    "In this video we see the transcendent meaning of a job well done, the balance between work and family, the organizational culture with its mission, vision and values, and the ethical decision-making process."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Job well done",
+   "a": {
+    "tag": "Characteristics of a job well done",
+    "color": "verde",
+    "items": [
+     "**Excellence**: quality and care",
+     "**Sense**: you know what and for whom it is made",
+     "**Order** and attention to details",
+     "It benefits **others**, not just the one doing it"
+    ]
+   },
+   "b": {
+    "tag": "transcendent meaning",
+    "color": "rojo",
+    "items": [
+     "Work is a **means** of personal development",
+     "It is not an **end** in itself",
+     "Develop **virtues** and service",
+     "It is balanced with **family** and personal life"
+    ]
+   },
+   "narracion": [
+    "A well-done work is characterized by excellence, that is, quality and care; by sense, because we know why and for whom it is made; for order and attention to details; and because it benefits others, not just the person who does it.",
+    "Work has a transcendent meaning: it is a means of perfecting the person, not an end in itself. It develops virtues and service, and is balanced with family and personal life."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Work-family balance",
+   "a": {
+    "tag": "Why it matters",
+    "color": "verde",
+    "items": [
+     "The person is **worker and family** at the same time",
+     "Without balance **productivity** and health decrease",
+     "A **responsible** company respects family time"
+    ]
+   },
+   "b": {
+    "tag": "What to help",
+    "color": "rojo",
+    "items": [
+     "**Plan** and prioritize time",
+     "**Clear schedule limits**",
+     "**Flexibility** and well-managed remote work",
+     "**Personal productivity**: focus on what is important"
+    ]
+   },
+   "narracion": [
+    "The person is a worker and a family member at the same time. Without balance, productivity and health decrease, and a responsible company respects family time.",
+    "It helps to plan and prioritize time, set clear schedule limits, have flexibility and well-managed remote work, and practice personal productivity: focusing on what is important."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Organizational culture",
+   "columnas": [
+    "elements",
+    "What is"
+   ],
+   "filas": [
+    [
+     "**Mission**",
+     "What does the organization exist for?"
+    ],
+    [
+     "**Vision**",
+     "Where do you want to be in the future?"
+    ],
+    [
+     "**Valores**",
+     "Principles that guide conduct: the “DNA” of the company"
+    ],
+    [
+     "**Creation**",
+     "It is defined by the founder and his decisions"
+    ],
+    [
+     "**Transmission and maintenance**",
+     "Induction, example of leaders, stories and recognitions"
+    ]
+   ],
+   "nota": "Culture influences how you work, how you decide and how much commitment there is.",
+   "narracion": [
+    "Organizational culture has several elements. The mission is why the organization exists. The vision is where you want to be in the future. Values are the principles that guide behavior: the D N A of the company. Culture is created with the founder and his decisions, and is transmitted and maintained with induction, the example of leaders, stories and recognition. It influences how you work, how you decide and how much commitment there is."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Ethical decision making",
+   "nodos": [
+    {
+     "titulo": "problem",
+     "texto": "Perceive and define the situation"
+    },
+    {
+     "titulo": "Alternatives",
+     "texto": "Generate options"
+    },
+    {
+     "titulo": "Assess",
+     "texto": "Costs, benefits and values"
+    },
+    {
+     "titulo": "Decide",
+     "texto": "Choose and communicate"
+    },
+    {
+     "titulo": "Review",
+     "texto": "Results and learning"
+    }
+   ],
+   "pie": "Perception conditions the decision ethics puts values before particular economic interests",
+   "narracion": [
+    "The decision process: perceive and define the problem, generate alternatives, evaluate them according to costs, benefits and values, decide and communicate, and review the results to learn. Perception conditions the decision, which is why it is advisable to compare it with data. And ethics in management consists of putting values before particular economic interests."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "For the transcendent sense, work is:",
+   "opciones": [
+    "An end in itself",
+    "A means of personal development",
+    "Just one source of income",
+    "to punishment"
+   ],
+   "correcta": "b",
+   "explicacion": "Work helps a person to perfect themselves.",
+   "explicacion_voz": "Work helps a person to perfect themselves."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The values, mission and vision form what is called:",
+   "opciones": [
+    "The organizational chart",
+    "The DNA of the company",
+    "The budget",
+    "The job profile"
+   ],
+   "correcta": "b",
+   "explicacion": "They summarize the identity and culture of the organization.",
+   "explicacion_voz": "They summarize the identity and culture of the organization."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "Ethics in decision making proposals:",
+   "opciones": [
+    "Maximize only the profit",
+    "Avoid deciding",
+    "Follow fashion",
+    "Put values before particular economic interests"
+   ],
+   "correcta": "d",
+   "explicacion": "Values guide the decision, not just profit.",
+   "explicacion_voz": "Values guide the decision, not just profit."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A software company faces the decision of whether to release a product with a known security flaw in order to meet the deadline and win a contract. The team has been working at night for weeks and there is rotation. (a) What element of culture is at stake? (b) How would you decide ethically, following the process? (c) What work-family balance problem appears? (d) What sense of a job well done is lost?",
+   "narracion_enunciado": "A software company faces the decision of whether to release a product with a known security flaw in order to meet the deadline and win a contract. The team has been working at night for weeks and there is rotation. What element of culture is at stake. How would you decide ethically, following the process. What problem of balance between work and family appears. And what a sense of a job well done is lost.",
+   "solucion": [
+    "At stake are **values** (integrity, responsibility to the customer): the \"DNA\" of the company",
+    "Process: define the problem, generate **alternatives** (delay, patch, negotiate deadline), evaluate with **values** and decide",
+    "Ethics: **put values before private economic interests → do not launch with the defect",
+    "The **work-family imbalance** and the risk of burnout and turnover appear",
+    "**Excellence** and **service to others** are lost: a job well done"
+   ],
+   "narracion_solucion": [
+    "Values are at stake, such as integrity and responsibility to the customer: the D N A of the company. The process: define the problem, generate alternatives, such as delaying, patching or negotiating the deadline, evaluate with the values and decide. Ethics proposes to put values before particular economic interests, so it is not launched with the defect. An imbalance between work and family appears, with the risk of burnout and turnover. And excellence and service to others are lost: a job well done."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Job well done: **excellence, meaning, service**",
+    "Work is **means**, not an end: **transcendent** meaning",
+    "**Work-family balance** and personal productivity",
+    "Culture: **mission, vision, values** (the “DNA”) → is **transmitted** and maintained",
+    "Deciding ethically: **values before particular economic interests**"
+   ],
+   "narracion": [
+    "To take the exam: work well done has excellence, meaning and service. Work is a means and not an end: it has a transcendent meaning. You have to balance work and family. Culture is made up of mission, vision and values, the DNA of the company, and is transmitted and maintained. And when deciding ethically, values are put before particular economic interests."
+   ]
+  }
+ ]
+}

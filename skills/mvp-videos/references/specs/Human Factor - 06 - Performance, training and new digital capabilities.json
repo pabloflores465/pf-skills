@@ -1,0 +1,194 @@
+{
+ "curso": "Human Factor",
+ "tema": "Performance, training and new digital capabilities",
+ "aviso": "Based on the program, the reading “New people capabilities for the digital age” and general knowledge (without class slides)",
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Human Factor · Topic 6",
+   "titulo": "Performance, training and new digital capabilities",
+   "subtitulo": "Evaluate, train, reskilling and upskilling in the digital age",
+   "narracion": [
+    "In this video we see the performance evaluation and the three hundred and sixty degree evaluation, the training and career development process, the difference between reskilling and upskilling, and the new capabilities that the digital era demands."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Performance evaluation",
+   "a": {
+    "tag": "Performance evaluation",
+    "color": "verde",
+    "items": [
+     "Measures **compliance** with objectives and competencies",
+     "Give **feedback** to improve",
+     "Basis for **training**, development and compensation"
+    ]
+   },
+   "b": {
+    "tag": "360° evaluation",
+    "color": "rojo",
+    "items": [
+     "**Boss, peers, subordinates and clients give their opinion**",
+     "Includes **self-assessment**",
+     "Offers a **complete** and less biased view",
+     "Useful for detecting **strengths and gaps**"
+    ]
+   },
+   "narracion": [
+    "Performance evaluation measures achievement of objectives and competencies, provides feedback for improvement, and is the basis for training, development, and compensation.",
+    "The three hundred and sixty degree evaluation collects the opinion of the boss, peers, subordinates and clients, and includes self-assessment. It offers a complete and less biased view, useful for detecting strengths and gaps."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "From evaluation to development",
+   "nodos": [
+    {
+     "titulo": "Assess",
+     "texto": "Performance and competencies"
+    },
+    {
+     "titulo": "Diagnosis",
+     "texto": "Training needs"
+    },
+    {
+     "titulo": "Plan",
+     "texto": "Training plan"
+    },
+    {
+     "titulo": "Execute",
+     "texto": "Courses, practice, mentoring"
+    },
+    {
+     "titulo": "Career",
+     "texto": "Career development plan"
+    }
+   ],
+   "pie": "The result is measured and rediagnosed: it is a continuous process",
+   "narracion": [
+    "The process goes from evaluating performance and competencies, diagnosing training needs, developing the training plan, executing it with courses, practice and mentoring, and building the career development plan. The result is measured and rediagnosed: it is a continuous process."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Reskilling vs upskilling",
+   "a": {
+    "tag": "Upskilling",
+    "color": "verde",
+    "items": [
+     "**Improve** skills in **current role**",
+     "Ex: a programmer learns a new version or framework",
+     "Keeps the employee **current**"
+    ]
+   },
+   "b": {
+    "tag": "Reskilling",
+    "color": "rojo",
+    "items": [
+     "Learn skills for a **new role**",
+     "Ex: a support technician trains as a data analyst",
+     "Respond to positions that **change or disappear**"
+    ]
+   },
+   "narracion": [
+    "Upskilling is improving skills in the current role, for example when a programmer learns a new version or framework. Keeps the employee current.",
+    "Reskilling is learning skills for a new role, for example when a support technician trains as a data analyst. Respond to positions that change or disappear. In both, the responsibility is shared between the company and the employee."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "New capabilities for the digital age",
+   "a": {
+    "tag": "Context (WEF)",
+    "color": "verde",
+    "items": [
+     "**Fourth industrial revolution**: IoT, big data, AI, robotics",
+     "Today **71%** of the processes are done by people",
+     "By **2025**, technology would do **52%** of the tasks",
+     "Prepare for **positions that arise**"
+    ]
+   },
+   "b": {
+    "tag": "Key skills",
+    "color": "rojo",
+    "items": [
+     "**Problem solving** and critical thinking",
+     "**Creativity**, innovation and leading change",
+     "**Soft skills**: emotional intelligence, persuasion, negotiation",
+     "**Technological**: data, programming, analysis"
+    ]
+   },
+   "narracion": [
+    "According to the World Economic Forum, we are in the fourth industrial revolution, with the Internet of Things, big data, artificial intelligence and robotics. Today seventy-one percent of the processes are done by people, and by 2025 technology would do fifty-two percent of the tasks. You have to prepare for the positions that arise.",
+    "The key skills: problem solving and critical thinking; creativity, innovation and leading change; soft skills such as emotional intelligence, persuasion and negotiation; and technological skills in data, programming and analysis."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A support technician trains to become a data analyst. Es:",
+   "opciones": [
+    "Upskilling",
+    "Reskilling",
+    "360° evaluation",
+    "Induction"
+   ],
+   "correcta": "b",
+   "explicacion": "Learn skills for a new role.",
+   "explicacion_voz": "Learn skills for a new role."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "The 360° evaluation includes the opinion of:",
+   "opciones": [
+    "Only the boss",
+    "Only the client",
+    "Only the person evaluated",
+    "Boss, peers, subordinates, clients and self-evaluation"
+   ],
+   "correcta": "d",
+   "explicacion": "Bring together various perspectives around the person.",
+   "explicacion_voz": "Bring together various perspectives around the person."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "According to the WEF, by 2025 technology would be responsible for:",
+   "opciones": [
+    "52% of tasks",
+    "71% of tasks",
+    "10% of tasks",
+    "29% of tasks"
+   ],
+   "correcta": "a",
+   "explicacion": "Today people do 71% of the processes.",
+   "explicacion_voz": "Today people do seventy-one percent of the processes."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "In an IT company, the 360° evaluation shows that an engineer has excellent technical level but weak communication with clients, and his manual support role will be automated. (a) What gap does the evaluation detect? (b) What training plan do you propose? (c) Is it upskilling or reskilling and why? (d) According to the WEF, if today 71% of processes are done by people and in 2025 technology will do 52%, what percentage will be left for people?",
+   "narracion_enunciado": "In an IT company, the three hundred and sixty degree evaluation shows that an engineer has excellent technical level but weak communication with clients, and his manual support role will be automated. What gap does the evaluation detect? What training plan do you propose? If it is upskilling or reskilling and why. And according to the WEF, if today seventy-one percent of processes are done by people and in 2025 technology will do fifty-two percent, what percentage will be left for people.",
+   "solucion": [
+    "Gap: **soft skills** (communication with clients) despite technical strength",
+    "Plan: **communication** course, practice with clients and **mentoring**",
+    "The manual role will be automated → **reskilling** towards a higher value role (e.g. automation or analytics)",
+    "Communication in current role would be **upskilling**",
+    "People in 2025: 100 − 52 = **48%** (down from 71%, about **23 points**)"
+   ],
+   "narracion_solucion": [
+    "The gap is soft skills, specifically communication with clients, despite technical strength. The plan: a course in communication, client practice and mentoring. As the manual role will be automated, reskilling towards a higher value role, such as automation or analysis, is necessary; Improving communication within the current role would be upskilling. And in two thousand twenty-five, people would have one hundred minus fifty-two: forty-eight percent, about twenty-three points less than seventy-one today."
+   ]
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**360° evaluation**: boss, peers, subordinates, clients and self-evaluation",
+    "Process: **diagnosis → training plan → career**",
+    "**Upskilling** = improve in the role · **reskilling** = new role",
+    "Digital era: **71%** today → technology **52%** in 2025 (WEF)",
+    "Keys: **problem solving, creativity, soft skills, technology**"
+   ],
+   "narracion": [
+    "Takeaway to the exam: The 360-degree evaluation brings together boss, peers, subordinates, clients, and self-assessment. The process goes from diagnosis to training and career plan. Upskilling is improving in the role and reskilling is learning a new role. In the digital age, from seventy-one percent today to fifty-two percent of tasks by technology in 2025. And the keys are problem solving, creativity, soft skills and technology."
+   ]
+  }
+ ]
+}

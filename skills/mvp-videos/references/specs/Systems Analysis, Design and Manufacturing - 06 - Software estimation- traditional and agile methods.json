@@ -1,0 +1,263 @@
+{
+ "curso": "Systems Analysis, Design and Manufacturing",
+ "tema": "Software estimation: traditional and agile methods",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Systems Analysis, Design and Manufacturing · Topic 6",
+   "titulo": "Software ==estimation==: traditional and agile",
+   "subtitulo": "Historical, consensus, experts · T-shirt sizes · Planning Poker · 3 questions and an applied case",
+   "narracion": [
+    "Review of systems analysis, design and manufacturing. Topic: estimation software. We will look at what estimating is, traditional methods, and the agile methods of T-shirt sizes and Planning Poker. Then, three exam-style questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "What is estimating?",
+   "items": [
+    "Establishing the value of a **future event**: it is not necessarily the real value",
+    "That is why **what is assumed** when estimating is written down",
+    "A software project requires **experience** and **clarity in the requirements**"
+   ],
+   "pie": "Estimating serves planning: without a reasonable estimate, work cannot be coordinated.",
+   "narracion": [
+    "Estimating is establishing the value of a future event. That indicates that it will not be exactly the real value, and that is why it is important to write down what is assumed at the time of estimating.",
+    "Estimating a software project requires experience and clarity in the requirements."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Traditional estimation methods",
+   "columnas": [
+    "method",
+    "How it works"
+   ],
+   "filas": [
+    [
+     "Historical",
+     "It assumes that the project is similar to past projects and takes the current estimate from those"
+    ],
+    [
+     "Group consensus",
+     "A group is consulted; each person estimates with the known information and the average is taken"
+    ],
+    [
+     "Expert judgment",
+     "Those who know the topic best are consulted: it is the most used form"
+    ]
+   ],
+   "revelar_filas": true,
+   "narracion": [
+    "The most used traditional methods are three. The historical one assumes that the project is similar to past projects, and takes the current estimate from those.",
+    "Group consensus consults a group, where each person estimates with the known information, and the average is taken. And expert judgment consults the people who know the topic best, and it is the most used form."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Traditional estimation vs. agile estimation",
+   "a": {
+    "tag": "Traditional",
+    "titulo": "It relies on the past and on experts",
+    "items": [
+     "Historical, consensus and expert judgment",
+     "It seeks to get close to a concrete value",
+     "More numerical precision"
+    ]
+   },
+   "b": {
+    "tag": "Agile",
+    "color": "verde",
+    "titulo": "Relative size, as a team",
+    "items": [
+     "It estimates complete functions, not tasks",
+     "Fast and with a low learning curve",
+     "It must be converted to points for velocity",
+     "It can lose precision"
+    ]
+   },
+   "narracion": [
+    "In agile estimation, complete functions or features are estimated, not tasks. It is fast and has a low learning curve.",
+    "In exchange, estimates must be converted to points to calculate the team's velocity, and in some teams it can lose precision."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Agile: T-shirt size method",
+   "columnas": [
+    "Size",
+    "Story points"
+   ],
+   "filas": [
+    [
+     "XS",
+     "0 – 1"
+    ],
+    [
+     "S",
+     "2 – 3"
+    ],
+    [
+     "M",
+     "5 – 8"
+    ],
+    [
+     "L",
+     "13 – 20"
+    ],
+    [
+     "XL",
+     "40"
+    ],
+    [
+     "XXL",
+     "100 – ∞"
+    ]
+   ],
+   "nota": "It estimates the **relative size** of complete functions, without associating absolute time. To track the team's **velocity**, the sizes must be converted to story points with this table.",
+   "revelar_filas": true,
+   "narracion": [
+    "In the T-shirt size method, the team estimates complete functions according to their relative size: X S, S, M, L, X L and X X L, without associating absolute time. By eliminating numerical precision, the team thinks more abstractly about effort.",
+    "But it requires additional effort: the sizes must be converted to story points with a conversion table, to be able to track the team's estimated velocity. X S is worth zero to one, S two to three, M five to eight, L thirteen to twenty, X L forty, and X X L one hundred to infinity."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Agile: Planning Poker, the cards",
+   "columnas": [
+    "cards",
+    "Interpretation"
+   ],
+   "filas": [
+    [
+     "1, 2, 3",
+     "Small tasks"
+    ],
+    [
+     "5, 8, 13",
+     "Medium tasks"
+    ],
+    [
+     "20, 40",
+     "Long or large tasks"
+    ],
+    [
+     "100",
+     "Very long task"
+    ],
+    [
+     "∞",
+     "Task too large"
+    ],
+    [
+     "?",
+     "No idea what it involves or how big it is"
+    ]
+   ],
+   "nota": "It uses the **modified Fibonacci** sequence: the larger the size, **the greater the uncertainty**.",
+   "revelar_filas": true,
+   "narracion": [
+    "In Planning Poker, all the people committed to development give their opinion to estimate the effort of each user story in a sprint. The modified Fibonacci sequence is used, because the larger the size, the greater the uncertainty.",
+    "The cards one, two and three are for small tasks. Five, eight and thirteen, for medium ones. Twenty and forty, for large tasks. One hundred, for a very long task. Infinity, for one that is too large. And the question mark means that there is no idea what the task involves."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Planning Poker step by step",
+   "pasos": [
+    {
+     "titulo": "Prepare",
+     "texto": "gather the team and establish the unit of measure"
+    },
+    {
+     "titulo": "Understand",
+     "texto": "read the user stories and ask questions to clarify requirements, acceptance criteria and scenarios"
+    },
+    {
+     "titulo": "Vote",
+     "texto": "everyone estimates the complexity of each story with their cards"
+    },
+    {
+     "titulo": "Discuss",
+     "texto": "the minimum and the maximum are explained and criteria are unified"
+    },
+    {
+     "titulo": "Vote again",
+     "texto": "the team estimates again until it converges"
+    }
+   ],
+   "narracion": [
+    "The steps are: gather the team and establish the unit of measure; read the user stories and ask questions to clarify requirements, acceptance criteria and scenarios.",
+    "Then, everyone estimates the complexity of each story with their cards. The discussion is based on the minimum and the maximum, and criteria are unified. And the team estimates again."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A team assumes that its new app will be similar to three it has already delivered and takes the current estimates from those projects. Which method does it use?",
+   "opciones": [
+    "Expert judgment",
+    "Group consensus",
+    "Historical",
+    "Planning Poker"
+   ],
+   "correcta": "c",
+   "explicacion": "It relies on similar past projects: historical method.",
+   "explicacion_voz": "It relies on similar past projects and takes their current estimate, and that is the historical method."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A team estimates complete functions as “M” or “XL”, without assigning hours. What method is it and what must it do to calculate its velocity?",
+   "pregunta_voz": "A team estimates complete functions as M or X L, without assigning hours. What method is it and what must it do to calculate its velocity?",
+   "opciones": [
+    "Planning Poker; convert to hours",
+    "T-shirt sizes; convert to story points with a table",
+    "Historical; average the projects",
+    "Consensus; repeat the vote"
+   ],
+   "opciones_voz": "a: Planning Poker, and convert to hours. b: T-shirt sizes, and convert to story points with a table. c: historical, and average the projects. d: consensus, and repeat the vote.",
+   "correcta": "b",
+   "explicacion": "T-shirt sizes: relative size; it is converted to story points to track velocity.",
+   "explicacion_voz": "It is the T-shirt size method, of relative size. To track the team's velocity, it is converted to story points with a table."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In Planning Poker, most show 5 and 8, but one person shows 40. What is done?",
+   "pregunta_voz": "In Planning Poker, most show five and eight, but one person shows forty. What is done?",
+   "opciones": [
+    "Discuss the minimum and the maximum, unify criteria and vote again",
+    "Average the votes and move on",
+    "Discard the vote of 40",
+    "Move the story to the end without discussing it"
+   ],
+   "correcta": "a",
+   "explicacion": "The extremes are discussed, criteria are unified and the team votes again.",
+   "explicacion_voz": "The minimum and the maximum are discussed, criteria are unified, and the team votes again. Discarding the vote or averaging it loses valuable information."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A team of 5 people must estimate 4 stories for its sprint: login, PDF report, integration with a payment gateway and changing the color of a button. There is little time and a new developer. ==Propose the method, the values and what to do if the votes differ a lot.==",
+   "narracion_enunciado": "Applied case. A team of five people must estimate four stories for their sprint: login, P D F report, integration with a payment gateway, and changing the color of a button. There is little time and a new developer. Propose the method, the values, and what to do if the votes differ a lot.",
+   "solucion": [
+    "**T-shirt sizes** to sort quickly: button = XS, login = S, PDF report = M, payment gateway = L",
+    "Convert to **story points** with the table: XS 1, S 3, M 8, L 20",
+    "Refine with **Planning Poker**, reading each story and clarifying the acceptance criteria",
+    "Very different votes (for example 3 and 20): they explain **minimum and maximum**, clarify doubts and **vote again**",
+    "Document the **assumptions** and calculate **velocity** with the completed points"
+   ],
+   "narracion_solucion": "Proposal. Since there is little time, start with T-shirt sizes to sort quickly: the button is X S, the login is S, the P D F report is M, and the payment gateway is L. They are converted to story points with the table: one, three, eight and twenty. Then refine with Planning Poker, reading each story and clarifying the acceptance criteria, which helps the new developer. If the votes are very different, for example three and twenty, those who voted the extremes explain their reasoning, doubts are clarified, and the team votes again. The assumptions are documented, and with the points completed in the sprint the team's velocity is calculated."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "**Estimating** = the value of a future event; **assumptions** are documented",
+    "**Traditional:** historical · group consensus · expert judgment (the most used)",
+    "**T-shirt sizes:** XS, S, M, L, XL, XXL → story points with a conversion table",
+    "**Planning Poker:** modified Fibonacci (1, 2, 3, 5, 8, 13, 20, 40, 100, ∞, ?)",
+    "Different votes: **discuss the minimum and maximum** and vote again"
+   ],
+   "narracion": [
+    "For the exam: estimating is establishing the value of a future event, and assumptions are documented. The traditional methods are historical, group consensus and expert judgment, which is the most used. T-shirt sizes are converted to story points with a table. Planning Poker uses the modified Fibonacci sequence, and when the votes are different, the minimum and the maximum are discussed and the team votes again."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "curso": "Database Systems 2",
+ "tema": "Pages, blocks, extents, segments and ROWID",
+ "aviso": null,
+ "escenas": [
+  {
+   "tipo": "title",
+   "kicker": "Database Systems 2 · Topic 3",
+   "titulo": "Blocks, extents, segments and ==ROWID==",
+   "subtitulo": "Logical storage in Oracle · 3 questions and an applied case",
+   "narracion": [
+    "Database systems two review. Topic: pages, blocks, extents, segments and rowid in Oracle. We will see how storage is organized, how free space is reserved and how a row is located. Then, three questions and an applied case."
+   ]
+  },
+  {
+   "tipo": "flow",
+   "kicker": "Logical storage hierarchy",
+   "nodos": [
+    {
+     "titulo": "Tablespace",
+     "texto": "logical container"
+    },
+    {
+     "titulo": "Segment",
+     "texto": "an entire object"
+    },
+    {
+     "titulo": "Extend",
+     "texto": "contiguous blocks"
+    },
+    {
+     "titulo": "data block",
+     "texto": "minimum I/O unit"
+    }
+   ],
+   "pie": "The tablespace maps to one or more **datafiles** (physical). Typical block: **8 KB** in Oracle, **16 KB** in InnoDB.",
+   "narracion": [
+    "From largest to smallest: the tablespace is a logical container that maps to one or more datafiles. Inside there are segments: a segment is all the extents of an object, such as a table, an index or the undo.",
+    "An extent is a set of contiguous blocks that is allocated at once. And the data block, or page, is the minimum input and output unit. In Oracle it is usually eight kilobytes, and in InnoDB, sixteen."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "Why read by pages?",
+   "items": [
+    "**Principle of locality:** if I query one piece of data, I will soon request a nearby one",
+    "The **whole page** is read and left in cache (buffer cache)",
+    "Fewer disk accesses, more hits in memory",
+    "Not to be confused with web pagination of \"20 at a time\""
+   ],
+   "pie": "Page size is a compromise with the hardware.",
+   "narracion": [
+    "Why read by pages? Because of the principle of locality: if I query one piece of data, it is very likely that I will soon query a nearby one. So the whole page is read and left in cache.",
+    "That means fewer disk accesses. And do not confuse this with web pagination, twenty at a time: here we are talking about how storage is divided."
+   ]
+  },
+  {
+   "tipo": "table",
+   "kicker": "Format of a data block",
+   "columnas": [
+    "Part",
+    "Content"
+   ],
+   "filas": [
+    [
+     "Header",
+     "Block address and segment type"
+    ],
+    [
+     "table directory",
+     "Which tables have rows in the block"
+    ],
+    [
+     "row directory",
+     "Address of each row (2 bytes per row)"
+    ],
+    [
+     "Free space",
+     "Free space for inserts and updates"
+    ],
+    [
+     "Row data",
+     "The rows themselves"
+    ]
+   ],
+   "revelar_filas": true,
+   "nota": "The first three are the **overhead** (~84 to 107 bytes). The row directory **is not reclaimed** when rows are deleted.",
+   "narracion": [
+    "A block has a header with its address and type, a table directory that indicates which tables have rows there, and a row directory with the address of each row, two bytes per row.",
+    "Then comes the free space and the row data. The first three parts are the overhead. And note what was said in class: the row directory space is not reclaimed when rows are deleted."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "PCTFREE versus PCTUSED",
+   "a": {
+    "tag": "PCTFREE (10)",
+    "titulo": "Reserved for UPDATE",
+    "items": [
+     "% of the block kept free",
+     "When it reaches 100 − PCTFREE, it accepts no more INSERTs",
+     "Table that hardly changes: low PCTFREE",
+     "Rows that grow: high PCTFREE"
+    ]
+   },
+   "b": {
+    "tag": "PCTUSED (40)",
+    "color": "verde",
+    "titulo": "When to insert again",
+    "items": [
+     "The block accepts INSERTs again",
+     "When its usage drops below this %",
+     "Only in manual administration (MSSM)",
+     "ASSM uses bitmaps and ignores PCTUSED"
+    ]
+   },
+   "pie": "Example: PCTFREE 20 and PCTUSED 40 inserts up to 80%, and reopens below 40%.",
+   "narracion": [
+    "Pctfree is the percentage of the block reserved for future updates; by default, have. When it reaches one hundred minus pctfree, the block stops accepting inserts. If the table is hardly updated, low pctfree; if the rows grow, high.",
+    "Pctused, forty by default, indicates when the block accepts inserts again: when its usage drops below that percentage. It only applies with manual administration. With A S S M, the automatic and recommended mode, bitmaps are used and pctused is ignored.",
+    "Example: with pctfree twenty and pctused forty, inserts go up to eighty percent, and it reopens when usage drops below forty."
+   ]
+  },
+  {
+   "tipo": "two_cards",
+   "kicker": "Row migration versus row chaining",
+   "a": {
+    "tag": "Row migration",
+    "titulo": "UPDATE makes the row grow",
+    "texto": "It no longer fits: it **moves to another block** and leaves a pointer. More I/O. It is reduced with an adequate **PCTFREE**."
+   },
+   "b": {
+    "tag": "Row chaining",
+    "color": "rojo",
+    "titulo": "Row larger than a block",
+    "texto": "The row is **split across several blocks** chained together. Happens with very large rows."
+   },
+   "pie": "Reorganizing (MOVE, SHRINK SPACE) changes the rowids and invalidates indexes.",
+   "narracion": [
+    "Row migration: an update makes the row grow and it no longer fits, so it moves to another block and leaves a pointer. That costs more input and output, and it is reduced with an adequate PCT-free.",
+    "Row chaining: the row is larger than a whole block, and it is split across several chained blocks.",
+    "Reorganizing with alter table move or shrink space compacts, but it changes the rowids and invalidates the indexes, which must be rebuilt."
+   ]
+  },
+  {
+   "tipo": "steps",
+   "kicker": "Anatomy of the extended ROWID",
+   "pasos": [
+    {
+     "titulo": "OOOOOO · object",
+     "texto": "data object number (segment)"
+    },
+    {
+     "titulo": "FFF · file",
+     "texto": "relative datafile"
+    },
+    {
+     "titulo": "BBBBBB · block",
+     "texto": "block within the file"
+    },
+    {
+     "titulo": "RRR · row",
+     "texto": "position in the row directory"
+    }
+   ],
+   "narracion": [
+    "The rowid is the physical address of a row and the fastest path to reach it. Oracle B tree indexes store the key value and its rowid. The extended format has eighteen characters in base sixty-four.",
+    "Six characters for the object, three for the file, six for the block and three for the row within the block. For example, A A A P e c, A A F, A A A A B S, A A A: object A A A P e c, file five, block eighty-two, row zero."
+   ]
+  },
+  {
+   "tipo": "bullets",
+   "kicker": "When the ROWID is not useful",
+   "items": [
+    "**IOT** (index-organized): rows live in the index; they use a logical rowid (UROWID)",
+    "If the row moves (MOVE, shrink, export/import) the rowid **changes**",
+    "**Never** use the rowid as a permanent key in the application",
+    "**MySQL InnoDB:** there is no physical rowid; the clustered index is the **PK**",
+    "Without a PK, InnoDB creates a hidden 6-byte DB_ROW_ID"
+   ],
+   "narracion": [
+    "The rowid does not always apply. In index-organized tables, rows live in the index and move, so they use a logical rowid called U ROWID, based on the primary key.",
+    "And when the row moves, the rowid changes: that is why it should never be used as a permanent key in the application.",
+    "In MySQL InnoDB there is no physical rowid: the table is organized by the primary key, and if none exists, InnoDB creates a hidden six-byte identifier."
+   ]
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "An employees table receives many UPDATEs that length in the rows (comments, addresses). Which adjustment reduces row migration?",
+   "opciones": [
+    "Lower PCTFREE to 0",
+    "Raise PCTFREE to reserve more space",
+    "Raise PCTUSED to 99",
+    "Use smaller blocks"
+   ],
+   "correcta": "b",
+   "explicacion": "A high PCTFREE leaves room for rows to grow without migrating to another block.",
+   "explicacion_voz": "A high pct free leaves room for the rows to grow without migrating to another block."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "A programmer stored each client's ROWID as a key in another application. After an ALTER TABLE MOVE, what happens?",
+   "pregunta_voz": "A programmer stored the rowid of each client as a key in another application. After an alter table move, what happens?",
+   "opciones": [
+    "The rowids are still valid",
+    "Only those of deleted rows change",
+    "The rowids are duplicated",
+    "The rowids change and the references are broken"
+   ],
+   "opciones_voz": "a: the rowids are still valid. b: only those of deleted rows change. c: the rowids are duplicated. d: the rowids change and the references are broken.",
+   "correcta": "d",
+   "explicacion": "MOVE relocates the rows: the ROWID changes. Use the PK as the key, not the ROWID.",
+   "explicacion_voz": "Move relocates the rows, and the rowid changes. The primary key must be used as the key, not the rowid."
+  },
+  {
+   "tipo": "quiz",
+   "pregunta": "In the extended ROWID, what does the BBBBBB part identify?",
+   "pregunta_voz": "In the extended rowid, what does the six-letter B part identify?",
+   "opciones": [
+    "The data object",
+    "The relative datafile",
+    "The block within the file",
+    "The row within the block"
+   ],
+   "correcta": "c",
+   "explicacion": "Order: object (6), file (3), block (6), row (3).",
+   "explicacion_voz": "The order is: object, six characters; file, three; block, six; and row, three."
+  },
+  {
+   "tipo": "case",
+   "enunciado": "A Guatemalan bank has a **transactions** table with daily inserts and almost **no UPDATEs**, and a **clients** table whose rows grow often. The queries do many disk reads. ==Which block parameters do you recommend?==",
+   "narracion_enunciado": "Applied case. A Guatemalan bank has a transactions table, with daily inserts and almost no updates, and a clients table, whose rows grow often. The queries do many disk reads. Which block parameters do you recommend?",
+   "solucion": [
+    "**transactions:** low PCTFREE (e.g. 5): more rows per block, less I/O",
+    "**clients:** high PCTFREE (e.g. 25): avoids row migration when they grow",
+    "Use **ASSM** (bitmaps): PCTUSED is ignored and it is managed automatically",
+    "More rows per block = more **locality** hits in the buffer cache",
+    "If there is MOVE or SHRINK: **rebuild indexes** because the rowids change"
+   ],
+   "narracion_solucion": "Proposal. For transactions, which are hardly updated, a low pctfree, for example five: more rows fit per block and input and output are reduced. For clients, whose rows grow, a high pctfree, for example twenty-five, to avoid row migration. It is advisable to use A S S M, where it is managed with bitmaps and pctused is ignored. More rows per block makes better use of the principle of locality in the buffer cache. And if it is reorganized with move or shrink, the indexes must be rebuilt, because the rowids change."
+  },
+  {
+   "tipo": "summary",
+   "items": [
+    "Tablespace → segment → extent → **data block** (minimum I/O unit)",
+    "Pages for **locality**: the whole block is read and cached",
+    "**PCTFREE** reserves for updates; **PCTUSED** reopens inserts; ASSM automates them",
+    "**ROWID** = object + file + block + row; changes if the row moves",
+    "InnoDB: no physical rowid, the clustered index is the **PK**"
+   ],
+   "narracion": [
+    "For the exam: tablespace, segment, extent and data block, which is the minimum input and output unit. Reads are by pages because of the principle of locality. Pctfree reserves space for updates, pctused reopens inserts, and A S S M automates them. The rowid is object, file, block and row, and it changes if the row moves. In InnoDB there is no physical rowid: the clustered index is the primary key. Good luck on your private exam!"
+   ]
+  }
+ ]
+}
