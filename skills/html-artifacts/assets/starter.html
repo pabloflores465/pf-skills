@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact — replace with the finding</title>
+<meta name="description" content="Replace with one sentence describing what this artifact answers.">
+<style>
+  :root {
+    --bg: #fbfbfa; --surface: #ffffff; --ink: #16181d; --muted: #5b6270;
+    --line: #e4e6ea; --accent: #2f6feb; --accent-ink: #ffffff;
+    --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+    --r: 10px;
+    --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px;
+    --measure: 68ch;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1115; --surface: #161920; --ink: #e8eaee; --muted: #9aa3b2;
+    --line: #262b36; --accent: #6ea8ff; --accent-ink: #0b0d11;
+    --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --surface: #161920; --ink: #e8eaee; --muted: #9aa3b2;
+      --line: #262b36; --accent: #6ea8ff; --accent-ink: #0b0d11;
+      --ok: #4ade80; --warn: #fbbf24; --bad: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/27px ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .shell { max-width: 1080px; margin: 0 auto; padding: 0 var(--s3); }
+  header.shell { padding-top: var(--s5); }
+  .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--s2); }
+  h1 { font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 var(--s3); max-width: 24ch; }
+  .lede { font-size: 19px; line-height: 29px; color: var(--muted); max-width: var(--measure); margin: 0 0 var(--s3); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: var(--s3); }
+  main.shell { padding-top: var(--s6); padding-bottom: var(--s6); }
+  section { margin-bottom: var(--s6); }
+  h2 { font-size: 24px; line-height: 30px; font-weight: 600; margin: 0 0 var(--s2); }
+  .takeaway { color: var(--muted); max-width: var(--measure); margin: 0 0 var(--s4); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .kpi { border-top: 2px solid var(--ink); padding-top: var(--s3); }
+  .kpi b { display: block; font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em; }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s4); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart-note { font-size: 13px; color: var(--muted); margin-top: var(--s2); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  caption { text-align: left; font-size: 14px; color: var(--muted); padding-bottom: var(--s2); }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { font-size: 13px; color: var(--muted); font-weight: 500; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; }
+  .scroll { overflow-x: auto; }
+  .callout { border-left: 3px solid var(--accent); background: var(--surface); padding: var(--s3) var(--s4); border-radius: 0 var(--r) var(--r) 0; max-width: var(--measure); }
+  .callout.warn { border-color: var(--warn); }
+  .callout.ok { border-color: var(--ok); }
+  .callout p { margin: 0; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  .step { display: grid; grid-template-columns: 96px 1fr; gap: var(--s4); padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: none; padding-bottom: 0; }
+  .step time { font-size: 13px; color: var(--muted); }
+  .step b { display: block; margin-bottom: 2px; }
+  .step p { margin: 0; color: var(--muted); }
+  footer.shell { border-top: 1px solid var(--line); padding-top: var(--s4); padding-bottom: var(--s5); font-size: 13px; color: var(--muted); }
+  footer p { margin: 0 0 var(--s2); max-width: var(--measure); }
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+  .toggle button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; line-height: 38px; }
+    .kpis { grid-template-columns: 1fr; gap: var(--s3); }
+    .step { grid-template-columns: 1fr; gap: var(--s1); }
+  }
+  @media print {
+    :root { --bg: #fff; --surface: #fff; }
+    .toggle { display: none; }
+    section, .card { break-inside: avoid; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="shell">
+  <p class="kicker">Artifact · replace the kicker</p>
+  <h1>Put the finding here, not the topic</h1>
+  <p class="lede">One sentence that says what the reader should take away. If it needs a second sentence, the first one is doing the wrong job.</p>
+  <div class="meta">
+    <span>2026-12-08</span>
+    <span>Source: replace with the real source</span>
+    <div class="toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section aria-labelledby="numbers">
+    <h2 id="numbers">The three numbers that decide it</h2>
+    <div class="kpis">
+      <div class="kpi"><b>Q506</b><span>Cost of the student resident visa, exact amount</span></div>
+      <div class="kpi"><b>3 days</b><span>Processing time at the embassy in Guatemala</span></div>
+      <div class="kpi"><b>NT$1,000</b><span>ARC, per year, once you arrive</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="chart">
+    <h2 id="chart">Where the money goes before the first class</h2>
+    <p class="takeaway">Two of the five items cost more than the visa itself, which is the one people plan for.</p>
+    <div class="card">
+      <svg id="bars" role="img" aria-labelledby="barsTitle barsDesc" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid meet">
+        <title id="barsTitle">Estimated cost by item</title>
+        <desc id="barsDesc">Bar chart of five pre-departure costs; the exchange test and the medical certificate are the largest.</desc>
+      </svg>
+      <p class="chart-note">Estimates in US dollars. Source: replace, 2026-12-08.</p>
+      <details>
+        <summary>Data table</summary>
+        <div class="scroll">
+          <table>
+            <caption>Same values as the chart, for screen readers and printing.</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col" class="num">Cost (USD)</th></tr></thead>
+            <tbody id="barsData"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="detail">
+    <h2 id="detail">What the number does not include</h2>
+    <p class="takeaway">Anything that arrives after landing is a different budget, with a different payer.</p>
+    <div class="scroll">
+      <table>
+        <caption>Pre-departure costs, with who collects each one.</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Collected by</th><th scope="col" class="num">Cost (USD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Visa application</td><td>Embassy</td><td class="num">66</td></tr>
+          <tr><td>English test</td><td>Testing agency</td><td class="num">250</td></tr>
+          <tr><td>Apostille, per document</td><td>Foreign ministry</td><td class="num">11</td></tr>
+          <tr><td>Sworn translation, per document</td><td>Translator</td><td class="num">45</td></tr>
+          <tr><td>Medical certificate</td><td>Clinic</td><td class="num">150</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="risk">
+    <h2 id="risk">The one that can sink the file</h2>
+    <div class="callout warn">
+      <p><b>Proof of funds is not a payment.</b> It is a screenshot of an account, kept for the file and never transferred. If the money is someone else’s, a signed sponsor letter replaces it.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="timeline">
+    <h2 id="timeline">In the order it happens</h2>
+    <ol class="steps">
+      <li class="step"><time>2026-12</time><div><b>Documents first</b><p>Apostilles and translations, because they are the slow part and they do not expire.</p></div></li>
+      <li class="step"><time>2027-03</time><div><b>Application closes</b><p>The file must be complete; a missing page is a rejected file, not a late one.</p></div></li>
+      <li class="step"><time>2027-05</time><div><b>Admission letter</b><p>Only now can the visa be requested, and only with the letter in hand.</p></div></li>
+      <li class="step"><time>2027-09</time><div><b>Arrival and ARC</b><p>Thirty days to register; without it, no bank account and no national insurance.</p></div></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="shell">
+  <p><b>Sources.</b> Replace with the real list, one per line, with dates.</p>
+  <p><b>Assumptions.</b> Replace with what you decided in Phase 0 that the reader cannot see.</p>
+  <p><b>How to read.</b> Figures are estimates unless a source is named. Nothing here is a quote.</p>
+</footer>
+
+<script>
+const DATA = {
+  title: "Estimated pre-departure cost",
+  unit: "USD",
+  items: [
+    { label: "Visa", value: 66 },
+    { label: "English test", value: 250 },
+    { label: "Apostilles", value: 33 },
+    { label: "Translations", value: 135 },
+    { label: "Medical", value: 150 }
+  ]
+};
+
+function renderBars(data) {
+  const svg = document.getElementById("bars");
+  const W = 720, H = 300, L = 8, R = 8, T = 16, B = 52;
+  const plotW = W - L - R, plotH = H - T - B;
+  const max = Math.max(...data.items.map(d => d.value)) * 1.08;
+  const step = plotW / data.items.length;
+  const barW = Math.min(72, step * 0.52);
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (name, attrs) => {
+    const n = document.createElementNS(ns, name);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+
+  // baseline
+  svg.appendChild(el("line", {
+    x1: L, y1: T + plotH, x2: W - R, y2: T + plotH,
+    stroke: "currentColor", "stroke-opacity": "0.25"
+  }));
+
+  data.items.forEach((d, i) => {
+    const h = (d.value / max) * plotH;
+    const x = L + step * i + (step - barW) / 2;
+    const y = T + plotH - h;
+    svg.appendChild(el("rect", {
+      x, y, width: barW, height: Math.max(h, 1), rx: 4,
+      fill: "var(--accent)", "fill-opacity": i === data.items.length - 1 ? "1" : "0.75"
+    }));
+    const v = el("text", {
+      x: x + barW / 2, y: y - 8, "text-anchor": "middle",
+      "font-size": "13", "font-weight": "600", fill: "currentColor"
+    });
+    v.textContent = d.value;
+    svg.appendChild(v);
+    const lb = el("text", {
+      x: x + barW / 2, y: H - 20, "text-anchor": "middle",
+      "font-size": "12", fill: "currentColor", "fill-opacity": "0.65"
+    });
+    lb.textContent = d.label;
+    svg.appendChild(lb);
+  });
+
+  const caption = el("text", {
+    x: L, y: H - B + 14, "font-size": "11", fill: "currentColor", "fill-opacity": "0.55"
+  });
+  caption.textContent = data.unit;
+  svg.appendChild(caption);
+
+  const tbody = document.getElementById("barsData");
+  tbody.innerHTML = "";
+  data.items.forEach(d => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = d.label;
+    const td = document.createElement("td");
+    td.className = "num";
+    td.textContent = d.value;
+    tr.append(th, td);
+    tbody.appendChild(tr);
+  });
+}
+
+function setTheme(value) {
+  if (value === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", value);
+  document.querySelectorAll("[data-theme-set]").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.themeSet === value));
+  });
+  try { localStorage.setItem("artifact-theme", value); } catch {}
+}
+
+document.querySelectorAll("[data-theme-set]").forEach(b => {
+  b.addEventListener("click", () => setTheme(b.dataset.themeSet));
+});
+
+let saved = "auto";
+try { saved = localStorage.getItem("artifact-theme") || "auto"; } catch {}
+setTheme(saved);
+renderBars(DATA);
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

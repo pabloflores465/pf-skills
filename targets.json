@@ -5,20 +5,23 @@
       "skills": [
         "mvp-videos",
         "complete-implementation",
-        "architecture-html"
+        "architecture-html",
+        "html-artifacts"
       ]
     },
     "codex": {
       "dir": "~/.codex/skills",
       "skills": [
-        "better-diffs"
+        "better-diffs",
+        "html-artifacts"
       ]
     },
     "opencode": {
       "dir": "~/.config/opencode/skills",
       "skills": [
         "better-diffs",
-        "unslop"
+        "unslop",
+        "html-artifacts"
       ]
     }
   }

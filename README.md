@@ -16,6 +16,7 @@ or in none.
 | `mvp-videos` | Builds a working MVP from an idea or a written case, starting with an animated HTML walkthrough and then parallel implementation. |
 | `complete-implementation` | Extended version of `mvp-videos`: contract first, formal business case, then the complete system with tests, security, observability and deployment. |
 | `architecture-html` | Turns a problem or case into an interactive architecture HTML with layers, phases, data models, flows, security and SLA/OLA agreements. |
+| `html-artifacts` | Builds one self-contained HTML artifact —report, dashboard, chart, diagram, mockup or explainer— with inline CSS/SVG/JS, light and dark themes, and a headless-Chrome check before delivery. |
 
 `targets.json` decides which harness sees each one. Nothing is copied.
 
