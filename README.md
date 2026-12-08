@@ -4,15 +4,15 @@ Skills maintained by Pablo Flores, stored once and linked into each coding
 harness.
 
 The repository is a module, not a mirror: every harness gets only the skills
-listed for it in a manifest. A skill can live in one harness, in all of them,
-or in none.
+listed for it in a manifest. Today the four managed harnesses get the same five
+skills; the manifest still allows a skill to live in one harness, in all of
+them, or in none.
 
 ## Available skills
 
 | Skill | What it does |
 |---|---|
 | `better-diffs` | Project summary, per-file review, `git apply`-compatible unified diff and a searchable HTML artifact. Runs only when a diff is requested. |
-| `unslop` | Cuts AI tells from prose. Manual invocation only. |
 | `mvp-videos` | Builds a working MVP from an idea or a written case, starting with an animated HTML walkthrough and then parallel implementation. |
 | `complete-implementation` | Extended version of `mvp-videos`: contract first, formal business case, then the complete system with tests, security, observability and deployment. |
 | `architecture-html` | Turns a problem or case into an interactive architecture HTML with layers, phases, data models, flows, security and SLA/OLA agreements. |
@@ -35,9 +35,9 @@ Manifests:
 ```json
 {
   "harnesses": {
-    "claude":   { "dir": "~/.claude/skills",         "skills": ["better-diffs"] },
-    "codex":    { "dir": "~/.codex/skills",          "skills": ["better-diffs"] },
-    "opencode": { "dir": "~/.config/opencode/skills", "skills": ["better-diffs", "unslop"] }
+    "claude":   { "dir": "~/.claude/skills",         "skills": ["better-diffs", "html-artifacts"] },
+    "codex":    { "dir": "~/.codex/skills",          "skills": ["better-diffs", "html-artifacts"] },
+    "opencode": { "dir": "~/.config/opencode/skills", "skills": ["better-diffs", "html-artifacts"] }
   }
 }
 ```
@@ -49,6 +49,7 @@ Default harness directories:
 | Claude | `~/.claude/skills` |
 | Codex | `~/.codex/skills` |
 | OpenCode | `~/.config/opencode/skills` |
+| Agents | `~/.agents/skills` |
 | Cursor | `~/.cursor/skills-cursor` (built-in, not managed here) |
 
 ## Install
@@ -93,5 +94,8 @@ The skill stays in the repository and in every other harness that lists it.
 - T3 Code does not load skills globally: it exposes each harness's own skills
   directory and can only hide them (`disabledSkills`). Linking is the portable
   way to share one copy.
+- `reverse-engineer-anything` is not in this repository. It ships with the REA
+  plugin, so it is symlinked by hand into each harness and `link.py` never
+  touches it.
 - Symlinked skills are read at session start, so open a new session after
   changing the manifest.

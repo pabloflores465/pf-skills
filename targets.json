@@ -14,20 +14,30 @@
       "dir": "~/.codex/skills",
       "skills": [
         "better-diffs",
-        "html-artifacts",
         "mvp-videos",
         "complete-implementation",
-        "architecture-html"
+        "architecture-html",
+        "html-artifacts"
       ]
     },
     "opencode": {
       "dir": "~/.config/opencode/skills",
       "skills": [
         "better-diffs",
-        "html-artifacts",
         "mvp-videos",
         "complete-implementation",
-        "architecture-html"
+        "architecture-html",
+        "html-artifacts"
+      ]
+    },
+    "agents": {
+      "dir": "~/.agents/skills",
+      "skills": [
+        "better-diffs",
+        "mvp-videos",
+        "complete-implementation",
+        "architecture-html",
+        "html-artifacts"
       ]
     }
   }
