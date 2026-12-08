@@ -40,5 +40,13 @@
         "html-artifacts"
       ]
     }
+  },
+  "instructions": {
+    "source": "AGENTS.shared.md",
+    "targets": {
+      "claude": "~/.claude/CLAUDE.md",
+      "codex": "~/.codex/AGENTS.md",
+      "opencode": "~/.config/opencode/AGENTS.md"
+    }
   }
 }

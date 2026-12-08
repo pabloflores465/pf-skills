@@ -84,6 +84,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Link pf-skills into every harness.")
     parser.add_argument("--dry-run", action="store_true", help="show what would change without touching anything")
     parser.add_argument("--prune", action="store_true", help="remove links to skills no longer in the manifest")
+    parser.add_argument("-q", "--quiet", action="store_true", help="only report errors")
     args = parser.parse_args()
 
     harnesses = merged()
@@ -91,22 +92,26 @@ def main() -> int:
         print("No harnesses configured.", file=sys.stderr)
         return 1
 
-    print(f"Repo: {ROOT}")
+    def emit(*value, **kwargs):
+        if not args.quiet:
+            print(*value, **kwargs)
+
+    emit(f"Repo: {ROOT}")
     for name, config in harnesses.items():
         subdir = config.get("dir")
         if not subdir:
-            print(f"\n[{name}] no dir configured, skipped")
+            emit(f"\n[{name}] no dir configured, skipped")
             continue
         dest_dir = Path(os.path.expanduser(subdir))
-        print(f"\n[{name}] {dest_dir}")
+        emit(f"\n[{name}] {dest_dir}")
         if not dest_dir.exists() and not args.dry_run:
             dest_dir.mkdir(parents=True, exist_ok=True)
         for skill in config["skills"]:
-            print("  " + link(skill, dest_dir, args.dry_run))
+            emit("  " + link(skill, dest_dir, args.dry_run))
         if args.prune:
             removed = prune(dest_dir, set(config["skills"]), args.dry_run)
             for name_removed in removed:
-                print(f"  - {name_removed} (pruned)")
+                emit(f"  - {name_removed} (pruned)")
     return 0
 
 

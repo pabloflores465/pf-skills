@@ -1,0 +1,5 @@
+#!/bin/sh
+# Refresh the shared AGENTS.md block when switching branches or after clone.
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd) || exit 0
+[ -f "$root/sync_agents.py" ] && python3 "$root/sync_agents.py" --apply --quiet
+exit 0

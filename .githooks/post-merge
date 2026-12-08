@@ -1,0 +1,6 @@
+#!/bin/sh
+# Re-link skills and refresh the shared AGENTS.md block after a pull.
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd) || exit 0
+[ -f "$root/sync_agents.py" ] && python3 "$root/sync_agents.py" --apply --quiet
+[ -f "$root/link.py" ] && python3 "$root/link.py" --quiet 2>/dev/null
+exit 0

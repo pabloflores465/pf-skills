@@ -8,6 +8,10 @@ listed for it in a manifest. Today the four managed harnesses get the same five
 skills; the manifest still allows a skill to live in one harness, in all of
 them, or in none.
 
+It also owns one shared instruction block. `AGENTS.shared.md` is spliced into
+each harness's `AGENTS.md` (or `CLAUDE.md`) by `sync_agents.py`, so the "where
+the skills live" guidance is written once.
+
 ## Available skills
 
 | Skill | What it does |
@@ -52,15 +56,68 @@ Default harness directories:
 | Agents | `~/.agents/skills` |
 | Cursor | `~/.cursor/skills-cursor` (built-in, not managed here) |
 
+## Shared instructions
+
+`AGENTS.shared.md` holds the guidance every harness should start with: where
+the skills live, how to find one, and the rule that a `SKILL.md` is only opened
+when a task matches its description. `sync_agents.py` copies it between two
+markers at the top of each harness's instruction file:
+
+```markdown
+<!-- begin generated content -->
+...
+<!-- end generated content -->
+```
+
+- Everything inside the markers is generated and overwritten on every sync.
+- Everything outside them is yours and is never touched. The script compares the
+  text outside the markers before writing and aborts if it would change.
+- With no flags the script only prints the diff of the generated block; nothing
+  is written until `--apply`.
+
+Targets come from `targets.json`:
+
+```json
+{
+  "instructions": {
+    "source": "AGENTS.shared.md",
+    "targets": {
+      "claude": "~/.claude/CLAUDE.md",
+      "codex": "~/.codex/AGENTS.md",
+      "opencode": "~/.config/opencode/AGENTS.md"
+    }
+  }
+}
+```
+
+`targets.local.json` can add harnesses or override those paths.
+
+```sh
+python3 sync_agents.py            # dry run, print the diff
+python3 sync_agents.py --apply    # write the block into every target
+python3 sync_agents.py --check    # exit 1 when out of date, for CI
+python3 sync_agents.py -t PATH    # extra destination (repeatable)
+```
+
+If a file has a broken or duplicated marker pair, the script refuses to touch
+it, prints the reason and exits 2, so a half-pasted block never gets rewritten
+silently.
+
 ## Install
 
 ```sh
 git clone https://github.com/pabloflores465/pf-skills.git ~/dev/pf-skills
 cd ~/dev/pf-skills
 python3 link.py
+python3 sync_agents.py --apply
+git config core.hooksPath .githooks
 ```
 
-Useful flags:
+The last two lines write the shared block into each harness and point git at
+`.githooks/`, so `post-merge` and `post-checkout` resync both the skills and the
+instruction block after a pull or a branch switch.
+
+Useful `link.py` flags:
 
 ```sh
 python3 link.py --dry-run   # show what would change
@@ -97,5 +154,8 @@ The skill stays in the repository and in every other harness that lists it.
 - `reverse-engineer-anything` is not in this repository. It ships with the REA
   plugin, so it is symlinked by hand into each harness and `link.py` never
   touches it.
+- The `agents` harness gets its skills directory but no instruction target:
+  nothing reads `~/.agents/AGENTS.md` today. Add it to `instructions.targets`
+  if a tool starts doing so.
 - Symlinked skills are read at session start, so open a new session after
   changing the manifest.
