@@ -24,8 +24,7 @@ sync overwrites them.
   charts, diagrams, flows, before/after comparisons.
 - Make it interactive and animated when that helps: toggles, buttons, staged
   transitions, live state. The reader should be able to poke the thing.
-- Keep artifacts self-contained and themed with the client's CSS variables, and
-  check light and dark before showing one.
+- Keep artifacts self-contained and themed with the client's CSS variables.
 - Use native capabilities when the harness has them: computer use, artifact
   generation, browser control. If it does not, fall back to the integrated
   browser, Chrome DevTools (CDP), Open Computer Use, and the artifact
