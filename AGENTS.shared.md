@@ -33,3 +33,17 @@ sync overwrites them.
   generation skills or MCPs.
 - Ask only when the answer changes what you would do, or when the action is
   destructive or externally visible.
+
+## T3 Code
+
+Inside T3 Code, reach for its tools before the shell:
+
+- The chat renders HTML. Explain with `html_render` — charts, diagrams, flows,
+  before/after comparisons — instead of a wall of text, and check the layout
+  with `html_preview` when it is uncertain.
+- `preview_*` drives the in-app browser and dev servers, `device_*` the
+  simulators and emulators, `t3_thread_*` other threads, `pull_request_*` pull
+  requests, `t3_mcp_server_update` MCP servers.
+- `delegate_task` is for another provider's model, a separate checkout, or
+  another machine; native subagents cover the rest.
+- Other machines: `t3_environment_links`, then that environment's tools.
