@@ -1,6 +1,6 @@
 ---
 name: architecture-html
-description: Starting from a problem (text or a .docx/.pdf/.md case) it designs an architecture of its own —in any style: modular monolith, microservices, events, serverless, edge/IoT, data platform, mobile, Strangler Fig over a legacy system…— and delivers ONLY the interactive HTML (without implementing or creating a demo). It uses the HTML engine and the embedded knowledge of mvp-videos (28 courses). The HTML includes an animated map by layers with details for each component, a timeline by phases that shows how each part evolves (appears, changes, is retired, its migrations), data models per store that change by phase with their normal form, flows with screens, OWASP security per layer, physical network if applicable, patterns, SLA/OLA agreements and a description in each pill. It generates architecture variants and reviews the result with subagents. Everything is extensible: own template, views and extensions (three.js, compiled Svelte, D3).
+description: Starting from a problem (text or a .docx/.pdf/.md case) it designs an architecture of its own —in any style: modular monolith, microservices, events, serverless, edge/IoT, data platform, mobile, Strangler Fig over a legacy system…— and delivers ONLY the interactive HTML (without implementing or creating a demo). It uses the HTML engine and the embedded knowledge of mvp-videos (28 courses), and the shell, design system and final check of html-artifacts. The HTML includes an animated map by layers with details for each component, a timeline by phases that shows how each part evolves (appears, changes, is retired, its migrations), data models per store that change by phase with their normal form, flows with screens, OWASP security per layer, physical network if applicable, patterns, SLA/OLA agreements and a description in each pill. It generates architecture variants and reviews the result with subagents. Everything is extensible: own template, views and extensions (three.js, compiled Svelte, D3).
 disable-model-invocation: true
 argument-hint: "[problem | path to the .docx/.pdf/.md case] [--output arquitectura/<slug>] [--variantes 3] [--repo <name>]"
 ---
@@ -20,7 +20,8 @@ is new in each case.
 - `MV` = the `mvp-videos` skill: `SK/../mvp-videos`, or `~/.claude/skills/mvp-videos`. Its template and scripts are the
   full HTML engine. If it does not exist, use the fallback below instead of stopping.
 - `HA` = the `html-artifacts` skill: `SK/../html-artifacts`, or `~/.claude/skills/html-artifacts` (also
-  `~/.codex/skills/html-artifacts`, `~/.config/opencode/skills/html-artifacts`). It is the reduced engine.
+  `~/.codex/skills/html-artifacts`, `~/.config/opencode/skills/html-artifacts`). It supplies the design system,
+  the theme, the print styles and the final check in **every** build, and it is the whole engine when `MV` is missing.
 - `OUT` = `--output` or `arquitectura/<slug>` in the current directory, with an absolute path. The HTML lives in
   `OUT/docs/architecture/` (content, sections and fragments) and is output to `OUT/docs/architecture.html`.
 - `N_VAR` = `--variantes` (3; with 1 no variants are generated).
@@ -44,6 +45,10 @@ Always pass absolute paths to subagents.
 | `SK/scripts/join_map.py` | Merges the fragments and validates ids, cells, routes, phases and models | Everyone |
 | `MV/scripts/build_html.py`, `MV/scripts/verify_html.py` | Build the HTML and check that it renders without errors or overlapping texts | Everyone |
 | `SK/scripts/check_html.mjs` | Walks the HTML like a person (layers, components, phases, flows, flips) and reports JS errors, pills without description and overflow on mobile | You and the reviewer |
+| `HA/references/design.md` | Tokens, type scale, spacing, light/dark themes and print rules — the visual base the final HTML follows | You and the interface reviewer |
+| `HA/references/patterns.md` | Which visual each question calls for, and the rules for diagrams, timelines and tables | You and the base agent |
+| `HA/assets/starter.html` | The shell to start from: document frame, tokens, theme toggle, `data-ready` signal | You, when `MV` is missing or a single static file is asked for |
+| `HA/scripts/check_artifact.mjs` | Headless-Chrome pass at 1600/390 px in light and dark: console errors, overflow, broken links and images | You and the reviewer |
 
 **Without subagents** (if the tool is not available or the user asks for it): do the same steps in
 order, on your own — brief variants in one file, `DESIGN.md`, the five fragments one after another and the
@@ -52,7 +57,7 @@ review with `check_html.mjs` and your own screenshots.
 ### If `mvp-videos` is missing
 
 Do not stop and do not ask to install it. Build the document with `HA` and say in the final response that the
-reduced engine was used:
+reduced engine was used. Do the same when the user asks for one static file with no build step:
 
 1. Copy `HA/assets/starter.html` to `OUT` and keep its tokens, shell, print styles and `data-ready` signal.
 2. Keep the architecture content from `references/method.md`: layers, components with stable ids, phases and the
@@ -106,6 +111,11 @@ with one line on why not.
    cloud equipment, links, network flows, VLSM and ACL, with marked assumptions), patterns with real roles,
    agreements with parties, goals and status per phase.
 
+The visual layer is not designed here: it comes from `HA/references/design.md` (tokens, two surfaces, one
+accent, type scale) and `HA/references/patterns.md` (§5 diagrams, §6 timelines). Do not invent a second palette
+per section. If the case asks for a visual the HA references do not cover, extend them in the fragment, not in
+the tokens.
+
 ## Phase 3 — Fragments in parallel (≤ 8 min)
 
 Launch **at once** five subagents (one message, in the background); each writes only its fragment of
@@ -136,7 +146,9 @@ Common brief:
 2. `python3 -I MV/scripts/build_html.py OUT/docs/architecture OUT/docs/architecture.html`, then
    `python3 -I MV/scripts/verify_html.py OUT/docs/architecture.html` (0 and 0) and
    `node SK/scripts/check_html.mjs OUT/docs/architecture.html --capture OUT/docs/screenshots`
-   (no problems).
+   (no problems). Finish with `node HA/scripts/check_artifact.mjs OUT/docs/architecture.html --capture
+   OUT/docs/shots` (0 issues): it covers what `check_html.mjs` cannot see — horizontal overflow, a missing
+   viewport meta, broken links and buttons without an accessible name, in both themes.
 3. Launch **two reviewers at once** with fresh eyes (do not give them your conclusions, only paths):
    - **Interface:** open the HTML in headless Chrome (CDP, like `check_html.mjs`), on desktop
      (1600 px) and mobile (390 px), light and dark theme; open layers, components, boundaries, phases, flows and

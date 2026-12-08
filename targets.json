@@ -16,7 +16,8 @@
         "better-diffs",
         "html-artifacts",
         "mvp-videos",
-        "complete-implementation"
+        "complete-implementation",
+        "architecture-html"
       ]
     },
     "opencode": {
@@ -25,7 +26,8 @@
         "better-diffs",
         "html-artifacts",
         "mvp-videos",
-        "complete-implementation"
+        "complete-implementation",
+        "architecture-html"
       ]
     }
   }
