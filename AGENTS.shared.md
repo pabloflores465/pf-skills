@@ -27,8 +27,9 @@ sync overwrites them.
 - Keep artifacts self-contained and themed with the client's CSS variables, and
   check light and dark before showing one.
 - If there is no artifact surface in the current client, ordinary prose is fine.
-- Use the harness's native capabilities first. If a tool, integration or
-  built-in feature can do the job, use it instead of asking whether it is set
-  up or whether the user works that way.
+- Use native capabilities when the harness has them: computer use, artifact
+  generation, browser control. If it does not, fall back to the integrated T3
+  browser, Chrome DevTools (CDP), Open Computer Use, and the artifact
+  generation skills or MCPs.
 - Ask only when the answer changes what you would do, or when the action is
   destructive or externally visible.
