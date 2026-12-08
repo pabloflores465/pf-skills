@@ -17,8 +17,10 @@ is new in each case.
 ## Paths
 
 - `SK` = `${CLAUDE_SKILL_DIR}` (if it appears unsubstituted: the folder of this `SKILL.md`).
-- `MV` = the `mvp-videos` skill: `SK/../mvp-videos`, or `~/.claude/skills/mvp-videos`. If it does not exist, stop and
-  ask to install it: its template and scripts are the HTML engine.
+- `MV` = the `mvp-videos` skill: `SK/../mvp-videos`, or `~/.claude/skills/mvp-videos`. Its template and scripts are the
+  full HTML engine. If it does not exist, use the fallback below instead of stopping.
+- `HA` = the `html-artifacts` skill: `SK/../html-artifacts`, or `~/.claude/skills/html-artifacts` (also
+  `~/.codex/skills/html-artifacts`, `~/.config/opencode/skills/html-artifacts`). It is the reduced engine.
 - `OUT` = `--output` or `arquitectura/<slug>` in the current directory, with an absolute path. The HTML lives in
   `OUT/docs/architecture/` (content, sections and fragments) and is output to `OUT/docs/architecture.html`.
 - `N_VAR` = `--variantes` (3; with 1 no variants are generated).
@@ -46,6 +48,21 @@ Always pass absolute paths to subagents.
 **Without subagents** (if the tool is not available or the user asks for it): do the same steps in
 order, on your own — brief variants in one file, `DESIGN.md`, the five fragments one after another and the
 review with `check_html.mjs` and your own screenshots.
+
+### If `mvp-videos` is missing
+
+Do not stop and do not ask to install it. Build the document with `HA` and say in the final response that the
+reduced engine was used:
+
+1. Copy `HA/assets/starter.html` to `OUT` and keep its tokens, shell, print styles and `data-ready` signal.
+2. Keep the architecture content from `references/method.md`: layers, components with stable ids, phases and the
+   part × phase matrix, one model per store, flows, security per layer and agreements.
+3. Draw the layer map as one inline SVG: rectangles on an 8 px grid, orthogonal edges, labels on the line, no
+   crossing through nodes. It is static — phases become a table, not a timeline with stages.
+4. Enforce `HA/references/design.md` and `HA/references/patterns.md` §5 and §6.
+5. Run `node HA/scripts/check_artifact.mjs OUT --capture OUT/docs/shots` until it prints `0 issues`.
+6. State what was lost: the fragment pipeline, the 28-course engine, `verify_html.py`, the stage animation, the
+   boundary flips, the flow player and the two-reviewer pass.
 
 ## Phase 0 — Startup (≤ 2 min)
 
