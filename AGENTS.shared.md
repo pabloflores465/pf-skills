@@ -27,3 +27,8 @@ sync overwrites them.
 - Keep artifacts self-contained and themed with the client's CSS variables, and
   check light and dark before showing one.
 - If there is no artifact surface in the current client, ordinary prose is fine.
+- Use the harness's native capabilities first. If a tool, integration or
+  built-in feature can do the job, use it instead of asking whether it is set
+  up or whether the user works that way.
+- Ask only when the answer changes what you would do, or when the action is
+  destructive or externally visible.
