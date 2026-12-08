@@ -92,5 +92,4 @@ Give the absolute path, one line on what it answers, what the check found, and t
 
 - A diff artifact → `better-diffs`.
 - An architecture map with layers, phases and flows → `architecture-html`.
-- Those two fall back to this skill when their own HTML engine is unavailable; their requirements still apply on top of the starter.
 - Anything that needs a server, auth or live data → not an artifact; build an app.
