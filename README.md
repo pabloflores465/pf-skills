@@ -3,10 +3,10 @@
 Skills maintained by Pablo Flores, stored once and linked into each coding
 harness.
 
-The repository is a module, not a mirror: every harness gets only the skills
-listed for it in a manifest. Today the four managed harnesses get the same five
-skills; the manifest still allows a skill to live in one harness, in all of
-them, or in none.
+The repository is a module, not a mirror: every skill lives here once and is
+symlinked into each harness. By default a harness gets **every** skill in the
+repo (`"skills": "*"`), so adding one is a directory plus one command. A harness
+can still be pinned to an explicit list when it should see only some.
 
 It also owns one shared instruction block. `AGENTS.shared.md` is spliced into
 each harness's `AGENTS.md` (or `CLAUDE.md`) by `sync_agents.py`, so the "where
@@ -34,17 +34,20 @@ Manifests:
 
 - `targets.json` — public, versioned. Which skills each harness gets.
 - `targets.local.json` — optional, gitignored. Adds private skills and can
-  override a harness directory.
+  override a harness directory or pin its list.
 
 ```json
 {
   "harnesses": {
-    "claude":   { "dir": "~/.claude/skills",         "skills": ["better-diffs", "html-artifacts"] },
-    "codex":    { "dir": "~/.codex/skills",          "skills": ["better-diffs", "html-artifacts"] },
-    "opencode": { "dir": "~/.config/opencode/skills", "skills": ["better-diffs", "html-artifacts"] }
+    "claude":   { "dir": "~/.claude/skills",          "skills": "*" },
+    "codex":    { "dir": "~/.codex/skills",           "skills": "*" },
+    "opencode": { "dir": "~/.config/opencode/skills", "skills": "*" }
   }
 }
 ```
+
+`"*"` means every skill under `skills/`. A list of names instead links only
+those, for a harness that should stay narrow.
 
 Default harness directories:
 
@@ -130,21 +133,31 @@ it reports it and leaves it alone, so a harness's own copy is never destroyed.
 ## Add a skill
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
-2. Add `<name>` to the harnesses that should see it.
-3. Run `python3 link.py`.
+2. Run `python3 link.py`.
 
-For a skill that must stay private, put its directory in `.gitignore` and its
-manifest entry in `targets.local.json`, never in `targets.json`.
+That is the whole flow. With `"skills": "*"` the new directory is linked into
+every configured harness, so there is no list to update per harness.
+
+For a skill that must stay private, put its directory in `.gitignore`; it will
+still be linked locally, because `"*"` means what is on disk. To keep it away
+from one harness too, pin that harness to an explicit list in
+`targets.local.json`.
 
 ## Remove a skill from one harness
 
-Delete its name from that harness's `skills` list and run:
+Pin that harness to an explicit list without the skill, in `targets.local.json`,
+then run:
 
 ```sh
 python3 link.py --prune
 ```
 
-The skill stays in the repository and in every other harness that lists it.
+The skill stays in the repository and in every other harness.
+
+## Remove a skill everywhere
+
+Delete `skills/<name>/` and run `python3 link.py --prune`. Every harness drops
+its symlink; no file was ever copied, so nothing else needs cleaning up.
 
 ## Notes
 

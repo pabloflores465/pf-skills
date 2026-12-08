@@ -22,10 +22,24 @@ def load(path: Path) -> dict:
         return json.load(handle)
 
 
+def all_skills() -> list:
+    """Every directory under skills/ that has a SKILL.md."""
+    if not SKILLS.is_dir():
+        return []
+    return sorted(entry.name for entry in SKILLS.iterdir() if (entry / "SKILL.md").is_file())
+
+
+def expand(skills) -> list:
+    """Resolve the `*` shorthand to every skill in the repository."""
+    if skills == "*":
+        return all_skills()
+    return list(skills)
+
+
 def merged() -> dict:
     config = load(TARGETS)
     harnesses = {
-        name: {"dir": value.get("dir"), "skills": list(value.get("skills", []))}
+        name: {"dir": value.get("dir"), "skills": expand(value.get("skills", []))}
         for name, value in config.get("harnesses", {}).items()
     }
     if LOCAL.exists():
@@ -34,7 +48,7 @@ def merged() -> dict:
             entry = harnesses.setdefault(name, {"dir": None, "skills": []})
             if value.get("dir"):
                 entry["dir"] = value["dir"]
-            for skill in value.get("skills", []):
+            for skill in expand(value.get("skills", [])):
                 if skill not in entry["skills"]:
                     entry["skills"].append(skill)
     return harnesses

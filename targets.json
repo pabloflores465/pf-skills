@@ -2,43 +2,19 @@
   "harnesses": {
     "claude": {
       "dir": "~/.claude/skills",
-      "skills": [
-        "better-diffs",
-        "mvp-videos",
-        "complete-implementation",
-        "architecture-html",
-        "html-artifacts"
-      ]
+      "skills": "*"
     },
     "codex": {
       "dir": "~/.codex/skills",
-      "skills": [
-        "better-diffs",
-        "mvp-videos",
-        "complete-implementation",
-        "architecture-html",
-        "html-artifacts"
-      ]
+      "skills": "*"
     },
     "opencode": {
       "dir": "~/.config/opencode/skills",
-      "skills": [
-        "better-diffs",
-        "mvp-videos",
-        "complete-implementation",
-        "architecture-html",
-        "html-artifacts"
-      ]
+      "skills": "*"
     },
     "agents": {
       "dir": "~/.agents/skills",
-      "skills": [
-        "better-diffs",
-        "mvp-videos",
-        "complete-implementation",
-        "architecture-html",
-        "html-artifacts"
-      ]
+      "skills": "*"
     }
   },
   "instructions": {

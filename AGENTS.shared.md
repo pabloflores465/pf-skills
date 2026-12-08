@@ -5,10 +5,25 @@ This block is generated from `~/dev/pf-skills/AGENTS.shared.md` by
 never edit inside the `begin/end generated content` markers, because the next
 sync overwrites them.
 
-- Skills are stored once in `~/dev/pf-skills/skills/<name>` and symlinked into
-  each harness. Open a skill's `SKILL.md` only when a task matches its
-  description; do not load every skill up front.
-- Skill index and the add/remove workflow: `~/dev/pf-skills/README.md`.
-- Which skill reaches which harness: `~/dev/pf-skills/targets.json`.
-- Private skills and per-machine overrides: `targets.local.json` in the same
-  directory, which stays out of git.
+## Skills are shared
+
+- Every skill lives once in `~/dev/pf-skills/skills/<name>/` and is symlinked
+  into every harness's skills directory. Nothing is copied, so one edit reaches
+  all of them.
+- Create a new skill in that repo, never inside a harness directory. Run
+  `python3 link.py` afterwards and it is linked everywhere by default.
+- A skill is opened only when a task matches its description; read its
+  `SKILL.md` at that point, not before.
+- Manifest: `~/dev/pf-skills/targets.json`, where `"skills": "*"` links every
+  skill in the repo. Per-harness exceptions and private skills go in
+  `targets.local.json`.
+
+## Working style
+
+- Explain with an HTML artifact instead of a wall of text whenever the client
+  renders one (T3 Code does): charts, diagrams, flows, before/after comparisons.
+- Make it interactive and animated when that helps: toggles, buttons, staged
+  transitions, live state. The reader should be able to poke the thing.
+- Keep artifacts self-contained and themed with the client's CSS variables, and
+  check light and dark before showing one.
+- If there is no artifact surface in the current client, ordinary prose is fine.
