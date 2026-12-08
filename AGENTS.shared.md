@@ -35,4 +35,4 @@ sync overwrites them.
 
 ## Take the maximum advantage of T3 Code's tools.
 
-## Use the unslop skill to write commit messages, artifacts, or the user.
+## Use the unslop skill to write commit messages, artifacts, or to the user.
