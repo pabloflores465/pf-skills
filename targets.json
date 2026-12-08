@@ -3,6 +3,7 @@
     "claude": {
       "dir": "~/.claude/skills",
       "skills": [
+        "better-diffs",
         "mvp-videos",
         "complete-implementation",
         "architecture-html",
