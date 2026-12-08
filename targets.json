@@ -13,15 +13,18 @@
       "dir": "~/.codex/skills",
       "skills": [
         "better-diffs",
-        "html-artifacts"
+        "html-artifacts",
+        "mvp-videos",
+        "complete-implementation"
       ]
     },
     "opencode": {
       "dir": "~/.config/opencode/skills",
       "skills": [
         "better-diffs",
-        "unslop",
-        "html-artifacts"
+        "html-artifacts",
+        "mvp-videos",
+        "complete-implementation"
       ]
     }
   }
