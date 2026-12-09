@@ -17,21 +17,3 @@ sync overwrites them.
 - Manifest: `~/dev/pf-skills/targets.json`, where `"skills": "*"` links every
   skill in the repo. Per-harness exceptions and private skills go in
   `targets.local.json`.
-
-## Working style
-
-- Explain with an HTML artifact instead of a wall of text when it is clearer:
-  charts, diagrams, flows, before/after comparisons.
-- Make it interactive and animated when that helps: toggles, buttons, staged
-  transitions, live state. The reader should be able to poke the thing.
-- Keep artifacts self-contained.
-- Use native capabilities when the harness has them: computer use, artifact
-  generation, browser control. If it does not, fall back to the integrated
-  browser, Chrome DevTools (CDP), Open Computer Use, and the artifact
-  generation skills or MCPs.
-- Be proactive, ask only when the answer changes what you would do, or when the
-  action is destructive or externally visible.
-
-## Take the maximum advantage of T3 Code's tools.
-
-## Use the unslop skill to write commit messages, artifacts, or to the user.
